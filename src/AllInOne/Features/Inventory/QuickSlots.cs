@@ -54,7 +54,7 @@ internal static class QuickSlots
 
 	internal static void HandleInput()
 	{
-		if (!AllInOnePlugin.QuickSlotsEnabled.Value || ConfigWindow.AnyOpen || BuildCamera.IsActive)
+		if (!AllInOnePlugin.QuickSlotsEnabled.Value || GameplayWindows.AnyOpen || BuildCamera.IsActive)
 		{
 			return;
 		}
@@ -109,7 +109,7 @@ internal static class QuickSlots
 		ItemDrop.ItemData itemAt = inventory.GetItemAt(i, row);
 		if (itemAt == null)
 		{
-			player.Message(MessageHud.MessageType.Center, Loc.F("quick_slot_empty", "Quick slot {0} is empty", i + 1));
+			player.Message(MessageHud.MessageType.Center, Loc.T("quick_slot_empty", i + 1));
 		}
 		else
 		{

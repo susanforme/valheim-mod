@@ -63,7 +63,7 @@ internal static class DisplayTweaks
 		if (AllInOnePlugin.ShowClock != null && AllInOnePlugin.ShowClock.Value && !(EnvMan.instance == null) && !(Player.m_localPlayer == null) && !(Hud.instance == null) && !Hud.IsUserHidden() && (!(Minimap.instance != null) || Minimap.instance.m_mode != Minimap.MapMode.Large) && Event.current.type == EventType.Repaint)
 		{
 			int num = Mathf.FloorToInt(EnvMan.instance.GetDayFraction() * 24f * 60f) % 1440;
-			string text = Loc.F("clock_text", "Day {0}  {1:00}:{2:00}", EnvMan.instance.GetDay(), num / 60, num % 60);
+			string text = Loc.T("clock_text", EnvMan.instance.GetDay(), num / 60, num % 60);
 			if (_clockStyle == null)
 			{
 				_clockStyle = new GUIStyle(GUI.skin.label)
@@ -73,10 +73,10 @@ internal static class DisplayTweaks
 					fontStyle = FontStyle.Bold
 				};
 			}
-			ConfigWindow.EnsureStylesPublic();
-			if (ConfigWindow.LabelStyle != null)
+			GameplayWindows.EnsureStyles();
+			if (GameplayWindows.LabelStyle != null)
 			{
-				_clockStyle.font = ConfigWindow.LabelStyle.font;
+				_clockStyle.font = GameplayWindows.LabelStyle.font;
 			}
 			float num2 = Mathf.Clamp(AllInOnePlugin.ClockSize.Value, 50f, 200f) / 100f;
 			_clockStyle.fontSize = Mathf.RoundToInt(18f * num2);

@@ -1,189 +1,173 @@
-// Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
+// Adapted from Goldenrevolver’s Quick Stack Store Sort Trash Restock 1.4.16 (Copyright © Goldenrevolver 2022).
+using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
 using UnityEngine;
+using AllInOne;
 
-namespace AllInOne;
+namespace QuickStackStore;
 
-internal static class Restock
+internal struct RestockData(ItemDrop.ItemData itemData, int potentialCurrentStackSize, int maximumWantedStackSize)
 {
-	private const float Timeout = 4f;
+	internal ItemDrop.ItemData itemData = itemData;
 
-	private static readonly List<Container> Pending = new List<Container>();
+	internal int potentialCurrentStackSize = potentialCurrentStackSize;
 
-	private static float _until = -1f;
+	internal int maximumWantedStackSize = maximumWantedStackSize;
+}
 
-	private static int _moved;
-
-	internal static void HandleInput()
+internal class RestockModule
+{
+	private static bool ShouldRestockItem(ItemDrop.ItemData item, UserConfig playerConfig, int inventoryHeight, int inventoryWidth, bool includeHotbar)
 	{
-		if (AllInOnePlugin.RestockKey != null && !ConfigWindow.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible())
-		{
-			Player localPlayer = Player.m_localPlayer;
-			if (!(localPlayer == null) && !localPlayer.IsDead() && AllInOnePlugin.RestockKey.Value.IsDown())
-			{
-				Start(localPlayer);
-			}
-		}
-	}
-
-	private static bool Wanted(Player p, ItemDrop.ItemData item)
-	{
-		if (item == null || item.m_shared.m_maxStackSize <= 1 || item.m_stack >= item.m_shared.m_maxStackSize)
-		{
-			return false;
-		}
-		if (item.m_gridPos.y == 0)
-		{
-			return true;
-		}
-		if (SlotLock.IsLocked(item.m_gridPos))
-		{
-			return true;
-		}
+		int configBasedMaxStackSize = GetConfigBasedMaxStackSize(item.m_shared);
 		ItemDrop.ItemData.ItemType itemType = item.m_shared.m_itemType;
-		if (item.m_equipped)
-		{
-			if (itemType != ItemDrop.ItemData.ItemType.Ammo)
-			{
-				return itemType == ItemDrop.ItemData.ItemType.AmmoNonEquipable;
-			}
-			return true;
-		}
-		return false;
+		return configBasedMaxStackSize > 1 && configBasedMaxStackSize > item.m_stack && (item.m_customData == null || item.m_customData.Count == 0) && (item.m_gridPos.y > 0 || includeHotbar) && (!QSSConfig.RestockConfig.RestockOnlyAmmoAndConsumables.Value || itemType == ItemDrop.ItemData.ItemType.Ammo || itemType == ItemDrop.ItemData.ItemType.Consumable) && (!QSSConfig.RestockConfig.RestockOnlyFavoritedItems.Value || playerConfig.IsItemNameOrSlotFavorited(item)) && !CompatibilitySupport.IsEquipSlot(inventoryHeight, inventoryWidth, item.m_gridPos);
 	}
 
-	private static void Start(Player p)
+	private static int GetConfigBasedMaxStackSize(ItemDrop.ItemData.SharedData shared)
 	{
-		Pending.Clear();
-		_moved = 0;
-		HashSet<string> hashSet = new HashSet<string>();
-		foreach (ItemDrop.ItemData allItem in p.GetInventory().GetAllItems())
+		int num = shared.m_maxStackSize;
+		int num2 = 0;
+		if (shared.m_itemType == ItemDrop.ItemData.ItemType.Ammo)
 		{
-			if (Wanted(p, allItem))
-			{
-				hashSet.Add(allItem.m_shared.m_name);
-			}
+			num2 = QSSConfig.RestockConfig.RestockStackSizeLimitAmmo.Value;
 		}
-		if (hashSet.Count == 0)
+		else if (shared.m_itemType == ItemDrop.ItemData.ItemType.Consumable)
 		{
-			p.Message(MessageHud.MessageType.Center, Loc.T("restock_nothing", "Nothing to restock"));
-			return;
+			num2 = QSSConfig.RestockConfig.RestockStackSizeLimitConsumables.Value;
 		}
-		float range = ((AllInOnePlugin.QuickStackRange != null) ? AllInOnePlugin.QuickStackRange.Value : 10f);
-		foreach (Container item in ContainerScanner.GetNearby(p.transform.position, range, force: true))
+		if (num2 <= 0)
 		{
-			if (item == null)
-			{
-				continue;
-			}
-			Inventory inventory = item.GetInventory();
-			if (inventory == null)
-			{
-				continue;
-			}
-			foreach (string item2 in hashSet)
-			{
-				if (inventory.ContainsItemByName(item2))
-				{
-					Pending.Add(item);
-					ChestHandoff.Prefetch(item);
-					break;
-				}
-			}
+			num2 = QSSConfig.RestockConfig.RestockStackSizeLimitGeneral.Value;
 		}
-		if (Pending.Count == 0)
+		if (num2 > 0)
 		{
-			p.Message(MessageHud.MessageType.Center, Loc.T("restock_none_found", "No nearby chest has those items"));
+			num = Math.Min(num, num2);
 		}
-		else
-		{
-			_until = Time.time + 4f;
-		}
+		return num;
 	}
 
-	internal static void Poll()
+	private static bool ShouldAreaRestock(Container currentContainer)
 	{
-		if (_until < 0f)
-		{
-			return;
-		}
-		Player localPlayer = Player.m_localPlayer;
-		if (localPlayer == null || localPlayer.IsDead())
-		{
-			Pending.Clear();
-			_until = -1f;
-			return;
-		}
-		for (int num = Pending.Count - 1; num >= 0; num--)
-		{
-			Container container = Pending[num];
-			if (container == null || ContainerScanner.IsOpen(container))
-			{
-				Pending.RemoveAt(num);
-			}
-			else if (ChestHandoff.Acquire(container))
-			{
-				Pending.RemoveAt(num);
-				Take(localPlayer, container);
-			}
-		}
-		if (Pending.Count <= 0 || !(Time.time < _until))
-		{
-			Pending.Clear();
-			_until = -1f;
-			localPlayer.Message(MessageHud.MessageType.Center, (_moved > 0) ? Loc.F("restocked", "Restocked {0} items", _moved) : Loc.T("restock_nothing", "Nothing to restock"));
-		}
+		return QSSConfig.RestockConfig.RestockFromNearbyRange.Value > 0f && (currentContainer == null || QSSConfig.RestockConfig.RestockHotkeyBehaviorWhenContainerOpen.Value != QSSConfig.RestockBehavior.RestockOnlyFromCurrentContainer) && CompatibilitySupport.AllowAreaStackingRestocking();
 	}
 
-	private static void Take(Player p, Container c)
+	internal static void DoRestock(Player player, bool RestockOnlyFromCurrentContainerOverride = false, bool resumed = false)
 	{
-		Inventory inventory = c.GetInventory();
-		Inventory inventory2 = p.GetInventory();
-		if (inventory == null || inventory2 == null)
+		if (!AllInOne.Settings.Ready || !player || player.IsTeleporting() || !InventoryGui.instance || !InventoryGui.instance.m_container)
 		{
 			return;
 		}
-		bool flag = false;
-		foreach (ItemDrop.ItemData allItem in inventory2.GetAllItems())
+		if (!resumed && !RestockOnlyFromCurrentContainerOverride && ShouldAreaRestock(InventoryGui.instance.m_currentContainer) &&
+			AreaStackRestockHelper.WaitForOwner(player, QSSConfig.RestockConfig.RestockFromNearbyRange.Value,
+				() => DoRestock(player, resumed: true))) return;
+		InventoryGui.instance.SetupDragItem((ItemDrop.ItemData)null, (Inventory)null, 0);
+		UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
+		bool includeHotbar = QSSConfig.GeneralConfig.OverrideHotkeyBarBehavior.Value != QSSConfig.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && QSSConfig.RestockConfig.RestockIncludesHotkeyBar.Value;
+		List<RestockData> list = (from itemData in player.GetInventory().m_inventory
+			where ShouldRestockItem(itemData, playerConfig, player.GetInventory().GetHeight(), player.GetInventory().GetWidth(), includeHotbar)
+			select new RestockData(itemData, itemData.m_stack, GetConfigBasedMaxStackSize(itemData.m_shared))).ToList();
+		int count = list.Count;
+		if (count == 0 && QSSConfig.RestockConfig.ShowRestockResultMessage.Value)
 		{
-			if (!Wanted(p, allItem))
+			player.Message(MessageHud.MessageType.Center, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageNothing, "RestockResultMessageNothing"), 0, (Sprite)null, false);
+			return;
+		}
+		list.Sort((RestockData a, RestockData b) => -1 * Helper.CompareSlotOrder(a.itemData.m_gridPos, b.itemData.m_gridPos));
+		int num = 0;
+		HashSet<Vector2i> hashSet = new HashSet<Vector2i>();
+		Container currentContainer = InventoryGui.instance.m_currentContainer;
+		if (AreaStackRestockHelper.CanAccess(currentContainer, player))
+		{
+			num = RestockFromThisContainer(list, player.GetInventory(), currentContainer.m_inventory, hashSet);
+		}
+		if (RestockOnlyFromCurrentContainerOverride || !ShouldAreaRestock(currentContainer))
+		{
+			ReportRestockResult(player, num, hashSet.Count, count);
+			return;
+		}
+		List<Container> list2 = ContainerFinder.FindContainersInRange(player.transform.position, QSSConfig.RestockConfig.RestockFromNearbyRange.Value);
+		Stopwatch stopwatch = new Stopwatch();
+		stopwatch.Start();
+		if (list2.Count > 0)
+		{
+			num += RestockFromMultipleContainers(list, player, list2, hashSet);
+		}
+		stopwatch.Stop();
+		Helper.Log($"Restocking time: {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
+		ReportRestockResult(player, num, hashSet.Count, count);
+	}
+
+	private static int RestockFromThisContainer(List<RestockData> itemsToRestock, Inventory playerInventory, Inventory container, HashSet<Vector2i> partiallyFilledStacks, bool callPlayerInvChanged = true)
+	{
+		if (itemsToRestock != null && itemsToRestock.Count <= 0)
+		{
+			return 0;
+		}
+		int num = 0;
+		for (int num2 = itemsToRestock.Count - 1; num2 >= 0; num2--)
+		{
+			RestockData restockData = itemsToRestock[num2];
+			for (int num3 = container.m_inventory.Count - 1; num3 >= 0; num3--)
 			{
-				continue;
-			}
-			foreach (ItemDrop.ItemData item in new List<ItemDrop.ItemData>(inventory.GetAllItems()))
-			{
-				int num = allItem.m_shared.m_maxStackSize - allItem.m_stack;
-				if (num <= 0)
+				ItemDrop.ItemData itemData = container.m_inventory[num3];
+				if ((itemData.m_customData == null || itemData.m_customData.Count <= 0) && !(itemData.m_shared.m_name != restockData.itemData.m_shared.m_name) && itemData.m_quality == restockData.itemData.m_quality)
 				{
-					break;
-				}
-				if (item.m_shared.m_name != allItem.m_shared.m_name || item.m_quality != allItem.m_quality || item.m_worldLevel != allItem.m_worldLevel)
-				{
-					continue;
-				}
-				int num2 = Mathf.Min(num, item.m_stack);
-				if (num2 > 0)
-				{
-					allItem.m_stack += num2;
-					_moved += num2;
-					flag = true;
-					if (num2 >= item.m_stack)
+					int num4 = Math.Min(restockData.maximumWantedStackSize - restockData.potentialCurrentStackSize, itemData.m_stack);
+					if (num4 > 0)
 					{
-						inventory.RemoveItem(item);
+						restockData.potentialCurrentStackSize += num4;
+						itemsToRestock[num2] = restockData;
+						partiallyFilledStacks.Add(restockData.itemData.m_gridPos);
+						playerInventory.MoveItemToThis(container, itemData, num4, restockData.itemData.m_gridPos.x, restockData.itemData.m_gridPos.y);
 					}
-					else
+					if (restockData.potentialCurrentStackSize == restockData.maximumWantedStackSize)
 					{
-						item.m_stack -= num2;
+						itemsToRestock.RemoveAt(num2);
+						num++;
+						break;
 					}
 				}
 			}
 		}
-		if (flag)
+		if (callPlayerInvChanged)
 		{
-			InvUtil.Changed(inventory);
-			ContainerScanner.Save(c);
-			InvUtil.Changed(inventory2);
-			ContainerScanner.Invalidate();
+			playerInventory.Changed(false, false);
+		}
+		return num;
+	}
+
+	private static int RestockFromMultipleContainers(List<RestockData> itemsToRestock, Player player, List<Container> containers, HashSet<Vector2i> partialRestockCounter)
+	{
+		return AreaStackRestockHelper.Visit(player, containers, inventory =>
+			RestockFromThisContainer(itemsToRestock, player.GetInventory(), inventory, partialRestockCounter, callPlayerInvChanged: false));
+	}
+
+	public static void ReportRestockResult(Player player, int movedCount, int partiallyFilledCount, int totalCount)
+	{
+		if (QSSConfig.RestockConfig.ShowRestockResultMessage.Value)
+		{
+			string text;
+			if (movedCount == 0 && partiallyFilledCount == 0)
+			{
+				text = string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageNone, "RestockResultMessageNone"), totalCount);
+			}
+			else if (movedCount < totalCount)
+			{
+				text = string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessagePartial, "RestockResultMessagePartial"), partiallyFilledCount, totalCount);
+			}
+			else if (movedCount == totalCount)
+			{
+				text = string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageFull, "RestockResultMessageFull"), totalCount);
+			}
+			else
+			{
+				text = $"Invalid restock: Restocked more items than we originally had ({movedCount}/{totalCount})";
+				Helper.LogO(text);
+			}
+			player.Message(MessageHud.MessageType.Center, text, 0, (Sprite)null, false);
 		}
 	}
 }

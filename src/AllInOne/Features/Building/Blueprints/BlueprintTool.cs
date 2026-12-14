@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
 
@@ -81,7 +80,7 @@ internal static class BlueprintTool
 			return;
 		}
 		Player localPlayer = Player.m_localPlayer;
-		if (!(localPlayer == null) && !localPlayer.IsDead() && !ConfigWindow.AnyOpen && !BuildCamera.IsActive && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible())
+		if (!(localPlayer == null) && !localPlayer.IsDead() && !GameplayWindows.AnyOpen && !BuildCamera.IsActive && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible())
 		{
 			if (AllInOnePlugin.BlueprintCopyKey.Value.IsDown())
 			{
@@ -89,7 +88,7 @@ internal static class BlueprintTool
 				_selectAnchor = localPlayer.transform.position;
 				_selectYaw = SnapYaw(localPlayer.transform.eulerAngles.y, 0f);
 			}
-			if (AllInOnePlugin.BlueprintPasteKey.Value.IsDown())
+			if (AllInOnePlugin.BlueprintPasteKey.Value.IsDown() && !PlantingModule.UsesToggleKey(AllInOnePlugin.BlueprintPasteKey.Value))
 			{
 				OpenConfirm(localPlayer);
 			}
@@ -103,7 +102,7 @@ internal static class BlueprintTool
 		_captured = Blueprint.Capture("bp_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"), selectAnchor, selectYaw, AllInOnePlugin.BlueprintRadius.Value, AllInOnePlugin.BlueprintUp.Value, AllInOnePlugin.BlueprintDown.Value, out _capturedStateful, out _capturedFarthest);
 		if (_captured.Count == 0)
 		{
-			player.Message(MessageHud.MessageType.Center, Loc.T("nothing_copy_here", "Nothing to copy here"));
+			player.Message(MessageHud.MessageType.Center, Loc.T("nothing_copy_here"));
 			_captured = null;
 			return;
 		}
@@ -114,7 +113,7 @@ internal static class BlueprintTool
 		}
 		_captured.Save();
 		SelectOpen = false;
-		player.Message(MessageHud.MessageType.Center, Loc.F("pieces_copied", "{0} pieces copied", _captured.Count));
+		player.Message(MessageHud.MessageType.Center, Loc.T("pieces_copied", _captured.Count));
 		AllInOnePlugin.Log.LogInfo("Blueprint saved: " + _captured.Name + " / pieces " + _captured.Count + " / with contents " + _capturedStateful + " / farthest " + _capturedFarthest.ToString("F1") + "m");
 	}
 
@@ -122,7 +121,7 @@ internal static class BlueprintTool
 	{
 		if (_captured == null)
 		{
-			player.Message(MessageHud.MessageType.Center, Loc.T("copy_something_first", "Copy something first"));
+			player.Message(MessageHud.MessageType.Center, Loc.T("copy_something_first"));
 		}
 		else if (!IsPasting)
 		{
@@ -207,7 +206,7 @@ internal static class BlueprintTool
 			_pasteYaw = PasteYaw(_captured, player.transform.eulerAngles.y + extraYaw);
 			_pasting.Entries.Sort((Blueprint.Entry a, Blueprint.Entry b) => a.Position.y.CompareTo(b.Position.y));
 			ConfirmOpen = false;
-			player.Message(MessageHud.MessageType.Center, Loc.T("building", "Building..."));
+			player.Message(MessageHud.MessageType.Center, Loc.T("building"));
 		}
 	}
 
@@ -241,7 +240,7 @@ internal static class BlueprintTool
 			Player localPlayer = Player.m_localPlayer;
 			if (localPlayer != null)
 			{
-				string msg = ((_pasteFailed > 0) ? Loc.F("placed_failed", "{0} placed, {1} failed", count - _pasteFailed, _pasteFailed) : Loc.F("pieces_placed", "{0} pieces placed", count));
+				string msg = ((_pasteFailed > 0) ? Loc.T("placed_failed", count - _pasteFailed, _pasteFailed) : Loc.T("pieces_placed", count));
 				localPlayer.Message(MessageHud.MessageType.Center, msg);
 			}
 			AllInOnePlugin.Log.LogInfo("Blueprint placed. Failed " + _pasteFailed + " pieces, terrain vertices " + num2 + " changed.");
@@ -311,8 +310,8 @@ internal static class BlueprintTool
 		}
 		if (ConfirmOpen)
 		{
-			ConfigWindow.EnsureStylesPublic();
-			_rect = GUILayout.Window(22102, _rect, DrawContents, Loc.T("paste_blueprint", "Paste blueprint"), ConfigWindow.WindowStyle);
+			GameplayWindows.EnsureStyles();
+			_rect = GUILayout.Window(22102, _rect, DrawContents, Loc.T("paste_blueprint"), GameplayWindows.WindowStyle);
 			if (_rect.Contains(Event.current.mousePosition))
 			{
 				Input.ResetInputAxes();
@@ -328,38 +327,38 @@ internal static class BlueprintTool
 			return;
 		}
 		GUILayout.Space(6f);
-		GUILayout.Label("  " + Loc.T("pieces_2", "Pieces") + ": " + _captured.Count, ConfigWindow.LabelStyle);
-		GUILayout.Label("  " + Loc.T("contents_chests_etc", "With contents (chests etc.)") + ": " + _capturedStateful, ConfigWindow.LabelStyle);
-		GUILayout.Label("  " + Loc.T("farthest_piece", "Farthest piece") + ": " + _capturedFarthest.ToString("F1") + "m / " + AllInOnePlugin.BlueprintRadius.Value.ToString("F0") + "m", ConfigWindow.LabelStyle);
+		GUILayout.Label("  " + Loc.T("pieces_2") + ": " + _captured.Count, GameplayWindows.LabelStyle);
+		GUILayout.Label("  " + Loc.T("contents_chests_etc") + ": " + _capturedStateful, GameplayWindows.LabelStyle);
+		GUILayout.Label("  " + Loc.T("blueprint.farthestPiece", _capturedFarthest, AllInOnePlugin.BlueprintRadius.Value), GameplayWindows.LabelStyle);
 		if (_capturedFarthest > AllInOnePlugin.BlueprintRadius.Value - 2f)
 		{
-			GUILayout.Label("  " + Loc.T("close_edge_something_may_be_cut", "Close to the edge - something may be cut off. Raise the radius and copy again."), ConfigWindow.DescStyle);
+			GUILayout.Label("  " + Loc.T("close_edge_something_may_be_cut"), GameplayWindows.DescStyle);
 		}
 		if (_captured.Count > 1000)
 		{
-			GUILayout.Label("  " + Loc.T("over_1000_pieces_placing_will_take", "Over 1000 pieces - placing will take a while."), ConfigWindow.DescStyle);
+			GUILayout.Label("  " + Loc.T("over_1000_pieces_placing_will_take"), GameplayWindows.DescStyle);
 		}
 		GUILayout.Space(8f);
-		GUILayout.Label("  " + Loc.T("rotation", "Rotation") + ": " + _extraYaw.ToString("F0") + "°", ConfigWindow.LabelStyle);
+		GUILayout.Label("  " + Loc.T("rotation") + ": " + _extraYaw.ToString("F0") + "°", GameplayWindows.LabelStyle);
 		GUILayout.BeginHorizontal();
-		if (GUILayout.Button("↺ 90", ConfigWindow.ButtonStyle))
+		if (GUILayout.Button("↺ 90", GameplayWindows.ButtonStyle))
 		{
 			_extraYaw = (_extraYaw - 90f) % 360f;
 		}
-		if (GUILayout.Button("↻ 90", ConfigWindow.ButtonStyle))
+		if (GUILayout.Button("↻ 90", GameplayWindows.ButtonStyle))
 		{
 			_extraYaw = (_extraYaw + 90f) % 360f;
 		}
 		GUILayout.EndHorizontal();
 		GUILayout.Space(10f);
-		GUILayout.Label("  " + Loc.T("original_left_untouched", "The original is left untouched."), ConfigWindow.DescStyle);
+		GUILayout.Label("  " + Loc.T("original_left_untouched"), GameplayWindows.DescStyle);
 		GUILayout.Space(6f);
 		GUILayout.BeginHorizontal();
-		if (GUILayout.Button(Loc.T("place_here", "Place here"), ConfigWindow.ButtonStyle, GUILayout.Height(28f)))
+		if (GUILayout.Button(Loc.T("place_here"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
 		{
 			StartPaste(Player.m_localPlayer, _extraYaw);
 		}
-		if (GUILayout.Button(Loc.T("cancel_2", "Cancel"), ConfigWindow.ButtonStyle, GUILayout.Height(28f)))
+		if (GUILayout.Button(Loc.T("cancel_2"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
 		{
 			ConfirmOpen = false;
 		}
@@ -369,28 +368,12 @@ internal static class BlueprintTool
 
 	private static void DrawSelect()
 	{
-		ConfigWindow.EnsureStylesPublic();
-		_selectRect = GUILayout.Window(22103, _selectRect, DrawSelectContents, Loc.T("select_area_copy", "Select area to copy"), ConfigWindow.WindowStyle);
+		GameplayWindows.EnsureStyles();
+		_selectRect = GUILayout.Window(22103, _selectRect, DrawSelectContents, Loc.T("select_area_copy"), GameplayWindows.WindowStyle);
 		if (_selectRect.Contains(Event.current.mousePosition))
 		{
 			Input.ResetInputAxes();
 		}
-	}
-
-	private static void RangeRow(string label, ConfigEntry<float> entry, float min, float max)
-	{
-		GUILayout.BeginHorizontal();
-		GUILayout.Label("  " + label, ConfigWindow.LabelStyle, GUILayout.Width(70f));
-		if (GUILayout.Button("-5", ConfigWindow.ButtonStyle, GUILayout.Width(45f)))
-		{
-			entry.Value = Mathf.Max(min, entry.Value - 5f);
-		}
-		GUILayout.Label(entry.Value.ToString("F0") + "m", ConfigWindow.LabelStyle, GUILayout.Width(50f));
-		if (GUILayout.Button("+5", ConfigWindow.ButtonStyle, GUILayout.Width(45f)))
-		{
-			entry.Value = Mathf.Min(max, entry.Value + 5f);
-		}
-		GUILayout.EndHorizontal();
 	}
 
 	private static void DrawSelectContents(int id)
@@ -415,26 +398,24 @@ internal static class BlueprintTool
 			}
 		}
 		GUILayout.Space(6f);
-		GUILayout.Label("  " + Loc.T("highlighted_pieces_what_gets_copied", "Highlighted pieces are what gets copied."), ConfigWindow.DescStyle);
+		GUILayout.Label("  " + Loc.T("highlighted_pieces_what_gets_copied"), GameplayWindows.DescStyle);
 		GUILayout.Space(6f);
-		GUILayout.Label("  " + Loc.T("pieces", "Pieces") + ": " + list.Count, ConfigWindow.LabelStyle);
-		GUILayout.Label("  " + Loc.T("chests", "Chests") + ": " + num, ConfigWindow.LabelStyle);
-		GUILayout.Label("  " + Loc.T("farthest", "Farthest") + ": " + num2.ToString("F1") + "m / " + value.ToString("F0") + "m", ConfigWindow.LabelStyle);
+		GUILayout.Label("  " + Loc.T("pieces") + ": " + list.Count, GameplayWindows.LabelStyle);
+		GUILayout.Label("  " + Loc.T("chests") + ": " + num, GameplayWindows.LabelStyle);
+		GUILayout.Label("  " + Loc.T("blueprint.farthest", num2, value), GameplayWindows.LabelStyle);
 		if (num2 > value - 2f)
 		{
-			GUILayout.Label("  " + Loc.T("close_edge_raise_radius", "Close to the edge - raise the radius."), ConfigWindow.DescStyle);
+			GUILayout.Label("  " + Loc.T("close_edge_raise_radius"), GameplayWindows.DescStyle);
 		}
 		GUILayout.Space(8f);
-		RangeRow(Loc.T("radius", "Radius"), AllInOnePlugin.BlueprintRadius, 5f, 100f);
-		RangeRow(Loc.T("up", "Up"), AllInOnePlugin.BlueprintUp, 5f, 100f);
-		RangeRow(Loc.T("down", "Down"), AllInOnePlugin.BlueprintDown, 5f, 100f);
+		GUILayout.Label("  " + Loc.T("blueprint.bounds", value, value2, value3), GameplayWindows.LabelStyle);
 		GUILayout.Space(10f);
 		GUILayout.BeginHorizontal();
-		if (GUILayout.Button(Loc.T("copy", "Copy"), ConfigWindow.ButtonStyle, GUILayout.Height(28f)))
+		if (GUILayout.Button(Loc.T("copy"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
 		{
 			Capture(Player.m_localPlayer);
 		}
-		if (GUILayout.Button(Loc.T("cancel", "Cancel"), ConfigWindow.ButtonStyle, GUILayout.Height(28f)))
+		if (GUILayout.Button(Loc.T("cancel"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
 		{
 			SelectOpen = false;
 		}

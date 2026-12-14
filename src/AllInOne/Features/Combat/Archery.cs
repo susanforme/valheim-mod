@@ -9,7 +9,7 @@ internal static class Patch_Projectile_Setup
 {
 	private static bool AppliesTo(Character owner)
 	{
-		if (!AllInOnePlugin.ArcheryTweaks.Value)
+		if (!Settings.Ready || !AllInOnePlugin.ArcheryTweaks.Value || BetterArchery.BetterArchery.ConfigArrowImprovementsEnabled.Value)
 		{
 			return false;
 		}

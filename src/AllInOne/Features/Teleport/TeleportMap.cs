@@ -46,7 +46,7 @@ internal static class TeleportMap
 	{
 		get
 		{
-			if (!ConfigWindow.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && !Menu.IsActive() && !InventoryGui.IsVisible())
+			if (!GameplayWindows.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && !Menu.IsActive() && !InventoryGui.IsVisible())
 			{
 				if (ZNet.instance != null)
 				{
@@ -122,12 +122,12 @@ internal static class TeleportMap
 		_label = null;
 		if (player.IsTeleporting())
 		{
-			_blocked = Loc.T("already_teleporting", "Already teleporting");
+			_blocked = Loc.T("already_teleporting");
 			return;
 		}
 		if (!IsExplored(point))
 		{
-			_blocked = Loc.T("not_explored", "You have not explored this area");
+			_blocked = Loc.T("not_explored");
 			return;
 		}
 		float num = Cooldowns.Remaining(SaveKeys.MapCooldown, AllInOnePlugin.TeleportMapCooldown.Value);
@@ -137,7 +137,7 @@ internal static class TeleportMap
 		}
 		else if (AllInOnePlugin.TeleportMapBlockInCombat.Value && Time.time - TeleportHome.LastDamagedTime < 5f)
 		{
-			_blocked = Loc.T("while_combat", "Not while in combat");
+			_blocked = Loc.T("while_combat");
 		}
 		else
 		{
@@ -170,7 +170,7 @@ internal static class TeleportMap
 		{
 			target.y = WorldGenerator.instance.GetHeight(target.x, target.z) + 2f;
 		}
-		if (player.TeleportTo(target, player.transform.rotation, distantTeleport: true))
+		if (TransportModule.Travel(player, target, player.transform.rotation, distantTeleport: true))
 		{
 			Cooldowns.MarkUsed(SaveKeys.MapCooldown);
 			if (Minimap.instance != null && Minimap.instance.m_mode == Minimap.MapMode.Large)
@@ -235,9 +235,9 @@ internal static class TeleportMap
 			_bg = Solid(new Color(0f, 0f, 0f, 0.75f));
 			_fill = Solid(new Color(0.45f, 0.78f, 1f, 0.95f));
 		}
-		if (_text == null || _text.font != ConfigWindow.LabelStyle.font)
+		if (_text == null || _text.font != GameplayWindows.LabelStyle.font)
 		{
-			_text = new GUIStyle(ConfigWindow.LabelStyle);
+			_text = new GUIStyle(GameplayWindows.LabelStyle);
 			_text.fontSize = 13;
 			_text.alignment = TextAnchor.MiddleLeft;
 			_text.normal.textColor = Color.white;
@@ -257,7 +257,7 @@ internal static class TeleportMap
 	{
 		if (_held && Enabled)
 		{
-			ConfigWindow.EnsureStylesPublic();
+			GameplayWindows.EnsureStyles();
 			EnsureStyles();
 			Vector2 vector = UiScale.Pointer();
 			float num = vector.x + 20f;

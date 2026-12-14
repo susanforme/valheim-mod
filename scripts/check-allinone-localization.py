@@ -1,0 +1,85 @@
+"""Check the embedded AllInOne catalogs and literal C# translation references."""
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "src" / "AllInOne"
+CATALOGS = ROOT / "Localization" / "Translations"
+
+
+def unique_strings(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate key: {key}")
+        if not key.strip() or not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Expected non-empty text: {key}")
+        result[key] = value
+    return result
+
+
+def read(language):
+    path = CATALOGS / f"{language}.json"
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_strings)
+
+
+def placeholders(text):
+    return set(re.findall(r"\{\d+[^}]*\}|\$\d+", text))
+
+
+def references(path, text):
+    # Skip concatenated keys here. Check common module wrappers below.
+    yield from re.findall(r'(?:Loc\.(?:T|Comment)|LocalizedDescription)\("([^"]+)"\s*[,)]', text)
+    yield from re.findall(r'const string Draft\w+ = "(TransportAdmin\.[^"]+)"', text)
+    for token in re.findall(r'\$((?:lu_|hooked_|vapok_mod_|mod_betterarchery_|tag_bes_|aio_|vnei_|aaa_|exsl_|allinone_reclaim_|pe[A-Z])\w+)\b', text):
+        yield "token." + token
+    if "BalrondExtraSkills" in path.parts:
+        for skill in re.findall(r': base\(\d+, "(\w+)",', text):
+            yield f"token.tag_skill_{skill}_bal"
+            yield f"token.tag_skill_{skill}_bal_description"
+            yield f"ImpactfulSkills.SkillRates.{skill}SkillGainRate.name"
+            yield f"ImpactfulSkills.SkillRates.{skill}SkillGainRate.help"
+    if "RecipePins" in path.parts:
+        for key in re.findall(r'GetText\("([^"]+)"\s*\)', text):
+            yield "pins." + key
+    if "DirtyHoe" in path.parts:
+        for key in re.findall(r'RampText.Get\("([^"]+)"\s*[,)]', text):
+            yield "token." + key
+    if "StackTools" in path.parts:
+        for key in re.findall(r'GetRelevantTranslation\([^,]+, "([^"]+)"\)', text):
+            yield "token.quickstackstore_" + key.lower()
+    if "Transport" in path.parts:
+        for key in re.findall(r'"\$(tc_\w+)"', text):
+            yield "transport." + key
+
+
+def main():
+    errors = []
+    expected = {CATALOGS / name for name in ("en.json", "zh.json")}
+    if set((ROOT / "Localization").rglob("*.json")) != expected:
+        errors.append("Expected only Localization/Translations/{en,zh}.json")
+    en, zh = read("en"), read("zh")
+    for key in sorted(en.keys() ^ zh.keys()):
+        errors.append(f"Missing {'zh' if key in en else 'en'}: {key}")
+    for key in sorted(en.keys() & zh.keys()):
+        if placeholders(en[key]) != placeholders(zh[key]):
+            errors.append(f"Placeholders differ: {key}")
+    for path in sorted(ROOT.rglob("*.cs")):
+        if {"obj", "bin"} & set(path.parts):
+            continue
+        text = path.read_text(encoding="utf-8-sig")
+        for key in sorted(set(references(path, text)) - en.keys()):
+            errors.append(f"{path.relative_to(ROOT)}: missing {key}")
+        for number, line in enumerate(text.splitlines(), 1):
+            if line.lstrip().startswith("//"):
+                continue
+            if re.search(r'"[^"\n]*[\u3400-\u9fff][^"\n]*"|\bLoc\.F\(', line):
+                errors.append(f"{path.relative_to(ROOT)}:{number}: use Loc.T")
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(f"AllInOne: {len(en)} keys per language, matching placeholders and literal references.")
+
+
+if __name__ == "__main__":
+    main()

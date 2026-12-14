@@ -1,140 +1,109 @@
-// Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
+// Adapted from OdinPlus QuickTeleport 2.0.9 (elg). See Modules.md.
 using System;
-using HarmonyLib;
-using UnityEngine;
+using AllInOne;
+using BepInEx.Bootstrap;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using QuickTeleport.Teleport;
 
-namespace AllInOne;
-
-internal static class FastTeleport
+namespace QuickTeleport
 {
-	internal const float VanillaWait = 8f;
-
-	private const float Settle = 1f;
-
-	private const float Near = 150f;
-
-	private static readonly AccessTools.FieldRef<Player, bool> _teleporting = AccessTools.FieldRefAccess<Player, bool>("m_teleporting");
-
-	private static readonly AccessTools.FieldRef<Player, bool> _distant = AccessTools.FieldRefAccess<Player, bool>("m_distantTeleport");
-
-	private static readonly AccessTools.FieldRef<Player, float> _timer = AccessTools.FieldRefAccess<Player, float>("m_teleportTimer");
-
-	private static readonly AccessTools.FieldRef<Player, Vector3> _target = AccessTools.FieldRefAccess<Player, Vector3>("m_teleportTargetPos");
-
-	private static readonly AccessTools.FieldRef<ZNet, float> _periodicSend = AccessTools.FieldRefAccess<ZNet, float>("m_periodicSendTimer");
-
-	private static float _lastNewNearTarget = -100f;
-
-	private static float _movedAt = -1f;
-
-	private static bool IsClient
+	internal static class QuickTeleportPlugin
 	{
-		get
+		private static ConfigEntry<bool>? _enableQuickTeleport;
+
+		private static ConfigEntry<bool>? _enableTeleportDiagnostics;
+
+		private static ConfigEntry<bool>? _enableFasterPortals;
+
+		private static ConfigEntry<float>? _portalFadeTime;
+
+		private static ConfigEntry<float>? _portalLoadSafetyDelay;
+
+		private static ConfigEntry<bool>? _enableFasterDungeons;
+
+		private static ConfigEntry<float>? _dungeonFadeTime;
+
+		private static ConfigEntry<float>? _dungeonLoadSafetyDelay;
+
+		private static ConfigEntry<ArrivalSafety>? _arrivalSafety;
+
+		private static ManualLogSource Log => AllInOnePlugin.Log;
+		internal static bool DiagnosticsEnabled => _enableTeleportDiagnostics?.Value ?? false;
+
+		internal static void Bind()
 		{
-			if (ZNet.instance != null)
+			const string general = "Transit - General";
+			const string portals = "Transit - Portals";
+			const string dungeons = "Transit - Dungeons";
+			string group = Loc.T("FastTeleport.QuickTeleport");
+			var seconds = new AcceptableValueRange<float>(0f, 2f);
+			_enableQuickTeleport = AllInOne.Settings.Module(general, "Enable Quick Teleport", true, group, Loc.T("FastTeleport.Enable_Quick_Teleport"), Loc.T("config.FastTeleport.Enable_Quick_Teleport.help"));
+			_enableTeleportDiagnostics = AllInOne.Settings.Module(general, "Enable Teleport Diagnostics", false, group, Loc.T("FastTeleport.Enable_Teleport_Diagnostics"), Loc.T("config.FastTeleport.Enable_Teleport_Diagnostics.help"), local: true);
+			_enableFasterPortals = AllInOne.Settings.Module(portals, "Enable Faster Portals", true, group, Loc.T("FastTeleport.Enable_Faster_Portals"), Loc.T("config.FastTeleport.Enable_Faster_Portals.help"));
+			_portalFadeTime = AllInOne.Settings.Module(portals, "Portal Fade Time", 0.2f, group, Loc.T("FastTeleport.Portal_Fade_Time"), Loc.T("config.FastTeleport.Portal_Fade_Time.help"), range: seconds);
+			_portalLoadSafetyDelay = AllInOne.Settings.Module(portals, "Portal Load Safety Delay", 0.5f, group, Loc.T("FastTeleport.Portal_Load_Safety_Delay"), Loc.T("config.FastTeleport.Portal_Load_Safety_Delay.help"), range: seconds);
+			_enableFasterDungeons = AllInOne.Settings.Module(dungeons, "Enable Faster Dungeons", true, group, Loc.T("FastTeleport.Enable_Faster_Dungeons"), Loc.T("config.FastTeleport.Enable_Faster_Dungeons.help"));
+			_dungeonFadeTime = AllInOne.Settings.Module(dungeons, "Dungeon Fade Time", 0.2f, group, Loc.T("FastTeleport.Dungeon_Fade_Time"), Loc.T("config.FastTeleport.Dungeon_Fade_Time.help"), range: seconds);
+			_dungeonLoadSafetyDelay = AllInOne.Settings.Module(dungeons, "Dungeon Load Safety Delay", 0f, group, Loc.T("FastTeleport.Dungeon_Load_Safety_Delay"), Loc.T("config.FastTeleport.Dungeon_Load_Safety_Delay.help"), range: seconds);
+			_arrivalSafety = AllInOne.Settings.Module("Transit - Safety", "Arrival Safety", ArrivalSafety.FullWorld, group, Loc.T("FastTeleport.Arrival_Safety"), Loc.T("config.FastTeleport.Arrival_Safety.help"));
+		}
+
+		internal static bool IsEnabled()
+		{
+			return AllInOne.Settings.Ready && _enableQuickTeleport?.Value == true;
+		}
+
+		internal static bool IsProfileEnabled(bool distantTeleport)
+		{
+			return TeleportEligibility.IsEnabled(IsEnabled(), (!distantTeleport) ? (_enableFasterDungeons?.Value ?? false) : (_enableFasterPortals?.Value ?? false));
+		}
+
+		internal static TeleportProfile GetProfile(bool distantTeleport)
+		{
+			if (!distantTeleport)
 			{
-				return !ZNet.instance.IsServer();
+				return new TeleportProfile(isPortal: false, _dungeonFadeTime?.Value ?? 0.2f, _dungeonLoadSafetyDelay?.Value ?? 0f, _arrivalSafety?.Value ?? ArrivalSafety.FullWorld);
 			}
-			return false;
+			return new TeleportProfile(isPortal: true, _portalFadeTime?.Value ?? 0.2f, _portalLoadSafetyDelay?.Value ?? 0.5f, _arrivalSafety?.Value ?? ArrivalSafety.FullWorld);
 		}
-	}
 
-	private static float Wait
-	{
-		get
+		internal static void LogCompletion(TeleportSession session)
 		{
-			if (AllInOnePlugin.TeleportLoadSeconds == null)
+			if (DiagnosticsEnabled)
 			{
-				return 8f;
-			}
-			return Mathf.Clamp(AllInOnePlugin.TeleportLoadSeconds.Value, 2f, 8f);
-		}
-	}
-
-	private static bool Active(Player p)
-	{
-		if (p != null && p == Player.m_localPlayer && _teleporting(p))
-		{
-			return _distant(p);
-		}
-		return false;
-	}
-
-	internal static void OnNewZdo(Vector3 pos)
-	{
-		if (Wait >= 7.99f)
-		{
-			return;
-		}
-		Player localPlayer = Player.m_localPlayer;
-		if (Active(localPlayer))
-		{
-			Vector3 vector = pos - _target(localPlayer);
-			vector.y = 0f;
-			if (vector.sqrMagnitude < 22500f)
-			{
-				_lastNewNearTarget = Time.time;
-			}
-		}
-	}
-
-	internal static void BeforeUpdate(Player p, float dt)
-	{
-		float wait = Wait;
-		if (wait >= 7.99f || !Active(p))
-		{
-			if (p == Player.m_localPlayer)
-			{
-				_movedAt = -1f;
-			}
-			return;
-		}
-		float num = _timer(p);
-		if (!(num + dt <= wait) && !(num >= 8f) && (!IsClient || (!(_movedAt < 0f) && !(Time.time - _movedAt < 1f) && !(Time.time - _lastNewNearTarget < 1f))) && !(ZNetScene.instance == null) && ZNetScene.instance.IsAreaReady(_target(p)))
-		{
-			_timer(p) = 8f;
-		}
-	}
-
-	internal static void AfterUpdate(Player p)
-	{
-		if (!(_movedAt >= 0f) && !(Wait >= 7.99f) && Active(p) && !(_timer(p) <= 2f))
-		{
-			_movedAt = Time.time;
-			_lastNewNearTarget = -100f;
-			if (IsClient)
-			{
-				ZNet.instance.SetReferencePosition(p.transform.position);
-				_periodicSend(ZNet.instance) = 2f;
+				TeleportPolicy policy = session.Policy;
+				string text = (policy.Profile.IsPortal ? "portal" : "dungeon");
+				string text2 = (policy.UsedVanillaFallback ? ", native-window fallback" : string.Empty);
+				string text3 = ((policy.FirstReadyAt < 0f) ? string.Empty : $", first-ready={policy.FirstReadyAt:0.000}s, stable-from={policy.StableSince:0.000}s, membership-changes={policy.DestinationMembershipChanges}, revision-changes={policy.DestinationRevisionChanges}, readiness-losses={policy.ReadinessLosses}");
+				Log.LogInfo($"QuickTeleport {text} completed after {policy.Elapsed:0.000}s; safety={policy.Profile.ArrivalSafety}, delay={policy.Profile.LoadSafetyDelay:0.000}s{text3}{text2}.");
 			}
 		}
-	}
-}
 
-[HarmonyPatch(typeof(Player), "UpdateTeleport")]
-internal static class Patch_Player_UpdateTeleport_Fast
-{
-	private static void Prefix(Player __instance, float dt)
-	{
-		FastTeleport.BeforeUpdate(__instance, dt);
-	}
+		internal static void LogExcludedTeleport(string reason)
+		{
+			if (DiagnosticsEnabled)
+			{
+				Log.LogInfo("QuickTeleport left a " + reason + " teleport to Valheim's normal timing.");
+			}
+		}
 
-	private static void Postfix(Player __instance)
-	{
-		FastTeleport.AfterUpdate(__instance);
-	}
-}
+		internal static void LogPatchError(string operation, Exception exception)
+		{
+			Log.LogError($"QuickTeleport {operation} failed; allowing Valheim's normal behavior. {exception}");
+		}
 
-[HarmonyPatch(typeof(ZDOMan), "CreateNewZDO", new Type[]
-{
-	typeof(ZDOID),
-	typeof(Vector3),
-	typeof(int)
-})]
-internal static class Patch_ZDOMan_CreateNewZDO_Fast
-{
-	private static void Postfix(Vector3 position)
-	{
-		FastTeleport.OnNewZdo(position);
+		internal static void CheckConflicts()
+		{
+			string[] array = new string[2] { "GemHunter1.FastTeleport", "muindor.QuickTeleport" };
+			foreach (string text in array)
+			{
+				if (Chainloader.PluginInfos.TryGetValue(text, out var value))
+				{
+					Log.LogError($"Incompatible mod detected: {value.Metadata.Name} ({value.Metadata.Version}), GUID: {text}.\n" + "This mod conflicts with QuickTeleport's teleport timing patches.\nTo avoid issues, uninstall the detected mod.");
+				}
+			}
+		}
+
 	}
 }

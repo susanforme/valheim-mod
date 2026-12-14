@@ -107,6 +107,7 @@ internal static class ChestHandoff
 				return false;
 			}
 			Asked.Remove(c);
+			if (MultiUser.ChestModule.Enabled) return false;
 			nView.ClaimOwnership();
 			ContainerScanner.Refresh(c);
 			return true;

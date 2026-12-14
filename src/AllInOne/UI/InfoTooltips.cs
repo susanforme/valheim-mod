@@ -80,7 +80,7 @@ internal static class Patch_Plant_GetHoverText_Time
 			if (!(zNetView == null) && zNetView.IsValid())
 			{
 				double num = (double)_growTime(__instance) - _sincePlanted(__instance);
-				__result = __result + "\n" + ((num <= 0.0) ? Loc.T("grows_soon", "Grows soon") : Loc.F("grows_in", "Grows in {0}", StationTimers.Format(num)));
+				__result = __result + "\n" + ((num <= 0.0) ? Loc.T("grows_soon") : Loc.T("grows_in", StationTimers.Format(num)));
 			}
 		}
 	}
@@ -139,11 +139,11 @@ internal static class Patch_CookingStation_HoverText_Time
 		}
 		if (num < double.MaxValue)
 		{
-			__result = __result + "\n" + Loc.F("time_done_in", "Done in {0}", StationTimers.Format(num));
+			__result = __result + "\n" + Loc.T("time_done_in", StationTimers.Format(num));
 		}
 		if (num2 < double.MaxValue)
 		{
-			__result = __result + "\n" + Loc.F("time_burns_in", "Burns in {0}", StationTimers.Format(num2));
+			__result = __result + "\n" + Loc.T("time_burns_in", StationTimers.Format(num2));
 		}
 	}
 }
@@ -209,11 +209,11 @@ internal static class Patch_Tameable_GetHoverText_Info
 		double num2 = ((num > 0) ? ((double)__instance.m_fedDuration - InfoTooltips.SecondsSince(num)) : (-1.0));
 		if (num2 > 0.0)
 		{
-			__result = __result + "\n" + Loc.F("tame_fed_for", "Full for {0}", StationTimers.Format(num2));
+			__result = __result + "\n" + Loc.T("tame_fed_for", StationTimers.Format(num2));
 		}
 		if (!flag && num2 > 0.0)
 		{
-			__result = __result + "\n" + Loc.F("tame_tamed_in", "Tamed in {0}", StationTimers.Format(_remaining(__instance)));
+			__result = __result + "\n" + Loc.T("tame_tamed_in", StationTimers.Format(_remaining(__instance)));
 		}
 		Growup component = __instance.GetComponent<Growup>();
 		BaseAI component2 = __instance.GetComponent<BaseAI>();
@@ -222,7 +222,7 @@ internal static class Patch_Tameable_GetHoverText_Info
 			double num3 = (double)component.m_growTime - component2.GetTimeSinceSpawned().TotalSeconds;
 			if (num3 > 0.0)
 			{
-				__result = __result + "\n" + Loc.F("tame_grows_up_in", "Grows up in {0}", StationTimers.Format(num3));
+				__result = __result + "\n" + Loc.T("tame_grows_up_in", StationTimers.Format(num3));
 			}
 		}
 	}
@@ -250,7 +250,7 @@ internal static class Patch_EggGrow_GetHoverText_Time
 			double num2 = (double)(num + __instance.m_growTime) - InfoTooltips.Now();
 			if (!(num2 <= 0.0))
 			{
-				__result = __result + "\n" + Loc.F("egg_hatches_in", "Hatches in {0}", StationTimers.Format(num2));
+				__result = __result + "\n" + Loc.T("egg_hatches_in", StationTimers.Format(num2));
 			}
 		}
 	}

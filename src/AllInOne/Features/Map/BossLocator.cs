@@ -66,7 +66,7 @@ internal static class BossLocator
 		}
 		if (ZoneSystem.instance == null || Game.instance == null || Minimap.instance == null)
 		{
-			Message(localPlayer, Loc.T("map_ready_yet", "Map is not ready yet"));
+			Message(localPlayer, Loc.T("map_ready_yet"));
 			return 0;
 		}
 		if (_locationsRef == null)
@@ -75,13 +75,13 @@ internal static class BossLocator
 		}
 		if (_locationsRef == null)
 		{
-			Message(localPlayer, Loc.T("could_read_location_list", "Could not read the location list"));
+			Message(localPlayer, Loc.T("could_read_location_list"));
 			return 0;
 		}
 		List<ZoneSystem.ZoneLocation> list = _locationsRef(ZoneSystem.instance);
 		if (list == null || list.Count == 0)
 		{
-			Message(localPlayer, Loc.T("location_list_empty", "Location list is empty"));
+			Message(localPlayer, Loc.T("location_list_empty"));
 			return 0;
 		}
 		Vector3 position = localPlayer.transform.position;
@@ -110,7 +110,7 @@ internal static class BossLocator
 				AllInOnePlugin.Log.LogInfo("Boss altar: " + text + " -> " + text3);
 			}
 		}
-		Message(localPlayer, (num > 0) ? Loc.F("searching_locations", "Searching {0} locations...", num) : Loc.T("no_map_locations_found", "No map locations found"));
+		Message(localPlayer, (num > 0) ? Loc.T("searching_locations", num) : Loc.T("no_map_locations_found"));
 		return num;
 	}
 
@@ -136,13 +136,13 @@ internal static class BossLocator
 		}
 		if (ZoneSystem.instance == null || Game.instance == null || Minimap.instance == null)
 		{
-			Message(localPlayer, Loc.T("map_ready_yet", "Map is not ready yet"));
+			Message(localPlayer, Loc.T("map_ready_yet"));
 			return 0;
 		}
 		List<ZoneSystem.ZoneLocation> locations = ZoneSystem.instance.m_locations;
 		if (locations == null || locations.Count == 0)
 		{
-			Message(localPlayer, Loc.T("location_list_empty", "Location list is empty"));
+			Message(localPlayer, Loc.T("location_list_empty"));
 			return 0;
 		}
 		Vector3 position = localPlayer.transform.position;
@@ -159,11 +159,11 @@ internal static class BossLocator
 		}
 		if (list.Count == 0)
 		{
-			Message(localPlayer, Loc.T("no_map_locations_found", "No map locations found"));
+			Message(localPlayer, Loc.T("no_map_locations_found"));
 			return 0;
 		}
 		int num = ((ZoneSystem.instance.m_locationInstances.Count > 0) ? PinLocally(list, position, rangeSq) : AskServer(list, position, value));
-		Message(localPlayer, (num > 0) ? Loc.F("places_pinned", "{0} places pinned", num) : Loc.T("no_map_locations_found", "No map locations found"));
+		Message(localPlayer, (num > 0) ? Loc.T("places_pinned", num) : Loc.T("no_map_locations_found"));
 		return num;
 	}
 

@@ -18,14 +18,6 @@ internal static class GuiKey
 		return false;
 	}
 
-	internal static void MarkHeld(KeyCode key)
-	{
-		if (key != KeyCode.None)
-		{
-			_held.Add(key);
-		}
-	}
-
 	internal static bool Pressed(KeyboardShortcut sc)
 	{
 		Event current = Event.current;

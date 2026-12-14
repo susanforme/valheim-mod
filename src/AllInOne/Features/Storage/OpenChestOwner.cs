@@ -48,6 +48,11 @@ internal static class OpenChestOwner
 				_held = container;
 			}
 		}
+		else if (MultiUser.ChestModule.Enabled && MultiUser.ChestModule.Shareable(container))
+		{
+			// A shared window stays open while another player owns the container.
+			_held = null;
+		}
 		else
 		{
 			if ((object)_held != container)

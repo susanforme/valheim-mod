@@ -34,6 +34,7 @@ internal static class PortalMapPolicy
 
 	internal static float SourceRange(float activationRange)
 	{
+		if (Vehicles.VehicleModule.IsEnabled) activationRange = Vehicles.VehicleModule.PortalTargetDetectionRadius.Value;
 		if (!Finite(activationRange))
 		{
 			return 3f;

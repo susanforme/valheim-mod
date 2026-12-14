@@ -25,7 +25,7 @@ internal static class Fishing
 		{
 			if (AllInOnePlugin.FishingInstant != null)
 			{
-				return AllInOnePlugin.FishingInstant.Value;
+				return Settings.Ready && AllInOnePlugin.FishingInstant.Value && Hooked.HookedPlugin.minigameEnabled.Value == Hooked.HookedPlugin.Toggle.Off;
 			}
 			return false;
 		}

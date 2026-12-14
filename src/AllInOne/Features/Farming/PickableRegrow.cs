@@ -13,7 +13,7 @@ internal static class PickableRegrow
 	{
 		get
 		{
-			if (AllInOnePlugin.PickableRegrowPercent == null)
+			if (!Settings.Ready || AllInOnePlugin.PickableRegrowPercent == null)
 			{
 				return 1f;
 			}
@@ -57,14 +57,14 @@ internal static class PickableRegrow
 		double num2 = (double)(p.m_respawnTimeMinutes * Scale) - totalMinutes;
 		if (num2 <= 0.0)
 		{
-			return Loc.T("regrows_soon", "Grows back soon");
+			return Loc.T("regrows_soon");
 		}
 		int num3 = Mathf.CeilToInt((float)num2);
 		if (num3 < 60)
 		{
-			return Loc.F("regrows_in_min", "Grows back in {0} min", num3);
+			return Loc.T("regrows_in_min", num3);
 		}
-		return Loc.F("regrows_in_hm", "Grows back in {0} h {1} min", num3 / 60, num3 % 60);
+		return Loc.T("regrows_in_hm", num3 / 60, num3 % 60);
 	}
 }
 

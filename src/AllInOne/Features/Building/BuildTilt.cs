@@ -118,7 +118,7 @@ internal static class BuildTilt
 	internal static void HandleInput()
 	{
 		Player localPlayer = Player.m_localPlayer;
-		if (Enabled && !(localPlayer == null) && localPlayer.InPlaceMode() && !ConfigWindow.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.TiltResetKey.Value.IsDown() && (_x != 0f || _z != 0f))
+		if (Enabled && !(localPlayer == null) && localPlayer.InPlaceMode() && !GameplayWindows.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.TiltResetKey.Value.IsDown() && (_x != 0f || _z != 0f))
 		{
 			_x = 0f;
 			_z = 0f;
@@ -138,7 +138,7 @@ internal static class BuildTilt
 
 	private static void Show(Player player)
 	{
-		player.Message(MessageHud.MessageType.Center, Loc.F("tilt_now", "Tilt: forward {0}°, side {1}°", _x, _z));
+		player.Message(MessageHud.MessageType.Center, Loc.T("tilt_now", _x, _z));
 	}
 }
 

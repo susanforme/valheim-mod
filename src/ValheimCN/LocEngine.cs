@@ -1802,11 +1802,6 @@ internal static class LocEngine
 			return text;
 		}
 		RefreshActiveStateIfStale();
-		if (text[0] is '$' or '[' && PlanBuildHoverText.TryTranslateTitle(text) is string planTitle)
-		{
-			_lastHitSource = "attributed";
-			return planTitle;
-		}
 		if (text[0] == '$' && PrefabDisplayText.TryTranslate(text) is string prefabTokenText)
 		{
 			_lastHitSource = "attributed";
@@ -2825,10 +2820,6 @@ internal static class LocEngine
 		if (string.IsNullOrEmpty(result))
 		{
 			return result;
-		}
-		if (result[0] is '$' or '[' && PlanBuildHoverText.TryTranslateTitle(result) is string planTitle)
-		{
-			return planTitle;
 		}
 		bool flag = DebugMatch(rawInput) || DebugMatch(result);
 		if (flag && DebugLogged.Add("lin|" + rawInput))

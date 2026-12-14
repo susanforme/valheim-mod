@@ -324,7 +324,7 @@ internal static class PortalMap
 		}
 		else if (_waiting && Time.unscaledTime - _sentAt > 8f)
 		{
-			_player.Message(MessageHud.MessageType.Center, Loc.T("portal_map_server", "Portal map unavailable. Install the same mod version on the server and try again."));
+			_player.Message(MessageHud.MessageType.Center, Loc.T("portal_map_server"));
 			Cancel(closeMap: true);
 		}
 		else if (!_waiting && Time.unscaledTime - _sentAt >= 0.35f)
@@ -350,7 +350,7 @@ internal static class PortalMap
 		}
 		if (!valid)
 		{
-			_player.Message(MessageHud.MessageType.Center, Loc.T("portal_map_invalid", "Portal unavailable or world rules prevent travel. Step away and try again."));
+			_player.Message(MessageHud.MessageType.Center, Loc.T("portal_map_invalid"));
 			Cancel(closeMap: true);
 			return;
 		}
@@ -430,7 +430,11 @@ internal static class PortalMap
 			return;
 		}
 		Vector3 pos = entry.Position + rotation * Vector3.forward * teleportWorld.m_exitDistance + Vector3.up;
-		if (!_player.TeleportTo(pos, rotation, distantTeleport: true))
+		Vehicles.VehicleAuthority.SetSource(_source);
+		bool started;
+		try { started = _player.TeleportTo(pos, rotation, distantTeleport: true); }
+		finally { Vehicles.VehicleAuthority.SetSource(null); }
+		if (!started)
 		{
 			_desired = ZDOID.None;
 			_player.Message(MessageHud.MessageType.Center, "$msg_blocked");
@@ -534,13 +538,13 @@ internal static class PortalMap
 	{
 		if (Active && !(_map == null) && _map.m_mode == Minimap.MapMode.Large)
 		{
-			GUIStyle style = new GUIStyle(ConfigWindow.LabelStyle)
+			GUIStyle style = new GUIStyle(GameplayWindows.LabelStyle)
 			{
 				alignment = TextAnchor.MiddleCenter,
 				richText = false
 			};
 			GUI.Box(new Rect(UiScale.Width / 2f - 290f, 55f, 580f, 66f), GUIContent.none);
-			GUI.Label(new Rect(UiScale.Width / 2f - 280f, 59f, 560f, 55f), Loc.T("portal_map_select", "Select destination: click a portal pin. Close the map to cancel.") + "\n" + (_waiting ? "…" : Pins.Count.ToString()), style);
+			GUI.Label(new Rect(UiScale.Width / 2f - 280f, 59f, 560f, 55f), Loc.T("portal_map_select") + "\n" + (_waiting ? "…" : Pins.Count.ToString()), style);
 		}
 	}
 }

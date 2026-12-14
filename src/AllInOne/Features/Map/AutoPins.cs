@@ -108,15 +108,7 @@ internal static class AutoPins
 
 	private static readonly HashSet<string> Skip = new HashSet<string> { "Wood", "Stone", "Flint" };
 
-	private static readonly List<Kind> Listed = new List<Kind>();
-
 	private static bool _listedAll;
-
-	private static List<KeyValuePair<string, bool>> _choices;
-
-	private static int _choicesCount = -1;
-
-	private static string _choicesLang;
 
 	private static readonly HashSet<string> Off = new HashSet<string>();
 
@@ -271,11 +263,11 @@ internal static class AutoPins
 			OreNames.Clear();
 			PickNames.Clear();
 			LegacyOreNames.Clear();
-			Listed.Clear();
+
 			Created.Clear();
 			_listedAll = false;
-			_choices = null;
-			_choicesCount = -1;
+
+
 			_player = null;
 			_next = 0f;
 			_quietUntil = 0f;
@@ -327,36 +319,8 @@ internal static class AutoPins
 		}
 		value = Classify(prefab);
 		Kinds[hash] = value;
-		if (value != null && (value.Ore ? OreNames : PickNames).Add(value.Name))
-		{
-			Listed.Add(value);
-		}
+		if (value != null) (value.Ore ? OreNames : PickNames).Add(value.Name);
 		return value;
-	}
-
-	internal static List<KeyValuePair<string, bool>> Choices()
-	{
-		EnsureScene();
-		if (ZNetScene.instance == null)
-		{
-			return null;
-		}
-		ListAll();
-		string text = ((Localization.instance != null) ? Localization.instance.GetSelectedLanguage() : "");
-		if (_choices != null && _choicesCount == Listed.Count && _choicesLang == text)
-		{
-			return _choices;
-		}
-		List<KeyValuePair<string, bool>> list = new List<KeyValuePair<string, bool>>();
-		foreach (Kind item in Listed)
-		{
-			list.Add(new KeyValuePair<string, bool>(item.Name, item.Ore));
-		}
-		list.Sort((KeyValuePair<string, bool> a, KeyValuePair<string, bool> b) => (a.Value != b.Value) ? ((!a.Value) ? 1 : (-1)) : string.Compare(Shown(a.Key), Shown(b.Key), StringComparison.CurrentCultureIgnoreCase));
-		_choices = list;
-		_choicesCount = Listed.Count;
-		_choicesLang = text;
-		return list;
 	}
 
 	private static void ListAll()
@@ -373,35 +337,6 @@ internal static class AutoPins
 			}
 		}
 		_listedAll = ZNetScene.instance.m_prefabs.Count > 0;
-	}
-
-	internal static string Shown(string name)
-	{
-		if (Localization.instance == null)
-		{
-			return name;
-		}
-		return Localization.instance.Localize(name);
-	}
-
-	internal static bool IsOn(string name)
-	{
-		RefreshOff();
-		return !Off.Contains(name);
-	}
-
-	internal static void SetOn(string name, bool on)
-	{
-		if (AllInOnePlugin.AutoPinSkip != null)
-		{
-			RefreshOff();
-			if (!(on ? (!Off.Remove(name)) : (!Off.Add(name))))
-			{
-				List<string> list = new List<string>(Off);
-				list.Sort(StringComparer.Ordinal);
-				AllInOnePlugin.AutoPinSkip.Value = string.Join(",", list.ToArray());
-			}
-		}
 	}
 
 	private static void RefreshOff()

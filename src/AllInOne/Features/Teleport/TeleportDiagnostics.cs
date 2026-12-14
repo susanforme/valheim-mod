@@ -51,12 +51,10 @@ internal static class TeleportDiagnostics
 
 	private static string Describe(Vector3 target, float timer)
 	{
-		StringBuilder stringBuilder = new StringBuilder("Teleport still loading after ").Append(Mathf.RoundToInt(timer)).Append(" s. version ").Append("41")
+		StringBuilder stringBuilder = new StringBuilder("Teleport still loading after ").Append(Mathf.RoundToInt(timer)).Append(" s. version ").Append(AllInOnePlugin.PluginVersion)
 			.Append(", role ")
 			.Append((ZNet.instance == null) ? "unknown" : (ZNet.instance.IsServer() ? "host or single player" : "client"))
-			.Append(", loading screen setting ")
-			.Append((AllInOnePlugin.TeleportLoadSeconds != null) ? AllInOnePlugin.TeleportLoadSeconds.Value.ToString("0.#") : "?")
-			.Append(" s, target ")
+			.Append(", target ")
 			.Append(target.ToString("F0"));
 		if (ZoneSystem.instance == null || ZNetScene.instance == null || ZDOMan.instance == null)
 		{

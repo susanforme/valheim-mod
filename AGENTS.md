@@ -34,5 +34,14 @@
 
 ## 仓库内参考
 
-- [整合包清单](profiles/valheim.json) 中的 `Azumatt-AzuAreaRepair` 和 `blacks7ar-LazyVikings` 可参考 `ConfigSync.AddConfigEntry`、`SynchronizedConfig` 和 `AddLockingConfigEntry` 的用法。LazyVikings 的生产自动化还可参考网络对象有效性与所有权检查。
+- [AllInOne 配置注册](src/AllInOne/Core/Settings.cs) 集中处理 `ConfigSync.AddConfigEntry`、`SynchronizedConfig` 和联机锁定。[按设备自动化](src/AllInOne/Features/Production/StationAutomation.cs) 包含设备与容器的网络对象有效性和所有权检查。原独立插件及版本见[迁移表](src/AllInOne/Modules.md)。
 - [LetMeTameYou 配置说明](docs/LetMeTameYou/README.md) 展示了本地调试项、服务器同步项和服务端维护的 YAML 玩法清单如何区分。
+
+## 翻译
+
+- 翻译前查阅游戏 Wiki、[术语表](src/ValheimCN/GLOSSARY.md) 和已有中英文词库。同一概念沿用已有译名，避免同义词混用。移植 MOD 只保留中文和英文。
+- AllInOne 的界面、按钮、提示、配置名称与说明、枚举显示名、命令帮助及面向玩家的错误信息统一维护在 [zh.json](src/AllInOne/Localization/Translations/zh.json) 和 [en.json](src/AllInOne/Localization/Translations/en.json)。两份文件使用相同的稳定键，新增键按模块和用途命名。禁止在 C#、模块资源或整合包预设中硬编码文案、内置英文回退或另设词库。
+- 统一调用 [Loc.T](src/AllInOne/Localization/Loc.cs)，例如 `Loc.T("portal.Target")`、`Loc.T("blueprint.farthest", distance, limit)`。整句翻译，保留格式符、富文本标签和游戏占位符。枚举用 `[AllInOne.LocalizedDescription("…")]`。交给游戏解析的自定义 `$xxx` 在 JSON 中使用 `token.xxx`，由公共入口统一注册。原版词条直接复用原版 token。
+- 语言跟随每位玩家的 Valheim 设置。简繁中文共用 `zh`，其他语言回退到 `en`。服务端不要求界面或本地玩家。网络收发稳定标识和参数，客户端负责翻译。配置节、存储键、预制件 ID、协议、存档和玩法规则不能依赖译文。
+- 整合已有 MOD 时，把仍在使用的翻译从 ValheimCN 迁入上述两份 JSON，清理原专属词库、语言文件和补丁入口，保留其他 MOD 共用的逻辑。禁止让 AllInOne 依赖 ValheimCN 才能显示中文。
+- 修改后运行 `python3 scripts/check-allinone-localization.py`，检查键、占位符和代码引用，按上文构建并实测。额外检查动态拼接的键、中英文切换、未支持语言回退，以及不同语言客户端连接同一服务器时的显示和规则一致性。

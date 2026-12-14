@@ -97,6 +97,30 @@ internal static class Patch_Skills_OnDeath
 	}
 }
 
+// The DeathSkillsReset world modifier calls Skills.Clear instead of Skills.OnDeath.
+// Keep character resets and other calls to Clear outside the death path untouched.
+[HarmonyPatch(typeof(Player), nameof(Player.OnDeath))]
+internal static class DeathSkillReset
+{
+	[System.ThreadStatic] private static Skills protectedSkills;
+
+	private static void Prefix(Player __instance, out Skills __state)
+	{
+		__state = protectedSkills;
+		protectedSkills = AllInOnePlugin.KeepSkills.Value ? __instance.GetSkills() : null;
+	}
+
+	private static void Finalizer(Skills __state) => protectedSkills = __state;
+
+	internal static bool CanClear(Skills skills) => !ReferenceEquals(skills, protectedSkills);
+}
+
+[HarmonyPatch(typeof(Skills), nameof(Skills.Clear))]
+internal static class Patch_Skills_ClearOnDeath
+{
+	private static bool Prefix(Skills __instance) => DeathSkillReset.CanClear(__instance);
+}
+
 [HarmonyPatch(typeof(Player), "OnDeath")]
 internal static class Patch_Player_OnDeath_Food
 {

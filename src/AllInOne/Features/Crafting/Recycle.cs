@@ -59,35 +59,35 @@ internal static class Recycle
 		Plan plan = new Plan();
 		if (item == null || item.m_shared == null)
 		{
-			plan.Error = Loc.T("no_item", "No item");
+			plan.Error = Loc.T("no_item");
 			return plan;
 		}
-		if (item.m_equipped)
+		if (item.m_equipped || Reclaim.Reclaimer.ProtectedSlot(item))
 		{
-			plan.Error = Loc.T("equipped", "Equipped");
+			plan.Error = Loc.T("equipped");
 			return plan;
 		}
 		if (ObjectDB.instance == null)
 		{
-			plan.Error = Loc.T("ready", "Not ready");
+			plan.Error = Loc.T("ready");
 			return plan;
 		}
 		Recipe recipe = FindRecipe(item);
 		if (recipe == null || recipe.m_resources == null || recipe.m_resources.Length == 0)
 		{
-			plan.Error = Loc.T("craftable", "Not craftable");
+			plan.Error = Loc.T("craftable");
 			return plan;
 		}
 		if (recipe.m_requireOnlyOneIngredient)
 		{
-			plan.Error = Loc.T("cannot_be_broken_down", "Cannot be broken down");
+			plan.Error = Loc.T("cannot_be_broken_down");
 			return plan;
 		}
 		int num = Mathf.Max(1, recipe.m_amount);
 		int num2 = item.m_stack / num;
 		if (num2 < 1)
 		{
-			plan.Error = Loc.F("needs_n_at_a_time", "Needs {0} at a time", num);
+			plan.Error = Loc.T("needs_n_at_a_time", num);
 			return plan;
 		}
 		if (!all)
@@ -121,7 +121,7 @@ internal static class Recycle
 		}
 		if (list.Count == 0)
 		{
-			plan.Error = Loc.T("nothing_recover", "Nothing to recover");
+			plan.Error = Loc.T("nothing_recover");
 			return plan;
 		}
 		plan.Ok = true;
@@ -205,7 +205,7 @@ internal static class Recycle
 			Clear();
 			return;
 		}
-		if (ConfigWindow.AnyOpen)
+		if (GameplayWindows.AnyOpen)
 		{
 			Clear();
 			return;
@@ -314,7 +314,7 @@ internal static class Recycle
 		}
 		if (!HasSpace(inventory, item, plan))
 		{
-			player.Message(MessageHud.MessageType.Center, Loc.T("enough_room", "Not enough room"));
+			player.Message(MessageHud.MessageType.Center, Loc.T("enough_room"));
 			return;
 		}
 		string name = item.m_shared.m_name;
@@ -334,7 +334,7 @@ internal static class Recycle
 			}
 			stringBuilder.Append(refund.Token).Append(" x").Append(refund.Amount);
 		}
-		player.Message(MessageHud.MessageType.Center, Localization.instance.Localize(Loc.T("broke_down", "Broke down ") + name + " > " + stringBuilder));
+		player.Message(MessageHud.MessageType.Center, Localization.instance.Localize(Loc.T("broke_down") + name + " > " + stringBuilder));
 		AllInOnePlugin.Log.LogInfo("Recycled: " + name + " x" + plan.Consume);
 	}
 
@@ -447,7 +447,7 @@ internal static class Recycle
 			{
 				float num2 = Mathf.Max(0.1f, AllInOnePlugin.RecycleHoldSeconds.Value);
 				float num3 = Mathf.Clamp01((Time.time - _startTime) / num2);
-				string text = Localization.instance.Localize(Loc.T("breaking_down", "Breaking down ") + _target.m_shared.m_name) + (_all ? (" x" + _target.m_stack) : "");
+				string text = Localization.instance.Localize(Loc.T("breaking_down") + _target.m_shared.m_name) + (_all ? (" x" + _target.m_stack) : "");
 				float num4 = Mathf.Max(130f, _label.CalcSize(new GUIContent(text)).x + 8f);
 				GUI.DrawTexture(new Rect(num - 4f, y - 26f, num4 + 8f, 44f), _barBg);
 				GUI.Label(new Rect(num, y - 24f, num4, 20f), text, _label);
@@ -469,7 +469,7 @@ internal static class Recycle
 			return;
 		}
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.Append("\n\n<color=#FFC85A>").Append(Loc.T("break_down", "Break down")).Append(" [")
+		stringBuilder.Append("\n\n<color=#FFC85A>").Append(Loc.T("break_down")).Append(" [")
 			.Append(AllInOnePlugin.RecycleKey.Value.MainKey.ToString())
 			.Append("]</color>: ");
 		for (int i = 0; i < plan.Refunds.Count; i++)

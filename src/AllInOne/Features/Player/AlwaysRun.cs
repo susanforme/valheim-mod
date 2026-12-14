@@ -20,14 +20,15 @@ internal static class AlwaysRun
 
 	internal static void HandleInput()
 	{
+		if (Settings.Remote) return;
 		if (AllInOnePlugin.AlwaysRunKey != null)
 		{
 			Player localPlayer = Player.m_localPlayer;
-			if (!(localPlayer == null) && !ConfigWindow.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.AlwaysRunKey.Value.IsDown())
+			if (!(localPlayer == null) && !GameplayWindows.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.AlwaysRunKey.Value.IsDown())
 			{
 				bool flag = !AllInOnePlugin.AlwaysRunEnabled.Value;
 				AllInOnePlugin.AlwaysRunEnabled.Value = flag;
-				localPlayer.Message(MessageHud.MessageType.Center, flag ? Loc.T("always_run_on", "Always run ON") : Loc.T("always_run_off", "Always run OFF"));
+				localPlayer.Message(MessageHud.MessageType.Center, flag ? Loc.T("always_run_on") : Loc.T("always_run_off"));
 			}
 		}
 	}

@@ -2,6 +2,46 @@ namespace AllInOne;
 
 internal static class NetworkProtocol
 {
+	internal const string Breeding = "AllInOne.Skills.Breeding";
+	internal const string Taming = "AllInOne.Skills.Taming";
+	internal const string HandFeed = "AllInOne.Skills.HandFeed";
+	internal const string FeedReply = "AllInOne.Skills.FeedReply";
+	internal const string StarLevel = "AllInOne.Skills.StarLevel";
+	internal const string Honey = "AllInOne.Skills.Honey";
+	internal const string ShipChange = "AllInOne.Ship.Change";
+	internal const string ShipMapRequest = "AllInOne.Ship.MapRequest";
+	internal const string ShipMapResponse = "AllInOne.Ship.MapResponse";
+	internal const string ShipMapSubmit = "AllInOne.Ship.MapSubmit";
+	internal const string MoveFurniture = "AllInOne.Building.MoveFurniture";
+	internal const string PantryFeed = "AllInOne.Pantry.Feed";
+	internal const string SignRequest = "AllInOne.Signs.Request";
+	internal const string SignReply = "AllInOne.Signs.Reply";
+	internal const string TerrainIntent = "AllInOne.Terrain.Intent";
+	internal const string TerrainPermit = "AllInOne.Terrain.Permit";
+	internal const string TerrainApply = "AllInOne.Terrain.Apply";
+	internal const string TameList = "AllInOne.Tame.List";
+	internal const string TameRequest = "AllInOne.Tame.Request";
+	internal const string TameReply = "AllInOne.Tame.Reply";
+	internal const string VehicleName = "AllInOne.Compass.VehicleName";
+	internal const string StackSort = "AllInOne.Stack.Sort";
+	internal const string ReclaimAdmin = "AllInOne.Reclaim.Admin";
+	internal const string TransportAdmin = "AllInOne.Transport.Admin";
+	internal const string DraftDenied = "TransportAdmin.Only_server_administrators_can_submit_settings";
+	internal const string DraftOutdated = "TransportAdmin.Server_rules_changed_Export_again";
+	internal const string DraftAccepted = "TransportAdmin.Server_accepted_settings";
+	internal const string CartAdmin = "AllInOne.Carts.Admin";
+	internal const string BoatAdmin = "AllInOne.Boats.Admin";
+	internal const string VehicleTransfer = "AllInOne.Vehicles.Transfer";
+	internal const string TransportRequest = "AllInOne.Transport.Request";
+	internal const string TransportReply = "AllInOne.Transport.Reply";
+	internal const string FloraRemove = "AllInOne.Flora.Remove";
+	internal const string FloraHarvest = "AllInOne.Flora.Harvest";
+	internal const string FloraResources = "AllInOne.Flora.Resources";
+	internal const string HarvestConfirmed = "AllInOne.Planting.HarvestConfirmed";
+	internal const string BatchGrantRequest = "AllInOne.Crafting.Request";
+	internal const string BatchGrantReply = "AllInOne.Crafting.Reply";
+	internal const string PortalListRequest = "AllInOne.PortalList.Request";
+	internal const string PortalListReply = "AllInOne.PortalList.Reply";
 	internal const string MapShare = "AllInOne.MapShare";
 	internal const string PortalRequest = "AllInOne.PortalMap.Request";
 	internal const string PortalReply = "AllInOne.PortalMap.Reply";
@@ -18,4 +58,38 @@ internal static class NetworkProtocol
 
 	internal static bool TryReadHeader(ZPackage packet) =>
 		packet != null && packet.Size() - packet.GetPos() >= sizeof(int) && packet.ReadInt() == Header;
+
+	// DirtyHoe
+	internal const string HoeIntent = "AllInOne.DirtyHoe.Intent";
+	internal const string HoeReply = "AllInOne.DirtyHoe.Reply";
+	internal const string HoePondProtected = "MDH_PondProtected";
+	internal const int HoeRadiusMagic = 1213154628;
+
+	// MorePrefabs
+	internal const string PrefabIntent = "AllInOne.Prefab.Intent";
+	internal const string PrefabPermit = "AllInOne.Prefab.Permit";
+	internal const string PrefabRemoval = "AllInOne.Prefab.Removal";
+	internal const string PrefabOwner = "AllInOne.Prefab.Owner";
+
+	// Planning
+	internal const string PlanRequest = "AllInOne.Planning.Request";
+	internal const string PlanReply = "AllInOne.Planning.Reply";
+	internal const string PlanProof = "AllInOne.Planning.Proof";
+	internal const string PlanList = "AllInOne.Planning.List";
+	internal const string PlanUpload = "AllInOne.Planning.Upload";
+	internal const string PlanRemove = "AllInOne.Planning.Remove";
+
+	// Encyclopedia
+	internal const string EncyclopediaBlacklist = "AllInOne.Encyclopedia.Blacklist";
+	internal const string EncyclopediaRequest = "AllInOne.Encyclopedia.Request";
+	internal const string EncyclopediaReply = "AllInOne.Encyclopedia.Reply";
+
+	// LittleUI
+	internal const string LittleItemLink = "AllInOne.LittleUI.ItemLink";
+	internal const string LittleAction = "AllInOne.LittleUI.Action";
+	internal const string LittleReply = "AllInOne.LittleUI.Reply";
+	internal const string LittleRename = "AllInOne.LittleUI.Rename";
+
+	// MultiUser
+	internal const string ChestTransfer = "AllInOne.Chest.Transfer";
 }

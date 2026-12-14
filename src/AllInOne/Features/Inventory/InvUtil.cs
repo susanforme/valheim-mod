@@ -38,6 +38,7 @@ internal static class InvUtil
 	internal static int VanillaRows(Player p, Inventory inv)
 	{
 		int height = inv.GetHeight();
+		if (p != null && p == Player.m_localPlayer && global::ExtraSlots.API.IsReady()) return global::ExtraSlots.Slots.NativeInventoryHeight;
 		if (p != null && p.TryGetUniqueKeyValue("invrows", out var value) && int.TryParse(value, out var result) && result > 0 && result <= height)
 		{
 			return result;
@@ -57,6 +58,7 @@ internal static class InvUtil
 		{
 			return height;
 		}
+		if (global::ExtraSlots.API.IsReady()) return Math.Min(height, global::ExtraSlots.API.GetInventoryHeightPlayer());
 		if (!_eaqsLooked)
 		{
 			_eaqsLooked = true;

@@ -17,14 +17,15 @@ internal static class AutoEat
 
 	internal static void HandleInput()
 	{
+		if (Settings.Remote) return;
 		if (AllInOnePlugin.AutoEatKey != null && AllInOnePlugin.AutoEat != null)
 		{
 			Player localPlayer = Player.m_localPlayer;
-			if (!(localPlayer == null) && !ConfigWindow.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.AutoEatKey.Value.IsDown())
+			if (!(localPlayer == null) && !GameplayWindows.AnyOpen && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.AutoEatKey.Value.IsDown())
 			{
 				bool flag = !AllInOnePlugin.AutoEat.Value;
 				AllInOnePlugin.AutoEat.Value = flag;
-				localPlayer.Message(MessageHud.MessageType.Center, flag ? Loc.T("auto_eat_on", "Auto eat ON") : Loc.T("auto_eat_off", "Auto eat OFF"));
+				localPlayer.Message(MessageHud.MessageType.Center, flag ? Loc.T("auto_eat_on") : Loc.T("auto_eat_off"));
 			}
 		}
 	}

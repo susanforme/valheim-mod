@@ -118,7 +118,7 @@ internal static class SlotLock
 
 	internal static void HandleInput()
 	{
-		if (!Enabled || AllInOnePlugin.SlotLockKey == null || !InventoryGui.IsVisible() || ConfigWindow.AnyOpen)
+		if (!Enabled || AllInOnePlugin.SlotLockKey == null || !InventoryGui.IsVisible() || GameplayWindows.AnyOpen)
 		{
 			return;
 		}
@@ -138,7 +138,7 @@ internal static class SlotLock
 				Locked.Add(vector2i.Value);
 			}
 			Save();
-			localPlayer.Message(MessageHud.MessageType.Center, flag ? Loc.T("slot_locked", "Slot locked") : Loc.T("slot_unlocked", "Slot unlocked"));
+			localPlayer.Message(MessageHud.MessageType.Center, flag ? Loc.T("slot_locked") : Loc.T("slot_unlocked"));
 		}
 	}
 

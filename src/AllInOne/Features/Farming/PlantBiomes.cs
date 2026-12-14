@@ -12,7 +12,7 @@ internal static class Patch_Plant_UpdateHealth_AnyBiome
 	private static void Prefix(Plant __instance, ref Heightmap.Biome __state)
 	{
 		__state = __instance.m_biome;
-		if (AllInOnePlugin.CropsAnyBiome != null && AllInOnePlugin.CropsAnyBiome.Value)
+		if (Settings.Ready && AllInOnePlugin.CropsAnyBiome != null && AllInOnePlugin.CropsAnyBiome.Value)
 		{
 			__instance.m_biome = Heightmap.Biome.All;
 		}
@@ -32,7 +32,7 @@ internal static class Patch_Player_SetupPlacementGhost_AnyBiome
 	[HarmonyPriority(800)]
 	private static void Postfix(Player __instance)
 	{
-		if (AllInOnePlugin.CropsAnyBiome == null || !AllInOnePlugin.CropsAnyBiome.Value)
+		if (!Settings.Ready || AllInOnePlugin.CropsAnyBiome == null || !AllInOnePlugin.CropsAnyBiome.Value)
 		{
 			return;
 		}

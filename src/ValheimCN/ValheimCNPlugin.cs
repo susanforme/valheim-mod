@@ -9,14 +9,13 @@ namespace ValheimCN;
 
 [BepInPlugin(ValheimCNPlugin.GUID, ValheimCNPlugin.NAME, ValheimCNPlugin.VERSION)]
 [BepInDependency("Marsarah.MarsarahUI", BepInDependency.DependencyFlags.SoftDependency)]
-[BepInDependency(AaaCraftingSearchPatch.PluginGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public class ValheimCNPlugin : BaseUnityPlugin
 {
 	public const string GUID = "Anonymous.ValheimCN";
 
 	public const string NAME = "ValheimCN - 英灵汉化";
 
-	public const string VERSION = "1.3.33";
+	public const string VERSION = "1.3.35";
 
 	internal static ValheimCNPlugin Instance;
 
@@ -162,15 +161,11 @@ public class ValheimCNPlugin : BaseUnityPlugin
 		{
 			LocEngine.Tick();
 			ConfigManagerPatches.TryLateInstall();
-			SnapPointConfigText.TryLateInstall();
-			VneiDisplayPatch.TryLateInstall();
 			ImmersiveTraderQuestText.TryLateInstall();
 			ImmersiveTraderGameplayText.TryLateInstall();
 			CompendiumPatch.TryLateInstall();
 			CllcLocalization.TryLateInstall();
-			PlanBuildHoverText.TryLateInstall();
 			ShipyardGameplayText.TryLateInstall();
-			ModDisplayText.TryLateInstall();
 			SeasonsDiagnosticsText.TryLateInstall();
 			GeneratedDropConfigText.TryLateInstall();
 			JotunnLocalizationTakeover.Tick();

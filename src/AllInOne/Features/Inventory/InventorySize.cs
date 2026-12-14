@@ -189,7 +189,7 @@ internal static class InventorySize
 		{
 			_lastWarn = Time.time;
 			_warnCount++;
-			player.Message(MessageHud.MessageType.Center, Loc.F("row_still_has_items", "Row {0} still has items. Empty it to use {1} rows.", occupiedRow, rows));
+			player.Message(MessageHud.MessageType.Center, Loc.T("row_still_has_items", occupiedRow, rows));
 		}
 	}
 

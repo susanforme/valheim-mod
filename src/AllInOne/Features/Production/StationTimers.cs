@@ -33,18 +33,18 @@ internal static class StationTimers
 	{
 		if (left <= 1)
 		{
-			return Loc.F("time_done_in", "Done in {0}", Format(next));
+			return Loc.T("time_done_in", Format(next));
 		}
-		return Loc.F("time_next_all", "Next in {0}, all in {1}", Format(next), Format(all));
+		return Loc.T("time_next_all", Format(next), Format(all));
 	}
 
 	internal static string HoneyLine(double next, double full, int missing)
 	{
 		if (missing <= 1)
 		{
-			return Loc.F("time_full_in", "Full in {0}", Format(next));
+			return Loc.T("time_full_in", Format(next));
 		}
-		return Loc.F("time_next_full", "Next in {0}, full in {1}", Format(next), Format(full));
+		return Loc.T("time_next_full", Format(next), Format(full));
 	}
 }
 

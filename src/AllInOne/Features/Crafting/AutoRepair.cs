@@ -61,7 +61,7 @@ internal static class AutoRepair
 		if (num != 0)
 		{
 			craftingStation.m_repairItemDoneEffects.Create(craftingStation.transform.position, Quaternion.identity);
-			localPlayer.Message(MessageHud.MessageType.Center, Loc.F("auto_repaired", "{0} items repaired", num));
+			localPlayer.Message(MessageHud.MessageType.Center, Loc.T("auto_repaired", num));
 		}
 	}
 }

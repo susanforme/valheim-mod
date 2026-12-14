@@ -1,265 +1,140 @@
-// Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
+// Adapted from OdinPlus TeleportCreatures 0.4.0. See Modules.md.
 using System;
-using System.Collections.Generic;
-using HarmonyLib;
+using BepInEx.Bootstrap;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using TeleportCreatures;
 using UnityEngine;
 
 namespace AllInOne;
 
-internal static class PetTeleport
+internal static class TransportModule
 {
-	private static readonly List<ZDOID> Pending = new List<ZDOID>();
+	private static ConfigEntry<bool> enabled, diagnostics, skipped, profile;
+	private static ConfigEntry<string> allyDisplay, enemyDisplay;
+	private static ConfigEntry<KeyboardShortcut> previous, next;
+	private static ConfigEntry<AllySelectionMode> mode;
+	private static TransportDocument<CreatureConfig> rules;
+	private static TransportDocument<PlayerCreaturePreferences> choices;
+	private static ZNet session;
+	private static bool active;
 
-	private static ZDOID _ridden = ZDOID.None;
+	private static TransportAdmin<CreatureConfig> admin;
+	internal static ManualLogSource Log => AllInOnePlugin.Log;
+	internal static bool DiagnosticsEnabled => diagnostics.Value;
+	internal static bool LogSkippedAnimals => skipped.Value;
+	internal static bool TransportProfilingEnabled => DiagnosticsEnabled && profile.Value;
+	internal static AllyTransportMessageMode AllyTransportMessageMode => AllyTransportDisplayPolicy.ParseMessageMode(allyDisplay.Value);
+	internal static AllyTransportMessageMode EnemyTransportMessageMode => AllyTransportDisplayPolicy.ParseMessageMode(enemyDisplay.Value);
+	internal static KeyboardShortcut PreviousAlliesModeHotkey => previous.Value;
+	internal static KeyboardShortcut NextAlliesModeHotkey => next.Value;
+	internal static bool IsPreviousAlliesModeHotkeyConfigured => previous.Value.MainKey != KeyCode.None;
+	internal static bool IsNextAlliesModeHotkeyConfigured => next.Value.MainKey != KeyCode.None;
+	internal static bool BasementsInstalled { get; private set; }
+	internal static bool IsEnabled => active && Settings.Ready && enabled.Value && rules.Valid;
+	internal static bool DirectTravelAllowed => AllInOnePlugin.TeleportMapEnabled.Value ||
+		AllInOnePlugin.TeleportHomeEnabled.Value || AllInOnePlugin.TeleportPlayerEnabled.Value;
+	internal static EffectiveCreaturePolicy ServerLimits { get; private set; }
+	internal static EffectiveCreaturePolicy Policy { get; private set; }
 
-	private static bool _wasTeleporting;
-
-	internal static bool Enabled
+	internal static void Bind()
 	{
-		get
-		{
-			if (AllInOnePlugin.TeleportPets != null)
-			{
-				return AllInOnePlugin.TeleportPets.Value;
-			}
-			return false;
-		}
+		string section = "Transport - General", group = Loc.T("PetTeleport.TeleportCreatures");
+		var positions = new AcceptableValueList<string>("No messages", "Top left", "Top center", "Center");
+		enabled = Settings.Module(section, "Enable Mod", true, group, Loc.T("PetTeleport.Enable_Mod"), Loc.T("config.PetTeleport.Enable_Mod.help"));
+		allyDisplay = Settings.Module(section, "Portal Message Mode", "Top left", group, Loc.T("PetTeleport.Portal_Message_Mode"), Loc.T("config.PetTeleport.Portal_Message_Mode.help"), true, positions);
+		enemyDisplay = Settings.Module(section, "Transport Message Mode", "Center", group, Loc.T("PetTeleport.Transport_Message_Mode"), Loc.T("config.PetTeleport.Transport_Message_Mode.help"), true, positions);
+		previous = Settings.Module(section, "Previous Allies Mode Hotkey", new KeyboardShortcut(KeyCode.LeftArrow, KeyCode.LeftShift), group, Loc.T("PetTeleport.Previous_Allies_Mode_Hotkey"), Loc.T("config.PetTeleport.Previous_Allies_Mode_Hotkey.help"), true);
+		next = Settings.Module(section, "Next Allies Mode Hotkey", new KeyboardShortcut(KeyCode.RightArrow, KeyCode.LeftShift), group, Loc.T("PetTeleport.Next_Allies_Mode_Hotkey"), Loc.T("config.PetTeleport.Next_Allies_Mode_Hotkey.help"), true);
+		diagnostics = Settings.Module(section, "Enable Creature Teleport Diagnostics", false, group, Loc.T("PetTeleport.Enable_Creature_Teleport_Diagnostics"), Loc.T("config.PetTeleport.Enable_Creature_Teleport_Diagnostics.help"), true);
+		skipped = Settings.Module(section, "Log Skipped Animals", false, group, Loc.T("PetTeleport.Log_Skipped_Animals"), Loc.T("config.PetTeleport.Log_Skipped_Animals.help"), true);
+		profile = Settings.Module(section, "Profile Creature Transport", false, group, Loc.T("PetTeleport.Profile_Creature_Transport"), Loc.T("config.PetTeleport.Profile_Creature_Transport.help"), true);
+
+		rules = new TransportDocument<CreatureConfig>("server", Templates.Server,
+			CreatureConfigYaml.DeserializeAndMigrate, CreatureConfigValidator.Validate, false);
+		choices = new TransportDocument<PlayerCreaturePreferences>("player", Templates.Player,
+			TransportSettings.ParsePlayer, PlayerCreaturePreferencesValidator.Validate, true);
+		TransportSettings.Register(rules, choices, out mode);
+		admin = new TransportAdmin<CreatureConfig>(rules, enabled, NetworkProtocol.TransportAdmin, "transport", section, group);
+		Policy = EffectiveCreaturePolicy.Create(rules.Current, choices.Current);
+		ServerLimits = EffectiveCreaturePolicy.Create(rules.Current, PlayerCreaturePreferences.CreateDefault());
 	}
 
-	internal static void Poll()
+	internal static void Tick()
 	{
-		Player localPlayer = Player.m_localPlayer;
-		if (localPlayer == null)
+		if (!ReferenceEquals(session, ZNet.instance))
 		{
-			_wasTeleporting = false;
-			Pending.Clear();
-			_ridden = ZDOID.None;
+			session = ZNet.instance;
+			admin.Reset();
+			Reset();
+			rules.Refresh();
+		}
+		if (!Settings.Ready)
+		{
+			admin.Reset();
+			if (active) Reset();
 			return;
 		}
-		bool flag = localPlayer.IsTeleporting();
-		if (_wasTeleporting && !flag)
+		admin.Tick();
+		bool changed = rules.Update();
+		if (!Settings.Dedicated) changed |= choices.Update();
+		if (changed)
 		{
-			Arrive(localPlayer);
+			Policy = EffectiveCreaturePolicy.Create(rules.Current, choices.Current);
+			ServerLimits = EffectiveCreaturePolicy.Create(rules.Current, PlayerCreaturePreferences.CreateDefault());
+			TransportAuthority.Reset();
+			if (!Settings.Dedicated) AllyTransport.CancelPendingTransports();
 		}
-		_wasTeleporting = flag;
+		if (!enabled.Value || !rules.Valid)
+		{
+			if (active) Reset();
+			return;
+		}
+		if (!active)
+		{
+			BasementsInstalled = Chainloader.PluginInfos.ContainsKey("com.rolopogo.Basement") ||
+				Chainloader.PluginInfos.ContainsKey("OdinPlus.OdinsUndercroft");
+			active = true;
+		}
+		TransportAuthority.Tick();
 	}
 
-	internal static void Depart(Player player)
+	// Give AllInOne's non-portal journeys the same policy checks as normal portals.
+	internal static bool Travel(Player player, Vector3 position, Quaternion rotation, bool distantTeleport)
 	{
-		Pending.Clear();
-		_ridden = ZDOID.None;
-		if ((object)player != Player.m_localPlayer)
-		{
-			return;
-		}
-		Character character = RiddenCreature(player);
-		if (player.IsAttached())
-		{
-			player.AttachStop();
-		}
-		if (!Enabled)
-		{
-			return;
-		}
-		float value = AllInOnePlugin.TeleportPetRange.Value;
-		float num = value * value;
-		Vector3 position = player.transform.position;
-		if (character != null && !character.IsDead())
-		{
-			ZDOID zDOID = character.GetZDOID();
-			if (zDOID != ZDOID.None)
-			{
-				Pending.Add(zDOID);
-				_ridden = zDOID;
-			}
-		}
-		List<Character> allCharacters = Character.GetAllCharacters();
-		for (int i = 0; i < allCharacters.Count; i++)
-		{
-			Character character2 = allCharacters[i];
-			if (character2 == null || character2 == player || (object)character2 == character || character2.IsDead() || !character2.IsTamed() || (character2.transform.position - position).sqrMagnitude > num || !IsFollowing(character2, player))
-			{
-				continue;
-			}
-			ZDOID zDOID2 = character2.GetZDOID();
-			if (!(zDOID2 == ZDOID.None))
-			{
-				Pending.Add(zDOID2);
-				if (Pending.Count >= 20)
-				{
-					break;
-				}
-			}
-		}
-		if (Pending.Count > 0)
-		{
-			AllInOnePlugin.Log.LogInfo("Pets to bring: " + Pending.Count);
-		}
+		if (!IsEnabled || player != Player.m_localPlayer)
+			return player.TeleportTo(position, rotation, distantTeleport);
+		PortalTransitionState.BeginTravel(player);
+		try { return player.TeleportTo(position, rotation, distantTeleport); }
+		finally { PortalTransitionState.Clear(); }
 	}
 
-	private static void Arrive(Player player)
+	private static void Reset()
 	{
-		ZDOID ridden = _ridden;
-		_ridden = ZDOID.None;
-		if (Pending.Count == 0)
-		{
-			return;
-		}
-		if (!Enabled)
-		{
-			Pending.Clear();
-			return;
-		}
-		if (player.IsDead())
-		{
-			Pending.Clear();
-			return;
-		}
-		Vector3 position = player.transform.position;
-		int num = 0;
-		for (int i = 0; i < Pending.Count; i++)
-		{
-			Vector3 vector;
-			if (Pending[i] == ridden)
-			{
-				Vector3 forward = player.transform.forward;
-				forward.y = 0f;
-				if (forward.sqrMagnitude < 0.01f)
-				{
-					forward = Vector3.forward;
-				}
-				vector = forward.normalized * 3f + Vector3.up;
-			}
-			else
-			{
-				float f = 360f / (float)Mathf.Max(1, Pending.Count) * (float)i * ((float)Math.PI / 180f);
-				vector = new Vector3(Mathf.Cos(f), 0.5f, Mathf.Sin(f)) * 2f;
-			}
-			if (Move(Pending[i], position + vector))
-			{
-				num++;
-			}
-		}
-		Pending.Clear();
-		if (num > 0)
-		{
-			player.Message(MessageHud.MessageType.TopLeft, Loc.F("pets_followed", "{0} tamed animals came with you", num));
-			AllInOnePlugin.Log.LogInfo("Pets brought: " + num);
-		}
+		active = false;
+		TransportAuthority.Reset();
+		if (Settings.Dedicated) return;
+		AllyTransport.CancelPendingTransports();
+		PortalAllyDisplay.Dispose();
+		PortalEnemyDisplay.Dispose();
+		AllyModeSwitchDisplay.Dispose();
 	}
 
-	private static bool Move(ZDOID id, Vector3 destination)
+	internal static void Shutdown() => Reset();
+
+	internal static void CycleAllyMode(int direction)
 	{
-		if (ZNetScene.instance == null || ZDOMan.instance == null)
-		{
-			return false;
-		}
-		GameObject gameObject = ZNetScene.instance.FindInstance(id);
-		if (gameObject != null)
-		{
-			ZNetView component = gameObject.GetComponent<ZNetView>();
-			if (component == null || !component.IsValid())
-			{
-				return false;
-			}
-			if (!component.IsOwner())
-			{
-				component.ClaimOwnership();
-			}
-			gameObject.transform.position = destination;
-			Rigidbody component2 = gameObject.GetComponent<Rigidbody>();
-			if (component2 != null)
-			{
-				component2.linearVelocity = Vector3.zero;
-			}
-			return true;
-		}
-		ZDO zDO = ZDOMan.instance.GetZDO(id);
-		if (zDO == null || !zDO.IsValid())
-		{
-			return false;
-		}
-		zDO.SetOwner(ZDOMan.GetSessionID());
-		zDO.SetPosition(destination);
-		return true;
+		mode.Value = direction > 0 ? AllyModeCycle.Next(mode.Value) : AllyModeCycle.Previous(mode.Value);
+		AllyModeSwitchDisplay.Show(mode.Value, direction);
 	}
 
-	internal static Character RiddenCreature(Player player)
+	internal static void LogDiagnostic(string message)
 	{
-		if (player == null || !player.IsAttached())
-		{
-			return null;
-		}
-		IDoodadController doodadController = player.GetDoodadController();
-		if (doodadController == null)
-		{
-			return null;
-		}
-		Component controlledComponent = doodadController.GetControlledComponent();
-		if (controlledComponent == null)
-		{
-			return null;
-		}
-		return controlledComponent.GetComponentInParent<Character>();
+		if (DiagnosticsEnabled) Log.LogInfo("TeleportCreatures: " + message);
 	}
 
-	private static bool IsFollowing(Character pet, Player player)
+	internal static void LogSkipped(string message)
 	{
-		MonsterAI component = pet.GetComponent<MonsterAI>();
-		if (component != null && (object)component.GetFollowTarget() == player.gameObject)
-		{
-			return true;
-		}
-		ZNetView component2 = pet.GetComponent<ZNetView>();
-		if (component2 == null || !component2.IsValid())
-		{
-			return false;
-		}
-		string text = component2.GetZDO().GetString(ZDOVars.s_follow);
-		if (string.IsNullOrEmpty(text))
-		{
-			return false;
-		}
-		return text == player.GetPlayerName();
-	}
-}
-
-[HarmonyPatch(typeof(TeleportWorldTrigger), "OnTriggerEnter")]
-internal static class Patch_TeleportWorldTrigger_Mount
-{
-	private static readonly AccessTools.FieldRef<TeleportWorldTrigger, TeleportWorld> _portal = AccessTools.FieldRefAccess<TeleportWorldTrigger, TeleportWorld>("m_teleportWorld");
-
-	private static void Postfix(TeleportWorldTrigger __instance, Collider colliderIn)
-	{
-		if (!PetTeleport.Enabled || colliderIn == null)
-		{
-			return;
-		}
-		Player localPlayer = Player.m_localPlayer;
-		if (localPlayer == null || localPlayer.IsDead() || localPlayer.IsTeleporting())
-		{
-			return;
-		}
-		Character character = PetTeleport.RiddenCreature(localPlayer);
-		if (!(character == null) && (object)colliderIn.GetComponentInParent<Character>() == character)
-		{
-			TeleportWorld teleportWorld = _portal(__instance);
-			if (!(teleportWorld == null))
-			{
-				teleportWorld.Teleport(localPlayer);
-			}
-		}
-	}
-}
-
-[HarmonyPatch(typeof(Player), "TeleportTo")]
-internal static class Patch_Player_TeleportTo_Pets
-{
-	private static void Postfix(Player __instance, bool __result)
-	{
-		if (__result)
-		{
-			PetTeleport.Depart(__instance);
-		}
+		if (DiagnosticsEnabled && LogSkippedAnimals) Log.LogInfo("TeleportCreatures: skipped animal: " + message);
 	}
 }

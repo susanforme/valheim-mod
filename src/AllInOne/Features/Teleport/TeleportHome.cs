@@ -28,7 +28,7 @@ internal static class TeleportHome
 		{
 			UpdateChannel(localPlayer);
 		}
-		else if (!ConfigWindow.IsOpen && !BuildCamera.IsActive && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.TeleportHomeKey.Value.IsDown())
+		else if (!ConfigActions.ManagerOpen && !BuildCamera.IsActive && (!(Chat.instance != null) || !Chat.instance.HasFocus()) && !Console.IsVisible() && !TextInput.IsVisible() && AllInOnePlugin.TeleportHomeKey.Value.IsDown())
 		{
 			TryStart(localPlayer);
 		}
@@ -46,12 +46,12 @@ internal static class TeleportHome
 			}
 			if (AllInOnePlugin.TeleportBlockInCombat.Value && Time.time - LastDamagedTime < 5f)
 			{
-				player.Message(MessageHud.MessageType.Center, Loc.T("while_combat", "Not while in combat"));
+				player.Message(MessageHud.MessageType.Center, Loc.T("while_combat"));
 				return;
 			}
 			if (!TryGetHome(out var point))
 			{
-				player.Message(MessageHud.MessageType.Center, Loc.T("sleep_bed_first", "Sleep in a bed first"));
+				player.Message(MessageHud.MessageType.Center, Loc.T("sleep_bed_first"));
 				return;
 			}
 			if (AllInOnePlugin.TeleportChannelSeconds.Value <= 0f)
@@ -61,7 +61,7 @@ internal static class TeleportHome
 			}
 			_channelStarted = Time.time;
 			_channelOrigin = player.transform.position;
-			player.Message(MessageHud.MessageType.Center, Loc.T("teleporting_home", "Teleporting home..."));
+			player.Message(MessageHud.MessageType.Center, Loc.T("teleporting_home"));
 		}
 	}
 
@@ -72,19 +72,19 @@ internal static class TeleportHome
 		if ((player.transform.position - _channelOrigin).sqrMagnitude > 4f)
 		{
 			_channelStarted = -1f;
-			player.Message(MessageHud.MessageType.Center, Loc.T("teleport_cancelled_2", "Teleport cancelled"));
+			player.Message(MessageHud.MessageType.Center, Loc.T("teleport_cancelled_2"));
 			return;
 		}
 		if (AllInOnePlugin.TeleportBlockInCombat.Value && LastDamagedTime > _channelStarted)
 		{
 			_channelStarted = -1f;
-			player.Message(MessageHud.MessageType.Center, Loc.T("teleport_cancelled", "Teleport cancelled"));
+			player.Message(MessageHud.MessageType.Center, Loc.T("teleport_cancelled"));
 			return;
 		}
 		if (num < value)
 		{
 			int num2 = Mathf.CeilToInt(value - num);
-			player.Message(MessageHud.MessageType.Center, Loc.F("teleporting_home_countdown", "Teleporting home... {0}", num2));
+			player.Message(MessageHud.MessageType.Center, Loc.T("teleporting_home_countdown", num2));
 			return;
 		}
 		_channelStarted = -1f;
@@ -113,7 +113,7 @@ internal static class TeleportHome
 
 	private static void Execute(Player player, Vector3 target)
 	{
-		if (!player.TeleportTo(target, player.transform.rotation, distantTeleport: true))
+		if (!TransportModule.Travel(player, target, player.transform.rotation, distantTeleport: true))
 		{
 			player.Message(MessageHud.MessageType.Center, "$msg_blocked");
 		}

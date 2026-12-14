@@ -1,29 +1,14 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using BepInEx.Configuration;
-using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne;
 
 internal static class Movement
 {
-	private const float GroundCheckEvery = 0.25f;
-
-	private static readonly AccessTools.FieldRef<Character, Collider> _ground = AccessTools.FieldRefAccess<Character, Collider>("m_lastGroundCollider");
-
-	private static float _nextGroundCheck;
-
-	private static bool _onPath;
-
 	private static Player _swimPlayer;
 
 	private static float _baseSwimSpeed;
-
-	private static float _baseDrainMin;
-
-	private static float _baseDrainMax;
-
-	private static bool _swimApplied;
 
 	private static Player _regenPlayer;
 
@@ -52,51 +37,6 @@ internal static class Movement
 	private static float _baseJumpStamina;
 
 	private static bool _landApplied;
-
-	internal static float PathFactor(Player p)
-	{
-		if (AllInOnePlugin.PathSpeedPercent == null)
-		{
-			return 1f;
-		}
-		float num = Mathf.Clamp(AllInOnePlugin.PathSpeedPercent.Value, 100f, 200f);
-		if (num <= 100.01f || p == null || p != Player.m_localPlayer)
-		{
-			return 1f;
-		}
-		if (Time.time >= _nextGroundCheck)
-		{
-			_nextGroundCheck = Time.time + 0.25f;
-			_onPath = p.IsOnGround() && OnPath(p);
-		}
-		if (!_onPath)
-		{
-			return 1f;
-		}
-		return num / 100f;
-	}
-
-	private static bool OnPath(Player p)
-	{
-		Collider collider = _ground(p);
-		if (collider != null && collider.GetComponentInParent<Piece>() != null)
-		{
-			return true;
-		}
-		Heightmap heightmap = ((collider != null) ? collider.GetComponent<Heightmap>() : null);
-		if (heightmap == null)
-		{
-			heightmap = Heightmap.FindHeightmap(p.transform.position);
-		}
-		if (heightmap == null)
-		{
-			return false;
-		}
-		Color paintMask = heightmap.GetPaintMask(p.transform.position);
-		bool num = paintMask.r > 0.5f && paintMask.g < 0.5f && paintMask.b < 0.5f;
-		bool flag = paintMask.b > 0.5f && paintMask.r < 0.5f && paintMask.g < 0.5f;
-		return num || flag;
-	}
 
 	internal static void ApplyRegen()
 	{
@@ -214,50 +154,13 @@ internal static class Movement
 		}
 		float num = Mathf.Clamp(AllInOnePlugin.SwimSpeedPercent.Value, 100f, 300f) / 100f;
 		float num2 = Mathf.Clamp(AllInOnePlugin.SwimStaminaPercent.Value, 0f, 100f) / 100f;
-		bool num3 = Mathf.Abs(num - 1f) < 0.001f && Mathf.Abs(num2 - 1f) < 0.001f;
 		if (localPlayer != _swimPlayer)
 		{
 			_swimPlayer = localPlayer;
-			_swimApplied = false;
-		}
-		if (num3)
-		{
-			if (_swimApplied)
-			{
-				localPlayer.m_swimSpeed = _baseSwimSpeed;
-				localPlayer.m_swimStaminaDrainMinSkill = _baseDrainMin;
-				localPlayer.m_swimStaminaDrainMaxSkill = _baseDrainMax;
-				_swimApplied = false;
-			}
-			return;
-		}
-		if (!_swimApplied)
-		{
 			_baseSwimSpeed = localPlayer.m_swimSpeed;
-			_baseDrainMin = localPlayer.m_swimStaminaDrainMinSkill;
-			_baseDrainMax = localPlayer.m_swimStaminaDrainMaxSkill;
-			_swimApplied = true;
 		}
 		localPlayer.m_swimSpeed = _baseSwimSpeed * num;
-		localPlayer.m_swimStaminaDrainMinSkill = _baseDrainMin * num2;
-		localPlayer.m_swimStaminaDrainMaxSkill = _baseDrainMax * num2;
-	}
-}
-
-[HarmonyPatch(typeof(Player), "GetJogSpeedFactor")]
-internal static class Patch_Player_GetJogSpeedFactor_Path
-{
-	private static void Postfix(Player __instance, ref float __result)
-	{
-		__result *= Movement.PathFactor(__instance);
-	}
-}
-
-[HarmonyPatch(typeof(Player), "GetRunSpeedFactor")]
-internal static class Patch_Player_GetRunSpeedFactor_Path
-{
-	private static void Postfix(Player __instance, ref float __result)
-	{
-		__result *= Movement.PathFactor(__instance);
+		localPlayer.m_swimStaminaDrainMinSkill = Diving.DiveSettings._swimStaminaDrainMinSkill.Value * num2;
+		localPlayer.m_swimStaminaDrainMaxSkill = Diving.DiveSettings._swimStaminaDrainMaxSkill.Value * num2;
 	}
 }

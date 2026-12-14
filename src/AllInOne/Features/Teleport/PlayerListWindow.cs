@@ -39,7 +39,7 @@ internal static class PlayerListWindow
 
 	private static bool CanToggle()
 	{
-		if (!ConfigWindow.IsOpen && !BuildCamera.IsActive && Player.m_localPlayer != null && !Player.m_localPlayer.IsDead() && AllInOnePlugin.TeleportPlayerEnabled.Value && (Chat.instance == null || !Chat.instance.HasFocus()) && !Console.IsVisible())
+		if (!ConfigActions.ManagerOpen && !BuildCamera.IsActive && Player.m_localPlayer != null && !Player.m_localPlayer.IsDead() && AllInOnePlugin.TeleportPlayerEnabled.Value && (Chat.instance == null || !Chat.instance.HasFocus()) && !Console.IsVisible())
 		{
 			return !TextInput.IsVisible();
 		}
@@ -59,8 +59,8 @@ internal static class PlayerListWindow
 		}
 		if (IsOpen)
 		{
-			ConfigWindow.EnsureStylesPublic();
-			_rect = GUILayout.Window(22101, _rect, DrawContents, Loc.T("teleport_player_2", "Teleport to player"), ConfigWindow.WindowStyle);
+			GameplayWindows.EnsureStyles();
+			_rect = GUILayout.Window(22101, _rect, DrawContents, Loc.T("teleport_player_2"), GameplayWindows.WindowStyle);
 			if (_rect.Contains(Event.current.mousePosition))
 			{
 				Input.ResetInputAxes();
@@ -74,7 +74,7 @@ internal static class PlayerListWindow
 		List<ZNet.PlayerInfo> others = GetOthers();
 		if (others.Count == 0)
 		{
-			GUILayout.Label(Loc.T("no_other_players_online", "  No other players online."), ConfigWindow.LabelStyle);
+			GUILayout.Label(Loc.T("no_other_players_online"), GameplayWindows.LabelStyle);
 		}
 		float num = Cooldowns.Remaining(SaveKeys.PlayerCooldown, AllInOnePlugin.TeleportPlayerCooldown.Value);
 		bool flag = num > 0f;
@@ -82,25 +82,25 @@ internal static class PlayerListWindow
 		{
 			ZNet.PlayerInfo info = others[i];
 			GUILayout.BeginHorizontal();
-			GUILayout.Label("  " + info.m_name, ConfigWindow.LabelStyle, GUILayout.Width(200f));
+			GUILayout.Label("  " + info.m_name, GameplayWindows.LabelStyle, GUILayout.Width(200f));
 			if (!info.m_publicPosition)
 			{
-				GUILayout.Label(Loc.T("position_hidden", "position hidden"), ConfigWindow.DescStyle);
+				GUILayout.Label(Loc.T("position_hidden"), GameplayWindows.DescStyle);
 			}
 			else if (flag)
 			{
-				GUILayout.Label(StationTimers.Format(num), ConfigWindow.DescStyle);
+				GUILayout.Label(StationTimers.Format(num), GameplayWindows.DescStyle);
 			}
-			else if (GUILayout.Button(Loc.T("go", "Go"), ConfigWindow.ButtonStyle, GUILayout.Width(90f)))
+			else if (GUILayout.Button(Loc.T("go"), GameplayWindows.ButtonStyle, GUILayout.Width(90f)))
 			{
 				TeleportTo(info);
 			}
 			GUILayout.EndHorizontal();
 		}
 		GUILayout.Space(8f);
-		GUILayout.Label(Loc.T("players_who_turned_off_map_position", "  Players who turned off map position sharing cannot be reached."), ConfigWindow.DescStyle);
+		GUILayout.Label(Loc.T("players_who_turned_off_map_position"), GameplayWindows.DescStyle);
 		GUILayout.Space(6f);
-		if (GUILayout.Button(Loc.T("close_2", "Close"), ConfigWindow.ButtonStyle, GUILayout.Height(24f)))
+		if (GUILayout.Button(Loc.T("close_2"), GameplayWindows.ButtonStyle, GUILayout.Height(24f)))
 		{
 			IsOpen = false;
 		}
@@ -138,14 +138,14 @@ internal static class PlayerListWindow
 		Player localPlayer = Player.m_localPlayer;
 		if (!(localPlayer == null) && !localPlayer.IsTeleporting())
 		{
-			if (!localPlayer.TeleportTo(info.m_position, localPlayer.transform.rotation, distantTeleport: true))
+			if (!TransportModule.Travel(localPlayer, info.m_position, localPlayer.transform.rotation, distantTeleport: true))
 			{
 				localPlayer.Message(MessageHud.MessageType.Center, "$msg_blocked");
 				return;
 			}
 			Cooldowns.MarkUsed(SaveKeys.PlayerCooldown);
 			IsOpen = false;
-			localPlayer.Message(MessageHud.MessageType.Center, Loc.F("teleporting_to", "Teleporting to {0}", info.m_name));
+			localPlayer.Message(MessageHud.MessageType.Center, Loc.T("teleporting_to", info.m_name));
 		}
 	}
 }

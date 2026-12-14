@@ -1,0 +1,369 @@
+// Adapted from shudnal My Little UI 1.2.35. See Modules.md.
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using BepInEx;
+using HarmonyLib;
+using UnityEngine;
+
+namespace MyLittleUI;
+
+internal class ChestItem
+{
+	public int m_stack;
+
+	public int m_value;
+
+	public string m_name;
+
+	public float m_weight;
+
+	public ItemDrop.ItemData.ItemType m_itemType;
+
+	public ChestItem(ItemDrop.ItemData itemData)
+	{
+		m_name = itemData.m_shared.m_name;
+		m_itemType = itemData.m_shared.m_itemType;
+	}
+}
+
+internal static class ChestHoverText
+{
+	[HarmonyPatch(typeof(Container), "OnContainerChanged")]
+	private static class Container_OnContainerChanged_HoverCacheReset
+	{
+		private static void Postfix(Container __instance)
+		{
+			if (MyLittleUI.Enabled)
+			{
+				ResetCache(__instance);
+			}
+		}
+	}
+
+	[HarmonyPatch(typeof(Container), "GetHoverText")]
+	private static class Container_GetHoverText_Duration
+	{
+		private static readonly StringBuilder result = new StringBuilder();
+
+		private static void ReorderItemList(ref List<ChestItem> itemsInChest)
+		{
+			if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Position)
+			{
+				return;
+			}
+			if (MyLittleUI.chestContentSortDir.Value == MyLittleUI.ContentSortDir.Desc)
+			{
+				if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Name)
+				{
+					itemsInChest = itemsInChest.OrderByDescending((ChestItem item) => item.m_name).ToList();
+				}
+				else if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Weight)
+				{
+					itemsInChest = itemsInChest.OrderByDescending((ChestItem item) => item.m_weight).ToList();
+				}
+				else if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Amount)
+				{
+					itemsInChest = itemsInChest.OrderByDescending((ChestItem item) => item.m_stack).ToList();
+				}
+				else if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Value)
+				{
+					itemsInChest = itemsInChest.OrderByDescending((ChestItem item) => item.m_value).ToList();
+				}
+			}
+			else if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Name)
+			{
+				itemsInChest = itemsInChest.OrderBy((ChestItem item) => item.m_name).ToList();
+			}
+			else if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Weight)
+			{
+				itemsInChest = itemsInChest.OrderBy((ChestItem item) => item.m_weight).ToList();
+			}
+			else if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Amount)
+			{
+				itemsInChest = itemsInChest.OrderBy((ChestItem item) => item.m_stack).ToList();
+			}
+			else if (MyLittleUI.chestContentSortType.Value == MyLittleUI.ContentSortType.Value)
+			{
+				itemsInChest = itemsInChest.OrderBy((ChestItem item) => item.m_value).ToList();
+			}
+		}
+
+		private static void AddChestContent(Container container)
+		{
+			if (container.GetInventory().NrOfItems() == 0)
+			{
+				return;
+			}
+			result.Append("\n");
+			List<ChestItem> itemsInChest = new List<ChestItem>();
+			foreach (ItemDrop.ItemData itemData in container.GetInventory().GetAllItemsInGridOrder())
+			{
+				ChestItem chestItem = itemsInChest.Find((ChestItem item) => item.m_name == itemData.m_shared.m_name);
+				if (chestItem == null)
+				{
+					chestItem = new ChestItem(itemData);
+					itemsInChest.Add(chestItem);
+				}
+				chestItem.m_stack += itemData.m_stack;
+				chestItem.m_value += itemData.GetValue();
+				chestItem.m_weight += itemData.GetWeight();
+			}
+			ReorderItemList(ref itemsInChest);
+			string itemFormat = "<color=#" + ColorUtility.ToHtmlStringRGBA(MyLittleUI.chestContentItemColor.Value) + ">{0}</color>";
+			string amountFormat = "<color=#" + ColorUtility.ToHtmlStringRGBA(MyLittleUI.chestContentAmountColor.Value) + ">{0}</color>";
+			int num = 0;
+			int num2 = 0;
+			int num3 = 0;
+			int num4 = 0;
+			int num5 = 0;
+			for (int num6 = 0; num6 < itemsInChest.Count; num6++)
+			{
+				ChestItem chestItem2 = itemsInChest[num6];
+				if (num6 < MyLittleUI.chestContentLinesToShow.Value)
+				{
+					AddItemLine(chestItem2.m_name, chestItem2.m_stack);
+					continue;
+				}
+				switch (chestItem2.m_itemType)
+				{
+				case ItemDrop.ItemData.ItemType.Consumable:
+					num3++;
+					break;
+				case ItemDrop.ItemData.ItemType.Material:
+					num5++;
+					break;
+				case ItemDrop.ItemData.ItemType.OneHandedWeapon:
+				case ItemDrop.ItemData.ItemType.Bow:
+				case ItemDrop.ItemData.ItemType.Shield:
+				case ItemDrop.ItemData.ItemType.TwoHandedWeapon:
+				case ItemDrop.ItemData.ItemType.Torch:
+				case ItemDrop.ItemData.ItemType.Tool:
+				case ItemDrop.ItemData.ItemType.Attach_Atgeir:
+				case ItemDrop.ItemData.ItemType.TwoHandedWeaponLeft:
+					num4++;
+					break;
+				case ItemDrop.ItemData.ItemType.Helmet:
+				case ItemDrop.ItemData.ItemType.Chest:
+				case ItemDrop.ItemData.ItemType.Customization:
+				case ItemDrop.ItemData.ItemType.Legs:
+				case ItemDrop.ItemData.ItemType.Hands:
+				case ItemDrop.ItemData.ItemType.Shoulder:
+				case ItemDrop.ItemData.ItemType.Utility:
+					num2++;
+					break;
+				default:
+					num++;
+					break;
+				}
+			}
+			if (num + num2 + num3 + num4 + num5 != 0)
+			{
+				result.Append("\n+");
+				if (num4 != 0)
+				{
+					AddItemLine("$radial_handitems", num4);
+				}
+				if (num2 != 0)
+				{
+					AddItemLine("$radial_armor_utility", num2);
+				}
+				if (num3 != 0)
+				{
+					AddItemLine("$radial_consumables", num3);
+				}
+				if (num5 != 0)
+				{
+					AddItemLine("$hud_crafting", num5);
+				}
+				if (num != 0)
+				{
+					AddItemLine("$hud_misc", num);
+				}
+			}
+			void AddItemLine(string itemName, int amount)
+			{
+				result.AppendFormat("\n" + MyLittleUI.chestContentEntryFormat.Value, string.Format(itemFormat, itemName), string.Format(amountFormat, amount));
+			}
+		}
+
+		private static void Postfix(Container __instance, ref string __result, bool ___m_checkGuardStone, string ___m_name, Inventory ___m_inventory, bool __runOriginal)
+		{
+			if (!__runOriginal || !MyLittleUI.Enabled || IsPlanBuildTotem(__instance) || (MyLittleUI.chestHoverName.Value == MyLittleUI.ChestNameHover.Vanilla && MyLittleUI.chestHoverItems.Value == MyLittleUI.ChestItemsHover.Vanilla) || __instance.m_nview == null || !__instance.m_nview.IsValid() || (___m_checkGuardStone && !PrivateArea.CheckAccess(__instance.transform.position, 0f, flash: false)))
+			{
+				return;
+			}
+			string key = __instance.m_nview.GetZDO().ToString();
+			string text = __instance.m_nview.GetZDO().GetString(ZDOVars.s_text);
+			if (hoverTextCache.TryGetValue(key, out var cached) && cached.Name == text && __instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID()))
+			{
+				__result = cached.Hover;
+				return;
+			}
+			result.Clear();
+			if (MyLittleUI.chestHoverName.Value == MyLittleUI.ChestNameHover.Vanilla || !MyLittleUI.chestCustomName.Value || text.IsNullOrWhiteSpace())
+			{
+				result.Append(___m_name);
+			}
+			else if (MyLittleUI.chestHoverName.Value == MyLittleUI.ChestNameHover.CustomName)
+			{
+				result.Append(text);
+			}
+			else if (MyLittleUI.chestHoverName.Value == MyLittleUI.ChestNameHover.TypeThenCustomName)
+			{
+				result.Append(___m_name);
+				result.Append(" (");
+				result.Append(text);
+				result.Append(")");
+			}
+			else if (MyLittleUI.chestHoverName.Value == MyLittleUI.ChestNameHover.CustomNameThenType)
+			{
+				result.Append(text);
+				result.Append(" (");
+				result.Append(___m_name);
+				result.Append(")");
+			}
+			if (__instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID()))
+			{
+				result.Append(" ");
+				if (MyLittleUI.chestHoverItems.Value == MyLittleUI.ChestItemsHover.Percentage)
+				{
+					result.Append($"{___m_inventory.SlotsUsedPercentage():F0}%");
+				}
+				else if (MyLittleUI.chestHoverItems.Value == MyLittleUI.ChestItemsHover.FreeSlots)
+				{
+					result.Append($"{___m_inventory.GetEmptySlots()}");
+				}
+				else if (MyLittleUI.chestHoverItems.Value == MyLittleUI.ChestItemsHover.ItemsMaxRoom)
+				{
+					result.Append($"{___m_inventory.NrOfItems()}/{___m_inventory.GetWidth() * ___m_inventory.GetHeight()}");
+				}
+				else if (___m_inventory.NrOfItems() == 0)
+				{
+					result.Append("( $piece_container_empty )");
+				}
+				result.Append("\n[<color=#ffff00ff><b>$KEY_Use</b></color>] $piece_container_open");
+				if (MyLittleUI.chestShowHoldToStack.Value)
+				{
+					result.Append(" $msg_stackall_hover");
+				}
+				if (MyLittleUI.chestCustomName.Value && MyLittleUI.chestShowRename.Value)
+				{
+					if (!ZInput.IsNonClassicFunctionality() || !ZInput.IsGamepadActive())
+					{
+						result.Append("\n[<color=#ffff00ff><b>$KEY_AltPlace + $KEY_Use</b></color>] $hud_rename");
+					}
+					else
+					{
+						result.Append("\n[<color=#ffff00ff><b>$KEY_JoyAltKeys + $KEY_Use</b></color>] $hud_rename");
+					}
+				}
+				if (MyLittleUI.chestContentEnabled.Value)
+				{
+					AddChestContent(__instance);
+				}
+			}
+			__result = Localization.instance.Localize(result.ToString());
+			if (__instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID())) hoverTextCache[key] = (text, __result);
+		}
+	}
+
+	[HarmonyPatch(typeof(Container), "Interact")]
+	private class Container_Interact_ChestRename
+	{
+		[HarmonyPriority(0)]
+		private static bool Prefix(Container __instance, Humanoid character, bool hold, bool alt, bool ___m_checkGuardStone, bool __runOriginal)
+		{
+			if (!__runOriginal)
+			{
+				return false;
+			}
+			if (!MyLittleUI.Enabled)
+			{
+				return true;
+			}
+			if (IsPlanBuildTotem(__instance))
+			{
+				return true;
+			}
+			if (!MyLittleUI.chestCustomName.Value || !__instance.m_nview || !__instance.m_nview.IsValid())
+			{
+				return true;
+			}
+			if (!alt)
+			{
+				return true;
+			}
+			if (hold)
+			{
+				return true;
+			}
+			if (___m_checkGuardStone && !PrivateArea.CheckAccess(__instance.transform.position))
+			{
+				character.Message(MessageHud.MessageType.Center, "$piece_noaccess");
+				return true;
+			}
+			long playerID = Game.instance.GetPlayerProfile().GetPlayerID();
+			if (!__instance.CheckAccess(playerID))
+			{
+				character.Message(MessageHud.MessageType.Center, "$piece_noaccess");
+				return true;
+			}
+			textInputForContainer = __instance;
+			initialName = __instance.m_nview.GetZDO().GetString(ZDOVars.s_text);
+			TextInput.instance.m_queuedSign = null;
+			TextInput.instance.Show("$hud_rename " + __instance.m_name, __instance.m_nview.GetZDO().GetString(ZDOVars.s_text), 32);
+			return false;
+		}
+	}
+
+	[HarmonyPatch(typeof(TextInput), "setText")]
+	private class TextInput_setText_ChestRename
+	{
+		private static void Postfix(string text)
+		{
+			if (textInputForContainer != null)
+			{
+				Network.InteractionAuthority.Rename(textInputForContainer, initialName, text);
+				textInputForContainer = null;
+			}
+		}
+	}
+
+	[HarmonyPatch(typeof(TextInput), "Hide")]
+	private class TextInput_Hide_ChestRename
+	{
+		private static void Postfix()
+		{
+			if (textInputForContainer != null)
+			{
+				textInputForContainer = null;
+			}
+		}
+	}
+
+	private const string PlanBuildTotemPrefab = "piece_plan_totem";
+
+	internal static Container textInputForContainer;
+	private static string initialName;
+
+	private static readonly Dictionary<string, (string Name, string Hover)> hoverTextCache = new();
+
+	private static bool IsPlanBuildTotem(Container container)
+	{
+		return (bool)container && Utils.GetPrefabName(container.gameObject) == "piece_plan_totem";
+	}
+
+	internal static void ResetCache(Container container)
+	{
+		if (!(container == null) && !(container.m_nview == null) && container.m_nview.IsValid())
+		{
+			hoverTextCache.Remove(container.m_nview.GetZDO().ToString());
+		}
+	}
+
+	internal static void ResetHoverCache()
+	{
+		hoverTextCache.Clear();
+	}
+}

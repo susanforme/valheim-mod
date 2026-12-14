@@ -1,17 +1,58 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
+    <Nullable>annotations</Nullable>
     <LangVersion>12.0</LangVersion>
-    <Version>41.0.0</Version>
+    <Version>46.0.0</Version>
     <Authors>leka2002</Authors>
     <Description>AllInOne, based on Unbound v41 by leka2002.</Description>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Pfhoenix.Valheim.ModProjectReferences" Version="1.0.26"
                       GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
-    <Reference Include="bepinex;0Harmony;assembly_valheim;assembly_utils;assembly_guiutils;Splatform;UnityEngine;UnityEngine.CoreModule;UnityEngine.IMGUIModule;UnityEngine.InputLegacyModule;UnityEngine.PhysicsModule;UnityEngine.ParticleSystemModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.TextRenderingModule;Unity.TextMeshPro">
+    <PackageReference Include="Digitalroot.Valheim.Common.References" Version="1.0.22"
+                      GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="JotunnLib" Version="2.30.3" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="YamlDotNet" Version="16.3.0" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" IncludeAssets="compile" PrivateAssets="all" />
+    <Reference Include="assembly_valheim;assembly_utils;assembly_guiutils;SoftReferenceableAssets">
+      <HintPath>$(PkgDigitalroot_Valheim_Common_References)/ref/net48/%(Identity)-publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="bepinex;0Harmony;Splatform;UnityEngine;UnityEngine.CoreModule;UnityEngine.IMGUIModule;UnityEngine.InputLegacyModule;UnityEngine.PhysicsModule;UnityEngine.ParticleSystemModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.TextRenderingModule;Unity.TextMeshPro;Unity.InputSystem;UnityEngine.AnimationModule;UnityEngine.AssetBundleModule;UnityEngine.JSONSerializeModule;UnityEngine.AudioModule;UnityEngine.ClothModule;MagicaClothV2;gui_framework">
       <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
       <Private>false</Private>
     </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Features/World/WorldSpawns.json" LogicalName="AllInOne.WorldSpawns.json" />
+    <EmbeddedResource Include="Localization/Translations/en.json;Localization/Translations/zh.json" LogicalName="AllInOne.Localization.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Building/Planning/Assets/*" LogicalName="AllInOne.Planning.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Building/DirtyHoe/Assets/*" LogicalName="AllInOne.DirtyHoe.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Building/MorePrefabs/Assets/*.png" LogicalName="AllInOne.MorePrefabs.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Crafting/Encyclopedia/Assets/*" LogicalName="AllInOne.Encyclopedia.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Inventory/ExtraSlots/Assets/*.png" LogicalName="ExtraSlots.assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Display/LittleUI/Assets/*.png" LogicalName="MyLittleUI.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Player/Diving/vdsbundle" LogicalName="AllInOne.Diving.vdsbundle" />
+    <EmbeddedResource Include="Features/Storage/StackTools/Assets/*" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Taming/Domestication/lmty_assets" LogicalName="AllInOne.Domestication.lmty_assets" />
+    <EmbeddedResource Include="Features/Crafting/BatchCraft/Assets/*" Exclude="Features/Crafting/BatchCraft/Assets/aaarecipetracker" LogicalName="AllInOne.assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Crafting/Reclaim/Resources/*" LogicalName="AllInOne.Reclaim.Resources.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/Farming/Flora/Assets/planteverything*" LogicalName="AllInOne.Flora.planteverything" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Features/Combat/BetterArchery/Assets/*" Exclude="Features/Combat/BetterArchery/Assets/*.cs" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Features/Inventory/AdventureBackpacks/Assets/*" Exclude="Features/Inventory/AdventureBackpacks/Assets/*.cs" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Features/Player/ImpactfulSkills/Assets/*" Exclude="Features/Player/ImpactfulSkills/Assets/*.cs" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Features/Player/BalrondExtraSkills/Assets/*" Exclude="Features/Player/BalrondExtraSkills/Assets/*.cs" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Features/World/LongshipUpgrades/Assets/*" Exclude="Features/World/LongshipUpgrades/Assets/*.cs" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

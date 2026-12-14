@@ -10,6 +10,8 @@ internal static class PatchOrder
 	// Leave Harmony priorities relative to other plugins untouched.
 	private static readonly Dictionary<Type, int> RegisterLater = new Dictionary<Type, int>
 	{
+		// Apply the prefab placement offset before resolving extra snap points.
+		[typeof(ExtraSnapsMadeEasy.Patches.SnapModeManager)] = 1,
 		[typeof(Patch_Container_Awake_Register)] = 1,
 		[typeof(Patch_CookingStation_UpdateCooking_Auto)] = 1,
 		[typeof(Patch_Fireplace_Interact)] = 1,
@@ -20,10 +22,7 @@ internal static class PatchOrder
 		[typeof(Patch_InventoryGrid_UpdateGui_Styles)] = 2,
 		[typeof(Patch_ObjectDB_Awake_TerrainRadius)] = 1,
 		[typeof(Patch_ObjectDB_CopyOtherDB_TerrainRadius)] = 1,
-		[typeof(Patch_Pickable_Interact_Replant)] = 1,
 		[typeof(Patch_Player_ConsumeItem_MeadDuration)] = 1,
-		[typeof(Patch_Player_SetControls)] = 1,
-		[typeof(Patch_Player_SetupPlacementGhost_Plants)] = 1,
 		[typeof(Patch_Player_UpdateTeleport_Diagnostics)] = 1,
 		[typeof(Patch_SapCollector_UpdateTick_Deposit)] = 1
 	};

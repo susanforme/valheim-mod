@@ -1,204 +1,156 @@
-// Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
+global using Loc = AllInOne.Loc;
+
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.IO;
-using System.Text;
+using System.Linq;
+using System.Text.RegularExpressions;
+using HarmonyLib;
+using Newtonsoft.Json;
 
 namespace AllInOne;
 
+// Valheim tokens keep their original names for prefabs, asset bundles and other mods.
+[HarmonyPatch(typeof(Localization), "SetupLanguage")]
 internal static class Loc
 {
-	internal const string DefaultLanguage = "English";
+	private const string TokenPrefix = "token.";
+	private static readonly Dictionary<string, string> English = Read("en");
+	private static readonly Dictionary<string, string> Chinese = Read("zh");
+	private static Dictionary<string, string> current = English;
+	private static Localization installed;
+	private static float nextLanguageCheck;
+	internal static string CurrentLanguage { get; private set; } = "English";
 
-	private static readonly Dictionary<string, string> Table = new Dictionary<string, string>(StringComparer.Ordinal);
-
-	private static string _loaded;
-
-	internal static string CurrentLanguage => _loaded ?? "English";
-
-	private static string Current
+	private static Dictionary<string, string> Read(string code)
 	{
-		get
-		{
-			if (Localization.instance == null)
-			{
-				return "English";
-			}
-			string selectedLanguage = Localization.instance.GetSelectedLanguage();
-			if (!string.IsNullOrEmpty(selectedLanguage))
-			{
-				return selectedLanguage;
-			}
-			return "English";
-		}
+		using var stream = typeof(Loc).Assembly.GetManifestResourceStream($"AllInOne.Localization.{code}.json")
+			?? throw new MissingMemberException($"AllInOne.Localization.{code}.json");
+		using var reader = new StreamReader(stream);
+		return JsonConvert.DeserializeObject<Dictionary<string, string>>(reader.ReadToEnd());
 	}
 
-	internal static string T(string key, string english)
+	// Original English skill aliases are also accepted by old skill console commands.
+	internal static string EnglishId(string key, string fallback) => English.TryGetValue(key, out var value) ? value : fallback;
+
+	internal static string GameText(string token)
 	{
-		if (Table.TryGetValue(key, out var value) && !string.IsNullOrEmpty(value))
-		{
-			return value;
-		}
-		return english;
+		string key = TokenPrefix + token.TrimStart('$');
+		return English.ContainsKey(key) ? T(key) : global::Localization.instance?.Localize(token) ?? token;
 	}
 
-	internal static string F(string key, string english, params object[] args)
+	internal static string T(string key) =>
+		current.TryGetValue(key, out var value) ? value :
+		English.TryGetValue(key, out var fallback) ? fallback : key;
+
+	internal static string T(string key, params object[] args)
 	{
-		string format = T(key, english);
-		try
-		{
-			return string.Format(format, args);
-		}
+		try { return string.Format(T(key), args); }
 		catch (FormatException)
 		{
-			AllInOnePlugin.Log.LogWarning("Bad translation format: " + key);
-			return string.Format(english, args);
+			AllInOnePlugin.Log?.LogWarning(string.Format(English["loc.format"], key));
+			if (English.TryGetValue(key, out var fallback))
+				try { return string.Format(fallback, args); } catch (FormatException) { }
+			return key;
 		}
 	}
 
-	internal static void Init()
+	// Use only embedded single-line comments when generating a gameplay YAML file.
+	internal static string Comment(string key) => (CurrentLanguage == "Chinese" ? Chinese : English)[key]
+		.Replace('\r', ' ').Replace('\n', ' ');
+
+	internal static bool MatchesLegacyLabel(string key, string value) =>
+		Chinese.TryGetValue(key, out var label) && value == label;
+
+	// Local dropdowns in older configs stored display text. Keep the selected option
+	// when switching languages, without touching synchronized settings.
+	internal static string TranslateChoice(string saved, string[] choices)
 	{
-		WriteBuiltIn();
+		foreach (var pair in English)
+			if ((pair.Value == saved || Chinese[pair.Key] == saved) && Array.IndexOf(choices, T(pair.Key)) >= 0)
+				return T(pair.Key);
+		return saved;
 	}
+
+	internal static string PieceName(string token) =>
+		string.IsNullOrEmpty(token) ? "" : token[0] == '$' ? T(TokenPrefix + token.Substring(1)) : token;
+
+	// Called before the first configuration binding. Headless startup never accesses client preferences.
+	internal static void Init(bool dedicated)
+	{
+		// Do not construct Valheim's CSV loader before game startup.
+		if (!dedicated) Apply(null, UnityEngine.PlayerPrefs.GetString("language", "English"));
+	}
+
+	private static string Normalize(string language) => language is "Chinese" or "Chinese_Trad" ? "Chinese" : "English";
 
 	internal static void Poll()
 	{
-		string current = Current;
-		if (!(_loaded == current))
-		{
-			Apply(current);
-		}
-	}
-
-	internal static void Apply(string language, bool force = false)
-	{
-		if (force || !(_loaded == language))
-		{
-			Table.Clear();
-			_loaded = language;
-			LoadBuiltIn(language);
-			LoadFile(language);
-		}
-	}
-
-	private static void LoadBuiltIn(string language)
-	{
-		string[,] array = Translations.For(language);
-		if (array != null)
-		{
-			for (int i = 0; i < array.GetLength(0); i++)
-			{
-				Table[array[i, 0]] = array[i, 1];
-			}
-		}
-	}
-
-	private static void LoadFile(string language)
-	{
-		string path = DataPaths.LanguageFile(language);
-		if (!File.Exists(path))
-		{
-			return;
-		}
-		int num = 0;
-		try
-		{
-			string[] array = File.ReadAllLines(path, Encoding.UTF8);
-			for (int i = 0; i < array.Length; i++)
-			{
-				string text = array[i].TrimEnd(Array.Empty<char>());
-				string text2 = text.TrimStart(Array.Empty<char>());
-				if (text2.Length == 0 || text2[0] == '#')
-				{
-					continue;
-				}
-				int num2 = text.IndexOf('=');
-				if (num2 > 0)
-				{
-					string text3 = text.Substring(0, num2).Trim();
-					string text4 = text.Substring(num2 + 1);
-					if (text4.Length > 0 && text4[0] == ' ')
-					{
-						text4 = text4.Substring(1);
-					}
-					text4 = text4.TrimEnd(Array.Empty<char>()).Replace("\\n", "\n");
-					if (text3.Length != 0 && text4.Length != 0)
-					{
-						Table[text3] = text4;
-						num++;
-					}
-				}
-			}
-		}
-		catch (Exception ex)
-		{
-			AllInOnePlugin.Log.LogWarning("Could not read language file: " + ex.Message);
-			return;
-		}
-		AllInOnePlugin.Log.LogInfo("Custom translation applied: " + language + " (" + num + ").");
+		var game = Localization.instance;
+		if (game == null || (game == installed && UnityEngine.Time.unscaledTime < nextLanguageCheck)) return;
+		nextLanguageCheck = UnityEngine.Time.unscaledTime + 1f;
+		var selected = game.GetSelectedLanguage();
+		if (game != installed || Normalize(selected) != CurrentLanguage) Apply(game, selected);
 	}
 
 	internal static void Reload()
 	{
-		WriteBuiltIn();
-		Apply(Current, force: true);
+		var game = Localization.instance;
+		Apply(game, game?.GetSelectedLanguage() ?? UnityEngine.PlayerPrefs.GetString("language", "English"));
 	}
 
-	internal static bool IsTranslated(string language)
+	[HarmonyPostfix, HarmonyPriority(Priority.Last)]
+	private static void Setup(Localization __instance, Localization ___m_instance, string __0)
 	{
-		if (Translations.For(language) == null)
-		{
-			return File.Exists(DataPaths.LanguageFile(language));
-		}
-		return true;
+		if (__instance == ___m_instance) Apply(__instance, __0);
 	}
 
-	private static void WriteBuiltIn()
-	{
-		Write("English", Translations.English);
-	}
+	// Some UI paths let Valheim or the calling module perform the final substitution.
+	private static IEnumerable<string> Placeholders(string text) =>
+		Regex.Matches(text, @"\{\d+[^}]*\}|\$\d+").Cast<Match>()
+			.Select(match => match.Value).Distinct().OrderBy(value => value, StringComparer.Ordinal);
 
-	private static void Write(string language, string[,] rows)
+	private static void Apply(Localization game, string language)
 	{
-		string path = DataPaths.LanguageFile(language);
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.Append("# ").Append(AllInOnePlugin.PluginName).Append(" v")
-			.Append(AllInOnePlugin.ReleaseVersion)
-			.Append(" - ")
-			.Append(language)
-			.Append('\n');
-		stringBuilder.Append("#\n");
-		stringBuilder.Append("# This file is rewritten every time the game starts. Do not edit it.\n");
-		stringBuilder.Append("#\n");
-		stringBuilder.Append("# To add your own language, copy this file to\n");
-		stringBuilder.Append("#     ").Append(DataPaths.LanguageDirectoryHint).Append("/<YourLanguage>.cfg\n");
-		stringBuilder.Append("# and translate the text on the right of each '=' sign.\n");
-		stringBuilder.Append("# Leave the names on the left alone, they are what the mod looks up.\n");
-		stringBuilder.Append("# {0} and {1} are replaced with numbers or names while playing, keep them.\n");
-		stringBuilder.Append("# Use \\n for a line break. Lines starting with # are ignored.\n");
-		stringBuilder.Append("# Anything you leave out falls back to English.\n");
-		stringBuilder.Append("#\n");
-		stringBuilder.Append("# Your file shows up in the language list in the F1 menu.\n");
-		stringBuilder.Append("# Press Reload there to see your changes without restarting.\n");
-		stringBuilder.Append('\n');
-		for (int i = 0; i < rows.GetLength(0); i++)
-		{
-			stringBuilder.Append(rows[i, 0]).Append(" = ").Append(rows[i, 1].Replace("\n", "\\n"))
-				.Append('\n');
-		}
+		CurrentLanguage = Normalize(language);
+		bool chinese = CurrentLanguage == "Chinese";
+		current = chinese ? Chinese : English;
+		string path = DataPaths.LanguageFile(chinese ? "zh" : "en");
 		try
 		{
-			Directory.CreateDirectory(DataPaths.Languages);
-			string obj = (File.Exists(path) ? File.ReadAllText(path, Encoding.UTF8) : null);
-			string text = stringBuilder.ToString();
-			if (!(obj == text))
+			if (File.Exists(path))
 			{
-				File.WriteAllText(path, text, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+				var overrides = JsonConvert.DeserializeObject<Dictionary<string, string>>(File.ReadAllText(path));
+				if (overrides != null)
+				{
+					current = new Dictionary<string, string>(current, StringComparer.Ordinal);
+					foreach (var entry in overrides)
+					{
+						if (!English.TryGetValue(entry.Key, out string original) || string.IsNullOrWhiteSpace(entry.Value)) continue;
+						if (Placeholders(original).SequenceEqual(Placeholders(entry.Value)))
+							current[entry.Key] = entry.Value;
+						else
+							AllInOnePlugin.Log?.LogWarning(T("loc.format", entry.Key));
+					}
+				}
 			}
 		}
-		catch (Exception ex)
+		catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
 		{
-			AllInOnePlugin.Log.LogWarning("Could not write language file (" + language + "): " + ex.Message);
+			AllInOnePlugin.Log?.LogWarning(T("loc.read", e.Message));
 		}
+
+		installed = game;
+		if (game == null) return;
+		foreach (string key in English.Keys)
+			if (key.StartsWith(TokenPrefix, StringComparison.Ordinal))
+				game.AddWord(key.Substring(TokenPrefix.Length), T(key));
 	}
+}
+
+// Attribute arguments must be constants. Resolve the label when ConfigurationManager reads it.
+internal sealed class LocalizedDescriptionAttribute(string key) : DescriptionAttribute
+{
+	public override string Description => Loc.T(key);
 }

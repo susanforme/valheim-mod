@@ -47,96 +47,24 @@ internal static class PlantRemovalPolicy
 	}
 }
 
-[HarmonyPatch(typeof(Player), "RemovePiece")]
-internal static class Patch_Player_RemovePiece_Plants
+internal static class PlantRemovalTarget
 {
 	private static readonly AccessTools.FieldRef<Player, int> RemoveMask = AccessTools.FieldRefAccess<Player, int>("m_removeRayMask");
 
 	private static readonly AccessTools.FieldRef<ZNetScene, Dictionary<ZDO, ZNetView>> Instances = AccessTools.FieldRefAccess<ZNetScene, Dictionary<ZDO, ZNetView>>("m_instances");
 
-	private static readonly Func<Player, Piece, bool> CanRemove = AccessTools.MethodDelegate<Func<Player, Piece, bool>>(AccessTools.Method(typeof(Player), "CheckCanRemovePiece"));
-
-	private static readonly AccessTools.FieldRef<Character, ZSyncAnimation> Animation = AccessTools.FieldRefAccess<Character, ZSyncAnimation>("m_zanim");
-
-	private static readonly AccessTools.FieldRef<Humanoid, ItemDrop.ItemData> RightItem = AccessTools.FieldRefAccess<Humanoid, ItemDrop.ItemData>("m_rightItem");
-
 	private static readonly AccessTools.FieldRef<Player, float> RemovePressed = AccessTools.FieldRefAccess<Player, float>("m_removePressedTime");
-
-	private static bool Prefix(Player __instance, ref bool __result)
-	{
-		Pickable pickable = FindTarget(__instance);
-		if (pickable == null)
-		{
-			return true;
-		}
-		__result = false;
-		if (Location.IsInsideNoBuildLocation(pickable.transform.position))
-		{
-			__instance.Message(MessageHud.MessageType.Center, "$msg_nobuildzone");
-			return false;
-		}
-		if (!PrivateArea.CheckAccess(pickable.transform.position))
-		{
-			__instance.Message(MessageHud.MessageType.Center, "$msg_privatezone");
-			return false;
-		}
-		ZNetView component = pickable.GetComponent<ZNetView>();
-		if (component == null || !PlantEverything.IsPlantedZdo(component.GetZDO()))
-		{
-			return false;
-		}
-		Piece piece = PlantEverything.RemovalPiece(pickable);
-		if (piece == null || !piece.m_canBeRemoved || !CanRemove(__instance, piece))
-		{
-			return false;
-		}
-		if (!piece.CanBeRemoved())
-		{
-			__instance.Message(MessageHud.MessageType.Center, "$msg_cantremovenow");
-			return false;
-		}
-		piece.GetComponent<IRemoved>()?.OnRemoved();
-		WearNTear component2 = piece.GetComponent<WearNTear>();
-		if (component2 != null)
-		{
-			component2.Remove();
-		}
-		else
-		{
-			component.ClaimOwnership();
-			if (!component.IsOwner())
-			{
-				return false;
-			}
-			piece.DropResources();
-			piece.m_placeEffect.Create(piece.transform.position, piece.transform.rotation, piece.transform, 1f, -1, __instance.GetZDOID());
-			__instance.m_removeEffects.Create(piece.transform.position, Quaternion.identity, null, 1f, -1, __instance.GetZDOID());
-			ZNetScene.instance.Destroy(piece.gameObject);
-		}
-		ItemDrop.ItemData itemData = RightItem(__instance);
-		if (itemData != null)
-		{
-			__instance.FaceLookDirection();
-			ZSyncAnimation zSyncAnimation = Animation(__instance);
-			if (zSyncAnimation != null)
-			{
-				zSyncAnimation.SetTrigger(itemData.m_shared.m_attack.m_attackAnimation);
-			}
-		}
-		__result = true;
-		return false;
-	}
 
 	internal static void FixRemovalHover(Player player, ref Piece result)
 	{
-		if (player != Player.m_localPlayer || !player.InPlaceMode() || !PlantRemovalPolicy.RemovalPending(Time.time, RemovePressed(player)))
+		if (!Flora.PluginUtils.HoldingCultivator || player != Player.m_localPlayer || !player.InPlaceMode() || !PlantRemovalPolicy.RemovalPending(Time.time, RemovePressed(player)))
 		{
 			return;
 		}
 		Pickable pickable = FindTarget(player);
 		if (!(pickable == null))
 		{
-			Piece piece = PlantEverything.RemovalPiece(pickable);
+			Piece piece = pickable.GetComponent<Piece>();
 			if (piece != null)
 			{
 				result = piece;
@@ -144,7 +72,7 @@ internal static class Patch_Player_RemovePiece_Plants
 		}
 	}
 
-	private static Pickable FindTarget(Player player)
+	internal static Pickable FindTarget(Player player)
 	{
 		if (player != Player.m_localPlayer || GameCamera.instance == null || ZNetScene.instance == null)
 		{
@@ -228,6 +156,6 @@ internal static class Patch_Player_PlantRemovalHover
 {
 	private static void Postfix(Player __instance, ref Piece __result)
 	{
-		Patch_Player_RemovePiece_Plants.FixRemovalHover(__instance, ref __result);
+		PlantRemovalTarget.FixRemovalHover(__instance, ref __result);
 	}
 }

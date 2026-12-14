@@ -140,7 +140,7 @@ internal static class MapPins
 		if (num > 0)
 		{
 			AllInOnePlugin.Log.LogInfo("Pinned " + num + " locations from the list.");
-			Player.m_localPlayer.Message(MessageHud.MessageType.TopLeft, Loc.F("pins_added", "{0} map markers added", num));
+			Player.m_localPlayer.Message(MessageHud.MessageType.TopLeft, Loc.T("pins_added", num));
 		}
 	}
 

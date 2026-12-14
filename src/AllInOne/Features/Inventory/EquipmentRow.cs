@@ -30,6 +30,7 @@ internal static class EquipmentRow
 
 	internal static int TargetHeight(Inventory inventory)
 	{
+		if (global::ExtraSlots.API.IsReady()) return InvUtil.GridRows(inventory);
 		if (AllInOnePlugin.InventoryRows != null && AllInOnePlugin.InventoryRows.Value && AllInOnePlugin.InventoryRowCount != null)
 		{
 			return InventorySize.TargetRows(Player.m_localPlayer);

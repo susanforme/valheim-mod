@@ -46,16 +46,6 @@ internal static class SkillRates
 		}
 		return Mathf.Clamp(value.Value, 0f, 10f);
 	}
-
-	internal static string Name(Skills.SkillType type)
-	{
-		string text = "$skill_" + type.ToString().ToLowerInvariant();
-		if (Localization.instance == null)
-		{
-			return type.ToString();
-		}
-		return Localization.instance.Localize(text);
-	}
 }
 
 [HarmonyPatch(typeof(Skills.Skill), "Raise")]

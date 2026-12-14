@@ -70,7 +70,7 @@ internal static class UsedInTooltip
 		else
 		{
 			StringBuilder stringBuilder = new StringBuilder();
-			stringBuilder.Append("\n\n<color=orange>").Append(Loc.T("used_in", "Used in")).Append("</color>: ");
+			stringBuilder.Append("\n\n<color=orange>").Append(Loc.T("used_in")).Append("</color>: ");
 			int num2 = Math.Min(Names.Count, 15);
 			for (int j = 0; j < num2; j++)
 			{
@@ -82,7 +82,7 @@ internal static class UsedInTooltip
 			}
 			if (Names.Count > num2)
 			{
-				stringBuilder.Append(" ").Append(Loc.F("used_in_more", "and {0} more", Names.Count - num2));
+				stringBuilder.Append(" ").Append(Loc.T("used_in_more", Names.Count - num2));
 			}
 			value = stringBuilder.ToString();
 		}

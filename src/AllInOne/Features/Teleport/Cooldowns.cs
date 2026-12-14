@@ -52,6 +52,6 @@ internal static class Cooldowns
 
 	internal static string Message(float remaining)
 	{
-		return Loc.F("available_in_time", "Available in {0}", StationTimers.Format(remaining));
+		return Loc.T("available_in_time", StationTimers.Format(remaining));
 	}
 }

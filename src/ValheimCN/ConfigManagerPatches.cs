@@ -107,7 +107,6 @@ internal static class ConfigManagerPatches
 				_applied = true;
 				CmStaticLocalizer.Install(harmony);
 				ConfigManagerDisplayPatch.Install(harmony, type3);
-				SpawnThatConfigDisplay.Install(harmony, type.Assembly);
 				ValheimCNPlugin.Log("已挂载配置界面汉化补丁（条目名 / 分组标题 / 悬停提示；下拉框值不翻）。");
 			}
 		}
@@ -168,10 +167,6 @@ internal static class ConfigManagerPatches
 			string guid = GuidOf(__instance);
 			string section = ((_categoryGetter != null) ? (_categoryGetter.GetValue(__instance, null) as string) : null);
 			string text2 = LocEngine.ConfigNameAtPath(guid, section, text) ?? LocEngine.ConfigName(guid, text);
-			if (text2 == null && guid == SnapPointConfigText.PluginGuid &&
-				_configEntryGetter?.DeclaringType.IsInstanceOfType(__instance) == true &&
-				_configEntryGetter.GetValue(__instance) is ConfigEntryBase entry)
-				text2 = SnapPointConfigText.TryTranslate(entry.Definition);
 			if (string.IsNullOrEmpty(text2) & flag)
 			{
 				text2 = ProbeCached(__instance, text);

@@ -8,10 +8,6 @@ namespace AllInOne;
 
 internal static class ChestSizes
 {
-	private static ZNetScene _scene;
-
-	private static readonly List<GameObject> Types = new List<GameObject>();
-
 	private static Dictionary<string, int> Rows = new Dictionary<string, int>();
 
 	private static string _raw;
@@ -135,54 +131,6 @@ internal static class ChestSizes
 		}
 	}
 
-	internal static void Draw()
-	{
-		if (ZNetScene.instance == null)
-		{
-			GUILayout.Label(Loc.T("auto_pin_choose_world", "Load into a world to see the list."), ConfigWindow.DescStyle);
-			return;
-		}
-		if (_scene != ZNetScene.instance)
-		{
-			_scene = ZNetScene.instance;
-			Types.Clear();
-			foreach (GameObject prefab in _scene.m_prefabs)
-			{
-				if (prefab != null && IsChest(prefab.GetComponent<Container>()))
-				{
-					Types.Add(prefab);
-				}
-			}
-			Types.Sort((GameObject a, GameObject b) => string.Compare(a.name, b.name, StringComparison.Ordinal));
-		}
-		Refresh();
-		foreach (GameObject type in Types)
-		{
-			Rows.TryGetValue(type.name, out var value);
-			Container component = type.GetComponent<Container>();
-			string text = (string.IsNullOrEmpty(component.m_name) ? type.name : component.m_name);
-			GUILayout.Label((Localization.instance != null) ? Localization.instance.Localize(text) : text, ConfigWindow.LabelStyle);
-			GUILayout.BeginHorizontal();
-			int num = value;
-			if (GUILayout.Button("-", ConfigWindow.ButtonStyle, GUILayout.Width(35f)))
-			{
-				num = Math.Max(0, value - 1);
-			}
-			GUILayout.Label((value == 0) ? Loc.T("chest_native_rows", "Original size") : value.ToString(), ConfigWindow.LabelStyle);
-			if (GUILayout.Button("+", ConfigWindow.ButtonStyle, GUILayout.Width(35f)))
-			{
-				num = Math.Min(20, value + 1);
-			}
-			GUILayout.EndHorizontal();
-			if (num != value)
-			{
-				Rows[type.name] = num;
-				AllInOnePlugin.ChestRows.Value = FeaturePolicy.WriteRows(Rows);
-				_raw = AllInOnePlugin.ChestRows.Value;
-				_next = 0f;
-			}
-		}
-	}
 }
 
 [HarmonyPatch(typeof(Container), "Awake")]

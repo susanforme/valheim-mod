@@ -1,0 +1,120 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Common;
+
+public static class PrefabCreator
+{
+	public static Dictionary<string, CraftingStation> CraftingStations;
+
+	public static T RequireComponent<T>(GameObject go) where T : Component
+	{
+		T val = go.GetComponent<T>();
+		if (val == null)
+		{
+			val = go.AddComponent<T>();
+		}
+		return val;
+	}
+
+	public static void Reset()
+	{
+		CraftingStations = null;
+	}
+
+	private static void InitCraftingStations()
+	{
+		if (CraftingStations != null)
+		{
+			return;
+		}
+		CraftingStations = new Dictionary<string, CraftingStation>();
+		foreach (Recipe recipe in ObjectDB.instance.m_recipes)
+		{
+			if (recipe.m_craftingStation != null && !CraftingStations.ContainsKey(recipe.m_craftingStation.name))
+			{
+				CraftingStations.Add(recipe.m_craftingStation.name, recipe.m_craftingStation);
+			}
+		}
+	}
+
+	public static Recipe CreateRecipe(string name, string itemId, RecipeConfig recipeConfig)
+	{
+		InitCraftingStations();
+		GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(itemId);
+		if (itemPrefab == null)
+		{
+			Debug.LogWarning("[PrefabCreator] Could not find item prefab (" + itemId + ")");
+			return null;
+		}
+		Recipe recipe = ScriptableObject.CreateInstance<Recipe>();
+		recipe.name = name;
+		recipe.m_amount = recipeConfig.amount;
+		recipe.m_minStationLevel = recipeConfig.minStationLevel;
+		recipe.m_item = itemPrefab.GetComponent<ItemDrop>();
+		recipe.m_enabled = recipeConfig.enabled;
+		if (!string.IsNullOrEmpty(recipeConfig.craftingStation))
+		{
+			if (!CraftingStations.ContainsKey(recipeConfig.craftingStation))
+			{
+				Debug.LogWarning("[PrefabCreator] Could not find crafting station (" + itemId + "): " + recipeConfig.craftingStation);
+				string text = string.Join(", ", CraftingStations.Keys);
+				Debug.Log("[PrefabCreator] Available Stations: " + text);
+				return null;
+			}
+			else
+			{
+				recipe.m_craftingStation = CraftingStations[recipeConfig.craftingStation];
+			}
+		}
+		if (!string.IsNullOrEmpty(recipeConfig.repairStation))
+		{
+			if (!CraftingStations.ContainsKey(recipeConfig.repairStation))
+			{
+				Debug.LogWarning("[PrefabCreator] Could not find repair station (" + itemId + "): " + recipeConfig.repairStation);
+				string text2 = string.Join(", ", CraftingStations.Keys);
+				Debug.Log("[PrefabCreator] Available Stations: " + text2);
+			}
+			else
+			{
+				recipe.m_repairStation = CraftingStations[recipeConfig.repairStation];
+			}
+		}
+		List<Piece.Requirement> list = new List<Piece.Requirement>();
+		foreach (RecipeRequirementConfig resource in recipeConfig.resources)
+		{
+			GameObject itemPrefab2 = ObjectDB.instance.GetItemPrefab(resource.item);
+			if (itemPrefab2 == null)
+			{
+				Debug.LogError("[PrefabCreator] Could not find requirement item (" + itemId + "): " + resource.item);
+				return null;
+			}
+			list.Add(new Piece.Requirement
+			{
+				m_amount = resource.amount,
+				m_resItem = itemPrefab2.GetComponent<ItemDrop>()
+			});
+		}
+		recipe.m_resources = list.ToArray();
+		return recipe;
+	}
+
+	public static Recipe AddNewRecipe(string name, string itemId, RecipeConfig recipeConfig)
+	{
+		Recipe recipe = CreateRecipe(name, itemId, recipeConfig);
+		if (recipe == null)
+		{
+			Debug.LogError("[PrefabCreator] Failed to create recipe (" + name + ")");
+			return null;
+		}
+		return AddNewRecipe(recipe);
+	}
+
+	public static Recipe AddNewRecipe(Recipe recipe)
+	{
+		if (ObjectDB.instance.m_recipes.Exists(x => x && x.name == recipe.name)) return null;
+		ObjectDB.instance.m_recipes.Add(recipe);
+		Debug.Log("[PrefabCreator] Added recipe: " + recipe.name);
+		return recipe;
+	}
+}

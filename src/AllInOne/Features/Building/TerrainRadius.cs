@@ -32,52 +32,33 @@ internal static class TerrainRadius
 		}
 	}
 
+	// Work only on listed vanilla tools and our round variants. MyDirtyHoe owns its
+	// separate piece table, cached radii and serialization format.
 	internal static void Apply()
 	{
-		ObjectDB instance = ObjectDB.instance;
-		if (instance == null || instance.m_items == null)
+		var db = ObjectDB.instance;
+		if (!db) return;
+		float scale = Settings.Ready ? Scale : 1;
+		foreach (var tool in TerrainTools.TerrainCatalog.Tools)
 		{
-			return;
+			if (tool.Square) continue;
+			if (tool.Operation) Set(tool.Operation.m_settings, scale);
+			if (db.m_terrainOps == null) continue;
+			foreach (var op in db.m_terrainOps)
+				if (op && op.name == tool.Id) Set(op.m_settings, scale);
 		}
-		HashSet<string> hashSet = new HashSet<string>();
-		HashSet<TerrainOp> hashSet2 = new HashSet<TerrainOp>();
-		foreach (GameObject item in instance.m_items)
+	}
+
+	internal static void Restore()
+	{
+		foreach (var kv in Originals)
 		{
-			if (item == null)
-			{
-				continue;
-			}
-			ItemDrop component = item.GetComponent<ItemDrop>();
-			PieceTable pieceTable = ((component != null) ? component.m_itemData.m_shared.m_buildPieces : null);
-			if (pieceTable == null || pieceTable.m_pieces == null)
-			{
-				continue;
-			}
-			foreach (GameObject piece in pieceTable.m_pieces)
-			{
-				TerrainOp terrainOp = ((piece != null) ? piece.GetComponent<TerrainOp>() : null);
-				if (!(terrainOp == null))
-				{
-					hashSet2.Add(terrainOp);
-					hashSet.Add(Utils.GetPrefabName(piece.name));
-				}
-			}
+			kv.Key.m_levelRadius = kv.Value.Level;
+			kv.Key.m_raiseRadius = kv.Value.Raise;
+			kv.Key.m_smoothRadius = kv.Value.Smooth;
+			kv.Key.m_paintRadius = kv.Value.Paint;
 		}
-		if (instance.m_terrainOps != null)
-		{
-			foreach (TerrainOp terrainOp2 in instance.m_terrainOps)
-			{
-				if (terrainOp2 != null && hashSet.Contains(Utils.GetPrefabName(terrainOp2.gameObject.name)))
-				{
-					hashSet2.Add(terrainOp2);
-				}
-			}
-		}
-		float scale = Scale;
-		foreach (TerrainOp item2 in hashSet2)
-		{
-			Set(item2.m_settings, scale);
-		}
+		Originals.Clear();
 	}
 
 	private static void Set(TerrainOp.Settings s, float scale)

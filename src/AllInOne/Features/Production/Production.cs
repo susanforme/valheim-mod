@@ -64,7 +64,7 @@ internal static class Production
 		{
 			if (AllInOnePlugin.AutoDeposit != null)
 			{
-				return AllInOnePlugin.AutoDeposit.Value;
+				return !Settings.PerStation.Value && AllInOnePlugin.AutoDeposit.Value;
 			}
 			return false;
 		}
@@ -76,7 +76,7 @@ internal static class Production
 		{
 			if (AllInOnePlugin.AutoFuel != null)
 			{
-				return AllInOnePlugin.AutoFuel.Value;
+				return !Settings.PerStation.Value && AllInOnePlugin.AutoFuel.Value;
 			}
 			return false;
 		}
@@ -88,7 +88,7 @@ internal static class Production
 		{
 			if (AllInOnePlugin.AutoLoadInputs != null)
 			{
-				return AllInOnePlugin.AutoLoadInputs.Value;
+				return !Settings.PerStation.Value && AllInOnePlugin.AutoLoadInputs.Value;
 			}
 			return false;
 		}
@@ -112,7 +112,7 @@ internal static class Production
 		{
 			if (AllInOnePlugin.AutoFuelSmelters != null)
 			{
-				return AllInOnePlugin.AutoFuelSmelters.Value;
+				return !Settings.PerStation.Value && AllInOnePlugin.AutoFuelSmelters.Value;
 			}
 			return false;
 		}

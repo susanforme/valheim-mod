@@ -22,13 +22,6 @@ internal static class FeaturePolicy
 		return hashSet;
 	}
 
-	internal static string WriteSet(HashSet<string> values)
-	{
-		List<string> list = new List<string>(values);
-		list.Sort(StringComparer.Ordinal);
-		return string.Join(",", list.ToArray());
-	}
-
 	internal static Dictionary<string, int> ReadRows(string raw)
 	{
 		Dictionary<string, int> dictionary = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -46,21 +39,6 @@ internal static class FeaturePolicy
 			}
 		}
 		return dictionary;
-	}
-
-	internal static string WriteRows(Dictionary<string, int> values)
-	{
-		List<string> list = new List<string>(values.Keys);
-		list.Sort(StringComparer.Ordinal);
-		List<string> list2 = new List<string>();
-		foreach (string item in list)
-		{
-			if (values[item] > 0)
-			{
-				list2.Add(item + "=" + values[item].ToString(CultureInfo.InvariantCulture));
-			}
-		}
-		return string.Join(",", list2.ToArray());
 	}
 
 	internal static int ChestHeight(int vanilla, int requested, int occupied)

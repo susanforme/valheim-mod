@@ -23,7 +23,8 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $loaderFiles = @('winhttp.dll', 'doorstop_config.ini', '.doorstop_version')
 $installedManifest = '.valheim-modpack/manifest.json'
-$configPathPattern = '^BepInEx/config/'
+# Keep the old editable recipe until AllInOne has imported it on first launch.
+$configPathPattern = '^BepInEx/(?:config/|plugins/ishid4-BetterArchery/BetterArcheryRecipes\.json$)'
 $versionPattern = '[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?'
 $packagePattern = '[A-Za-z0-9_]+-[A-Za-z0-9_]+'
 $loaderMod = 'denikson-BepInExPack_Valheim'

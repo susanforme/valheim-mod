@@ -3,6 +3,39 @@ namespace AllInOne;
 // These names are persisted in player or world saves. Keep them independent of the UI name.
 internal static class SaveKeys
 {
+	internal const string FirstCatch = "AllInOne.Fishing.FirstCatch";
+	internal const string Locations = "AllInOne.Skills.KnownLocations";
+	internal const string LegacyFirstCatch = "Hooked.FirstCatch";
+	internal const string LegacyLocations = "BalrondExtraSkills.Exploration.KnownLocationHashes";
+	internal const string LegacyMasterwork = "MidnightsFX.ImpactfulSkills.Masterwork";
+	internal const string LegacyLightweight = "MidnightsFX.ImpactfulSkills.Lightweight";
+	internal const string SkillPlant = "AllInOne.Skills.Plant";
+	internal const string SkillHive = "AllInOne.Skills.Hive";
+	internal const string HandFed = "AllInOne.Skills.HandFed";
+	internal const string Handling = "AllInOne.Skills.Handling";
+	internal const string Masterwork = "AllInOne.Forging.Masterwork";
+	internal const string Lightweight = "AllInOne.Forging.Lightweight";
+	internal const string BagPrefix = "AllInOne.Bag";
+	internal const string Bag = BagPrefix + "#AdventureBackpacks.Components.BackpackComponent";
+	internal const string AssemblyBag = "AdventureBackpacks#AdventureBackpacks.Components.BackpackComponent";
+	internal const string LegacyBag = "vapok.mods.adventurebackpacks#AdventureBackpacks.Components.BackpackComponent";
+	internal const string JotunnBag = "JotunnBackpacks#JotunnBackpacks.BackpackComponent";
+	internal const string SkillState = "AllInOne.Skills.State.";
+	internal const string SkillFloor = "AllInOne.Skills.Floor.";
+	internal const string SkillPeak = "AllInOne.Skills.Peak.";
+	internal const string SkillsImported = "AllInOne.Skills.Imported";
+	internal const string ShipPrefix = "AllInOne.Longship.";
+	internal const string LegacyQuiver = "BetterArchery.QuiverPrefab";
+	internal const string Quiver = "AllInOne.Quiver";
+	internal const string BuildUsage = "AllInOne.BuildMenu.Usage";
+	internal const string MovedFurniture = "AllInOne.Building.MovedFurniture";
+	internal const string RecipePins = "AllInOne.RecipePins";
+	internal const string PortalPreviousId = "AllInOne.PortalList.PreviousId";
+	internal const string PortalTargetId = "AllInOne.PortalList.TargetId";
+	internal const string StackPreferences = "AllInOne.Inventory.StackPreferences";
+	internal const string CraftFavorites = "AllInOne.Crafting.Favorites";
+	internal const string CraftTutorial = "AllInOne.Crafting.Tutorial";
+	internal static readonly int FloraPlaceAnywhere = "AllInOne.Flora.PlaceAnywhere".GetStableHashCode();
 	internal const string GuardianPowers = "AllInOne.GuardianPowers";
 	internal const string LockedSlots = "AllInOne.Inventory.LockedSlots";
 	internal const string HomeCooldown = "AllInOne.Teleport.Cooldown.Home";
@@ -12,4 +45,71 @@ internal static class SaveKeys
 	internal const string SmelterPrefab = "AllInOne.Smelter.HeldPrefab";
 	internal const string SmelterCount = "AllInOne.Smelter.HeldCount";
 	internal const string BlueprintNoSupport = "AllInOne.Blueprint.NoSupport";
+
+	// DirtyHoe
+	internal const string HoeClCount = "mdh_cl_count";
+	internal const string HoeClErase = "mdh_cl_erase";
+	internal const string HoeClRadius = "mdh_cl_radius";
+	internal const string HoeClRiver = "mdh_cl_river";
+	internal const string HoeClSeed = "mdh_cl_seed";
+	internal const string HoeClutter = "mdh_clutter";
+	internal const string HoeClutterId = "mdh_clutter_id";
+	internal const string HoeCostAdjust = "mdh_cost_adjust";
+	internal const string HoeLastPiece = "mdh_last_piece";
+	internal const string HoePebbleRadius = "mdh_pebble_radius";
+	internal const string HoePondFishStart = "mdh_pond_fish_start";
+	internal const string HoePondLevel = "mdh_pond_level";
+	internal const string HoePondState = "mdh_pond_state";
+	internal const string HoePondUndo = "mdh_pond_undo";
+	internal const string HoeRadii = "mdh_radii";
+	internal const string HoeRadius = "mdh_radius";
+	internal const string HoeRiverData = "mdh_river_data";
+	internal const string HoeRiverFish = "mdh_river_fish";
+	internal const string HoeRiverId = "mdh_river_id";
+	internal const string HoeRiverRemoved = "mdh_river_removed";
+	internal const string HoeRiverUndo = "mdh_river_undo";
+
+	// MorePrefabs
+	internal const string PrefabRefunded = "AllInOne.Prefab.Refunded";
+
+	// Planning
+	// World keys from PlanBuild 0.20.0. Keep these names for existing ZDOs.
+	internal const string PlanResource = "PlanResource";
+	internal const string PlanText = "AdditionalText";
+	internal const string PlanEnabled = "enabled";
+	internal const string MarkerShape = "shape";
+	internal const string MarkerRadius = "radius";
+	internal const string MarkerRotation = "rotation";
+	internal const string MarkerSmooth = "smooth";
+	internal const string MarkerPaint = "paint";
+
+	// ExtraSlots
+	internal const string ExtraSlotsDeferredInventory = "ExtraSlotsDeferredInventory";
+	internal const string ExtraSlotsDeferredTombstone = "ExtraSlotsDeferredTombstone";
+	internal const string ExtraSlotsEquippedBy = "ExtraSlotsEquippedBy";
+	internal const string ExtraSlotsEquippedSlot = "ExtraSlotsEquippedSlot";
+	internal const string ExtraSlotsEquippedWeaponShield = "ExtraSlotsEquippedWeaponShield";
+	internal const string ExtraSlotsInventoryBackup = "ExtraSlotsInventoryBackup";
+	internal const string ExtraSlotsMigrationEaQSBackup = "ExtraSlotsMigrationEaQSBackup";
+	internal const string ExtraSlotsMigrationInventorySlotsBackup = "ExtraSlotsMigrationInventorySlotsBackup";
+	internal const string ExtraSlots_ExtraUtility_1 = "ExtraSlots_ExtraUtility_1";
+	internal const string ExtraSlots_ExtraUtility_2 = "ExtraSlots_ExtraUtility_2";
+	internal const string ExtraSlots_ExtraUtility_3 = "ExtraSlots_ExtraUtility_3";
+	internal const string ExtraSlots_ExtraUtility_4 = "ExtraSlots_ExtraUtility_4";
+
+	// Previous inventory mods. Imported only when the character owns the snapshot.
+	internal const string LegacyComfyQuickSlotsInventory = "ComfyQuickSlotsInventory";
+	internal const string LegacyEaQsPlayer = "eaqs_player";
+	internal const string LegacyEaQsSlot = "eaqs_slot";
+	internal const string LegacyEaQsBackup = "eaqs_backup";
+	internal const string LegacyInventorySlotsBackup = "InventorySlotsBackup";
+	internal const string LegacyInventorySlotsSlotId = "InventorySlotsSlotId";
+	internal const string LegacyInventorySlotsEquippedBy = "InventorySlotsEquippedBy";
+	internal const string LegacyEquipmentSlotInventory = "EquipmentSlotInventory";
+	internal const string LegacyQuickSlotInventory = "QuickSlotInventory";
+
+	// MultiUser
+	internal const string ChestIgnore = "MUC_Ignore"; // Existing opt-out used by third-party containers.
+	internal const string ChestPending = "AllInOne.Chest.Pending.";
+	internal const string ChestReceipts = "AllInOne.Chest.Receipts";
 }

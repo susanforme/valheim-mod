@@ -12,7 +12,7 @@ internal static class ContainerStorageText
     private const string Cargo = "Cargo";
     private const string ArmoryGuid = "Therzie.Armory";
     private const string ShipyardGuid = "balrond.astafaraios.BalrondShipyard";
-    private const string MyLittleUiGuid = "shudnal.MyLittleUI";
+    private const string AllInOneGuid = "Anonymous.AllInOne";
 
     private static string GetStorageTranslation(Container container)
     {
@@ -100,7 +100,7 @@ internal static class ContainerStorageText
     private static string TranslateHoverText(string text, Container container, ZNetView view)
     {
         if (container != null && !string.IsNullOrEmpty(text) && LocEngine.ShouldTranslate() &&
-            LocEngine.IsPluginLoaded(MyLittleUiGuid) && view != null && view.IsValid())
+            LocEngine.IsPluginLoaded(AllInOneGuid) && view != null && view.IsValid())
         {
             string customName = view.GetZDO()?.GetString(ZDOVars.s_text, "");
             if (!string.IsNullOrEmpty(customName) && text.StartsWith(customName, StringComparison.Ordinal))
@@ -182,7 +182,7 @@ internal static class ContainerStorageText
             }
         }
 
-        [HarmonyAfter(MyLittleUiGuid)]
+        [HarmonyAfter(AllInOneGuid)]
         private static void Postfix(Container __instance, MethodBase __originalMethod, ZNetView ___m_nview, ref string __result) =>
             __result = __originalMethod.Name == nameof(Container.GetHoverText)
                 ? TranslateHoverText(__result, __instance, ___m_nview)
@@ -210,7 +210,7 @@ internal static class ContainerStorageText
             }
         }
 
-        [HarmonyAfter(MyLittleUiGuid)]
+        [HarmonyAfter(AllInOneGuid)]
         private static void Postfix(InventoryGui __instance, Container ___m_currentContainer)
         {
             if (__instance.m_containerName == null)
