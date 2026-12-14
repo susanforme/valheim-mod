@@ -139,12 +139,14 @@ internal static class ShipAuthority
 		catch (Exception error) { AllInOnePlugin.Log.LogWarning(error.Message); }
 	}
 
+	internal static bool IsReserved(ZDOID id) => Busy.ContainsKey(id);
+
 	private static bool Reserve(long sender, ZDOID id, int key, int expected)
 	{
 		if (!ZNet.instance.IsServer() || Busy.ContainsKey(id) ||
 			!PortalPermissions.PlayerFor(sender, out long user, out var position, out _)) return false;
 		var ship = ZDOMan.instance.GetZDO(id);
-		if (ship == null || !ship.IsValid() || ship.GetPrefab() != prefabInt ||
+		if (ship == null || !ship.IsValid() || AllInOne.Logistics.LogisticsModule.Reserved(ship) || ship.GetPrefab() != prefabInt ||
 			ship.GetInt(key) != expected || !Allowed(ship, key) || Vector3.Distance(position, ship.GetPosition()) > 16 ||
 			(LongshipUpgrades.onlyCreatorUpgrades.Value && ship.GetLong(ZDOVars.s_creator) != user) ||
 			!WardAccess.Allows(ship.GetPosition(), user)) return false;

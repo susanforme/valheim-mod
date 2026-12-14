@@ -29,7 +29,7 @@ internal static class Patch_Fireplace_UpdateFireplace_AutoFuel
 			float num = zDO.GetFloat(ZDOVars.s_fuel);
 			string name = __instance.m_fuelItem.m_itemData.m_shared.m_name;
 			int num2 = 0;
-			while (num + 1f <= __instance.m_maxFuel && num2 < 10 && Production.TakeOne(name, __instance.transform.position))
+			while (num + 1f <= __instance.m_maxFuel && num2 < 10 && Production.TakeOne(name, __instance))
 			{
 				num += 1f;
 				num2++;

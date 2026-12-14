@@ -1,11 +1,11 @@
 // Adapted for AllInOne from blacks7ar-LazyVikings. See Modules.md for provenance.
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -230,7 +230,7 @@ namespace LazyVikings.Utils
 	}
 	public static class Helper
 	{
-		private static readonly ConcurrentDictionary<float, Stopwatch> _stopwatches = new ConcurrentDictionary<float, Stopwatch>();
+		private static readonly ConditionalWeakTable<GameObject, Stopwatch> Stopwatches = new();
 
 		public static bool CheckOdinSteelWorksMod()
 		{
@@ -243,53 +243,10 @@ namespace LazyVikings.Utils
 		}
 
 		public static List<Container> GetNearbyContainers(GameObject gameObject, float radius, bool checkWard = true)
-		{
-			string[] layerNames = new string[3] { "piece", "item", "vehicle" };
-			IOrderedEnumerable<Collider> orderedEnumerable = from x in Physics.OverlapSphere(gameObject.transform.position, radius, LayerMask.GetMask(layerNames))
-				orderby Vector3.Distance(x.gameObject.transform.position, gameObject.transform.position)
-				select x;
-			List<Container> list = new List<Container>();
-			foreach (Collider item in orderedEnumerable)
-			{
-				Container componentInParent = item.GetComponentInParent<Container>();
-				if (componentInParent && Player.m_localPlayer && !list.Contains(componentInParent) &&
-					componentInParent.m_nview && componentInParent.m_nview.IsValid() &&
-					componentInParent.m_nview.IsOwner() && !componentInParent.IsInUse())
-				{
-					bool flag = componentInParent.CheckAccess(Player.m_localPlayer.GetPlayerID());
-					if (checkWard)
-					{
-						flag = flag && PrivateArea.CheckAccess(item.gameObject.transform.position, 0f, flash: false, wardCheck: true);
-					}
-					Piece componentInParent2 = componentInParent.GetComponentInParent<Piece>();
-					bool flag2 = componentInParent.GetComponentInParent<Vagon>() != null;
-					bool flag3 = componentInParent.GetComponentInParent<Ship>() != null;
-					if (componentInParent2 != null && flag && componentInParent.GetInventory() != null && !flag2 && !flag3 && componentInParent2.IsPlacedByPlayer())
-					{
-						list.Add(componentInParent);
-					}
-				}
-			}
-			return list;
-		}
+			=> AllInOne.ProductionContainers.Nearby(gameObject, radius, checkWard, playerBuiltOnly: true);
 
-		private static float GetGameObjectPositionHash(GameObject gameObject)
-		{
-			Vector3 position = gameObject.transform.position;
-			return 1000f * position.x + position.y + 0.001f * position.z;
-		}
-
-		public static Stopwatch GetGameObjectStopwatch(GameObject gameObject)
-		{
-			float gameObjectPositionHash = GetGameObjectPositionHash(gameObject);
-			if (_stopwatches.TryGetValue(gameObjectPositionHash, out var value))
-			{
-				return value;
-			}
-			value = new Stopwatch();
-			_stopwatches.TryAdd(gameObjectPositionHash, value);
-			return value;
-		}
+		public static Stopwatch GetGameObjectStopwatch(GameObject gameObject) =>
+			Stopwatches.GetValue(gameObject, _ => new Stopwatch());
 
 		public static List<ItemDrop.ItemData> GetNearbyItemsFromContainers(IEnumerable<Container> nearbyContainers)
 		{
@@ -303,10 +260,11 @@ namespace LazyVikings.Utils
 
 		private static bool ContainerContainsItem(Container container, ItemDrop.ItemData itemData)
 		{
-			if (container == null || !container.m_nview.IsValid() || !container.m_nview.IsOwner() || container.m_inventory == null)
+			if (!AllInOne.ProductionContainers.CanWrite(container))
 			{
 				return false;
 			}
+			container.Load();
 			return container.GetInventory().GetAllItems().Any((ItemDrop.ItemData item) => item.m_shared.m_name == itemData.m_shared.m_name);
 		}
 
@@ -433,55 +391,16 @@ namespace LazyVikings.Patches
 		private static void DepositToContainers(Beehive __instance)
 		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableBeehive.Value == Toggle.Off ||
-				!Player.m_localPlayer || !__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
-			Beehive beehive = __instance;
-			float radius = Math.Min(50f, Math.Max(1f, Plugin._beehiveRadius.Value));
-			List<Container> nearbyContainers = Helper.GetNearbyContainers(beehive.gameObject, radius);
-			if (beehive.GetHoneyLevel() > 0)
+				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
+			int level = __instance.GetHoneyLevel();
+			if (level <= 0) return;
+			var boxes = Helper.GetNearbyContainers(__instance.gameObject, Plugin._beehiveRadius.Value);
+			if (AllInOne.ProductionContainers.TryStore(boxes, __instance.m_honeyItem, 1, Plugin._mustHave.Value == Toggle.On))
 			{
-				GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(beehive.m_honeyItem.gameObject.name);
-				ZNetView.m_forceDisableInit = true;
-				GameObject gameObject = UnityEngine.Object.Instantiate(itemPrefab);
-				ZNetView.m_forceDisableInit = false;
-				ItemDrop component = gameObject.GetComponent<ItemDrop>();
-				bool mustHaveItem = Plugin._mustHave.Value == Toggle.On;
-				bool num = SpawnInsideContainers(component, mustHaveItem);
-				UnityEngine.Object.Destroy(gameObject);
-				if (!num)
-				{
-					beehive.m_nview.InvokeRPC("RPC_Extract");
-				}
+				__instance.m_nview.GetZDO().Set(ZDOVars.s_level, level - 1);
+				__instance.m_spawnEffect.Create(__instance.m_spawnPoint.position, Quaternion.identity);
 			}
-			bool SpawnInsideContainers(ItemDrop output, bool flag)
-			{
-				foreach (Container item in nearbyContainers)
-				{
-					Inventory inventory = item.GetInventory();
-					ItemDrop.ItemData itemData = output.m_itemData.Clone();
-					itemData.m_stack = Math.Max(1, itemData.m_stack);
-					if (!flag || inventory.HaveItem(itemData.m_shared.m_name))
-					{
-						if (!inventory.CanAddItem(itemData, itemData.m_stack))
-						{
-							return false;
-						}
-						if (!inventory.AddItem(itemData))
-						{
-							return false;
-						}
-						beehive.m_nview.GetZDO().Set("level", beehive.GetHoneyLevel() - 1);
-						beehive.m_spawnEffect.Create(beehive.m_spawnPoint.position, Quaternion.identity);
-						item.Save();
-						inventory.Changed();
-						return true;
-					}
-				}
-				if (flag)
-				{
-					return SpawnInsideContainers(output, false);
-				}
-				return false;
-			}
+			else __instance.m_nview.InvokeRPC("RPC_Extract");
 		}
 	}
 	[HarmonyPatch]
@@ -492,7 +411,7 @@ namespace LazyVikings.Patches
 		private static void UpdateCooking_Prefix(CookingStation __instance)
 		{
 			if (!AllInOne.Settings.StationRules) return;
-			if (__instance == null || !Player.m_localPlayer || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
+			if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
 			{
 				return;
 			}
@@ -553,7 +472,7 @@ namespace LazyVikings.Patches
 						__instance.m_nview.InvokeRPC("RPC_AddFuel");
 					}
 				}
-				if (num != -1)
+				if (num != -1 && !__instance.m_recordCrafter)
 				{
 					foreach (Container nearbyContainer in Helper.GetNearbyContainers(__instance.gameObject, value, !flag))
 					{
@@ -574,7 +493,7 @@ namespace LazyVikings.Patches
 					}
 				}
 			}
-			if (!flag3)
+			if (!flag3 || __instance.m_recordCrafter)
 			{
 				return;
 			}
@@ -583,61 +502,18 @@ namespace LazyVikings.Patches
 				__instance.GetSlot(k, out var itemName, out var _, out var _, out var cheated);
 				if (itemName != "" && __instance.IsItemDone(itemName))
 				{
-					GameObject itemPrefab2 = ObjectDB.instance.GetItemPrefab(itemName);
-					ZNetView.m_forceDisableInit = true;
-					GameObject gameObject = UnityEngine.Object.Instantiate(itemPrefab2);
-					ZNetView.m_forceDisableInit = false;
-					ItemDrop component = gameObject.GetComponent<ItemDrop>();
-					bool mustHaveItem = Plugin._mustHave.Value == Toggle.On;
-					bool num5 = SpawnInsideContainers(component, mustHaveItem);
-					UnityEngine.Object.Destroy(gameObject);
-					if (!num5)
-					{
-						__instance.m_nview.InvokeRPC("RPC_RemoveDoneItem", __instance.m_slots[k].position, 1);
-					}
-					else
+					GameObject output = ObjectDB.instance.GetItemPrefab(itemName);
+					var boxes = Helper.GetNearbyContainers(__instance.gameObject, value, !flag);
+					if (output && AllInOne.ProductionContainers.TryStore(boxes, output.GetComponent<ItemDrop>(), 1,
+						Plugin._mustHave.Value == Toggle.On, cheated))
 					{
 						__instance.SetSlot(k, "", 0f, CookingStation.Status.NotDone, cheated, 0L);
 						__instance.m_nview.InvokeRPC(ZNetView.Everybody, "RPC_SetSlotVisual", k, "");
+						__instance.m_pickEffector.Create(__instance.transform.position, __instance.transform.rotation);
 					}
+					else __instance.m_nview.InvokeRPC("RPC_RemoveDoneItem", __instance.m_slots[k].position, 1);
 					break;
 				}
-			}
-			bool SpawnInsideContainers(ItemDrop output, bool flag4)
-			{
-				List<Container> nearbyContainers = Helper.GetNearbyContainers(__instance.gameObject, value, !flag);
-				if (nearbyContainers.Count == 0)
-				{
-					return false;
-				}
-				float num6 = ((value > 50f) ? 50f : ((!(value < 1f)) ? value : 1f));
-				value = num6;
-				foreach (Container item2 in nearbyContainers)
-				{
-					Inventory inventory = item2.GetInventory();
-					ItemDrop.ItemData itemData3 = output.m_itemData.Clone();
-					itemData3.m_stack = Math.Max(1, itemData3.m_stack);
-					if (!flag4 || inventory.HaveItem(itemData3.m_shared.m_name))
-					{
-						if (!inventory.CanAddItem(itemData3, itemData3.m_stack))
-						{
-							return false;
-						}
-						if (!inventory.AddItem(itemData3))
-						{
-							return false;
-						}
-						__instance.m_pickEffector.Create(__instance.transform.position, __instance.transform.rotation);
-						item2.Save();
-						inventory.Changed();
-						return true;
-					}
-				}
-				if (flag4)
-				{
-					return SpawnInsideContainers(output, false);
-				}
-				return false;
 			}
 		}
 	}
@@ -713,69 +589,34 @@ namespace LazyVikings.Patches
 		private static bool DepositToContainers(Fermenter __instance, ref Fermenter.ItemConversion itemConversion)
 		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableFermenter.Value == Toggle.Off ||
-				!Player.m_localPlayer || !__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() ||
+				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() ||
 				Plugin._fermenterAutomation.Value == Automation.Fuel) return false;
 			float radius = Math.Min(50f, Math.Max(1f, Plugin._fermenterRadius.Value));
 			bool flag = Plugin._fermenterIgnorePrivateAreaCheck.Value == Toggle.On;
 			List<Container> nearbyContainers = Helper.GetNearbyContainers(__instance.gameObject, radius, !flag);
-			int num = 0;
-			for (int i = 0; i < itemConversion.m_producedItems; i++)
+			int stored = 0;
+			bool cheated = __instance.m_delayedTapItemCheated;
+			while (stored < itemConversion.m_producedItems &&
+				AllInOne.ProductionContainers.TryStore(nearbyContainers, itemConversion.m_to, 1,
+					Plugin._mustHave.Value == Toggle.On, cheated)) stored++;
+			if (stored == itemConversion.m_producedItems) return true;
+			if (stored > 0)
 			{
-				GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(itemConversion.m_to.gameObject.name);
-				ZNetView.m_forceDisableInit = true;
-				GameObject gameObject = UnityEngine.Object.Instantiate(itemPrefab);
-				ZNetView.m_forceDisableInit = false;
-				ItemDrop component = gameObject.GetComponent<ItemDrop>();
-				bool mustHaveItem = Plugin._mustHave.Value == Toggle.On;
-				bool num2 = SpawnInsideContainers(component, mustHaveItem);
-				UnityEngine.Object.Destroy(gameObject);
-				if (!num2)
+				// Pass only the remainder to vanilla without changing the shared recipe.
+				itemConversion = new Fermenter.ItemConversion
 				{
-					// Keep the shared recipe unchanged when only part of a batch fits.
-					itemConversion = new Fermenter.ItemConversion
-					{
-						m_from = itemConversion.m_from, m_to = itemConversion.m_to,
-						m_producedItems = itemConversion.m_producedItems - num
-					};
-					return false;
-				}
-				num++;
+					m_from = itemConversion.m_from,
+					m_to = itemConversion.m_to,
+					m_producedItems = itemConversion.m_producedItems - stored
+				};
 			}
-			return true;
-			bool SpawnInsideContainers(ItemDrop output, bool flag2)
-			{
-				foreach (Container item in nearbyContainers)
-				{
-					Inventory inventory = item.GetInventory();
-					ItemDrop.ItemData itemData = output.m_itemData.Clone();
-					itemData.m_stack = Math.Max(1, itemData.m_stack);
-					if (!flag2 || inventory.HaveItem(itemData.m_shared.m_name))
-					{
-						if (!inventory.CanAddItem(itemData, itemData.m_stack))
-						{
-							return false;
-						}
-						if (!inventory.AddItem(itemData))
-						{
-							return false;
-						}
-						item.Save();
-						inventory.Changed();
-						return true;
-					}
-				}
-				if (flag2)
-				{
-					return SpawnInsideContainers(output, false);
-				}
-				return false;
-			}
+			return false;
 		}
 
 		private static void Tap(Fermenter __instance)
 		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableFermenter.Value == Toggle.Off ||
-				!Player.m_localPlayer || !__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
+				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
 			if (Plugin._fermenterAutomation.Value == Automation.Deposit || Plugin._fermenterAutomation.Value == Automation.Both)
 			{
 				__instance.m_nview.InvokeRPC("RPC_Tap");
@@ -785,8 +626,9 @@ namespace LazyVikings.Patches
 		private static void AddItemFromNearbyContainers(Fermenter __instance)
 		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableFermenter.Value == Toggle.Off ||
-				!Player.m_localPlayer || !__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
-			if (Plugin._fermenterAutomation.Value == Automation.Deposit || __instance.GetStatus() != Fermenter.Status.Empty || !__instance.m_nview.IsOwner())
+				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
+			if (Plugin._fermenterAutomation.Value == Automation.Deposit || __instance.GetStatus() != Fermenter.Status.Empty ||
+				!__instance.m_hasRoof || __instance.m_exposed)
 			{
 				return;
 			}
@@ -820,7 +662,7 @@ namespace LazyVikings.Patches
 		private static void UpdateFireplace_Prefix(Fireplace __instance)
 		{
 			if (!AllInOne.Settings.StationRules) return;
-			if (__instance == null || !Player.m_localPlayer || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() || Plugin._enableFireplace.Value == Toggle.Off)
+			if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() || Plugin._enableFireplace.Value == Toggle.Off)
 			{
 				return;
 			}
@@ -854,55 +696,16 @@ namespace LazyVikings.Patches
 		private static void DepositToContainers(SapCollector __instance)
 		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableSapCollector.Value == Toggle.Off ||
-				!Player.m_localPlayer || !__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
-			SapCollector sapCollector = __instance;
-			float radius = Math.Min(50f, Math.Max(1f, Plugin._sapcollectorRadius.Value));
-			List<Container> nearbyContainers = Helper.GetNearbyContainers(sapCollector.gameObject, radius);
-			if (sapCollector.GetLevel() > 0)
+				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
+			int level = __instance.GetLevel();
+			if (level <= 0) return;
+			var boxes = Helper.GetNearbyContainers(__instance.gameObject, Plugin._sapcollectorRadius.Value);
+			if (AllInOne.ProductionContainers.TryStore(boxes, __instance.m_spawnItem, 1, Plugin._mustHave.Value == Toggle.On))
 			{
-				GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(sapCollector.m_spawnItem.gameObject.name);
-				ZNetView.m_forceDisableInit = true;
-				GameObject gameObject = UnityEngine.Object.Instantiate(itemPrefab);
-				ZNetView.m_forceDisableInit = false;
-				ItemDrop component = gameObject.GetComponent<ItemDrop>();
-				bool mustHaveItem = Plugin._mustHave.Value == Toggle.On;
-				bool num = SpawnInsideContainers(component, mustHaveItem);
-				UnityEngine.Object.Destroy(gameObject);
-				if (!num)
-				{
-					sapCollector.m_nview.InvokeRPC("RPC_Extract");
-				}
+				__instance.m_nview.GetZDO().Set(ZDOVars.s_level, level - 1);
+				__instance.m_spawnEffect.Create(__instance.m_spawnPoint.position, Quaternion.identity);
 			}
-			bool SpawnInsideContainers(ItemDrop output, bool flag)
-			{
-				foreach (Container item in nearbyContainers)
-				{
-					Inventory inventory = item.GetInventory();
-					ItemDrop.ItemData itemData = output.m_itemData.Clone();
-					itemData.m_stack = Math.Max(1, itemData.m_stack);
-					if (!flag || inventory.HaveItem(itemData.m_shared.m_name))
-					{
-						if (!inventory.CanAddItem(itemData, itemData.m_stack))
-						{
-							return false;
-						}
-						if (!inventory.AddItem(itemData))
-						{
-							return false;
-						}
-						sapCollector.m_nview.GetZDO().Set("level", sapCollector.GetLevel() - 1);
-						sapCollector.m_spawnEffect.Create(sapCollector.m_spawnPoint.position, Quaternion.identity);
-						item.Save();
-						inventory.Changed();
-						return true;
-					}
-				}
-				if (flag)
-				{
-					return SpawnInsideContainers(output, false);
-				}
-				return false;
-			}
+			else __instance.m_nview.InvokeRPC("RPC_Extract");
 		}
 	}
 	[HarmonyPatch]
@@ -987,7 +790,7 @@ namespace LazyVikings.Patches
 				return false;
 			}
 			Smelter smelter = __instance;
-			if (!smelter.m_nview.IsOwner())
+			if (!smelter.m_nview || !smelter.m_nview.IsValid() || !smelter.m_nview.IsOwner())
 			{
 				return true;
 			}
@@ -1045,53 +848,11 @@ namespace LazyVikings.Patches
 			return true;
 			bool Spawn(float depositRadius, bool ignorePrivateAreaCheck)
 			{
-				List<Container> nearbyContainers = Helper.GetNearbyContainers(smelter.gameObject, depositRadius, !ignorePrivateAreaCheck);
-				ItemDrop itemDrop;
-				if (nearbyContainers.Count != 0)
-				{
-					float num = ((depositRadius > 50f) ? 50f : ((!(depositRadius < 1f)) ? depositRadius : 1f));
-					depositRadius = num;
-					GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(smelter.GetItemConversion(ore).m_to.gameObject.name);
-					ZNetView.m_forceDisableInit = true;
-					GameObject gameObject = UnityEngine.Object.Instantiate(itemPrefab);
-					ZNetView.m_forceDisableInit = false;
-					itemDrop = gameObject.GetComponent<ItemDrop>();
-					itemDrop.m_itemData.m_stack = stack;
-					bool result = SpawnInsideContainer(Plugin._mustHave.Value == Toggle.On);
-					UnityEngine.Object.Destroy(gameObject);
-					return result;
-				}
-				return true;
-				bool SpawnInsideContainer(bool mustHaveItem)
-				{
-					foreach (Container item in nearbyContainers)
-					{
-						Inventory inventory = item.GetInventory();
-						ItemDrop.ItemData itemData = itemDrop.m_itemData.Clone();
-						itemData.m_stack = Math.Max(1, stack);
-						if (!mustHaveItem || inventory.HaveItem(itemData.m_shared.m_name))
-						{
-							if (!inventory.CanAddItem(itemData, itemData.m_stack))
-							{
-								return true;
-							}
-							if (!inventory.AddItem(itemData))
-							{
-								return true;
-							}
-							Transform transform = smelter.transform;
-							smelter.m_produceEffects.Create(transform.position, transform.rotation);
-							item.Save();
-							inventory.Changed();
-							return false;
-						}
-					}
-					if (mustHaveItem)
-					{
-						return SpawnInsideContainer(mustHaveItem: false);
-					}
-					return true;
-				}
+				var boxes = Helper.GetNearbyContainers(smelter.gameObject, depositRadius, !ignorePrivateAreaCheck);
+				var output = smelter.GetItemConversion(ore)?.m_to;
+				if (!AllInOne.ProductionContainers.TryStore(boxes, output, stack, Plugin._mustHave.Value == Toggle.On)) return true;
+				smelter.m_produceEffects.Create(smelter.transform.position, smelter.transform.rotation);
+				return false;
 			}
 		}
 
@@ -1100,7 +861,7 @@ namespace LazyVikings.Patches
 		private static void UpdateSmelter_Prefix(Smelter __instance)
 		{
 			if (!AllInOne.Settings.StationRules) return;
-			if (__instance == null || !Player.m_localPlayer || __instance.m_nview == null || !__instance.m_nview.IsOwner())
+			if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
 			{
 				return;
 			}

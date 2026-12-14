@@ -94,7 +94,7 @@ AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟
 
 手动解压会按解压工具的提示处理同名文件。已有 MOD 或配置时，请先备份，再由自己决定是否覆盖同名配置、清理旧版 MOD。
 
-手动 ZIP 只包含默认安装的 MOD。AllInOne 47.2.0 预览版内置 [Smoothbrain Network 网络优化](src/AllInOne/Modules.md#4720-多人网络优化)。若另装过 Network，请移走独立插件并保留旧配置，首次启动自动迁移。房主、加入者及专服须同时更新。
+手动 ZIP 只包含默认安装的 MOD。AllInOne 47.4.0 增加[航海、仓储与装备外观](src/AllInOne/Modules.md#4740-航海仓储与装备外观)。房主、加入者及专服须同时更新。若另装过 Smoothbrain Network，请移走独立插件并保留旧配置，见[网络优化迁移说明](src/AllInOne/Modules.md#4720-多人网络优化)。
 
 从 47.1.0 以前的版本升级时，还需清理已内置的社区修复和性能插件。升级前请备份角色、世界和 BepInEx，按[47.1.0 升级说明](src/AllInOne/Modules.md#4710-社区修复与性能优化)移走两个独立插件和旧预加载器，保留旧配置。先用副本测试。
 

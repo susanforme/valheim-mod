@@ -46,7 +46,6 @@ namespace AllInOne;
 [BepInIncompatibility("JotunnBackpacks")]
 [BepInDependency("org.bepinex.plugins.valheim_plus", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("Revel.BetterProgression", BepInDependency.DependencyFlags.SoftDependency)]
-[BepInDependency("Azumatt.AzuAutoStore", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("Azumatt.BowsBeforeHoes", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("neobotics.valheim_mod.requipme", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("treextr.pathofvalheiman", BepInDependency.DependencyFlags.SoftDependency)]
@@ -69,6 +68,15 @@ namespace AllInOne;
 [BepInIncompatibility("Searica.Valheim.MoreVanillaBuildPrefabs")]
 [BepInIncompatibility("MagicMike.MyDirtyHoe")]
 [BepInIncompatibility("marcopogo.PlanBuild")]
+[BepInIncompatibility("com.dfg.shipsense")]
+[BepInIncompatibility("com.fabenejr.vikingoarsmen")]
+[BepInIncompatibility("com.kalellmodding.BoatAnchor")]
+[BepInIncompatibility("cdev.equipmentslots")]
+[BepInIncompatibility("net.mtnewton.itemstacks")]
+[BepInIncompatibility("charmingbeaver.valheim.storagemaster")]
+[BepInIncompatibility("com.zellds.smartcraftstorage")]
+[BepInIncompatibility("Azumatt.AzuAutoStore")]
+[BepInIncompatibility("ZenDragon.ZenDistributor")]
 [BepInProcess("valheim.exe")]
 [BepInProcess("valheim_server.exe")]
 public partial class AllInOnePlugin : BaseUnityPlugin
@@ -79,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "46";
 
-	public const string PluginVersion = "47.2.0";
+	public const string PluginVersion = "47.4.0";
 
 	internal static ManualLogSource Log;
 
@@ -513,6 +521,13 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		Domestication.TameModule.Initialize();
 		Pantry.PantryModule.Initialize();
 		MultiUser.ChestModule.Initialize();
+		Sailing.SailingModule.Initialize();
+		Sailing.BoatDismantle.Initialize();
+		Logistics.LogisticsModule.Bind();
+		Logistics.GroundStorage.Bind();
+		Logistics.CargoExtras.Bind();
+		Logistics.NearbyStorageWindow.Initialize();
+		Wardrobe.Bind();
 		global::ExtraSlots.ExtraSlots.Initialize(this);
 		global::MyLittleUI.MyLittleUI.Initialize(this);
 		Encyclopedia.EncyclopediaModule.Initialize();
@@ -551,11 +566,16 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	// Only world and network handlers run on a headless server. Keep all UI and input hooks client-side.
 	private static bool ServerPatch(Type type) =>
-		ExtensionSettings.ServerPatch(type) || type.Namespace is "AllInOne.Flora" or "AllInOne.PortalList" or "AllInOne.BuildMenu.Hammers"
+		ExtensionSettings.ServerPatch(type) || Production.IsServerPatch(type)
+		|| Logistics.LogisticsModule.IsServerPatch(type) || InventorySize.IsServerPatch(type)
+		|| type.Namespace is "AllInOne.Flora" or "AllInOne.PortalList" or "AllInOne.BuildMenu.Hammers"
 			or "AllInOne.Pantry" or "AllInOne.Domestication" or "AllInOne.TerrainTools"
 			or "AllInOne.MultiUser" or "AllInOne.DirtyHoe" or "MyLittleUI.Network" or "MVBP"
 		|| type.Namespace?.StartsWith("MVBP.", StringComparison.Ordinal) == true
 		|| type == typeof(Patch_Container_Awake_Register)
+		|| type == typeof(Sailing.BoatDismantle) || type == typeof(Sailing.ShipSenseWind)
+		|| type == typeof(Logistics.CargoExtras)
+		|| type == typeof(Sailing.ShipPhysics) || type == typeof(Sailing.OarNoAttack)
 		|| type == typeof(Redecorate.SyncMovedPiece)
 		|| type == typeof(Patch_Pickable_ShouldRespawn) || type == typeof(Patch_Plant_UpdateHealth_AnyBiome)
 		|| type == typeof(QuickStackStore.ContainerPatch) || type == typeof(Planting.HarvestOwner)
@@ -592,6 +612,10 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	{
 		LongshipUpgrades.ShipAuthority.Tick();
 		MultiUser.ChestModule.Tick();
+		Sailing.SailingModule.Tick();
+		Logistics.GroundStorage.Tick();
+		Logistics.LogisticsModule.Tick();
+		Wardrobe.Tick();
 		Encyclopedia.EncyclopediaModule.Tick();
 		DirtyHoe.MyDirtyHoeMod.Tick();
 		Domestication.TameModule.Tick();
@@ -609,13 +633,15 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		ReclaimModule.Tick();
 		FloraModule.Tick();
 		Networking.Session.Tick();
+		Settings.PollServerConfig();
+		InventorySize.EnsurePrefabs();
 		if (Settings.Dedicated)
 		{
-			Settings.PollServerConfig();
 			CommunityPatch.WorldBudget.Poll();
 			return;
 		}
 		Loc.Poll();
+		Logistics.NearbyStorageWindow.Tick();
 		if (!Settings.Ready) return;
 		ExtensionSettings.Tick();
 		global::PlanBuild.PlanningModule.Tick();
@@ -783,6 +809,9 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		try
 		{
 			Compass.Draw();
+			Sailing.SailingModule.Draw();
+			Logistics.NearbyStorageWindow.Draw();
+			Wardrobe.Draw();
 			TerrainTools.TerrainModule.Draw();
 			BlueprintTool.Draw();
 			PlayerListWindow.Draw();
@@ -801,6 +830,12 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void OnDestroy()
 	{
 		Networking.Session.Reset();
+		InventorySize.ResetStackRules();
+		Sailing.SailingModule.Reset();
+		Logistics.GroundStorage.Reset();
+		Logistics.LogisticsModule.Reset();
+		Logistics.NearbyStorageWindow.Close();
+		Wardrobe.Reset();
 		ExtensionSettings.Shutdown();
 		Compass.Shutdown();
 		Redecorate.MoveModule.Shutdown();

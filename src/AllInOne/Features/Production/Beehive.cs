@@ -47,7 +47,7 @@ internal static class Patch_Beehive_UpdateBees_Production
 		int num2 = ((!(Game.instance != null)) ? 1 : Game.instance.ScaleDrops(__instance.m_honeyItem.m_itemData, 1));
 		if (num2 > 0)
 		{
-			int num3 = Production.Deposit(__instance.m_honeyItem.gameObject, num * num2, __instance.transform.position, num2);
+			int num3 = Production.Deposit(__instance.m_honeyItem.gameObject, num * num2, __instance, num2);
 			if (num3 > 0)
 			{
 				int num4 = Mathf.Min(num, num3 / Mathf.Max(1, num2));

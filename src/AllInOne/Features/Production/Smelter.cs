@@ -52,11 +52,10 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 		{
 			float num = zDO.GetFloat(ZDOVars.s_fuel);
 			string name = __instance.m_fuelItem.m_itemData.m_shared.m_name;
-			Vector3 position = __instance.transform.position;
 			int num2 = ((AllInOnePlugin.FuelReserve != null) ? Mathf.Max(0, AllInOnePlugin.FuelReserve.Value) : 0);
-			int num3 = ((num2 > 0) ? Production.CountNearby(name, position) : int.MaxValue);
+			int num3 = ((num2 > 0) ? Production.CountNearby(name, __instance) : int.MaxValue);
 			int num4 = 0;
-			while (num + 1f <= (float)__instance.m_maxFuel && num4 < 10 && num3 > num2 && Production.TakeOne(name, position))
+			while (num + 1f <= (float)__instance.m_maxFuel && num4 < 10 && num3 > num2 && Production.TakeOne(name, __instance))
 			{
 				num += 1f;
 				num4++;
@@ -81,9 +80,9 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 			string name = s.m_fuelItem.m_itemData.m_shared.m_name;
 			Vector3 position = s.transform.position;
 			int reserve = Production.Reserve;
-			int num2 = Production.CountNearby(name, position);
+			int num2 = Production.CountNearby(name, s);
 			int num3 = 0;
-			while (num + 1f <= (float)s.m_maxFuel && num3 < 10 && num2 > reserve && Production.TakeOne(name, position))
+			while (num + 1f <= (float)s.m_maxFuel && num3 < 10 && num2 > reserve && Production.TakeOne(name, s))
 			{
 				num += 1f;
 				num3++;
@@ -133,8 +132,8 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 			if (!StationFeed.IsRareWoodPrefab(name))
 			{
 				string name2 = item.m_from.m_itemData.m_shared.m_name;
-				int num3 = Production.CountNearby(name2, position);
-				while (num < s.m_maxOre && num2 < 10 && num3 > reserve && Production.TakeOne(name2, position))
+				int num3 = Production.CountNearby(name2, s);
+				while (num < s.m_maxOre && num2 < 10 && num3 > reserve && Production.TakeOne(name2, s))
 				{
 					_queueOre.Invoke(s, new object[2] { name, false });
 					num++;

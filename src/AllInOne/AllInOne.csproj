@@ -3,7 +3,7 @@
     <TargetFramework>net48</TargetFramework>
     <Nullable>annotations</Nullable>
     <LangVersion>12.0</LangVersion>
-    <Version>47.2.0</Version>
+    <Version>47.4.0</Version>
     <Authors>leka2002</Authors>
     <Description>AllInOne, based on Unbound v41 by leka2002.</Description>
   </PropertyGroup>
@@ -56,6 +56,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Features/World/LongshipUpgrades/Assets/*" Exclude="Features/World/LongshipUpgrades/Assets/*.cs" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Features/World/Sailing/Assets/*" LogicalName="AllInOne.Sailing.%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="CopyPreloader" AfterTargets="Build">
     <Copy SourceFiles="@(PreloaderAssembly)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />

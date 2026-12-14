@@ -33,6 +33,15 @@ internal static class SaveKeys
 	internal const string SkillPeak = "AllInOne.Skills.Peak.";
 	internal const string SkillsImported = "AllInOne.Skills.Imported";
 	internal const string ShipPrefix = "AllInOne.Longship.";
+	internal const string ShipWindOn = "AllInOne.Sailing.WindOn";
+	internal const string StorageSkipped = "AllInOne.Logistics.Skipped.";
+	internal const string LegacyStorageSkipped = "InventoryTools.Excluded";
+	internal const string ShipAnchor = "AllInOne.Sailing.Anchor";
+	internal const string ShipAnchorPosition = "AllInOne.Sailing.AnchorPosition";
+	internal const string LegacyShipAnchor = "BoatAnchored";
+	internal const string LogisticsLease = "AllInOne.Logistics.Lease";
+	internal const string Wardrobe = "AllInOne.Wardrobe";
+	internal const string LegacyWardrobe = "CDEV_EquipmentSlots_look";
 	internal const string LegacyQuiver = "BetterArchery.QuiverPrefab";
 	internal const string Quiver = "AllInOne.Quiver";
 	internal const string BuildUsage = "AllInOne.BuildMenu.Usage";
@@ -46,6 +55,8 @@ internal static class SaveKeys
 	internal static readonly int FloraPlaceAnywhere = "AllInOne.Flora.PlaceAnywhere".GetStableHashCode();
 	internal const string GuardianPowers = "AllInOne.GuardianPowers";
 	internal const string LockedSlots = "AllInOne.Inventory.LockedSlots";
+	internal const string LegacyStorageLocks = "InventoryTools.Locks";
+	internal const string LegacyStorageLabel = "InventoryTools.Label";
 	internal const string HomeCooldown = "AllInOne.Teleport.Cooldown.Home";
 	internal const string PlayerCooldown = "AllInOne.Teleport.Cooldown.Player";
 	internal const string MapCooldown = "AllInOne.Teleport.Cooldown.Map";

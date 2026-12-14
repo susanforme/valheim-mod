@@ -76,10 +76,10 @@ internal static class SlotLock
 		}
 		_loadedFor = localPlayer;
 		Locked.Clear();
-		if (localPlayer == null || !localPlayer.m_customData.TryGetValue(SaveKeys.LockedSlots, out var value) || string.IsNullOrEmpty(value))
-		{
-			return;
-		}
+		if (localPlayer == null) return;
+		if (!localPlayer.m_customData.TryGetValue(SaveKeys.LockedSlots, out var value) &&
+			!localPlayer.m_customData.TryGetValue(SaveKeys.LegacyStorageLocks, out value)) return;
+		if (string.IsNullOrEmpty(value)) return;
 		string[] array = value.Split(new char[1] { ';' });
 		for (int i = 0; i < array.Length; i++)
 		{
@@ -106,7 +106,8 @@ internal static class SlotLock
 			x = item.y;
 			list.Add(text + "," + x);
 		}
-		if (list.Count == 0)
+		// Leave an explicit empty override to avoid restoring old locks after the last unlock.
+		if (list.Count == 0 && !localPlayer.m_customData.ContainsKey(SaveKeys.LegacyStorageLocks))
 		{
 			localPlayer.m_customData.Remove(SaveKeys.LockedSlots);
 		}
@@ -129,17 +130,18 @@ internal static class SlotLock
 		}
 		InventoryGui instance = InventoryGui.instance;
 		Vector2i? vector2i = GridHover.Cell((instance != null) ? instance.m_playerGrid : null);
-		if (vector2i.HasValue)
-		{
-			Load();
-			bool flag = !Locked.Remove(vector2i.Value);
-			if (flag)
-			{
-				Locked.Add(vector2i.Value);
-			}
-			Save();
-			localPlayer.Message(MessageHud.MessageType.Center, flag ? Loc.T("slot_locked") : Loc.T("slot_unlocked"));
-		}
+		if (vector2i.HasValue) Toggle(vector2i.Value);
+	}
+
+	internal static void Toggle(Vector2i slot)
+	{
+		var player = Player.m_localPlayer;
+		if (!Settings.Ready || !Enabled || !player) return;
+		Load();
+		bool locked = !Locked.Remove(slot);
+		if (locked) Locked.Add(slot);
+		Save();
+		player.Message(MessageHud.MessageType.Center, locked ? Loc.T("slot_locked") : Loc.T("slot_unlocked"));
 	}
 
 	internal static void Paint(InventoryGrid grid)

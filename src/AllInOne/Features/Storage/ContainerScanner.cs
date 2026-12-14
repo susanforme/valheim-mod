@@ -180,7 +180,7 @@ internal static class ContainerScanner
 	internal static bool Claim(Container container)
 	{
 		ZNetView nView = GetNView(container);
-		if (nView == null || !nView.IsValid())
+		if (nView == null || !nView.IsValid() || Logistics.LogisticsModule.Reserved(nView.GetZDO()))
 		{
 			return false;
 		}

@@ -19,6 +19,17 @@ LEGACY = {
     "ASharpPen-Spawn_That": "asharppen.valheim.spawn_that",
     "MidnightMods-ImpactfulSkills": "MidnightsFX.ImpactfulSkills",
     "Azumatt-Hooked": "Azumatt.Hooked",
+    "mtnewton-ItemStacks": "net.mtnewton.itemstacks",
+}
+LEGACY_MANUAL = {
+    "DFG-ShipSense": "com.dfg.shipsense",
+    "fabenejr-VikingOarsmen": "com.fabenejr.vikingoarsmen",
+    "KalellModding-BoatAnchor": "com.kalellmodding.BoatAnchor",
+    "CDEVx-CDEV_EquipmentSlots": "cdev.equipmentslots",
+    "CharmingBeaver-StorageMaster": "charmingbeaver.valheim.storagemaster",
+    "Zellds-SmartCraftStorage": "com.zellds.smartcraftstorage",
+    "Azumatt-AzuAutoStore": "Azumatt.AzuAutoStore",
+    "ZenDragon-ZenDistributor": "ZenDragon.ZenDistributor",
 }
 
 
@@ -35,13 +46,13 @@ def check_profile():
     profile = read(ROOT / "profiles" / "valheim.json")
     mods = {m["name"]: m for m in profile["mods"]}
     require(len(mods) == len(profile["mods"]), "Duplicate mod")
-    require(not mods.keys() & LEGACY.keys(), "Legacy plugin still in profile")
+    require(not mods.keys() & (LEGACY.keys() | LEGACY_MANUAL.keys()), "Legacy plugin still in profile")
     require(not set(profile["configOwners"].values()) - mods.keys(), "Orphaned config owner")
     plugin = (AIO / "AllInOnePlugin.cs").read_text()
     legacy = (AIO / "Core" / "LegacyModuleConfig.cs").read_text()
-    for name, guid in LEGACY.items():
+    for name, guid in (LEGACY | LEGACY_MANUAL).items():
         require(f'BepInIncompatibility("{guid}")' in plugin, f"Conflict missing for {name}")
-        if name != "ASharpPen-Spawn_That":
+        if name in LEGACY and name != "ASharpPen-Spawn_That":
             require(f'Read("{guid}",' in legacy, f"Missing importer for {name}")
     for name in ("AllInOne", "ValheimCN"):
         version = mods["Anonymous-" + name]["version"]
@@ -75,7 +86,7 @@ def check_archive(file, expected):
                 "Stale preloader")
         require(not any(Path(n).name.lower() in ("valperfpatcher.preloader.dll", "valperfpatcher.dll",
                                                 "valheimcommunitypatch.dll", "network.dll") for n in names), "Standalone patch still installed")
-        for config in LEGACY.values():
+        for config in (LEGACY | LEGACY_MANUAL).values():
             require(f"BepInEx/config/{config}.cfg" not in names, f"Obsolete preset: {config}")
         require(not any(n.startswith("BepInEx/config/spawn_that.") for n in names), "Legacy spawner")
         require(archive.testzip() is None, "Corrupt archive")

@@ -48,6 +48,7 @@ public partial class AllInOnePlugin
 		ShowChestSlots = Settings.Bind("9. Inventory", "ShowChestSlots", false, Loc.T("Bindings.Show_chest_slots"), Loc.T("config.Bindings.ShowChestSlots.help"));
 		BigStacks = Settings.Bind("9. Inventory", "BigStacks", false, Loc.T("Bindings.Bigger_stacks"), Loc.T("config.Bindings.BigStacks.help"));
 		MaxStackSize = Settings.Bind("9. Inventory", "MaxStackSize", 999, Loc.T("Bindings.Max_Stack_Size"), Loc.T("config.Bindings.MaxStackSize.help"), new AcceptableValueRange<int>(50, 9999));
+		InventorySize.Bind();
 		ChestSizeEnabled = Settings.Bind("9. Inventory", "ChestSizeEnabled", false, Loc.T("Bindings.Chest_Size_Enabled"), Loc.T("config.Bindings.ChestSizeEnabled.help"));
 		ChestRows = Settings.Bind("9. Inventory", "ChestRows", "", Loc.T("Bindings.Chest_Rows"), Loc.T("config.Bindings.ChestRows.help"));
 

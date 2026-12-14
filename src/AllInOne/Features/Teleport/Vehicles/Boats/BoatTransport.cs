@@ -390,7 +390,7 @@ internal static class BoatTransport
 			if (!(item == null))
 			{
 				float sqrMagnitude = (item.transform.position - position).sqrMagnitude;
-				if (!(sqrMagnitude > num) && !(sqrMagnitude >= num2) && !HasPlayersAboard(item))
+				if (!(sqrMagnitude > num) && !(sqrMagnitude >= num2) && !HasPlayersAboard(item) && !Sailing.ShipPhysics.Anchored(item.m_nview?.GetZDO()))
 				{
 					num2 = sqrMagnitude;
 					ship = item;
@@ -468,7 +468,7 @@ internal static class BoatTransport
 
 	public static bool IsCurrentShortcutTarget(Player player, Ship boat, TeleportWorld portal, Teleport dungeon, BoatTransitionKind transition)
 	{
-		if (player == null || boat == null || player.IsDead() || !BoatsModule.IsEnabled || !BoatsModule.IsHotkeyConfigured || BoatShortcutInput.IsUiBlocking() || !BoatsModule.Policy.IsTransitionEnabled(transition) || HasPlayersAboard(boat) || (boat.transform.position - player.transform.position).sqrMagnitude > BoatsModule.Policy.SearchRadius * BoatsModule.Policy.SearchRadius)
+		if (player == null || boat == null || player.IsDead() || !BoatsModule.IsEnabled || !BoatsModule.IsHotkeyConfigured || BoatShortcutInput.IsUiBlocking() || !BoatsModule.Policy.IsTransitionEnabled(transition) || HasPlayersAboard(boat) || Sailing.ShipPhysics.Anchored(boat.m_nview?.GetZDO()) || (boat.transform.position - player.transform.position).sqrMagnitude > BoatsModule.Policy.SearchRadius * BoatsModule.Policy.SearchRadius)
 		{
 			return false;
 		}
@@ -673,7 +673,7 @@ internal static class BoatTransport
 		BoatArrivalAction boatArrivalAction = BoatArrivalDecision.Select(ship != null, zDO != null, flag2, pending.SourceUnoccupied, ship != null && !HasPlayersAboard(ship));
 		pending.MovePath = (flag ? boatArrivalAction.ToString() : placementOutcome);
 		pending.Completion = pending.Attempt.Complete(nativeStarted: true, nativeSucceeded: true, flag, boatArrivalAction != BoatArrivalAction.Skip);
-		if (pending.Completion.ShouldMoveBoat && zDO != null && zDO.IsOwner())
+		if (pending.Completion.ShouldMoveBoat && zDO != null && zDO.IsOwner() && !Sailing.ShipPhysics.Anchored(zDO))
 		{
 			pending.MovedTo = MoveBoat(ship, zDO, landing, landingRotation);
 			pending.BoatWriteAt = Time.time;

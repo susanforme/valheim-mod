@@ -15,7 +15,7 @@ internal static class SmelterHold
 			_nview = AccessTools.FieldRefAccess<Smelter, ZNetView>("m_nview");
 		}
 		ZNetView zNetView = _nview(s);
-		if (!(zNetView != null) || !zNetView.IsValid())
+		if (!zNetView || !zNetView.IsValid() || !zNetView.IsOwner())
 		{
 			return null;
 		}
@@ -57,7 +57,7 @@ internal static class SmelterHold
 		bool waiting = false;
 		if (Production.AutoDeposit && AutomationRules.Allows(s, AutomationAction.Output))
 		{
-			num -= Production.Deposit(gameObject, num, s.transform.position, out waiting);
+			num -= Production.Deposit(gameObject, num, s, out waiting);
 		}
 		if (num > 0 && !waiting)
 		{
@@ -121,7 +121,8 @@ internal static class Patch_Smelter_Spawn_Deposit
 {
 	private static bool Prefix(Smelter __instance, string ore, ref int stack)
 	{
-		if (!Production.AutoDeposit || !AutomationRules.Allows(__instance, AutomationAction.Output) || stack <= 0)
+		if (!Production.AutoDeposit || !__instance.m_nview || !__instance.m_nview.IsValid() ||
+			!__instance.m_nview.IsOwner() || !AutomationRules.Allows(__instance, AutomationAction.Output) || stack <= 0)
 		{
 			return true;
 		}
@@ -142,7 +143,7 @@ internal static class Patch_Smelter_Spawn_Deposit
 			return true;
 		}
 		bool waiting;
-		int num = Production.Deposit(gameObject, stack, __instance.transform.position, out waiting);
+		int num = Production.Deposit(gameObject, stack, __instance, out waiting);
 		stack -= num;
 		if (stack > 0 && waiting && SmelterHold.Add(__instance, gameObject.name, stack))
 		{

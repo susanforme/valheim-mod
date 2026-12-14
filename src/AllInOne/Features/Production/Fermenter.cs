@@ -95,7 +95,7 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 		Vector3 position = f.transform.position;
 		foreach (Fermenter.ItemConversion item2 in f.m_conversion)
 		{
-			if (item2 != null && !(item2.m_from == null) && Production.TakeOne(item2.m_from.m_itemData.m_shared.m_name, position))
+			if (item2 != null && !(item2.m_from == null) && Production.TakeOne(item2.m_from.m_itemData.m_shared.m_name, f))
 			{
 				f.m_addedEffects.Create(position, f.transform.rotation);
 				zdo.Set(ZDOVars.s_content, item2.m_from.gameObject.name.GetStableHashCode());
@@ -114,7 +114,7 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 		{
 			return;
 		}
-		int num2 = Production.Deposit(itemConversion.m_to.gameObject, itemConversion.m_producedItems, __instance.transform.position);
+		int num2 = Production.Deposit(itemConversion.m_to.gameObject, itemConversion.m_producedItems, __instance);
 		if (num2 > 0)
 		{
 			for (int i = num2; i < itemConversion.m_producedItems; i++)

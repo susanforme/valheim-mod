@@ -79,6 +79,7 @@ internal static class Session
 		SteamLimits.Reset();
 		PublicPositions.Reset();
 		WorldUpdates.Reset();
+		Production.ResetSession();
 	}
 
 	internal static void Tick()

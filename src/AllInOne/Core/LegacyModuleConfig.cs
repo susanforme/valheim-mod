@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using BepInEx.Configuration;
@@ -34,6 +35,7 @@ internal static class LegacyModuleConfig
 		Read("shudnal.ExtraSlots", "ExtraSlots");
 		Read("shudnal.MyLittleUI", "LittleUI");
 		Read("com.maxsch.valheim.vnei", "Encyclopedia");
+		Read("net.mtnewton.itemstacks", "ItemStacks");
 
 		void Read(string id, string module, string migration = null)
 		{
@@ -76,6 +78,25 @@ internal static class LegacyModuleConfig
 					{
 						if (value.Equals("On", StringComparison.OrdinalIgnoreCase)) value = "true";
 						else if (value.Equals("Off", StringComparison.OrdinalIgnoreCase)) value = "false";
+					}
+					if (module == "ItemStacks")
+					{
+						string target = (key.Section, key.Key) switch
+						{
+							("ItemStacks.ItemStackSize", "enabled") => "BigStacks",
+								("ItemStacks.ItemMultipliers", "stack_size_multiplier") => "StackSizeMultiplier",
+								("ItemStacks.ItemWeight", "enabled") => "ItemWeightRules",
+								("ItemStacks.ItemMultipliers", "weight_multiplier") => "ItemWeightMultiplier",
+								_ => null
+						};
+						if (target == "StackSizeMultiplier" && float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture,
+							out float multiplier) && multiplier == 0f)
+						{
+							// ItemStacks rounds zero to a cap of one. AllInOne reserves zero for its original fixed-cap mode.
+							value = "0.00001";
+						}
+						if (target != null) imported[new ConfigDefinition("9. Inventory", target)] = value;
+						continue;
 					}
 					imported[new ConfigDefinition(section, key.Key)] = value;
 				}

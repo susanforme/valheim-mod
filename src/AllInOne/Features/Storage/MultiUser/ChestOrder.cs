@@ -16,7 +16,7 @@ internal sealed class ChestOrder
 	internal int Amount;
 	internal Vector2i Slot, Destination, PlayerSlot;
 	internal Item Expected, Other, Offer;
-	internal bool Nearby;
+	internal bool Nearby, Warehouse;
 
 	internal Item ReturnItem => Kind switch
 	{
@@ -45,7 +45,28 @@ internal sealed class ChestOrder
 
 	internal static bool Stackable(Item a, Item b) => a != null && b != null && a.m_shared.m_maxStackSize > 1 &&
 		a.m_dropPrefab == b.m_dropPrefab && a.IsSameType(b) && a.m_cheated == b.m_cheated &&
-		a.m_variant == b.m_variant && SameData(a, b);
+		a.m_variant == b.m_variant && a.m_quality == b.m_quality && a.m_worldLevel == b.m_worldLevel &&
+		a.m_crafterID == b.m_crafterID && (a.m_crafterID == 0 || a.m_crafterName == b.m_crafterName) &&
+		a.m_durability.Equals(b.m_durability) && SameData(a, b);
+
+	// Warehouse requests may address a precise cell, but cannot invoke arbitrary
+	// shared-chest operations or obtain a swap return for an automatic placement.
+	internal bool ValidWarehouse()
+	{
+		if (!Warehouse || Nearby || Amount <= 0 || Amount > ushort.MaxValue ||
+			Expected?.m_shared.m_questItem == true || Other?.m_shared.m_questItem == true ||
+			Offer?.m_shared.m_questItem == true) return false;
+		return Kind switch
+		{
+			ActionKind.Put => Offer != null && Offer.m_stack == Amount && Other == null &&
+				Slot == Destination && (Slot != Any || Expected == null) && PlayerSlot != Any,
+			ActionKind.Take => Expected != null && Slot != Any && Other == null &&
+				PlayerSlot == Destination && (Offer == null || PlayerSlot != Any && Amount == Expected.m_stack),
+			ActionKind.Move => Expected != null && Slot != Any && Destination != Any && Destination != Slot &&
+				PlayerSlot == Destination && Offer == null,
+			_ => false
+		};
+	}
 
 	internal static Inventory Copy(Inventory inventory)
 	{
@@ -112,7 +133,9 @@ internal sealed class ChestOrder
 		if (Kind == ActionKind.Put)
 		{
 			if (Offer == null || Offer.m_stack != Amount || Other != null) return false;
-			if (source == null || Stackable(source, Offer)) return Insert(copy, Offer, Slot);
+			// Choose swap versus merge from the same snapshot that determines
+			// ReturnItem. A serialized durability round-off must not change this.
+			if (source == null || Stackable(Expected, Offer)) return Insert(copy, Offer, Slot);
 		}
 		else if (source == null || Amount > source.m_stack || Kind < ActionKind.Take || Kind > ActionKind.Trash ||
 			Kind == ActionKind.Eat && (Amount != 1 || source.m_shared.m_itemType != Item.ItemType.Consumable) ||
@@ -128,7 +151,7 @@ internal sealed class ChestOrder
 		{
 			if (Destination == Slot || !Valid(copy, Destination)) return false;
 			var target = At(copy, Destination);
-			if (!Equal(target, Other)) return false;
+			if (!Equal(target, Other) || target?.m_shared.m_questItem == true || target?.m_equipped == true) return false;
 			if (target != null && !Stackable(target, source))
 			{
 				if (Amount != source.m_stack) return false;
@@ -145,7 +168,7 @@ internal sealed class ChestOrder
 
 	// The game's own item format includes custom data, quality, world level and the
 	// cheated flag. Resolve shared attributes locally, never from network-provided data.
-	private static void WriteItem(ZPackage packet, Item item)
+	internal static void WriteItem(ZPackage packet, Item item)
 	{
 		packet.Write(item != null);
 		if (item == null) return;
@@ -157,7 +180,7 @@ internal sealed class ChestOrder
 		packet.Write(item.m_durability);
 	}
 
-	private static Item ReadItem(ZPackage packet)
+	internal static Item ReadItem(ZPackage packet)
 	{
 		if (!packet.ReadBool()) return null;
 		var (hash, item) = Item.Load(packet, Version.Item.ChunksNCheats);
@@ -183,12 +206,20 @@ internal sealed class ChestOrder
 		WriteItem(packet, Expected);
 		WriteItem(packet, Other);
 		WriteItem(packet, Offer);
+		// Older escrow records end after Offer. Ordinary transfers retain that format.
+		if (Warehouse) packet.Write(true);
 	}
 
-	internal static ChestOrder Read(ZPackage packet) => new()
+	internal static ChestOrder Read(ZPackage packet)
 	{
-		Kind = (ActionKind)packet.ReadByte(), Amount = packet.ReadInt(),
-		Slot = packet.ReadVector2i(), Destination = packet.ReadVector2i(), PlayerSlot = packet.ReadVector2i(),
-		Nearby = packet.ReadBool(), Expected = ReadItem(packet), Other = ReadItem(packet), Offer = ReadItem(packet)
-	};
+		var order = new ChestOrder
+		{
+			Kind = (ActionKind)packet.ReadByte(), Amount = packet.ReadInt(),
+			Slot = packet.ReadVector2i(), Destination = packet.ReadVector2i(), PlayerSlot = packet.ReadVector2i(),
+			Nearby = packet.ReadBool(), Expected = ReadItem(packet), Other = ReadItem(packet), Offer = ReadItem(packet)
+		};
+		if (packet.Size() - packet.GetPos() == 1 && packet.ReadBool()) order.Warehouse = true;
+		if (order.Warehouse && order.Nearby) throw new InvalidDataException();
+		return order;
+	}
 }

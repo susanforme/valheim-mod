@@ -2,7 +2,9 @@
 
 基于 [leka2002 的 Unbound v41](https://www.nexusmods.com/valheim/mods/3702) 整理。项目使用 .NET Framework 4.8，主插件与移植模块编译到同一个 `AllInOne.dll`。
 
-[模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
+[内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
+
+47.4.0 增加[航海、仓储与装备外观](Modules.md#4740-航海仓储与装备外观)。已装相关独立插件的用户按迁移表检查存档和配置，各端一并更新。
 
 47.2.0 内置 [Network](Features/Network)，统一调度世界对象更新、优化 Steam 连接并平滑公开玩家标记。各端移走独立 Network.dll，保留旧配置供首次导入。安装及调优见[网络优化说明](Modules.md#4720-多人网络优化)。
 

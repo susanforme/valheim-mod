@@ -23,7 +23,7 @@ internal static class ChestTransfers
 	private static Player owner;
 	private static string prefix;
 	private static float noticeAt, queryAt, reserveUntil;
-	private static bool Busy => Pending.Count > 0;
+	internal static bool Busy => Pending.Count > 0;
 	internal static bool ReservingSlot => Busy && Time.unscaledTime < reserveUntil;
 
 	internal static void Clear()
@@ -113,9 +113,11 @@ internal static class ChestTransfers
 		return preview;
 	}
 
-	internal static bool Start(Container box, Inventory bag, ActionKind kind, Item item, int amount, Vector2i to, bool swap = false)
+	internal static bool Start(Container box, Inventory bag, ActionKind kind, Item item, int amount, Vector2i to,
+		bool swap = false, bool warehouse = false)
 	{
-		if (!ChestModule.Enabled || !ChestModule.Shareable(box) || box.m_nview.IsOwner() || !box.m_nview.HasOwner() ||
+		if ((!warehouse && !ChestModule.Enabled || warehouse && !Logistics.LogisticsModule.Enabled) ||
+			!ChestModule.Shareable(box) || !warehouse && box.m_nview.IsOwner() || !box.m_nview.HasOwner() ||
 			item == null || item.m_shared.m_questItem || amount <= 0 || amount > item.m_stack || Pending.Count >= 256) return false;
 		var local = Player.m_localPlayer;
 		if (!local || !AreaStackRestockHelper.CanAccess(box, local)) return false;
@@ -135,7 +137,7 @@ internal static class ChestTransfers
 			Kind = kind, Amount = amount, Slot = slot, Destination = to,
 			PlayerSlot = kind == ActionKind.Put ? item.m_gridPos : to,
 			Expected = At(chest, slot)?.Clone(),
-			Nearby = AreaStackRestockHelper.VisitingNearby
+			Nearby = !warehouse && AreaStackRestockHelper.VisitingNearby, Warehouse = warehouse
 		};
 		Item outgoing = null;
 		if (kind is ActionKind.Put or ActionKind.Take or ActionKind.Move)
@@ -183,7 +185,7 @@ internal static class ChestTransfers
 			Id = zdo.m_uid, Bag = bag, Chest = chest, Order = order, QueryAt = Time.unscaledTime + 4
 		});
 		if (bag != null) reserveUntil = Time.unscaledTime + 4;
-		if (ChestAuthority.Submit(zdo, token, order)) return order.Amount == amount;
+		if (ChestAuthority.Submit(zdo, token, order)) return warehouse || order.Amount == amount;
 		Resolve(zdo.m_uid, token, false);
 		Notice(Loc.T("ChestTransfers.Chest_connection_not_ready_Try_again_shortly"));
 		return false;

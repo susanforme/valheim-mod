@@ -54,6 +54,13 @@ internal static class ChestSizes
 		}
 	}
 
+	internal static int ConfiguredHeight(Container prefab)
+	{
+		if (!IsChest(prefab) || AllInOnePlugin.ChestSizeEnabled?.Value != true) return prefab.m_height;
+		Refresh();
+		return Rows.TryGetValue(Key(prefab.gameObject), out int height) ? height : prefab.m_height;
+	}
+
 	internal static void Apply(Container c)
 	{
 		SyncScene();

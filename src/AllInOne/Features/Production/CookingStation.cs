@@ -96,20 +96,20 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			bool flag = Production.AutoDeposit && !recordCrafter && AutomationRules.Allows(__instance, AutomationAction.Output);
 			if (flag)
 			{
-				TakeDone(__instance, zNetView, zDO, position, Player.IsPlayerInRange(position, 3f));
+				TakeDone(__instance, zNetView, zDO, Player.IsPlayerInRange(position, 3f));
 			}
 			if (Production.AutoLoad && !recordCrafter && AutomationRules.Allows(__instance, AutomationAction.Input) && (flag || !__instance.m_canOvercookItems))
 			{
-				Load(__instance, zNetView, zDO, position);
+				Load(__instance, zNetView, zDO);
 			}
 			if (Production.AutoFuel && AutomationRules.Allows(__instance, AutomationAction.Fuel))
 			{
-				Refuel(__instance, zDO, position);
+				Refuel(__instance, zDO);
 			}
 		}
 	}
 
-	private static void TakeDone(CookingStation c, ZNetView nview, ZDO zdo, Vector3 pos, bool someoneNear)
+	private static void TakeDone(CookingStation c, ZNetView nview, ZDO zdo, bool someoneNear)
 	{
 		for (int i = 0; i < c.m_slots.Length; i++)
 		{
@@ -117,7 +117,7 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			if (!(text == "") && IsDone(c, text) && (!someoneNear || AboutToBurn(c, zdo, i, text)))
 			{
 				GameObject gameObject = ((ObjectDB.instance != null) ? ObjectDB.instance.GetItemPrefab(text) : null);
-				if (!(gameObject == null) && Production.Deposit(gameObject, 1, pos) > 0)
+				if (!(gameObject == null) && Production.Deposit(gameObject, 1, c) > 0)
 				{
 					Clear(zdo, i);
 					nview.InvokeRPC(ZNetView.Everybody, "RPC_SetSlotVisual", i, "");
@@ -127,7 +127,7 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 		}
 	}
 
-	private static bool Burning(CookingStation c, ZDO zdo, Vector3 pos)
+	private static bool Burning(CookingStation c, ZDO zdo)
 	{
 		if (c.m_requireFire && _isFireLit != null && (bool)_isFireLit.Invoke(c, null))
 		{
@@ -143,19 +143,19 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 		}
 		if (Production.AutoFuel && AutomationRules.Allows(c, AutomationAction.Fuel))
 		{
-			return Production.CountNearby(c.m_fuelItem.m_itemData.m_shared.m_name, pos) > 0;
+			return Production.CountNearby(c.m_fuelItem.m_itemData.m_shared.m_name, c) > 0;
 		}
 		return false;
 	}
 
-	private static void Load(CookingStation c, ZNetView nview, ZDO zdo, Vector3 pos)
+	private static void Load(CookingStation c, ZNetView nview, ZDO zdo)
 	{
 		if (c.m_conversion == null || c.m_conversion.Count == 0)
 		{
 			return;
 		}
 		int num = FreeSlot(c, zdo);
-		if (num < 0 || !Burning(c, zdo, pos))
+		if (num < 0 || !Burning(c, zdo))
 		{
 			return;
 		}
@@ -168,8 +168,8 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			string name = item.m_from.m_itemData.m_shared.m_name;
 			string name2 = item.m_from.gameObject.name;
 			int num2 = ((AllInOnePlugin.CookingReserve != null) ? Mathf.Max(0, AllInOnePlugin.CookingReserve.Value) : 0);
-			int num3 = ((num2 > 0) ? Production.CountNearby(name, pos) : int.MaxValue);
-			while (num >= 0 && num3 > num2 && Production.TakeOne(name, pos))
+			int num3 = ((num2 > 0) ? Production.CountNearby(name, c) : int.MaxValue);
+			while (num >= 0 && num3 > num2 && Production.TakeOne(name, c))
 			{
 				zdo.Set("slot" + num, name2);
 				zdo.Set("slot" + num, 0f);
@@ -190,14 +190,14 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 		}
 	}
 
-	private static void Refuel(CookingStation c, ZDO zdo, Vector3 pos)
+	private static void Refuel(CookingStation c, ZDO zdo)
 	{
 		if (c.m_useFuel && !(c.m_fuelItem == null) && c.m_maxFuel > 0 && HaveRaw(c, zdo))
 		{
 			string name = c.m_fuelItem.m_itemData.m_shared.m_name;
 			float num = zdo.GetFloat(ZDOVars.s_fuel);
 			int num2 = 0;
-			while (num <= (float)(c.m_maxFuel - 1) && num2 < 10 && Production.TakeOne(name, pos))
+			while (num <= (float)(c.m_maxFuel - 1) && num2 < 10 && Production.TakeOne(name, c))
 			{
 				num += 1f;
 				num2++;

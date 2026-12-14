@@ -41,6 +41,15 @@ namespace AllInOne.MultiUser
 			box.m_nview && box.m_nview.IsValid() && !box.m_nview.GetZDO().GetBool(SaveKeys.ChestIgnore) &&
 			box.GetType().FullName != "OdinShip.ShipContainer";
 
+		// Reading or transferring one stack through the current owner never requires
+		// an ownership handoff. A logistics lease, however, is always exclusive.
+		internal static bool AllowsNearby(ZDO record, Container live)
+		{
+			if (Logistics.LogisticsModule.Reserved(record)) return false;
+			if (record.GetInt(ZDOVars.s_inUse) == 0 && (!live || !live.IsInUse())) return true;
+			return Enabled && (!live || Shareable(live));
+		}
+
 		internal static bool Remote(Inventory inventory, out Container box)
 		{
 			box = null;

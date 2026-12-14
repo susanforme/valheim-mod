@@ -49,6 +49,23 @@ internal class StoreTakeAllModule
 		return (item.m_gridPos.y > 0 || includeHotbar) && (QSSConfig.StoreTakeAllConfig.StoreAllIncludesEquippedItems.Value || !item.m_equipped) && !playerConfig.IsItemNameOrSlotFavorited(item) && !CompatibilitySupport.IsEquipOrQuickSlot(inventoryHeight, inventoryWidth, item.m_gridPos);
 	}
 
+	internal static List<ItemDrop.ItemData> OrderedItems(Player player, Inventory fromInventory, bool takeAllOverride)
+	{
+		List<ItemDrop.ItemData> list;
+		if (takeAllOverride)
+		{
+			list = new List<ItemDrop.ItemData>(fromInventory.m_inventory);
+		}
+		else
+		{
+			UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
+			bool includeHotbar = QSSConfig.GeneralConfig.OverrideHotkeyBarBehavior.Value != QSSConfig.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && QSSConfig.StoreTakeAllConfig.StoreAllIncludesHotkeyBar.Value;
+			list = fromInventory.m_inventory.Where((ItemDrop.ItemData item) => ShouldStoreItem(item, playerConfig, fromInventory.GetHeight(), fromInventory.GetWidth(), includeHotbar)).ToList();
+		}
+		list.Sort((ItemDrop.ItemData a, ItemDrop.ItemData b) => Helper.CompareSlotOrder(a.m_gridPos, b.m_gridPos));
+		return list;
+	}
+
 	internal static void TakeAllItemsInOrder(Player player)
 	{
 		if (AreaStackRestockHelper.CanAccess(InventoryGui.instance.m_currentContainer, player))
@@ -76,18 +93,7 @@ internal class StoreTakeAllModule
 			return;
 		}
 		InventoryGui.instance.SetupDragItem((ItemDrop.ItemData)null, (Inventory)null, 0);
-		List<ItemDrop.ItemData> list;
-		if (takeAllOverride)
-		{
-			list = new List<ItemDrop.ItemData>(fromInventory.m_inventory);
-		}
-		else
-		{
-			UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
-			bool includeHotbar = QSSConfig.GeneralConfig.OverrideHotkeyBarBehavior.Value != QSSConfig.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && QSSConfig.StoreTakeAllConfig.StoreAllIncludesHotkeyBar.Value;
-			list = fromInventory.m_inventory.Where((ItemDrop.ItemData item) => ShouldStoreItem(item, playerConfig, fromInventory.GetHeight(), fromInventory.GetWidth(), includeHotbar)).ToList();
-		}
-		list.Sort((ItemDrop.ItemData a, ItemDrop.ItemData b) => Helper.CompareSlotOrder(a.m_gridPos, b.m_gridPos));
+		var list = OrderedItems(player, fromInventory, takeAllOverride);
 		int num = 0;
 		foreach (ItemDrop.ItemData item in list)
 		{

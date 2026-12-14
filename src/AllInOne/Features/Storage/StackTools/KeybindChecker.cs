@@ -179,9 +179,11 @@ public static class KeybindChecker
 
 	internal const string joyTrash = "DPadRight";
 
-	public static bool IgnoreKeyPresses()
+	public static bool IgnoreKeyPresses() => GameplayWindows.AnyOpen || InputBlocked();
+
+	internal static bool InputBlocked()
 	{
-		return ConfigActions.ManagerOpen || GameplayWindows.AnyOpen || IgnoreKeyPressesDueToPlayer(Player.m_localPlayer) || !ZNetScene.instance || Minimap.IsOpen() || Menu.IsVisible() || Console.IsVisible() || StoreGui.IsVisible() || TextInput.IsVisible() || ((bool)Chat.instance && Chat.instance.HasFocus()) || ((bool)ZNet.instance && ZNet.instance.InPasswordDialog()) || ((bool)TextViewer.instance && TextViewer.instance.IsVisible());
+		return ConfigActions.ManagerOpen || IgnoreKeyPressesDueToPlayer(Player.m_localPlayer) || !ZNetScene.instance || Minimap.IsOpen() || Menu.IsVisible() || Console.IsVisible() || StoreGui.IsVisible() || TextInput.IsVisible() || ((bool)Chat.instance && Chat.instance.HasFocus()) || ((bool)ZNet.instance && ZNet.instance.InPasswordDialog()) || ((bool)TextViewer.instance && TextViewer.instance.IsVisible());
 	}
 
 	private static bool IgnoreKeyPressesDueToPlayer(Player player)

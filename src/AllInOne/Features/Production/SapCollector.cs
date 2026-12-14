@@ -77,7 +77,7 @@ internal static class Patch_SapCollector_UpdateTick_Deposit
 		int num2 = ((!(Game.instance != null)) ? 1 : Game.instance.ScaleDrops(__instance.m_spawnItem.m_itemData, 1));
 		if (num2 > 0)
 		{
-			int num3 = Production.Deposit(__instance.m_spawnItem.gameObject, num * num2, __instance.transform.position, num2);
+			int num3 = Production.Deposit(__instance.m_spawnItem.gameObject, num * num2, __instance, num2);
 			int num4 = Mathf.Min(num, num3 / num2);
 			if (num4 > 0)
 			{

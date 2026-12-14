@@ -56,15 +56,16 @@ internal class AreaStackRestockHelper
 
 	private static bool CanUseNearby(Container container, Player player)
 	{
-		if (!CanAccess(container, player) || container == InventoryGui.instance.m_currentContainer ||
-			!CheckPieceConfigs(container)) return false;
+		if (!CanAccess(container, player) || AllInOne.Logistics.StoragePreferences.IsSkipped(container) || container == InventoryGui.instance.m_currentContainer ||
+			!CheckPieceConfigs(container) ||
+			!AllInOne.MultiUser.ChestModule.AllowsNearby(container.m_nview.GetZDO(), container)) return false;
 		if (MultiUser) return container.m_nview.IsOwner() || AllInOne.MultiUser.ChestModule.Shareable(container);
-		return !container.IsInUse() && container.m_nview.GetZDO().GetInt("InUse") != 1 &&
-			(!container.m_wagon || !container.m_wagon.InUse()) &&
+		return (!container.m_wagon || !container.m_wagon.InUse()) &&
 			(IsTrueSingleplayer() || !container.transform.root.GetComponentInChildren<Ship>());
 	}
 
 	private static Player waiting;
+	internal static bool WaitingForOwner => waiting;
 
 	internal static bool WaitForOwner(Player player, float range, Action resume)
 	{
@@ -98,7 +99,7 @@ internal class AreaStackRestockHelper
 		finally { waiting = null; }
 	}
 
-	internal static int Visit(Player player, List<Container> containers, Func<Inventory,int> move)
+	internal static int Visit(Player player, List<Container> containers, Func<Container,int> move)
 	{
 		int moved = 0;
 		foreach (var container in containers)
@@ -107,7 +108,7 @@ internal class AreaStackRestockHelper
 			if (MultiUser)
 			{
 				VisitingNearby = true;
-				try { moved += move(container.m_inventory); }
+				try { moved += move(container); }
 				finally { VisitingNearby = false; }
 				continue;
 			}
@@ -115,7 +116,7 @@ internal class AreaStackRestockHelper
 			try
 			{
 				SetNonMUCContainerInUse(container, true);
-				moved += move(container.m_inventory);
+				moved += move(container);
 			}
 			finally
 			{

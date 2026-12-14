@@ -9,6 +9,12 @@ internal static class NetworkProtocol
 	internal const string StarLevel = "AllInOne.Skills.StarLevel";
 	internal const string Honey = "AllInOne.Skills.Honey";
 	internal const string ShipChange = "AllInOne.Ship.Change";
+	internal const string BoatDismantle = "AllInOne.Sailing.Dismantle";
+	internal const string GroundRules = "AllInOne.Logistics.GroundRules";
+	internal const string GroundPause = "AllInOne.Logistics.GroundPause";
+	internal const string Sailing = "AllInOne.Sailing";
+	internal const string Logistics = "AllInOne.Logistics.Transfer";
+	internal const string Wardrobe = "AllInOne.Wardrobe";
 	internal const string ShipMapRequest = "AllInOne.Ship.MapRequest";
 	internal const string ShipMapResponse = "AllInOne.Ship.MapResponse";
 	internal const string ShipMapSubmit = "AllInOne.Ship.MapSubmit";

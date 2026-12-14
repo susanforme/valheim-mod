@@ -57,11 +57,11 @@ public static class SortModule
 		switch (QSSConfig.SortConfig.SortCriteria.Value)
 		{
 		case QSSConfig.SortCriteriaEnum.TranslatedName:
-			return Localization.instance.Localize(item.m_shared.m_name);
+			return Loc.GameText(item.m_shared.m_name);
 		case QSSConfig.SortCriteriaEnum.Value:
 			return item.m_shared.m_value;
 		case QSSConfig.SortCriteriaEnum.Weight:
-			return item.m_shared.m_weight;
+			return item.GetNonStackedWeight();
 		case QSSConfig.SortCriteriaEnum.Type:
 		{
 			int itemType = (int)item.m_shared.m_itemType;
@@ -186,7 +186,15 @@ public static class SortModule
 			group itm by new
 			{
 				itm.m_shared.m_name,
-				itm.m_quality
+				itm.m_shared.m_maxStackSize,
+				itm.m_dropPrefab,
+				itm.m_quality,
+				itm.m_variant,
+				itm.m_worldLevel,
+				itm.m_cheated,
+				itm.m_crafterID,
+				crafterName = itm.m_crafterID == 0 ? null : itm.m_crafterName,
+				itm.m_durability
 			} into grouping
 			select grouping.ToList()).ToList();
 		foreach (List<ItemDrop.ItemData> item in list)

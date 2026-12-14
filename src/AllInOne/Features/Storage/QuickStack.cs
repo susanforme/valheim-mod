@@ -12,7 +12,9 @@ internal class QuickStackModule
 {
 	private static bool ShouldQuickStackItem(ItemDrop.ItemData item, UserConfig playerConfig, int inventoryHeight, int inventoryWidth, bool includeHotbar)
 	{
-		return item.m_shared.m_maxStackSize > 1 && (item.m_gridPos.y > 0 || includeHotbar) && !playerConfig.IsItemNameOrSlotFavorited(item) && !CompatibilitySupport.IsEquipOrQuickSlot(inventoryHeight, inventoryWidth, item.m_gridPos);
+		return !item.m_equipped && !item.m_shared.m_questItem && item.m_shared.m_maxStackSize > 1 &&
+			(item.m_gridPos.y > 0 || includeHotbar) && !playerConfig.IsItemNameOrSlotFavorited(item) &&
+			!CompatibilitySupport.IsEquipOrQuickSlot(inventoryHeight, inventoryWidth, item.m_gridPos);
 	}
 
 	private static bool ShouldAreaQuickStack(Container currentContainer)
@@ -55,9 +57,9 @@ internal class QuickStackModule
 		}
 		int num2 = 0;
 		Container container = (currentContainerOverride ? currentContainerOverride : InventoryGui.instance.m_currentContainer);
-		if (AreaStackRestockHelper.CanAccess(container, player))
+		if (AreaStackRestockHelper.CanAccess(container, player) && !AllInOne.Logistics.StoragePreferences.IsSkipped(container))
 		{
-			num2 = QuickStackIntoThisContainer(list2, list, player.GetInventory(), container.m_inventory);
+			num2 = QuickStackIntoThisContainer(list2, list, player.GetInventory(), container);
 		}
 		if (onlyQuickStackToCurrentContainer || !ShouldAreaQuickStack(container))
 		{
@@ -76,8 +78,10 @@ internal class QuickStackModule
 		ReportQuickStackResult(player, num2);
 	}
 
-	private static int QuickStackIntoThisContainer(List<ItemDrop.ItemData> trophies, List<ItemDrop.ItemData> nonTrophies, Inventory playerInventory, Inventory container, bool callPlayerInvChanged = true)
+	private static int QuickStackIntoThisContainer(List<ItemDrop.ItemData> trophies, List<ItemDrop.ItemData> nonTrophies, Inventory playerInventory, Container box, bool callPlayerInvChanged = true)
 	{
+		var container = box.m_inventory;
+		var record = box.m_nview.GetZDO();
 		int num = 0;
 		Helper.Log($"Starting quick stack: inventory count: {playerInventory.m_inventory.Count}, container count: {container.m_inventory.Count}", QSSConfig.DebugSeverity.Everything);
 		if (QSSConfig.QuickStackConfig.QuickStackTrophiesIntoSameContainer.Value && trophies != null && trophies.Count > 0)
@@ -90,7 +94,7 @@ internal class QuickStackModule
 					for (int num3 = trophies.Count - 1; num3 >= 0; num3--)
 					{
 						ItemDrop.ItemData item = trophies[num3];
-						if (container.AddItem(item))
+						if (AllInOne.Logistics.GroundStorage.Allows(record, item) && container.AddItem(item))
 						{
 							playerInventory.RemoveItem(item);
 							trophies.RemoveAt(num3);
@@ -107,7 +111,7 @@ internal class QuickStackModule
 			{
 				if (CompatibilitySupport.TryGetRestrictedContainer(container.m_name, out var allowedItem))
 				{
-					num = GetQuickStackCountIntoThisContainer(nonTrophies, playerInventory, container, num, allowedItem, checkDropPrefabName: true);
+					num = GetQuickStackCountIntoThisContainer(nonTrophies, playerInventory, container, record, num, allowedItem, checkDropPrefabName: true);
 				}
 			}
 			else
@@ -115,7 +119,7 @@ internal class QuickStackModule
 				for (int num4 = container.m_inventory.Count - 1; num4 >= 0; num4--)
 				{
 					string name = container.m_inventory[num4].m_shared.m_name;
-					num = GetQuickStackCountIntoThisContainer(nonTrophies, playerInventory, container, num, name, checkDropPrefabName: false);
+					num = GetQuickStackCountIntoThisContainer(nonTrophies, playerInventory, container, record, num, name, checkDropPrefabName: false);
 				}
 			}
 		}
@@ -127,13 +131,13 @@ internal class QuickStackModule
 		return num;
 	}
 
-	private static int GetQuickStackCountIntoThisContainer(List<ItemDrop.ItemData> nonTrophies, Inventory playerInventory, Inventory container, int movedStackCount, string containerItemName, bool checkDropPrefabName)
+	private static int GetQuickStackCountIntoThisContainer(List<ItemDrop.ItemData> nonTrophies, Inventory playerInventory, Inventory container, ZDO record, int movedStackCount, string containerItemName, bool checkDropPrefabName)
 	{
 		for (int num = nonTrophies.Count - 1; num >= 0; num--)
 		{
 			ItemDrop.ItemData itemData = nonTrophies[num];
 			bool flag = ((!checkDropPrefabName || !itemData.m_dropPrefab) ? (containerItemName == itemData.m_shared.m_name) : (containerItemName == itemData.m_dropPrefab.name));
-			if (flag && container.AddItem(itemData))
+			if (flag && AllInOne.Logistics.GroundStorage.Allows(record, itemData) && container.AddItem(itemData))
 			{
 				playerInventory.RemoveItem(itemData);
 				nonTrophies.RemoveAt(num);
@@ -145,8 +149,8 @@ internal class QuickStackModule
 
 	private static int QuickStackIntoMultipleContainers(List<ItemDrop.ItemData> trophies, List<ItemDrop.ItemData> nonTrophies, Player player, List<Container> containers)
 	{
-		return AreaStackRestockHelper.Visit(player, containers, inventory =>
-			QuickStackIntoThisContainer(trophies, nonTrophies, player.GetInventory(), inventory, callPlayerInvChanged: false));
+		return AreaStackRestockHelper.Visit(player, containers, box =>
+			QuickStackIntoThisContainer(trophies, nonTrophies, player.GetInventory(), box, callPlayerInvChanged: false));
 	}
 
 	public static void ReportQuickStackResult(Player player, int movedCount)

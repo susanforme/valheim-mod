@@ -140,6 +140,9 @@ internal static class VehicleAuthority
 		}
 	}
 
+	internal static bool IsReserved(ZDOID id) =>
+		Busy.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime;
+
 	private static void Free(ZDOID id, long sender, int token)
 	{
 		if (Busy.TryGetValue(id, out var lease) && lease.Owner == sender && lease.Token == token)
@@ -205,7 +208,7 @@ internal static class VehicleAuthority
 			!ZNetScene.instance || ZDOMan.instance == null || id.IsNone() ||
 			(Busy.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime)) return false;
 		var record = ZDOMan.instance.GetZDO(id);
-		if (record == null || !record.IsValid()) return false;
+		if (record == null || !record.IsValid() || Logistics.LogisticsModule.Reserved(record)) return false;
 		bool boat = kind == VehicleKind.Boat;
 		var cartRules = CartsModule.Policy.ServerPolicy.Carts;
 		var boatRules = BoatsModule.Policy.ServerPolicy.Boats;
@@ -221,7 +224,7 @@ internal static class VehicleAuthority
 			var ship = obj.GetComponent<Ship>();
 			if (!BoatsModule.ServerEnabled || !boatRules.Enabled || transition == CartTransitionKind.Basement ||
 				!BoatTransitionPolicy.IsEnabled(boatRules.Teleport, (BoatTransitionKind)transition) ||
-				!ship || BoatTransport.HasPlayersAboard(ship) || record.GetLong(ZDOVars.s_user) != 0) return false;
+				!ship || Sailing.ShipPhysics.Anchored(record) || Sailing.SailingAuthority.IsAnchorPending(id) || BoatTransport.HasPlayersAboard(ship) || record.GetLong(ZDOVars.s_user) != 0) return false;
 		}
 		else
 		{

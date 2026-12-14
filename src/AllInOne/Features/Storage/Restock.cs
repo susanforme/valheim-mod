@@ -79,7 +79,7 @@ internal class RestockModule
 		int num = 0;
 		HashSet<Vector2i> hashSet = new HashSet<Vector2i>();
 		Container currentContainer = InventoryGui.instance.m_currentContainer;
-		if (AreaStackRestockHelper.CanAccess(currentContainer, player))
+		if (AreaStackRestockHelper.CanAccess(currentContainer, player) && !AllInOne.Logistics.StoragePreferences.IsSkipped(currentContainer))
 		{
 			num = RestockFromThisContainer(list, player.GetInventory(), currentContainer.m_inventory, hashSet);
 		}
@@ -141,8 +141,8 @@ internal class RestockModule
 
 	private static int RestockFromMultipleContainers(List<RestockData> itemsToRestock, Player player, List<Container> containers, HashSet<Vector2i> partialRestockCounter)
 	{
-		return AreaStackRestockHelper.Visit(player, containers, inventory =>
-			RestockFromThisContainer(itemsToRestock, player.GetInventory(), inventory, partialRestockCounter, callPlayerInvChanged: false));
+		return AreaStackRestockHelper.Visit(player, containers, box =>
+			RestockFromThisContainer(itemsToRestock, player.GetInventory(), box.m_inventory, partialRestockCounter, callPlayerInvChanged: false));
 	}
 
 	public static void ReportRestockResult(Player player, int movedCount, int partiallyFilledCount, int totalCount)

@@ -24,21 +24,33 @@ internal static class Production
 
 	private static float _lastPrune;
 
-	private static readonly List<Container> _chests = new List<Container>();
-
-	private const float PreferWait = 10f;
-
 	private const float OpenWait = 300f;
 
 	private static readonly Dictionary<Container, float> OpenSince = new Dictionary<Container, float>();
 
 	private static readonly Dictionary<string, ZDOID> LastChest = new Dictionary<string, ZDOID>();
 
+	internal static bool IsServerPatch(Type type) => type.Namespace == "LazyVikings.Patches" ||
+		type == typeof(Patch_CookingStation_Awake_Speed) ||
+		type == typeof(Patch_CookingStation_UpdateCooking_Speed) || type == typeof(Patch_CookingStation_UpdateCooking_Auto) ||
+		type == typeof(Patch_Beehive_Awake_Production) || type == typeof(Patch_Beehive_UpdateBees_Production) ||
+		type == typeof(Patch_Smelter_Awake_Production) || type == typeof(Patch_Smelter_UpdateSmelter_Production) ||
+		type == typeof(Patch_Fireplace_UpdateFireplace_AutoFuel) || type == typeof(Patch_Fermenter_Awake_Production) ||
+		type == typeof(Patch_Fermenter_SlowUpdate_Production) || type == typeof(Patch_SapCollector_UpdateTick_Speed) ||
+		type == typeof(Patch_SapCollector_UpdateTick_Deposit) || type == typeof(Patch_Smelter_DropAllItems_Hold) ||
+		type == typeof(Patch_Smelter_Spawn_Deposit);
+
+	internal static void ResetSession()
+	{
+		OpenSince.Clear();
+		LastChest.Clear();
+	}
+
 	internal static float Speed
 	{
 		get
 		{
-			if (AllInOnePlugin.ProductionSpeed == null)
+			if (!Settings.Ready || AllInOnePlugin.ProductionSpeed == null)
 			{
 				return 1f;
 			}
@@ -50,7 +62,7 @@ internal static class Production
 	{
 		get
 		{
-			if (AllInOnePlugin.ProductionCapacity == null)
+			if (!Settings.Ready || AllInOnePlugin.ProductionCapacity == null)
 			{
 				return 1f;
 			}
@@ -62,7 +74,7 @@ internal static class Production
 	{
 		get
 		{
-			if (AllInOnePlugin.AutoDeposit != null)
+			if (Settings.Ready && AllInOnePlugin.AutoDeposit != null)
 			{
 				return !Settings.PerStation.Value && AllInOnePlugin.AutoDeposit.Value;
 			}
@@ -74,7 +86,7 @@ internal static class Production
 	{
 		get
 		{
-			if (AllInOnePlugin.AutoFuel != null)
+			if (Settings.Ready && AllInOnePlugin.AutoFuel != null)
 			{
 				return !Settings.PerStation.Value && AllInOnePlugin.AutoFuel.Value;
 			}
@@ -86,7 +98,7 @@ internal static class Production
 	{
 		get
 		{
-			if (AllInOnePlugin.AutoLoadInputs != null)
+			if (Settings.Ready && AllInOnePlugin.AutoLoadInputs != null)
 			{
 				return !Settings.PerStation.Value && AllInOnePlugin.AutoLoadInputs.Value;
 			}
@@ -110,7 +122,7 @@ internal static class Production
 	{
 		get
 		{
-			if (AllInOnePlugin.AutoFuelSmelters != null)
+			if (Settings.Ready && AllInOnePlugin.AutoFuelSmelters != null)
 			{
 				return !Settings.PerStation.Value && AllInOnePlugin.AutoFuelSmelters.Value;
 			}
@@ -225,23 +237,11 @@ internal static class Production
 		}
 	}
 
-	private static List<Container> Chests(Vector3 pos, string itemName, bool withOpen = false)
+	private static List<Container> Chests(Component station, string itemName, bool withOpen = false)
 	{
-		_chests.Clear();
-		List<Container> list = (withOpen ? ContainerScanner.GetNearbyWithOpen(pos, Range) : ContainerScanner.GetNearby(pos, Range, force: true));
-		for (int i = 0; i < list.Count; i++)
-		{
-			Container container = list[i];
-			if (!(container == null))
-			{
-				ZNetView nView = ContainerScanner.GetNView(container);
-				if (!(nView == null) && nView.IsValid())
-				{
-					_chests.Add(container);
-				}
-			}
-		}
-		_chests.Sort(delegate(Container a, Container b)
+		var pos = station.transform.position;
+		var chests = ProductionContainers.Nearby(station.gameObject, Range, checkWard: true, includeOpen: withOpen);
+		chests.Sort(delegate(Container a, Container b)
 		{
 			bool flag = itemName != null && a.GetInventory().HaveItem(itemName);
 			bool flag2 = itemName != null && b.GetInventory().HaveItem(itemName);
@@ -257,7 +257,7 @@ internal static class Production
 			float sqrMagnitude2 = (b.transform.position - pos).sqrMagnitude;
 			return sqrMagnitude.CompareTo(sqrMagnitude2);
 		});
-		return _chests;
+		return chests;
 	}
 
 	private static bool WaitForOpen(Container c)
@@ -276,16 +276,16 @@ internal static class Production
 			OpenSince[c] = Time.time;
 			return true;
 		}
-		return Time.time - value < 300f;
+		return Time.time - value < OpenWait;
 	}
 
-	internal static int Deposit(GameObject prefab, int amount, Vector3 pos, int unit = 1)
+	internal static int Deposit(GameObject prefab, int amount, Component station, int unit = 1)
 	{
 		bool waiting;
-		return Deposit(prefab, amount, pos, out waiting, unit);
+		return Deposit(prefab, amount, station, out waiting, unit);
 	}
 
-	internal static int Deposit(GameObject prefab, int amount, Vector3 pos, out bool waiting, int unit = 1)
+	internal static int Deposit(GameObject prefab, int amount, Component station, out bool waiting, int unit = 1)
 	{
 		waiting = false;
 		if (!AutoDeposit || prefab == null || amount <= 0 || unit <= 0)
@@ -299,11 +299,12 @@ internal static class Production
 		}
 		ItemDrop.ItemData itemData = component.m_itemData.Clone();
 		itemData.m_worldLevel = (byte)Game.m_worldLevel;
-		int num = Mathf.Max(1, component.m_itemData.m_shared.m_maxStackSize);
+		itemData.m_dropPrefab = prefab;
+		int limit = Mathf.Max(1, itemData.m_shared.m_maxStackSize);
 		int num2 = amount;
-		string key = LastKey(pos, component.m_itemData.m_shared.m_name);
-		List<Container> list = Chests(pos, component.m_itemData.m_shared.m_name, withOpen: true);
-		bool flag = PutLastFirst(list, key);
+		string key = LastKey(station.transform.position, component.m_itemData.m_shared.m_name);
+		List<Container> list = Chests(station, component.m_itemData.m_shared.m_name, withOpen: true);
+		PutLastFirst(list, key);
 		for (int i = 0; i < list.Count; i++)
 		{
 			if (num2 <= 0)
@@ -319,57 +320,19 @@ internal static class Production
 				waiting = true;
 				break;
 			}
-			if (ContainerScanner.IsOpen(list[i]))
-			{
-				continue;
-			}
-			bool flag2 = (i == 0 && flag) || list[i].GetInventory().HaveItem(component.m_itemData.m_shared.m_name);
-			if (!ChestHandoff.Acquire(list[i]))
-			{
-				if (flag2 && ChestHandoff.BusyFor(list[i]) < 10f)
-				{
-					waiting = true;
-					break;
-				}
-				continue;
-			}
-			Inventory inventory = list[i].GetInventory();
-			bool flag3 = false;
+			var chest = list[i];
+			if (!MultiUser.DrawerRules.Accepts(chest, itemData) || !ProductionContainers.Acquire(chest)) continue;
+			int before = num2;
 			while (num2 > 0)
 			{
-				int stackSize = (int)Math.Min(num, ExactCapacity(inventory, itemData));
-				int num3 = FeaturePolicy.DepositChunk(num2, stackSize, unit);
-				while (num3 > 0 && !inventory.CanAddItem(itemData, num3))
-				{
-					num3 -= unit;
-				}
-				if (num3 <= 0 || !inventory.AddItem(prefab, num3))
-				{
-					break;
-				}
-				num2 -= num3;
-				flag3 = true;
+				int capacity = MultiUser.ChestOrder.Capacity(chest.GetInventory(), itemData, MultiUser.ChestOrder.Any);
+				int chunk = FeaturePolicy.DepositChunk(num2, Math.Min(limit, capacity), unit);
+				if (chunk <= 0 || !ProductionContainers.TryStore(chest, itemData, chunk)) break;
+				num2 -= chunk;
 			}
-			if (flag3)
-			{
-				ContainerScanner.Save(list[i]);
-				Remember(key, list[i]);
-			}
+			if (num2 < before) Remember(key, chest);
 		}
 		return amount - num2;
-	}
-
-	private static long ExactCapacity(Inventory inv, ItemDrop.ItemData item)
-	{
-		long num = (long)Mathf.Max(0, inv.GetWidth() * inv.GetHeight() - inv.GetAllItems().Count) * (long)item.m_shared.m_maxStackSize;
-		foreach (ItemDrop.ItemData allItem in inv.GetAllItems())
-		{
-			if (allItem.m_shared.m_name == item.m_shared.m_name && allItem.m_quality == item.m_quality && allItem.m_worldLevel == item.m_worldLevel)
-			{
-				num += Mathf.Max(0, allItem.m_shared.m_maxStackSize - allItem.m_stack);
-			}
-		}
-		return num;
 	}
 
 	private static string LastKey(Vector3 pos, string itemName)
@@ -377,11 +340,11 @@ internal static class Production
 		return Mathf.RoundToInt(pos.x * 2f) + "," + Mathf.RoundToInt(pos.y * 2f) + "," + Mathf.RoundToInt(pos.z * 2f) + ":" + itemName;
 	}
 
-	private static bool PutLastFirst(List<Container> chests, string key)
+	private static void PutLastFirst(List<Container> chests, string key)
 	{
 		if (!LastChest.TryGetValue(key, out var value))
 		{
-			return false;
+			return;
 		}
 		for (int i = 0; i < chests.Count; i++)
 		{
@@ -394,10 +357,9 @@ internal static class Production
 					chests.RemoveAt(i);
 					chests.Insert(0, item);
 				}
-				return true;
+				return;
 			}
 		}
-		return false;
 	}
 
 	private static void Remember(string key, Container chest)
@@ -413,10 +375,10 @@ internal static class Production
 		}
 	}
 
-	internal static int CountNearby(string itemName, Vector3 pos)
+	internal static int CountNearby(string itemName, Component station)
 	{
 		int num = 0;
-		List<Container> list = Chests(pos, itemName);
+		List<Container> list = Chests(station, itemName);
 		for (int i = 0; i < list.Count; i++)
 		{
 			num += list[i].GetInventory().CountItems(itemName);
@@ -424,16 +386,16 @@ internal static class Production
 		return num;
 	}
 
-	internal static bool TakeOne(string itemName, Vector3 pos)
+	internal static bool TakeOne(string itemName, Component station)
 	{
 		if (string.IsNullOrEmpty(itemName))
 		{
 			return false;
 		}
-		List<Container> list = Chests(pos, itemName);
+		List<Container> list = Chests(station, itemName);
 		for (int i = 0; i < list.Count; i++)
 		{
-			if (list[i].GetInventory().HaveItem(itemName) && ChestHandoff.Acquire(list[i]))
+			if (list[i].GetInventory().HaveItem(itemName) && ProductionContainers.Acquire(list[i]))
 			{
 				Inventory inventory = list[i].GetInventory();
 				ItemDrop.ItemData item = inventory.GetItem(itemName);

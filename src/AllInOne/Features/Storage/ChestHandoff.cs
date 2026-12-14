@@ -51,7 +51,8 @@ internal static class ChestHandoff
 	internal static void Prefetch(Container c)
 	{
 		ZNetView nView = ContainerScanner.GetNView(c);
-		if (!(nView == null) && nView.IsValid() && !nView.IsOwner() && nView.GetZDO().HasOwner())
+		if (!(nView == null) && nView.IsValid() && !nView.IsOwner() && nView.GetZDO().HasOwner() &&
+			!Logistics.LogisticsModule.Reserved(nView.GetZDO()))
 		{
 			Ask(c, nView);
 		}
@@ -64,7 +65,7 @@ internal static class ChestHandoff
 			return false;
 		}
 		ZNetView nView = ContainerScanner.GetNView(c);
-		if (nView == null || !nView.IsValid())
+		if (nView == null || !nView.IsValid() || Logistics.LogisticsModule.Reserved(nView.GetZDO()))
 		{
 			return false;
 		}

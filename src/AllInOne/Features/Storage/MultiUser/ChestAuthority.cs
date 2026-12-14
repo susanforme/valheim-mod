@@ -196,7 +196,8 @@ internal static class ChestAuthority
 			}
 			int expected = packet.ReadInt();
 			var order = ReadOrder(packet);
-			if (!ChestModule.Enabled || zdo == null || !zdo.IsValid() || zdo.OwnerRevision != expected ||
+			if ((!ChestModule.Enabled && !order.Warehouse) || zdo == null || !zdo.IsValid() || zdo.OwnerRevision != expected ||
+				Logistics.LogisticsModule.Reserved(zdo) ||
 				!Allowed(zdo, order, user, point))
 			{
 				Reply(rpc, id, token, false);
@@ -208,7 +209,7 @@ internal static class ChestAuthority
 				return;
 			}
 			var owner = net.GetPeer(zdo.GetOwner())?.m_rpc;
-			if (owner == null || !Connections.ContainsKey(owner) || !owner.IsConnected() || owner == rpc)
+			if (owner == null || !Connections.ContainsKey(owner) || !owner.IsConnected() || owner == rpc && !order.Warehouse)
 			{
 				Reply(rpc, id, token, false);
 				return;
@@ -241,10 +242,18 @@ internal static class ChestAuthority
 		if (!box || zdo.GetBool(SaveKeys.ChestIgnore) || prefab.GetComponent<Player>() ||
 			box.m_privacy != Container.PrivacySetting.Public &&
 				(box.m_privacy != Container.PrivacySetting.Private || zdo.GetLong(ZDOVars.s_creator) != player)) return false;
+		if (order.Warehouse)
+		{
+			var target = Logistics.LogisticsWorld.FindBox(zdo);
+			return Logistics.LogisticsModule.Enabled && target != null && target.AllowsTransfer && target.CanAccess(player) &&
+				order.ValidWarehouse() &&
+				Logistics.LogisticsModule.Within(point, target.Position, Logistics.LogisticsModule.Range);
+		}
 		float range = 6f + Mathf.Max(0, box.m_hoverOffset);
 		if (order.Nearby)
 		{
-			if (order.Kind == ActionKind.Put && order.Slot == ChestOrder.Any && order.Offer?.m_shared.m_maxStackSize > 1)
+			if (order.Kind == ActionKind.Put && order.Slot == ChestOrder.Any && order.Offer?.m_shared.m_maxStackSize > 1 &&
+				Logistics.GroundStorage.Allows(zdo, order.Offer))
 				range = QSSConfig.QuickStackConfig.QuickStackToNearbyRange.Value;
 			else if (order.Kind == ActionKind.Take && order.Offer == null && order.PlayerSlot != ChestOrder.Any &&
 				order.Expected?.m_shared.m_maxStackSize > 1 && order.Expected.m_customData.Count == 0 &&
@@ -264,7 +273,9 @@ internal static class ChestAuthority
 
 	private static bool Commit(ZDO zdo, string token, long player, ChestOrder order)
 	{
-		if (!ChestModule.Enabled || !zdo.IsValid() || !zdo.IsOwner()) return false;
+		if ((!ChestModule.Enabled && !order.Warehouse) || !zdo.IsValid() || !zdo.IsOwner() ||
+			Logistics.LogisticsModule.Reserved(zdo)) return false;
+		if (order.Warehouse) return CommitWarehouse(zdo, token, player, order);
 		var instance = ZNetScene.instance.FindInstance(zdo.m_uid);
 		var box = instance ? instance.GetComponentInChildren<Container>() : null;
 		if (!ChestModule.Shareable(box) || box.m_nview.GetZDO() != zdo || box.m_loading || !box.CheckAccess(player) ||
@@ -275,7 +286,8 @@ internal static class ChestAuthority
 		if (!box.m_inUse) box.Load();
 		ChestSizes.Apply(box);
 		var inventory = box.GetInventory();
-		if (order.Nearby && order.Kind == ActionKind.Put && !CanStackNearby(inventory, order.Offer)) return false;
+		if (order.Nearby && order.Kind == ActionKind.Put &&
+			(!Logistics.GroundStorage.Allows(zdo, order.Offer) || !CanStackNearby(inventory, order.Offer))) return false;
 		var copy = ChestOrder.Copy(inventory);
 		if (!DrawerRules.Accepts(box, order.Offer) || !order.Apply(copy) || !zdo.IsOwner()) return false;
 
@@ -290,6 +302,39 @@ internal static class ChestAuthority
 		inventory.m_inventory.AddRange(copy.m_inventory);
 		inventory.Changed();
 		if (!Settings.Dedicated) Client.ChestPatches.RefreshDrag(inventory);
+		ZDOMan.instance.ForceSendZDO(zdo.m_uid);
+		return true;
+	}
+
+	private static bool CommitWarehouse(ZDO zdo, string token, long player, ChestOrder order)
+	{
+		string receipts = zdo.GetString(SaveKeys.ChestReceipts);
+		if (receipts.Contains(token)) return true;
+		var target = Logistics.LogisticsWorld.FindBox(zdo);
+		if (!order.ValidWarehouse() || receipts.Length >= 48 * 512 || !Logistics.LogisticsModule.Enabled || target == null ||
+			!target.AllowsTransfer || !target.CanAccess(player) ||
+			!DrawerRules.Accepts(target.Live, order.Offer)) return false;
+		var copy = Logistics.LogisticsWorld.ReadInventory(target, out var capacity, warehouse: true);
+		if (copy == null) return false;
+		if (order.Kind == ActionKind.Put || order.Kind == ActionKind.Move || order.Offer != null)
+		{
+			// Temporarily exclude surplus rows from capacity calculations. Old
+			// items in those rows still serialize in their original positions.
+			var overflow = copy.GetAllItems().FindAll(item => item.m_gridPos.x >= capacity.x || item.m_gridPos.y >= capacity.y);
+			foreach (var item in overflow) copy.m_inventory.Remove(item);
+			copy.m_width = capacity.x;
+			copy.m_height = capacity.y;
+			if (!order.Apply(copy)) return false;
+			copy.m_inventory.AddRange(overflow);
+		}
+		else if (!order.Apply(copy)) return false;
+		var packet = new ZPackage();
+		copy.Save(packet);
+		if (!zdo.IsOwner()) return false;
+		zdo.Set(ZDOVars.s_items, packet.GetArray());
+		zdo.Set(SaveKeys.ChestReceipts, receipts + token);
+		Logistics.LogisticsWorld.UpdateLive(target, copy);
+		Logistics.LogisticsWorld.NotifyInventory(target);
 		ZDOMan.instance.ForceSendZDO(zdo.m_uid);
 		return true;
 	}
