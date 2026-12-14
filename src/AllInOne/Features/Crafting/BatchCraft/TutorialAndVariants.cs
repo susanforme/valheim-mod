@@ -585,20 +585,15 @@ internal static class AddVariantsToObjectDBAwakePatch
 			{
 				continue;
 			}
-			Recipe recipe = __instance.m_recipes.FirstOrDefault(delegate(Recipe r)
+			Recipe recipe = null;
+			foreach (var candidate in AllInOne.CommunityPatch.RecipeIndex.Output(__instance, sharedData.m_name))
 			{
-				if ((bool)r && r.m_item == drop && !r.m_noCraftOnlyUpgrade)
-				{
-					Piece.Requirement[] resources = r.m_resources;
-					if (resources != null)
-					{
-						return resources.Length > 0;
-					}
-					return false;
-				}
-				return false;
-			});
-			if (!recipe || recipe.m_item == null || recipe.m_item.m_itemData.GetIcon() == null || recipe.m_item.m_itemData == null || recipe.m_item.m_itemData.m_shared == null)
+				if (!candidate || candidate.m_item != drop || candidate.m_noCraftOnlyUpgrade ||
+					candidate.m_resources is not { Length: > 0 }) continue;
+				recipe = candidate;
+				break;
+			}
+			if (!recipe || drop.m_itemData.GetIcon() == null)
 			{
 				continue;
 			}

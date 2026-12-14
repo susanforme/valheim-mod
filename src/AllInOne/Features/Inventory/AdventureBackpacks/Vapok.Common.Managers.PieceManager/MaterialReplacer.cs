@@ -26,7 +26,6 @@ internal static class MaterialReplacer
 
 	private static readonly Dictionary<GameObject, ShaderType> ObjectsForShaderReplace;
 
-	private static readonly HashSet<Shader> CachedShaders;
 
 	private static bool hasRun;
 
@@ -34,7 +33,6 @@ internal static class MaterialReplacer
 
 	static MaterialReplacer()
 	{
-		CachedShaders = new HashSet<Shader>();
 		hasRun = false;
 		_initialized = false;
 		OriginalMaterials = new Dictionary<string, Material>();
@@ -152,53 +150,6 @@ internal static class MaterialReplacer
 					ProcessGameObjectMaterials(key, value);
 				}
 			}
-			try
-			{
-				AssetBundle[] array = Resources.FindObjectsOfTypeAll<AssetBundle>();
-				foreach (AssetBundle assetBundle in array)
-				{
-					if (assetBundle == null)
-					{
-						continue;
-					}
-					IEnumerable<Shader> enumerable3;
-					try
-					{
-						IEnumerable<Shader> enumerable2;
-						if (!assetBundle.isStreamedSceneAssetBundle || !assetBundle)
-						{
-							IEnumerable<Shader> enumerable = assetBundle.LoadAllAssets<Shader>();
-							enumerable2 = enumerable;
-						}
-						else
-						{
-							enumerable2 = from shader in assetBundle.GetAllAssetNames().Select(assetBundle.LoadAsset<Shader>)
-								where shader != null
-								select shader;
-						}
-						enumerable3 = enumerable2;
-					}
-					catch (Exception)
-					{
-						continue;
-					}
-					if (enumerable3 == null)
-					{
-						continue;
-					}
-					foreach (Shader item2 in enumerable3)
-					{
-						if (item2 != null)
-						{
-							CachedShaders.Add(item2);
-						}
-					}
-				}
-			}
-			catch (Exception ex2)
-			{
-				LogManager.Log.Warning("[MaterialReplacer] Exception while caching shaders: " + ex2.Message);
-			}
 			foreach (KeyValuePair<GameObject, ShaderType> item3 in ObjectsForShaderReplace)
 			{
 				GameObject key2 = item3.Key;
@@ -278,13 +229,7 @@ internal static class MaterialReplacer
 
 	public static Shader FindShaderWithName(Shader origShader, string name)
 	{
-		foreach (Shader cachedShader in CachedShaders)
-		{
-			if (cachedShader.name == name)
-			{
-				return cachedShader;
-			}
-		}
-		return origShader;
+		var shader = AllInOne.CommunityPatch.PackAssets.FindShader(name);
+		return shader ? shader : origShader;
 	}
 }

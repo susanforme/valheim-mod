@@ -406,7 +406,7 @@ internal static partial class MyDirtyHoeMod
 	{
 		Assembly executingAssembly = Assembly.GetExecutingAssembly();
 		string text = null;
-		string[] manifestResourceNames = executingAssembly.GetManifestResourceNames();
+		string[] manifestResourceNames = AllInOne.CommunityPatch.PackAssets.ResourcesFor(executingAssembly);
 		foreach (string text2 in manifestResourceNames)
 		{
 			if (text2.EndsWith(nameEnd, StringComparison.Ordinal))

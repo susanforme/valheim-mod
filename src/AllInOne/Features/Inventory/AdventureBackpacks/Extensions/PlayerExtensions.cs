@@ -10,6 +10,7 @@ namespace AdventureBackpacks.Extensions;
 
 public static class PlayerExtensions
 {
+	internal static GameObject Proxy;
 	public const string BackpackProxyName = "AB_BackpackProxy";
 
 	public static bool IsBackpackEquipped(this Player player)
@@ -117,9 +118,10 @@ public static class PlayerExtensions
 			{
 				return null;
 			}
-			Transform transform = player.transform.Find("AB_BackpackProxy");
+			Transform transform = Proxy && Proxy.transform.parent == player.transform ? Proxy.transform : player.transform.Find(BackpackProxyName);
 			if (transform != null && transform.gameObject != null)
 			{
+				Proxy = transform.gameObject;
 				Container component = transform.GetComponent<Container>();
 				if (component != null)
 				{
@@ -143,7 +145,7 @@ public static class PlayerExtensions
 			{
 				return null;
 			}
-			GameObject gameObject = new GameObject("AB_BackpackProxy");
+			GameObject gameObject = Proxy = new GameObject(BackpackProxyName);
 			gameObject.transform.SetParent(player.transform, worldPositionStays: false);
 			ZNetView nview = gameObject.AddComponent<ZNetView>();
 			Container container = gameObject.AddComponent<Container>();
@@ -164,9 +166,10 @@ public static class PlayerExtensions
 		{
 			if (player != null && player.gameObject != null && player.transform != null)
 			{
-				Transform transform = player.transform.Find("AB_BackpackProxy");
+				Transform transform = Proxy && Proxy.transform.parent == player.transform ? Proxy.transform : player.transform.Find(BackpackProxyName);
 				if (transform != null && transform.gameObject != null)
 				{
+					if (Proxy == transform.gameObject) Proxy = null;
 					UnityEngine.Object.Destroy(transform.gameObject);
 				}
 			}

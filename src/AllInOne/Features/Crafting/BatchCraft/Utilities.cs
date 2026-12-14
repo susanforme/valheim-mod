@@ -19,68 +19,6 @@ using UnityEngine.UI;
 
 namespace AzuAntiArthriticCrafting.Utilities
 {
-	public class AssetLoadTracker
-	{
-		private static readonly Dictionary<string, string> PrefabToBundleMapping = new Dictionary<string, string>();
-
-		private static readonly Dictionary<string, Assembly> BundleToAssemblyMapping = new Dictionary<string, Assembly>();
-
-		internal static void MapPrefabsToBundles()
-		{
-			foreach (AssetBundle allLoadedAssetBundle in AssetBundle.GetAllLoadedAssetBundles())
-			{
-				foreach (string item in from name in allLoadedAssetBundle.GetAllAssetNames()
-					where name.EndsWith(".prefab")
-					select name)
-				{
-					string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(item);
-					PrefabToBundleMapping[fileNameWithoutExtension] = allLoadedAssetBundle.name;
-
-				}
-			}
-		}
-
-		internal static void MapBundlesToAssemblies()
-		{
-			List<Assembly> list = Chainloader.PluginInfos.Where(pair => pair.Value.Instance != null).Select((KeyValuePair<string, PluginInfo> keyValuePair) => keyValuePair.Value.Instance.GetType().Assembly).ToList();
-			foreach (string bundleName in PrefabToBundleMapping.Values.Distinct())
-			{
-				foreach (Assembly item in list)
-				{
-					try
-					{
-						if (item.GetManifestResourceNames().Any((string resourceName) => resourceName.EndsWith(bundleName)))
-						{
-							BundleToAssemblyMapping[bundleName] = item;
-							break;
-						}
-					}
-					catch (Exception arg)
-					{
-						BatchCraftSettings.Log.LogError($"Error while getting manifest resource names for assembly {item.GetName().Name}: {arg}");
-					}
-				}
-			}
-		}
-
-		public static Assembly? GetAssemblyForPrefab(string prefabName)
-		{
-			if (PrefabToBundleMapping.TryGetValue(prefabName, out string value) && BundleToAssemblyMapping.TryGetValue(value, out Assembly value2))
-			{
-				return value2;
-			}
-			return null;
-		}
-
-		public static string GetBundleForPrefab(string prefabName)
-		{
-			if (!PrefabToBundleMapping.TryGetValue(prefabName, out string value))
-			{
-				return "";
-			}
-			return value;
-		}
-	}
 	public abstract class Utilities
 	{
 

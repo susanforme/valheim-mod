@@ -537,6 +537,7 @@ internal class Item
 		}
 		foreach (Recipe item in value)
 		{
+			AllInOne.CommunityPatch.RecipeIndex.ResourcesChanged();
 			item.m_resources = SerializedRequirements.toPieceReqs(ObjectDB.instance, craftRequirements, upgradeRequirements);
 		}
 	}

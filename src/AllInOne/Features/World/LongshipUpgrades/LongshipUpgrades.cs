@@ -231,7 +231,10 @@ public class LongshipUpgrades
 	{
 		public static void Prefix(Ship __instance)
 		{
-			if (IsControlledComponent(__instance) && (bool)__instance.m_nview && __instance.m_nview.IsValid() && __instance.IsSailUp() && __instance.m_nview.GetZDO().GetBool(LongshipCustomizableParts.s_mastRemoved))
+			var view = __instance.m_nview;
+			if (!view || !view.IsValid() || !__instance.IsSailUp()) return;
+			var data = view.GetZDO();
+			if (data.GetPrefab() == LongshipCustomizableParts.prefabInt && data.GetBool(LongshipCustomizableParts.s_mastRemoved))
 			{
 				__instance.m_speed = Ship.Speed.Slow;
 			}

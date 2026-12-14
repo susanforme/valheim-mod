@@ -194,6 +194,7 @@ namespace AllInOne.Diving.Functions
 				recipe.m_minStationLevel = 1;
 				recipe.m_requireOnlyOneIngredient = false;
 				var materials = new[] { ConfigSetup._crownMat1, ConfigSetup._crownMat2, ConfigSetup._crownMat3, ConfigSetup._crownMat4 };
+				CommunityPatch.RecipeIndex.ResourcesChanged();
 				recipe.m_resources = new Piece.Requirement[materials.Length];
 				for (int i = 0; i < materials.Length; i++)
 				{
@@ -241,7 +242,7 @@ namespace AllInOne.Diving.Functions
 		private static AssetBundle GetAssetBundleFromResources(string filename)
 		{
 			Assembly executingAssembly = Assembly.GetExecutingAssembly();
-			string name = executingAssembly.GetManifestResourceNames().Single((string x) => x.EndsWith(filename));
+			string name = AllInOne.CommunityPatch.PackAssets.ResourcesFor(executingAssembly).Single((string x) => x.EndsWith(filename));
 			using Stream stream = executingAssembly.GetManifestResourceStream(name);
 			using var memory = new MemoryStream();
 			stream.CopyTo(memory);

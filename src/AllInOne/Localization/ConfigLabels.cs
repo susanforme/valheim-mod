@@ -31,7 +31,7 @@ internal static class ConfigLabels
 		"BetterArchery" => Combat,
 		"ImpactfulSkills" or "BalrondExtraSkills" => Character,
 		"AdventureBackpacks" => Inventory,
-		"Hooked" or "SpawnThat" => World,
+		"Network" or "CommunityPatch" or "Hooked" or "SpawnThat" => World,
 		"LongshipUpgrades" => Travel,
 		"LittleUI" => Display,
 		"Planning" or "DirtyHoe" or "MorePrefabs" => Building,

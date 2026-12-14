@@ -30,6 +30,12 @@ namespace AllInOne;
 [BepInDependency("ZenDragon.ZenUI", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("Azumatt.AzuAntiArthriticCrafting", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("shudnal.Seasons", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("Azumatt.HearthBelow", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("org.bepinex.plugins.creaturelevelcontrol", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency("server_devcommands", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInIncompatibility("org.bepinex.plugins.network")]
+[BepInIncompatibility("valheimmods.ValPerfPatcher")]
+[BepInIncompatibility("MidnightsFX.ValheimCommunityPatch")]
 [BepInIncompatibility("ishid4.mods.betterarchery")]
 [BepInIncompatibility("Azumatt.Hooked")]
 [BepInIncompatibility("MidnightsFX.ImpactfulSkills")]
@@ -73,7 +79,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "46";
 
-	public const string PluginVersion = "46.0.0";
+	public const string PluginVersion = "47.2.0";
 
 	internal static ManualLogSource Log;
 
@@ -493,6 +499,11 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	{
 		Log = base.Logger;
 		Settings.Begin(Config);
+		_harmony = new Harmony(PluginGuid);
+		CommunityPatch.Rules.Initialize();
+		Networking.NetworkSettings.Initialize();
+		if (!Settings.Dedicated) CommunityPatch.Client.TerrainEdges.Configure();
+		CommunityPatch.BundleCache.Attach(_harmony);
 		BindProductionSettings();
 		BindInventorySettings();
 		BindBuildingSettings();
@@ -518,7 +529,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		MigrateStamina();
 		ExtensionSettings.Initialize(this);
 		Settings.FinishRegistration();
-		_harmony = new Harmony(PluginGuid);
 		FloraModule.Initialize();
 		Diving.DiveSettings.Initialize();
 		if (!Settings.Dedicated)
@@ -527,6 +537,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			StackModule.Initialize();
 		}
 		PatchEach();
+		CommunityPatch.ModHooks.Attach(_harmony);
 		Log.LogInfo(Loc.T("AllInOnePlugin.v_loaded", PluginName, PluginVersion, (Settings.Dedicated ? Loc.T("AllInOnePlugin.server") : Loc.T("AllInOnePlugin.player"))));
 	}
 
@@ -597,9 +608,11 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		BatchCraftModule.Poll();
 		ReclaimModule.Tick();
 		FloraModule.Tick();
+		Networking.Session.Tick();
 		if (Settings.Dedicated)
 		{
 			Settings.PollServerConfig();
+			CommunityPatch.WorldBudget.Poll();
 			return;
 		}
 		Loc.Poll();
@@ -754,6 +767,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void LateUpdate()
 	{
 		if (Settings.Dedicated || !Settings.Ready) return;
+		CommunityPatch.Client.TerrainEdges.Tick();
+		CommunityPatch.Client.BuildingBatch.Tick();
 		global::ExtraSlots.ExtraSlots.Tick();
 		AllInOne.CraftFromContainers.LateUpdate();
 	}
@@ -785,6 +800,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	private void OnDestroy()
 	{
+		Networking.Session.Reset();
 		ExtensionSettings.Shutdown();
 		Compass.Shutdown();
 		Redecorate.MoveModule.Shutdown();

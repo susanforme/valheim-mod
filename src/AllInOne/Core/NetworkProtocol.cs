@@ -42,6 +42,7 @@ internal static class NetworkProtocol
 	internal const string BatchGrantReply = "AllInOne.Crafting.Reply";
 	internal const string PortalListRequest = "AllInOne.PortalList.Request";
 	internal const string PortalListReply = "AllInOne.PortalList.Reply";
+	internal const string PublicPositions = "AllInOne.Network.PublicPositions";
 	internal const string MapShare = "AllInOne.MapShare";
 	internal const string PortalRequest = "AllInOne.PortalMap.Request";
 	internal const string PortalReply = "AllInOne.PortalMap.Reply";

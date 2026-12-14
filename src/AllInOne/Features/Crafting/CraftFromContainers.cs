@@ -17,12 +17,9 @@ namespace AllInOne;
 
 internal static class CraftFromContainers
 {
-	public class ConnectionParams
-	{
-		public GameObject connection = null;
-
-		public Vector3 stationPos;
-	}
+	private static readonly Dictionary<CraftingStation, GameObject> Connections = new();
+	private static readonly List<CraftingStation> Expired = new();
+	private static ZNetScene searchedScene;
 
 	[HarmonyPatch(typeof(FejdStartup), "Awake")]
 	public static class FejdStartup_Awake_Patch
@@ -753,76 +750,42 @@ internal static class CraftFromContainers
 			{
 				return;
 			}
-			FieldInfo field = typeof(Player).GetField("m_placementGhost", BindingFlags.Instance | BindingFlags.NonPublic);
-			GameObject gameObject = ((field != null) ? ((GameObject)field.GetValue(__instance)) : null);
-			if (gameObject == null)
+			var ghost = __instance.m_placementGhost;
+			if (!ghost || !ghost.GetComponent<Container>() || CraftingStation.m_allStations == null) return;
+			if (!connectionVfxPrefab && ZNetScene.instance && searchedScene != ZNetScene.instance)
 			{
-				return;
+				searchedScene = ZNetScene.instance;
+				connectionVfxPrefab = searchedScene.GetPrefab("vfx_ExtensionConnection");
+				if (!connectionVfxPrefab)
+					foreach (var prefab in Resources.FindObjectsOfTypeAll<GameObject>())
+						if (prefab.name == "vfx_ExtensionConnection") { connectionVfxPrefab = prefab; break; }
 			}
-			Container component = gameObject.GetComponent<Container>();
-			if (component == null)
+			if (!connectionVfxPrefab) return;
+			Vector3 position = ghost.transform.position;
+			Vector3 end = position + Vector3.up * ghostConnectionStartOffset.Value;
+			float range = Mathf.Max(maxRange.Value, 0);
+			float squared = range * range;
+			Expired.Clear();
+			foreach (var pair in Connections)
+				if (!pair.Key || !pair.Key.isActiveAndEnabled || !pair.Value ||
+					(pair.Key.transform.position - position).sqrMagnitude >= squared) Expired.Add(pair.Key);
+			foreach (var station in Expired)
 			{
-				return;
+				UnityEngine.Object.Destroy(Connections[station]);
+				Connections.Remove(station);
 			}
-			FieldInfo field2 = typeof(CraftingStation).GetField("m_allStations", BindingFlags.Static | BindingFlags.NonPublic);
-			List<CraftingStation> list = ((field2 != null) ? ((List<CraftingStation>)field2.GetValue(null)) : null);
-			if (connectionVfxPrefab == null)
+			foreach (var station in CraftingStation.m_allStations)
 			{
-				GameObject[] array = Resources.FindObjectsOfTypeAll(typeof(GameObject)) as GameObject[];
-				foreach (GameObject gameObject2 in array)
-				{
-					if (gameObject2.name == "vfx_ExtensionConnection")
-					{
-						connectionVfxPrefab = gameObject2;
-						break;
-					}
-				}
+				if (!station || (station.transform.position - position).sqrMagnitude >= squared) continue;
+				Vector3 start = station.GetConnectionEffectPoint();
+				if (!Connections.TryGetValue(station, out var line))
+					Connections[station] = line = UnityEngine.Object.Instantiate(connectionVfxPrefab, start, Quaternion.identity);
+				Vector3 delta = end - start;
+				var rotation = delta == Vector3.zero ? Quaternion.identity : Quaternion.LookRotation(delta);
+				line.transform.SetPositionAndRotation(start, rotation);
+				line.transform.localScale = new Vector3(1f, 1f, delta.magnitude);
 			}
-			if (connectionVfxPrefab == null || list == null)
-			{
-				return;
-			}
-			bool flag = false;
-			foreach (CraftingStation item in list)
-			{
-				int num = ConnectionExists(item);
-				bool flag2 = num != -1;
-				if (Vector3.Distance(item.transform.position, gameObject.transform.position) < maxRange.Value)
-				{
-					flag = true;
-					Vector3 connectionEffectPoint = item.GetConnectionEffectPoint();
-					Vector3 vector = gameObject.transform.position + Vector3.up * ghostConnectionStartOffset.Value;
-					ConnectionParams connectionParams = null;
-					if (!flag2)
-					{
-						connectionParams = new ConnectionParams();
-						connectionParams.stationPos = item.GetConnectionEffectPoint();
-						connectionParams.connection = UnityEngine.Object.Instantiate(connectionVfxPrefab, connectionEffectPoint, Quaternion.identity);
-					}
-					else
-					{
-						connectionParams = containerConnections[num];
-					}
-					if (connectionParams.connection != null)
-					{
-						Vector3 vector2 = vector - connectionEffectPoint;
-						Quaternion rotation = Quaternion.LookRotation(vector2.normalized);
-						connectionParams.connection.transform.position = connectionEffectPoint;
-						connectionParams.connection.transform.rotation = rotation;
-						connectionParams.connection.transform.localScale = new Vector3(1f, 1f, vector2.magnitude);
-					}
-					if (!flag2)
-					{
-						containerConnections.Add(connectionParams);
-					}
-				}
-				else if (flag2)
-				{
-					UnityEngine.Object.Destroy(containerConnections[num].connection);
-					containerConnections.RemoveAt(num);
-				}
-			}
-			if (flag && context != null)
+			if (Connections.Count > 0 && context != null)
 			{
 				context.CancelInvoke("StopConnectionEffects");
 				context.Invoke("StopConnectionEffects", ghostConnectionRemovalDelay.Value);
@@ -1007,8 +970,6 @@ internal static class CraftFromContainers
 
 	public static bool wasAllowed;
 
-	public static List<ConnectionParams> containerConnections = new List<ConnectionParams>();
-
 	public static GameObject connectionVfxPrefab = null;
 
 	public static ConfigEntry<bool> showGhostConnections;
@@ -1162,10 +1123,17 @@ internal static class CraftFromContainers
 		{
 			return list;
 		}
-		MethodInfo methodInfo = AccessTools.Method(typeof(Container), "CheckAccess", (Type[])null, (Type[])null);
+		long player = Player.m_localPlayer.GetPlayerID();
+		float range = maxRange.Value;
+		float rangeSquared = range * range;
 		foreach (Container container in containerList)
 		{
-			if (container != null && container.transform != null && (maxRange.Value <= 0f || Vector3.Distance(center, container.transform.position) < maxRange.Value) && AllowContainerType(container) && (bool)methodInfo.Invoke(container, new object[1] { Player.m_localPlayer.GetPlayerID() }) && !container.IsInUse() && container.GetComponentInParent<Piece>() != null && container.GetInventory() != null && (!container.m_checkGuardStone || PrivateArea.CheckAccess(container.transform.position, 0f, flash: false)))
+			if (!container || !container.transform) continue;
+			var position = container.transform.position;
+			if ((range <= 0f || (center - position).sqrMagnitude < rangeSquared) &&
+				AllowContainerType(container) && container.CheckAccess(player) && !container.IsInUse() &&
+				container.GetComponentInParent<Piece>() && container.GetInventory() != null &&
+				(!container.m_checkGuardStone || PrivateArea.CheckAccess(position, 0f, flash: false)))
 			{
 				// Count and consume from the same set of writable containers. An occupied
 				// shared chest remains under the current owner's control.
@@ -1176,7 +1144,7 @@ internal static class CraftFromContainers
 		}
 		if (pullByDistance.Value)
 		{
-			list.Sort((Container a, Container b) => Vector3.Distance(center, a.transform.position).CompareTo(Vector3.Distance(center, b.transform.position)));
+			list.Sort((Container a, Container b) => (center - a.transform.position).sqrMagnitude.CompareTo((center - b.transform.position).sqrMagnitude));
 		}
 		return list;
 	}
@@ -1218,28 +1186,20 @@ internal static class CraftFromContainers
 		}
 	}
 
-	public static int ConnectionExists(CraftingStation station)
-	{
-		foreach (ConnectionParams containerConnection in containerConnections)
-		{
-			if (Vector3.Distance(containerConnection.stationPos, station.GetConnectionEffectPoint()) < 0.1f)
-			{
-				return containerConnections.IndexOf(containerConnection);
-			}
-		}
-		return -1;
-	}
-
 	internal static void StopConnectionEffects()
 	{
-		if (containerConnections.Count > 0)
-		{
-			foreach (ConnectionParams containerConnection in containerConnections)
-			{
-				UnityEngine.Object.Destroy(containerConnection.connection);
-			}
-		}
-		containerConnections.Clear();
+		foreach (var line in Connections.Values)
+			if (line) UnityEngine.Object.Destroy(line);
+		Connections.Clear();
+		Expired.Clear();
+	}
+
+	internal static void ClearScene()
+	{
+		containerList.Clear();
+		StopConnectionEffects();
+		connectionVfxPrefab = null;
+		searchedScene = null;
 	}
 
 	public static void PullResources(Player player, Piece.Requirement[] resources, int qualityLevel, int multiple)

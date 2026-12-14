@@ -17,6 +17,7 @@ internal static class ExtensionSettings
 	internal static void Initialize(AllInOnePlugin host)
 	{
 		Host = host;
+		CommunityPatch.WorldBudget.Reset();
 		WorldSpawns.Initialize();
 		Bow.Initialize();
 		new Hooked.HookedPlugin().Initialize();
@@ -38,6 +39,7 @@ internal static class ExtensionSettings
 		Ship.Shutdown();
 		Bags.Shutdown();
 		Bow.Shutdown();
+		CommunityPatch.PackAssets.Reset();
 		Host = null;
 	}
 
@@ -46,7 +48,7 @@ internal static class ExtensionSettings
 		|| type.Namespace?.StartsWith("Vapok.", StringComparison.Ordinal) == true;
 
 	internal static bool ServerPatch(Type type) => type == typeof(WorldSpawns) || type == typeof(ClearWorldSpawns) || type.Namespace is
-		"LongshipUpgrades" or "AdventureBackpacks.Patches" or "AdventureBackpacks.Features"
+		"AllInOne.CommunityPatch" or "AllInOne.Networking" or "LongshipUpgrades" or "AdventureBackpacks.Patches" or "AdventureBackpacks.Features"
 		or "ImpactfulSkills.patches" or "ImpactfulSkills.modules" or "Hooked.Fishing"
 		|| type == typeof(BetterArchery.ObjectDB_Awake_Patch)
 		|| type == typeof(BetterArchery.ObjectDB_CopyOtherDB_Patch)

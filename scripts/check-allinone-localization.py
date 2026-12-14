@@ -32,6 +32,27 @@ def references(path, text):
     # Skip concatenated keys here. Check common module wrappers below.
     yield from re.findall(r'(?:Loc\.(?:T|Comment)|LocalizedDescription)\("([^"]+)"\s*[,)]', text)
     yield from re.findall(r'const string Draft\w+ = "(TransportAdmin\.[^"]+)"', text)
+    if "Network" in path.parts:
+        for section, key in re.findall(r'ExtensionSettings\.Bind\("Network",\s*"([^"]+)",\s*"([^"]+)"', text):
+            yield f"Network.{section}.group"
+            yield f"Network.{section}.{key}.name"
+            yield f"Network.{section}.{key}.help"
+    if "CommunityPatch" in path.parts:
+        # ExtensionSettings.Bind constructs these IDs at runtime, including punctuation.
+        bindings = re.findall(r'ExtensionSettings\.Bind\("CommunityPatch",\s*"([^"]+)",\s*"([^"]+)"', text)
+        if path.name == "Rules.cs":
+            groups = dict(re.findall(r'const string (\w+) = "([^"]+)";', text))
+            for group, key in re.findall(r'ExtensionSettings\.Bind\("CommunityPatch",\s*(\w+),\s*"([^"]+)"', text):
+                bindings.append((groups[group], key))
+            for key, group in re.findall(r'\bFix\("([^"]+)"(?:,\s*(\w+)\s*(?=[,)]))?', text):
+                bindings.append((groups[group or "correctness"], key))
+            bindings.extend((groups["performance"], k) for k in re.findall(r'\bBudget\("([^"]+)"', text))
+        if path.name == "Performance.cs":
+            bindings.extend(("Fixes", k) for k in re.findall(r'\bFix\("([^"]+)"', text))
+        for section, key in bindings:
+            yield f"CommunityPatch.{section}.group"
+            yield f"CommunityPatch.{section}.{key}.name"
+            yield f"CommunityPatch.{section}.{key}.help"
     for token in re.findall(r'\$((?:lu_|hooked_|vapok_mod_|mod_betterarchery_|tag_bes_|aio_|vnei_|aaa_|exsl_|allinone_reclaim_|pe[A-Z])\w+)\b', text):
         yield "token." + token
     if "BalrondExtraSkills" in path.parts:

@@ -10,16 +10,8 @@ namespace Vapok.ItemManager;
 
 internal static class PrefabManager
 {
-	private struct BundleId
-	{
-		public string assetBundleFileName;
-
-		public string folderName;
-	}
-
 	public static bool Initalized;
 
-	private static readonly Dictionary<BundleId, AssetBundle> bundleCache;
 
 	private static readonly List<GameObject> prefabs;
 
@@ -30,7 +22,6 @@ internal static class PrefabManager
 	static PrefabManager()
 	{
 		Initalized = false;
-		bundleCache = new Dictionary<BundleId, AssetBundle>();
 		prefabs = new List<GameObject>();
 		ZnetOnlyPrefabs = new List<GameObject>();
 		CustomTradeItems = new Dictionary<GameObject, Tuple<Trader, global::Trader.TradeItem>>();
@@ -68,35 +59,8 @@ internal static class PrefabManager
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(global::Trader), "GetAvailableItems"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Item), "Patch_TraderGetAvailableItems")));
 	}
 
-	public static AssetBundle? RegisterAssetBundle(string assetBundleFileName, string folderName = "assets")
-	{
-		BundleId key = new BundleId
-		{
-			assetBundleFileName = assetBundleFileName,
-			folderName = folderName
-		};
-		if (!bundleCache.TryGetValue(key, out AssetBundle value) || value == null)
-		{
-			AssetBundle assetBundle = Resources.FindObjectsOfTypeAll<AssetBundle>().FirstOrDefault((AssetBundle a) => a != null && a.name == assetBundleFileName);
-			if (assetBundle != null)
-			{
-				value = assetBundle;
-			}
-			else
-			{
-				Stream manifestResourceStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("AdventureBackpacks." + folderName + "." + assetBundleFileName);
-				if (manifestResourceStream != null)
-				{
-					value = AssetBundle.LoadFromStream(manifestResourceStream);
-				}
-			}
-			if (value != null)
-			{
-				bundleCache[key] = value;
-			}
-		}
-		return value;
-	}
+	public static AssetBundle? RegisterAssetBundle(string assetBundleFileName, string folderName = "assets") =>
+		AllInOne.CommunityPatch.PackAssets.BackpackBundle(assetBundleFileName, folderName);
 
 	public static GameObject? RegisterPrefab(string assetBundleFileName, string prefabName, string folderName = "assets")
 	{

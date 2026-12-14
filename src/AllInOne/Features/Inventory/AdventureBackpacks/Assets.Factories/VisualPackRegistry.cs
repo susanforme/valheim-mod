@@ -13,7 +13,7 @@ internal static class VisualPackRegistry
 
 	private static readonly Dictionary<string, string> _defaultPacks = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-	private static readonly HashSet<string> _embeddedResources = new HashSet<string>(typeof(VisualPackRegistry).Assembly.GetManifestResourceNames(), StringComparer.OrdinalIgnoreCase);
+	private static readonly HashSet<string> _embeddedResources = new HashSet<string>(AllInOne.CommunityPatch.PackAssets.ResourcesFor(typeof(VisualPackRegistry).Assembly), StringComparer.OrdinalIgnoreCase);
 
 	private static string NormalizeId(string backpackId)
 	{

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
@@ -12,50 +11,7 @@ public class ShaderReplacment
 
 	public static List<Material> materialsInPrefabs = new List<Material>();
 
-	public string[] shaderlist = new string[49]
-	{
-		"Custom/AlphaParticle", "Custom/Blob", "Custom/Bonemass", "Custom/Clouds", "Custom/Creature", "Custom/Decal", "Custom/Distortion", "Custom/Flow", "Custom/FlowOpaque", "Custom/Grass",
-		"Custom/GuiScroll", "Custom/Heightmap", "Custom/icon", "Custom/InteriorSide", "Custom/LitGui", "Custom/LitParticles", "Custom/mapshader", "Custom/ParticleDecal", "Custom/Piece", "Custom/Player",
-		"Custom/Rug", "Custom/ShadowBlob", "Custom/SkyboxProcedural", "Custom/SkyObject", "Custom/StaticRock", "Custom/Tar", "Custom/Trilinearmap", "Custom/UI/BGBlur", "Custom/Vegetation", "Custom/Water",
-		"Custom/WaterBottom", "Custom/WaterMask", "Custom/Yggdrasil", "Custom/Yggdrasil/root", "Hidden/BlitCopyHDRTonemap", "Hidden/Dof/DepthOfFieldHdr", "Hidden/Dof/DX11Dof", "Hidden/Internal-Loading", "Hidden/Internal-UIRDefaultWorld", "Hidden/SimpleClear",
-		"Hidden/SunShaftsComposite", "Lux Lit Particles/ Bumped", "Lux Lit Particles/ Tess Bumped", "Particles/Standard Surface2", "Particles/Standard Unlit2", "Standard TwoSided", "ToonDeferredShading2017", "Unlit/DepthWrite", "Unlit/Lighting"
-	};
-
-	public static List<Shader> shaders = new List<Shader>();
-
-	private static readonly HashSet<Shader> CachedShaders = new HashSet<Shader>();
-
-	public static bool debug = true;
-
 	private static readonly PropertyInfo MaterialShaderProperty = typeof(Material).GetProperty("shader", BindingFlags.Instance | BindingFlags.Public);
-
-	public static Shader findShader(string name)
-	{
-		Shader[] array = Resources.FindObjectsOfTypeAll<Shader>();
-		if (array.Length == 0)
-		{
-			Debug.LogWarning("SHADER LIST IS EMPTY!");
-			return null;
-		}
-		if (debug)
-		{
-		}
-		return shaders.Find((Shader x) => x.name == name);
-	}
-
-	public static Shader GetShaderByName(string name)
-	{
-		return shaders.Find((Shader x) => x.name == name.Trim());
-	}
-
-	public static void debugShaderList(List<Shader> shadersRes)
-	{
-		foreach (Shader shadersRe in shadersRes)
-		{
-			Debug.LogWarning("SHADER NAME IS: " + shadersRe.name);
-		}
-		debug = false;
-	}
 
 	public static void Replace(GameObject gameObject)
 	{
@@ -85,48 +41,9 @@ public class ShaderReplacment
 		}
 	}
 
-	public static void getMeShaders()
-	{
-		AssetBundle[] array = Resources.FindObjectsOfTypeAll<AssetBundle>();
-		AssetBundle[] array2 = array;
-		foreach (AssetBundle assetBundle in array2)
-		{
-			IEnumerable<Shader> enumerable3;
-			try
-			{
-				IEnumerable<Shader> enumerable2;
-				if (!assetBundle.isStreamedSceneAssetBundle || !assetBundle)
-				{
-					IEnumerable<Shader> enumerable = assetBundle.LoadAllAssets<Shader>();
-					enumerable2 = enumerable;
-				}
-				else
-				{
-					enumerable2 = from shader in assetBundle.GetAllAssetNames().Select(assetBundle.LoadAsset<Shader>)
-						where shader != null
-						select shader;
-				}
-				enumerable3 = enumerable2;
-			}
-			catch (Exception)
-			{
-				continue;
-			}
-			if (enumerable3 == null)
-			{
-				continue;
-			}
-			foreach (Shader item in enumerable3)
-			{
-				CachedShaders.Add(item);
-			}
-		}
-	}
-
 	public static void runMaterialFix()
 	{
-		getMeShaders();
-		shaders.AddRange(CachedShaders);
+		if (AllInOne.Settings.Dedicated) return;
 		foreach (Material materialsInPrefab in materialsInPrefabs)
 		{
 			Shader shader = materialsInPrefab.shader;
@@ -145,7 +62,7 @@ public class ShaderReplacment
 	{
 		string name = shaderName.Replace("Balrond", "Custom");
 		name = checkNaming(name);
-		Shader shaderByName = GetShaderByName(name);
+		Shader shaderByName = AllInOne.CommunityPatch.PackAssets.FindShader(name.Trim());
 		if (!(shaderByName == null))
 		{
 			TryAssignShader(material, shaderByName);

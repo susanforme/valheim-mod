@@ -27,27 +27,6 @@ internal static class Reclaimer
 		}
 	}
 
-	private static Dictionary<string, List<Recipe>> _recipeCache = new Dictionary<string, List<Recipe>>();
-
-	internal static void BuildRecipeCache(ObjectDB instance)
-	{
-		_recipeCache.Clear();
-		foreach (Recipe recipe in instance.m_recipes)
-		{
-			string text = recipe?.m_item?.m_itemData?.m_shared?.m_name;
-			if (text != null)
-			{
-				if (!_recipeCache.TryGetValue(text, out var value))
-				{
-					value = new List<Recipe>();
-					_recipeCache[text] = value;
-				}
-				value.Add(recipe);
-			}
-		}
-		ReclaimModule.Log.LogDebug($"Built recipe cache with {_recipeCache.Count} entries");
-	}
-
 	public static void RecycleInventoryForAllRecipes(Inventory inventory, string containerName, Player player)
 	{
 		List<ItemDrop.ItemData> list = new List<ItemDrop.ItemData>();
@@ -198,25 +177,22 @@ internal static class Reclaimer
 	private static bool TryFindRecipeForItem(RecyclingAnalysisContext analysisContext, Player player)
 	{
 		ItemDrop.ItemData item = analysisContext.Item;
-		List<Recipe> value;
-		List<Recipe> list = (_recipeCache.TryGetValue(item.m_shared.m_name, out value) ? value.Where((Recipe rec) => rec?.m_item?.m_itemData?.m_shared != null).ToList() : new List<Recipe>());
-		if (list.Count == 0)
+		string product = item.m_shared.m_name;
+		Recipe best = null;
+		foreach (Recipe recipe in CommunityPatch.RecipeIndex.Output(ObjectDB.instance, product))
+		{
+			// All candidates share the same unlock key. Keep the first on ties.
+			if (CommunityPatch.RecipeIndex.Product(recipe) == product && (!best || recipe.m_amount < best.m_amount))
+				best = recipe;
+		}
+		if (!best)
 		{
 			ReclaimModule.Log.LogDebug("Could not find a recipe for " + item.m_shared.m_name);
 			analysisContext.DisplayImpediments.Add(ReclaimModule.Localize("$allinone_reclaim_couldnt_find_recipe", ReclaimModule.Localize(item.m_shared.m_name)));
 			analysisContext.Recipe = null;
 			return false;
 		}
-		if (list.Count > 1)
-		{
-			List<Recipe> list2 = list.Where((Recipe r) => player.IsRecipeKnown(r.m_item.m_itemData.m_shared.m_name)).ToList();
-			if (list2.Any())
-			{
-				list = list2;
-			}
-			list = list.OrderBy((Recipe r) => r.m_amount).Take(1).ToList();
-		}
-		analysisContext.Recipe = list.FirstOrDefault();
+		analysisContext.Recipe = best;
 		if (!player.IsRecipeKnown(analysisContext.Recipe.m_item.m_itemData.m_shared.m_name) && ReclaimModule.AllowRecyclingUnknownRecipes.Value.IsOff())
 		{
 			string item2 = ReclaimModule.Localize("$allinone_reclaim_recipe_not_known", ReclaimModule.Localize(item.m_shared.m_name));

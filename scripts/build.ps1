@@ -233,6 +233,15 @@ function Add-Package([string]$Path, $Mod, [string]$Payload, [string]$Assembly, [
             Copy-PackFile $Assembly $destination
             $FileOwners[$assemblyTarget] = $name
             $count++
+            if ($assemblyName -eq 'AllInOne.dll') {
+                $patcherTarget = "BepInEx/patchers/$name/AllInOne.Preloader.dll"
+                $patcher = Get-SafePath (Split-Path $Assembly) 'AllInOne.Preloader.dll'
+                $destination = Get-SafePath $Payload $patcherTarget
+                if ([IO.File]::Exists($destination)) { throw "Package file collision at $patcherTarget." }
+                Copy-PackFile $patcher $destination
+                $FileOwners[$patcherTarget] = $name
+                $count++
+            }
         }
         if (!$count) { throw "No installable files found for $Name." }
     } finally {
@@ -429,6 +438,10 @@ function Build-ModArchive([string]$Selection) {
             Copy-PackFile (Join-Path $metadata $file) (Join-Path $package $file)
         }
         Copy-PackFile $assembly (Join-Path $package "plugins/$([IO.Path]::GetFileName($assembly))")
+        if ([IO.Path]::GetFileName($assembly) -eq 'AllInOne.dll') {
+            $patcher = Get-SafePath (Split-Path $assembly) 'AllInOne.Preloader.dll'
+            Copy-PackFile $patcher (Join-Path $package 'patchers/AllInOne.Preloader.dll')
+        }
         $fileName = "$($manifest.name)-$($manifest.version_number).zip"
         $archive = Join-Path $stage $fileName
         [IO.Compression.ZipFile]::CreateFromDirectory($package, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)

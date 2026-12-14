@@ -101,7 +101,7 @@ public static class ContainerPatches
 	{
 		private static bool Prefix(ZNetView __instance)
 		{
-			if (__instance != null && __instance.gameObject != null && __instance.gameObject.name.StartsWith("AB_BackpackProxy"))
+			if (__instance != null && PlayerExtensions.Proxy && __instance.gameObject == PlayerExtensions.Proxy)
 			{
 				return false;
 			}
@@ -118,7 +118,7 @@ public static class ContainerPatches
 			{
 				return true;
 			}
-			if (__instance.gameObject != null && __instance.gameObject.name.StartsWith("AB_BackpackProxy"))
+			if (PlayerExtensions.Proxy && __instance.gameObject == PlayerExtensions.Proxy)
 			{
 				__result = true;
 				return false;
@@ -140,7 +140,7 @@ public static class ContainerPatches
 			{
 				return true;
 			}
-			if (__instance.gameObject != null && __instance.gameObject.name.StartsWith("AB_BackpackProxy"))
+			if (PlayerExtensions.Proxy && __instance.gameObject == PlayerExtensions.Proxy)
 			{
 				return false;
 			}
@@ -162,7 +162,7 @@ public static class ContainerPatches
 			{
 				return true;
 			}
-			if (__instance.gameObject != null && __instance.gameObject.name.StartsWith("AB_BackpackProxy"))
+			if (PlayerExtensions.Proxy && __instance.gameObject == PlayerExtensions.Proxy)
 			{
 				return false;
 			}
@@ -286,7 +286,7 @@ public static class ContainerPatches
 		{
 			return false;
 		}
-		if (!container.gameObject.name.StartsWith("AB_BackpackProxy") && !container.gameObject.name.Equals("Player(Clone)"))
+		if (container.gameObject != PlayerExtensions.Proxy && (localPlayer == null || container.gameObject != localPlayer.gameObject))
 		{
 			return container.GetComponentInParent<Player>() != null;
 		}

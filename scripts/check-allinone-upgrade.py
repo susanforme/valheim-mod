@@ -1,4 +1,4 @@
-"""Check the AIO 46 source profile and optionally a built manual install ZIP."""
+"""Check the AIO 47 source profile and optionally a built manual install ZIP."""
 
 import argparse
 import json
@@ -9,6 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AIO = ROOT / "src" / "AllInOne"
 LEGACY = {
+    "Smoothbrain-Network": "org.bepinex.plugins.network",
+    "BarryWhite-ValPerfPatcher": "valheimmods.ValPerfPatcher",
+    "MidnightMods-ValheimCommunityPatch": "MidnightsFX.ValheimCommunityPatch",
     "Balrond-balrond_extra_skills": "balrond.astafaraios.BalrondExtraSkills",
     "Vapok-AdventureBackpacks": "vapok.mods.adventurebackpacks",
     "shudnal-LongshipUpgrades": "shudnal.LongshipUpgrades",
@@ -67,6 +70,11 @@ def check_archive(file, expected):
             compiled = ROOT / "src" / name / "bin" / "Release" / "net48" / (name + ".dll")
             payload = archive.read(f"BepInEx/plugins/Anonymous-{name}/{name}.dll")
             require(payload == compiled.read_bytes(), f"Stale DLL: {name}")
+        patcher = "BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll"
+        require(archive.read(patcher) == (AIO / "bin/Release/net48/AllInOne.Preloader.dll").read_bytes(),
+                "Stale preloader")
+        require(not any(Path(n).name.lower() in ("valperfpatcher.preloader.dll", "valperfpatcher.dll",
+                                                "valheimcommunitypatch.dll", "network.dll") for n in names), "Standalone patch still installed")
         for config in LEGACY.values():
             require(f"BepInEx/config/{config}.cfg" not in names, f"Obsolete preset: {config}")
         require(not any(n.startswith("BepInEx/config/spawn_that.") for n in names), "Legacy spawner")

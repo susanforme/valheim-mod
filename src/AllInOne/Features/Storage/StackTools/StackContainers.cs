@@ -149,18 +149,17 @@ internal class ContainerFinder
 	public static List<Container> FindContainersInRange(Vector3 point, float range)
 	{
 		List<Container> list = new List<Container>();
-		Stopwatch stopwatch = new Stopwatch();
-		stopwatch.Start();
-		AllContainers.RemoveAll(container => !container);
-		foreach (Container allContainer in AllContainers)
+		if (range <= 0f) return list;
+		bool trace = QSSConfig.DebugConfig.ShowDebugLogs?.Value != QSSConfig.DebugLevel.Disabled &&
+			QSSConfig.DebugConfig.DebugSeverity?.Value == QSSConfig.DebugSeverity.AlsoSpeedTests;
+		var stopwatch = trace ? Stopwatch.StartNew() : null;
+		float squared = range * range;
+		foreach (var container in AllContainers)
 		{
-			if ((bool)allContainer && (bool)allContainer.transform && (bool)allContainer.m_nview && allContainer.m_nview.IsValid() && allContainer.m_nview.HasOwner() && Vector3.Distance(point, allContainer.transform.position) < range)
-			{
-				list.Add(allContainer);
-			}
+			if (container && container.m_nview && container.m_nview.IsValid() && container.m_nview.HasOwner() &&
+				(point - container.transform.position).sqrMagnitude < squared) list.Add(container);
 		}
-		stopwatch.Stop();
-		Helper.Log($"Found {list.Count} container/s out of {AllContainers.Count} in range in {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
+		if (trace) Helper.Log($"Found {list.Count} container/s out of {AllContainers.Count} in range in {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
 		return list;
 	}
 }

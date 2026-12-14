@@ -144,7 +144,7 @@ namespace AzuAntiArthriticCrafting
 			try
 			{
 				Assembly executingAssembly = Assembly.GetExecutingAssembly();
-				string[] manifestResourceNames = executingAssembly.GetManifestResourceNames();
+				string[] manifestResourceNames = AllInOne.CommunityPatch.PackAssets.ResourcesFor(executingAssembly);
 				string text = manifestResourceNames.SingleOrDefault((string str) => str.EndsWith(filename, StringComparison.OrdinalIgnoreCase));
 				if (text == null)
 				{
@@ -247,8 +247,6 @@ namespace AzuAntiArthriticCrafting
 
 		internal static void Start()
 		{
-			AssetLoadTracker.MapPrefabsToBundles();
-			AssetLoadTracker.MapBundlesToAssemblies();
 			if (JewelcraftingBridge.IsLoaded())
 			{
 				JewelcraftingBridge.Register();

@@ -10,21 +10,12 @@ namespace Vapok.Common.Managers.StatusEffects;
 
 internal static class EffectManager
 {
-	private struct BundleId
-	{
-		public string assetBundleFileName;
-
-		public string folderName;
-	}
-
 	private static bool _initialized;
 
-	private static readonly Dictionary<BundleId, AssetBundle> bundleCache;
 
 	static EffectManager()
 	{
 		_initialized = false;
-		bundleCache = new Dictionary<BundleId, AssetBundle>();
 		Harmony harmony = new Harmony("vapok.common.StatusEffectManager");
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(ObjectDB), "Awake"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(EffectManager), "Patch_ObjectDBInit")));
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNetScene), "Awake"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(EffectManager), "Patch_ZNetSceneAwake")));
@@ -38,35 +29,8 @@ internal static class EffectManager
 		}
 	}
 
-	public static AssetBundle? RegisterAssetBundle(string assetBundleFileName, string folderName = "assets")
-	{
-		BundleId key = new BundleId
-		{
-			assetBundleFileName = assetBundleFileName,
-			folderName = folderName
-		};
-		if (!bundleCache.TryGetValue(key, out AssetBundle value) || value == null)
-		{
-			AssetBundle assetBundle = Resources.FindObjectsOfTypeAll<AssetBundle>().FirstOrDefault((AssetBundle a) => a != null && a.name == assetBundleFileName);
-			if (assetBundle != null)
-			{
-				value = assetBundle;
-			}
-			else
-			{
-				Stream manifestResourceStream = Assembly.GetExecutingAssembly().GetManifestResourceStream("AdventureBackpacks" + ((folderName == "") ? "" : ".") + folderName + "." + assetBundleFileName);
-				if (manifestResourceStream != null)
-				{
-					value = AssetBundle.LoadFromStream(manifestResourceStream);
-				}
-			}
-			if (value != null)
-			{
-				bundleCache[key] = value;
-			}
-		}
-		return value;
-	}
+	public static AssetBundle? RegisterAssetBundle(string assetBundleFileName, string folderName = "assets") =>
+		AllInOne.CommunityPatch.PackAssets.BackpackBundle(assetBundleFileName, folderName);
 
 	public static StatusEffect? RegisterCustomSE(string assetBundleFileName, string customEffectName, string folderName = "assets")
 	{

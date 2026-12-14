@@ -40,7 +40,7 @@ internal class ModBundle : IDisposable
 			return value;
 		}
 		assembly = assembly ?? Assembly.GetCallingAssembly();
-		string[] manifestResourceNames = assembly.GetManifestResourceNames();
+		string[] manifestResourceNames = AllInOne.CommunityPatch.PackAssets.ResourcesFor(assembly);
 		string text = manifestResourceNames.FirstOrDefault((string n) => n.EndsWith(fileName, StringComparison.OrdinalIgnoreCase));
 		if (text == null)
 		{

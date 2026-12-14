@@ -195,8 +195,9 @@ internal class BackpackFactory : AssetFactory
 			{
 				continue;
 			}
-			foreach (Recipe item in objectDB.m_recipes.Where((Recipe r) => r != null && r.m_item != null && r.m_item.gameObject.name.Equals(backpack.PrefabName)).ToList())
+			foreach (Recipe item in AllInOne.CommunityPatch.RecipeIndex.Output(objectDB, backpack.ItemName))
 			{
+				if (!item || !item.m_item || item.m_item.gameObject.name != backpack.PrefabName) continue;
 				List<Piece.Requirement> list = item.m_resources.ToList();
 				bool flag = false;
 				foreach (KeyValuePair<string, int> upgraderIng in backpack.UpgraderIngredients)
@@ -226,6 +227,7 @@ internal class BackpackFactory : AssetFactory
 				if (flag)
 				{
 					item.m_resources = list.ToArray();
+					AllInOne.CommunityPatch.RecipeIndex.ResourcesChanged();
 				}
 			}
 		}

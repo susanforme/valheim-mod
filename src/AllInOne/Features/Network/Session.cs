@@ -1,0 +1,96 @@
+using System.Collections.Generic;
+using HarmonyLib;
+using UnityEngine;
+
+namespace AllInOne.Networking;
+
+[HarmonyPatch]
+internal static class Session
+{
+	private sealed class Pending
+	{
+		internal readonly List<ZPackage> Packets = new();
+		internal int Bytes;
+	}
+
+	private static readonly Dictionary<ZRpc, Pending> Early = new();
+	private static float nextCheck;
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "Awake")]
+	private static void StartSession() => NetworkSettings.CheckConflicts();
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "OnDestroy")]
+	private static void EndSession(ZNet __instance)
+	{
+		if (ReferenceEquals(ZNet.instance, __instance)) Reset();
+	}
+
+	// ServerSync already gates outgoing PeerInfo and world data on the server.
+	// Protect just the client receive window before AddPeer installs the game handler.
+	[HarmonyPostfix, HarmonyPatch(typeof(ZNet), "OnNewConnection")]
+	private static void Connected(ZNet __instance, ZNetPeer peer)
+	{
+		nextCheck = 0;
+		if (__instance.IsServer() || !peer.m_server || !NetworkSettings.Compatible) return;
+		var rpc = peer.m_rpc;
+		rpc.Register<ZPackage>(NetworkProtocol.PublicPositions, PublicPositions.Receive);
+		if (rpc.m_functions.ContainsKey("ZDOData".GetStableHashCode())) return;
+		Early[rpc] = new Pending();
+		rpc.Register<ZPackage>("ZDOData", Capture);
+	}
+
+	private static void Capture(ZRpc rpc, ZPackage packet)
+	{
+		if (!Early.TryGetValue(rpc, out var pending)) return;
+		if (pending.Packets.Count >= 256 || packet.Size() > 8 * 1024 * 1024 - pending.Bytes)
+		{
+			Early.Remove(rpc);
+			AllInOnePlugin.Log.LogError(Loc.T("Network.overflow"));
+			rpc.GetSocket().Close();
+			return;
+		}
+		pending.Bytes += packet.Size();
+		pending.Packets.Add(new ZPackage(packet.GetArray()));
+	}
+
+	[HarmonyPostfix, HarmonyPatch(typeof(ZDOMan), "AddPeer")]
+	private static void Replay(ZDOMan __instance, ZNetPeer netPeer, bool __runOriginal)
+	{
+		var rpc = netPeer.m_rpc;
+		if (!__runOriginal || !Early.TryGetValue(rpc, out var pending)) return;
+		Early.Remove(rpc);
+		if (!netPeer.IsReady() || !netPeer.m_server || ZNet.instance.IsServer()) return;
+		foreach (var packet in pending.Packets) __instance.RPC_ZDOData(rpc, packet);
+	}
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "Disconnect", typeof(ZNetPeer))]
+	private static void Disconnect(ZNetPeer peer)
+	{
+		Early.Remove(peer.m_rpc);
+		SteamLimits.Remove(peer);
+		PublicPositions.Remove(peer);
+	}
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "StopAll")]
+	internal static void Reset()
+	{
+		nextCheck = 0;
+		Early.Clear();
+		SteamLimits.Reset();
+		PublicPositions.Reset();
+		WorldUpdates.Reset();
+	}
+
+	internal static void Tick()
+	{
+		var net = ZNet.instance;
+		if (!net || net.HaveStopped || !Settings.Ready) return;
+		float now = Time.unscaledTime;
+		if (now >= nextCheck)
+		{
+			nextCheck = now + 1;
+			SteamLimits.Update(net);
+		}
+		PublicPositions.Tick(net, now);
+	}
+}

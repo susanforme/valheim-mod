@@ -3,6 +3,14 @@ namespace AllInOne;
 // These names are persisted in player or world saves. Keep them independent of the UI name.
 internal static class SaveKeys
 {
+	internal const string ExactRotation = "AllInOne.Community.ExactRotation";
+	internal const string LegacyRotation = "VCP_ExactRotation";
+	internal const string AspectKills = "AllInOne.Community.AspectKills";
+	internal const string LegacyAspectKills = "VCP_KallAspectKills";
+	internal const string Attraction = "AllInOne.Community.Attraction";
+	internal const string LegacyAttraction = "VCP_Pheromone";
+	internal const string Repellent = "AllInOne.Community.Repellent.";
+	internal const string LegacyRepellent = "VCP_PheromoneFlee_";
 	internal const string FirstCatch = "AllInOne.Fishing.FirstCatch";
 	internal const string Locations = "AllInOne.Skills.KnownLocations";
 	internal const string LegacyFirstCatch = "Hooked.FirstCatch";

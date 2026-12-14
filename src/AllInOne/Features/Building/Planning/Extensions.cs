@@ -8,6 +8,7 @@ internal static class Extensions
 {
 	public static void Highlight(this WearNTear self, Color color, float highlightTime = 0f)
 	{
+		if (!AllInOne.Settings.Dedicated) AllInOne.CommunityPatch.Client.BuildingBatch.Suspend(self);
 		if (self.m_oldMaterials == null)
 		{
 			self.m_oldMaterials = new List<WearNTear.OldMeshData>();

@@ -18,7 +18,6 @@ internal static class PredefinedGroupGrab
 		{
 			ReclaimModule.ResetGroups();
 			GroupUtils.CreatePredefinedGroups(__instance);
-			Reclaimer.BuildRecipeCache(__instance);
 		}
 	}
 }

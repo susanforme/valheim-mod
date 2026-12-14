@@ -3,11 +3,13 @@
     <TargetFramework>net48</TargetFramework>
     <Nullable>annotations</Nullable>
     <LangVersion>12.0</LangVersion>
-    <Version>46.0.0</Version>
+    <Version>47.2.0</Version>
     <Authors>leka2002</Authors>
     <Description>AllInOne, based on Unbound v41 by leka2002.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Features/CommunityPatch/Preloader/**/*.cs" />
+    <ProjectReference Include="Features/CommunityPatch/Preloader/AllInOne.Preloader.csproj" ReferenceOutputAssembly="false" OutputItemType="PreloaderAssembly" />
     <PackageReference Include="Pfhoenix.Valheim.ModProjectReferences" Version="1.0.26"
                       GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
     <PackageReference Include="Digitalroot.Valheim.Common.References" Version="1.0.22"
@@ -19,7 +21,7 @@
       <HintPath>$(PkgDigitalroot_Valheim_Common_References)/ref/net48/%(Identity)-publicized.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="bepinex;0Harmony;Splatform;UnityEngine;UnityEngine.CoreModule;UnityEngine.IMGUIModule;UnityEngine.InputLegacyModule;UnityEngine.PhysicsModule;UnityEngine.ParticleSystemModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.TextRenderingModule;Unity.TextMeshPro;Unity.InputSystem;UnityEngine.AnimationModule;UnityEngine.AssetBundleModule;UnityEngine.JSONSerializeModule;UnityEngine.AudioModule;UnityEngine.ClothModule;MagicaClothV2;gui_framework">
+    <Reference Include="bepinex;0Harmony;Splatform;com.rlabrecque.steamworks.net;UnityEngine;UnityEngine.CoreModule;UnityEngine.IMGUIModule;UnityEngine.InputLegacyModule;UnityEngine.PhysicsModule;UnityEngine.AIModule;UnityEngine.ParticleSystemModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.TextRenderingModule;Unity.TextMeshPro;Unity.InputSystem;UnityEngine.AnimationModule;UnityEngine.AssetBundleModule;UnityEngine.JSONSerializeModule;UnityEngine.AudioModule;UnityEngine.ClothModule;MagicaClothV2;gui_framework">
       <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
       <Private>false</Private>
     </Reference>
@@ -55,4 +57,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Features/World/LongshipUpgrades/Assets/*" Exclude="Features/World/LongshipUpgrades/Assets/*.cs" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
+  <Target Name="CopyPreloader" AfterTargets="Build">
+    <Copy SourceFiles="@(PreloaderAssembly)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

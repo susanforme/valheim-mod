@@ -204,9 +204,8 @@ internal class RecipeManager
 		}
 		int num = 0;
 		int num2 = -1;
-		for (int i = 0; i < instance.m_recipes.Count; i++)
+		foreach (Recipe recipe in CommunityPatch.RecipeIndex.Named(instance, r.name))
 		{
-			Recipe recipe = instance.m_recipes[i];
 			if (!(recipe == null) && !(recipe.name != r.name))
 			{
 				if (recipe == r)
@@ -238,7 +237,7 @@ internal class RecipeManager
 		{
 			Recipe recipe = null;
 			int num = 0;
-			foreach (Recipe recipe6 in ObjectDB.instance.m_recipes)
+			foreach (Recipe recipe6 in CommunityPatch.RecipeIndex.Named(ObjectDB.instance, baseName))
 			{
 				if (!(recipe6 == null) && !(recipe6.name != baseName))
 				{
@@ -292,7 +291,7 @@ internal class RecipeManager
 			}
 		}
 		Recipe recipe4 = null;
-		foreach (Recipe recipe7 in ObjectDB.instance.m_recipes)
+		foreach (Recipe recipe7 in CommunityPatch.RecipeIndex.Named(ObjectDB.instance, name))
 		{
 			if (recipe7 && recipe7.name == name)
 			{

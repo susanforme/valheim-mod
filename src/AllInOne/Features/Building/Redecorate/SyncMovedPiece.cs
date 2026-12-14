@@ -43,6 +43,7 @@ internal static class SyncMovedPiece
 			if (spawn) Game.instance.GetPlayerProfile().SetCustomSpawnPoint(Spawn(bed));
 			if (go.TryGetComponent(out WearNTear wear))
 			{
+				if (!Settings.Dedicated) CommunityPatch.Client.BuildingBatch.Moved(wear);
 				wear.OnPlaced();
 				ClearSupport(wear);
 				Colliders(wear) = null;

@@ -22,15 +22,34 @@ internal static class ItemNameTokens
 
 	private static readonly Dictionary<string, string> craftingStationNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+	private static List<GameObject> prefabs;
+	private static List<GameObject> items;
+	private static List<Recipe> recipes;
+	private static (int Items, int Recipes, int Prefabs) revisions;
+
+	internal static void Clear()
+	{
+		prefabs = items = null;
+		recipes = null;
+		itemNames.Clear();
+		itemPrefabs.Clear();
+		craftingStationNames.Clear();
+	}
+
 	internal static void UpdateRegisters()
 	{
 		if (!ObjectDB.instance)
 		{
 			return;
 		}
-		itemNames.Clear();
-		itemPrefabs.Clear();
-		craftingStationNames.Clear();
+		var db = ObjectDB.instance;
+		var objects = ZNetScene.instance ? ZNetScene.instance.m_prefabs : null;
+		var objectVersion = AllInOne.CommunityPatch.ListVersion<GameObject>.Read;
+		var recipeVersion = AllInOne.CommunityPatch.ListVersion<Recipe>.Read;
+		bool cacheable = objects != null && objectVersion != null && recipeVersion != null;
+		var current = cacheable ? (objectVersion(db.m_items), recipeVersion(db.m_recipes), objectVersion(objects)) : default;
+		if (cacheable && items == db.m_items && recipes == db.m_recipes && prefabs == objects && current == revisions) return;
+		Clear();
 		foreach (GameObject item in ObjectDB.instance.m_items)
 		{
 			if ((bool)item && item.TryGetComponent<ItemDrop>(out var component))
@@ -61,6 +80,13 @@ internal static class ItemNameTokens
 					RegisterCraftingStation(componentInChildren, prefab.name);
 				}
 			}
+		}
+		if (cacheable)
+		{
+			revisions = current;
+			items = db.m_items;
+			recipes = db.m_recipes;
+			prefabs = objects;
 		}
 	}
 

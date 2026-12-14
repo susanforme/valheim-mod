@@ -916,7 +916,7 @@ internal sealed class RiverFall : MonoBehaviour
 	{
 		Assembly executingAssembly = Assembly.GetExecutingAssembly();
 		string text = null;
-		string[] manifestResourceNames = executingAssembly.GetManifestResourceNames();
+		string[] manifestResourceNames = AllInOne.CommunityPatch.PackAssets.ResourcesFor(executingAssembly);
 		foreach (string text2 in manifestResourceNames)
 		{
 			if (text2.EndsWith(name, StringComparison.OrdinalIgnoreCase))

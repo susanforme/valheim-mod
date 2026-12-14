@@ -10,13 +10,8 @@ internal static class UsedInTooltip
 {
 	private const int MaxNames = 15;
 
-	private static readonly Dictionary<string, string> Cache = new Dictionary<string, string>();
-
-	private static readonly List<string> Names = new List<string>();
-
-	private static int _knownCount = -1;
-
-	private static string _language;
+	private static readonly List<string> Names = new();
+	private static readonly HashSet<string> Seen = new(StringComparer.Ordinal);
 
 	private static readonly AccessTools.FieldRef<Player, HashSet<string>> _known = AccessTools.FieldRefAccess<Player, HashSet<string>>("m_knownRecipes");
 
@@ -28,41 +23,17 @@ internal static class UsedInTooltip
 			return "";
 		}
 		HashSet<string> hashSet = _known(localPlayer);
-		int num = hashSet?.Count ?? 0;
-		string currentLanguage = Loc.CurrentLanguage;
-		if (num != _knownCount || currentLanguage != _language)
-		{
-			Cache.Clear();
-			_knownCount = num;
-			_language = currentLanguage;
-		}
 		string name = item.m_shared.m_name;
-		if (Cache.TryGetValue(name, out var value))
-		{
-			return value;
-		}
+		if (name == null || hashSet == null) return "";
 		Names.Clear();
-		foreach (Recipe recipe in ObjectDB.instance.m_recipes)
+		Seen.Clear();
+		foreach (var recipe in CommunityPatch.RecipeIndex.Using(ObjectDB.instance, name))
 		{
-			if (recipe == null || !recipe.m_enabled || recipe.m_item == null || recipe.m_resources == null)
-			{
-				continue;
-			}
-			string name2 = recipe.m_item.m_itemData.m_shared.m_name;
-			if (hashSet == null || !hashSet.Contains(name2) || Names.Contains(name2))
-			{
-				continue;
-			}
-			for (int i = 0; i < recipe.m_resources.Length; i++)
-			{
-				Piece.Requirement requirement = recipe.m_resources[i];
-				if (requirement != null && !(requirement.m_resItem == null) && !(requirement.m_resItem.m_itemData.m_shared.m_name != name))
-				{
-					Names.Add(name2);
-					break;
-				}
-			}
+			if (!recipe || !recipe.m_enabled) continue;
+			string product = CommunityPatch.RecipeIndex.Product(recipe);
+			if (product != null && hashSet.Contains(product) && Seen.Add(product)) Names.Add(product);
 		}
+		string value;
 		if (Names.Count == 0)
 		{
 			value = "";
@@ -71,7 +42,7 @@ internal static class UsedInTooltip
 		{
 			StringBuilder stringBuilder = new StringBuilder();
 			stringBuilder.Append("\n\n<color=orange>").Append(Loc.T("used_in")).Append("</color>: ");
-			int num2 = Math.Min(Names.Count, 15);
+			int num2 = Math.Min(Names.Count, MaxNames);
 			for (int j = 0; j < num2; j++)
 			{
 				if (j > 0)
@@ -86,7 +57,6 @@ internal static class UsedInTooltip
 			}
 			value = stringBuilder.ToString();
 		}
-		Cache[name] = value;
 		return value;
 	}
 }

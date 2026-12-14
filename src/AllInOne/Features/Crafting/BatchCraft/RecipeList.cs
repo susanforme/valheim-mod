@@ -565,7 +565,7 @@ namespace AzuAntiArthriticCrafting.Patches
 							{
 								return false;
 							}
-							Assembly assemblyForPrefab = AssetLoadTracker.GetAssemblyForPrefab(text3);
+							Assembly assemblyForPrefab = AllInOne.CommunityPatch.PackAssets.PrefabOwner(text3);
 							return assemblyForPrefab != null && assemblyForPrefab.GetName().Name.ToLowerInvariant().Contains(modName);
 						}).ToList();
 					}
@@ -744,7 +744,7 @@ namespace AzuAntiArthriticCrafting.Patches
 							{
 								return false;
 							}
-							Assembly assemblyForPrefab = AssetLoadTracker.GetAssemblyForPrefab(text5);
+							Assembly assemblyForPrefab = AllInOne.CommunityPatch.PackAssets.PrefabOwner(text5);
 							return assemblyForPrefab != null && assemblyForPrefab.GetName().Name.ToLowerInvariant().Contains(modName);
 						}).ToList();
 					}
