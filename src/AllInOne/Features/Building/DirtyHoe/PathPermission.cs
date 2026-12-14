@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AllInOne.PortalList;
 using UnityEngine;
 
 namespace AllInOne.DirtyHoe;
@@ -109,7 +108,7 @@ internal static partial class HoeAuthority
 			for (int i = 0; i < Math.Abs(n); ++i)
 			{
 				var point = new Vector3(x + i * step, click.y, z);
-				if (!PortalMapPolicy.Near(point.x - click.x, 0, z - click.z, 512f)) return false;
+				if (!WorldRange.Near(point.x - click.x, 0, z - click.z, 512f)) return false;
 				var tile = new Vector2Int(Mathf.FloorToInt(point.x / 64f), Mathf.FloorToInt(z / 64f));
 				if (!cells.TryGetValue(tile, out var batch)) cells.Add(tile, batch = new List<Vector3>());
 				batch.Add(point);
@@ -118,7 +117,7 @@ internal static partial class HoeAuthority
 		foreach (var pair in cells)
 		{
 			var centre = new Vector3(pair.Key.x * 64f + 32, click.y, pair.Key.y * 64f + 32);
-			if (!PortalPermissions.CanChange(centre, player, 46f, pair.Value)) return false;
+			if (!WorldAccess.CanChange(centre, player, 46f, pair.Value)) return false;
 		}
 		return true;
 	}

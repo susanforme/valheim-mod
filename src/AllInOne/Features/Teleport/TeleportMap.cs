@@ -203,9 +203,9 @@ internal static class TeleportMap
 			return false;
 		}
 		point = (Vector3)obj;
-		if (PortalMapPolicy.Finite(point.x) && PortalMapPolicy.Finite(point.y))
+		if (WorldRange.Finite(point.x) && WorldRange.Finite(point.y))
 		{
-			return PortalMapPolicy.Finite(point.z);
+			return WorldRange.Finite(point.z);
 		}
 		return false;
 	}

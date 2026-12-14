@@ -96,7 +96,7 @@ internal static class CargoExtras
 			return;
 		}
 		var record = __instance.m_nview.GetZDO();
-		if (!attached && (LogisticsModule.Reserved(record) || Vehicles.VehicleAuthority.IsReserved(record.m_uid) ||
+		if (!attached && (!VehicleAccess.CanStart(record) ||
 			ContainerScanner.IsOpen(__instance.m_container) ||
 			!LogisticsModule.ServerAccess(__instance.m_container, player.GetPlayerID())))
 		{

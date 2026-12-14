@@ -40,23 +40,21 @@ internal sealed class PinScanner
 		seen.Add(player.GetInventory());
 
 		float range = PinModule.ChestScanRange.Value;
-		bool leaveOne = useCraftRules && CraftFromContainers.leaveOne.Value;
+		bool leaveOne = useCraftRules && ResourceRules.CraftLeaveOne;
 		var containers = useCraftRules ? CraftFromContainers.GetNearbyContainers(center)
 			: ContainerScanner.GetNearbyWithOpen(center, range);
-		long playerId = player.GetPlayerID();
 		foreach (var container in containers)
 		{
-			if (!container || (container.transform.position - center).sqrMagnitude > range * range ||
-				!WardAccess.Allows(container.transform.position, playerId)) continue;
+			if (!container || (container.transform.position - center).sqrMagnitude > range * range) continue;
 			var inventory = container.GetInventory();
 			if (inventory == null || !seen.Add(inventory)) continue;
 			reserved.Clear();
 			foreach (var item in inventory.GetAllItems())
 			{
 				var name = item?.m_shared?.m_name;
-				if (string.IsNullOrEmpty(name) || item.m_stack <= 0) continue;
+				if (string.IsNullOrEmpty(name) || item.m_stack <= 0 || item.m_worldLevel < Game.m_worldLevel) continue;
 				// Match CraftFromContainers.GetPullAmount while traversing each inventory only once.
-				int count = item.m_stack - (leaveOne && reserved.Add(name) ? 1 : 0);
+				int count = MaterialBudget.Available(item.m_stack, item.m_stack, leaveOne && reserved.Add(name));
 				totals.TryGetValue(name, out var previous);
 				totals[name] = previous + count;
 			}

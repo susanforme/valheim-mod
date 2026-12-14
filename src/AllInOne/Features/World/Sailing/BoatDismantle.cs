@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using AllInOne.Logistics;
-using AllInOne.PortalList;
 using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
@@ -195,7 +194,7 @@ internal static class BoatDismantle
 		long sender = peer?.m_uid ?? ZNet.GetUID();
 		var record = ZDOMan.instance.GetZDO(id);
 		if (!Settings.Ready || enabled?.Value != true || !ObjectDB.instance ||
-			!PortalPermissions.PlayerFor(sender, out var user, out var position, out _) ||
+			!WorldAccess.PlayerFor(sender, out var user, out var position, out _) ||
 			!Available(record, revision) || Pending(id))
 		{
 			Reply(requester, sequence, Result.Denied);
@@ -207,7 +206,7 @@ internal static class BoatDismantle
 			ObjectDB.instance.GetItemPrefab(character.GetInt(ZDOVars.s_rightItem))?.GetComponent<ItemDrop>()?.m_itemData?.m_shared.m_buildPieces;
 		if (!table || !table.m_canRemovePieces || !prefab || !table.m_pieces.Contains(prefab) ||
 			!prefab.TryGetComponent<Ship>(out var vessel) || !prefab.TryGetComponent<Piece>(out var piece) ||
-			!InReach(vessel, record, position, offset) || !PortalPermissions.CanChange(record, user) ||
+			!InReach(vessel, record, position, offset) || !WorldAccess.CanChange(record, user) ||
 			Location.IsInsideNoBuildLocation(record.GetPosition()) || !HasStation(piece, position))
 		{
 			Reply(requester, sequence, Result.Denied);
@@ -248,15 +247,12 @@ internal static class BoatDismantle
 
 	private static bool Available(ZDO record, int revision)
 	{
-		if (record == null || !record.IsValid() || record.OwnerRevision != revision ||
+		if (!VehicleAccess.CanStart(record) || record.OwnerRevision != revision ||
 			record.GetLong(ZDOVars.s_creator) == 0 || record.GetFloat(ZDOVars.s_health, 1f) <= 0 ||
-			record.GetLong(ZDOVars.s_user) != 0 || record.GetInt(ZDOVars.s_inUse) != 0 ||
-			!string.IsNullOrEmpty(record.GetString(SaveKeys.ChestReceipts)) ||
-			LogisticsModule.Reserved(record) || Vehicles.VehicleAuthority.IsReserved(record.m_uid) ||
-			LongshipUpgrades.ShipAuthority.IsReserved(record.m_uid) || SailingAuthority.IsAnchorPending(record.m_uid))
+			record.GetLong(ZDOVars.s_user) != 0)
 			return false;
 		// Dedicated servers may only have the ship's serialized inventory.
-		var data = record.GetByteArray(ZDOVars.s_items);
+		if (!ContainerContents.TryRead(record, out var data)) return false;
 		if (data == null || data.Length == 0) return true;
 		if (data.Length != 6 && data.Length != 8) return false;
 		var package = new ZPackage(data);
@@ -341,7 +337,7 @@ internal static class BoatDismantle
 			!obj || !obj.TryGetComponent<Ship>(out var ship) || !ship.m_nview || !ship.m_nview.IsValid() ||
 			ship.m_nview.GetZDO() != record || !obj.TryGetComponent<WearNTear>(out var wear) ||
 			!obj.TryGetComponent<Piece>(out var piece) || !piece.IsPlacedByPlayer() ||
-			!InReach(ship, record, position, offset) || !PortalPermissions.CanChange(record, user) ||
+			!InReach(ship, record, position, offset) || !WorldAccess.CanChange(record, user) ||
 			Location.IsInsideNoBuildLocation(obj.transform.position)) return Result.Denied;
 		var result = Inspect(ship);
 		if (result != Result.Done) return result;

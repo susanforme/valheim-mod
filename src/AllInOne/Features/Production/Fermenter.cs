@@ -31,12 +31,21 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 
 	private static readonly Dictionary<Fermenter, float> _nextLoad = new Dictionary<Fermenter, float>();
 
+	internal static void Reset() => _nextLoad.Clear();
+
 	private static void Prefix(Fermenter __instance)
 	{
 		Production.Apply(__instance);
 	}
 
 	private static void Postfix(Fermenter __instance)
+	{
+		if ((Production.AutoLoad || Production.AutoDeposit) && __instance.m_nview &&
+			__instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+			ResourceTurn.Defer(__instance, Supply);
+	}
+
+	private static void Supply(Fermenter __instance)
 	{
 		bool flag = Production.AutoDeposit && AutomationRules.Allows(__instance, AutomationAction.Output);
 		bool flag2 = Production.AutoLoad && AutomationRules.Allows(__instance, AutomationAction.Input);
@@ -93,15 +102,16 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 			}
 		}
 		Vector3 position = f.transform.position;
+		var sources = Production.Inputs(f);
 		foreach (Fermenter.ItemConversion item2 in f.m_conversion)
 		{
-			if (item2 != null && !(item2.m_from == null) && Production.TakeOne(item2.m_from.m_itemData.m_shared.m_name, f))
+			if (item2 != null && !(item2.m_from == null) && sources.TryTake(item2.m_from.m_itemData.m_shared.m_name, 0, out bool cheated))
 			{
-				f.m_addedEffects.Create(position, f.transform.rotation);
 				zdo.Set(ZDOVars.s_content, item2.m_from.gameObject.name.GetStableHashCode());
 				zdo.Set(ZDOVars.s_startTime, ZNet.instance.GetTime().Ticks);
-				zdo.Set(ZDOVars.s_cheatedQueued, value: false);
+				zdo.Set(ZDOVars.s_cheatedQueued, cheated);
 				_nextLoad.Remove(f);
+				f.m_addedEffects.Create(position, f.transform.rotation);
 				break;
 			}
 		}
@@ -114,13 +124,16 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 		{
 			return;
 		}
-		int num2 = Production.Deposit(itemConversion.m_to.gameObject, itemConversion.m_producedItems, __instance);
+		bool cheated = zdo.GetBool(ZDOVars.s_cheatedQueued);
+		int num2 = Production.Deposit(itemConversion.m_to.gameObject, itemConversion.m_producedItems, __instance, out _, cheated: cheated);
 		if (num2 > 0)
 		{
 			for (int i = num2; i < itemConversion.m_producedItems; i++)
 			{
 				Vector3 position = __instance.m_outputPoint.position + Vector3.up * 0.3f;
-				ItemDrop.OnCreateNew(UnityEngine.Object.Instantiate(itemConversion.m_to, position, Quaternion.identity));
+				var drop = UnityEngine.Object.Instantiate(itemConversion.m_to, position, Quaternion.identity);
+				drop.m_itemData.m_cheated |= cheated;
+				ItemDrop.OnCreateNew(drop);
 			}
 			__instance.m_tapEffects.Create(__instance.transform.position, __instance.transform.rotation);
 			zdo.Set(ZDOVars.s_content, 0);

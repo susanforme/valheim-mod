@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace AllInOne;
 
-internal static class AutoEat
+internal static partial class AutoEat
 {
 	private const float CheckEvery = 1f;
 
@@ -14,6 +14,12 @@ internal static class AutoEat
 	private static AccessTools.FieldRef<Character, ZSyncAnimation> _zanim;
 
 	private static readonly List<string> Due = new List<string>();
+
+	internal static void Reset()
+	{
+		_next = 0;
+		Due.Clear();
+	}
 
 	internal static void HandleInput()
 	{
@@ -36,7 +42,7 @@ internal static class AutoEat
 		{
 			return;
 		}
-		_next = Time.time + 1f;
+		_next = Time.time + CheckEvery;
 		Player localPlayer = Player.m_localPlayer;
 		if (localPlayer == null || localPlayer.IsDead() || localPlayer.IsTeleporting())
 		{
@@ -64,7 +70,7 @@ internal static class AutoEat
 		}
 		for (int j = 0; j < Due.Count; j++)
 		{
-			ItemDrop.ItemData item = inventory.GetItem(Due[j]);
+			ItemDrop.ItemData item = SelectFood(inventory, Due[j]);
 			if (item != null)
 			{
 				Eat(localPlayer, inventory, item);

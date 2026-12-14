@@ -38,24 +38,14 @@ namespace QuickTeleport.Patches
 			return __exception;
 		}
 	}
-	[HarmonyPatch(typeof(Player), "TeleportTo")]
-	internal static class PlayerTeleportToPatch
+	internal static class TransitTiming
 	{
-		[HarmonyPostfix]
-		private static void Postfix(Player __instance, bool distantTeleport, bool __result)
+		internal static void Start(Player player, bool distantTeleport)
 		{
-			if (__result && !(Player.m_localPlayer != __instance) && QuickTeleportPlugin.IsProfileEnabled(distantTeleport))
-			{
-				string activeReason = ExcludedTeleportContext.ActiveReason;
-				if (activeReason != null)
-				{
-					QuickTeleportPlugin.LogExcludedTeleport(activeReason);
-				}
-				else
-				{
-					TeleportTracker.Start(__instance, QuickTeleportPlugin.GetProfile(distantTeleport));
-				}
-			}
+			if (!QuickTeleportPlugin.IsProfileEnabled(distantTeleport)) return;
+			string reason = ExcludedTeleportContext.ActiveReason;
+			if (reason != null) QuickTeleportPlugin.LogExcludedTeleport(reason);
+			else TeleportTracker.Start(player, QuickTeleportPlugin.GetProfile(distantTeleport));
 		}
 	}
 	[HarmonyPatch(typeof(Character), "RPC_TeleportTo")]

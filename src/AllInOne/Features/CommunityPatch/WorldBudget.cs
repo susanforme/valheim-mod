@@ -85,13 +85,11 @@ internal static class WorldBudget
 	{
 		if (!Settings.Ready) return true;
 		float now = Time.unscaledTime;
-		// Scene unloads bypass Container.OnDestroyed. Compact both ordered registries
-		// in one periodic pass, without scanning them for each departing network object.
-		if (!Settings.Dedicated && now >= nextPrune)
+		// Zone unloads may bypass Container.OnDestroyed on every peer, including the server.
+		if (now >= nextPrune)
 		{
 			nextPrune = now + 10;
-			CraftFromContainers.containerList.RemoveAll(static item => !item);
-			QuickStackStore.ContainerFinder.AllContainers.RemoveAll(static item => !item);
+			ContainerScanner.Prune();
 		}
 		if (Rules.Sweep.Value == 0) return true;
 		if (now - lastSweep < Rules.Sweep.Value * 0.001f) return false;

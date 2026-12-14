@@ -1,6 +1,6 @@
 namespace AllInOne;
 
-// ConfigurationManager groups by the visible category, while the file and RPCs use the original identifiers.
+// ConfigurationManager groups by the visible category, while ConfigSchema supplies invariant IDs for files and RPCs.
 internal static class ConfigLabels
 {
 	// Resolve the startup language only after Loc.Init has read the game preference.
@@ -54,6 +54,7 @@ internal static class ConfigLabels
 		{
 			"0. Menu" when key == "TopicFilter" => (All, Loc.T("ConfigLabels.00_Categories")),
 
+			"Resources" => (Containers, Loc.T("ConfigLabels.Shared_rules")),
 			"36. Production" => key switch
 			{
 				"PerStationAutomation" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),

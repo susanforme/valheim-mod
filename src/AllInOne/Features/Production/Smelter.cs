@@ -18,8 +18,6 @@ internal static class Patch_Smelter_Awake_Production
 [HarmonyPatch(typeof(Smelter), "UpdateSmelter")]
 internal static class Patch_Smelter_UpdateSmelter_Production
 {
-	private static AccessTools.FieldRef<Smelter, ZNetView> _nview;
-
 	private static MethodInfo _queueOre;
 
 	private static void Prefix(Smelter __instance)
@@ -29,74 +27,40 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 
 	private static void Postfix(Smelter __instance)
 	{
-		if (_nview == null)
-		{
-			_nview = AccessTools.FieldRefAccess<Smelter, ZNetView>("m_nview");
-		}
-		ZNetView zNetView = _nview(__instance);
-		if (zNetView == null || !zNetView.IsValid() || !zNetView.IsOwner())
-		{
-			return;
-		}
-		ZDO zDO = zNetView.GetZDO();
-		SmelterHold.Flush(__instance, zDO);
-		if (Production.AutoLoad && AutomationRules.Allows(__instance, AutomationAction.Input))
-		{
-			LoadInputs(__instance, zDO);
-		}
-		if (Production.AutoLoad && AutomationRules.Allows(__instance, AutomationAction.Fuel))
-		{
-			LoadFuelOnly(__instance, zDO);
-		}
-		if (Production.AutoFuelSmelters && AutomationRules.Allows(__instance, AutomationAction.Fuel) && __instance.m_maxFuel > 0 && !(__instance.m_fuelItem == null) && zDO.GetInt(ZDOVars.s_queued) > 0)
-		{
-			float num = zDO.GetFloat(ZDOVars.s_fuel);
-			string name = __instance.m_fuelItem.m_itemData.m_shared.m_name;
-			int num2 = ((AllInOnePlugin.FuelReserve != null) ? Mathf.Max(0, AllInOnePlugin.FuelReserve.Value) : 0);
-			int num3 = ((num2 > 0) ? Production.CountNearby(name, __instance) : int.MaxValue);
-			int num4 = 0;
-			while (num + 1f <= (float)__instance.m_maxFuel && num4 < 10 && num3 > num2 && Production.TakeOne(name, __instance))
-			{
-				num += 1f;
-				num4++;
-				num3--;
-			}
-			if (num4 > 0)
-			{
-				zDO.Set(ZDOVars.s_fuel, num);
-			}
-		}
+		if (Settings.Ready && __instance.m_nview && __instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+			ResourceTurn.Defer(__instance, Supply);
 	}
 
-	private static void LoadFuelOnly(Smelter s, ZDO zdo)
+	private static void Supply(Smelter station)
 	{
-		if (s.m_maxOre != 0 || s.m_maxFuel <= 0 || s.m_fuelItem == null)
+		var view = station.m_nview;
+		if (!Settings.Ready || !view || !view.IsValid() || !view.IsOwner()) return;
+		var state = view.GetZDO();
+		SmelterHold.Flush(station, state);
+		ProductionContainers sources = null;
+		if (Production.AutoLoad && AutomationRules.Allows(station, AutomationAction.Input))
+			LoadInputs(station, state, ref sources);
+
+		if (station.m_maxFuel <= 0 || !station.m_fuelItem || !AutomationRules.Allows(station, AutomationAction.Fuel)) return;
+		bool fuelOnly = Production.AutoLoad && station.m_maxOre == 0;
+		if (!fuelOnly && !(Production.AutoFuelSmelters && state.GetInt(ZDOVars.s_queued) > 0)) return;
+		float fuel = state.GetFloat(ZDOVars.s_fuel);
+		if (fuel + 1f > station.m_maxFuel) return;
+		string name = station.m_fuelItem.m_itemData.m_shared.m_name;
+		int reserve = fuelOnly ? Production.Reserve : Mathf.Max(0, AllInOnePlugin.FuelReserve.Value);
+		sources ??= Production.Inputs(station);
+		int added = 0;
+		while (fuel + 1f <= station.m_maxFuel && added < 10 && sources.TryTake(name, reserve, out _))
 		{
-			return;
+			fuel++;
+			added++;
 		}
-		float num = zdo.GetFloat(ZDOVars.s_fuel);
-		if (!(num + 1f > (float)s.m_maxFuel))
-		{
-			string name = s.m_fuelItem.m_itemData.m_shared.m_name;
-			Vector3 position = s.transform.position;
-			int reserve = Production.Reserve;
-			int num2 = Production.CountNearby(name, s);
-			int num3 = 0;
-			while (num + 1f <= (float)s.m_maxFuel && num3 < 10 && num2 > reserve && Production.TakeOne(name, s))
-			{
-				num += 1f;
-				num3++;
-				num2--;
-			}
-			if (num3 > 0)
-			{
-				zdo.Set(ZDOVars.s_fuel, num);
-				s.m_fuelAddedEffects.Create(position, s.transform.rotation, s.transform);
-			}
-		}
+		if (added == 0) return;
+		state.Set(ZDOVars.s_fuel, fuel);
+		if (fuelOnly) station.m_fuelAddedEffects.Create(station.transform.position, station.transform.rotation, station.transform);
 	}
 
-	private static void LoadInputs(Smelter s, ZDO zdo)
+	private static void LoadInputs(Smelter s, ZDO zdo, ref ProductionContainers sources)
 	{
 		if (s.m_maxOre <= 0 || s.m_conversion == null)
 		{
@@ -132,12 +96,11 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 			if (!StationFeed.IsRareWoodPrefab(name))
 			{
 				string name2 = item.m_from.m_itemData.m_shared.m_name;
-				int num3 = Production.CountNearby(name2, s);
-				while (num < s.m_maxOre && num2 < 10 && num3 > reserve && Production.TakeOne(name2, s))
+				sources ??= Production.Inputs(s);
+				while (num < s.m_maxOre && num2 < 10 && sources.TryTake(name2, reserve, out bool cheated))
 				{
-					_queueOre.Invoke(s, new object[2] { name, false });
+					_queueOre.Invoke(s, new object[2] { name, cheated });
 					num++;
-					num3--;
 					num2++;
 				}
 				if (num >= s.m_maxOre || num2 >= 10)

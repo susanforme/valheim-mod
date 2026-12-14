@@ -15,6 +15,8 @@ internal static class VeinMine
 		public HitData Hit;
 
 		public float Time;
+
+		public bool Ore;
 	}
 
 	private class Job
@@ -26,6 +28,8 @@ internal static class VeinMine
 		public readonly List<int> Areas = new List<int>();
 
 		public int Next;
+
+		public bool Ore;
 	}
 
 	private const float HitWindow = 3f;
@@ -51,8 +55,6 @@ internal static class VeinMine
 	private static bool _init;
 
 	private static bool _broken;
-
-	private static float _lastPrune;
 
 	private static readonly List<MonoBehaviour> Dead = new List<MonoBehaviour>();
 
@@ -102,22 +104,23 @@ internal static class VeinMine
 		return false;
 	}
 
-	private static bool Enabled(DropTable drops)
+	private static bool Enabled(bool ore) => Settings.Ready &&
+		(ore ? AllInOnePlugin.VeinMineOre : AllInOnePlugin.VeinMineStone)?.Value == true;
+
+	internal static void Reset()
 	{
-		return (IsOre(drops) ? AllInOnePlugin.VeinMineOre : AllInOnePlugin.VeinMineStone)?.Value ?? false;
+		Hits.Clear();
+		Jobs.Clear();
+		Dead.Clear();
 	}
 
 	internal static void OnDamage(MonoBehaviour rock, HitData hit, DropTable drops, int minToolTier)
 	{
-		if (!(rock == null) && hit != null && !(Player.m_localPlayer == null) && !(hit.GetAttacker() != Player.m_localPlayer) && !(hit.m_damage.m_pickaxe <= 0f) && hit.CheckToolTier(minToolTier) && Enabled(drops) && Init())
-		{
-			Prune();
-			Hits[rock] = new Pending
-			{
-				Hit = hit.Clone(),
-				Time = Time.time
-			};
-		}
+		if (rock == null || hit == null || Player.m_localPlayer == null || hit.GetAttacker() != Player.m_localPlayer ||
+			hit.m_damage.m_pickaxe <= 0f || !hit.CheckToolTier(minToolTier)) return;
+		bool ore = IsOre(drops);
+		if (Enabled(ore) && Init())
+			Hits[rock] = new Pending { Hit = hit.Clone(), Time = Time.time, Ore = ore };
 	}
 
 	internal static void OnAreaBroken(MonoBehaviour rock, int index)
@@ -127,7 +130,7 @@ internal static class VeinMine
 			return;
 		}
 		Hits.Remove(rock);
-		if (Time.time - value.Time > 3f)
+		if (!Enabled(value.Ore) || Time.time - value.Time > HitWindow)
 		{
 			return;
 		}
@@ -147,7 +150,8 @@ internal static class VeinMine
 		Job job = new Job
 		{
 			Rock = rock,
-			Hit = value.Hit
+			Hit = value.Hit,
+			Ore = value.Ore
 		};
 		for (int j = 0; j < colliders.Length; j++)
 		{
@@ -165,57 +169,47 @@ internal static class VeinMine
 
 	internal static void Poll()
 	{
-		if (Jobs.Count == 0)
+		if (Jobs.Count == 0 && Hits.Count == 0) return;
+		if (!Settings.Ready || Player.m_localPlayer == null || Player.m_localPlayer.IsDead())
 		{
+			Reset();
 			return;
 		}
-		if (Player.m_localPlayer == null || Player.m_localPlayer.IsDead())
+		if (Hits.Count != 0) Prune();
+		int remaining = PerFrame;
+		for (int i = Jobs.Count - 1; i >= 0; --i)
 		{
-			Jobs.Clear();
-			return;
-		}
-		int num = 4;
-		int num2 = Jobs.Count - 1;
-		while (num2 >= 0 && num > 0)
-		{
-			Job job = Jobs[num2];
-			ZNetView zNetView = NView(job.Rock);
-			if (zNetView == null || !zNetView.IsValid())
+			Job job = Jobs[i];
+			// Cancel disabled categories even if another job exhausted this frame's budget.
+			if (!Enabled(job.Ore) || job.Rock == null)
 			{
-				Jobs.RemoveAt(num2);
+				Jobs.RemoveAt(i);
+				continue;
 			}
-			else
+			if (remaining == 0) continue;
+			var view = NView(job.Rock);
+			if (view == null || !view.IsValid())
 			{
-				Collider[] array = Colliders(job.Rock);
-				while (num > 0 && job.Next < job.Areas.Count)
-				{
-					if (!zNetView.IsValid())
-					{
-						job.Next = job.Areas.Count;
-						break;
-					}
-					int num3 = job.Areas[job.Next++];
-					if (array == null || num3 >= array.Length || array[num3] == null)
-					{
-						continue;
-					}
-					float num4 = Health(job.Rock, num3);
-					if (!(num4 <= 0f))
-					{
-						HitData hitData = HitFor(job.Rock, job.Hit, num4, array[num3]);
-						if (hitData != null)
-						{
-							zNetView.InvokeRPC((job.Rock is MineRock5) ? "RPC_Damage" : "Hit", hitData, num3);
-							num--;
-						}
-					}
-				}
-				if (job.Next >= job.Areas.Count)
-				{
-					Jobs.RemoveAt(num2);
-				}
+				Jobs.RemoveAt(i);
+				continue;
 			}
-			num2--;
+			var modern = job.Rock as MineRock5;
+			var areas = modern != null ? _areas5.GetValue(modern) as IList : _areas1((MineRock)job.Rock);
+			while (remaining > 0 && job.Next < job.Areas.Count && view.IsValid() && Enabled(job.Ore))
+			{
+				int index = job.Areas[job.Next++];
+				if (areas == null || index >= areas.Count || areas[index] == null) continue;
+				var area = modern != null ? _areaCollider5.GetValue(areas[index]) as Collider : (Collider)areas[index];
+				if (area == null) continue;
+				float health = Health(job.Rock, index);
+				if (health <= 0f) continue;
+				var hit = HitFor(job.Rock, job.Hit, health, area);
+				if (hit == null) continue;
+				view.InvokeRPC(modern != null ? "RPC_Damage" : "Hit", hit, index);
+				remaining--;
+			}
+			if (job.Next >= job.Areas.Count || !view.IsValid() || !Enabled(job.Ore))
+				Jobs.RemoveAt(i);
 		}
 	}
 
@@ -312,23 +306,12 @@ internal static class VeinMine
 
 	private static void Prune()
 	{
-		if (Time.time - _lastPrune < 30f)
-		{
-			return;
-		}
-		_lastPrune = Time.time;
-		Dead.Clear();
-		foreach (KeyValuePair<MonoBehaviour, Pending> hit in Hits)
-		{
-			if (hit.Key == null || Time.time - hit.Value.Time > 3f)
-			{
+		float now = Time.time;
+		foreach (var hit in Hits)
+			if (hit.Key == null || now - hit.Value.Time > HitWindow || !Enabled(hit.Value.Ore))
 				Dead.Add(hit.Key);
-			}
-		}
-		for (int i = 0; i < Dead.Count; i++)
-		{
-			Hits.Remove(Dead[i]);
-		}
+		foreach (var target in Dead) Hits.Remove(target);
+		Dead.Clear();
 	}
 }
 

@@ -22,7 +22,7 @@ internal static class TameInteraction
 	}
 	private static Intent pending;
 	private static int next;
-	private static readonly Dictionary<ZRpc,int> connections = new();
+	private static readonly PeerChannel<int> connections = new(NetworkProtocol.TameRequest, Request, NetworkProtocol.TameReply, Reply);
 	private static readonly Dictionary<ZDOID,float> reserved = new();
 	private static float nextCheck;
 
@@ -49,15 +49,7 @@ internal static class TameInteraction
 			nextCheck = Time.unscaledTime + .5f;
 			foreach (var key in reserved.Where(x => x.Value <= Time.unscaledTime).Select(x => x.Key).ToList())
 				reserved.Remove(key);
-			foreach (var key in connections.Keys.Where(rpc => !rpc.IsConnected()).ToList()) connections.Remove(key);
-			foreach (var peer in net.GetPeers())
-			{
-				var rpc = peer.m_rpc;
-				if (rpc == null || !peer.IsReady() || connections.ContainsKey(rpc)) continue;
-				connections.Add(rpc,0);
-				if (net.IsServer()) rpc.Register<ZPackage>(NetworkProtocol.TameRequest, Request);
-				else if (peer.m_server) rpc.Register<ZPackage>(NetworkProtocol.TameReply, Reply);
-			}
+			connections.Activate();
 		}
 		if (pending == null) return;
 		if (Time.unscaledTime >= pending.Deadline)
@@ -148,8 +140,8 @@ internal static class TameInteraction
 		if (player == null || player.GetOwner() != sender || !player.IsValid() || !TameModule.CanEat(animal) ||
 			animal.GetFloat(ZDOVars.s_health, 1f) <= 0 ||
 			animal.GetBool(ZDOVars.s_tamed) != feed || !InReach(player,animal) || count < 1 ||
-			!PortalList.PortalPermissions.PlayerFor(sender, out var id, out _, out _) ||
-			!PortalList.PortalPermissions.CanChange(animal, id)) return false;
+			!WorldAccess.PlayerFor(sender, out var id, out _, out _) ||
+			!WorldAccess.CanChange(animal, id)) return false;
 		var prefab = ZNetScene.instance.GetPrefab(animal.GetPrefab());
 		if (Cost(prefab,item,feed) != count) return false;
 		if (feed && (ZNet.instance.GetTime().Ticks - animal.GetLong(ZDOVars.s_tameLastFeeding)) /

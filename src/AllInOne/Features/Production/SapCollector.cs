@@ -9,6 +9,13 @@ internal static class SapSpeed
 {
 	private static readonly Dictionary<SapCollector, float> Base = new Dictionary<SapCollector, float>();
 
+	internal static void Reset()
+	{
+		foreach (var pair in Base)
+			if (pair.Key) pair.Key.m_secPerUnit = pair.Value;
+		Base.Clear();
+	}
+
 	internal static void Apply(SapCollector s)
 	{
 		if (s == null)
@@ -54,6 +61,11 @@ internal static class Patch_SapCollector_UpdateTick_Deposit
 	private static AccessTools.FieldRef<SapCollector, ZNetView> _nview;
 
 	private static void Postfix(SapCollector __instance)
+	{
+		if (Production.AutoDeposit) ResourceTurn.Defer(__instance, Collect);
+	}
+
+	private static void Collect(SapCollector __instance)
 	{
 		if (!Production.AutoDeposit || !AutomationRules.Allows(__instance, AutomationAction.Output) || __instance.m_spawnItem == null)
 		{

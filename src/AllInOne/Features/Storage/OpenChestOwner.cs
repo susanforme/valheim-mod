@@ -60,12 +60,15 @@ internal static class OpenChestOwner
 				return;
 			}
 			ZNetView nView = ContainerScanner.GetNView(container);
-			if (nView == null || !nView.IsValid())
-			{
-				return;
-			}
-			ForceLoad(gui, container);
+			// Recovery may claim a genuinely orphaned box. A different owner
+			// or an exclusive operation wins even if this window is still open.
+			var player = Player.m_localPlayer;
+			if (!player || !nView || !nView.IsValid() ||
+				!MultiUser.ChestRequests.CanClaim(nView.GetZDO()) ||
+				!ContainerScanner.CanAccess(container, player.GetPlayerID())) return;
 			nView.ClaimOwnership();
+			if (!nView.IsOwner()) return;
+			ForceLoad(gui, container);
 			if (_useVisual != null)
 			{
 				try
@@ -76,7 +79,6 @@ internal static class OpenChestOwner
 				{
 				}
 			}
-			ContainerScanner.Invalidate();
 		}
 	}
 

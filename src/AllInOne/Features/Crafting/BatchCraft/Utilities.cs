@@ -86,25 +86,41 @@ namespace AzuAntiArthriticCrafting.Utilities
 			}
 		}
 
-		public static int GetAvailableItems(string itemName)
+		public static int GetAvailableItems(string itemName, List<Container> boxes = null)
 		{
 			Player localPlayer = Player.m_localPlayer;
 			if (localPlayer == null)
 			{
 				return 0;
 			}
-			int num = 0;
-			if (BatchCraftSettings.CfcLoaded)
-			{
-				num = GetItemsInCloseContainers(itemName);
-			}
 			if (localPlayer.NoCostCheat())
 			{
 				return 999;
 			}
+			int num = boxes != null ? AllInOne.CraftFromContainers.Stored(boxes, itemName, int.MaxValue)
+				: BatchCraftSettings.CfcLoaded ? GetItemsInCloseContainers(itemName) : 0;
 			int num2 = localPlayer.GetInventory().CountItems(itemName);
 			return num2 + ((!AllInOne.CraftFromContainers.Enabled && AzuCraftyBoxes.AcbExtra > 0) ? (AzuCraftyBoxes.AcbExtra - num2) : num);
 		}
+
+		internal static int Batches(Piece.Requirement requirement, List<Container> boxes)
+		{
+			var item = requirement.m_resItem.m_itemData.m_shared;
+			if (item.m_maxQuality <= 1 || !AllInOne.CraftFromContainers.Enabled)
+				return GetAvailableItems(item.m_name, boxes) / requirement.m_amount;
+			var tiers = new int[(boxes?.Count ?? 0) + 1][];
+			for (int i = 0; i < tiers.Length; ++i)
+			{
+				var inventory = i == 0 ? Player.m_localPlayer.GetInventory() : boxes[i - 1].GetInventory();
+				tiers[i] = new int[item.m_maxQuality];
+				for (int q = 1; q <= item.m_maxQuality; ++q) tiers[i][q - 1] = inventory.CountItems(item.m_name, q);
+			}
+			return AllInOne.MaterialBudget.Batches(tiers, requirement.m_amount, AllInOne.ResourceRules.CraftLeaveOne);
+		}
+
+		internal static List<Container> Sources(Player player) =>
+			AllInOne.CraftFromContainers.Enabled && AllInOne.CraftFromContainers.AllowByKey()
+				? AllInOne.CraftFromContainers.GetNearbyContainers(player.transform.position, ordered: true) : null;
 
 		public static int GetItemsInCloseContainers(string itemName)
 		{
@@ -112,8 +128,7 @@ namespace AzuAntiArthriticCrafting.Utilities
 			if (AllInOne.CraftFromContainers.Enabled)
 			{
 				if (!AllInOne.CraftFromContainers.AllowByKey()) return 0;
-				return AllInOne.CraftFromContainers.GetNearbyContainers(Player.m_localPlayer.transform.position)
-					.Sum(container => AllInOne.CraftFromContainers.GetPullAmount(container.GetInventory(), itemName, int.MaxValue));
+				return AllInOne.CraftFromContainers.Stored(Sources(Player.m_localPlayer), itemName, int.MaxValue);
 			}
 			if (CFCPlugin.IsLoaded())
 			{
@@ -295,6 +310,7 @@ namespace AzuAntiArthriticCrafting.Utilities
 			if (recipe != null)
 			{
 				num = int.MaxValue;
+				var boxes = Sources(Player.m_localPlayer);
 				Piece.Requirement[] resources = recipe.m_resources;
 				foreach (Piece.Requirement requirement in resources)
 				{
@@ -305,7 +321,7 @@ namespace AzuAntiArthriticCrafting.Utilities
 					string text = requirement.m_resItem.m_itemData?.m_shared?.m_name;
 					if (!string.IsNullOrEmpty(text))
 					{
-						int availableItems = GetAvailableItems(text);
+						int availableItems = GetAvailableItems(text, boxes);
 						int amount = requirement.m_amount;
 						if (amount > 0)
 						{

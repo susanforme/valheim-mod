@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
-using AllInOne.PortalList;
 using Item = ItemDrop.ItemData;
 
 namespace AllInOne.Logistics;
@@ -54,8 +53,8 @@ internal static class LogisticsWorld
 			get
 			{
 				if (!Record.IsValid() || Record.GetInt(ZDOVars.s_inUse) != 0 ||
-					Cargo && (Record.GetBool(ZDOVars.s_attachJointHash) || Vehicles.VehicleAuthority.IsReserved(Record.m_uid) ||
-						LongshipUpgrades.ShipAuthority.IsReserved(Record.m_uid)) ||
+					Cargo && (Record.GetBool(ZDOVars.s_attachJointHash) || VehicleAccess.Busy(Record.m_uid) ||
+						MultiUser.ChestAuthority.InFlight(Record.m_uid)) ||
 					!string.IsNullOrEmpty(Record.GetString(SaveKeys.ChestReceipts))) return false;
 				var box = Live;
 				return box ? LogisticsModule.Idle(box) : Prefab.m_name != "piece_chest_drawer";
@@ -67,10 +66,8 @@ internal static class LogisticsWorld
 			if (!Record.IsValid() || user == 0 || Record.GetBool(SaveKeys.ChestIgnore)) return false;
 			var box = Live;
 			if (box) return LogisticsModule.ServerAccess(box, user);
-			if (Prefab.m_privacy != Container.PrivacySetting.Public &&
-				(Prefab.m_privacy != Container.PrivacySetting.Private || Record.GetLong(ZDOVars.s_creator) != user))
-				return false;
-			return !Prefab.m_checkGuardStone || PortalPermissions.CanChange(Position, user);
+			if (!ContainerAccess.Allows(Prefab, Record, user)) return false;
+			return !Prefab.m_checkGuardStone || WorldAccess.CanChange(Position, user);
 		}
 
 		internal bool AllowsTransfer
@@ -162,8 +159,23 @@ internal static class LogisticsWorld
 		// The owner applies each order to a fresh snapshot of the live inventory.
 		if (warehouse && box.Live is Container live && live && live.m_inUse)
 			return box.Record.IsOwner() ? MultiUser.ChestOrder.Copy(live.GetInventory()) : null;
-		var contents = box.Record.GetByteArray(ZDOVars.s_items);
-		var inventory = new Inventory(box.Prefab.m_name, null, width, height);
+		return ReadSnapshot(box.Record, box.Prefab.m_name, width, height);
+	}
+
+	// A pulled cart is not idle for unloading but its server-side cargo must
+	// still be decoded before a portal transfer, including in unloaded zones.
+	internal static Inventory ReadCargo(ZDO record, Container box)
+	{
+		int width = Math.Max(box.m_width, record.GetInt("Container.m_width"));
+		int height = Math.Max(box.m_height, record.GetInt("Container.m_height"));
+		if (width < 1 || height < 1 || width > 128 || height > 128 || !ObjectDB.instance) return null;
+		return ReadSnapshot(record, box.m_name, width, height);
+	}
+
+	private static Inventory ReadSnapshot(ZDO record, string name, int width, int height)
+	{
+		if (!ContainerContents.TryRead(record, out var contents)) return null;
+		var inventory = new Inventory(name, null, width, height);
 		if (contents == null || contents.Length == 0) return inventory;
 		var packet = new ZPackage(contents);
 		var version = (Version.Item)packet.ReadInt();

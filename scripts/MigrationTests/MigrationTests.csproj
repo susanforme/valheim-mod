@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../src/AllInOne/Localization/Translations/zh.json" LogicalName="zh.json" />
+    <Compile Include="../../src/AllInOne/Core/Legacy*.cs;../../src/AllInOne/Core/ConfigSchema.cs" />
+    <Compile Include="../../src/AllInOne/Features/Taming/Domestication/TameRules.cs;../../src/AllInOne/Features/Taming/Domestication/TameDefaults.cs" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+    <PackageReference Include="Pfhoenix.Valheim.ModProjectReferences" Version="1.0.26" GeneratePathProperty="true" ExcludeAssets="all" NoWarn="NU1701" />
+    <Reference Include="bepinex;0Harmony;UnityEngine;UnityEngine.CoreModule;UnityEngine.InputLegacyModule">
+      <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

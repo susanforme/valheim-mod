@@ -179,40 +179,48 @@ public class BackpackComponent : CustomItemData
 		return Value = buffer.GetBase64();
 	}
 
+	private Inventory Decode(string data)
+	{
+		// Inventory.Load can skip unknown prefabs without throwing. Never let
+		// a partially decoded bag replace either the live bag or its saved bytes.
+		var next = Backpacks.NewInventoryInstance(Item.m_shared.m_name, Item.m_quality);
+		if (next == null) throw new InvalidOperationException(Item.m_shared.m_name);
+		if (!string.IsNullOrEmpty(data))
+		{
+			var pkg = new ZPackage(data);
+			int count = ExtraSlots.InventorySerialization.ReadItemCount(pkg, out int version);
+			if (!BackpackSave.Fits(version, ExtraSlots.InventorySerialization.CurrentVersion,
+				count, next.m_width, next.m_height)) throw new FormatException();
+			pkg.SetPos(0);
+			// A malformed item may interrupt the game's temporary prefab loading mode.
+			bool forceDisableInit = ZNetView.m_forceDisableInit;
+			try { next.Load(pkg); }
+			finally { ZNetView.m_forceDisableInit = forceDisableInit; }
+			if (next.m_inventory.Count != count || pkg.GetPos() != pkg.Size()) throw new FormatException();
+			var positions = new HashSet<Vector2i>();
+			foreach (var entry in next.m_inventory)
+			{
+				if (entry?.m_shared == null || !entry.m_dropPrefab) throw new FormatException();
+				var pos = entry.m_gridPos;
+				if (pos.x < 0 || pos.y < 0 || pos.x >= next.m_width || pos.y >= next.m_height ||
+					!positions.Add(pos) || entry.m_stack < 1) throw new FormatException();
+			}
+		}
+		return next;
+	}
+
 	public void Deserialize(string data)
 	{
 		if (IsLoadingInventory) return;
 		IsLoadingInventory = true;
 		try
 		{
-			// Inventory.Load can skip unknown prefabs without throwing. Never let
-			// a partially decoded bag replace either the live bag or its saved bytes.
-			var next = Backpacks.NewInventoryInstance(Item.m_shared.m_name, Item.m_quality);
-			if (next == null) throw new InvalidOperationException(Item.m_shared.m_name);
-			if (!string.IsNullOrEmpty(data))
-			{
-				var pkg = new ZPackage(data);
-				int count = ExtraSlots.InventorySerialization.ReadItemCount(pkg);
-				if (count < 0 || count > next.m_width * next.m_height) throw new FormatException();
-				pkg.SetPos(0);
-				next.Load(pkg);
-				if (next.m_inventory.Count != count || pkg.GetPos() != pkg.Size()) throw new FormatException();
-				var positions = new HashSet<Vector2i>();
-				foreach (var entry in next.m_inventory)
-				{
-					var pos = entry.m_gridPos;
-					if (pos.x < 0 || pos.y < 0 || pos.x >= next.m_width || pos.y >= next.m_height ||
-						!positions.Add(pos) || entry.m_stack < 1) throw new FormatException();
-				}
-				Value = data;
-			}
+			_backpackInventory = BackpackSave.Read(Item.m_customData, CustomDataKey, Decode, data);
 			ReadFailed = false;
-			_backpackInventory = next;
 		}
 		catch (Exception error)
 		{
 			ReadFailed = true;
-			if (string.IsNullOrEmpty(Value)) Item.m_customData.Remove(CustomDataKey);
 			_log.Warning(Loc.T("extensions.invalidBag", Item.m_shared.m_name) + " " + error.Message);
 			return;
 		}
@@ -222,18 +230,16 @@ public class BackpackComponent : CustomItemData
 		UpdateTeleportableStatus();
 	}
 
-	public override void FirstLoad() => Load();
+	public override void FirstLoad()
+	{
+		Load();
+		// Only undo the placeholder created by ItemInfo.Add for this attempt.
+		if (ReadFailed && Value == "") Item.m_customData.Remove(CustomDataKey);
+	}
 
 	public override void Load()
 	{
-		if (Item?.m_shared == null || IsLoadingInventory) return;
-		string data = Value;
-		if (string.IsNullOrEmpty(data))
-		{
-			if (!Item.m_customData.TryGetValue(AllInOne.SaveKeys.LegacyBag, out data) && !Item.m_customData.TryGetValue(AllInOne.SaveKeys.AssemblyBag, out data))
-				Item.m_customData.TryGetValue(AllInOne.SaveKeys.JotunnBag, out data);
-		}
-		Deserialize(data);
+		if (Item?.m_shared != null && !IsLoadingInventory) Deserialize(null);
 	}
 
 	public override void Save()

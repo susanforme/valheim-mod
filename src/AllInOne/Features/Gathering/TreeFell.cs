@@ -41,7 +41,7 @@ internal static class TreeFell
 	{
 		get
 		{
-			if (AllInOnePlugin.TreeFellLogs != null)
+			if (Settings.Ready && AllInOnePlugin.TreeFellLogs != null)
 			{
 				return AllInOnePlugin.TreeFellLogs.Value;
 			}
@@ -67,7 +67,7 @@ internal static class TreeFell
 		Spots.Add(new Spot
 		{
 			Pos = pos,
-			Until = Time.time + 4f,
+			Until = Time.time + Window,
 			Hit = hit.Clone()
 		});
 	}
@@ -96,12 +96,12 @@ internal static class TreeFell
 		for (int i = 0; i < Spots.Count; i++)
 		{
 			Spot spot = Spots[i];
-			if (!(time > spot.Until) && !((spot.Pos - position).sqrMagnitude > 400f))
+			if (!(time > spot.Until) && !((spot.Pos - position).sqrMagnitude > Radius * Radius))
 			{
 				Queue.Add(new Pending
 				{
 					Log = log,
-					At = time + 0.35f,
+					At = time + Delay,
 					Hit = spot.Hit
 				});
 				break;
@@ -109,22 +109,29 @@ internal static class TreeFell
 		}
 	}
 
+	internal static void Reset()
+	{
+		Spots.Clear();
+		Queue.Clear();
+	}
+
 	internal static void Poll()
 	{
+		if (Spots.Count == 0 && Queue.Count == 0) return;
+		if (!Enabled || Player.m_localPlayer == null || Player.m_localPlayer.IsDead())
+		{
+			Reset();
+			return;
+		}
 		float now = Time.time;
-		Spots.RemoveAll((Spot s) => now > s.Until);
-		if (Queue.Count == 0)
-		{
-			return;
-		}
-		if (!Enabled || Player.m_localPlayer == null)
-		{
-			Queue.Clear();
-			return;
-		}
+		// Spots are appended in time order. Remove the expired prefix in one move.
+		int expired = 0;
+		while (expired < Spots.Count && now > Spots[expired].Until) expired++;
+		if (expired > 0) Spots.RemoveRange(0, expired);
 		for (int num = Queue.Count - 1; num >= 0; num--)
 		{
 			Pending pending = Queue[num];
+			if (!Enabled) { Reset(); return; }
 			if (pending.Log == null)
 			{
 				Queue.RemoveAt(num);

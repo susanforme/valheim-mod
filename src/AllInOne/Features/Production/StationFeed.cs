@@ -9,8 +9,6 @@ namespace AllInOne;
 
 internal static class StationFeed
 {
-	private static readonly Dictionary<string, float> LastNote = new Dictionary<string, float>();
-
 	private static readonly HashSet<string> RareWood = new HashSet<string> { "FineWood", "RoundLog", "YggdrasilWood", "Blackwood" };
 
 	internal static bool Cooking
@@ -33,20 +31,11 @@ internal static class StationFeed
 	{
 		get
 		{
-			if (AllInOnePlugin.FeedFromContainers != null)
+			if (Settings.Ready && AllInOnePlugin.FeedFromContainers != null)
 			{
 				return AllInOnePlugin.FeedFromContainers.Value;
 			}
 			return false;
-		}
-	}
-
-	internal static void Note(string text)
-	{
-		if (!LastNote.TryGetValue(text, out var value) || !(Time.time - value < 10f))
-		{
-			LastNote[text] = Time.time;
-			AllInOnePlugin.Log.LogInfo(text);
 		}
 	}
 
@@ -57,7 +46,9 @@ internal static class StationFeed
 		{
 			return new List<Container>();
 		}
-		return ContainerScanner.GetNearby(localPlayer.transform.position, AllInOnePlugin.CraftRange.Value, force: true);
+		return CraftFromContainers.Enabled
+			? CraftFromContainers.GetNearbyContainers(localPlayer.transform.position, ordered: true)
+			: ContainerScanner.GetNearby(localPlayer.transform.position, ResourceRules.CraftRange);
 	}
 
 	internal static bool IsRareWoodPrefab(string prefab)
@@ -88,14 +79,14 @@ internal static class StationFeed
 
 	internal static bool PullOne(Inventory playerInv, Func<ItemDrop.ItemData, bool> match)
 	{
-		if (playerInv == null)
+		if (!Enabled || playerInv == null || !Player.m_localPlayer || playerInv != Player.m_localPlayer.GetInventory() ||
+			CraftFromContainers.Enabled && !CraftFromContainers.AllowByKey())
 		{
 			return false;
 		}
 		List<Container> list = Nearby();
 		if (list.Count == 0)
 		{
-			Note("Station feed: no chests within " + AllInOnePlugin.CraftRange.Value.ToString("0") + "m");
 			return false;
 		}
 		for (int i = 0; i < list.Count; i++)
@@ -110,33 +101,39 @@ internal static class StationFeed
 			for (int j = 0; j < allItems.Count; j++)
 			{
 				ItemDrop.ItemData itemData = allItems[j];
-				if (itemData != null && itemData.m_shared != null && !IsProtected(itemData) && match(itemData))
+				if (itemData != null && itemData.m_shared != null && !IsProtected(itemData) && match(itemData) &&
+					CraftFromContainers.GetPullAmount(inventory, itemData.m_shared.m_name, 1) == 1)
 				{
 					Vector2i vector2i = EquipmentRow.FindFreeNormal(playerInv);
 					if (vector2i.x < 0)
 					{
-						Note("Station feed: inventory has no free slot");
 						return false;
 					}
-					if (!ChestHandoff.Acquire(container))
+					if (CraftFromContainers.Enabled)
 					{
-						break;
+						if (!CraftFromContainers.TryAcquire(container, Player.m_localPlayer.transform.position)) break;
 					}
+					else
+					{
+						ResourceTurn.Manual(container);
+						if (!ChestHandoff.Acquire(container) || !container.IsOwner() ||
+							!ContainerScanner.CanAccess(container, Player.m_localPlayer.GetPlayerID()) ||
+							ContainerScanner.IsOpen(container)) break;
+					}
+					if (!inventory.GetAllItems().Contains(itemData) ||
+						CraftFromContainers.GetPullAmount(inventory, itemData.m_shared.m_name, 1) != 1) break;
 					if (playerInv.MoveItemToThis(inventory, itemData, 1, vector2i.x, vector2i.y))
 					{
 						ContainerScanner.Save(container);
-						ContainerScanner.Invalidate();
-						Note("Station feed: took " + itemData.m_shared.m_name + " from " + container.gameObject.name);
 						return true;
 					}
 				}
 			}
 		}
-		Note("Station feed: nothing usable in " + list.Count + " chests");
 		return false;
 	}
 
-	internal static void RefillAndRetry(object station, Type type, Inventory inv, ref ItemDrop.ItemData result, Func<ItemDrop.ItemData, bool> allowed)
+	internal static void RefillAndRetry(object station, Type type, Inventory inv, ref ItemDrop.ItemData result)
 	{
 		if (!Enabled || result != null || inv == null)
 		{
@@ -147,7 +144,7 @@ internal static class StationFeed
 		{
 			return;
 		}
-		Note("Station feed: " + type.Name + " has nothing to add, checking chests");
+		var allowed = AllowedBy(station, type);
 		if (!PullOne(inv, allowed))
 		{
 			return;
@@ -207,7 +204,6 @@ internal static class StationFeed
 		Inventory inventory = user.GetInventory();
 		if (inventory != null && !inventory.HaveItem(fuelName))
 		{
-			Note("Station feed: no " + fuelName + " on you, checking chests");
 			PullOne(inventory, (ItemDrop.ItemData item) => item.m_shared.m_name == fuelName);
 		}
 	}
@@ -216,8 +212,9 @@ internal static class StationFeed
 [HarmonyPatch(typeof(Fireplace), "Interact")]
 internal static class Patch_Fireplace_Interact
 {
-	private static void Prefix(Fireplace __instance, Humanoid user)
+	private static void Prefix(Fireplace __instance, Humanoid user, bool __runOriginal)
 	{
+		if (!__runOriginal || CraftFromContainers.HandlesFuel) return;
 		if (__instance.m_canRefill && !__instance.m_infiniteFuel && !(__instance.m_fuelItem == null))
 		{
 			StationFeed.EnsureFuel(user, __instance.m_fuelItem.m_itemData.m_shared.m_name);
@@ -228,8 +225,9 @@ internal static class Patch_Fireplace_Interact
 [HarmonyPatch(typeof(Smelter), "OnAddFuel")]
 internal static class Patch_Smelter_OnAddFuel
 {
-	private static void Prefix(Smelter __instance, Humanoid user)
+	private static void Prefix(Smelter __instance, Humanoid user, bool __runOriginal)
 	{
+		if (!__runOriginal || CraftFromContainers.HandlesFuel) return;
 		if (StationFeed.Enabled && (object)user == Player.m_localPlayer && !(__instance.m_fuelItem == null))
 		{
 			StationFeed.EnsureFuel(user, __instance.m_fuelItem.m_itemData.m_shared.m_name);
@@ -237,12 +235,36 @@ internal static class Patch_Smelter_OnAddFuel
 	}
 }
 
+// Only an actual interaction may turn a missing ingredient into a transfer.
+// Hover text, recipe previews and automation also call FindCookableItem.
+[HarmonyPatch]
+internal static class ManualStationInteraction
+{
+	internal static object Current { get; private set; }
+
+	[HarmonyTargetMethods]
+	private static IEnumerable<MethodBase> Targets()
+	{
+		yield return AccessTools.Method(typeof(Smelter), "OnAddOre");
+		yield return AccessTools.Method(typeof(Fermenter), nameof(Fermenter.Interact));
+	}
+
+	private static void Prefix(object __instance, out object __state)
+	{
+		__state = Current;
+		Current = __instance;
+	}
+
+	private static void Finalizer(object __state) => Current = __state;
+}
+
 [HarmonyPatch(typeof(Smelter), "FindCookableItem")]
 internal static class Patch_Smelter_FindCookableItem
 {
 	private static void Postfix(Smelter __instance, Inventory inventory, ref ItemDrop.ItemData __result)
 	{
-		StationFeed.RefillAndRetry(__instance, typeof(Smelter), inventory, ref __result, StationFeed.AllowedBy(__instance, typeof(Smelter)));
+		if (!ReferenceEquals(ManualStationInteraction.Current, __instance) || CraftFromContainers.HandlesOre) return;
+		StationFeed.RefillAndRetry(__instance, typeof(Smelter), inventory, ref __result);
 	}
 }
 
@@ -251,9 +273,9 @@ internal static class Patch_CookingStation_FindCookableItem
 {
 	private static void Postfix(CookingStation __instance, Inventory inventory, ref ItemDrop.ItemData __result)
 	{
-		if (Patch_CookingStation_OnInteract.Active && StationFeed.Cooking)
+		if (Patch_CookingStation_OnInteract.Active && StationFeed.Cooking && !CraftFromContainers.HandlesCooking)
 		{
-			StationFeed.RefillAndRetry(__instance, typeof(CookingStation), inventory, ref __result, StationFeed.AllowedBy(__instance, typeof(CookingStation)));
+			StationFeed.RefillAndRetry(__instance, typeof(CookingStation), inventory, ref __result);
 		}
 	}
 }
@@ -277,8 +299,9 @@ internal static class Patch_CookingStation_OnInteract
 [HarmonyPatch(typeof(CookingStation), "OnAddFuelSwitch")]
 internal static class Patch_CookingStation_OnAddFuelSwitch
 {
-	private static void Prefix(CookingStation __instance, Humanoid user)
+	private static void Prefix(CookingStation __instance, Humanoid user, bool __runOriginal)
 	{
+		if (!__runOriginal || CraftFromContainers.HandlesFuel) return;
 		if (!(__instance.m_fuelItem == null) && StationFeed.Cooking)
 		{
 			StationFeed.EnsureFuel(user, __instance.m_fuelItem.m_itemData.m_shared.m_name);
@@ -291,7 +314,8 @@ internal static class Patch_Fermenter_FindCookableItem
 {
 	private static void Postfix(Fermenter __instance, Inventory inventory, ref ItemDrop.ItemData __result)
 	{
-		StationFeed.RefillAndRetry(__instance, typeof(Fermenter), inventory, ref __result, StationFeed.AllowedBy(__instance, typeof(Fermenter)));
+		if (!ReferenceEquals(ManualStationInteraction.Current, __instance)) return;
+		StationFeed.RefillAndRetry(__instance, typeof(Fermenter), inventory, ref __result);
 	}
 }
 
@@ -318,7 +342,7 @@ internal static class Patch_Turret_FindAmmoItem
 	{
 		if (Patch_Turret_UseItem.Active)
 		{
-			StationFeed.RefillAndRetry(__instance, typeof(Turret), inventory, ref __result, StationFeed.AllowedBy(__instance, typeof(Turret)));
+			StationFeed.RefillAndRetry(__instance, typeof(Turret), inventory, ref __result);
 		}
 	}
 }

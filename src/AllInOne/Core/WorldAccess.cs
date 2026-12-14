@@ -4,12 +4,21 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 
-namespace AllInOne.PortalList;
+namespace AllInOne;
 
-internal static class PortalPermissions
+internal static class WorldAccess
 {
 	private static readonly Dictionary<int, PrivateArea> Wards = new();
 	private static float radius;
+	private static bool loadedPrefabs;
+	// Reuse search buffers on the Unity thread only. FindObjects runs afresh
+	// for every check, so a ward change takes effect even within the same frame.
+	private sealed class Search
+	{
+		internal readonly HashSet<ZoneSystem.SectorIndex> Seen = new();
+		internal readonly List<ZDO> Objects = new();
+	}
+	private static Search spare = new();
 
 	// Some game builds expose these methods only in publicized reference assemblies.
 	private static class Access
@@ -21,9 +30,13 @@ internal static class PortalPermissions
 			AccessTools.FieldRefAccess<ZNetPeer, long>("m_playerID");
 	}
 
+	internal static bool Within(Vector3 origin, Vector3 point, float radius) =>
+		WorldRange.Near(point.x - origin.x, point.y - origin.y, point.z - origin.z, radius);
+
 	internal static void Clear()
 	{
 		Wards.Clear();
+		loadedPrefabs = false;
 		radius = 0;
 	}
 
@@ -52,12 +65,12 @@ internal static class PortalPermissions
 		return id != 0;
 	}
 
-	internal static bool CanChange(ZDO portal, long playerId) => CanChange(portal.GetPosition(), playerId);
+	internal static bool CanChange(ZDO record, long playerId) => CanChange(record.GetPosition(), playerId);
 
 	internal static bool CanChange(Vector3 point, long playerId, float padding = 0f, List<Vector3> footprint = null)
 	{
-		if (!ZNetScene.instance || ZDOMan.instance == null || !PortalMapPolicy.Near(point.x, point.y, point.z, 100000f) || !(padding >= 0f && padding <= 256f)) return false;
-		if (Wards.Count == 0)
+		if (!ZNetScene.instance || ZDOMan.instance == null || !WorldRange.Near(point.x, point.y, point.z, 100000f) || !(padding >= 0f && padding <= 256f)) return false;
+		if (!loadedPrefabs)
 		{
 			foreach (var prefab in ZNetScene.instance.m_prefabs)
 			{
@@ -65,10 +78,24 @@ internal static class PortalPermissions
 				Wards[prefab.name.GetStableHashCode()] = area;
 				radius = Mathf.Max(radius, area.m_radius);
 			}
+			loadedPrefabs = ZNetScene.instance.m_prefabs.Count != 0;
 		}
+		var search = spare ?? new Search();
+		spare = null;
+		try { return Check(search, point, playerId, padding, footprint); }
+		finally
+		{
+			search.Seen.Clear();
+			search.Objects.Clear();
+			spare = search;
+		}
+	}
+
+	private static bool Check(Search search, Vector3 point, long playerId, float padding, List<Vector3> footprint)
+	{
 		var centre = ZoneSystem.GetZone(point);
-		var seen = new HashSet<ZoneSystem.SectorIndex>();
-		var objects = new List<ZDO>();
+		var seen = search.Seen;
+		var objects = search.Objects;
 		int extent = Math.Max(1, Mathf.CeilToInt((radius + padding) / 64f));
 		for (int x = -extent; x <= extent; ++x)
 		for (int y = -extent; y <= extent; ++y)

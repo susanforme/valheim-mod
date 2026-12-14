@@ -4,17 +4,11 @@
 
 [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
-47.4.0 增加[航海、仓储与装备外观](Modules.md#4740-航海仓储与装备外观)。已装相关独立插件的用户按迁移表检查存档和配置，各端一并更新。
+**48.0.0** 使用新的配置键与网络协议。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-47.2.0 内置 [Network](Features/Network)，统一调度世界对象更新、优化 Steam 连接并平滑公开玩家标记。各端移走独立 Network.dll，保留旧配置供首次导入。安装及调优见[网络优化说明](Modules.md#4720-多人网络优化)。
+安装前备份角色、世界、配置，移走已经整合的独立插件及相应预加载器，保留待导入的旧配置。请先核对[独立 MOD 迁移说明](Modules.md#从独立-mod-迁移)，特别留意额外槽位、背包、箭袋、长船、技能及[驯养清单](../../docs/LetMeTameYou/README.md)。未发布的 AllInOne 开发版不作为迁移来源。
 
-47.1.0 将社区修复与性能优化集中在 [CommunityPatch](Features/CommunityPatch)。升级前先备份角色、世界和配置，按[47.1.0 升级说明](Modules.md#4710-社区修复与性能优化)移走两个独立插件及旧预加载器。所有端一并安装 AllInOne.dll 和 AllInOne.Preloader.dll。先用副本测试。
-
-从 46.0.0 以前的版本升级，请备份角色、世界和配置，并按[46.0.0 迁移清单](Modules.md#4600-弓术钓鱼生态技能长船与背包)移走七个独立插件。保存旧配置和箭袋配方以便首次导入，先用副本检查技能、船舱和背包。
-
-从 45.0.0 之前升级，还需按[上批迁移清单](Modules.md#4500-背包建造与界面整合)移除七个旧插件。图鉴默认关闭，可在 F1 搜索「启用物品配方图鉴」。
-
-如果从 44.0.0 以前的版本升级，还需按[迁移清单](Modules.md#4400-建造驯养与地图整合)清理各端的旧插件及 Zen_ModLib。[生物驯养](../../docs/LetMeTameYou/README.md)已内置默认规则，想调整个别生物时可在 F1 搜索「生物规则覆盖」。
+[整合设计、测试范围和实机验收](IntegrationReview.md)记录了各功能如何共享规则、资源与会话。离线检查使用 `python3 scripts/test-allinone.py`，有完整 Git 历史时加 `--historical-yaml` 复核旧整合包驯养清单。
 
 所有配置统一在 **F1 → ConfigurationManager → AllInOne** 中调整。展开 **00 分类导航**，可按一级分类筛选功能组，默认显示全部。名称与说明随游戏语言显示，分类映射见 [ConfigLabels.cs](Localization/ConfigLabels.cs)，排列顺序由[配置注册](Core/Bindings.cs)与各功能模块决定。
 
@@ -65,11 +59,11 @@ AllInOne 直接使用 Valheim 的语言设置。简体和繁体中文共用 [zh.
 
 [SaveKeys.cs](Core/SaveKeys.cs) 集中定义存档字段。新增字段以 `AllInOne.` 开头。为读取已放置的地形、规划件和玩家旧栏位，移植模块保留对应的历史字段。角色存档记录守护能力、收纳偏好、背包锁定和三种传送冷却，世界存档记录目的门、熔炉暂存物品及数量、蓝图免支撑标记。游戏原生字段沿用游戏定义。
 
-AllInOne 不读取或迁移 Unbound 的自定义字段、配置和蓝图。切换旧世界前建议备份存档，先取出熔炉暂存产物，并检查依赖免支撑标记的建筑。
+Unbound v41 的独立配置、角色进度和世界字段按[迁移范围](Modules.md#从独立-mod-迁移)读取。请先在存档副本中检查锁格、传送冷却、熔炉暂存产物和依赖免支撑标记的建筑。
 
 客户端、房主与专服都要安装同一版主插件 `Anonymous.AllInOne`、Jötunn 2.30.3、JsonDotNET 和 YamlDotNet。整合包已包含这些依赖，见[依赖清单](package/manifest.json)。[Settings.cs](Core/Settings.cs) 管理配置分类和注册，[ServerSync.cs](Core/ServerSync.cs) 处理版本检查、会话锁定与断开恢复。
 
-传送门专服辅助插件 GUID 为 `Anonymous.AllInOne.PortalMapServer`。[NetworkProtocol.cs](Core/NetworkProtocol.cs) 定义了地图共享消息 `AllInOne.MapShare` 和传送门消息 `AllInOne.PortalMap.Request`、`AllInOne.PortalMap.Reply`。上述地图和传送门消息包以四字节 `AIO1` 开头。地图共享的参与者以及传送门功能的客户端与服务端须使用同一版协议。请勿与 Unbound 同时加载。
+传送门专服辅助插件 GUID 为 `Anonymous.AllInOne.PortalMapServer`。[NetworkProtocol.cs](Core/NetworkProtocol.cs) 定义了地图共享消息 `AllInOne.MapShare` 和传送门消息 `AllInOne.PortalMap.Request`、`AllInOne.PortalMap.Reply`。上述地图和传送门消息包以四字节 `AIO2` 开头。地图共享的参与者以及传送门功能的客户端与服务端须使用同一版协议。请勿与 Unbound 同时加载。
 
 ## 构建
 

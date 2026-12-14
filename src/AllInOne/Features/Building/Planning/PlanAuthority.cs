@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using AllInOne.PortalList;
+using WorldAccess = AllInOne.WorldAccess;
 using HarmonyLib;
 using Jotunn.Managers;
 using PlanBuild.Blueprints;
@@ -184,9 +184,9 @@ internal static class PlanAuthority
 			var delta = totem.GetPosition() - plan.GetPosition();
 			delta.y = 0;
 			return delta.magnitude <= Config.RadiusConfig.Value &&
-				PortalPermissions.CanChange(plan, totem.GetLong(ZDOVars.s_creator)) && Assign(plan, sender);
+				WorldAccess.CanChange(plan, totem.GetLong(ZDOVars.s_creator)) && Assign(plan, sender);
 		}
-		if (!PortalPermissions.PlayerFor(sender, out var player, out var position, out _)) return false;
+		if (!WorldAccess.PlayerFor(sender, out var player, out var position, out _)) return false;
 		if (action is PlanAction.AddExclusion or PlanAction.RemoveExclusion)
 		{
 			if (!admin || string.IsNullOrWhiteSpace(name) || name.IndexOfAny(new[] { ',', '\r', '\n' }) >= 0) return false;
@@ -198,7 +198,7 @@ internal static class PlanAuthority
 		{
 			var zdo = ZDOMan.instance.GetZDO(id);
 			if (zdo == null || !zdo.IsValid() || Vector3.Distance(zdo.GetPosition(), position) > 8f ||
-				!PortalPermissions.CanChange(zdo, player)) return false;
+				!WorldAccess.CanChange(zdo, player)) return false;
 			bool valid = action switch
 			{
 				PlanAction.Totem => zdo.GetPrefab() == PlanTotemPrefab.PlanTotemPieceName.GetStableHashCode(),
@@ -222,7 +222,7 @@ internal static class PlanAuthority
 			foreach (int hash in pieces)
 				if (!Allows(ZNetScene.instance.GetPrefab(hash), admin)) return false;
 		return Vector3.Distance(position, point) <= Config.RayDistanceConfig.Value + 2f &&
-			PortalPermissions.CanChange(point, player, radius);
+			WorldAccess.CanChange(point, player, radius);
 	}
 
 	internal static bool Allows(GameObject prefab, bool admin) =>

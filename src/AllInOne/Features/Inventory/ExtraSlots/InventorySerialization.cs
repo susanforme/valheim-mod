@@ -49,6 +49,8 @@ internal static class InventorySerialization
 
 	private static readonly Lazy<Version.Item> currentItemDataVersion = new Lazy<Version.Item>(ReadCurrentItemDataVersion);
 
+	internal static int CurrentVersion => (int)currentItemDataVersion.Value;
+
 	private static Version.Item ReadCurrentItemDataVersion()
 	{
 		FieldInfo fieldInfo = AccessTools.Field(typeof(Version), "c_ItemDataVersion");
@@ -59,10 +61,12 @@ internal static class InventorySerialization
 		return (Version.Item)Convert.ToInt32(fieldInfo.GetRawConstantValue());
 	}
 
-	internal static int ReadItemCount(ZPackage header)
+	internal static int ReadItemCount(ZPackage header) => ReadItemCount(header, out _);
+
+	internal static int ReadItemCount(ZPackage header, out int version)
 	{
-		int num = header.ReadInt();
-		int num2 = ((num >= 108) ? header.ReadUShort() : header.ReadInt());
+		version = header.ReadInt();
+		int num2 = ((version >= 108) ? header.ReadUShort() : header.ReadInt());
 		if (num2 < 0)
 		{
 			throw new InvalidDataException($"Invalid inventory item count {num2}.");

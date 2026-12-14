@@ -25,6 +25,11 @@ internal static class Patch_Beehive_UpdateBees_Production
 
 	private static void Postfix(Beehive __instance)
 	{
+		if (Production.AutoDeposit) ResourceTurn.Defer(__instance, Collect);
+	}
+
+	private static void Collect(Beehive __instance)
+	{
 		if (!Production.AutoDeposit || !AutomationRules.Allows(__instance, AutomationAction.Output) || __instance.m_honeyItem == null)
 		{
 			return;

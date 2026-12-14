@@ -1,6 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
-using AllInOne.PortalList;
 using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
@@ -12,11 +10,10 @@ namespace AllInOne;
 internal sealed class VehicleNames : TextReceiver
 {
 	private sealed class Link { internal int Last; internal float Next; }
-	private static readonly ConditionalWeakTable<ZRpc, Link> Links = new();
+	private static readonly PeerChannel<Link> Links = new(NetworkProtocol.VehicleName, Receive);
 	private static ConfigEntry<bool> allow;
 	private static ConfigEntry<int> limit;
 	private static ConfigEntry<KeyboardShortcut> modifier;
-	private static float nextPoll;
 	private static int serial;
 	private readonly ZDOID id;
 	private readonly string previous;
@@ -53,20 +50,8 @@ internal sealed class VehicleNames : TextReceiver
 		else net.GetServerPeer()?.m_rpc?.Invoke(NetworkProtocol.VehicleName, packet);
 	}
 
-	internal static void Reset() => nextPoll = 0;
-	internal static void Tick()
-	{
-		var net = ZNet.instance;
-		if (!net || Time.unscaledTime < nextPoll) return;
-		nextPoll = Time.unscaledTime + .5f;
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || (!net.IsServer() && !peer.m_server) || Links.TryGetValue(rpc, out _)) continue;
-			Links.Add(rpc, new Link());
-			rpc.Register<ZPackage>(NetworkProtocol.VehicleName, Receive);
-		}
-	}
+	internal static void Reset() => Links.Clear();
+	internal static void Tick() => Links.Activate();
 
 	private static void Receive(ZRpc rpc, ZPackage packet)
 	{
@@ -99,9 +84,9 @@ internal sealed class VehicleNames : TextReceiver
 			string author;
 			if (net.IsServer())
 			{
-				if (packet.GetPos() != packet.Size() || !PortalPermissions.PlayerFor(sender, out long user, out var point, out author) ||
+				if (packet.GetPos() != packet.Size() || !WorldAccess.PlayerFor(sender, out long user, out var point, out author) ||
 					!(Vector3.Distance(point, obj.GetPosition()) <= (prefab.GetComponent<Ship>() ? 15f : 6f)) ||
-					!PortalPermissions.CanChange(obj, user)) return;
+					!WorldAccess.CanChange(obj, user)) return;
 				value = value.RemoveRichTextTags().Replace("\n","").Replace("\r","").Replace("$","").Trim();
 				if (!obj.IsOwner())
 				{

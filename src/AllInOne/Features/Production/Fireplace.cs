@@ -10,6 +10,12 @@ internal static class Patch_Fireplace_UpdateFireplace_AutoFuel
 
 	private static void Postfix(Fireplace __instance)
 	{
+		if (Production.AutoFuel && __instance.m_nview && __instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+			ResourceTurn.Defer(__instance, Supply);
+	}
+
+	private static void Supply(Fireplace __instance)
+	{
 		if (!Production.AutoFuel || !AutomationRules.Allows(__instance, AutomationAction.Fuel) || __instance.m_infiniteFuel || !__instance.m_canRefill || __instance.m_fuelItem == null)
 		{
 			return;
@@ -28,8 +34,10 @@ internal static class Patch_Fireplace_UpdateFireplace_AutoFuel
 		{
 			float num = zDO.GetFloat(ZDOVars.s_fuel);
 			string name = __instance.m_fuelItem.m_itemData.m_shared.m_name;
+			if (num + 1f > __instance.m_maxFuel) return;
+			var sources = Production.Inputs(__instance);
 			int num2 = 0;
-			while (num + 1f <= __instance.m_maxFuel && num2 < 10 && Production.TakeOne(name, __instance))
+			while (num + 1f <= __instance.m_maxFuel && num2 < 10 && sources.TryTake(name, 0, out _))
 			{
 				num += 1f;
 				num2++;

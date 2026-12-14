@@ -104,7 +104,7 @@ namespace LazyVikings
 
 		public static ConfigEntry<Toggle> _steelSlackTubIgnorePrivateAreaCheck;
 
-		public static ConfigEntry<Toggle> _leaveOne;
+		internal static ConfigEntry<AllInOne.ReserveMode> _leaveOne;
 
 		public static ConfigEntry<Toggle> _mustHave;
 
@@ -148,71 +148,71 @@ namespace LazyVikings
 
 		internal void Initialize()
 		{
-			_leaveOne = AllInOne.Settings.Bind("Automation - 02- General", "Leave One", Toggle.On, Loc.T("StationAutomation.Leave_One"), Loc.T("config.StationAutomation.Leave_One.help"));
+			_leaveOne = AllInOne.Settings.Bind("Automation - 02- General", "Leave One", AllInOne.ReserveMode.On, Loc.T("StationAutomation.Leave_One"), Loc.T("config.StationAutomation.Leave_One.help"));
 			_mustHave = AllInOne.Settings.Bind("Automation - 02- General", "Must Have", Toggle.Off, Loc.T("StationAutomation.Must_Have"), Loc.T("config.StationAutomation.Must_Have.help"));
 			_enableBeehive = AllInOne.Settings.Bind("Automation - 03- Beehive", "Enable", Toggle.On, Loc.T("config.automation.Beehive.Enable"), Loc.T("config.StationAutomation.Enable.help"));
-			_beehiveRadius = AllInOne.Settings.Bind("Automation - 03- Beehive", "Radius", 5f, Loc.T("config.automation.Beehive.Radius"), Loc.T("config.automation.Beehive.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_beehiveRadius = AllInOne.Settings.Bind("Automation - 03- Beehive", "Radius", 5f, Loc.T("config.automation.Beehive.Radius"), Loc.T("config.automation.Beehive.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_enableBlastFurnace = AllInOne.Settings.Bind("Automation - 04- Blast Furnace", "Enable", Toggle.On, Loc.T("config.automation.BlastFurnace.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_blastfurnaceAutomation = AllInOne.Settings.Bind("Automation - 04- Blast Furnace", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_blastfurnaceRadius = AllInOne.Settings.Bind("Automation - 04- Blast Furnace", "Radius", 5f, Loc.T("config.automation.BlastFurnace.Radius"), Loc.T("config.automation.BlastFurnace.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_blastfurnaceRadius = AllInOne.Settings.Bind("Automation - 04- Blast Furnace", "Radius", 5f, Loc.T("config.automation.BlastFurnace.Radius"), Loc.T("config.automation.BlastFurnace.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_blastfurnaceIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 04- Blast Furnace", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_blastfurnaceAllowAllOres = AllInOne.Settings.Bind("Automation - 04- Blast Furnace", "Allow All Ores", Toggle.Off, Loc.T("StationAutomation.Allow_All_Ores"), Loc.T("config.StationAutomation.Allow_All_Ores.help"));
 			_enableCookingStation = AllInOne.Settings.Bind("Automation - 05- Cooking Station", "Enable", Toggle.On, Loc.T("config.automation.CookingStation.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_cookingStationAutomation = AllInOne.Settings.Bind("Automation - 05- Cooking Station", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_cookingStationRadius = AllInOne.Settings.Bind("Automation - 05- Cooking Station", "Radius", 5f, Loc.T("config.automation.CookingStation.Radius"), Loc.T("config.automation.CookingStation.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_cookingStationRadius = AllInOne.Settings.Bind("Automation - 05- Cooking Station", "Radius", 5f, Loc.T("config.automation.CookingStation.Radius"), Loc.T("config.automation.CookingStation.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_cookingStationIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 05- Cooking Station", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableEitrRefinery = AllInOne.Settings.Bind("Automation - 06- Eitr Refinery", "Enable", Toggle.On, Loc.T("config.automation.EitrRefinery.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_eitrrefineryAutomation = AllInOne.Settings.Bind("Automation - 06- Eitr Refinery", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_eitrrefineryRadius = AllInOne.Settings.Bind("Automation - 06- Eitr Refinery", "Radius", 5f, Loc.T("config.automation.EitrRefinery.Radius"), Loc.T("config.automation.EitrRefinery.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_eitrrefineryRadius = AllInOne.Settings.Bind("Automation - 06- Eitr Refinery", "Radius", 5f, Loc.T("config.automation.EitrRefinery.Radius"), Loc.T("config.automation.EitrRefinery.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_eitrrefineryIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 06- Eitr Refinery", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableFermenter = AllInOne.Settings.Bind("Automation - 07- Fermenter", "Enable", Toggle.On, Loc.T("config.automation.Fermenter.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_fermenterAutomation = AllInOne.Settings.Bind("Automation - 07- Fermenter", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_fermenterRadius = AllInOne.Settings.Bind("Automation - 07- Fermenter", "Radius", 5f, Loc.T("config.automation.Fermenter.Radius"), Loc.T("config.automation.Fermenter.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_fermenterRadius = AllInOne.Settings.Bind("Automation - 07- Fermenter", "Radius", 5f, Loc.T("config.automation.Fermenter.Radius"), Loc.T("config.automation.Fermenter.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_fermenterIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 07- Fermenter", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableHotTub = AllInOne.Settings.Bind("Automation - 08- Hot Tub", "Enable", Toggle.On, Loc.T("config.automation.HotTub.Enable"), Loc.T("config.StationAutomation.Enable.help"));
-			_hotTubRadius = AllInOne.Settings.Bind("Automation - 08- Hot Tub", "Radius", 5f, Loc.T("config.automation.HotTub.Radius"), Loc.T("config.automation.HotTub.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_hotTubRadius = AllInOne.Settings.Bind("Automation - 08- Hot Tub", "Radius", 5f, Loc.T("config.automation.HotTub.Radius"), Loc.T("config.automation.HotTub.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_hotTubIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 08- Hot Tub", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableIronCookingStation = AllInOne.Settings.Bind("Automation - 09- Iron Cooking Station", "Enable", Toggle.On, Loc.T("config.automation.IronCookingStation.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_ironCookingStationIronAutomation = AllInOne.Settings.Bind("Automation - 09- Iron Cooking Station", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_ironCookingStationIronRadius = AllInOne.Settings.Bind("Automation - 09- Iron Cooking Station", "Radius", 5f, Loc.T("config.automation.IronCookingStation.Radius"), Loc.T("config.automation.IronCookingStation.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_ironCookingStationIronRadius = AllInOne.Settings.Bind("Automation - 09- Iron Cooking Station", "Radius", 5f, Loc.T("config.automation.IronCookingStation.Radius"), Loc.T("config.automation.IronCookingStation.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_ironCookingStationIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 09- Iron Cooking Station", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableKiln = AllInOne.Settings.Bind("Automation - 10- Kiln", "Enable", Toggle.On, Loc.T("config.automation.Kiln.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_kilnAutomation = AllInOne.Settings.Bind("Automation - 10- Kiln", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_kilnRadius = AllInOne.Settings.Bind("Automation - 10- Kiln", "Radius", 2f, Loc.T("config.automation.Kiln.Radius"), Loc.T("config.automation.Kiln.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_kilnRadius = AllInOne.Settings.Bind("Automation - 10- Kiln", "Radius", 2f, Loc.T("config.automation.Kiln.Radius"), Loc.T("config.automation.Kiln.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_kilnIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 10- Kiln", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_kilnProcessAllWoods = AllInOne.Settings.Bind("Automation - 10- Kiln", "Process All Woods", Toggle.Off, Loc.T("StationAutomation.Process_All_Woods"), Loc.T("config.StationAutomation.Process_All_Woods.help"));
 			_kilnProductThreshold = AllInOne.Settings.Bind("Automation - 10- Kiln", "Product Threshold", 0, Loc.T("StationAutomation.Product_Threshold"), Loc.T("config.StationAutomation.Product_Threshold.help"), new AcceptableValueRange<int>(0, 500));
 			_enableSapCollector = AllInOne.Settings.Bind("Automation - 11- SapCollector", "Enable", Toggle.On, Loc.T("config.automation.SapCollector.Enable"), Loc.T("config.StationAutomation.Enable.help"));
-			_sapcollectorRadius = AllInOne.Settings.Bind("Automation - 11- SapCollector", "Radius", 5f, Loc.T("config.automation.SapCollector.Radius"), Loc.T("config.automation.SapCollector.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_sapcollectorRadius = AllInOne.Settings.Bind("Automation - 11- SapCollector", "Radius", 5f, Loc.T("config.automation.SapCollector.Radius"), Loc.T("config.automation.SapCollector.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_enableSmelter = AllInOne.Settings.Bind("Automation - 12- Smelter", "Enable", Toggle.On, Loc.T("config.automation.Smelter.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_smelterAutomation = AllInOne.Settings.Bind("Automation - 12- Smelter", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_smelterRadius = AllInOne.Settings.Bind("Automation - 12- Smelter", "Radius", 5f, Loc.T("config.automation.Smelter.Radius"), Loc.T("config.automation.Smelter.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_smelterRadius = AllInOne.Settings.Bind("Automation - 12- Smelter", "Radius", 5f, Loc.T("config.automation.Smelter.Radius"), Loc.T("config.automation.Smelter.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_smelterIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 12- Smelter", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableSpinningWheel = AllInOne.Settings.Bind("Automation - 13- Spinning Wheel", "Enable", Toggle.On, Loc.T("config.automation.SpinningWheel.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_spinningwheelAutomation = AllInOne.Settings.Bind("Automation - 13- Spinning Wheel", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_spinningwheelRadius = AllInOne.Settings.Bind("Automation - 13- Spinning Wheel", "Radius", 5f, Loc.T("config.automation.SpinningWheel.Radius"), Loc.T("config.automation.SpinningWheel.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_spinningwheelRadius = AllInOne.Settings.Bind("Automation - 13- Spinning Wheel", "Radius", 5f, Loc.T("config.automation.SpinningWheel.Radius"), Loc.T("config.automation.SpinningWheel.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_spinningwheelIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 13- Spinning Wheel", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableStoneOven = AllInOne.Settings.Bind("Automation - 14- Stone Oven", "Enable", Toggle.On, Loc.T("config.automation.StoneOven.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_stoneOvenAutomation = AllInOne.Settings.Bind("Automation - 14- Stone Oven", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_stoneOvenRadius = AllInOne.Settings.Bind("Automation - 14- Stone Oven", "Radius", 5f, Loc.T("config.automation.StoneOven.Radius"), Loc.T("config.automation.StoneOven.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_stoneOvenRadius = AllInOne.Settings.Bind("Automation - 14- Stone Oven", "Radius", 5f, Loc.T("config.automation.StoneOven.Radius"), Loc.T("config.automation.StoneOven.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_stoneOvenIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 14- Stone Oven", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableWindmill = AllInOne.Settings.Bind("Automation - 15- Windmill", "Enable", Toggle.On, Loc.T("config.automation.Windmill.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_windmillAutomation = AllInOne.Settings.Bind("Automation - 15- Windmill", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-			_windmillRadius = AllInOne.Settings.Bind("Automation - 15- Windmill", "Radius", 5f, Loc.T("config.automation.Windmill.Radius"), Loc.T("config.automation.Windmill.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_windmillRadius = AllInOne.Settings.Bind("Automation - 15- Windmill", "Radius", 5f, Loc.T("config.automation.Windmill.Radius"), Loc.T("config.automation.Windmill.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_windmillIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 15- Windmill", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_enableFireplace = AllInOne.Settings.Bind("Automation - 16- Fireplace", "Enable", Toggle.On, Loc.T("config.automation.Fireplace.Enable"), Loc.T("config.StationAutomation.Enable.help"));
-			_fireplaceRadius = AllInOne.Settings.Bind("Automation - 16- Fireplace", "Radius", 5f, Loc.T("config.automation.Fireplace.Radius"), Loc.T("config.automation.Fireplace.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+			_fireplaceRadius = AllInOne.Settings.Bind("Automation - 16- Fireplace", "Radius", 5f, Loc.T("config.automation.Fireplace.Radius"), Loc.T("config.automation.Fireplace.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_fireplaceIgnorePrivateCheck = AllInOne.Settings.Bind("Automation - 16- Fireplace", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			_hasOdinSteelWorks = Helper.CheckOdinSteelWorksMod();
 			if (_hasOdinSteelWorks)
 			{
 				_enableSteelKiln = AllInOne.Settings.Bind("Automation - 17- Steel Kiln", "Enable", Toggle.On, Loc.T("config.automation.SteelKiln.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 				_steelKilnAutomation = AllInOne.Settings.Bind("Automation - 17- Steel Kiln", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-				_steelKilnRadius = AllInOne.Settings.Bind("Automation - 17- Steel Kiln", "Radius", 5f, Loc.T("config.automation.SteelKiln.Radius"), Loc.T("config.automation.SteelKiln.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+				_steelKilnRadius = AllInOne.Settings.Bind("Automation - 17- Steel Kiln", "Radius", 5f, Loc.T("config.automation.SteelKiln.Radius"), Loc.T("config.automation.SteelKiln.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 				_steelKilnIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 17- Steel Kiln", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 				_enableSteelSlackTub = AllInOne.Settings.Bind("Automation - 18- Steel Slack Tub", "Enable", Toggle.On, Loc.T("config.automation.SteelSlackTub.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 				_steelSlackTubAutomation = AllInOne.Settings.Bind("Automation - 18- Steel Slack Tub", "Automation", Automation.Both, Loc.T("StationAutomation.Automation"), Loc.T("config.StationAutomation.Automation.help"));
-				_steelSlackTubRadius = AllInOne.Settings.Bind("Automation - 18- Steel Slack Tub", "Radius", 5f, Loc.T("config.automation.SteelSlackTub.Radius"), Loc.T("config.automation.SteelSlackTub.Radius.help"), new AcceptableValueRange<float>(1f, 50f));
+				_steelSlackTubRadius = AllInOne.Settings.Bind("Automation - 18- Steel Slack Tub", "Radius", 5f, Loc.T("config.automation.SteelSlackTub.Radius"), Loc.T("config.automation.SteelSlackTub.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 				_steelSlackTubIgnorePrivateAreaCheck = AllInOne.Settings.Bind("Automation - 18- Steel Slack Tub", "Ignore Private Area Check", Toggle.On, Loc.T("StationAutomation.Ignore_Private_Area_Check"), Loc.T("config.StationAutomation.Ignore_Private_Area_Check.help"));
 			}
 
@@ -242,114 +242,20 @@ namespace LazyVikings.Utils
 			return true;
 		}
 
-		public static List<Container> GetNearbyContainers(GameObject gameObject, float radius, bool checkWard = true)
-			=> AllInOne.ProductionContainers.Nearby(gameObject, radius, checkWard, playerBuiltOnly: true);
+		internal static AllInOne.ProductionContainers GetNearbyContainers(GameObject gameObject, float radius, bool checkWard = true)
+			=> AllInOne.ProductionContainers.Nearby(gameObject, AllInOne.ResourceRules.ProductionRange(radius), checkWard, playerBuiltOnly: true);
+
+		internal static int Reserve => AllInOne.ResourceRules.LeaveOne(Plugin._leaveOne.Value) ? 1 : 0;
+
+		internal static bool TakeFuel(AllInOne.ProductionContainers sources, ItemDrop fuel)
+		{
+			foreach (var box in sources.Boxes)
+				if (sources.TryTake(box, fuel.m_itemData.m_shared.m_name, Reserve, out _)) return true;
+			return false;
+		}
 
 		public static Stopwatch GetGameObjectStopwatch(GameObject gameObject) =>
 			Stopwatches.GetValue(gameObject, _ => new Stopwatch());
-
-		public static List<ItemDrop.ItemData> GetNearbyItemsFromContainers(IEnumerable<Container> nearbyContainers)
-		{
-			return nearbyContainers.SelectMany((Container nearbyContainer) => nearbyContainer.GetInventory().GetAllItems()).ToList();
-		}
-
-		public static int GetItemAmounts(IEnumerable<ItemDrop.ItemData> itemList, ItemDrop.ItemData itemData)
-		{
-			return itemList.Where((ItemDrop.ItemData item) => item.m_shared.m_name == itemData.m_shared.m_name).Sum((ItemDrop.ItemData item) => item.m_stack);
-		}
-
-		private static bool ContainerContainsItem(Container container, ItemDrop.ItemData itemData)
-		{
-			if (!AllInOne.ProductionContainers.CanWrite(container))
-			{
-				return false;
-			}
-			container.Load();
-			return container.GetInventory().GetAllItems().Any((ItemDrop.ItemData item) => item.m_shared.m_name == itemData.m_shared.m_name);
-		}
-
-		public static int DeductItemFromContainerLeaveOne(Container container, ItemDrop.ItemData itemData, int amount = 1)
-		{
-			if (!ContainerContainsItem(container, itemData))
-			{
-				return 0;
-			}
-			int num = 0;
-			List<ItemDrop.ItemData> allItems = container.GetInventory().GetAllItems();
-			if (Plugin._leaveOne.Value == Toggle.On)
-				amount = Math.Min(amount, GetItemAmounts(allItems, itemData) - 1);
-			foreach (ItemDrop.ItemData item in allItems.Where((ItemDrop.ItemData item) => item.m_shared.m_name == itemData.m_shared.m_name))
-			{
-				if (amount > 0)
-				{
-					int num2 = Mathf.Min(item.m_stack, amount);
-					item.m_stack -= num2;
-					amount -= num2;
-					num += num2;
-					if (amount <= 0)
-					{
-						break;
-					}
-				}
-			}
-			if (num == 0)
-			{
-				return 0;
-			}
-			allItems.RemoveAll((ItemDrop.ItemData x) => x.m_stack <= 0);
-			container.m_inventory.m_inventory = allItems;
-			container.Save();
-			container.GetInventory().Changed();
-			return num;
-		}
-
-		public static int DeductItemFromContainer(Container container, ItemDrop.ItemData itemData, int amount = 1)
-		{
-			if (!ContainerContainsItem(container, itemData))
-			{
-				return 0;
-			}
-			int num = 0;
-			List<ItemDrop.ItemData> allItems = container.GetInventory().GetAllItems();
-			foreach (ItemDrop.ItemData item in allItems.Where((ItemDrop.ItemData item) => item.m_shared.m_name == itemData.m_shared.m_name))
-			{
-				int num2 = Mathf.Min(item.m_stack, amount);
-				item.m_stack -= num2;
-				amount -= num2;
-				num += num2;
-				if (amount <= 0)
-				{
-					break;
-				}
-			}
-			if (num == 0)
-			{
-				return 0;
-			}
-			allItems.RemoveAll((ItemDrop.ItemData x) => x.m_stack <= 0);
-			container.m_inventory.m_inventory = allItems;
-			container.Save();
-			container.GetInventory().Changed();
-			return num;
-		}
-
-		public static int DeductItemFromAllNearbyContainers(GameObject gameObject, float radius, ItemDrop.ItemData itemData, int amount, bool checkWard = true)
-		{
-			List<Container> nearbyContainers = GetNearbyContainers(gameObject, radius, checkWard);
-			if (amount == 0)
-			{
-				return 0;
-			}
-			int num = 0;
-			foreach (int item in from item in nearbyContainers
-				where item != null && item.m_nview.IsValid() && item.m_nview.IsOwner() && item.m_inventory != null && amount > 0
-				select DeductItemFromContainerLeaveOne(item, itemData, amount))
-			{
-				num += item;
-				amount -= item;
-			}
-			return num;
-		}
 	}
 	public static class Logging
 	{
@@ -390,12 +296,18 @@ namespace LazyVikings.Patches
 		[HarmonyPatch(typeof(Beehive), "UpdateBees")]
 		private static void DepositToContainers(Beehive __instance)
 		{
+			if (AllInOne.Settings.StationRules && __instance.m_nview && __instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+				AllInOne.ResourceTurn.Defer(__instance, Collect);
+		}
+
+		private static void Collect(Beehive __instance)
+		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableBeehive.Value == Toggle.Off ||
 				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
 			int level = __instance.GetHoneyLevel();
 			if (level <= 0) return;
 			var boxes = Helper.GetNearbyContainers(__instance.gameObject, Plugin._beehiveRadius.Value);
-			if (AllInOne.ProductionContainers.TryStore(boxes, __instance.m_honeyItem, 1, Plugin._mustHave.Value == Toggle.On))
+			if (boxes.TryStore(__instance.m_honeyItem, 1, Plugin._mustHave.Value == Toggle.On))
 			{
 				__instance.m_nview.GetZDO().Set(ZDOVars.s_level, level - 1);
 				__instance.m_spawnEffect.Create(__instance.m_spawnPoint.position, Quaternion.identity);
@@ -409,6 +321,13 @@ namespace LazyVikings.Patches
 		[HarmonyPrefix]
 		[HarmonyPatch(typeof(CookingStation), "UpdateCooking")]
 		private static void UpdateCooking_Prefix(CookingStation __instance)
+		{
+			if (AllInOne.Settings.StationRules && __instance && __instance.m_nview &&
+				__instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+				AllInOne.ResourceTurn.Defer(__instance, Supply);
+		}
+
+		private static void Supply(CookingStation __instance)
 		{
 			if (!AllInOne.Settings.StationRules) return;
 			if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
@@ -458,38 +377,26 @@ namespace LazyVikings.Patches
 				flag3 = Plugin._stoneOvenAutomation.Value == Automation.Both || Plugin._stoneOvenAutomation.Value == Automation.Deposit;
 				break;
 			}
-			value = Math.Min(50f, Math.Max(1f, value));
 			int num = __instance.GetFreeSlot();
 			int num2 = __instance.m_maxFuel - (int)Math.Ceiling(__instance.GetFuel());
+			AllInOne.ProductionContainers sources = null;
 			if (flag2)
 			{
-				if ((bool)__instance.m_fuelItem && num2 > 0)
+				if (__instance.m_useFuel && __instance.m_fuelItem && num2 > 0)
 				{
-					ItemDrop.ItemData itemData = __instance.m_fuelItem.m_itemData;
-					int num3 = Helper.DeductItemFromAllNearbyContainers(__instance.gameObject, value, itemData, 1, !flag);
-					for (int i = 0; i < num3; i++)
-					{
-						__instance.m_nview.InvokeRPC("RPC_AddFuel");
-					}
+					sources = Helper.GetNearbyContainers(__instance.gameObject, value, !flag);
+					if (Helper.TakeFuel(sources, __instance.m_fuelItem)) __instance.m_nview.InvokeRPC("RPC_AddFuel");
 				}
 				if (num != -1 && !__instance.m_recordCrafter)
 				{
-					foreach (Container nearbyContainer in Helper.GetNearbyContainers(__instance.gameObject, value, !flag))
+					sources ??= Helper.GetNearbyContainers(__instance.gameObject, value, !flag);
+					foreach (var box in sources.Boxes)
+					foreach (var recipe in __instance.m_conversion)
 					{
-						foreach (CookingStation.ItemConversion item in __instance.m_conversion)
-						{
-							ItemDrop.ItemData itemData2 = item.m_from.m_itemData;
-							int num4 = Helper.DeductItemFromContainerLeaveOne(nearbyContainer, itemData2);
-							if (num4 > 0)
-							{
-								GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(item.m_from.gameObject.name);
-								for (int j = 0; j < num4; j++)
-								{
-									__instance.m_nview.InvokeRPC("RPC_AddItem", itemPrefab.name, itemData2.m_cheated);
-								}
-								return; // Wait for the slot RPC before consuming the next ingredient.
-							}
-						}
+						if (recipe == null || !recipe.m_from || __instance.GetFreeSlot() < 0) continue;
+						if (!sources.TryTake(box, recipe.m_from.m_itemData.m_shared.m_name, Helper.Reserve, out var cheated)) continue;
+						__instance.m_nview.InvokeRPC("RPC_AddItem", recipe.m_from.gameObject.name, cheated);
+						return;
 					}
 				}
 			}
@@ -503,8 +410,8 @@ namespace LazyVikings.Patches
 				if (itemName != "" && __instance.IsItemDone(itemName))
 				{
 					GameObject output = ObjectDB.instance.GetItemPrefab(itemName);
-					var boxes = Helper.GetNearbyContainers(__instance.gameObject, value, !flag);
-					if (output && AllInOne.ProductionContainers.TryStore(boxes, output.GetComponent<ItemDrop>(), 1,
+					sources ??= Helper.GetNearbyContainers(__instance.gameObject, value, !flag);
+					if (output && sources.TryStore(output.GetComponent<ItemDrop>(), 1,
 						Plugin._mustHave.Value == Toggle.On, cheated))
 					{
 						__instance.SetSlot(k, "", 0f, CookingStation.Status.NotDone, cheated, 0L);
@@ -591,13 +498,13 @@ namespace LazyVikings.Patches
 			if (!AllInOne.Settings.StationRules || Plugin._enableFermenter.Value == Toggle.Off ||
 				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() ||
 				Plugin._fermenterAutomation.Value == Automation.Fuel) return false;
-			float radius = Math.Min(50f, Math.Max(1f, Plugin._fermenterRadius.Value));
+			float radius = Plugin._fermenterRadius.Value;
 			bool flag = Plugin._fermenterIgnorePrivateAreaCheck.Value == Toggle.On;
-			List<Container> nearbyContainers = Helper.GetNearbyContainers(__instance.gameObject, radius, !flag);
+			var nearbyContainers = Helper.GetNearbyContainers(__instance.gameObject, radius, !flag);
 			int stored = 0;
 			bool cheated = __instance.m_delayedTapItemCheated;
 			while (stored < itemConversion.m_producedItems &&
-				AllInOne.ProductionContainers.TryStore(nearbyContainers, itemConversion.m_to, 1,
+				nearbyContainers.TryStore(itemConversion.m_to, 1,
 					Plugin._mustHave.Value == Toggle.On, cheated)) stored++;
 			if (stored == itemConversion.m_producedItems) return true;
 			if (stored > 0)
@@ -625,6 +532,13 @@ namespace LazyVikings.Patches
 
 		private static void AddItemFromNearbyContainers(Fermenter __instance)
 		{
+			if (AllInOne.Settings.StationRules && __instance && __instance.m_nview &&
+				__instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+				AllInOne.ResourceTurn.Defer(__instance, Supply);
+		}
+
+		private static void Supply(Fermenter __instance)
+		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableFermenter.Value == Toggle.Off ||
 				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
 			if (Plugin._fermenterAutomation.Value == Automation.Deposit || __instance.GetStatus() != Fermenter.Status.Empty ||
@@ -637,18 +551,18 @@ namespace LazyVikings.Patches
 			{
 				return;
 			}
-			float radius = Math.Min(50f, Math.Max(1f, Plugin._fermenterRadius.Value));
+			float radius = Plugin._fermenterRadius.Value;
 			bool flag = Plugin._fermenterIgnorePrivateAreaCheck.Value == Toggle.On;
-			using (IEnumerator<ItemDrop.ItemData> enumerator = (from container in Helper.GetNearbyContainers(__instance.gameObject, radius, !flag)
-				let item = __instance.FindCookableItem(container.GetInventory())
-				where item != null && Helper.DeductItemFromContainer(container, item) != 0
-				select item).GetEnumerator())
+			var sources = Helper.GetNearbyContainers(__instance.gameObject, radius, !flag);
+			foreach (var box in sources.Boxes)
 			{
-				if (enumerator.MoveNext())
+				foreach (var conversion in __instance.m_conversion)
 				{
-					ItemDrop.ItemData current = enumerator.Current;
-					int stableHashCode = current.m_dropPrefab.name.GetStableHashCode();
-					__instance.m_nview.InvokeRPC("RPC_AddItem", stableHashCode, current.m_cheated);
+					if (conversion == null || !conversion.m_from || !sources.TryTake(box,
+						conversion.m_from.m_itemData.m_shared.m_name, Helper.Reserve, out var cheated)) continue;
+					__instance.m_nview.InvokeRPC("RPC_AddItem", conversion.m_from.gameObject.name.GetStableHashCode(), cheated);
+					gameObjectStopwatch.Restart();
+					return;
 				}
 			}
 			gameObjectStopwatch.Restart();
@@ -660,6 +574,13 @@ namespace LazyVikings.Patches
 		[HarmonyPrefix]
 		[HarmonyPatch(typeof(Fireplace), "UpdateFireplace")]
 		private static void UpdateFireplace_Prefix(Fireplace __instance)
+		{
+			if (AllInOne.Settings.StationRules && __instance && __instance.m_nview &&
+				__instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+				AllInOne.ResourceTurn.Defer(__instance, Supply);
+		}
+
+		private static void Supply(Fireplace __instance)
 		{
 			if (!AllInOne.Settings.StationRules) return;
 			if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() || Plugin._enableFireplace.Value == Toggle.Off)
@@ -674,17 +595,12 @@ namespace LazyVikings.Patches
 			gameObjectStopwatch.Restart();
 			float value = Plugin._fireplaceRadius.Value;
 			bool flag = Plugin._fireplaceIgnorePrivateCheck.Value == Toggle.On;
-			value = Math.Min(50f, Math.Max(1f, value));
 			float num = __instance.m_nview.GetZDO().GetFloat(ZDOVars.s_fuel);
 			float num2 = __instance.m_maxFuel - (float)(int)Math.Ceiling(num);
 			if ((bool)__instance.m_fuelItem && num2 > 0f && __instance.m_canRefill && !__instance.m_infiniteFuel)
 			{
-				ItemDrop.ItemData itemData = __instance.m_fuelItem.m_itemData;
-				int num3 = Helper.DeductItemFromAllNearbyContainers(__instance.gameObject, value, itemData, 1, !flag);
-				for (int i = 0; i < num3; i++)
-				{
-					__instance.m_nview.InvokeRPC("RPC_AddFuel");
-				}
+				var sources = Helper.GetNearbyContainers(__instance.gameObject, value, !flag);
+				if (Helper.TakeFuel(sources, __instance.m_fuelItem)) __instance.m_nview.InvokeRPC("RPC_AddFuel");
 			}
 		}
 	}
@@ -695,12 +611,18 @@ namespace LazyVikings.Patches
 		[HarmonyPatch(typeof(SapCollector), "UpdateTick")]
 		private static void DepositToContainers(SapCollector __instance)
 		{
+			if (AllInOne.Settings.StationRules && __instance.m_nview && __instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+				AllInOne.ResourceTurn.Defer(__instance, Collect);
+		}
+
+		private static void Collect(SapCollector __instance)
+		{
 			if (!AllInOne.Settings.StationRules || Plugin._enableSapCollector.Value == Toggle.Off ||
 				!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
 			int level = __instance.GetLevel();
 			if (level <= 0) return;
 			var boxes = Helper.GetNearbyContainers(__instance.gameObject, Plugin._sapcollectorRadius.Value);
-			if (AllInOne.ProductionContainers.TryStore(boxes, __instance.m_spawnItem, 1, Plugin._mustHave.Value == Toggle.On))
+			if (boxes.TryStore(__instance.m_spawnItem, 1, Plugin._mustHave.Value == Toggle.On))
 			{
 				__instance.m_nview.GetZDO().Set(ZDOVars.s_level, level - 1);
 				__instance.m_spawnEffect.Create(__instance.m_spawnPoint.position, Quaternion.identity);
@@ -799,49 +721,49 @@ namespace LazyVikings.Patches
 			case "$piece_charcoalkiln":
 				if (Plugin._enableKiln.Value == Toggle.On && (Plugin._kilnAutomation.Value == Automation.Deposit || Plugin._kilnAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._kilnRadius.Value)), Plugin._kilnIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._kilnRadius.Value, Plugin._kilnIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			case "$piece_smelter":
 				if (Plugin._enableSmelter.Value == Toggle.On && (Plugin._smelterAutomation.Value == Automation.Deposit || Plugin._smelterAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._smelterRadius.Value)), Plugin._smelterIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._smelterRadius.Value, Plugin._smelterIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			case "$piece_blastfurnace":
 				if (Plugin._enableBlastFurnace.Value == Toggle.On && (Plugin._blastfurnaceAutomation.Value == Automation.Deposit || Plugin._blastfurnaceAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._blastfurnaceRadius.Value)), Plugin._blastfurnaceIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._blastfurnaceRadius.Value, Plugin._blastfurnaceIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			case "$piece_spinningwheel":
 				if (Plugin._enableSpinningWheel.Value == Toggle.On && (Plugin._spinningwheelAutomation.Value == Automation.Deposit || Plugin._spinningwheelAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._spinningwheelRadius.Value)), Plugin._spinningwheelIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._spinningwheelRadius.Value, Plugin._spinningwheelIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			case "$piece_windmill":
 				if (Plugin._enableWindmill.Value == Toggle.On && (Plugin._windmillAutomation.Value == Automation.Deposit || Plugin._windmillAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._windmillRadius.Value)), Plugin._windmillIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._windmillRadius.Value, Plugin._windmillIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			case "$piece_eitrrefinery":
 				if (Plugin._enableEitrRefinery.Value == Toggle.On && (Plugin._eitrrefineryAutomation.Value == Automation.Deposit || Plugin._eitrrefineryAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._eitrrefineryRadius.Value)), Plugin._eitrrefineryIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._eitrrefineryRadius.Value, Plugin._eitrrefineryIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			case "$cws_stone_kiln":
-				if (Plugin._enableSteelKiln.Value == Toggle.On && (Plugin._steelKilnAutomation.Value == Automation.Deposit || Plugin._steelKilnAutomation.Value == Automation.Both))
+				if (Plugin._hasOdinSteelWorks && Plugin._enableSteelKiln.Value == Toggle.On && (Plugin._steelKilnAutomation.Value == Automation.Deposit || Plugin._steelKilnAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._steelKilnRadius.Value)), Plugin._steelKilnIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._steelKilnRadius.Value, Plugin._steelKilnIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			case "$cws_slack_tub":
-				if (Plugin._enableSteelSlackTub.Value == Toggle.On && (Plugin._steelSlackTubAutomation.Value == Automation.Deposit || Plugin._steelSlackTubAutomation.Value == Automation.Both))
+				if (Plugin._hasOdinSteelWorks && Plugin._enableSteelSlackTub.Value == Toggle.On && (Plugin._steelSlackTubAutomation.Value == Automation.Deposit || Plugin._steelSlackTubAutomation.Value == Automation.Both))
 				{
-					return Spawn(Math.Min(50f, Math.Max(1f, Plugin._steelSlackTubRadius.Value)), Plugin._steelSlackTubIgnorePrivateAreaCheck.Value == Toggle.On);
+					return Spawn(Plugin._steelSlackTubRadius.Value, Plugin._steelSlackTubIgnorePrivateAreaCheck.Value == Toggle.On);
 				}
 				break;
 			}
@@ -850,7 +772,7 @@ namespace LazyVikings.Patches
 			{
 				var boxes = Helper.GetNearbyContainers(smelter.gameObject, depositRadius, !ignorePrivateAreaCheck);
 				var output = smelter.GetItemConversion(ore)?.m_to;
-				if (!AllInOne.ProductionContainers.TryStore(boxes, output, stack, Plugin._mustHave.Value == Toggle.On)) return true;
+				if (!boxes.TryStore(output, stack, Plugin._mustHave.Value == Toggle.On)) return true;
 				smelter.m_produceEffects.Create(smelter.transform.position, smelter.transform.rotation);
 				return false;
 			}
@@ -859,6 +781,13 @@ namespace LazyVikings.Patches
 		[HarmonyPrefix]
 		[HarmonyPatch(typeof(Smelter), "UpdateSmelter")]
 		private static void UpdateSmelter_Prefix(Smelter __instance)
+		{
+			if (AllInOne.Settings.StationRules && __instance && __instance.m_nview &&
+				__instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+				AllInOne.ResourceTurn.Defer(__instance, Supply);
+		}
+
+		private static void Supply(Smelter __instance)
 		{
 			if (!AllInOne.Settings.StationRules) return;
 			if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
@@ -952,62 +881,32 @@ namespace LazyVikings.Patches
 			default:
 				return;
 			}
-			val = Math.Min(50f, Math.Max(1f, val));
-			int num = __instance.m_maxOre - __instance.GetQueueSize();
-			int num2 = __instance.m_maxFuel - (int)Math.Ceiling(__instance.GetFuel());
-			if ((bool)__instance.m_fuelItem && num2 > 0)
+			int room = __instance.m_maxOre - __instance.GetQueueSize();
+			bool needsFuel = __instance.m_fuelItem && __instance.GetFuel() + 1 <= __instance.m_maxFuel;
+			if (!needsFuel && room <= 0) return;
+			var sources = Helper.GetNearbyContainers(__instance.gameObject, val, !flag);
+			if (needsFuel && Helper.TakeFuel(sources, __instance.m_fuelItem)) __instance.m_nview.InvokeRPC("RPC_AddFuel");
+			if (room <= 0 || __instance.m_conversion == null) return;
+
+			// All vanilla wood recipes produce coal. Check its threshold once per update,
+			// not by materializing all stacks for each chest and conversion pair.
+			if (flag2 && Plugin._kilnProductThreshold.Value > 0)
 			{
-				ItemDrop.ItemData itemData = __instance.m_fuelItem.m_itemData;
-				int num3 = Helper.DeductItemFromAllNearbyContainers(__instance.gameObject, val, itemData, 1, !flag);
-				for (int i = 0; i < num3; i++)
+				foreach (var recipe in __instance.m_conversion)
 				{
-					__instance.m_nview.InvokeRPC("RPC_AddFuel");
+					if (recipe == null || !recipe.m_to) continue;
+					if (sources.HasAtLeast(recipe.m_to.m_itemData.m_shared.m_name, Plugin._kilnProductThreshold.Value)) return;
+					break;
 				}
 			}
-			if (num <= 0)
+
+			foreach (var box in sources.Boxes)
+			foreach (var recipe in __instance.m_conversion)
 			{
-				return;
-			}
-			List<Container> nearbyContainers = Helper.GetNearbyContainers(__instance.gameObject, val, !flag);
-			foreach (Container item in nearbyContainers)
-			{
-				foreach (Smelter.ItemConversion item2 in __instance.m_conversion)
-				{
-					if (flag2)
-					{
-						bool flag3 = Plugin._kilnProcessAllWoods.Value == Toggle.Off;
-						if (flag3)
-						{
-							string name = item2.m_from.m_itemData.m_shared.m_name;
-							bool flag4 = ((name == "$item_finewood" || name == "$item_roundlog") ? true : false);
-							flag3 = flag4;
-						}
-						if (flag3)
-						{
-							continue;
-						}
-						int num4 = ((Plugin._kilnProductThreshold.Value >= 0) ? Plugin._kilnProductThreshold.Value : 0);
-						if (num4 > 0 && Helper.GetItemAmounts(Helper.GetNearbyItemsFromContainers(nearbyContainers), item2.m_to.m_itemData) >= num4)
-						{
-							return;
-						}
-					}
-					ItemDrop.ItemData itemData2 = item2.m_from.m_itemData;
-					int num5 = Helper.DeductItemFromContainerLeaveOne(item, itemData2);
-					if (num5 > 0)
-					{
-						GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(item2.m_from.gameObject.name);
-						for (int j = 0; j < num5; j++)
-						{
-							__instance.m_nview.InvokeRPC("RPC_AddOre", itemPrefab.name, itemData2.m_cheated);
-						}
-						num -= num5;
-						if (num == 0)
-						{
-							return;
-						}
-					}
-				}
+				if (recipe == null || !recipe.m_from || DontProcessAllWoods(__instance, recipe)) continue;
+				if (!sources.TryTake(box, recipe.m_from.m_itemData.m_shared.m_name, Helper.Reserve, out var cheated)) continue;
+				__instance.m_nview.InvokeRPC("RPC_AddOre", recipe.m_from.gameObject.name, cheated);
+				if (--room <= 0) return;
 			}
 		}
 

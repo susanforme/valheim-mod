@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using AllInOne;
@@ -13,7 +12,7 @@ namespace TeleportCreatures;
 internal sealed class TransportAdmin<T> where T : class, new()
 {
 	private sealed class Connection { internal int Seen; }
-	private readonly ConditionalWeakTable<ZRpc, Connection> Peers = new();
+	private readonly PeerChannel<Connection> Peers;
 	private const int MaxBytes = 65536;
 	private static readonly string Idle = Loc.T("TransportAdmin.Idle"), Export = Loc.T("TransportAdmin.Export_draft"), Submit = Loc.T("TransportAdmin.Submit_draft");
 	private ConfigEntry<string> command;
@@ -33,6 +32,7 @@ internal sealed class TransportAdmin<T> where T : class, new()
 		this.document = document;
 		this.master = master;
 		this.channel = channel;
+		Peers = new(channel, OnAdmin);
 		this.group = group;
 		file = $"Anonymous.AllInOne.{module}.draft.yml";
 		command = AllInOne.Settings.Module(section, "Admin draft", Idle, group, Loc.T("TransportAdmin.Admin_draft"),
@@ -53,6 +53,7 @@ internal sealed class TransportAdmin<T> where T : class, new()
 
 	internal void Reset()
 	{
+		Peers.Clear();
 		pending = 0;
 		queued = null;
 		revision = null;
@@ -77,13 +78,7 @@ internal sealed class TransportAdmin<T> where T : class, new()
 			pending = 0;
 			Notice(Loc.T("TransportAdmin.No_server_confirmation_Export_again_to_verify"));
 		}
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || (!net.IsServer() && !peer.m_server) || Peers.TryGetValue(rpc, out _)) continue;
-			Peers.Add(rpc, new Connection());
-			rpc.Register<ZPackage>(channel, OnAdmin);
-		}
+		Peers.Activate();
 	}
 
 	private string Revision()

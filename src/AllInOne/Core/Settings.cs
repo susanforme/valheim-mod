@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
 using BepInEx.Configuration;
 using ServerSync;
 using UnityEngine;
@@ -12,6 +14,8 @@ internal static class Settings
 	internal static bool StationRules => Ready && PerStation.Value;
 
 	internal static ConfigFile File { get; private set; }
+	private static IDictionary<ConfigDefinition, string> presets;
+	private static Dictionary<ConfigDefinition, (string Section, string Key)> registrations;
 	internal static bool Dedicated { get; private set; }
 	internal static bool Ready => ZNet.instance == null || ZNet.instance.IsServer() || Sync.InitialSyncDone;
 	internal static bool Remote => !Sync.IsSourceOfTruth || (ZNet.instance != null && !ZNet.instance.IsServer());
@@ -50,11 +54,39 @@ internal static class Settings
 			"valheim_server", StringComparison.OrdinalIgnoreCase);
 		Loc.Init(Dedicated);
 		File.SaveOnConfigSet = false;
+		registrations = new();
+		presets = ReadPresets(Path.ChangeExtension(file.ConfigFilePath, "defaults.cfg"));
 		LegacyModuleConfig.Begin(file);
 		topicFilter = Bind("0. Menu", "TopicFilter", ConfigLabels.All, Loc.T("Settings.Topic_Filter"),
 			Loc.T("config.Settings.TopicFilter.help"),
 			new AcceptableValueList<string>(ConfigLabels.Topics));
 		PerStation = Bind("36. Production", "PerStationAutomation", true, Loc.T("Settings.Per_Station_Automation"), Loc.T("config.Settings.PerStationAutomation.help"));
+	}
+
+	// The pack ships only defaults. Never let an installer-generated value look like
+	// an explicit player setting and mask a value imported from an independent mod.
+	private static IDictionary<ConfigDefinition, string> ReadPresets(string path)
+	{
+		if (!System.IO.File.Exists(path)) return null;
+		try
+		{
+			var source = new ConfigFile(path, false) { SaveOnConfigSet = false };
+			var property = typeof(ConfigFile).GetProperty("OrphanedEntries",
+				BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+			if (property?.GetValue(source) is IDictionary<ConfigDefinition, string> rows) return rows;
+			throw new MissingMemberException(typeof(ConfigFile).FullName, "OrphanedEntries");
+		}
+		catch (Exception error)
+		{
+			AllInOnePlugin.Log.LogWarning(Loc.T("config.schema.preset", Path.GetFileName(path), error.Message));
+			return null;
+		}
+	}
+
+	internal static ConfigDefinition Definition(string section, string key)
+	{
+		var target = ConfigSchema.Resolve(section, key);
+		return new ConfigDefinition(target.Section, target.Key);
 	}
 
 	private static ConfigEntry<string> topicFilter;
@@ -89,10 +121,30 @@ internal static class Settings
 			Order = -File.Count,
 			ShowRangeAsPercent = false
 		};
+		var target = Definition(section, key);
+		if (registrations != null)
+		{
+			if (registrations.TryGetValue(target, out var previous) && previous != (section, key))
+				throw new InvalidOperationException(Loc.T("config.schema.duplicate", previous, (section, key), target));
+			registrations[target] = (section, key);
+		}
 		string scope = synced ? Loc.T("Settings.Server_controlled_in_multiplayer") : Loc.T("Settings.Local_only");
-		var description = new ConfigDescription(Loc.T("config.description", scope, help, section, key), range, display);
-		LegacyModuleConfig.Seed<T>(section, key, range);
-		var entry = File.Bind(section, key, defaultValue, description);
+		var description = new ConfigDescription(Loc.T("config.description", scope, help, target.Section, target.Key), range, display);
+		if (presets != null && presets.TryGetValue(target, out string raw))
+		{
+			try
+			{
+				var value = (T)TomlTypeConverter.ConvertToValue(raw, typeof(T));
+				if (range != null && !range.IsValid(value)) throw new ArgumentOutOfRangeException(target.Key);
+				defaultValue = value;
+			}
+			catch (Exception error)
+			{
+				AllInOnePlugin.Log.LogWarning(Loc.T("config.schema.preset", target, error.Message));
+			}
+		}
+		LegacyModuleConfig.Seed<T>(section, key, range, target);
+		var entry = File.Bind(target.Section, target.Key, defaultValue, description);
 		RegisterEntry(entry, synced);
 		return entry;
 	}
@@ -100,6 +152,8 @@ internal static class Settings
 	internal static void FinishRegistration()
 	{
 		LegacyModuleConfig.End();
+		registrations = null;
+		presets = null;
 		File.SaveOnConfigSet = true;
 		File.Save();
 		lastWrite = System.IO.File.GetLastWriteTimeUtc(File.ConfigFilePath);
@@ -111,7 +165,12 @@ internal static class Settings
 	// Run on the Unity thread. Wait for the server operator to finish writing the file.
 	internal static void PollServerConfig()
 	{
-		if (!Dedicated || Time.unscaledTime < nextCheck || !Sync.IsSourceOfTruth) return;
+		if (!Sync.IsSourceOfTruth)
+		{
+			Sync.CheckTimeout();
+			return;
+		}
+		if (!Dedicated || Time.unscaledTime < nextCheck) return;
 		nextCheck = Time.unscaledTime + 2f;
 		try
 		{
@@ -132,7 +191,7 @@ internal static class Settings
 
 	private static void RegisterEntry<T>(ConfigEntry<T> entry, bool synced)
 	{
-		Sync.AddConfigEntry(entry).SynchronizedConfig = synced;
+		Sync.AddConfigEntry(entry, synced);
 		if (!synced) return;
 
 		// Third-party drawers may assign Value directly even when a control is read-only.

@@ -121,7 +121,7 @@ namespace AllInOne.Diving.Functions
 			_crownMat4 = Material(4, "Bronze:10");
 			Settings.File.SettingChanged += (_, e) =>
 			{
-				if (e.ChangedSetting.Definition.Section == section) ItemSetup.Refresh();
+				if (e.ChangedSetting.Definition.Section == _crownEnable.Definition.Section) ItemSetup.Refresh();
 			};
 		}
 	}

@@ -67,14 +67,12 @@ internal class QuickStackModule
 			return;
 		}
 		List<Container> list3 = ContainerFinder.FindContainersInRange(player.transform.position, QSSConfig.QuickStackConfig.QuickStackToNearbyRange.Value);
-		Stopwatch stopwatch = new Stopwatch();
-		stopwatch.Start();
+		var stopwatch = Helper.Logging(QSSConfig.DebugSeverity.AlsoSpeedTests) ? Stopwatch.StartNew() : null;
 		if (list3.Count > 0)
 		{
 			num2 += QuickStackIntoMultipleContainers(list2, list, player, list3);
 		}
-		stopwatch.Stop();
-		Helper.Log($"Quick stacking time: {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
+		if (stopwatch != null) Helper.Log($"Quick stacking time: {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
 		ReportQuickStackResult(player, num2);
 	}
 
@@ -83,7 +81,8 @@ internal class QuickStackModule
 		var container = box.m_inventory;
 		var record = box.m_nview.GetZDO();
 		int num = 0;
-		Helper.Log($"Starting quick stack: inventory count: {playerInventory.m_inventory.Count}, container count: {container.m_inventory.Count}", QSSConfig.DebugSeverity.Everything);
+		bool trace = Helper.Logging(QSSConfig.DebugSeverity.Everything);
+		if (trace) Helper.Log($"Starting quick stack: inventory count: {playerInventory.m_inventory.Count}, container count: {container.m_inventory.Count}", QSSConfig.DebugSeverity.Everything);
 		if (QSSConfig.QuickStackConfig.QuickStackTrophiesIntoSameContainer.Value && trophies != null && trophies.Count > 0)
 		{
 			for (int num2 = container.m_inventory.Count - 1; num2 >= 0; num2--)
@@ -123,7 +122,8 @@ internal class QuickStackModule
 				}
 			}
 		}
-		Helper.Log($"Finished quick stack: Removed {num} stacks (remember that these merge with non full stacks in the container first). Inventory count: {playerInventory.m_inventory.Count}, container count: {container.m_inventory.Count}", QSSConfig.DebugSeverity.Everything);
+		if (num > 0) ResourceTurn.Manual(box);
+		if (trace) Helper.Log($"Finished quick stack: Removed {num} stacks (remember that these merge with non full stacks in the container first). Inventory count: {playerInventory.m_inventory.Count}, container count: {container.m_inventory.Count}", QSSConfig.DebugSeverity.Everything);
 		if (callPlayerInvChanged)
 		{
 			playerInventory.Changed(false, false);

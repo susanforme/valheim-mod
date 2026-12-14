@@ -171,7 +171,8 @@ public static class InventoryPanel
 	private static void OnPanelSettingChanged(object sender, SettingChangedEventArgs args)
 	{
 		string section = args.ChangedSetting.Definition.Section;
-		if (section.StartsWith("LittleUI - Info - Inventory", StringComparison.Ordinal) || section == "LittleUI - General")
+		if (AllInOne.ConfigSchema.InGroup(section, AllInOne.ConfigSchema.Interface + ".Info.Inventory") ||
+			section == AllInOne.ConfigSchema.Interface + ".General")
 		{
 			layoutDirty = true;
 			statsDirty = true;

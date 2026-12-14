@@ -1,6 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
-using AllInOne.PortalList;
 using UnityEngine;
 
 namespace AllInOne.Signs;
@@ -26,15 +24,14 @@ internal static class SignAuthority
 		internal bool Assign;
 	}
 
-	private static readonly ConditionalWeakTable<ZRpc, Connection> Links = new();
+	private static readonly PeerChannel<Connection> Links = new(NetworkProtocol.SignRequest, Receive, NetworkProtocol.SignReply, Reply);
 	private static Intent pending;
 	private static int serial;
-	private static float next;
 
 	internal static void Clear()
 	{
 		pending = null;
-		next = 0;
+		Links.Clear();
 	}
 
 	internal static void Tick(ZNet net)
@@ -44,16 +41,7 @@ internal static class SignAuthority
 			pending = null;
 			Notify(Loc.T("SignAuthority.Request_timed_out_Check_that_server_and"));
 		}
-		if (Time.unscaledTime < next) return;
-		next = Time.unscaledTime + .25f;
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || !net.IsServer() && !peer.m_server || Links.TryGetValue(rpc, out _)) continue;
-			Links.Add(rpc, new Connection());
-			if (net.IsServer()) rpc.Register<ZPackage>(NetworkProtocol.SignRequest, Receive);
-			else rpc.Register<ZPackage>(NetworkProtocol.SignReply, Reply);
-		}
+		Links.Activate();
 	}
 
 	internal static void Notify(string text)
@@ -133,17 +121,16 @@ internal static class SignAuthority
 	{
 		if (!Settings.Ready || !ObjectDB.instance || !ZNetScene.instance || ZDOMan.instance == null ||
 			quick && !SignModule.QuickUse || !quick && !assign || assign && !SignModule.Active ||
-			!PortalPermissions.PlayerFor(sender, out var playerId, out var position, out _)) return false;
+			!WorldAccess.PlayerFor(sender, out var playerId, out var position, out _)) return false;
 		var target = ZDOMan.instance.GetZDO(id);
 		if (target == null || !target.IsValid() || !((position - target.GetPosition()).sqrMagnitude <= 36f)) return false;
 		var prefab = ZNetScene.instance.GetPrefab(target.GetPrefab());
 		var item = ObjectDB.instance.GetItemPrefab(hash)?.GetComponent<ItemDrop>();
-		if (!item || !prefab || !PortalPermissions.CanChange(target, playerId)) return false;
+		if (!item || !prefab || !WorldAccess.CanChange(target, playerId)) return false;
 		if (!assign)
 		{
 			var chest = prefab.GetComponent<Container>();
-			if (chest && chest.m_privacy != Container.PrivacySetting.Public &&
-				(chest.m_privacy != Container.PrivacySetting.Private || target.GetLong(ZDOVars.s_creator) != playerId)) return false;
+			if (chest && !ContainerAccess.Allows(chest, target, playerId)) return false;
 			return !prefab.GetComponent<Sign>() && prefab.GetComponentInChildren<Interactable>(true) != null;
 		}
 

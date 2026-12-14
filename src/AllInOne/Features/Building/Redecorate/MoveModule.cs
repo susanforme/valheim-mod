@@ -83,8 +83,7 @@ internal static class MoveModule
 		long owner = record.GetLong(ZDOVars.s_owner);
 		if (prefab.GetComponent<Bed>() && owner != 0 && owner != user) return false;
 		if (prefab.GetComponentInChildren<Container>() is Container box &&
-			(record.GetInt(ZDOVars.s_inUse) != 0 || (box.m_privacy != Container.PrivacySetting.Public &&
-				(box.m_privacy != Container.PrivacySetting.Private || record.GetLong(ZDOVars.s_creator) != user)))) return false;
+			(record.GetInt(ZDOVars.s_inUse) != 0 || MultiUser.ChestRequests.Blocked(record) || !ContainerAccess.Allows(box, record, user))) return false;
 		if (Listed(allowed.Value, prefab.name)) return true;
 		if (piece.m_category is Piece.PieceCategory.BuildingWorkbench or Piece.PieceCategory.BuildingStonecutter) return false;
 		if (piece.m_inCeilingOnly || (piece.m_usage & Piece.UsageTagFlags.Stacks) != 0) return true;

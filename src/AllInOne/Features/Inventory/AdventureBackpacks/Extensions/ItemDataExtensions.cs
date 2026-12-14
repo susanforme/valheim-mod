@@ -20,10 +20,6 @@ public static class ItemDataExtensions
 		{
 			return true;
 		}
-		if (item.m_customData != null && (item.m_customData.ContainsKey(AllInOne.SaveKeys.Bag) || item.m_customData.ContainsKey(AllInOne.SaveKeys.LegacyBag) || item.m_customData.ContainsKey(AllInOne.SaveKeys.AssemblyBag) || item.m_customData.ContainsKey(AllInOne.SaveKeys.JotunnBag)))
-		{
-			return true;
-		}
-		return false;
+		return BackpackSave.HasData(item.m_customData);
 	}
 }

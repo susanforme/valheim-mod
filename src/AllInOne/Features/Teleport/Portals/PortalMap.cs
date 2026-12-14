@@ -70,17 +70,7 @@ internal static class PortalMap
 
 	internal static bool NativeInventoryCheck;
 
-	internal static bool Enabled
-	{
-		get
-		{
-			if (AllInOnePlugin.PortalMapEnabled != null)
-			{
-				return AllInOnePlugin.PortalMapEnabled.Value;
-			}
-			return false;
-		}
-	}
+	internal static bool Enabled => Settings.Ready && AllInOnePlugin.PortalMapEnabled?.Value == true;
 
 	internal static bool Available
 	{
@@ -172,7 +162,7 @@ internal static class PortalMap
 			return false;
 		}
 		Vector3 vector = _player.transform.position - zDO.GetPosition();
-		if (PortalMapPolicy.Near(vector.x, vector.y, vector.z, PortalMapPolicy.SourceRange(_source.m_activationRange)))
+		if (WorldRange.Near(vector.x, vector.y, vector.z, PortalMapPolicy.SourceRange(_source.m_activationRange)))
 		{
 			return Block(_player, _source) == null;
 		}
@@ -213,7 +203,7 @@ internal static class PortalMap
 			return;
 		}
 		Vector3 vector = player.transform.position - zDO.GetPosition();
-		if (!PortalMapPolicy.Near(vector.x, vector.y, vector.z, PortalMapPolicy.SourceRange(source.m_activationRange)))
+		if (!WorldRange.Near(vector.x, vector.y, vector.z, PortalMapPolicy.SourceRange(source.m_activationRange)))
 		{
 			return;
 		}
@@ -251,12 +241,33 @@ internal static class PortalMap
 		_waiting = true;
 		_sentAt = Time.unscaledTime;
 		_serial++;
-		PortalMapNetwork.Request(_session, _serial, _sourceId, destination);
+		if (!PortalMapNetwork.Request(_session, _serial, _sourceId, destination))
+		{
+			_player.Message(MessageHud.MessageType.Center, Loc.T("portal_map_server"));
+			Cancel(closeMap: true);
+		}
 	}
 
 	internal static void Poll()
 	{
+		// A local map UI failure must not take down the host's server handler.
+		if (PeerSession.Current) PortalMapNetwork.Poll();
 		PollSafely(PollAction);
+	}
+
+	internal static void ResetSession()
+	{
+		try { Cancel(closeMap: false); }
+		catch (Exception error) { AllInOnePlugin.Log?.LogDebug(error); }
+		finally
+		{
+			_player = null;
+			_manager = null;
+			_map = null;
+			_source = null;
+			_faulted = _latched = _changingFilter = NativeInventoryCheck = false;
+			_consumeUntil = 0;
+		}
 	}
 
 	private static void PollSafely(Action poll)
@@ -293,12 +304,11 @@ internal static class PortalMap
 		{
 			error = new AggregateException(error, ex);
 		}
-		AllInOnePlugin.Log?.LogError("Portal map disabled for this session: " + error);
+		AllInOnePlugin.Log?.LogError(Loc.T("portal.sessionFailed", error));
 	}
 
 	private static void PollCore()
 	{
-		PortalMapNetwork.Poll();
 		if (_player != Player.m_localPlayer || _manager != ZDOMan.instance)
 		{
 			Cancel(closeMap: false);
@@ -309,7 +319,7 @@ internal static class PortalMap
 		if (_latched && _player != null && !_player.IsTeleporting())
 		{
 			Vector3 vector = _player.transform.position - _latchPosition;
-			if (!PortalMapPolicy.Near(vector.x, vector.y, vector.z, 3f))
+			if (!WorldRange.Near(vector.x, vector.y, vector.z, 3f))
 			{
 				_latched = false;
 			}
@@ -341,6 +351,12 @@ internal static class PortalMap
 	}
 
 	internal static void Receive(bool valid, List<PortalMapEntry> entries)
+	{
+		try { ReceiveCore(valid, entries); }
+		catch (Exception error) { DisableAfterError(error); }
+	}
+
+	private static void ReceiveCore(bool valid, List<PortalMapEntry> entries)
 	{
 		_waiting = false;
 		if (!SourceValid())
@@ -424,7 +440,7 @@ internal static class PortalMap
 		TeleportWorld teleportWorld = ((prefab == null) ? null : prefab.GetComponent<TeleportWorld>());
 		Quaternion rotation = entry.Rotation;
 		float num = rotation.x * rotation.x + rotation.y * rotation.y + rotation.z * rotation.z + rotation.w * rotation.w;
-		if (teleportWorld == null || !Game.instance.PortalPrefabHash.Contains(entry.Prefab) || !PortalMapPolicy.Finite(num) || num < 0.99f || num > 1.01f || !PortalMapPolicy.Finite(teleportWorld.m_exitDistance) || teleportWorld.m_exitDistance < 0f || teleportWorld.m_exitDistance > 20f)
+		if (teleportWorld == null || !Game.instance.PortalPrefabHash.Contains(entry.Prefab) || !WorldRange.Finite(num) || num < 0.99f || num > 1.01f || !WorldRange.Finite(teleportWorld.m_exitDistance) || teleportWorld.m_exitDistance < 0f || teleportWorld.m_exitDistance > 20f)
 		{
 			Cancel(closeMap: true);
 			return;

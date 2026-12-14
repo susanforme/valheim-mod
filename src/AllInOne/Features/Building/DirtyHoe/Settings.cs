@@ -42,7 +42,7 @@ internal static partial class MainConfig
 		bool local = false, AcceptableValueBase range = null)
 	{
 		string target = "DirtyHoe - " + section;
-		var definition = new ConfigDefinition(target, key);
+		var definition = Settings.Definition(target, key);
 		if (current != null && !current.ContainsKey(definition) && legacy.TryGetValue(new ConfigDefinition(section, key), out var old))
 			current.Add(definition, old);
 		var entry = Settings.Module(target, key, value, group, label, help, local, range);

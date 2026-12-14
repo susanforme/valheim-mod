@@ -1,6 +1,5 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using System.Collections.Generic;
-using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
@@ -8,239 +7,97 @@ namespace AllInOne;
 
 internal static class ContainerScanner
 {
-	private const float CacheSeconds = 0.5f;
-
-	private static readonly List<Container> Cache = new List<Container>();
-
-	private static readonly HashSet<Container> Seen = new HashSet<Container>();
-
-	private static float _lastScanTime = -999f;
-
-	private static Vector3 _lastScanPos = Vector3.positiveInfinity;
-
-	private static float _lastScanRange = -1f;
-
-	private static int _layerMask = -1;
-
-	private static MethodInfo _checkAccess;
-
-	private static FieldInfo _nviewField;
-
-	private static MethodInfo _saveMethod;
-
-	private static MethodInfo _loadMethod;
-
-	private static readonly List<Container> WithOpen = new List<Container>();
-
-	internal static readonly HashSet<Container> All = new HashSet<Container>();
-
-	private static int LayerMask
+	private static readonly ContainerIndex<Container> Index = new(static box =>
 	{
-		get
+		if (!box) return (float.NaN, float.NaN);
+		var point = box.transform.position;
+		return (point.x, point.z);
+	});
+
+	internal static IReadOnlyList<Container> All => Index.All;
+	internal static void Register(Container box) => Index.Add(box);
+	internal static void Remove(Container box) => Index.Remove(box);
+	internal static void Reset() => Index.Reset();
+	internal static void Prune()
+	{
+		Index.Advance(Time.frameCount);
+		Index.Prune(static box => !box);
+	}
+	internal static void Invalidate() => Index.Invalidate();
+
+	// Only a broad phase. Never retain or mutate this list. Each operation must
+	// still check the exact radius, current actor and its own container rules.
+	internal static List<Container> Candidates(Vector3 center, float range) =>
+		Index.Candidates(center.x, center.z, range, Time.frameCount);
+
+	// Local-player reads. Server/AI actions supply their own validated identity
+	// and must check unloaded wards as well when acting on remote ZDOs.
+	internal static bool CanAccess(Container box, long playerId)
+	{
+		if (!Settings.Ready || playerId == 0 || !box || box.m_loading || !box.m_nview ||
+			!box.m_nview.IsValid() || box.GetInventory() == null) return false;
+		var record = box.m_nview.GetZDO();
+		return !record.GetBool(SaveKeys.ChestIgnore) && !MultiUser.ChestRequests.Blocked(record) &&
+			ContainerAccess.AllowsLive(box, playerId) && (!box.m_checkGuardStone || WardAccess.Allows(box.transform.position, playerId));
+	}
+
+	internal static List<Container> GetNearby(Vector3 center, float range)
+	{
+		var result = new List<Container>(NearbyForPlayer(center, range, false));
+		if (result.Count > 1) result.Sort((a, b) =>
+			(a.transform.position - center).sqrMagnitude.CompareTo((b.transform.position - center).sqrMagnitude));
+		return result;
+	}
+
+	// Each read gets an independent traversal. No shared mutable result or
+	// cached permissions between the warehouse, signs and recipe tracker.
+	internal static IEnumerable<Container> GetNearbyWithOpen(Vector3 center, float range) =>
+		NearbyForPlayer(center, range, true);
+
+	private static IEnumerable<Container> NearbyForPlayer(Vector3 center, float range, bool allowOpen)
+	{
+		if (!Settings.Ready || Settings.Dedicated || !Player.m_localPlayer) yield break;
+		long player = Player.m_localPlayer.GetPlayerID();
+		float squared = range * range;
+		foreach (var box in Candidates(center, range))
 		{
-			if (_layerMask == -1)
-			{
-				_layerMask = UnityEngine.LayerMask.GetMask("piece", "piece_nonsolid", "Default", "static_solid", "Default_small", "vehicle");
-			}
-			return _layerMask;
+			if (!box || !((box.transform.position - center).sqrMagnitude <= squared) ||
+				!CanAccess(box, player) || !allowOpen && IsOpen(box) ||
+				box.GetComponentInParent<Incinerator>() || box.GetComponentInParent<TombStone>() ||
+				box.m_defaultItems?.m_drops?.Count > 0) continue;
+			yield return box;
 		}
 	}
 
-	internal static List<Container> GetNearby(Vector3 center, float range, bool force = false)
+	internal static bool IsOpen(Container box)
 	{
-		bool flag = _lastScanRange == range && (center - _lastScanPos).sqrMagnitude < 4f;
-		if (!force && flag && Time.time - _lastScanTime < 0.5f)
-		{
-			return Cache;
-		}
-		_lastScanTime = Time.time;
-		_lastScanPos = center;
-		_lastScanRange = range;
-		Cache.Clear();
-		Seen.Clear();
-		float num = range * range;
-		All.RemoveWhere((Container c) => c == null);
-		foreach (Container item in All)
-		{
-			if (!((item.transform.position - center).sqrMagnitude > num) && Seen.Add(item) && IsUsable(item))
-			{
-				Cache.Add(item);
-			}
-		}
-		Cache.Sort(delegate(Container a, Container b)
-		{
-			float sqrMagnitude = (a.transform.position - center).sqrMagnitude;
-			float sqrMagnitude2 = (b.transform.position - center).sqrMagnitude;
-			return sqrMagnitude.CompareTo(sqrMagnitude2);
-		});
-		return Cache;
+		if (!box) return false;
+		var view = box.m_nview;
+		return box.IsInUse() || view && view.IsValid() && view.GetZDO().GetInt(ZDOVars.s_inUse) == 1;
 	}
 
-	internal static List<Container> GetNearbyWithOpen(Vector3 center, float range)
+	internal static ZNetView GetNView(Container box) => box ? box.m_nview : null;
+
+	internal static void Refresh(Container box)
 	{
-		WithOpen.Clear();
-		float num = range * range;
-		All.RemoveWhere((Container c) => c == null);
-		foreach (Container item in All)
-		{
-			if (!((item.transform.position - center).sqrMagnitude > num) && IsUsable(item, allowOpen: true))
-			{
-				WithOpen.Add(item);
-			}
-		}
-		return WithOpen;
+		if (box && box.m_nview && box.m_nview.IsValid()) box.Load();
 	}
 
-	internal static bool IsOpen(Container container)
-	{
-		if (container == null)
-		{
-			return false;
-		}
-		if (container.IsInUse())
-		{
-			return true;
-		}
-		ZNetView nView = GetNView(container);
-		if (nView != null && nView.IsValid())
-		{
-			return nView.GetZDO().GetInt(ZDOVars.s_inUse) == 1;
-		}
-		return false;
-	}
-
-	private static bool IsUsable(Container container, bool allowOpen = false)
-	{
-		if (container.GetInventory() == null)
-		{
-			return false;
-		}
-		if (!allowOpen && container.IsInUse())
-		{
-			return false;
-		}
-		if (container.GetComponent<Incinerator>() != null)
-		{
-			return false;
-		}
-		if (container.GetComponentInParent<Incinerator>() != null)
-		{
-			return false;
-		}
-		if (container.GetComponent<TombStone>() != null)
-		{
-			return false;
-		}
-		if (container.GetComponentInParent<TombStone>() != null)
-		{
-			return false;
-		}
-		if (container.m_defaultItems != null && container.m_defaultItems.m_drops != null && container.m_defaultItems.m_drops.Count > 0)
-		{
-			return false;
-		}
-		ZNetView nView = GetNView(container);
-		if (nView == null || !nView.IsValid())
-		{
-			return false;
-		}
-		if (!allowOpen && nView.GetZDO().GetInt(ZDOVars.s_inUse) == 1)
-		{
-			return false;
-		}
-		if (_checkAccess == null)
-		{
-			_checkAccess = AccessTools.Method(typeof(Container), "CheckAccess");
-		}
-		if (_checkAccess != null)
-		{
-			long playerID = Game.instance.GetPlayerProfile().GetPlayerID();
-			object obj = _checkAccess.Invoke(container, new object[1] { playerID });
-			if (obj is bool && !(bool)obj)
-			{
-				return false;
-			}
-		}
-		return true;
-	}
-
-	internal static ZNetView GetNView(Container container)
-	{
-		if (_nviewField == null)
-		{
-			_nviewField = AccessTools.Field(typeof(Container), "m_nview");
-		}
-		if (!(_nviewField == null))
-		{
-			return _nviewField.GetValue(container) as ZNetView;
-		}
-		return null;
-	}
-
-	internal static bool Claim(Container container)
-	{
-		ZNetView nView = GetNView(container);
-		if (nView == null || !nView.IsValid() || Logistics.LogisticsModule.Reserved(nView.GetZDO()))
-		{
-			return false;
-		}
-		if (!nView.IsOwner())
-		{
-			nView.ClaimOwnership();
-		}
-		Refresh(container);
-		return true;
-	}
-
-	internal static void Refresh(Container container)
-	{
-		if (container == null)
-		{
-			return;
-		}
-		if (_loadMethod == null)
-		{
-			_loadMethod = AccessTools.Method(typeof(Container), "Load");
-		}
-		if (_loadMethod == null)
-		{
-			return;
-		}
-		try
-		{
-			_loadMethod.Invoke(container, null);
-		}
-		catch
-		{
-		}
-	}
-
-	internal static void Save(Container container)
-	{
-		if (_saveMethod == null)
-		{
-			_saveMethod = AccessTools.Method(typeof(Container), "Save");
-		}
-		if (_saveMethod != null)
-		{
-			_saveMethod.Invoke(container, null);
-		}
-	}
-
-	internal static void Invalidate()
-	{
-		_lastScanTime = -999f;
-	}
+	internal static void Save(Container box) => box.Save();
 }
 
-[HarmonyPatch(typeof(Container), "Awake")]
+[HarmonyPatch]
 internal static class Patch_Container_Awake_Register
 {
-	private static void Postfix(Container __instance)
+	[HarmonyPostfix, HarmonyPatch(typeof(Container), "Awake")]
+	private static void Register(Container __instance)
 	{
-		if (__instance != null)
-		{
-			ContainerScanner.All.Add(__instance);
-		}
+		if (__instance) ContainerScanner.Register(__instance);
+	}
+
+	[HarmonyPrefix, HarmonyPatch(typeof(Container), "OnDestroyed")]
+	private static void Remove(Container __instance)
+	{
+		if (__instance) ContainerScanner.Remove(__instance);
 	}
 }

@@ -94,8 +94,9 @@ internal static class AllyCartTransport
 		return result.Count > 0;
 	}
 
-	public static void Stage(Player player, EffectiveCartPolicy policy, CartTransitionKind transition)
+	public static void Begin(Player player, EffectiveCartPolicy policy, CartTransitionKind transition, Vagon primary)
 	{
+		foreach (var entry in Staged) VehicleAuthority.Release(entry.CartId);
 		Staged.Clear();
 		if (!policy.IsTransitionEnabled(transition, CartsModule.BasementsInstalled))
 		{
@@ -112,6 +113,9 @@ internal static class AllyCartTransport
 		foreach (var item3 in foundBuffer)
 		{
 			Vagon item = item3.Item1;
+			// The rider can dismount during TeleportTo. A cart already captured
+			// at departure must never receive a second ticket as an ally cart.
+			if (item == primary) continue;
 			Character item2 = item3.Item2;
 			ConfigurableJoint attachJoin = item.m_attachJoin;
 			ZDO zDO = item.m_nview?.GetZDO();
@@ -125,15 +129,6 @@ internal static class AllyCartTransport
 				Transform transform = item2.transform;
 				Staged.Add(new Entry(zDO.m_uid, new MountCartCapture(item2.GetZDOID(), transform.position, Quaternion.Inverse(transform.rotation) * (item.transform.position - transform.position), Quaternion.Inverse(transform.rotation) * item.transform.rotation, new MountCartJointSettings(attachJoin), item.m_attachOffset, item.m_detachDistance, CartTransport.SavedHitchFlag(item)), transition));
 			}
-		}
-	}
-
-	public static void DiscardStagedUnless(bool teleportStarted)
-	{
-		if (!teleportStarted)
-		{
-			Staged.Clear();
-			return;
 		}
 		foreach (var entry in Staged)
 			VehicleAuthority.Request(entry.CartId, VehicleKind.AllyCart, entry.Transition, entry.Capture.PullerId);

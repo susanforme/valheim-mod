@@ -66,6 +66,7 @@ internal static class Session
 	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "Disconnect", typeof(ZNetPeer))]
 	private static void Disconnect(ZNetPeer peer)
 	{
+		PeerSession.Disconnect(peer.m_rpc);
 		Early.Remove(peer.m_rpc);
 		SteamLimits.Remove(peer);
 		PublicPositions.Remove(peer);
@@ -76,10 +77,28 @@ internal static class Session
 	{
 		nextCheck = 0;
 		Early.Clear();
+		PeerSession.Reset();
+		ResourceTurn.Reset();
+		ChestHandoff.Reset();
+		ContainerScanner.Reset();
+		WorldAccess.Clear();
 		SteamLimits.Reset();
 		PublicPositions.Reset();
 		WorldUpdates.Reset();
 		Production.ResetSession();
+		Durability.Reset();
+		SkillGain.Reset();
+		if (!Settings.Dedicated)
+		{
+			PortalMap.ResetSession();
+			Movement.Reset();
+			GuardianPower.Reset();
+			UpgradeSafety.Reset();
+			AutoEat.Reset();
+			BetterArchery.NockedArrow.Clear();
+			TreeFell.Reset();
+			VeinMine.Reset();
+		}
 	}
 
 	internal static void Tick()

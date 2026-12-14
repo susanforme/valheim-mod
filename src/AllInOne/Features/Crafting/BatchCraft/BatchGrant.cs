@@ -1,7 +1,6 @@
 // The original recipe panel can grant a material when an administrator is crafting without cost.
 // Bind requests to the actual connection, never to a claimed player ID or an arbitrary item name.
 using System;
-using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using UnityEngine;
 
@@ -15,13 +14,12 @@ internal static class BatchGrant
 		internal float LastTime = -1f;
 	}
 
-	private static readonly ConditionalWeakTable<ZRpc, Connection> Connections = new();
+	private static readonly PeerChannel<Connection> Connections = new(NetworkProtocol.BatchGrantRequest, OnRequest, NetworkProtocol.BatchGrantReply, OnReply);
 	private static ConfigEntry<bool> allowed;
 	private static ZNet network;
 	private static int serial;
 	private static int awaiting;
 	private static long playerId;
-	private static float nextPoll;
 	private static float deadline;
 
 	internal static void Bind()
@@ -36,19 +34,9 @@ internal static class BatchGrant
 		{
 			network = ZNet.instance;
 			awaiting = 0;
-			nextPoll = 0;
+			Connections.Clear();
 		}
-		if (!network || Time.unscaledTime < nextPoll) return;
-		nextPoll = Time.unscaledTime + 0.5f;
-		foreach (var peer in network.GetPeers())
-		{
-			if (peer.m_rpc == null || !peer.IsReady() || Connections.TryGetValue(peer.m_rpc, out _)) continue;
-			Connections.Add(peer.m_rpc, new Connection());
-			if (network.IsServer())
-				peer.m_rpc.Register<ZPackage>(NetworkProtocol.BatchGrantRequest, OnRequest);
-			else if (peer.m_server)
-				peer.m_rpc.Register<ZPackage>(NetworkProtocol.BatchGrantReply, OnReply);
-		}
+		if (network) Connections.Activate();
 	}
 
 	private static bool CanRequest(Player player) =>

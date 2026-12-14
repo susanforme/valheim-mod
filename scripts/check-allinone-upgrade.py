@@ -1,4 +1,4 @@
-"""Check the AIO 47 source profile and optionally a built manual install ZIP."""
+"""Check standalone MOD imports, pack defaults and optionally a manual install ZIP."""
 
 import argparse
 import json
@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AIO = ROOT / "src" / "AllInOne"
+PACK_DEFAULTS = "Anonymous.AllInOne.defaults.cfg"
+USER_CONFIG = "Anonymous.AllInOne.cfg"
 LEGACY = {
     "Smoothbrain-Network": "org.bepinex.plugins.network",
     "BarryWhite-ValPerfPatcher": "valheimmods.ValPerfPatcher",
@@ -48,6 +50,13 @@ def check_profile():
     require(len(mods) == len(profile["mods"]), "Duplicate mod")
     require(not mods.keys() & (LEGACY.keys() | LEGACY_MANUAL.keys()), "Legacy plugin still in profile")
     require(not set(profile["configOwners"].values()) - mods.keys(), "Orphaned config owner")
+    require(USER_CONFIG not in profile["configs"], "Installer must not seed user config before legacy import")
+    require(profile["configOwners"].get(PACK_DEFAULTS) == "Anonymous-AllInOne", "Missing AllInOne defaults owner")
+    require(profile["configs"].get(PACK_DEFAULTS), "Missing AllInOne defaults")
+    for section, entries in profile["configs"][PACK_DEFAULTS].items():
+        require(re.fullmatch(r"[A-Z]\w*(?:\.[A-Z]\w*)*", section), f"Invalid AllInOne section: {section}")
+        for key in entries:
+            require(re.fullmatch(r"[A-Z]\w*", key), f"Invalid AllInOne key: {section}.{key}")
     plugin = (AIO / "AllInOnePlugin.cs").read_text()
     legacy = (AIO / "Core" / "LegacyModuleConfig.cs").read_text()
     for name, guid in (LEGACY | LEGACY_MANUAL).items():
@@ -60,6 +69,10 @@ def check_profile():
         require(version == manifest["version_number"], f"Version mismatch for {name}")
         source = (ROOT / "src" / name / (name + "Plugin.cs")).read_text()
         require(f'"{version}"' in source, f"Plugin version mismatch for {name}")
+    version = mods["Anonymous-AllInOne"]["version"]
+    require(f'ReleaseVersion = "{version.split(".")[0]}"' in plugin, "Major plugin version mismatch")
+    for project in [AIO / "AllInOne.csproj", AIO / "Features/CommunityPatch/Preloader/AllInOne.Preloader.csproj"]:
+        require(f"<Version>{version}</Version>" in project.read_text(), f"Build version mismatch in {project.name}")
     rules = read(AIO / "Features" / "World" / "WorldSpawns.json")
     require(set(rules) >= {f"WorldSpawner.{n}" for n in range(40001, 40005)}, "Missing preset spawner")
     for key, rule in rules.items():
@@ -84,6 +97,8 @@ def check_archive(file, expected):
         patcher = "BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll"
         require(archive.read(patcher) == (AIO / "bin/Release/net48/AllInOne.Preloader.dll").read_bytes(),
                 "Stale preloader")
+        require(f"BepInEx/config/{USER_CONFIG}" not in names, "Archive contains active user config")
+        require(f"BepInEx/config/{PACK_DEFAULTS}" in names, "Archive is missing pack defaults")
         require(not any(Path(n).name.lower() in ("valperfpatcher.preloader.dll", "valperfpatcher.dll",
                                                 "valheimcommunitypatch.dll", "network.dll") for n in names), "Standalone patch still installed")
         for config in (LEGACY | LEGACY_MANUAL).values():

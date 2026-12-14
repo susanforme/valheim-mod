@@ -28,7 +28,7 @@ internal sealed partial class PinModule
 	private static void OnContainerSettingChanged(object sender, BepInEx.Configuration.SettingChangedEventArgs args)
 	{
 		string section = args.ChangedSetting.Definition.Section;
-		if (section == "4. Craft from Containers" || section.StartsWith("Containers - ", System.StringComparison.Ordinal))
+		if (section == "Resources" || ConfigSchema.InGroup(section, ConfigSchema.Containers))
 			Invalidate(sender, args);
 	}
 

@@ -28,7 +28,7 @@ internal static class Production
 
 	private static readonly Dictionary<Container, float> OpenSince = new Dictionary<Container, float>();
 
-	private static readonly Dictionary<string, ZDOID> LastChest = new Dictionary<string, ZDOID>();
+	private static readonly Dictionary<(ZDOID Station, string Item), ZDOID> LastChest = new();
 
 	internal static bool IsServerPatch(Type type) => type.Namespace == "LazyVikings.Patches" ||
 		type == typeof(Patch_CookingStation_Awake_Speed) ||
@@ -44,6 +44,30 @@ internal static class Production
 	{
 		OpenSince.Clear();
 		LastChest.Clear();
+		// StopAll can run before scene destruction. Restore still-live instances so
+		// another world never records a multiplied rate as its original value.
+		foreach (var pair in Smelters)
+		{
+			if (!pair.Key) continue;
+			pair.Key.m_secPerProduct = pair.Value.Sec;
+			pair.Key.m_maxOre = pair.Value.MaxOre;
+			pair.Key.m_maxFuel = pair.Value.MaxFuel;
+		}
+		foreach (var pair in Fermenters)
+			if (pair.Key) pair.Key.m_fermentationDuration = pair.Value;
+		foreach (var pair in Hives)
+		{
+			if (!pair.Key) continue;
+			pair.Key.m_secPerUnit = pair.Value.Key;
+			pair.Key.m_maxHoney = pair.Value.Value;
+		}
+		Smelters.Clear();
+		Fermenters.Clear();
+		Hives.Clear();
+		_lastPrune = 0;
+		CookingSpeed.Reset();
+		SapSpeed.Reset();
+		Patch_Fermenter_SlowUpdate_Production.Reset();
 	}
 
 	internal static float Speed
@@ -138,7 +162,7 @@ internal static class Production
 			{
 				return 10f;
 			}
-			return Mathf.Max(1f, AllInOnePlugin.ProductionChestRange.Value);
+			return ResourceRules.ProductionRange(AllInOnePlugin.ProductionChestRange.Value);
 		}
 	}
 
@@ -237,28 +261,8 @@ internal static class Production
 		}
 	}
 
-	private static List<Container> Chests(Component station, string itemName, bool withOpen = false)
-	{
-		var pos = station.transform.position;
-		var chests = ProductionContainers.Nearby(station.gameObject, Range, checkWard: true, includeOpen: withOpen);
-		chests.Sort(delegate(Container a, Container b)
-		{
-			bool flag = itemName != null && a.GetInventory().HaveItem(itemName);
-			bool flag2 = itemName != null && b.GetInventory().HaveItem(itemName);
-			if (flag != flag2)
-			{
-				if (!flag)
-				{
-					return 1;
-				}
-				return -1;
-			}
-			float sqrMagnitude = (a.transform.position - pos).sqrMagnitude;
-			float sqrMagnitude2 = (b.transform.position - pos).sqrMagnitude;
-			return sqrMagnitude.CompareTo(sqrMagnitude2);
-		});
-		return chests;
-	}
+	internal static ProductionContainers Inputs(Component station) =>
+		ProductionContainers.Nearby(station.gameObject, Range, checkWard: true);
 
 	private static bool WaitForOpen(Container c)
 	{
@@ -285,7 +289,7 @@ internal static class Production
 		return Deposit(prefab, amount, station, out waiting, unit);
 	}
 
-	internal static int Deposit(GameObject prefab, int amount, Component station, out bool waiting, int unit = 1)
+	internal static int Deposit(GameObject prefab, int amount, Component station, out bool waiting, int unit = 1, bool cheated = false)
 	{
 		waiting = false;
 		if (!AutoDeposit || prefab == null || amount <= 0 || unit <= 0)
@@ -300,17 +304,25 @@ internal static class Production
 		ItemDrop.ItemData itemData = component.m_itemData.Clone();
 		itemData.m_worldLevel = (byte)Game.m_worldLevel;
 		itemData.m_dropPrefab = prefab;
+		itemData.m_cheated |= cheated;
 		int limit = Mathf.Max(1, itemData.m_shared.m_maxStackSize);
 		int num2 = amount;
-		string key = LastKey(station.transform.position, component.m_itemData.m_shared.m_name);
-		List<Container> list = Chests(station, component.m_itemData.m_shared.m_name, withOpen: true);
-		PutLastFirst(list, key);
+		var view = station.GetComponent<ZNetView>();
+		if (!view || !view.IsValid() || !view.IsOwner()) return 0;
+		var key = (view.GetZDO().m_uid, itemData.m_shared.m_name);
+		var sources = ProductionContainers.Nearby(station.gameObject, Range, checkWard: true, includeOpen: true);
+		var list = sources.Boxes;
+		// Preserve the last receiver first, then matching chests in distance order.
+		int priority = PutLastFirst(list, key) ? 0 : 1;
+		for (int pass = priority; pass <= 2; pass++)
 		for (int i = 0; i < list.Count; i++)
 		{
 			if (num2 <= 0)
 			{
 				break;
 			}
+			if (priority == 0 && (i == 0) != (pass == 0)) continue;
+			if (pass != 0 && list[i].GetInventory().HaveItem(itemData.m_shared.m_name) != (pass == 1)) continue;
 			if (!list[i].GetInventory().CanAddItem(itemData, 1))
 			{
 				continue;
@@ -318,16 +330,16 @@ internal static class Production
 			if (WaitForOpen(list[i]))
 			{
 				waiting = true;
-				break;
+				return amount - num2;
 			}
 			var chest = list[i];
-			if (!MultiUser.DrawerRules.Accepts(chest, itemData) || !ProductionContainers.Acquire(chest)) continue;
+			if (!MultiUser.DrawerRules.Accepts(chest, itemData)) continue;
 			int before = num2;
 			while (num2 > 0)
 			{
 				int capacity = MultiUser.ChestOrder.Capacity(chest.GetInventory(), itemData, MultiUser.ChestOrder.Any);
 				int chunk = FeaturePolicy.DepositChunk(num2, Math.Min(limit, capacity), unit);
-				if (chunk <= 0 || !ProductionContainers.TryStore(chest, itemData, chunk)) break;
+				if (chunk <= 0 || !sources.TryStore(chest, itemData, chunk)) break;
 				num2 -= chunk;
 			}
 			if (num2 < before) Remember(key, chest);
@@ -335,77 +347,27 @@ internal static class Production
 		return amount - num2;
 	}
 
-	private static string LastKey(Vector3 pos, string itemName)
+	private static bool PutLastFirst(List<Container> chests, (ZDOID Station, string Item) key)
 	{
-		return Mathf.RoundToInt(pos.x * 2f) + "," + Mathf.RoundToInt(pos.y * 2f) + "," + Mathf.RoundToInt(pos.z * 2f) + ":" + itemName;
-	}
-
-	private static void PutLastFirst(List<Container> chests, string key)
-	{
-		if (!LastChest.TryGetValue(key, out var value))
-		{
-			return;
-		}
+		if (!LastChest.TryGetValue(key, out var id)) return false;
 		for (int i = 0; i < chests.Count; i++)
 		{
-			ZNetView nView = ContainerScanner.GetNView(chests[i]);
-			if (!(nView == null) && nView.IsValid() && !(nView.GetZDO().m_uid != value))
+			var chest = chests[i];
+			if (chest.m_nview.GetZDO().m_uid != id) continue;
+			if (i > 0)
 			{
-				if (i > 0)
-				{
-					Container item = chests[i];
-					chests.RemoveAt(i);
-					chests.Insert(0, item);
-				}
-				return;
+				chests.RemoveAt(i);
+				chests.Insert(0, chest);
 			}
-		}
-	}
-
-	private static void Remember(string key, Container chest)
-	{
-		ZNetView nView = ContainerScanner.GetNView(chest);
-		if (!(nView == null) && nView.IsValid())
-		{
-			if (LastChest.Count > 512)
-			{
-				LastChest.Clear();
-			}
-			LastChest[key] = nView.GetZDO().m_uid;
-		}
-	}
-
-	internal static int CountNearby(string itemName, Component station)
-	{
-		int num = 0;
-		List<Container> list = Chests(station, itemName);
-		for (int i = 0; i < list.Count; i++)
-		{
-			num += list[i].GetInventory().CountItems(itemName);
-		}
-		return num;
-	}
-
-	internal static bool TakeOne(string itemName, Component station)
-	{
-		if (string.IsNullOrEmpty(itemName))
-		{
-			return false;
-		}
-		List<Container> list = Chests(station, itemName);
-		for (int i = 0; i < list.Count; i++)
-		{
-			if (list[i].GetInventory().HaveItem(itemName) && ProductionContainers.Acquire(list[i]))
-			{
-				Inventory inventory = list[i].GetInventory();
-				ItemDrop.ItemData item = inventory.GetItem(itemName);
-				if (item != null && inventory.RemoveItem(item, 1))
-				{
-					ContainerScanner.Save(list[i]);
-					return true;
-				}
-			}
+			return true;
 		}
 		return false;
+	}
+
+	private static void Remember((ZDOID Station, string Item) key, Container chest)
+	{
+		if (!chest || !chest.m_nview || !chest.m_nview.IsValid()) return;
+		if (LastChest.Count > 512) LastChest.Clear();
+		LastChest[key] = chest.m_nview.GetZDO().m_uid;
 	}
 }

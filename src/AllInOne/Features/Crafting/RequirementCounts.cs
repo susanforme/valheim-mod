@@ -11,6 +11,7 @@ internal static class Patch_InventoryGui_SetupRequirement_Count
 {
 	private static void Postfix(Transform elementRoot, Piece.Requirement req, Player player, int quality, int craftMultiplier, bool __result)
 	{
+		if (CraftFromContainers.Enabled && CraftFromContainers.AllowByKey()) return;
 		if (!__result || AllInOnePlugin.ShowHaveCount == null || !AllInOnePlugin.ShowHaveCount.Value || req == null || req.m_resItem == null || player == null || elementRoot == null)
 		{
 			return;
@@ -23,11 +24,16 @@ internal static class Patch_InventoryGui_SetupRequirement_Count
 			if (num > 0)
 			{
 				int n = player.GetInventory().CountItems(req.m_resItem.m_itemData.m_shared.m_name);
-				tMP_Text.text = num + "/" + Short(n);
-				tMP_Text.textWrappingMode = TextWrappingModes.NoWrap;
-				tMP_Text.overflowMode = TextOverflowModes.Overflow;
+				Show(tMP_Text, num, n);
 			}
 		}
+	}
+
+	internal static void Show(TMP_Text label, int required, int available)
+	{
+		label.text = required + "/" + Short(available);
+		label.textWrappingMode = TextWrappingModes.NoWrap;
+		label.overflowMode = TextOverflowModes.Overflow;
 	}
 
 	private static string Short(int n)

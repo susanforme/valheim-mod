@@ -34,9 +34,26 @@ internal static class SneakSpeedBonus
 		return Mathf.Max(0.25f, 1f + Mathf.Max(0f, b) * num);
 	}
 
+	// Movement supplies the base rate. An active skill multiplies that rate once,
+	// independent of which update ran first in the current frame.
+	internal static float BaseSpeed(Player player) =>
+		s_applied && player == s_player && Mathf.Approximately(player.m_crouchSpeed, s_appliedCrouchSpeed)
+			? s_baselineCrouchSpeed : player.m_crouchSpeed;
+
+	internal static void SetBaseSpeed(Player player, float speed)
+	{
+		if (s_applied && player == s_player)
+		{
+			s_baselineCrouchSpeed = speed;
+			s_appliedCrouchSpeed = speed * s_cachedMultiplier;
+			speed = s_appliedCrouchSpeed;
+		}
+		player.m_crouchSpeed = speed;
+	}
+
 	internal static void OnPlayerStatsUpdate(Player player)
 	{
-		if (player == null || player != Player.m_localPlayer)
+		if (!AllInOne.Settings.Ready || player == null || player != Player.m_localPlayer)
 		{
 			return;
 		}
@@ -91,7 +108,7 @@ internal static class SneakSpeedBonus
 
 	private static void Restore()
 	{
-		if (s_applied && s_player != null)
+		if (s_applied && s_player != null && Mathf.Approximately(s_player.m_crouchSpeed, s_appliedCrouchSpeed))
 		{
 			s_player.m_crouchSpeed = s_baselineCrouchSpeed;
 		}

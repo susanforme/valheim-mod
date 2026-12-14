@@ -27,10 +27,9 @@ internal static class HumanoidCartTeleportablePatch
 	}
 }
 
-[HarmonyPatch(typeof(Player), "TeleportTo")]
-internal static class PlayerCartTeleportPatch
+internal static class CartDeparture
 {
-	private readonly struct TeleportCartState(bool shouldTransport, Vagon cart, CartTransitionKind transition, bool wasAttached, CartAttachedPose? attachedPose, MountCartCapture mount = null)
+	internal readonly struct TeleportCartState(bool shouldTransport, Vagon cart, CartTransitionKind transition, bool wasAttached, CartAttachedPose? attachedPose, MountCartCapture mount = null)
 	{
 		public bool ShouldTransport { get; } = shouldTransport;
 
@@ -45,111 +44,74 @@ internal static class PlayerCartTeleportPatch
 		public MountCartCapture Mount { get; } = mount;
 	}
 
-	private static bool Prefix(Player __instance, Vector3 pos, Quaternion rot, bool distantTeleport, out TeleportCartState __state)
+	internal static bool Prepare(Player player, Vector3 pos, Quaternion rot, out TeleportCartState state)
 	{
-		__state = default(TeleportCartState);
-		if (__instance != Player.m_localPlayer)
-		{
-			return true;
-		}
-		if (CartsModule.IsEnabled)
-		{
-			CartTransport.PrepareDirectPortalCart(__instance, CartsModule.Policy);
-		}
-		if (!CartsModule.IsEnabled)
-		{
-			return true;
-		}
-		CartTransitionKind cartTransitionKind = CartTransport.ClassifyCurrentTransition(__instance);
+		state = default;
+		if (!CartsModule.IsEnabled) return true;
+		CartTransport.PrepareDirectPortalCart(player, CartsModule.Policy);
+		CartTransitionKind cartTransitionKind = CartTransport.ClassifyCurrentTransition(player);
 		if (!CartsModule.Policy.IsTransitionEnabled(cartTransitionKind, CartsModule.BasementsInstalled))
 		{
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(__instance, cartTransitionKind, "skipped-policy", null, true));
+			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, cartTransitionKind, "skipped-policy", null, true));
 			return true;
 		}
 		bool flag = false;
 		Vagon cart2;
-		if (!CartTransport.TryGetTransportCart(__instance, CartsModule.Policy, out Vagon cart, out bool isAttached))
+		if (!CartTransport.TryGetTransportCart(player, CartsModule.Policy, out Vagon cart, out bool isAttached))
 		{
-			if (!CartTransport.TryGetMountCart(__instance, CartsModule.Policy, out cart))
+			if (!CartTransport.TryGetMountCart(player, CartsModule.Policy, out cart))
 			{
 				return true;
 			}
 			flag = true;
 		}
-		else if (!isAttached && CartTransport.TryGetMountCart(__instance, CartsModule.Policy, out cart2) && cart2 == cart)
+		else if (!isAttached && CartTransport.TryGetMountCart(player, CartsModule.Policy, out cart2) && cart2 == cart)
 		{
 			flag = true;
 		}
-		MountCartCapture mountCartCapture = (flag ? CartTransport.CaptureMountCart(__instance, cart) : null);
+		MountCartCapture mountCartCapture = (flag ? CartTransport.CaptureMountCart(player, cart) : null);
 		if (flag && mountCartCapture == null)
 		{
 			return true;
 		}
 		if (cartTransitionKind == CartTransitionKind.Portal && CartTransport.IsWorldTeleportBlocked())
 		{
-			__instance.Message(MessageHud.MessageType.Center, Loc.T("CartShortcutInput.The_world_settings_do_not_allow_teleporting"));
+			player.Message(MessageHud.MessageType.Center, Loc.T("CartShortcutInput.The_world_settings_do_not_allow_teleporting"));
 			return false;
 		}
 		if (!CartTransport.HasVerticalClearance(cart, pos, rot, CartsModule.Policy, out var availableHeight, out var cartHeight, cartTransitionKind, !isAttached && !flag))
 		{
-			CartsModule.Log.LogWarning(string.Format("{0} availableHeight={1:0.#} cartHeight={2:0.#}", CartTransportDiagnostics.Event(__instance, cartTransitionKind, "blocked-clearance", cart, true), availableHeight, cartHeight));
+			CartsModule.Log.LogWarning(string.Format("{0} availableHeight={1:0.#} cartHeight={2:0.#}", CartTransportDiagnostics.Event(player, cartTransitionKind, "blocked-clearance", cart, true), availableHeight, cartHeight));
 			if (MessageHud.instance != null && Localization.instance != null)
 			{
 				MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, Localization.instance.Localize(Loc.T("Patches.The_destination_ceiling_is_too_low_for")));
 			}
 			return true;
 		}
-		__state = new TeleportCartState(shouldTransport: true, cart, cartTransitionKind, isAttached, isAttached ? new CartAttachedPose?(CartTransport.CaptureAttachedPose(__instance, cart)) : ((CartAttachedPose?)null), mountCartCapture);
+		state = new TeleportCartState(shouldTransport: true, cart, cartTransitionKind, isAttached, isAttached ? new CartAttachedPose?(CartTransport.CaptureAttachedPose(player, cart)) : ((CartAttachedPose?)null), mountCartCapture);
 		return true;
 	}
 
-	private static void Postfix(Player __instance, Vector3 pos, Quaternion rot, bool distantTeleport, TeleportCartState __state, bool __result)
+	internal static void Accept(Player player, Vector3 pos, Quaternion rot, TeleportCartState state)
 	{
-		if (__instance != Player.m_localPlayer)
+		if (!CartsModule.IsEnabled)
 		{
+			AllyCartTransport.Cancel();
 			return;
 		}
+		// TeleportTo starts the transition. The player and hitch are still at the
+		// source until UpdateTeleport, so rejected trips need no ally-cart scan.
+		AllyCartTransport.Begin(player, CartsModule.Policy, CartTransport.ClassifyCurrentTransition(player), state.Cart);
+		if (state.ShouldTransport && state.Cart != null)
+			CartTransport.BeginPendingTransport(state.Cart, state.WasAttached, state.Transition,
+				pos, rot, state.AttachedPose, CartsModule.Policy, state.Mount);
+	}
+
+	internal static void Clear()
+	{
 		CartTransport.EndDirectPortalCart();
-		Vagon cart = __state.Cart;
-		if (!__state.ShouldTransport || !__result || cart == null)
-		{
-			CartTransport.ClearExplicitTargetCart();
-			CartTransport.ClearDungeonTransition();
-			return;
-		}
-		// Even local dungeon journeys use the deferred path. A network reply can
-		// arrive after the player has finished teleporting.
-		CartTransport.BeginPendingTransport(cart, __state.WasAttached, __state.Transition,
-			pos, rot, __state.AttachedPose, CartsModule.Policy, __state.Mount);
 		CartTransport.ClearExplicitTargetCart();
 		CartTransport.ClearDungeonTransition();
-	}
-}
-
-[HarmonyPatch(typeof(Player), "TeleportTo")]
-internal static class PlayerAllyCartTeleportPatch
-{
-	private static void Prefix(Player __instance)
-	{
-		if (!(__instance != Player.m_localPlayer))
-		{
-			if (!CartsModule.IsEnabled)
-			{
-				AllyCartTransport.Cancel();
-			}
-			else
-			{
-				AllyCartTransport.Stage(__instance, CartsModule.Policy, CartTransport.ClassifyCurrentTransition(__instance));
-			}
-		}
-	}
-
-	private static void Postfix(Player __instance, bool __result)
-	{
-		if (__instance == Player.m_localPlayer)
-		{
-			AllyCartTransport.DiscardStagedUnless(__result);
-		}
 	}
 }
 
@@ -218,17 +180,18 @@ internal static class PlayerCartDeathPatch
 [HarmonyPatch(typeof(Teleport), "Interact")]
 internal static class TeleportCartTransitionPatch
 {
-	private static void Prefix(Teleport __instance)
+	private static void Prefix(Teleport __instance, Humanoid character, bool hold, bool __runOriginal, out bool __state)
 	{
-		if (CartsModule.IsEnabled && !(__instance.m_targetPoint == null))
+		__state = __runOriginal && !hold && character == Player.m_localPlayer && CartsModule.IsEnabled && __instance.m_targetPoint != null;
+		if (__state)
 		{
 			CartTransport.EnterDungeonTransition();
 		}
 	}
 
-	private static void Postfix()
+	private static void Finalizer(bool __state)
 	{
-		CartTransport.ExitDungeonTransition();
+		if (__state) CartTransport.ClearDungeonTransition();
 	}
 }
 
@@ -244,8 +207,10 @@ internal static class TeleportHoverPatch
 [HarmonyPatch(typeof(TeleportWorld), "Teleport")]
 internal static class TeleportWorldCartTransitionPatch
 {
-	private static void Prefix(TeleportWorld __instance)
+	private static void Prefix(TeleportWorld __instance, Player player, bool __runOriginal, out bool __state)
 	{
+		__state = __runOriginal && player == Player.m_localPlayer;
+		if (!__state) return;
 		VehicleAuthority.SetSource(__instance);
 		if (CartsModule.IsEnabled)
 		{
@@ -253,8 +218,9 @@ internal static class TeleportWorldCartTransitionPatch
 		}
 	}
 
-	private static void Postfix()
+	private static void Finalizer(bool __state)
 	{
+		if (!__state) return;
 		CartTransport.ExitPortalTransition();
 		VehicleAuthority.SetSource(null);
 	}

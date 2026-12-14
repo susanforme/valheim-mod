@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using AllInOne.PortalList;
 using QuickStackStore;
 using UnityEngine;
 
@@ -19,12 +18,20 @@ internal static class ChestAuthority
 		internal float ProbeAt;
 	}
 
-	private static readonly Dictionary<ZRpc, int> Connections = new();
+	private static readonly PeerChannel<int> Connections = new(NetworkProtocol.ChestTransfer, Receive);
 	private static readonly Dictionary<string, Route> Pending = new();
 	private static readonly Dictionary<string, ZDOID> Undelivered = new();
 	private static readonly List<string> Work = new();
-	private static float nextPoll;
 	private static int serial, lastPermit;
+
+	// A permit sent to an owner may already be changing cargo even before its
+	// receipt is replicated. A vehicle must not move or change owner in that gap.
+	internal static bool InFlight(ZDOID id)
+	{
+		foreach (var entry in Pending)
+			if (entry.Value.Chest == id) return true;
+		return false;
+	}
 
 	internal static void Clear()
 	{
@@ -32,25 +39,13 @@ internal static class ChestAuthority
 		Pending.Clear();
 		Undelivered.Clear();
 		Work.Clear();
-		nextPoll = lastPermit = serial = 0;
+		lastPermit = serial = 0;
 	}
 
 	internal static void Tick()
 	{
 		var net = ZNet.instance;
-		if (Time.unscaledTime >= nextPoll)
-		{
-			nextPoll = Time.unscaledTime + .25f;
-			foreach (var peer in net.GetPeers())
-			{
-				var rpc = peer.m_rpc;
-				if (rpc == null || !peer.IsReady() || !net.IsServer() && !peer.m_server || Connections.ContainsKey(rpc)) continue;
-				Connections.Add(rpc, 0);
-				rpc.Register<ZPackage>(NetworkProtocol.ChestTransfer, Receive);
-			}
-			foreach (var rpc in new List<ZRpc>(Connections.Keys))
-				if (!rpc.IsConnected()) Connections.Remove(rpc);
-		}
+		Connections.Activate();
 		if (!net.IsServer() || Pending.Count == 0) return;
 		Work.Clear();
 		Work.AddRange(Pending.Keys);
@@ -166,7 +161,7 @@ internal static class ChestAuthority
 			var peer = rpc != null ? net.GetPeer(rpc) : null;
 			if (rpc != null && (peer == null || !peer.IsReady())) return;
 			long sender = rpc == null ? ZNet.GetUID() : peer.m_uid;
-			if (!PortalPermissions.PlayerFor(sender, out var user, out var point, out _) ||
+			if (!WorldAccess.PlayerFor(sender, out var user, out var point, out _) ||
 				!token.StartsWith(user.ToString("X16"), StringComparison.Ordinal)) return;
 			if (message == Message.Acknowledge)
 			{
@@ -196,8 +191,7 @@ internal static class ChestAuthority
 			}
 			int expected = packet.ReadInt();
 			var order = ReadOrder(packet);
-			if ((!ChestModule.Enabled && !order.Warehouse) || zdo == null || !zdo.IsValid() || zdo.OwnerRevision != expected ||
-				Logistics.LogisticsModule.Reserved(zdo) ||
+			if ((!ChestModule.Enabled && !order.Warehouse) || ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected ||
 				!Allowed(zdo, order, user, point))
 			{
 				Reply(rpc, id, token, false);
@@ -214,6 +208,7 @@ internal static class ChestAuthority
 				Reply(rpc, id, token, false);
 				return;
 			}
+			ResourceTurn.Manual(zdo);
 			var approval = Packet(Message.Apply, id, token);
 			approval.Write(++serial);
 			approval.Write(expected);
@@ -240,14 +235,13 @@ internal static class ChestAuthority
 		var prefab = ZNetScene.instance.GetPrefab(zdo.GetPrefab());
 		var box = prefab ? prefab.GetComponentInChildren<Container>(true) : null;
 		if (!box || zdo.GetBool(SaveKeys.ChestIgnore) || prefab.GetComponent<Player>() ||
-			box.m_privacy != Container.PrivacySetting.Public &&
-				(box.m_privacy != Container.PrivacySetting.Private || zdo.GetLong(ZDOVars.s_creator) != player)) return false;
+			!ContainerAccess.Allows(box, zdo, player)) return false;
 		if (order.Warehouse)
 		{
 			var target = Logistics.LogisticsWorld.FindBox(zdo);
 			return Logistics.LogisticsModule.Enabled && target != null && target.AllowsTransfer && target.CanAccess(player) &&
 				order.ValidWarehouse() &&
-				Logistics.LogisticsModule.Within(point, target.Position, Logistics.LogisticsModule.Range);
+				WorldAccess.Within(point, target.Position, Logistics.LogisticsModule.Range);
 		}
 		float range = 6f + Mathf.Max(0, box.m_hoverOffset);
 		if (order.Nearby)
@@ -268,17 +262,16 @@ internal static class ChestAuthority
 		}
 		var position = zdo.GetPosition() + zdo.GetRotation() * (box.transform.position - prefab.transform.position);
 		return range > 0 && Vector3.Distance(point, position) <= range &&
-			(!box.m_checkGuardStone || PortalPermissions.CanChange(position, player));
+			(!box.m_checkGuardStone || WorldAccess.CanChange(position, player));
 	}
 
 	private static bool Commit(ZDO zdo, string token, long player, ChestOrder order)
 	{
-		if ((!ChestModule.Enabled && !order.Warehouse) || !zdo.IsValid() || !zdo.IsOwner() ||
-			Logistics.LogisticsModule.Reserved(zdo)) return false;
+		if ((!ChestModule.Enabled && !order.Warehouse) || ChestRequests.Blocked(zdo) || !zdo.IsOwner()) return false;
 		if (order.Warehouse) return CommitWarehouse(zdo, token, player, order);
 		var instance = ZNetScene.instance.FindInstance(zdo.m_uid);
 		var box = instance ? instance.GetComponentInChildren<Container>() : null;
-		if (!ChestModule.Shareable(box) || box.m_nview.GetZDO() != zdo || box.m_loading || !box.CheckAccess(player) ||
+		if (!ChestModule.Shareable(box) || box.m_nview.GetZDO() != zdo || box.m_loading || !ContainerAccess.AllowsLive(box, player) ||
 			box.m_checkGuardStone && !WardAccess.Allows(box.transform.position, player)) return false;
 		string receipts = zdo.GetString(SaveKeys.ChestReceipts);
 		if (receipts.Contains(token)) return true;
@@ -290,6 +283,7 @@ internal static class ChestAuthority
 			(!Logistics.GroundStorage.Allows(zdo, order.Offer) || !CanStackNearby(inventory, order.Offer))) return false;
 		var copy = ChestOrder.Copy(inventory);
 		if (!DrawerRules.Accepts(box, order.Offer) || !order.Apply(copy) || !zdo.IsOwner()) return false;
+		ResourceTurn.Manual(zdo);
 
 		// Publish the result and receipt in the same Unity turn. The server waits for
 		// the replicated receipt, so a stale owner cannot issue a withdrawal grant.
@@ -331,6 +325,7 @@ internal static class ChestAuthority
 		var packet = new ZPackage();
 		copy.Save(packet);
 		if (!zdo.IsOwner()) return false;
+		ResourceTurn.Manual(zdo);
 		zdo.Set(ZDOVars.s_items, packet.GetArray());
 		zdo.Set(SaveKeys.ChestReceipts, receipts + token);
 		Logistics.LogisticsWorld.UpdateLive(target, copy);

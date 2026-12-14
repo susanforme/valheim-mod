@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using AllInOne.Reclaim;
 using ServerSync;
 using UnityEngine;
@@ -24,9 +23,8 @@ internal static partial class ReclaimModule
 	private static float nextCheck;
 	private static Player activePlayer;
 	private sealed class Connection { internal int Serial; }
-	private static readonly ConditionalWeakTable<ZRpc, Connection> peers = new();
+	private static readonly PeerChannel<Connection> peers = new(NetworkProtocol.ReclaimAdmin, OnAuthority);
 	private static ZNet network;
-	private static float nextPeerCheck;
 	private static Action pending;
 	private static int sequence;
 	private static float expires;
@@ -152,7 +150,7 @@ internal static partial class ReclaimModule
 		var gui = InventoryGui.instance;
 		var box = gui != null ? gui.m_currentContainer : null;
 		return box != null && gui.IsContainerOpen() && box.GetInventory() == inventory && box.IsOwner() &&
-			box.CheckAccess(player.GetPlayerID()) && (!box.m_checkGuardStone || PrivateArea.CheckAccess(box.transform.position, 0, false));
+			ContainerScanner.CanAccess(box, player.GetPlayerID()) && (!box.m_checkGuardStone || PrivateArea.CheckAccess(box.transform.position, 0, false));
 	}
 
 	internal static void Tick()
@@ -164,20 +162,8 @@ internal static partial class ReclaimModule
 			RecycleUndoManager.Clear();
 			UserConfig.ResetAllTrashing();
 			network = ZNet.instance;
-			nextPeerCheck = 0;
 		}
-		if (network && Time.unscaledTime >= nextPeerCheck)
-		{
-			nextPeerCheck = Time.unscaledTime + 0.5f;
-			foreach (var peer in network.GetPeers())
-			{
-				var rpc = peer.m_rpc;
-				if (rpc == null || !peer.IsReady() || (!network.IsServer() && !peer.m_server) ||
-					peers.TryGetValue(rpc, out _)) continue;
-				peers.Add(rpc, new Connection());
-				rpc.Register<ZPackage>(NetworkProtocol.ReclaimAdmin, OnAuthority);
-			}
-		}
+		if (network) peers.Activate();
 		if (!Settings.Dedicated && pending != null && (Time.unscaledTime > expires || !InventoryGui.IsVisible())) pending = null;
 		if (!Settings.Dedicated && InRecycleTab && !TabActive && InventoryGui.instance != null)
 		{

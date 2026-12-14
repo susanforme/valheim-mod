@@ -81,7 +81,7 @@ internal class RestockModule
 		Container currentContainer = InventoryGui.instance.m_currentContainer;
 		if (AreaStackRestockHelper.CanAccess(currentContainer, player) && !AllInOne.Logistics.StoragePreferences.IsSkipped(currentContainer))
 		{
-			num = RestockFromThisContainer(list, player.GetInventory(), currentContainer.m_inventory, hashSet);
+			num = RestockFromThisContainer(list, player.GetInventory(), currentContainer, hashSet);
 		}
 		if (RestockOnlyFromCurrentContainerOverride || !ShouldAreaRestock(currentContainer))
 		{
@@ -89,23 +89,22 @@ internal class RestockModule
 			return;
 		}
 		List<Container> list2 = ContainerFinder.FindContainersInRange(player.transform.position, QSSConfig.RestockConfig.RestockFromNearbyRange.Value);
-		Stopwatch stopwatch = new Stopwatch();
-		stopwatch.Start();
+		var stopwatch = Helper.Logging(QSSConfig.DebugSeverity.AlsoSpeedTests) ? Stopwatch.StartNew() : null;
 		if (list2.Count > 0)
 		{
 			num += RestockFromMultipleContainers(list, player, list2, hashSet);
 		}
-		stopwatch.Stop();
-		Helper.Log($"Restocking time: {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
+		if (stopwatch != null) Helper.Log($"Restocking time: {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
 		ReportRestockResult(player, num, hashSet.Count, count);
 	}
 
-	private static int RestockFromThisContainer(List<RestockData> itemsToRestock, Inventory playerInventory, Inventory container, HashSet<Vector2i> partiallyFilledStacks, bool callPlayerInvChanged = true)
+	private static int RestockFromThisContainer(List<RestockData> itemsToRestock, Inventory playerInventory, Container box, HashSet<Vector2i> partiallyFilledStacks, bool callPlayerInvChanged = true)
 	{
 		if (itemsToRestock != null && itemsToRestock.Count <= 0)
 		{
 			return 0;
 		}
+		var container = box.m_inventory;
 		int num = 0;
 		for (int num2 = itemsToRestock.Count - 1; num2 >= 0; num2--)
 		{
@@ -116,12 +115,13 @@ internal class RestockModule
 				if ((itemData.m_customData == null || itemData.m_customData.Count <= 0) && !(itemData.m_shared.m_name != restockData.itemData.m_shared.m_name) && itemData.m_quality == restockData.itemData.m_quality)
 				{
 					int num4 = Math.Min(restockData.maximumWantedStackSize - restockData.potentialCurrentStackSize, itemData.m_stack);
-					if (num4 > 0)
+					if (num4 > 0 && playerInventory.MoveItemToThis(container, itemData, num4,
+						restockData.itemData.m_gridPos.x, restockData.itemData.m_gridPos.y))
 					{
+						ResourceTurn.Manual(box);
 						restockData.potentialCurrentStackSize += num4;
 						itemsToRestock[num2] = restockData;
 						partiallyFilledStacks.Add(restockData.itemData.m_gridPos);
-						playerInventory.MoveItemToThis(container, itemData, num4, restockData.itemData.m_gridPos.x, restockData.itemData.m_gridPos.y);
 					}
 					if (restockData.potentialCurrentStackSize == restockData.maximumWantedStackSize)
 					{
@@ -142,7 +142,7 @@ internal class RestockModule
 	private static int RestockFromMultipleContainers(List<RestockData> itemsToRestock, Player player, List<Container> containers, HashSet<Vector2i> partialRestockCounter)
 	{
 		return AreaStackRestockHelper.Visit(player, containers, box =>
-			RestockFromThisContainer(itemsToRestock, player.GetInventory(), box.m_inventory, partialRestockCounter, callPlayerInvChanged: false));
+			RestockFromThisContainer(itemsToRestock, player.GetInventory(), box, partialRestockCounter, callPlayerInvChanged: false));
 	}
 
 	public static void ReportRestockResult(Player player, int movedCount, int partiallyFilledCount, int totalCount)

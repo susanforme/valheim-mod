@@ -21,13 +21,6 @@ internal static class Rules
 	internal static ConfigEntry<float> ShoreWidth, ForestWidth;
 	internal static ConfigEntry<ShoreGround> Ground;
 
-	internal static bool AddedIn471(string id, ConfigDefinition key) => id == "valheimmods.ValPerfPatcher"
-		? key.Section == "Fixes" && key.Key == "Base game: biome map on all CPU cores"
-		: key.Section == "Client config" && key.Key == "Building Render Batching" ||
-		  key.Section == "Fixes - Terrain" && key.Key is "Fix Terrain Height Seams" or "Fix Terrain Paint Seams" or
-			  "Fix Terrain Seams" or "Fix Swamp Plains Shore Seams" or "Fix Plains Border Shine" or
-			  "Swamp Plains Blend Sharpness" or "Black Forest Plains Blend Sharpness" or "Swamp Plains Bridge Ground";
-
 	internal static void Initialize()
 	{
 		Performance.Initialize();

@@ -58,7 +58,7 @@ namespace AzuAntiArthriticCrafting.Patches
 	internal static class InventoryGuiSetupRequirementPatch
 	{
 
-		private static void Postfix(InventoryGui __instance, Transform elementRoot, Piece.Requirement req, Player player, bool craft, int quality)
+		private static void Postfix(Transform elementRoot, Piece.Requirement req, Player player, bool craft, int quality)
 		{
 			if (!(req.m_resItem == null) && req.m_resItem.m_itemData?.m_shared != null)
 			{

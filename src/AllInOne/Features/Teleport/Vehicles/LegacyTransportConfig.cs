@@ -72,7 +72,7 @@ internal static class LegacyTransportConfig
 	{
 		internal void Copy<T>(string section, string key, string destination = null, KeyCode main = KeyCode.None)
 		{
-			var id = new ConfigDefinition(group, destination ?? key);
+			var id = Settings.Definition(group, destination ?? key);
 			if (target.ContainsKey(id) || Settings.File.ContainsKey(id) ||
 				!source.TryGetValue(new ConfigDefinition(section, key), out string raw)) return;
 			try

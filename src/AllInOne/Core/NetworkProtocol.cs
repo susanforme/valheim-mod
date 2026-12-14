@@ -2,6 +2,8 @@ namespace AllInOne;
 
 internal static class NetworkProtocol
 {
+	internal const string CraftIntent = "AllInOne.Crafting.Intent";
+	internal const string CraftReply = "AllInOne.Crafting.Permit";
 	internal const string Breeding = "AllInOne.Skills.Breeding";
 	internal const string Taming = "AllInOne.Skills.Taming";
 	internal const string HandFeed = "AllInOne.Skills.HandFeed";
@@ -53,8 +55,8 @@ internal static class NetworkProtocol
 	internal const string PortalRequest = "AllInOne.PortalMap.Request";
 	internal const string PortalReply = "AllInOne.PortalMap.Reply";
 
-	// Little-endian "AIO1". Every custom RPC starts with this protocol marker.
-	private const int Header = 0x314F4941;
+	// Little-endian "AIO2". Every custom RPC starts with this protocol marker.
+	private const int Header = 0x324F4941;
 
 	internal static ZPackage CreatePacket()
 	{

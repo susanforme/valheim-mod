@@ -585,7 +585,7 @@ internal class ButtonUIPatches
 		[HarmonyPrefix]
 		internal static void ResetOnLogout()
 		{
-			ContainerFinder.AllContainers.Clear();
+			ContainerScanner.Reset();
 			UserConfig.Clear();
 			ButtonRenderer.hasOpenedInventoryOnce = false;
 			TrashModule.TrashItemsPatches.hasOpenedInventoryOnce = false;

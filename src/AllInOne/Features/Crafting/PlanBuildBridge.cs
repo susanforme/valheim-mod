@@ -15,22 +15,26 @@ namespace AllInOne;
 [HarmonyPatch(typeof(PlanPiece), nameof(PlanPiece.GetInventories))]
 internal static class PlanBuildBridge
 {
-	private sealed class Chest(Inventory items) : PlanPiece.IInventory
+	private sealed class Chest(Container box) : PlanPiece.IInventory
 	{
-		public int CountItems(string resource) => CraftFromContainers.GetPullAmount(items, resource, int.MaxValue);
+		public int CountItems(string resource) => CraftFromContainers.GetPullAmount(box.GetInventory(), resource, int.MaxValue);
 		public bool HaveItem(string resource) => CountItems(resource) > 0;
-		public void RemoveItem(string resource, int amount) => items.RemoveItem(resource, Math.Min(amount, CountItems(resource)));
+		public void RemoveItem(string resource, int amount)
+		{
+			var player = Player.m_localPlayer;
+			if (!player || amount <= 0 || !CraftFromContainers.TryAcquire(box, player.transform.position) ||
+				CountItems(resource) < amount) return;
+			box.GetInventory().RemoveItem(resource, amount);
+			box.Save();
+		}
 	}
 
 	private static void Postfix(Humanoid player, List<PlanPiece.IInventory> __result)
 	{
 		if (player == null || player != Player.m_localPlayer ||
 			!CraftFromContainers.Enabled || !CraftFromContainers.AllowByKey()) return;
-		foreach (var container in CraftFromContainers.GetNearbyContainers(player.transform.position))
-		{
-			if (!container || container.IsInUse() || !ChestHandoff.Acquire(container)) continue;
-			if (container.GetInventory() is { } inventory) __result.Add(new Chest(inventory));
-		}
+		foreach (var container in CraftFromContainers.GetNearbyContainers(player.transform.position, ordered: true))
+			__result.Add(new Chest(container));
 		// CraftyBoxes also exposes drawers that are not regular Valheim containers.
 		if (Chainloader.PluginInfos.ContainsKey(PlanBuild.Patches.AzuCraftyBoxesGUID))
 			CraftyBoxes.Add(player, __result);
@@ -55,10 +59,13 @@ internal static class PlanBuildBridge
 			if (Nearby == null || Count == null || Remove == null || Name == null || Pull == null ||
 				Range == null || Enabled == null || Convert.ToInt32(Enabled.BoxedValue) != 1) return;
 			float range = Convert.ToSingle(Range.BoxedValue);
-			if (CraftFromContainers.maxRange.Value > 0) range = Mathf.Min(range, CraftFromContainers.maxRange.Value);
+			if (ResourceRules.CraftRange <= 0) return;
+			range = range > 0 ? Mathf.Min(range, ResourceRules.CraftRange) : ResourceRules.CraftRange;
 			if (Nearby.Invoke(null, new object[] { player, range }) is not IEnumerable containers) return;
 			foreach (var box in containers)
-				if (Interface.IsInstanceOfType(box)) inventories.Add(new CraftyBoxes(box));
+				if (Interface.IsInstanceOfType(box) && Name.Invoke(box, null) is string prefab &&
+					prefab.IndexOf("drawer", StringComparison.OrdinalIgnoreCase) >= 0)
+					inventories.Add(new CraftyBoxes(box));
 		}
 
 		public bool HaveItem(string resource)
@@ -68,7 +75,7 @@ internal static class PlanBuildBridge
 		}
 
 		public int CountItems(string resource) =>
-			Math.Max(0, (int)Count.Invoke(container, new object[] { resource }) - (CraftFromContainers.leaveOne.Value ? 1 : 0));
+			Math.Max(0, (int)Count.Invoke(container, new object[] { resource }) - (ResourceRules.CraftLeaveOne ? 1 : 0));
 
 		public void RemoveItem(string resource, int amount)
 		{

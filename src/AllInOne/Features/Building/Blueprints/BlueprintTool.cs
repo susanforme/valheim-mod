@@ -10,11 +10,12 @@ namespace AllInOne;
 [HarmonyPatch(typeof(WearNTear), "HaveSupport")]
 internal static class Patch_WearNTear_HaveSupport
 {
+	private static readonly int LegacySupportHash = SaveKeys.LegacyBlueprintNoSupport.GetStableHashCode();
 	internal static readonly int NoSupportHash = SaveKeys.BlueprintNoSupport.GetStableHashCode();
 
 	private static void Postfix(WearNTear __instance, ref bool __result)
 	{
-		if (__result)
+		if (__result || !Settings.Ready)
 		{
 			return;
 		}
@@ -25,7 +26,8 @@ internal static class Patch_WearNTear_HaveSupport
 		else if (AllInOnePlugin.BlueprintNoCollapse != null && AllInOnePlugin.BlueprintNoCollapse.Value)
 		{
 			ZNetView component = __instance.GetComponent<ZNetView>();
-			if (!(component == null) && component.IsValid() && component.GetZDO().GetBool(NoSupportHash))
+			if (!(component == null) && component.IsValid() &&
+				(component.GetZDO().GetBool(NoSupportHash) || component.GetZDO().GetBool(LegacySupportHash)))
 			{
 				__result = true;
 			}

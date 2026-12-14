@@ -24,6 +24,16 @@ internal static class ChestHandoff
 
 	private static readonly List<Container> Dead = new List<Container>();
 
+	internal static void Reset()
+	{
+		Asked.Clear();
+		Granted.Clear();
+		Denied.Clear();
+		FirstFail.Clear();
+		Dead.Clear();
+		_lastPrune = 0;
+	}
+
 	internal static bool Acquire(Container c)
 	{
 		bool num = TryAcquire(c);
@@ -52,7 +62,7 @@ internal static class ChestHandoff
 	{
 		ZNetView nView = ContainerScanner.GetNView(c);
 		if (!(nView == null) && nView.IsValid() && !nView.IsOwner() && nView.GetZDO().HasOwner() &&
-			!Logistics.LogisticsModule.Reserved(nView.GetZDO()))
+			!MultiUser.ChestRequests.Blocked(nView.GetZDO()))
 		{
 			Ask(c, nView);
 		}
@@ -65,7 +75,7 @@ internal static class ChestHandoff
 			return false;
 		}
 		ZNetView nView = ContainerScanner.GetNView(c);
-		if (nView == null || !nView.IsValid() || Logistics.LogisticsModule.Reserved(nView.GetZDO()))
+		if (nView == null || !nView.IsValid() || MultiUser.ChestRequests.Blocked(nView.GetZDO()))
 		{
 			return false;
 		}
@@ -81,17 +91,14 @@ internal static class ChestHandoff
 			}
 			Granted.Remove(c);
 		}
-		if (nView.IsOwner())
+		if (nView.IsOwner() || MultiUser.ChestRequests.CanClaim(nView.GetZDO()))
 		{
+			if (!nView.IsOwner()) nView.ClaimOwnership();
+			if (!nView.IsOwner()) return false;
 			Asked.Remove(c);
 			ContainerScanner.Refresh(c);
-			return true;
-		}
-		if (!nView.GetZDO().HasOwner())
-		{
-			nView.ClaimOwnership();
-			ContainerScanner.Refresh(c);
-			return true;
+			return c && nView && nView.IsValid() && nView.IsOwner() &&
+				!MultiUser.ChestRequests.Blocked(nView.GetZDO());
 		}
 		if (Denied.TryGetValue(c, out value))
 		{
@@ -108,10 +115,9 @@ internal static class ChestHandoff
 				return false;
 			}
 			Asked.Remove(c);
-			if (MultiUser.ChestModule.Enabled) return false;
-			nView.ClaimOwnership();
-			ContainerScanner.Refresh(c);
-			return true;
+			// Silence is not a grant. Never seize an occupied peer's object on timeout.
+			Denied[c] = Time.time;
+			return false;
 		}
 		Ask(c, nView);
 		return false;

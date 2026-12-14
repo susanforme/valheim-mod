@@ -15,70 +15,44 @@ internal static class UpgradeSafety
 
 	private static readonly Dictionary<ItemDrop.ItemData.SharedData, Original> Originals = new Dictionary<ItemDrop.ItemData.SharedData, Original>();
 
-	private static bool _appliedNoBreak;
+	private static ObjectDB database;
+	private static bool noBreak, always;
 
-	private static bool _appliedAlways;
-
-	private static bool _hasApplied;
+	internal static void Reset()
+	{
+		foreach (var entry in Originals)
+		{
+			var item = entry.Key;
+			if (always && item.m_upgradeChance == 1f) item.m_upgradeChance = entry.Value.UpgradeChance;
+			if (noBreak && item.m_breakChance == 0f) item.m_breakChance = entry.Value.BreakChance;
+		}
+		Originals.Clear();
+		database = null;
+		noBreak = always = false;
+	}
 
 	internal static void Enforce()
 	{
-		if (ObjectDB.instance == null || AllInOnePlugin.UpgradeNeverBreak == null)
+		if (!Settings.Ready || AllInOnePlugin.UpgradeNeverBreak == null) return;
+		var db = ObjectDB.instance;
+		bool protect = AllInOnePlugin.UpgradeNeverBreak.Value;
+		bool guarantee = AllInOnePlugin.UpgradeAlwaysSucceed.Value;
+		if (ReferenceEquals(database, db) && noBreak == protect && always == guarantee) return;
+		Reset();
+		if (db == null || db.m_items == null || db.m_items.Count == 0) return;
+		database = db;
+		noBreak = protect;
+		always = guarantee;
+		if (!noBreak && !always) return;
+		foreach (var prefab in db.m_items)
 		{
-			return;
-		}
-		bool value = AllInOnePlugin.UpgradeNeverBreak.Value;
-		bool value2 = AllInOnePlugin.UpgradeAlwaysSucceed.Value;
-		if (_hasApplied && _appliedNoBreak == value && _appliedAlways == value2)
-		{
-			return;
-		}
-		List<GameObject> items = ObjectDB.instance.m_items;
-		if (items == null || items.Count == 0)
-		{
-			return;
-		}
-		int num = 0;
-		for (int i = 0; i < items.Count; i++)
-		{
-			GameObject gameObject = items[i];
-			if (gameObject == null)
-			{
-				continue;
-			}
-			ItemDrop component = gameObject.GetComponent<ItemDrop>();
-			if (component == null || component.m_itemData == null || component.m_itemData.m_shared == null)
-			{
-				continue;
-			}
-			ItemDrop.ItemData.SharedData shared = component.m_itemData.m_shared;
-			if (!Originals.TryGetValue(shared, out var value3))
-			{
-				value3.UpgradeChance = shared.m_upgradeChance;
-				value3.BreakChance = shared.m_breakChance;
-				Originals[shared] = value3;
-			}
-			if (!(value3.UpgradeChance <= 0f) || !(value3.BreakChance <= 0f))
-			{
-				float num2 = (value2 ? 1f : value3.UpgradeChance);
-				float num3 = (value ? 0f : value3.BreakChance);
-				if (shared.m_upgradeChance != num2 || shared.m_breakChance != num3)
-				{
-					shared.m_upgradeChance = num2;
-					shared.m_breakChance = num3;
-					num++;
-				}
-			}
-		}
-		if (num > 0 || Originals.Count > 0)
-		{
-			_hasApplied = true;
-			_appliedNoBreak = value;
-			_appliedAlways = value2;
-		}
-		if (num > 0)
-		{
-			AllInOnePlugin.Log.LogInfo("Reforge safety: items " + num + (value ? " / never destroys" : "") + (value2 ? " / always succeeds" : ""));
+			if (prefab == null) continue;
+			var item = prefab.GetComponent<ItemDrop>()?.m_itemData?.m_shared;
+			if (item == null || (item.m_upgradeChance <= 0f && item.m_breakChance <= 0f) ||
+				Originals.ContainsKey(item)) continue;
+			Originals.Add(item, new Original { UpgradeChance = item.m_upgradeChance, BreakChance = item.m_breakChance });
+			if (always) item.m_upgradeChance = 1f;
+			if (noBreak) item.m_breakChance = 0f;
 		}
 	}
 }

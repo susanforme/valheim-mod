@@ -1,8 +1,5 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -33,6 +30,7 @@ namespace AllInOne;
 [BepInDependency("Azumatt.HearthBelow", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("org.bepinex.plugins.creaturelevelcontrol", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("server_devcommands", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInIncompatibility("leka2.unbound")]
 [BepInIncompatibility("org.bepinex.plugins.network")]
 [BepInIncompatibility("valheimmods.ValPerfPatcher")]
 [BepInIncompatibility("MidnightsFX.ValheimCommunityPatch")]
@@ -85,9 +83,9 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string PluginName = "AllInOne";
 
-	public const string ReleaseVersion = "46";
+	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "47.4.0";
+	public const string PluginVersion = "48.0.0";
 
 	internal static ManualLogSource Log;
 
@@ -540,8 +538,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		Signs.SignModule.Initialize();
 		Redecorate.MoveModule.Initialize();
 		Compass.Initialize();
-		MigrateSections();
-		MigrateStamina();
 		ExtensionSettings.Initialize(this);
 		Settings.FinishRegistration();
 		FloraModule.Initialize();
@@ -572,7 +568,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			or "AllInOne.Pantry" or "AllInOne.Domestication" or "AllInOne.TerrainTools"
 			or "AllInOne.MultiUser" or "AllInOne.DirtyHoe" or "MyLittleUI.Network" or "MVBP"
 		|| type.Namespace?.StartsWith("MVBP.", StringComparison.Ordinal) == true
-		|| type == typeof(Patch_Container_Awake_Register)
+		|| type == typeof(Patch_Container_Awake_Register) || type == typeof(Patch_WearNTear_HaveSupport)
 		|| type == typeof(Sailing.BoatDismantle) || type == typeof(Sailing.ShipSenseWind)
 		|| type == typeof(Logistics.CargoExtras)
 		|| type == typeof(Sailing.ShipPhysics) || type == typeof(Sailing.OarNoAttack)
@@ -610,6 +606,10 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	private void Update()
 	{
+		Settings.PollServerConfig();
+		PeerSession.Tick();
+		AllInOne.CraftFromContainers.PollAuthority();
+		InventorySize.EnsurePrefabs();
 		LongshipUpgrades.ShipAuthority.Tick();
 		MultiUser.ChestModule.Tick();
 		Sailing.SailingModule.Tick();
@@ -633,8 +633,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		ReclaimModule.Tick();
 		FloraModule.Tick();
 		Networking.Session.Tick();
-		Settings.PollServerConfig();
-		InventorySize.EnsurePrefabs();
 		if (Settings.Dedicated)
 		{
 			CommunityPatch.WorldBudget.Poll();
@@ -648,6 +646,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		Modules.Tick();
 		GameplayWindows.UpdateCursor();
 		ConfigActions.Poll();
+		if (!ZNet.instance || ZNet.instance.HaveStopped) return;
 		AllInOne.BuildTilt.HandleInput();
 		AllInOne.MapShare.Poll();
 		AllInOne.AutoRepair.Poll();
@@ -688,110 +687,19 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		Durability.TopUp();
 	}
 
-	private void MigrateSections()
-	{
-		Dictionary<string, string> dictionary = new Dictionary<string, string>
-		{
-			{ "4. Craft From Containers", "4. Craft from Containers" },
-			{ "11. Teleport To Player", "11. Teleport to Player" },
-			{ "13. Equipment Rows", "13. Equipment Area" },
-			{ "17. Forsaken Powers", "17. Forsaken Power" },
-			{ "18. Blueprints", "18. Blueprint" },
-			{ "22. Reforging", "24. Reforging" },
-			{ "23. Shelter", "25. Shelter" },
-			{ "24. Recycle", "26. Recycle" },
-			{ "26. Map Teleport", "28. Map Teleport" },
-			{ "27. Stamina", "29. Stamina" },
-			{ "28. Always Run", "30. Always Run" },
-			{ "29. Weapon Swap", "31. Weapon Swap" },
-			{ "30. Pets", "32. Pets" },
-			{ "25. Loot", "27. Loot" },
-			{ "32. Map Markers", "23. Map" },
-			{ "33. Weather", "35. Weather" },
-			{ "31. Food", "33. Food" },
-			{ "34. Production", "36. Production" },
-			{ "35. Planting", "37. Planting" },
-			{ "36. Map Sharing", "38. Map Sharing" },
-			{ "37. Display", "39. Display" },
-			{ "38. Fishing", "40. Fishing" },
-			{ "39. Achievements", "41. Achievements" },
-			{ "40. Sailing", "34. Sailing" },
-			{ "41. Melee", "22. Melee" }
-		};
-		try
-		{
-			PropertyInfo propertyInfo = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
-			Dictionary<ConfigDefinition, string> dictionary2 = ((propertyInfo == null) ? null : (propertyInfo.GetValue(base.Config, null) as Dictionary<ConfigDefinition, string>));
-			if (dictionary2 == null || dictionary2.Count == 0)
-			{
-				return;
-			}
-			int num = 0;
-			foreach (ConfigDefinition item in new List<ConfigDefinition>(dictionary2.Keys))
-			{
-				if (dictionary.TryGetValue(item.Section, out var value))
-				{
-					ConfigDefinition key = new ConfigDefinition(value, item.Key);
-					string text = dictionary2[item];
-					dictionary2.Remove(item);
-					if (base.Config.ContainsKey(key))
-					{
-						base.Config[key].SetSerializedValue(text);
-					}
-					else
-					{
-						dictionary2[key] = text;
-					}
-					num++;
-				}
-			}
-			if (num != 0)
-			{
-				base.Config.Save();
-				Log.LogInfo(Loc.T("AllInOnePlugin.Config_sections_renamed_moved") + num + Loc.T("AllInOnePlugin.settings"));
-			}
-		}
-		catch (Exception ex)
-		{
-			Log.LogWarning(Loc.T("AllInOnePlugin.Config_section_migration_skipped") + ex.Message);
-		}
-	}
-
-	private void MigrateStamina()
-	{
-		try
-		{
-			PropertyInfo propertyInfo = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
-			Dictionary<ConfigDefinition, string> dictionary = ((propertyInfo == null) ? null : (propertyInfo.GetValue(base.Config, null) as Dictionary<ConfigDefinition, string>));
-			if (dictionary == null)
-			{
-				return;
-			}
-			ConfigDefinition key = new ConfigDefinition("29. Stamina", "InfiniteStamina");
-			ConfigDefinition key2 = new ConfigDefinition("29. Stamina", "StaminaCostRate");
-			if (dictionary.TryGetValue(key, out var value))
-			{
-				float result = 0f;
-				if (dictionary.TryGetValue(key2, out var value2))
-				{
-					float.TryParse(value2, NumberStyles.Float, CultureInfo.InvariantCulture, out result);
-				}
-				bool flag = value != null && value.Trim().ToLowerInvariant() == "true";
-				StaminaCost.Value = (flag ? Mathf.Clamp(result, 0f, 100f) : 100f);
-				dictionary.Remove(key);
-				dictionary.Remove(key2);
-				base.Config.Save();
-				Log.LogInfo(Loc.T("AllInOnePlugin.Stamina_cost_migrated") + StaminaCost.Value);
-			}
-		}
-		catch (Exception ex)
-		{
-			Log.LogWarning(Loc.T("AllInOnePlugin.Stamina_migration_skipped") + ex.Message);
-		}
-	}
-
 	private void LateUpdate()
 	{
+		var net = ZNet.instance;
+		if (net && !net.HaveStopped && Settings.Ready)
+		{
+			try
+			{
+				Logistics.LogisticsAuthority.LateTick();
+				Pantry.PantryModule.LateTick();
+			}
+			finally { ResourceTurn.Flush(); }
+		}
+		else ResourceTurn.Reset();
 		if (Settings.Dedicated || !Settings.Ready) return;
 		CommunityPatch.Client.TerrainEdges.Tick();
 		CommunityPatch.Client.BuildingBatch.Tick();

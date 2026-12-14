@@ -8,36 +8,39 @@ namespace AllInOne;
 
 internal static class PortalMapNetwork
 {
-	private static ZRoutedRpc _registered;
-
-	private static readonly Dictionary<long, float> LastRequest = new Dictionary<long, float>();
-
-	internal static void Poll()
+	private sealed class Connection
 	{
-		if (_registered != ZRoutedRpc.instance)
-		{
-			_registered = ZRoutedRpc.instance;
-			LastRequest.Clear();
-			if (_registered != null)
-			{
-				_registered.Register<ZPackage>(NetworkProtocol.PortalRequest, OnRequest);
-				_registered.Register<ZPackage>(NetworkProtocol.PortalReply, OnReply);
-			}
-		}
+		internal string Session;
+		internal int Serial;
+		internal float NextRequest;
 	}
 
-	internal static void Request(string session, int serial, ZDOID source, ZDOID destination)
+	private static readonly PeerChannel<Connection> Connections = new(
+		NetworkProtocol.PortalRequest, OnRequest, NetworkProtocol.PortalReply, OnReply);
+
+	internal static void Poll() => Connections.Activate();
+
+	internal static bool Request(string session, int serial, ZDOID source, ZDOID destination)
 	{
-		Poll();
-		if (_registered != null)
+		var net = ZNet.instance;
+		if (!PeerSession.Current || !Settings.Ready || Settings.Dedicated || !PortalMap.Enabled) return false;
+		if (net.IsServer())
 		{
-			ZPackage zPackage = NetworkProtocol.CreatePacket();
-			zPackage.Write(session);
-			zPackage.Write(serial);
-			zPackage.Write(source);
-			zPackage.Write(destination);
-			_registered.InvokeRoutedRPC(NetworkProtocol.PortalRequest, zPackage);
+			// A local host has no remote connection. Resolve once, without a packet round trip.
+			if (!PortalMap.Accepts(session, serial)) return false;
+			bool valid = Resolve(ZNet.GetUID(), source, destination, out var entries);
+			PortalMap.Receive(valid, entries);
+			return true;
 		}
+		var rpc = net.GetServerPeer()?.m_rpc;
+		if (rpc == null || !Connections.ContainsKey(rpc) || !rpc.IsConnected()) return false;
+		var packet = NetworkProtocol.CreatePacket();
+		packet.Write(session);
+		packet.Write(serial);
+		packet.Write(source);
+		packet.Write(destination);
+		rpc.Invoke(NetworkProtocol.PortalRequest, packet);
+		return true;
 	}
 
 	internal static TeleportWorld Prefab(ZDO zdo)
@@ -102,7 +105,7 @@ internal static class PortalMapNetwork
 		}
 		Vector3 position = zdo.GetPosition();
 		Quaternion rotation = zdo.GetRotation();
-		if (!PortalMapPolicy.Near(position.x, position.y, position.z, 100000f) || !PortalMapPolicy.Finite(rotation.x) || !PortalMapPolicy.Finite(rotation.y) || !PortalMapPolicy.Finite(rotation.z) || !PortalMapPolicy.Finite(rotation.w))
+		if (!WorldRange.Near(position.x, position.y, position.z, 100000f) || !WorldRange.Finite(rotation.x) || !WorldRange.Finite(rotation.y) || !WorldRange.Finite(rotation.z) || !WorldRange.Finite(rotation.w))
 		{
 			return null;
 		}
@@ -146,123 +149,95 @@ internal static class PortalMapNetwork
 		};
 	}
 
-	private static void OnRequest(long sender, ZPackage packet)
+	private static bool Resolve(long sender, ZDOID source, ZDOID destination, out List<PortalMapEntry> entries)
 	{
-		if (ZNet.instance == null || !ZNet.instance.IsServer() || ZDOMan.instance == null || !NetworkProtocol.TryReadHeader(packet) || packet.Size() > 256)
+		entries = new List<PortalMapEntry>();
+		if (ZDOMan.instance == null || WorldBlock() != null ||
+			!WorldAccess.PlayerFor(sender, out _, out var position, out _)) return false;
+		var origin = ZDOMan.instance.GetZDO(source);
+		var portal = Prefab(origin);
+		if (portal == null) return false;
+		var offset = position - origin.GetPosition();
+		if (!WorldRange.Near(offset.x, offset.y, offset.z, PortalMapPolicy.SourceRange(portal.m_activationRange)))
+			return false;
+		if (!destination.IsNone())
 		{
-			return;
+			var target = destination == source ? null : Entry(ZDOMan.instance.GetZDO(destination));
+			if (target == null) return false;
+			entries.Add(target);
+			return true;
 		}
-		ZNetPeer peer = ZNet.instance.GetPeer(sender);
-		Player localPlayer = Player.m_localPlayer;
-		bool flag = sender == ZNet.GetUID() && localPlayer != null;
-		if (!flag && (peer == null || !peer.IsReady()))
+		foreach (var record in ZDOMan.instance.GetPortalList())
 		{
-			return;
+			if (record == null || record.m_uid == source) continue;
+			var entry = Entry(record);
+			if (entry == null) continue;
+			if (entries.Count == PortalMapPolicy.MaxPortals)
+			{
+				entries.Clear();
+				return false;
+			}
+			entries.Add(entry);
 		}
-		try
-		{
-			string text = packet.ReadString();
-			int num = packet.ReadInt();
-			ZDOID zDOID = packet.ReadZDOID();
-			ZDOID zDOID2 = packet.ReadZDOID();
-			if (text.Length != 32 || num < 1 || (LastRequest.TryGetValue(sender, out var value) && Time.unscaledTime - value < 0.25f))
-			{
-				return;
-			}
-			LastRequest[sender] = Time.unscaledTime;
-			if (LastRequest.Count > ZNet.instance.GetPeers().Count + 8)
-			{
-				LastRequest.Clear();
-			}
-			ZDO zDO = ZDOMan.instance.GetZDO(zDOID);
-			TeleportWorld teleportWorld = Prefab(zDO);
-			ZDO zDO2 = (flag ? null : ZDOMan.instance.GetZDO(peer.m_characterID));
-			Vector3 vector = (flag ? localPlayer.transform.position : (zDO2?.GetPosition() ?? new Vector3(float.NaN, 0f, 0f)));
-			Vector3 vector2 = ((zDO == null) ? new Vector3(float.NaN, 0f, 0f) : (vector - zDO.GetPosition()));
-			bool flag2 = WorldBlock() == null && teleportWorld != null && PortalMapPolicy.Near(vector2.x, vector2.y, vector2.z, PortalMapPolicy.SourceRange(teleportWorld.m_activationRange));
-			List<PortalMapEntry> list = new List<PortalMapEntry>();
-			if (flag2 && zDOID2.IsNone())
-			{
-				foreach (ZDO portal in ZDOMan.instance.GetPortalList())
-				{
-					PortalMapEntry portalMapEntry = Entry(portal);
-					if (portalMapEntry != null && !(portalMapEntry.Id == zDOID))
-					{
-						list.Add(portalMapEntry);
-						if (list.Count > 8192)
-						{
-							flag2 = false;
-							list.Clear();
-							break;
-						}
-					}
-				}
-			}
-			else if (flag2)
-			{
-				PortalMapEntry portalMapEntry2 = ((zDOID2 == zDOID) ? null : Entry(ZDOMan.instance.GetZDO(zDOID2)));
-				flag2 = portalMapEntry2 != null;
-				if (flag2)
-				{
-					list.Add(portalMapEntry2);
-				}
-			}
-			ZPackage zPackage = NetworkProtocol.CreatePacket();
-			zPackage.Write(text);
-			zPackage.Write(num);
-			zPackage.Write(flag2);
-			zPackage.Write(list.Count);
-			foreach (PortalMapEntry item in list)
-			{
-				WriteEntry(zPackage, item);
-			}
-			_registered.InvokeRoutedRPC(sender, NetworkProtocol.PortalReply, zPackage);
-		}
-		catch (Exception)
-		{
-		}
+		return true;
 	}
 
-	private static void OnReply(long sender, ZPackage packet)
+	private static void OnRequest(ZRpc rpc, ZPackage packet)
 	{
-		if (ZNet.instance == null || !NetworkProtocol.TryReadHeader(packet) || packet.Size() > 8388608)
-		{
-			return;
-		}
-		ZNetPeer peer = ZNet.instance.GetPeer(sender);
-		if ((!ZNet.instance.IsServer() || sender != ZNet.GetUID()) && (peer == null || !peer.m_server))
-		{
-			return;
-		}
+		var net = ZNet.instance;
+		if (!net.IsServer() || !PortalMap.Enabled || !Connections.TryGetValue(rpc, out var state) ||
+			Time.unscaledTime < state.NextRequest || !NetworkProtocol.TryReadHeader(packet) || packet.Size() > 256) return;
+		var peer = net.GetPeer(rpc);
+		if (peer == null || !peer.IsReady() || peer.m_uid == ZNet.GetUID()) return;
 		try
 		{
 			string session = packet.ReadString();
 			int serial = packet.ReadInt();
-			if (!PortalMap.Accepts(session, serial))
-			{
-				return;
-			}
-			bool valid = packet.ReadBool();
-			int num = packet.ReadInt();
-			if (num < 0 || num > 8192)
-			{
-				return;
-			}
-			List<PortalMapEntry> list = new List<PortalMapEntry>(num);
-			HashSet<ZDOID> hashSet = new HashSet<ZDOID>();
-			for (int i = 0; i < num; i++)
-			{
-				PortalMapEntry portalMapEntry = ReadEntry(packet);
-				if (portalMapEntry.Id.IsNone() || !hashSet.Add(portalMapEntry.Id) || portalMapEntry.Tag.Length > 64 || portalMapEntry.Author.Length > 128 || !PortalMapPolicy.Near(portalMapEntry.Position.x, portalMapEntry.Position.y, portalMapEntry.Position.z, 100000f))
-				{
-					return;
-				}
-				list.Add(portalMapEntry);
-			}
-			PortalMap.Receive(valid, list);
+			var source = packet.ReadZDOID();
+			var destination = packet.ReadZDOID();
+			if (packet.GetPos() != packet.Size() || !Guid.TryParseExact(session, "N", out _) || source.IsNone() ||
+				serial < 1 || session == state.Session && serial <= state.Serial) return;
+			state.NextRequest = Time.unscaledTime + 0.25f;
+			state.Session = session;
+			state.Serial = serial;
+			bool valid = Resolve(peer.m_uid, source, destination, out var entries);
+			var reply = NetworkProtocol.CreatePacket();
+			reply.Write(session);
+			reply.Write(serial);
+			reply.Write(valid);
+			reply.Write(entries.Count);
+			foreach (var entry in entries) WriteEntry(reply, entry);
+			rpc.Invoke(NetworkProtocol.PortalReply, reply);
 		}
-		catch (Exception)
+		catch (Exception error) { AllInOnePlugin.Log.LogDebug(error); }
+	}
+
+	private static void OnReply(ZRpc rpc, ZPackage packet)
+	{
+		var net = ZNet.instance;
+		if (net.IsServer() || net.GetServerPeer()?.m_rpc != rpc || !PortalMap.Enabled ||
+			!NetworkProtocol.TryReadHeader(packet) || packet.Size() > 8388608) return;
+		try
 		{
+			if (!PortalMap.Accepts(packet.ReadString(), packet.ReadInt())) return;
+			bool valid = packet.ReadBool();
+			int count = packet.ReadInt();
+			if (count < 0 || count > PortalMapPolicy.MaxPortals || !valid && count != 0) return;
+			var entries = new List<PortalMapEntry>(count);
+			var seen = new HashSet<ZDOID>();
+			for (int i = 0; i < count; i++)
+			{
+				var entry = ReadEntry(packet);
+				var position = entry.Position;
+				var rotation = entry.Rotation;
+				if (entry.Id.IsNone() || !seen.Add(entry.Id) || entry.Tag.Length > 64 || entry.Author.Length > 128 ||
+					!WorldRange.Near(position.x, position.y, position.z, 100000f) ||
+					!WorldRange.Finite(rotation.x) || !WorldRange.Finite(rotation.y) ||
+					!WorldRange.Finite(rotation.z) || !WorldRange.Finite(rotation.w)) return;
+				entries.Add(entry);
+			}
+			if (packet.GetPos() == packet.Size()) PortalMap.Receive(valid, entries);
 		}
+		catch (Exception error) { AllInOnePlugin.Log.LogDebug(error); }
 	}
 }

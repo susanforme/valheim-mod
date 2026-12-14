@@ -105,12 +105,12 @@ internal static class PackAssets
 		Database.Clear();
 		LongshipUpgrades.ItemNameTokens.Clear();
 		WorldBudget.Reset();
+		ContainerScanner.Reset();
 		if (!Settings.Dedicated)
 		{
 			Client.BuildingBatch.Reset();
 			Client.TerrainEdges.Reset();
 			CraftFromContainers.ClearScene();
-			QuickStackStore.ContainerFinder.AllContainers.Clear();
 		}
 		AspectPhase.Reset();
 		Pheromones.Reset();

@@ -848,7 +848,7 @@ public sealed class ExtraSlots
 	internal static IEnumerable<ConfigEntry<KeyboardShortcut>> GetHotkeysConfigs()
 	{
 		return from kvp in AllInOne.Settings.File
-			where kvp.Key.Section.StartsWith("ExtraSlots - ", System.StringComparison.Ordinal) && kvp.Value.SettingType == typeof(KeyboardShortcut)
+			where AllInOne.ConfigSchema.InGroup(kvp.Key.Section, AllInOne.ConfigSchema.Slots) && kvp.Value.SettingType == typeof(KeyboardShortcut)
 			select kvp.Value as ConfigEntry<KeyboardShortcut>;
 	}
 

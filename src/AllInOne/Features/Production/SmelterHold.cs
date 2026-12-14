@@ -29,18 +29,22 @@ internal static class SmelterHold
 		{
 			return false;
 		}
+		WorldSave.ImportHold(zDO);
 		string text = zDO.GetString(SaveKeys.SmelterPrefab);
 		if (text != "" && text != prefab)
 		{
 			return false;
 		}
+		int held = zDO.GetInt(SaveKeys.SmelterCount);
+		if (held < 0 || held > int.MaxValue - count) return false;
 		zDO.Set(SaveKeys.SmelterPrefab, prefab);
-		zDO.Set(SaveKeys.SmelterCount, zDO.GetInt(SaveKeys.SmelterCount) + count);
+		zDO.Set(SaveKeys.SmelterCount, held + count);
 		return true;
 	}
 
 	internal static void Flush(Smelter s, ZDO zdo)
 	{
+		WorldSave.ImportHold(zdo);
 		string text = zdo.GetString(SaveKeys.SmelterPrefab);
 		if (text == "")
 		{
@@ -48,12 +52,8 @@ internal static class SmelterHold
 		}
 		int num = zdo.GetInt(SaveKeys.SmelterCount);
 		GameObject gameObject = ((ObjectDB.instance != null) ? ObjectDB.instance.GetItemPrefab(text) : null);
-		if (gameObject == null || num <= 0)
-		{
-			zdo.Set(SaveKeys.SmelterPrefab, "");
-			zdo.Set(SaveKeys.SmelterCount, 0);
-			return;
-		}
+		// A modded prefab may not have been registered yet. Preserve the held item.
+		if (gameObject == null || num <= 0) return;
 		bool waiting = false;
 		if (Production.AutoDeposit && AutomationRules.Allows(s, AutomationAction.Output))
 		{
@@ -83,6 +83,7 @@ internal static class SmelterHold
 		{
 			return;
 		}
+		WorldSave.ImportHold(zDO);
 		string text = zDO.GetString(SaveKeys.SmelterPrefab);
 		if (!(text == ""))
 		{

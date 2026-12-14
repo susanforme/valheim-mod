@@ -6,29 +6,16 @@ using AllInOne;
 
 namespace TeleportCreatures;
 
-[HarmonyPatch(typeof(Player), "TeleportTo")]
-internal static class DirectPortalCreatureTeleportPatch
+internal static class CreatureDeparture
 {
-	private static bool Prefix(Player __instance, out PortalTransitionState.DirectTeleportCapture __state)
+	internal static bool Prepare(Player player, out PortalTransitionState.DirectTeleportCapture capture)
 	{
-		__state = default(PortalTransitionState.DirectTeleportCapture);
-		if (__instance != Player.m_localPlayer)
-		{
-			return true;
-		}
-		if (!TransportModule.IsEnabled)
-		{
-			PortalTransitionState.EndDirectTeleport();
-			return true;
-		}
+		capture = default;
+		if (!TransportModule.IsEnabled) return true;
 		EffectiveCreaturePolicy policy = TransportModule.Policy;
-		if (!policy.ShouldEvaluatePortalWork(TransportModule.BasementsInstalled))
-		{
-			PortalTransitionState.EndDirectTeleport();
-			return true;
-		}
-		__state = PortalTransitionState.BeginDirectTeleport(__instance);
-		if (!__state.IsValid)
+		if (!policy.ShouldEvaluatePortalWork(TransportModule.BasementsInstalled)) return true;
+		capture = PortalTransitionState.BeginDirectTeleport(player);
+		if (!capture.IsValid)
 		{
 			return true;
 		}
@@ -36,13 +23,11 @@ internal static class DirectPortalCreatureTeleportPatch
 		{
 			bool isBasement = TransportModule.BasementsInstalled && EnvMan.instance != null && EnvMan.instance.GetCurrentEnvironment().m_name == "Basement";
 			bool shouldCountEnemiesForPortalBlock = policy.ShouldCountEnemiesForPortalBlock;
-			int num = (shouldCountEnemiesForPortalBlock ? AllyTransport.CountEligibleEnemies(__instance, __state.Context, requirePortalTransportEnabled: false) : 0);
-			if (shouldCountEnemiesForPortalBlock && DirectTeleportDecision.ShouldBlockPortal(__instance == Player.m_localPlayer, isBasement, __state.IsValid, TransportModule.IsEnabled, policy.ServerPolicy.Enemies.Enabled, policy.ServerPolicy.Enemies.Mode, num))
+			int num = (shouldCountEnemiesForPortalBlock ? AllyTransport.CountEligibleEnemies(player, capture.Context, requirePortalTransportEnabled: false) : 0);
+			if (shouldCountEnemiesForPortalBlock && DirectTeleportDecision.ShouldBlockPortal(player == Player.m_localPlayer, isBasement, capture.IsValid, TransportModule.IsEnabled, policy.ServerPolicy.Enemies.Enabled, policy.ServerPolicy.Enemies.Mode, num))
 			{
-				PortalEnemyDisplay.ShowVikingsDontRunAlert(__instance, num);
+				PortalEnemyDisplay.ShowVikingsDontRunAlert(player, num);
 				TransportModule.LogDiagnostic("Blocked direct portal transition because an eligible enemy is nearby (Enemies.Mode: VikingsDontRun).");
-				PortalTransitionState.EndDirectTeleport();
-				__state = default(PortalTransitionState.DirectTeleportCapture);
 				return false;
 			}
 		}
@@ -53,41 +38,47 @@ internal static class DirectPortalCreatureTeleportPatch
 		return true;
 	}
 
-	private static void Postfix(Player __instance, bool __result, PortalTransitionState.DirectTeleportCapture __state)
+	internal static void Accept(Player player, PortalTransitionState.DirectTeleportCapture capture)
 	{
-		if (__result && __instance == Player.m_localPlayer && TransportModule.IsEnabled)
+		if (!TransportModule.IsEnabled) return;
+		bool dungeon = DungeonCreatureTeleportPatch.IsInteracting;
+		var kind = dungeon ? DungeonCreatureTeleportPatch.ResolveKind(player) : TransportTransitionKind.Portal;
+		try
 		{
-			try
-			{
-				TransportTransitionKind kind = (DungeonCreatureTeleportPatch.IsInteracting ? DungeonCreatureTeleportPatch.ResolveKind(__instance) : TransportTransitionKind.Portal);
-				TransportAuthority.Reset();
-				MountTransport.OnTeleportAccepted(__instance, kind);
-			}
-			catch (Exception arg)
-			{
-				TransportModule.Log.LogError($"Could not capture the mount for a teleport: {arg}");
-			}
+			TransportAuthority.Reset();
+			MountTransport.OnTeleportAccepted(player, kind);
 		}
-		if (!__state.IsValid)
+		catch (Exception error)
 		{
-			return;
+			TransportModule.Log.LogError($"Could not capture the mount for a teleport: {error}");
 		}
 		try
 		{
-			bool isBasement = TransportModule.BasementsInstalled && EnvMan.instance != null && EnvMan.instance.GetCurrentEnvironment().m_name == "Basement";
-			if (DirectTeleportDecision.ShouldCapture(__result, __instance == Player.m_localPlayer, isBasement, nativePortalTransition: false, __state.IsValid, TransportModule.IsEnabled && TransportModule.Policy.ShouldCapturePortalTransport(TransportModule.BasementsInstalled)))
+			// Only the accepted inner TeleportTo can start a capture. The outer
+			// portal and dungeon hooks supply context, never a second request.
+			if (dungeon)
 			{
-				AllyTransport.CaptureEligibleAllies(__instance, TransportTransitionKind.Portal, __state.Context);
-				TransportModule.LogDiagnostic("Captured creature portal transport through the direct Player.TeleportTo compatibility path.");
+				AllyTransport.CaptureEligibleAllies(player, kind);
+				return;
 			}
+			if (!TransportModule.Policy.ShouldCapturePortalTransport(TransportModule.BasementsInstalled)) return;
+			if (TeleportWorldCreaturePatch.Source != null)
+			{
+				if (PortalContextReader.TryRead(TeleportWorldCreaturePatch.Source, out var context))
+					AllyTransport.CaptureEligibleAllies(player, kind, context);
+				else
+					TransportModule.LogDiagnostic("Skipped creature portal transport because the source portal prefab or tag could not be read safely.");
+				return;
+			}
+			if (!capture.IsValid) return;
+			bool basement = TransportModule.BasementsInstalled && EnvMan.instance != null && EnvMan.instance.GetCurrentEnvironment().m_name == "Basement";
+			if (DirectTeleportDecision.ShouldCapture(true, player == Player.m_localPlayer, basement,
+				nativePortalTransition: false, capture.IsValid, true))
+				AllyTransport.CaptureEligibleAllies(player, kind, capture.Context);
 		}
-		catch (Exception arg2)
+		catch (Exception error)
 		{
-			TransportModule.Log.LogError($"Could not capture creatures for a direct portal teleport: {arg2}");
-		}
-		finally
-		{
-			PortalTransitionState.EndDirectTeleport();
+			TransportModule.Log.LogError($"Could not capture creatures for a {kind} teleport: {error}");
 		}
 	}
 }
@@ -97,18 +88,17 @@ internal static class DungeonCreatureTeleportPatch
 {
 	internal static bool IsInteracting { get; private set; }
 
-	private static void Prefix(Humanoid character, bool hold)
+	private static void Prefix(Teleport __instance, Humanoid character, bool hold, bool __runOriginal, out bool __state)
 	{
-		if (!hold && !(character != Player.m_localPlayer))
-		{
-			PortalTransitionState.Clear();
-			IsInteracting = true;
-		}
+		__state = __runOriginal && !IsInteracting && !hold && character == Player.m_localPlayer && __instance.m_targetPoint != null;
+		if (!__state) return;
+		PortalTransitionState.Clear();
+		IsInteracting = true;
 	}
 
-	private static void Finalizer()
+	private static void Finalizer(bool __state)
 	{
-		IsInteracting = false;
+		if (__state) IsInteracting = false;
 	}
 
 	internal static TransportTransitionKind ResolveKind(Player player)
@@ -122,23 +112,6 @@ internal static class DungeonCreatureTeleportPatch
 			return TransportTransitionKind.DungeonExit;
 		}
 		return TransportTransitionKind.Basement;
-	}
-
-	private static void Postfix(Humanoid character, bool hold, Teleport __instance, bool __result)
-	{
-		if (!__result || hold || __instance.m_targetPoint == null || !(character is Player player) || !TransportModule.IsEnabled || !player.IsTeleporting())
-		{
-			return;
-		}
-		TransportTransitionKind transportTransitionKind = ResolveKind(player);
-		try
-		{
-			AllyTransport.CaptureEligibleAllies(player, transportTransitionKind);
-		}
-		catch (Exception arg)
-		{
-			TransportModule.Log.LogError($"Could not capture creatures for a {transportTransitionKind} teleport: {arg}");
-		}
 	}
 }
 
@@ -332,8 +305,12 @@ internal static class PlayerAllyDisplayDeathPatch
 [HarmonyPatch(typeof(TeleportWorld), "Teleport")]
 internal static class TeleportWorldCreaturePatch
 {
-	private static bool Prefix(TeleportWorld __instance, Player player)
+	internal static TeleportWorld Source { get; private set; }
+
+	private static bool Prefix(TeleportWorld __instance, Player player, bool __runOriginal, out bool __state)
 	{
+		__state = false;
+		if (!__runOriginal || Source != null || player != Player.m_localPlayer || !player || player.IsTeleporting()) return true;
 		try
 		{
 			EffectiveCreaturePolicy policy = TransportModule.Policy;
@@ -352,34 +329,17 @@ internal static class TeleportWorldCreaturePatch
 		{
 			TransportModule.LogDiagnostic("Could not safely evaluate Enemies.Mode; allowing the vanilla portal transition: " + ex.Message);
 		}
+		__state = true;
+		Source = __instance;
 		PortalTransitionState.BeginNativePortalTransition();
 		return true;
 	}
 
-	private static void Postfix(TeleportWorld __instance, Player player)
+	private static void Finalizer(bool __state)
 	{
-		try
-		{
-			if (TransportModule.IsEnabled && player.IsTeleporting() && TransportModule.Policy.ShouldCapturePortalTransport(TransportModule.BasementsInstalled))
-			{
-				if (!PortalContextReader.TryRead(__instance, out PortalContext context))
-				{
-					TransportModule.LogDiagnostic("Skipped creature portal transport because the source portal prefab or tag could not be read safely.");
-				}
-				else
-				{
-					AllyTransport.CaptureEligibleAllies(player, TransportTransitionKind.Portal, context);
-				}
-			}
-		}
-		catch (Exception arg)
-		{
-			TransportModule.Log.LogError($"Could not capture creatures for a portal teleport: {arg}");
-		}
-		finally
-		{
-			PortalTransitionState.EndNativePortalTransition();
-		}
+		if (!__state) return;
+		Source = null;
+		PortalTransitionState.EndNativePortalTransition();
 	}
 }
 

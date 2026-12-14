@@ -216,7 +216,7 @@ public static class NockedArrow
 		}
 	}
 
-	private static void Clear()
+	internal static void Clear()
 	{
 		if (_visual != null)
 		{

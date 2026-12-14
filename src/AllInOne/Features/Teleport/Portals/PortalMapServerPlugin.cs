@@ -4,11 +4,12 @@ using BepInEx;
 namespace AllInOne;
 
 [BepInPlugin(AllInOnePlugin.PluginGuid + ".PortalMapServer", AllInOnePlugin.PluginName + " Portal Map Server", AllInOnePlugin.PluginVersion)]
+[BepInDependency(AllInOnePlugin.PluginGuid)]
 [BepInProcess("valheim_server.exe")]
 public sealed class PortalMapServerPlugin : BaseUnityPlugin
 {
 	private void Update()
 	{
-		PortalMapNetwork.Poll();
+		if (Settings.Dedicated && PeerSession.Current) PortalMapNetwork.Poll();
 	}
 }

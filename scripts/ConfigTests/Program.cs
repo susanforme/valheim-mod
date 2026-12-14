@@ -1,0 +1,160 @@
+using System;
+using System.IO;
+using System.Text.Json;
+
+static void Require(bool ok, string message)
+{
+	if (!ok) throw new InvalidOperationException(message);
+}
+
+var source = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../src/AllInOne"));
+using var profile = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "valheim.json")));
+var configs = profile.RootElement.GetProperty("configs");
+Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer must never seed the live user file.");
+var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
+Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");
+Require(defaults.GetProperty("Production.Kiln").GetProperty("RangeMeters").GetInt32() == 2, "Incorrect kiln range");
+Require(defaults.GetProperty("Death").GetProperty("KeepSkills").GetBoolean(), "Incorrect skill policy");
+
+Require(defaults.GetProperty("Resources").GetProperty("RangeMeters").GetInt32() == 25, "Incorrect shared range");
+Require(!defaults.GetProperty("Resources").GetProperty("LeaveOne").GetBoolean(), "Incorrect shared item reserve");
+Require(defaults.GetProperty("Crafting.Containers").GetProperty("LeaveOne").GetString() == "Inherit", "Crafting reserve must inherit");
+Require(defaults.GetProperty("Production.General").GetProperty("LeaveOne").GetString() == "On", "Keep independent production reserve");
+var samples = new (string oldSection, string oldKey, string section, string key)[] {
+	("Resources", "RangeMeters", "Resources", "RangeMeters"),
+	("Resources", "LeaveOne", "Resources", "LeaveOne"),
+	("Containers - General", "LeaveOne", "Crafting.Containers", "LeaveOne"),
+	("Automation - 02- General", "Leave One", "Production.General", "LeaveOne"),
+	("1. Death", "KeepInventory", "Death", "KeepInventory"),
+	("1. Death", "KeepSkills", "Death", "KeepSkills"),
+	("1. Death", "KeepFood", "Death", "KeepFood"),
+	("4. Craft from Containers", "CraftFromContainers", "Crafting.Containers", "Enabled"),
+	("4. Craft from Containers", "CraftRange", "Crafting.Containers", "RangeMeters"),
+	("19. Building", "AreaRepairRadius", "Building.Repair", "RangeMeters"),
+	("BuildMenu - Display", "Enable Recipe Pinning", "Building.Menu.Display", "EnableRecipePinning"),
+	("BuildMenu - Display", "Show Pin Indicator", "Building.Menu.Display", "ShowPinIndicator"),
+	("BuildMenu - Display", "Pinned Tab", "Building.Menu.Display", "PinnedTab"),
+	("36. Production", "PerStationAutomation", "Production", "PerStationAutomation"),
+	("FastSwap - General", "Enabled", "Equipment.FastSwap.General", "Enabled"),
+	("FastSwap - Balance", "SprintStaminaCost", "Equipment.FastSwap.Balance", "SprintStaminaCost"),
+	("FastSwap - Features", "AllowAttackCancel", "Equipment.FastSwap.Features", "AllowAttackCancel"),
+	("FastSwap - Features", "AllowWeaponSwitchWhileRunning", "Equipment.FastSwap.Features", "AllowWeaponSwitchWhileRunning"),
+	("FastSwap - Features", "LimitSlowdownRemovalToEquipmentAndConsumables", "Equipment.FastSwap.Features", "LimitSlowdownRemovalToEquipmentAndConsumables"),
+	("Automation - 10- Kiln", "Radius", "Production.Kiln", "RangeMeters"),
+	("Achievements - General", "Enabled", "Achievements.General", "Enabled"),
+	("Reclaim - 2 - Inventory Recycle", "DiscardHotkey(s)", "Crafting.Reclaim.InventoryRecycle", "DiscardHotkey"),
+	("Tame - General", "TamedFedMultiplier", "Taming.General", "TamedFedMultiplier"),
+	("ExtraSlots - Extra slots", "Slots progression enabled", "Inventory.Slots.ExtraSlots", "SlotsProgressionEnabled"),
+	("Encyclopedia", "Enabled", "Crafting.Encyclopedia", "Enabled"),
+	("23. Map", "AutoPinPortals", "Map", "AutoPinPortals")
+};
+foreach (var culture in new[] { "tr-TR", "zh-CN", "en-US" })
+{
+	System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(culture);
+	foreach (var (oldSection, oldKey, section, key) in samples)
+	{
+		var mapped = AllInOne.ConfigSchema.Resolve(oldSection, oldKey);
+		Require(mapped == (section, key), $"Expected {section}.{key}, got {mapped} for {oldSection}.{oldKey}");
+		Require(AllInOne.ConfigSchema.Resolve(section, key) == mapped, $"Canonical key was rewritten: {mapped}");
+		Require(defaults.GetProperty(section).TryGetProperty(key, out _), $"Preset missing: {mapped}");
+	}
+}
+
+Require(AllInOne.ConfigSchema.Resolve("SpawnThat - World", "Rules") == ("World.Spawning", "Rules"), "World data settings must resolve consistently");
+Require(AllInOne.ConfigSchema.Resolve("BetterArchery - Recipes", "Rules") == ("Combat.Bows.Recipes", "Rules"), "Recipe rules must resolve consistently");
+Require(AllInOne.ConfigSchema.Resolve("Transport - Server Carts", "Placement.Offset") !=
+	AllInOne.ConfigSchema.Resolve("Transport - Player Carts", "Placement.Offset"), "Player and server transport rules overlap");
+Require(AllInOne.ConfigSchema.InGroup("Storage.Stack.General", AllInOne.ConfigSchema.Stack) &&
+	!AllInOne.ConfigSchema.InGroup("Storage.Stacked", AllInOne.ConfigSchema.Stack), "Ambiguous module match");
+var groups = new System.Collections.Generic.Dictionary<(string, string), (string, string)>();
+void CheckMapping((string Section, string Key) original)
+{
+	var mapped = AllInOne.ConfigSchema.Resolve(original.Section, original.Key);
+	Require(!groups.TryGetValue(mapped, out var prior) || original == prior, $"{original} and {prior} both map to {mapped}");
+	groups[mapped] = original;
+}
+
+// Also cover module registrations routed through ExtensionSettings.Bind, which
+// receive their section and key dynamically from the original module adapters.
+using var translations = JsonDocument.Parse(File.ReadAllText(Path.Combine(source, "Localization/Translations/en.json")));
+foreach (var item in translations.RootElement.EnumerateObject())
+{
+	if (!item.Name.EndsWith(".name", StringComparison.Ordinal)) continue;
+	var field = item.Name[..^5];
+	int first = field.IndexOf('.');
+	int last = field.LastIndexOf('.');
+	if (first <= 0 || last <= first || !translations.RootElement.TryGetProperty(field[..last] + ".group", out _)) continue;
+	CheckMapping((field[..first] + " - " + field[(first + 1)..last], field[(last + 1)..]));
+}
+var literal = new System.Text.RegularExpressions.Regex("""Settings\.(?:Module|Bind)(?:<\w+>)?\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,""");
+foreach (var file in Directory.EnumerateFiles(source, "*.cs", SearchOption.AllDirectories))
+{
+	foreach (System.Text.RegularExpressions.Match call in literal.Matches(File.ReadAllText(file)))
+		CheckMapping((call.Groups[1].Value, call.Groups[2].Value));
+}
+Require(groups.Count > 1000, "Source scan did not cover config bindings.");
+Console.WriteLine($"{samples.Length} preset mappings, 3 locales, {groups.Count} unique registration names passed.");
+
+// Representative delta load. Keep the section/key pair separate even where the
+// old concatenated IDs would alias, and never index a local preference.
+var schema = new AllInOne.ConfigSchemaSync();
+object setting = new(), other = new();
+schema.Register("A_B", "C", setting, typeof(float), true);
+schema.Register("A", "B_C", other, typeof(int), true);
+schema.Register("A", "Local", new(), typeof(bool), false);
+Require(schema.Count == 2, "Local preferences entered the network schema");
+Require(schema.Lookup("A_B", "C", typeof(float)) == setting, "Ambiguous wire key");
+Require(schema.Lookup("A", "B_C", typeof(int)) == other, "Ambiguous section");
+Require(schema.Lookup("A", "B_C", typeof(string)) == null, "Wrong wire type accepted");
+Require(schema.Lookup("A", "Local", typeof(bool)) == null, "Local preference accepted from server");
+Require(schema.Lookup("A", "Unknown", typeof(int)) == null, "Unknown delta accepted");
+schema.Register("A", "B_C", other, typeof(int), false);
+Require(schema.Count == 1 && schema.Lookup("A", "B_C", typeof(int)) == null, "Disabled registration remained cached");
+schema.Register("A", "B_C", other, typeof(int), true);
+Require(schema.Count == 2 && schema.Lookup("A", "B_C", typeof(int)) == other, "New registration unavailable");
+object server = new(), staleServer = new();
+Require(AllInOne.ConfigSchemaSync.FromServer(server, server, null), "Handshake rejected before PeerInfo");
+Require(AllInOne.ConfigSchemaSync.FromServer(server, server, server), "Current server rejected");
+Require(!AllInOne.ConfigSchemaSync.FromServer(staleServer, server, null), "Foreign sender accepted");
+Require(!AllInOne.ConfigSchemaSync.FromServer(staleServer, staleServer, server), "Old server accepted");
+Require(!AllInOne.ConfigSchemaSync.FromServer(server, null, null), "Session cleared but server still accepted");
+for (int n = schema.Count; n < 2400; n++)
+	schema.Register("Registry", n.ToString(), new(), typeof(int), true);
+long before = GC.GetAllocatedBytesForCurrentThread();
+for (int n = 0; n < 10000; n++)
+	Require(schema.Lookup("A", "B_C", typeof(int)) == other, "Registration lost during repeated partial updates");
+long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+Require(bytes < 1024, $"Unnecessary allocation per lookup: {bytes} bytes");
+Console.WriteLine($"Sync registry: 2400 settings, 10000 lookups, {bytes} bytes allocated.");
+Require(schema.ValidCount(true, 2401, true), "Versioned snapshot rejected");
+Require(schema.ValidCount(true, 2400, false), "Unversioned snapshot rejected");
+Require(!schema.ValidCount(true, 2400, true), "Incomplete snapshot accepted");
+Require(!schema.ValidCount(true, 2402, true), "Oversized snapshot accepted");
+Require(schema.ValidCount(false, 1, true), "Single-key hot reload rejected");
+Require(!schema.ValidCount(false, 2401, true), "Extra delta key accepted");
+Require(!schema.ValidCount(false, 0, true), "Empty delta accepted");
+Require(!schema.ValidCount(false, -1, false), "Negative count accepted");
+var parts = new AllInOne.ConfigSchemaSync.Fragments(2);
+Require(parts.Add(1, 2, new byte[] { 3 }) == null, "Incomplete fragment sequence accepted");
+void InvalidFragment(int index, int total)
+{
+	try { parts.Add(index, total, new byte[] { 9 }); }
+	catch (InvalidDataException) { return; }
+	throw new Exception($"Invalid fragment accepted: {index}/{total}");
+}
+InvalidFragment(1, 2);
+InvalidFragment(-1, 2);
+InvalidFragment(2, 2);
+InvalidFragment(0, 3);
+Require(parts.Add(0, 2, new byte[] { 1, 2 }).AsSpan().SequenceEqual(new byte[] { 1, 2, 3 }), "Out-of-order packet rebuilt incorrectly");
+Console.WriteLine("Snapshot, delta and fragment validation passed.");
+var timer = new AllInOne.ConfigSchemaSync.ReceiveTimeout();
+Require(!timer.Expired(700), "Version negotiation must not trigger config timeouts");
+timer.Wait(700);
+timer.Wait(740);
+Require(!timer.Expired(759) && timer.Expired(760), "An unrelated delta indefinitely delayed an incomplete snapshot");
+timer.Clear();
+Require(!timer.Expired(800), "An old timeout survived a session switch");
+timer.Wait(800);
+timer.Clear();
+Require(!timer.Expired(900), "Completed packet failed after receipt");

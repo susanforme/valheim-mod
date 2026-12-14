@@ -1,5 +1,6 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using BepInEx.Configuration;
+using BalrondExtraSkills;
 using UnityEngine;
 
 namespace AllInOne;
@@ -8,7 +9,7 @@ internal static class Movement
 {
 	private static Player _swimPlayer;
 
-	private static float _baseSwimSpeed;
+	private static float _baseSwimSpeed, _baseSwimMin, _baseSwimMax;
 
 	private static Player _regenPlayer;
 
@@ -50,17 +51,12 @@ internal static class Movement
 		bool num3 = Mathf.Abs(num - 1f) < 0.001f && Mathf.Abs(num2 - 1f) < 0.001f;
 		if (localPlayer != _regenPlayer)
 		{
+			RestoreRegen();
 			_regenPlayer = localPlayer;
-			_regenApplied = false;
 		}
 		if (num3)
 		{
-			if (_regenApplied)
-			{
-				localPlayer.m_staminaRegen = _baseRegen;
-				localPlayer.m_staminaRegenDelay = _baseRegenDelay;
-				_regenApplied = false;
-			}
+			RestoreRegen();
 			return;
 		}
 		if (!_regenApplied)
@@ -99,23 +95,12 @@ internal static class Movement
 		bool num8 = Near1(num) && Near1(num2) && Near1(num3) && Near1(num4) && Near1(num5) && Near1(num6) && Near1(num7);
 		if (localPlayer != _landPlayer)
 		{
+			RestoreLand();
 			_landPlayer = localPlayer;
-			_landApplied = false;
 		}
 		if (num8)
 		{
-			if (_landApplied)
-			{
-				localPlayer.m_speed = _baseJog;
-				localPlayer.m_walkSpeed = _baseWalk;
-				localPlayer.m_runSpeed = _baseRun;
-				localPlayer.m_crouchSpeed = _baseCrouch;
-				localPlayer.m_jumpForce = _baseJump;
-				localPlayer.m_runStaminaDrain = _baseRunDrain;
-				localPlayer.m_sneakStaminaDrain = _baseSneakDrain;
-				localPlayer.m_jumpStaminaUsage = _baseJumpStamina;
-				_landApplied = false;
-			}
+			RestoreLand();
 			return;
 		}
 		if (!_landApplied)
@@ -123,7 +108,7 @@ internal static class Movement
 			_baseJog = localPlayer.m_speed;
 			_baseWalk = localPlayer.m_walkSpeed;
 			_baseRun = localPlayer.m_runSpeed;
-			_baseCrouch = localPlayer.m_crouchSpeed;
+			_baseCrouch = SneakSpeedBonus.BaseSpeed(localPlayer);
 			_baseJump = localPlayer.m_jumpForce;
 			_baseRunDrain = localPlayer.m_runStaminaDrain;
 			_baseSneakDrain = localPlayer.m_sneakStaminaDrain;
@@ -133,7 +118,7 @@ internal static class Movement
 		localPlayer.m_speed = _baseJog * num;
 		localPlayer.m_walkSpeed = _baseWalk * num;
 		localPlayer.m_runSpeed = _baseRun * num2;
-		localPlayer.m_crouchSpeed = (localPlayer.IsEncumbered() ? _baseCrouch : (_baseCrouch * num3));
+		SneakSpeedBonus.SetBaseSpeed(localPlayer, localPlayer.IsEncumbered() ? _baseCrouch : _baseCrouch * num3);
 		localPlayer.m_jumpForce = _baseJump * Mathf.Sqrt(num4);
 		localPlayer.m_runStaminaDrain = _baseRunDrain * num5;
 		localPlayer.m_sneakStaminaDrain = _baseSneakDrain * num6;
@@ -156,11 +141,55 @@ internal static class Movement
 		float num2 = Mathf.Clamp(AllInOnePlugin.SwimStaminaPercent.Value, 0f, 100f) / 100f;
 		if (localPlayer != _swimPlayer)
 		{
+			RestoreSwim();
 			_swimPlayer = localPlayer;
 			_baseSwimSpeed = localPlayer.m_swimSpeed;
+			_baseSwimMin = localPlayer.m_swimStaminaDrainMinSkill;
+			_baseSwimMax = localPlayer.m_swimStaminaDrainMaxSkill;
 		}
 		localPlayer.m_swimSpeed = _baseSwimSpeed * num;
 		localPlayer.m_swimStaminaDrainMinSkill = Diving.DiveSettings._swimStaminaDrainMinSkill.Value * num2;
 		localPlayer.m_swimStaminaDrainMaxSkill = Diving.DiveSettings._swimStaminaDrainMaxSkill.Value * num2;
+	}
+
+	private static void RestoreLand()
+	{
+		var localPlayer = _landPlayer;
+		if (!_landApplied || localPlayer == null) { _landApplied = false; return; }
+		localPlayer.m_speed = _baseJog;
+		localPlayer.m_walkSpeed = _baseWalk;
+		localPlayer.m_runSpeed = _baseRun;
+		SneakSpeedBonus.SetBaseSpeed(localPlayer, _baseCrouch);
+		localPlayer.m_jumpForce = _baseJump;
+		localPlayer.m_runStaminaDrain = _baseRunDrain;
+		localPlayer.m_sneakStaminaDrain = _baseSneakDrain;
+		localPlayer.m_jumpStaminaUsage = _baseJumpStamina;
+		_landApplied = false;
+	}
+
+	private static void RestoreRegen()
+	{
+		var localPlayer = _regenPlayer;
+		if (!_regenApplied || localPlayer == null) { _regenApplied = false; return; }
+		localPlayer.m_staminaRegen = _baseRegen;
+		localPlayer.m_staminaRegenDelay = _baseRegenDelay;
+		_regenApplied = false;
+	}
+
+	private static void RestoreSwim()
+	{
+		if (_swimPlayer == null) return;
+		_swimPlayer.m_swimSpeed = _baseSwimSpeed;
+		_swimPlayer.m_swimStaminaDrainMinSkill = _baseSwimMin;
+		_swimPlayer.m_swimStaminaDrainMaxSkill = _baseSwimMax;
+	}
+
+	internal static void Reset()
+	{
+		SneakSpeedBonus.ResetRuntimeState();
+		RestoreLand();
+		RestoreRegen();
+		RestoreSwim();
+		_landPlayer = _regenPlayer = _swimPlayer = null;
 	}
 }

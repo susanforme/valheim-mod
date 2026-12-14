@@ -68,7 +68,7 @@ internal static class MapPins
 
 	private static void Import()
 	{
-		string filePath = FilePath;
+		string filePath = File.Exists(FilePath) ? FilePath : DataPaths.LegacyMapPins;
 		if (!File.Exists(filePath))
 		{
 			return;

@@ -2,53 +2,83 @@
 
 ## 在 ConfigurationManager 中设置
 
-按 **F1 → AllInOne → 00 分类导航 → 一级分类**。下拉框默认选「全部」。选「01 生产自动化」后，展开「01 生产自动化 / 炭窑」即可找到「炭窑搜索半径（米）」。整合包预设为 **2 米**，修改它不会影响熔炉或高炉。将鼠标停在选项上可查看用途、单位、联机控制范围和原始配置键。
+按 **F1 → AllInOne → 00 分类导航 → 一级分类**。下拉框默认选「全部」。选「01 生产自动化」后，展开「01 生产自动化 / 炭窑」即可找到「炭窑搜索半径（米）」。整合包预设为 **2 米**，修改它不会影响熔炉或高炉。将鼠标停在选项上可查看用途、单位、联机控制范围和当前配置键。
 
-「一级分类」只在本机保存（`[0. Menu] TopicFilter`），只筛选 AllInOne 的分组，不会开关功能或更改服务器规则。搜索两个或更多字符时可以跨分类查找，清空搜索框后恢复之前选中的分类。若筛选后仍能看到其他分类，请检查 ConfigurationManager 的「Show unbrowsable settings」是否已开启。
+「一级分类」只在本机保存（`[Display.Menu] TopicFilter`），只筛选 AllInOne 的分组，不会开关功能或更改服务器规则。搜索两个或更多字符时可以跨分类查找，清空搜索框后恢复之前选中的分类。若筛选后仍能看到其他分类，请检查 ConfigurationManager 的「Show unbrowsable settings」是否已开启。
 
-| 在 F1 中查找 | 保留的配置节与键 | 整合包预设 |
+| 在 F1 中查找 | 当前配置节与键 | 整合包预设 |
 | --- | --- | --- |
-| 按设备独立配置 | `[36. Production] PerStationAutomation` | 开启 |
-| 炭窑搜索半径 | `[Automation - 10- Kiln] Radius` | 2 米 |
-| 容器取材半径 | `[4. Craft from Containers] CraftRange` | 25 米 |
-| 范围修理半径 | `[19. Building] AreaRepairRadius` | 15 米 |
-| 冲刺切换耐力消耗 | `[FastSwap - Balance] SprintStaminaCost` | 0 |
-| 保留物品、保留技能、保留食物效果 | `[1. Death] KeepInventory / KeepSkills / KeepFood` | 开、开、关 |
+| 共享取材半径 | `[Resources] RangeMeters` | 25 米 |
+| 默认保留最后一件 | `[Resources] LeaveOne` | 关闭 |
+| 制作保留最后一件 | `[Crafting.Containers] LeaveOne` | `Inherit`，跟随共享规则 |
+| 按设备生产保留最后一件 | `[Production.General] LeaveOne` | `On`，独立保留一件 |
+| 按设备独立配置 | `[Production] PerStationAutomation` | 开启 |
+| 炭窑搜索半径 | `[Production.Kiln] RangeMeters` | 2 米 |
+| 容器取材半径 | `[Crafting.Containers] RangeMeters` | 0，继承共享半径 |
+| 范围修理半径 | `[Building.Repair] RangeMeters` | 15 米 |
+| 冲刺切换耐力消耗 | `[Equipment.FastSwap.Balance] SprintStaminaCost` | 0 |
+| 保留物品、保留技能、保留食物效果 | `[Death] KeepInventory / KeepSkills / KeepFood` | 开、开、关 |
 
-AllInOne 不再绘制设置窗口。旧窗口的快捷键、位置、宽高和分类栏不再注册，旧文件中即使留有这些键也不会生效。蓝图复制确认和玩家传送列表保留，缩放和透明度只影响游戏窗口。蓝图范围统一在 F1 调整。
+制作、各设备和共享生产模式的取材半径设为 0 时继承 `[Resources] RangeMeters`（1 到 200 米）。例如把共享半径改为 12 米，新装时制作可取到 12 米内的材料，炭窑仍为 2 米。将炭窑的 `RangeMeters` 改为 0 后，它才跟随共享半径。维修、附近仓库和快速存入保留各自范围，维修半径设为 0 恢复原版。
+
+制作和按设备生产的 `LeaveOne` 支持 `Inherit`、`On`、`Off`，依次代表跟随共享值、每个箱子内每种材料保留一件、可取完。玩家主动操作优先，自动化会跳过正在使用、已预留或不再有权限的箱子。调整取材范围或保留数量不会扩大访问权限。
+
+设置窗口由 ConfigurationManager 提供。蓝图复制确认和玩家传送列表保留，缩放和透明度只影响游戏窗口。蓝图范围统一在 F1 调整。
 
 - 标记首领祭坛、标记地牢与地标、重载游戏翻译改为可选快捷键。默认均未绑定，打开配置或加载文件不会执行这些操作。
 - 箱子行数、自动标记排除名单和共享自动化的设备排除名单使用原有文本格式。例如箱子行数填 `piece_chest_wood=5,piece_chest_blackmetal=8`。多项用英文逗号隔开，具体示例见各项说明。
 - 包内 [ConfigurationManager](https://github.com/shudnal/ConfigurationManager) 1.1.28 读取插件注册的 BepInEx 配置项。找不到设置时检查搜索、分类折叠和只读项过滤。服务端无需安装可视化管理器。
-- 新增设置时在 [Bindings.cs](Core/Bindings.cs) 或相应模块中使用 [Settings.Bind](Core/Settings.cs)，使用 `Loc.T` 读取[中英文词库](Localization/Translations)中的显示名和说明，在 [ConfigLabels.cs](Localization/ConfigLabels.cs) 中维护一级分类编号和功能分组。注册顺序决定组内排序，修改显示文字不改变存储键或同步协议。仅纯本机偏好可加入 `Settings.Local`，新增同步类型需检查 [ServerSync.cs](Core/ServerSync.cs) 的收发类型。
+- 新增设置时在 [Bindings.cs](Core/Bindings.cs) 或相应模块中使用 [Settings.Bind](Core/Settings.cs)，使用 `Loc.T` 读取[中英文词库](Localization/Translations)中的显示名和说明，在 [ConfigLabels.cs](Localization/ConfigLabels.cs) 中维护一级分类编号和功能分组。注册顺序决定组内排序。配置落盘和同步统一采用 [ConfigSchema.cs](Core/ConfigSchema.cs) 的分节和键名，不随显示语言改变。仅纯本机偏好可加入 `Settings.Local`，新增同步类型需检查 [ServerSync.cs](Core/ServerSync.cs) 的收发类型。
 
 ## 安装和服务端控制
 
-- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 47.4.0。专服无须打开图形菜单。
+- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.0.0。专服无须打开图形菜单。
 - 服务器下发完整配置后，加入者只能查看玩法项。远程管理员仅可通过生物传送的草稿流程提交该模块规则，由服务器验证权限与版本后应用。界面布局、语言、显示和快捷键等偏好保留在本机。离开世界后恢复本机值。
 - 房主可在游戏中修改。专服每两秒检查一次配置文件，写入稳定一秒后重新读取，生效的变更同步到在线客户端。初次创建对象时应用的设置（如高炉额外矿种）需要重新加载对象，角色加载和成就补录设置在下次相应加载时应用。修改 DLL、可选扩展或版本后重启各端。
 - [整合包清单](../../profiles/valheim.json) 只写预设值，其余项由插件首次启动补齐。升级时清理下表的独立 DLL，保留旧配置备份。各模块支持的旧数据导入范围见升级说明。不要同时加载 Unbound。切换前备份角色和世界，尤其是成就模块默认会清除角色及物品的作弊标记，退服不会撤销已经写入的存档变化。
 
+## 从独立 MOD 迁移
+
+1. 退出游戏并停止服务器，备份角色、世界和整个 BepInEx 目录。各端移走已整合的独立 DLL 和预加载器，保留它们在 `BepInEx/config` 下的原配置。个别模块还需保留角色数据、配方或规则文件，见下文各模块说明。
+2. 首次启动时按以下顺序决定各配置项的值。已有 `Anonymous.AllInOne.cfg` 中的当前键优先，其次为独立 MOD 可识别的等价设置，再取整合包 `Anonymous.AllInOne.defaults.cfg` 的预设，最后用代码默认值。多个来源映射到同一项时按[读取顺序](Core/LegacyModuleConfig.cs)取首个映射。保留了旧独立 MOD 的取材范围时，该范围会独立生效。想改用共享范围，请将对应范围设为 0。
+3. 核对 BepInEx 日志中的导入、保留和跳过记录。统一导入器按源文件在 `[AllInOne.Migrations]` 记录处理标记，已处理的来源不会因重置某项再次导入。旧配置只读。后续通过 F1 或 `Anonymous.AllInOne.cfg` 调整。独立模块专用的数据导入流程另见下文。
+4. 在角色和世界副本里复核物品、技能、船只、传送门和自动化，再正常保存并重进。回退须一起恢复备份的插件、配置、角色和世界。
+
+兼容范围是原独立 MOD 中当前仍有等价实现的设置与支持的旧存档数据。已退役的功能（例如 FortifyFloor）不会自动恢复。未发布的 AllInOne 开发版配置不在迁移范围内。下文带版本号的章节记录各批次功能来源与注意事项，安装时统一使用当前整合包对应版本。
+
+### 支持范围与旧存档
+
+统一导入器识别 50 个独立 `.cfg` 来源。其中 49 个支持全部或部分等价设置，FortifySkillsReborn 的 `FortifyFloor` 仅提示，无对应规则。HammerTime、MorePrefabs、CDEV、SmartCraftStorage、StorageMaster、DeathTweaks 等仅导入已核实的选项。例如 CDEV 只转换快捷键，不能据此推断旧额外栏位中的物品已搬移。独立 YAML 和模块专用导入器另计。
+
+| 来源 | 处理方式 |
+| --- | --- |
+| Unbound v41 的 `leka2.unbound.cfg` | 优先级低于相应的专项独立 MOD。按原配置节、键和类型匹配 206 个固定配置及 24 个技能倍率。跳过已移除或已替换的 32 个固定选项 |
+| Unbound 角色 | 导入锁定格、守护之力和回家、玩家、地图三种传送冷却。已有新值优先，一次导入后解锁不会复活旧锁 |
+| Unbound 世界 | 由熔炉当前所有者接管暂存产物并记录导入标记，避免重复产出。蓝图免支撑标记仍受当前服务器开关约束 |
+| Unbound 文件 | 没有新蓝图时，从 `Unbound_blueprints/*.vtbp` 读取版本 2 蓝图。没有新标记文件时读取 `Unbound_pins.txt`。均位于 BepInEx/config 下，只读旧文件 |
+| 技能、背包、额外栏位及长船 | 保留可识别的旧字段。技能记录逐项校验，坏记录不应覆盖已迁移进度。更换栏位 MOD 前按对应插件说明转移装备并备份角色 |
+| LetMeTameYou | [旧 YAML 清单](../../docs/LetMeTameYou/README.md)导入服务器维护的规则，客户端按服务器下发的版本生效 |
+
 ## 1.0.23 整合包预设对照
 
-以整合前的 [valheim.json](../../profiles/valheim.json)（提交 `95ac17d`）为准。移除的 41 个独立包中，以下 10 个在原清单里有自定义设置。新配置写入 `Anonymous.AllInOne.cfg`，驯养清单由内置规则提供。安装器保留已有配置时，用户已保存的值仍然优先。
+以整合前的 [valheim.json](../../profiles/valheim.json)（提交 `95ac17d`）为准。移除的 41 个独立包中，以下 10 个在原清单里有自定义设置。下表列出这些来源在当前配置中的位置。整合包预设只分发到 `Anonymous.AllInOne.defaults.cfg`。
 
 | 原模块 | AllInOne 配置节 | 整合包预设与范围 |
 | --- | --- | --- |
-| ExtraSlots | `ExtraSlots - Extra slots` | `Slots progression enabled = false`，额外栏位不按进度解锁。 |
-| AAABuildMenu | `BuildMenu - Display` | 建造菜单快捷固定、固定标记、已固定标签页均关闭。保留 RecipePinner 独立快捷键和材料追踪。 |
-| CraftFromContainers | `4. Craft from Containers` | `ContainerRange` 改为 `CraftRange`，25 米。 |
-| LazyVikings | `Automation - 10- Kiln` | 开启按设备独立配置，炭窑半径 2 米，其他设备不受影响。 |
-| DeathTweaks | `1. Death` | `KeepAllItems = true` 对应 `KeepInventory = true`，`ReduceSkills = false` 对应 `KeepSkills = true`。普通死亡和世界强制重置技能均保留技能。 |
-| FortifySkillsReborn | `1. Death` | 原 `FortifyFloor` 仅在技能会降低时限制损失。原预设已禁止死亡降级，因此沿用 `KeepSkills = true`。移除强化系统后不再计算强化下限，手动关闭保留技能时按世界规则结算。 |
-| FastSwap | `FastSwap - General / Balance / Features` | 开启，冲刺切换消耗 0，允许攻击取消和跑动切换，仅装备和消耗品免减速。 |
-| Quick Stack | `Stack - 9 - Localization` | 三个按钮默认跟随游戏语言，中文显示「整理、补货、存储」。已保存的自定义标签优先。 |
-| Recycle N Reclaim | `Reclaim - 2 - Inventory Recycle` | 拖曳回收快捷键为 `Backspace + LeftAlt`。 |
-| LetMeTameYou | `Tame - General` | 驯服后饱食时长倍率 4。原 YAML 的 86 种生物规则已写入 [TameDefaults.cs](Features/Taming/Domestication/TameDefaults.cs)，默认驯服时间 180 秒，可用「生物规则覆盖」单独调整。 |
+| ExtraSlots | `Inventory.Slots.ExtraSlots` | `SlotsProgressionEnabled = false`，额外栏位不按进度解锁。 |
+| AAABuildMenu | `Building.Menu.Display` | 建造菜单快捷固定、固定标记、已固定标签页均关闭。保留 RecipePinner 独立快捷键和材料追踪。 |
+| CraftFromContainers | `Crafting.Containers` | 原 `ContainerRange` 导入 `RangeMeters`。全新安装为 0，继承公共的 25 米。 |
+| LazyVikings | `Production.Kiln` | 开启按设备独立配置，炭窑半径 2 米，其他设备不受影响。 |
+| DeathTweaks | `Death` | `KeepAllItems = true` 对应 `KeepInventory = true`，`ReduceSkills = false` 对应 `KeepSkills = true`。普通死亡和世界强制重置技能均保留技能。 |
+| FortifySkillsReborn | `Death` | 原 `FortifyFloor` 仅在技能会降低时限制损失。原预设已禁止死亡降级，因此沿用 `KeepSkills = true`。移除强化系统后不再计算强化下限，手动关闭保留技能时按世界规则结算。 |
+| FastSwap | `Equipment.FastSwap.General / .Balance / .Features` | 开启，冲刺切换消耗 0，允许攻击取消和跑动切换，仅装备和消耗品免减速。 |
+| Quick Stack | `Storage.Stack.Localization` | 三个按钮默认跟随游戏语言，中文显示「整理、补货、存储」。已保存的自定义标签优先。 |
+| Recycle N Reclaim | `Crafting.Reclaim.InventoryRecycle` | 拖曳回收快捷键 `DiscardHotkey` 为 `Backspace + LeftAlt`。 |
+| LetMeTameYou | `Taming.General` | 驯服后饱食时长倍率 4。原 YAML 的 86 种生物规则已写入 [TameDefaults.cs](Features/Taming/Domestication/TameDefaults.cs)，默认驯服时间 180 秒，可用「生物规则覆盖」单独调整。 |
 
 ## 47.4.0 航海、仓储与装备外观
 
-所有客户端、房主和专服更新到 47.4.0 并重启。安装过下表中的独立插件时，先备份角色、世界和配置，再将独立插件移出各端的 `BepInEx/plugins`。如果用过 CDEV EquipmentSlots，移除前先取回墓碑物品，把旧装备栏、快捷槽、箭袋及额外格中的物品移入普通背包或箱子，再保存角色。新规则在 `Anonymous.AllInOne.cfg` 中统一配置。
+所有客户端、房主和专服统一更新并重启。安装过下表中的独立插件时，先备份角色、世界和配置，再将独立插件移出各端的 `BepInEx/plugins`。如果用过 CDEV EquipmentSlots，移除前先取回墓碑物品，把旧装备栏、快捷槽、箭袋及额外格中的物品移入普通背包或箱子，再保存角色。新规则在 `Anonymous.AllInOne.cfg` 中统一配置。
 
 | 原独立 MOD | AllInOne 中的入口和行为 |
 | --- | --- |
@@ -67,7 +97,7 @@ AllInOne 不再绘制设置窗口。旧窗口的快捷键、位置、宽高和�
 **航行与卸货**
 
 - 新船默认自然风。掌舵人切换顺风时由服务器核对操舵者、距离及权限，状态跟随本船保存。服务器可关闭 `AllowTailwind`，或要求有人掌舵才生效。乘客罗盘、耐久警示线（默认 30%）、单位、位置及缩放可在 F1 自行调整。
-- `Sailing - Ships` 下的 `CrewFalloff` 与 `SteeringMultiplier` 沿用独立插件默认值 0。想开启可分别设为 `0.1` 和 `1`。等档三人总推力为单人推力的 2.71 倍，仍受总推力和船速上限限制。左右同档可抵消转向，倒档反向。服务器统一档位倍率、节奏、推力和耐力，玩家可调音量及显示。旧 VikingOarsmen 配置不会自动导入。
+- `Sailing.Ships` 下的 `CrewFalloff` 与 `SteeringMultiplier` 沿用独立插件默认值 0。想开启可分别设为 `0.1` 和 `1`。等档三人总推力为单人推力的 2.71 倍，仍受总推力和船速上限限制。左右同档可抵消转向，倒档反向。服务器统一档位倍率、节奏、推力和耐力，玩家可调音量及显示。旧 VikingOarsmen 配置仅导入有对应实现的设置。
 - 拆船沿用工具锤、工作台、建造区及守护石检查。有人在船上、船舱非空、正在使用或船只正在卸货、传送或升级时拒绝拆除。材料按游戏规则返还。
 - 卸货前离舵或放下板车。以货舱为中心默认 10 米，最多选 12 个有权限的空闲目标。先选板车再选固定箱，每类优先装有同类物品的目标，放不下的留在原处。实际接收目标有可高亮部件时默认亮 5 秒。标准板车的质量默认上限为 100，设 0 可关。助力效果默认匹配 `Potion_strength`，可配置挂接距离及翻车挂接。
 
@@ -108,8 +138,8 @@ AllInOne 内置 [Smoothbrain Network 1.1.1](https://valheim.hexium.gg/mods/Smoot
 ### 升级与配置
 
 1. 退出游戏并停服，备份角色、世界和 BepInEx。自行安装过 Smoothbrain Network 的用户须将独立插件目录（含 `Network.dll`）移出 BepInEx，保留 `BepInEx/config/org.bepinex.plugins.network.cfg`。两个插件不能共存。
-2. 单机、房主、加入者和专服都安装 47.2.0 并重启。增量包适用于已装本整合包 46.0.0、47.0.0 或 47.1.0 的用户，含 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`、`BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll` 和 ValheimCN 1.3.36，不含配置。跨版本升级还需按下文移走已整合的旧插件。联机需要各端版本一致。
-3. 首次找到旧配置时，将 17 个旧选项中缺失的值导入 `Anonymous.AllInOne.cfg` 的 `Network - …` 各节。已有值优先，On/Off 转为布尔值。成功后在 `[AllInOne.Migrations]` 写入 `Network = 1`，之后只读新配置。旧文件保留作备份。网络模块不增加角色或世界存档字段。
+2. 各端安装同版 AllInOne 主插件、预加载器和整合包依赖后重启。
+3. 首次找到旧配置时，将 17 个旧选项中缺失的值导入 `Anonymous.AllInOne.cfg` 的 `Network.*` 各节。已有值优先，On/Off 转为布尔值。成功后在 `[AllInOne.Migrations]` 写入 `org.bepinex.plugins.network.cfg = 1`，之后只读新配置。旧文件保留作备份。网络模块不增加角色或世界存档字段。
 4. 在 **F1 → AllInOne → 09 世界与采集** 搜索「网络」。新增总开关默认开启。共 18 项，只有「记录补丁冲突」由本机控制，其余单机读本机，联机由房主或专服同步。连接参数在同步完成后应用，改值后最多约一秒刷新。修改插件、切换冲突插件须重启。
 
 ### 生效范围
@@ -125,11 +155,7 @@ AllInOne 内置 [Smoothbrain Network 1.1.1](https://valheim.hexium.gg/mods/Smoot
 
 整合包由 32 项减至 30 项。AllInOne 47.1.0 的 `CommunityPatch` 统一接管 MidnightMods-ValheimCommunityPatch 0.49.0 和 BarryWhite-ValPerfPatcher 1.0.32 在本包中的一部分修复与优化。**本版供副本试用，尚未完成实机存档及联机验收。**
 
-### 从 47.0.0 升级
-
-先退出游戏、停服并备份角色、世界和 BepInEx。已装 47.0.0 的用户可用增量包替换下文列出的两个 AllInOne DLL，随包的 ValheimCN 仍为 1.3.36。增量包不含配置，完整包带有预设。单机、房主、加入者及专服都应升级到 47.1.0 并重启，先在副本上验证。
-
-如保留两份旧插件配置，首次启动会单独补读这次新增的 10 个选项。旧版已导入过的键不会重新导入。已有 AllInOne 值优先，成功后分别写入 `CommunityPatch.47.1`、`ValPerfPatcher.47.1` 迁移标记。没有旧文件时使用新配置及默认值。
+### 功能与限制
 
 | 新增功能 | 默认行为和边界 |
 | --- | --- |
@@ -139,12 +165,12 @@ AllInOne 内置 [Smoothbrain Network 1.1.1](https://valheim.hexium.gg/mods/Smoot
 
 **副本验收建议**　用同一角色和世界副本对比开关前后的大型基地、建筑高亮、雨雪、拆除、蓝图和跨区块地形编辑。保存重进后检查地基、道路、耕地与地图。测试群系图时比较同种子、同游戏版本生成的结果，不要为测速删除旧存档。专服和房主分别测试冲突配置、晚加入、切服和版本不匹配。建筑和地形显示选项可在本机切换，群系图开关在下次游戏请求生成时生效。
 
-### 从 46.0.0 升级
+### 从独立社区修复插件升级
 
-1. 退出游戏并停服，备份角色、世界和整个 BepInEx 目录。房主、加入者和专服都要升级。跨版本升级还需逐批执行旧版插件清理步骤。
+1. 退出游戏并停服，备份角色、世界和整个 BepInEx 目录。房主、加入者和专服都要升级。
 2. 将 `BepInEx/plugins/MidnightMods-ValheimCommunityPatch/`、`BepInEx/plugins/BarryWhite-ValPerfPatcher/` 和 `BepInEx/patchers/BarryWhite-ValPerfPatcher/` 移到 BepInEx 目录外。自定义安装路径也要检查 `ValheimCommunityPatch.dll`、`ValPerfPatcher.dll` 和 `ValPerfPatcher.Preloader.dll`。直接覆盖解压会留下冲突文件，可能导致 AllInOne 无法加载。
-3. 各端安装 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll` 和 `BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll`，保留整合包依赖。随包更新 ValheimCN 至 1.3.36。预加载器只在内存中补齐旧模组使用的 SoftReference.Name 访问器，不修改游戏文件。更换 DLL 后重启对应进程。
-4. 首次启动前，保留 `BepInEx/config/MidnightsFX.ValheimCommunityPatch.cfg` 和 `BepInEx/config/valheimmods.ValPerfPatcher.cfg`。各端只导入已支持的配置，目标为 `BepInEx/config/Anonymous.AllInOne.cfg` 下的 `CommunityPatch - …` 各节，已有新值优先。寻路连接上限只处理一次，两个旧开关冲突时优先采用 ValPerfPatcher 的设置。成功导入后在 `[AllInOne.Migrations]` 分别记录 `CommunityPatch` 和 `ValPerfPatcher`，之后只读新值。未支持项留在旧文件中。
+3. 各端安装 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll` 和 `BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll`，保留整合包依赖。预加载器只在内存中补齐旧模组使用的 SoftReference.Name 访问器，不修改游戏文件。更换 DLL 后重启对应进程。
+4. 首次启动前，保留 `BepInEx/config/MidnightsFX.ValheimCommunityPatch.cfg` 和 `BepInEx/config/valheimmods.ValPerfPatcher.cfg`。各端只导入已支持的配置，目标为 `BepInEx/config/Anonymous.AllInOne.cfg` 下的 `World.Patches.*` 各节，已有新值优先。寻路连接上限只处理一次，两个旧开关冲突时优先采用 ValPerfPatcher 的设置。成功导入后在 `[AllInOne.Migrations]` 以旧配置文件名记录各自的导入状态，之后只读新值。未支持项留在旧文件中。
 5. 在世界和角色副本上检查建筑、箱子、地图、旧模组地点和保存重进。建筑角度纠正和已销毁对象记录回收在新安装时默认关闭，旧配置可能将其打开，请先核对。缺失资源保护只保留尚存的记录，无法还原之前已经丢失的数据。回退时一起恢复升级前的插件、配置、世界和角色备份。
 
 ### 生效范围
@@ -164,7 +190,7 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 ## 46.0.0 弓术、钓鱼、生态、技能、长船与背包
 
-整合包从 39 项减至 32 项。**先退出游戏并停服，备份角色、世界和整个 BepInEx 目录。先用角色和世界副本试升级。** 房主、加入者和专服都安装 AllInOne 46.0.0，保留同一整合包的 Jötunn 2.30.3 和清单依赖。更新 ValheimCN 到 1.3.35。专服继续使用主插件同步玩法，传送门服务入口只负责传送门。
+整合包从 39 项减至 32 项。**先退出游戏并停服，备份角色、世界和整个 BepInEx 目录。先用角色和世界副本试升级。** 房主、加入者和专服都安装同版主插件和清单依赖。专服继续使用主插件同步玩法，传送门服务入口只负责传送门。
 
 | 原独立包 | 内置范围 | 升级时检查 |
 | --- | --- | --- |
@@ -185,7 +211,7 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 ### 世界生成规则
 
-启动时导入配置目录内的 `spawn_that.world_spawners*.cfg`。新位置为 `[SpawnThat - World]` 下的 `Rules`，格式参考[内置规则](Features/World/WorldSpawns.json)。沿用 `WorldSpawner.编号`，已有编号覆盖对应的游戏列表项，新编号追加。同编号的本机旧规则优先于内置规则。保留相关生物插件，否则该条目无法解析。
+启动时导入配置目录内的 `spawn_that.world_spawners*.cfg`。新位置为 `[World.Spawning]` 下的 `Rules`，格式参考[内置规则](Features/World/WorldSpawns.json)。沿用 `WorldSpawner.编号`，已有编号覆盖对应的游戏列表项，新编号追加。同编号的本机旧规则优先于内置规则。保留相关生物插件，否则该条目无法解析。
 
 支持开关、预制件、群系及群系区域、到世界中心的距离、生成半径、间隔、概率、种群上限、群体大小、等级、昼夜、森林、环境、全局键、海拔、坡度和水深。遇到不支持的 Condition 或 Required 字段时，该条覆盖或新增规则会跳过并记录日志。未移植的生成后修改不会生效。使用自定义扩展条件的服主应先对照 [WorldSpawns.cs](Features/World/WorldSpawns.cs) 核对规则。生成列表只在进入世界或规则变化时重建，实际生成沿用游戏的区域调度。
 
@@ -201,7 +227,7 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 | Searica-More_Vanilla_Build_Prefabs 1.7.3 | 04 建造与蓝图 | [更多原版建筑部件](Features/Building/MorePrefabs)的「逐件设置」可搜索部件，修改配方和放置规则。只保存改动。已放置部件的舒适度、要塞、基地、床铺、发酵桶和材质更新需重载区域。 |
 | MagicMike-MyDirtyHoe 2.4.7 | 04 建造与蓝图 | [地形锄头](Features/Building/DirtyHoe)保留独立工具、整地、道路、河道、水塘和撤销。工具的本地滚轮选择受服务器范围约束。 |
 | MathiasDecrock-PlanBuild 0.20.0 | 04 建造与蓝图 | [蓝图建造](Features/Building/Planning)包含规划、补料、复制、镜像、撤销和蓝图共享。原 `.blueprint` 和 `.vbuild` 由蓝图符文读取，原有 `.aiobp` 仍由简易蓝图工具读取。 |
-| MSchmoecker-VNEI 0.17.6 | 03 背包与制作 | [物品配方图鉴](Features/Crafting/Encyclopedia)保留图鉴、材料用途反查、收藏、历史和导出。原来可选安装，现默认关闭。在 F1 搜索「启用物品配方图鉴」，专服设置 `[Encyclopedia] Enabled = true`。默认在背包中按 `左 Alt + H`。 |
+| MSchmoecker-VNEI 0.17.6 | 03 背包与制作 | [物品配方图鉴](Features/Crafting/Encyclopedia)保留图鉴、材料用途反查、收藏、历史和导出。原来可选安装，现默认关闭。在 F1 搜索「启用物品配方图鉴」，专服设置 `[Crafting.Encyclopedia] Enabled = true`。默认在背包中按 `左 Alt + H`。 |
 
 首次注册时，如旧配置仍在，可导入 ExtraSlots、MyLittleUI、PlanBuild、MyDirtyHoe 和 VNEI 的匹配项。已有的 AllInOne 值优先，旧配置不会被改写。图鉴收藏与黑名单在新文件不存在时会尝试读取旧文件。独立版建筑部件的个性化配方需要在「逐件设置」里重新核对。切换版本后重启各端。
 
@@ -218,13 +244,13 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 | ZenDragon-ZenSign 1.9.6 | 对告示牌使用物品进行登记，再次使用可取消。查看附近箱子的物品统计，用交互键或背包中键查找并高亮，默认半径 20 米、持续 10 秒。手柄查找用 LT + 左摇杆键。 |
 | Neobotics-HUDCompass 1.2.1 | Alt + C 切换罗盘，默认显示 300 米内的标记。沿用游戏图标和传送门标记，在已探索区域显示已同步的船只、板车。按住左 Shift 操作船舵或板车可命名。无地图世界仅显示方向。 |
 | Azumatt-PetPantry 1.0.7 | 默认每 10 秒检查 15 米内的箱子，允许喂食野生动物，保留量为 0。可关闭野生动物喂食，指定保留量与排除名单。自动和手动喂食共用同一只动物的喂食锁。 |
-| Meldurson-LetMeTameYou 0.1.1 | [生物驯养](../../docs/LetMeTameYou/README.md)包含驯养杖、手动喂食、招募、繁殖与孵化。86 种生物的默认规则已内置，不读取或分发驯养 YAML。可在 F1 用单行 JSON 覆盖个别规则。覆盖、龙蛋孵化开关和孵化时间需重启游戏或专服。未接入可选的 MonsterModifiers。 |
+| Meldurson-LetMeTameYou 0.1.1 | [生物驯养](../../docs/LetMeTameYou/README.md)包含驯养杖、手动喂食、招募、繁殖与孵化。86 种生物的默认规则已内置，首次启动时可从原独立 MOD 的 `LetMeTameYou_*.yml` 导入支持的规则。可在 F1 用单行 JSON 覆盖个别规则。覆盖、龙蛋孵化开关和孵化时间需重启游戏或专服。未接入可选的 MonsterModifiers。 |
 | ZenDragon-ZenRedecorate 1.5.0 | 持工具锤按 Ctrl + 左键拿起物件，滚轮旋转，左键放置，右键取消。默认交互范围 5 米、搬动范围 35 米。保留原箱子及内容，不能搬动传送门、护盾发生器和独立同步位置的物件。 |
 | Searica-AdvancedTerrainModifiers 1.6.2 | [地形工具](Features/Building/Terrain/README.md)提供 12 种操作和铲子。Shift + 滚轮调整半径，Alt + 滚轮调整硬度。精确抬高每格 0.05 米。MyDirtyHoe 的撤销和地形记录保持独立。 |
 
 ### 旧数据与联机检查
 
-- 首次使用时可导入旧的建筑收藏、放置次数和 `RecipePinner_Data/<角色名>.txt`。新追踪数据保存在 `BepInEx/config/AllInOne/RecipePins/<角色ID>.txt`。原告示牌数据继续使用。ZenSign 和 ZenUseItem 会从旧配置补齐部分缺失项，其余独立配置不会自动导入。
+- 首次使用时可导入旧的建筑收藏、放置次数和 `RecipePinner_Data/<角色名>.txt`。新追踪数据保存在 `BepInEx/config/AllInOne/RecipePins/<角色ID>.txt`。原告示牌数据继续使用。ZenSign 和 ZenUseItem 会从旧配置补齐部分缺失项，其他模块的等价配置由统一导入器处理。
 - 联机时，玩法开关、取材和喂食范围、规则覆盖等由房主或专服下发。按键和界面布局保存在本机。修改服务器规则后，应验证晚加入者使用相同规则，退服后恢复单机配置。
 - 上线前在备份世界测试多人操作同一箱子、动物、载具及建筑，以及地形区块所有权变化。跨区块施工时，远端所有者在扣料后断线可能导致部分区块未写入。遇到超时先核对地形和背包，避免重复施工。
 
@@ -250,9 +276,9 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 | 旧文件 | 新配置节 | 迁移内容 |
 | --- | --- | --- |
-| `odinplus.TeleportEverything.cfg` | `Transport - Portal` | 总开关、传送门感应距离、音量、传送门和地牢各自的交互距离、打开设置快捷键、欢迎提示、诊断 |
-| `odinplus.TeleportCarts.cfg` | `Transport - Carts` | 总开关、板车快捷键、诊断 |
-| `odinplus.TeleportBoats.cfg` | `Transport - Boats` | 总开关、船只快捷键、诊断、记录停靠坐标 |
+| `odinplus.TeleportEverything.cfg` | `Teleport.Transport.Portal` | 总开关、传送门感应距离、音量、传送门和地牢各自的交互距离、打开设置快捷键、欢迎提示、诊断 |
+| `odinplus.TeleportCarts.cfg` | `Teleport.Transport.Carts` | 总开关、板车快捷键、诊断 |
+| `odinplus.TeleportBoats.cfg` | `Teleport.Transport.Boats` | 总开关、船只快捷键、诊断、记录停靠坐标 |
 
 原整合包未单独覆盖这三份配置。没有旧值时沿用插件默认值，F1 重置也使用该默认值。旧面板缩放、紧凑布局不会写入全局 ConfigurationManager。旧版关闭强制同步的选项不迁移，联机仍以服务器规则为准。
 
@@ -274,14 +300,14 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 
 **其他变化**
 
-- HappyFunTimeGoGo-FortifySkillsReborn 1.7.1 直接移除。保留 `[1. Death] KeepSkills = true`，死亡不降技能。以后若关闭该选项，按世界的技能惩罚结算，不再维护 FortifyFloor 等级。
+- HappyFunTimeGoGo-FortifySkillsReborn 1.7.1 直接移除。保留 `[Death] KeepSkills = true`，死亡不降技能。以后若关闭该选项，按世界的技能惩罚结算，不再维护 FortifyFloor 等级。
 - 已迁移整合包的「整理」「补货」「存储」按钮和拖曳回收快捷键。原快速堆叠、固定 Shift 数量、10 种植物、批量收获、跟随宠物和传送等待时间由对应新模块接管。客户端不能关闭服务端同步。
-- 收纳收藏首次登录可从 `QuickStackStore_player_{id}.dat` 导入角色字段。原配方收藏和教学标记从本机偏好读取。XPortal 的世界连接按 ZDO 导入，个人默认门需要保留原 `yay.spikehimself.xportal.cfg` 并能匹配位置。生物传送首次创建规则时可读旧 YAML。其余旧插件的自定义配置未自动导入。
+- 收纳收藏首次登录可从 `QuickStackStore_player_{id}.dat` 导入角色字段。原配方收藏和教学标记从本机偏好读取。XPortal 的世界连接按 ZDO 导入，个人默认门需要保留原 `yay.spikehimself.xportal.cfg` 并能匹配位置。生物传送首次创建规则时可读旧 YAML。其他独立 MOD 的配置按上文的迁移范围处理。
 - 仅服务端或单机读取回收规则 `Anonymous.AllInOne.Reclaim.yml` 和扩展种植 `AllInOne/Flora/ExtraResources.json`，进入服务器时同步。扩展种植默认关闭外部资源，启用后生成示例，多个 JSON 对象以半角分号分隔。上述路径都相对于 `BepInEx/config/`。
 
 ## 按设备自动化
 
-[StationAutomation.cs](Features/Production/StationAutomation.cs) 的 `Automation - 02- General` 默认保留每种材料最后一件，默认不要求目标箱已有同类物品。开启 `Must Have` 会优先找已有同类物品的箱子。每类设备有独立启用状态和半径。适用的设备还可选 `Fuel` 进料、`Deposit` 出料、`Both` 双向，默认双向。
+[StationAutomation.cs](Features/Production/StationAutomation.cs) 的 `Production.General` 默认保留每种材料最后一件，默认不要求目标箱已有同类物品。开启 `MustHave` 会优先找已有同类物品的箱子。每类设备有独立启用状态和半径。适用的设备还可选 `Fuel` 进料、`Deposit` 出料、`Both` 双向，默认双向。
 
 | 设备 | 默认半径 | 特殊设置 |
 | --- | --- | --- |
@@ -292,9 +318,9 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 52 个
 | 蜂箱、树液收集器 | 各 5 米 | 只收取产物 |
 | 浴桶、火源 | 各 5 米 | 补充燃料 |
 
-**多人服注意**　沿用旧版默认值，有 `Ignore Private Area Check` 的设备默认设为 `On`，即取放物品时忽略守护石范围检查。需要守护石隔离时，在房主或专服将对应设备的此项改为 `Off`。容器本身的访问权限仍会检查。自动化只处理当前端拥有且未被打开的箱子，设备与箱子归属不同玩家时可能暂时跳过。
+**多人服注意**　沿用旧版默认值，有 `IgnorePrivateAreaCheck` 的设备默认设为 `On`，仅跳过额外的区域检查。容器自身的访问控制和守护石保护始终生效。设为 `Off` 可对其他箱子也执行区域检查。自动化只处理当前端拥有且未被打开的箱子，设备与箱子归属不同玩家时可能暂时跳过。
 
-关闭 `36. Production` → `PerStationAutomation` 会改用原有共享自动化设置。两套自动化互斥。要停用某种设备，直接关闭该设备的 `Enable`。
+关闭 `Production` → `PerStationAutomation` 会改用原有共享自动化设置。两套自动化互斥。共享自动化使用 `[Production] ProductionChestRange`，默认 10 米，设为 0 继承公共半径。要停用某种设备，直接关闭该设备的 `Enabled`。
 
 ## 先前移植的组件和实现来源
 

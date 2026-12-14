@@ -77,7 +77,7 @@ internal static class SignModule
 
 	private static void OnSettingChanged(object sender, SettingChangedEventArgs args)
 	{
-		if (args.ChangedSetting.Definition.Section.StartsWith("Signs - ", StringComparison.Ordinal))
+		if (ConfigSchema.InGroup(args.ChangedSetting.Definition.Section, ConfigSchema.Signs))
 			SignDisplay.RulesChanged();
 	}
 

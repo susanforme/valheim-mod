@@ -494,7 +494,7 @@ internal sealed class RiverSection : MonoBehaviour
 			bool moat = version >= 3 && header.ReadBool();
 			if (moat ? !MainConfig.enableMoat.Value : !MainConfig.enableRiver.Value) return false;
 			var centre = item.GetPosition();
-			if (!PortalList.PortalPermissions.CanChange(centre, player, 46f)) return false;
+			if (!WorldAccess.CanChange(centre, player, 46f)) return false;
 			nearby |= RoadShape.Flat(origin, centre) <= 100f;
 		}
 		if (!nearby) return false;

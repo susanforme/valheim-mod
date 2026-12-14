@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using VNEI;
 
@@ -22,8 +21,8 @@ internal static class EncyclopediaGrant
 		internal readonly int Quality = quality;
 	}
 
-	private static readonly ConditionalWeakTable<ZRpc, Connection> Connections = new();
-	private static float nextPoll, deadline;
+	private static readonly PeerChannel<Connection> Connections = new(NetworkProtocol.EncyclopediaRequest, OnRequest, NetworkProtocol.EncyclopediaReply, OnReply);
+	private static float deadline;
 	private static int serial, pending;
 	private static ZDOID recipient;
 	private static bool Allowed => EncyclopediaModule.RulesReady && Plugin.cheating.Value && ObjectDB.instance;
@@ -32,22 +31,13 @@ internal static class EncyclopediaGrant
 
 	internal static void Reset()
 	{
-		nextPoll = 0;
+		Connections.Clear();
 		pending = 0;
 	}
 
 	internal static void Poll()
 	{
-		if (!Allowed || Time.unscaledTime < nextPoll) return;
-		nextPoll = Time.unscaledTime + 0.5f;
-		var network = ZNet.instance;
-		foreach (var peer in network.GetPeers())
-		{
-			if (peer.m_rpc == null || !peer.IsReady() || Connections.TryGetValue(peer.m_rpc, out _)) continue;
-			Connections.Add(peer.m_rpc, new Connection());
-			if (network.IsServer()) peer.m_rpc.Register<ZPackage>(NetworkProtocol.EncyclopediaRequest, OnRequest);
-			else if (peer.m_server) peer.m_rpc.Register<ZPackage>(NetworkProtocol.EncyclopediaReply, OnReply);
-		}
+		if (Allowed) Connections.Activate();
 	}
 
 	internal static void Request(GameObject prefab, int quality, bool full, bool materials)

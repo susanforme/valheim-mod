@@ -174,6 +174,10 @@ internal static class IngredientQuality
 		{
 			return 0;
 		}
+		var player = Player.m_localPlayer;
+		if (player && inventory == player.GetInventory() && required > 0 && prototype.m_shared.m_maxQuality > 1 &&
+			AllInOne.CraftFromContainers.Enabled && AllInOne.CraftFromContainers.AllowByKey())
+			return AllInOne.CraftFromContainers.SelectTier(player, prototype.m_shared.m_name, prototype.m_shared.m_maxQuality, required);
 		return SelectTier(inventory, prototype.m_shared.m_name, prototype.m_shared.m_maxQuality, required);
 	}
 

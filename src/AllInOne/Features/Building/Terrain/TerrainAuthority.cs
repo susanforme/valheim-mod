@@ -2,7 +2,6 @@
 // placement and durability. Only the current TerrainComp owner commits the terrain change.
 using System;
 using System.Collections.Generic;
-using AllInOne.PortalList;
 using HarmonyLib;
 using UnityEngine;
 using CameraConfig = Valheim_Build_Camera.Valheim_Build_CameraPlugin;
@@ -35,8 +34,8 @@ internal static class TerrainAuthority
 
 	private static readonly Dictionary<int, Route> Routes = new();
 	private static readonly List<int> Expired = new();
-	private static readonly Dictionary<ZRpc, Permit> Connections = new();
-	private static readonly List<ZRpc> Closed = new();
+	private static readonly PeerChannel<Permit> Connections = new(NetworkProtocol.TerrainIntent, Request, NetworkProtocol.TerrainPermit, Reply,
+		NetworkProtocol.TerrainApply, Commit, NetworkProtocol.TerrainApply, Owner);
 	private static readonly HashSet<ZDOID> Tiles = new();
 	internal static readonly AccessTools.FieldRef<Player, GameObject> Ghost = AccessTools.FieldRefAccess<Player, GameObject>("m_placementGhost");
 	private static readonly AccessTools.FieldRef<Player, bool> Free = AccessTools.FieldRefAccess<Player, bool>("m_noPlacementCost");
@@ -65,26 +64,7 @@ internal static class TerrainAuthority
 			waiting = null;
 			Notice(Loc.T("TerrainAuthority.Terrain_request_timed_out_Check_your_connection"));
 		}
-		Closed.Clear();
-		foreach (var rpc in Connections.Keys)
-			if (!rpc.IsConnected()) Closed.Add(rpc);
-		foreach (var rpc in Closed) Connections.Remove(rpc);
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || Connections.ContainsKey(rpc) || !(net.IsServer() || peer.m_server)) continue;
-			Connections.Add(rpc, new Permit());
-			if (net.IsServer())
-			{
-				rpc.Register<ZPackage>(NetworkProtocol.TerrainIntent, Request);
-				rpc.Register<ZPackage>(NetworkProtocol.TerrainApply, Commit);
-			}
-			else
-			{
-				rpc.Register<ZPackage>(NetworkProtocol.TerrainPermit, Reply);
-				rpc.Register<ZPackage>(NetworkProtocol.TerrainApply, Owner);
-			}
-		}
+		Connections.Activate();
 		if (net.IsServer() && Routes.Count > 0)
 		{
 			Expired.Clear();
@@ -113,7 +93,7 @@ internal static class TerrainAuthority
 	private static bool Allowed(long sender, Brush brush)
 	{
 		if (!ZNet.instance || !ZNet.instance.IsServer() || !ZNetScene.instance || ZDOMan.instance == null ||
-			!brush.Valid() || !PortalPermissions.PlayerFor(sender, out var id, out var position, out _)) return false;
+			!brush.Valid() || !WorldAccess.PlayerFor(sender, out var id, out var position, out _)) return false;
 		if (sender != ZNet.GetUID())
 		{
 			var character = ZDOMan.instance.GetZDO(ZNet.instance.GetPeer(sender).m_characterID);
@@ -123,7 +103,7 @@ internal static class TerrainAuthority
 		float reach = 7f;
 		if (CameraConfig.Enabled?.Value == true) reach = Mathf.Max(reach, CameraConfig.distanceCanBuildFromAvatar.Value);
 		return (position - brush.Point).sqrMagnitude <= reach * reach &&
-			PortalPermissions.CanChange(brush.Point, id, brush.Footprint) && brush.AreaAllowed();
+			WorldAccess.CanChange(brush.Point, id, brush.Footprint) && brush.AreaAllowed();
 	}
 
 	[HarmonyPatch(typeof(Player), "TryPlacePiece"), HarmonyPrefix, HarmonyPriority(Priority.First)]

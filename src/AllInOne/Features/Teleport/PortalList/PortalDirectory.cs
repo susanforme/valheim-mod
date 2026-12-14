@@ -34,7 +34,6 @@ internal static class PortalDirectory
 		ServerIds.Clear();
 		restored = received = imported = false;
 		checkAt = refreshAt = placeAt = 0;
-		PortalPermissions.Clear();
 		PortalDialog.Close();
 	}
 
@@ -132,7 +131,7 @@ internal static class PortalDirectory
 			var action = (Request)packet.ReadInt();
 			if (action < Request.Refresh || action > Request.Ping) return;
 			if (LastRequest.TryGetValue((sender, action), out float time) && Time.unscaledTime < time) return;
-			if (!PortalPermissions.PlayerFor(sender, out long player, out Vector3 position, out string author)) return;
+			if (!WorldAccess.PlayerFor(sender, out long player, out Vector3 position, out string author)) return;
 			LastSeen[sender] = Time.unscaledTime;
 			LastRequest[(sender, action)] = Time.unscaledTime + (action == Request.Ping || action == Request.Refresh ? 1f : .15f);
 			if (action == Request.Refresh)
@@ -160,10 +159,10 @@ internal static class PortalDirectory
 		var portal = ZDOMan.instance.GetZDO(id);
 		if (!PortalMapNetwork.Prefab(portal)) return false;
 		var delta = position - portal.GetPosition();
-		if (!PortalMapPolicy.Near(delta.x, delta.y, delta.z, action == Request.Place ? 12f : 6f)) return false;
+		if (!WorldRange.Near(delta.x, delta.y, delta.z, action == Request.Place ? 12f : 6f)) return false;
 		var other = target.IsNone() ? null : ZDOMan.instance.GetZDO(target);
 		if (!target.IsNone() && (!ServerIds.Contains(target) || !PortalMapNetwork.Prefab(other))) return false;
-		if (!PortalPermissions.CanChange(portal, player)) return false;
+		if (!WorldAccess.CanChange(portal, player)) return false;
 		if (action == Request.Ping)
 		{
 			if (!PortalListModule.CanPing || other == null) return false;
@@ -190,7 +189,7 @@ internal static class PortalDirectory
 		}
 
 		bool linkBack = other != null && other.GetConnectionZDOID(ZDOExtraData.ConnectionType.Portal).IsNone() &&
-			PortalPermissions.CanChange(other, player);
+			WorldAccess.CanChange(other, player);
 		portal.SetOwner(ZDOMan.GetSessionID());
 		if (currentTag != name)
 		{

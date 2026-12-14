@@ -66,7 +66,7 @@ pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 
 ## 生物驯养
 
-AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟，野生时一餐维持 10 分钟，驯服后为 40 分钟。驯养规则和配方在 F1 的 AllInOne 中设置，联机时以服务器为准。原驯养 YAML 不再读取或分发。详见[中文设置手册](docs/LetMeTameYou/README.md)。
+AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟，野生时一餐维持 10 分钟，驯服后为 40 分钟。驯养规则和配方在 F1 的 AllInOne 中设置，联机时以服务器为准。首次启动时可导入原独立 MOD 的 `LetMeTameYou_*.yml`，导入后请在 AllInOne 中修改规则。详见[中文设置手册](docs/LetMeTameYou/README.md)。
 
 ## 随整合包分发配置
 
@@ -94,13 +94,15 @@ AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟
 
 手动解压会按解压工具的提示处理同名文件。已有 MOD 或配置时，请先备份，再由自己决定是否覆盖同名配置、清理旧版 MOD。
 
-手动 ZIP 只包含默认安装的 MOD。AllInOne 47.4.0 增加[航海、仓储与装备外观](src/AllInOne/Modules.md#4740-航海仓储与装备外观)。房主、加入者及专服须同时更新。若另装过 Smoothbrain Network，请移走独立插件并保留旧配置，见[网络优化迁移说明](src/AllInOne/Modules.md#4720-多人网络优化)。
+手动 ZIP 只包含默认安装的 MOD。房主、加入者及专服须安装同一版本的 AllInOne 及其依赖。请在首次启动前对照[独立 MOD 迁移说明](src/AllInOne/Modules.md)，移走与内置功能冲突的插件 DLL 和旧预加载器，保留原配置。先用角色与世界副本验证导入结果。
 
-从 47.1.0 以前的版本升级时，还需清理已内置的社区修复和性能插件。升级前请备份角色、世界和 BepInEx，按[47.1.0 升级说明](src/AllInOne/Modules.md#4710-社区修复与性能优化)移走两个独立插件和旧预加载器，保留旧配置。先用副本测试。
+## AllInOne 配置
 
-从 46.0.0 以前升级还需留意该版新增的弓术、钓鱼、世界生成、技能、长船和冒险背包。请先备份角色、世界和配置，对照[升级清单](src/AllInOne/Modules.md#4600-弓术钓鱼生态技能长船与背包)移走七个旧插件 DLL，保留旧配置用于首次导入。
+整合包只分发 `BepInEx/config/Anonymous.AllInOne.defaults.cfg` 作为初始预设。首次启动时，AllInOne 从原独立 MOD 导入有对应功能的设置，已有的 AllInOne 用户值优先，缺少的值使用预设或插件默认值。启动后请通过 F1 或 `BepInEx/config/Anonymous.AllInOne.cfg` 调整。未发布的 AllInOne 开发版不提供迁移。
 
-AllInOne 45.0.0 内置了物品配方图鉴（VNEI），默认关闭。在 F1 → AllInOne → 03 背包与制作中搜索「启用物品配方图鉴」。联机时由房主或专服开启。从 45.0.0 之前升级时另请查看[上批七个独立插件的迁移清单](src/AllInOne/Modules.md#4500-背包建造与界面整合)。
+例如全新安装时，`[Resources]` 的 `RangeMeters` 为 25 米，`[Crafting.Containers]` 的 `RangeMeters` 为 0 表示继承公共范围，`[Production.Kiln]` 独立采用 2 米。若从独立 MOD 导入了自定义制作范围，该值将作为独立设置保留。联机时玩法配置以房主或专服为准。
+
+物品配方图鉴默认关闭。在 F1 → AllInOne → 03 背包与制作中搜索「启用物品配方图鉴」，联机时由房主或专服开启。
 
 ## 使用安装包安装与卸载
 

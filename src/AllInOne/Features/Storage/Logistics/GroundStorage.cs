@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using AllInOne.PortalList;
 using BepInEx.Configuration;
 using ServerSync;
 using UnityEngine;
@@ -26,7 +25,7 @@ internal static class GroundStorage
 	private static float nextPoll, nextRead, nextKey;
 	private static ZNet session;
 	private static int sequence;
-	private static readonly Dictionary<ZRpc, (int Id, float Cooldown)> Peers = new();
+	private static readonly PeerChannel<(int Id, float Cooldown)> Peers = new(NetworkProtocol.GroundPause, Receive);
 	private static readonly Dictionary<ZDOID, float> Paused = new();
 
 	internal static float Interval => interval.Value;
@@ -109,7 +108,7 @@ internal static class GroundStorage
 	{
 		if (!Ready || pauseSeconds.Value > 0 && Paused.TryGetValue(box.Record.m_uid, out float until) && until > Time.unscaledTime) return false;
 		float radius = rules.Range(box.PrefabName, LogisticsModule.GroundRange);
-		return radius > 0 && LogisticsModule.Within(point, box.Position, radius) && Allows(box.Record, item);
+		return radius > 0 && WorldAccess.Within(point, box.Position, radius) && Allows(box.Record, item);
 	}
 
 	internal static void Reset()
@@ -138,14 +137,7 @@ internal static class GroundStorage
 		if (now >= nextPoll)
 		{
 			nextPoll = now + .5f;
-			foreach (var peer in net.GetPeers())
-			{
-				var rpc = peer.m_rpc;
-				if (rpc == null || !peer.IsReady() || !net.IsServer() && !peer.m_server || Peers.ContainsKey(rpc)) continue;
-				Peers.Add(rpc, default);
-				rpc.Register<ZPackage>(NetworkProtocol.GroundPause, Receive);
-			}
-			foreach (var rpc in Peers.Keys.Where(rpc => !rpc.IsConnected()).ToArray()) Peers.Remove(rpc);
+			Peers.Activate();
 			if (Paused.Count > 0)
 				foreach (var id in Paused.Keys.Where(id => Paused[id] <= now).ToArray()) Paused.Remove(id);
 		}
@@ -191,14 +183,14 @@ internal static class GroundStorage
 	private static int Toggle(long sender)
 	{
 		if (!Ready || !LogisticsModule.GroundEnabled || pauseSeconds.Value <= 0 ||
-			!PortalPermissions.PlayerFor(sender, out var user, out var point, out _)) return 0;
+			!WorldAccess.PlayerFor(sender, out var user, out var point, out _)) return 0;
 		var ids = new HashSet<ZDOID>();
 		foreach (var record in LogisticsWorld.Nearby(point, LogisticsModule.Range))
 		{
 			if (record.GetLong(ZDOVars.s_creator) != user ||
-				!LogisticsModule.Within(point, record.GetPosition(), LogisticsModule.Range + 6)) continue;
+				!WorldAccess.Within(point, record.GetPosition(), LogisticsModule.Range + 6)) continue;
 			var box = LogisticsWorld.FindBox(record);
-			if (box != null && !box.Cargo && LogisticsModule.Within(point, box.Position, LogisticsModule.Range) &&
+			if (box != null && !box.Cargo && WorldAccess.Within(point, box.Position, LogisticsModule.Range) &&
 				box.CanAccess(user)) ids.Add(record.m_uid);
 		}
 		float now = Time.unscaledTime;

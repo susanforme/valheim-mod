@@ -29,8 +29,7 @@ internal static partial class Wardrobe
 	private static readonly ItemType[] ItemTypes = { ItemType.Helmet, ItemType.Chest, ItemType.Legs, ItemType.Shoulder };
 	private static readonly Look[] DefaultLooks = new Look[4];
 	private static readonly Dictionary<ZDOID, Look[]> Outfits = new();
-	private static readonly Dictionary<ZRpc, Connection> Connections = new();
-	private static readonly List<ZRpc> Disconnected = new();
+	private static readonly PeerChannel<Connection> Connections = new(NetworkProtocol.Wardrobe, Receive, ClearCharacter);
 	private static ZNet session;
 	private static ZDOID localCharacter = ZDOID.None;
 	private static Look[] lastSent;
@@ -55,7 +54,6 @@ internal static partial class Wardrobe
 	{
 		CloseWindow();
 		Connections.Clear();
-		Disconnected.Clear();
 		ClearOutfits();
 		wasEnabled = false;
 		session = null;
@@ -88,8 +86,10 @@ internal static partial class Wardrobe
 		wasEnabled = active;
 		if (Time.unscaledTime < nextPoll) return;
 		nextPoll = Time.unscaledTime + .25f;
-		RegisterConnections(net);
-		if (!active || Settings.Dedicated) return;
+		Connections.Activate();
+		if (!active) return;
+		if (net.IsServer()) CheckCharacters();
+		if (Settings.Dedicated) return;
 
 		var player = Player.m_localPlayer;
 		if (!player || player.IsDead() || !player.m_nview || !player.m_nview.IsValid() || !player.m_nview.IsOwner()) return;
@@ -117,28 +117,22 @@ internal static partial class Wardrobe
 		nextSnapshot = Time.unscaledTime + 1.5f;
 	}
 
-	private static void RegisterConnections(ZNet net)
+	private static void ClearCharacter(Connection peer)
 	{
-		foreach (var peer in net.GetPeers())
+		if (peer.Character.IsNone()) return;
+		var previous = peer.Character;
+		peer.Character = ZDOID.None;
+		if (ZNet.instance && ZNet.instance.IsServer()) Publish(previous, DefaultLooks);
+	}
+
+	private static void CheckCharacters()
+	{
+		foreach (var pair in Connections.Entries)
 		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || !net.IsServer() && !peer.m_server || Connections.ContainsKey(rpc)) continue;
-			Connections.Add(rpc, new Connection());
-			rpc.Register<ZPackage>(NetworkProtocol.Wardrobe, Receive);
+			if (pair.Value.Character.IsNone()) continue;
+			var peer = PeerSession.GetPeer(pair.Key);
+			if (peer == null || peer.m_characterID != pair.Value.Character) ClearCharacter(pair.Value);
 		}
-		Disconnected.Clear();
-		foreach (var pair in Connections)
-		{
-			var peer = net.GetPeer(pair.Key);
-			if (peer == null || !peer.IsReady() || !pair.Key.IsConnected()) Disconnected.Add(pair.Key);
-			if (net.IsServer() && !pair.Value.Character.IsNone() && (peer == null || !peer.IsReady() ||
-				!pair.Key.IsConnected() || peer.m_characterID != pair.Value.Character))
-			{
-				Publish(pair.Value.Character, DefaultLooks);
-				pair.Value.Character = ZDOID.None;
-			}
-		}
-		foreach (var rpc in Disconnected) Connections.Remove(rpc);
 	}
 
 	private static ZPackage Packet(Message message)
@@ -170,7 +164,7 @@ internal static partial class Wardrobe
 		var packet = Packet(Message.Update);
 		packet.Write(id);
 		WriteLooks(packet, looks);
-		foreach (var rpc in Connections.Keys) Send(rpc, packet);
+		foreach (var rpc in Connections.Entries.Keys) Send(rpc, packet);
 	}
 
 	private static void Receive(ZRpc rpc, ZPackage packet)
@@ -184,14 +178,15 @@ internal static partial class Wardrobe
 			if (message != Message.Set || packet.Size() - packet.GetPos() != sizeof(bool) + OutfitBytes ||
 				Time.unscaledTime < connection.NextRequest) return;
 			connection.NextRequest = Time.unscaledTime + .2f;
-			var peer = net.GetPeer(rpc);
-			if (peer == null || !peer.IsReady() || peer.m_characterID.IsNone() || !ObjectDB.instance) return;
+			var peer = PeerSession.GetPeer(rpc);
+			if (peer == null || peer.m_characterID.IsNone() || !ObjectDB.instance) return;
 			var character = ZDOMan.instance?.GetZDO(peer.m_characterID);
 			if (character == null || !character.IsValid() || character.GetOwner() != peer.m_uid ||
 				character.GetFloat(ZDOVars.s_health, 1f) <= 0f) return;
 			bool snapshot = packet.ReadBool();
 			var looks = ReadLooks(packet, out bool valid);
 			if (!valid) { Send(rpc, Packet(Message.Declined)); return; }
+			if (connection.Character != peer.m_characterID) ClearCharacter(connection);
 			connection.Character = peer.m_characterID;
 			Publish(connection.Character, looks);
 			if (snapshot && Time.unscaledTime >= connection.NextSnapshot)

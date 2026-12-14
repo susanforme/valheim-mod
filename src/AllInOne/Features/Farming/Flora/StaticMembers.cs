@@ -48,7 +48,7 @@ internal static class StaticMembers
 
 	internal static Heightmap.Biome AllBiomes = PluginUtils.GetBiomeMask((Heightmap.Biome[])Enum.GetValues(typeof(Heightmap.Biome)));
 
-	internal static int PlaceAnywhereHash => SaveKeys.FloraPlaceAnywhere;
+	internal static readonly int PlaceAnywhereHash = SaveKeys.FloraPlaceAnywhere.GetStableHashCode();
 
 	internal static string[] layersForPieceRemoval = new string[4] { "item", "piece_nonsolid", "Default_small", "Default" };
 

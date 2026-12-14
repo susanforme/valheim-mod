@@ -6,8 +6,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using BepInEx.Configuration;
-using HarmonyLib;
 using UnityEngine;
 using AllInOne;
 
@@ -17,17 +15,7 @@ internal class AreaStackRestockHelper
 {
 	internal static bool IsTrueSingleplayer()
 	{
-		return !ZNet.m_openServer && !ZNet.m_publicServer && (bool)ZNet.instance && ZNet.instance.IsServer() && !ZNet.instance.IsDedicated() && ZNet.instance.GetConnectedPeers().Count == 0;
-	}
-
-	private static bool CheckWard(Container container)
-	{
-		return !container.m_checkGuardStone || PrivateArea.CheckAccess(container.transform.position);
-	}
-
-	private static bool CheckContainerPrivacy(Container container, long playerID)
-	{
-		return container.CheckAccess(playerID);
+		return !ZNet.m_openServer && !ZNet.m_publicServer && (bool)ZNet.instance && ZNet.instance.IsServer() && !ZNet.instance.IsDedicated() && ZNet.instance.GetPeers().Count == 0;
 	}
 
 	private static bool CheckPieceConfigs(Container container)
@@ -45,7 +33,7 @@ internal class AreaStackRestockHelper
 			player.IsTeleporting() || !container || !container.m_nview || !container.m_nview.IsValid() ||
 			container.m_inventory == null || container.m_inventory == player.GetInventory()) return false;
 		var owner = container.m_nview.GetComponent<Player>();
-		return (!owner || owner == player) && CheckContainerPrivacy(container, player.GetPlayerID()) && CheckWard(container);
+		return (!owner || owner == player) && ContainerScanner.CanAccess(container, player.GetPlayerID());
 	}
 
 	// Nearby transfers use the server's stack/restock ranges even when the player
@@ -145,64 +133,32 @@ internal class AreaStackRestockHelper
 
 internal class ContainerFinder
 {
-	internal static readonly List<Container> AllContainers = new();
-
 	public static List<Container> FindContainersInRange(Vector3 point, float range)
 	{
 		List<Container> list = new List<Container>();
 		if (range <= 0f) return list;
-		bool trace = QSSConfig.DebugConfig.ShowDebugLogs?.Value != QSSConfig.DebugLevel.Disabled &&
-			QSSConfig.DebugConfig.DebugSeverity?.Value == QSSConfig.DebugSeverity.AlsoSpeedTests;
+		bool trace = Helper.Logging(QSSConfig.DebugSeverity.AlsoSpeedTests);
 		var stopwatch = trace ? Stopwatch.StartNew() : null;
 		float squared = range * range;
-		foreach (var container in AllContainers)
+		foreach (var container in ContainerScanner.Candidates(point, range))
 		{
 			if (container && container.m_nview && container.m_nview.IsValid() && container.m_nview.HasOwner() &&
 				(point - container.transform.position).sqrMagnitude < squared) list.Add(container);
 		}
-		if (trace) Helper.Log($"Found {list.Count} container/s out of {AllContainers.Count} in range in {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
+		if (trace) Helper.Log($"Found {list.Count} container/s out of {ContainerScanner.All.Count} in range in {stopwatch.Elapsed}", QSSConfig.DebugSeverity.AlsoSpeedTests);
 		return list;
-	}
-}
-
-[HarmonyPatch(typeof(Container))]
-internal static class PatchContainer
-{
-	[HarmonyPatch("Awake")]
-	[HarmonyPostfix]
-	internal static void Awake(Container __instance)
-	{
-		ContainerFinder.AllContainers.Add(__instance);
-	}
-
-	[HarmonyPatch("OnDestroyed")]
-	[HarmonyPostfix]
-	internal static void OnDestroyed(Container __instance)
-	{
-		ContainerFinder.AllContainers.Remove(__instance);
 	}
 }
 
 public static class Helper
 {
+	internal static bool Logging(QSSConfig.DebugSeverity severity) =>
+		QSSConfig.DebugConfig.ShowDebugLogs?.Value is QSSConfig.DebugLevel.Log or QSSConfig.DebugLevel.Warning &&
+		severity <= (QSSConfig.DebugConfig.DebugSeverity?.Value ?? QSSConfig.DebugSeverity.Normal);
+
 	internal static void Log(object s, QSSConfig.DebugSeverity debugSeverity = QSSConfig.DebugSeverity.Normal)
 	{
-		if (debugSeverity > (QSSConfig.DebugConfig.DebugSeverity?.Value ?? QSSConfig.DebugSeverity.Normal))
-		{
-			return;
-		}
-		string message = "AllInOne / Quick Stack: " + ((s != null) ? s.ToString() : "null");
-		ConfigEntry<QSSConfig.DebugLevel> showDebugLogs = QSSConfig.DebugConfig.ShowDebugLogs;
-		if (showDebugLogs != null && showDebugLogs.Value == QSSConfig.DebugLevel.Log)
-		{
-			UnityEngine.Debug.Log(message);
-			return;
-		}
-		ConfigEntry<QSSConfig.DebugLevel> showDebugLogs2 = QSSConfig.DebugConfig.ShowDebugLogs;
-		if (showDebugLogs2 != null && showDebugLogs2.Value == QSSConfig.DebugLevel.Warning)
-		{
-			UnityEngine.Debug.LogWarning(message);
-		}
+		if (Logging(debugSeverity)) LogO(s, QSSConfig.DebugConfig.ShowDebugLogs.Value);
 	}
 
 	internal static void LogO(object s, QSSConfig.DebugLevel OverrideLevel = QSSConfig.DebugLevel.Warning)

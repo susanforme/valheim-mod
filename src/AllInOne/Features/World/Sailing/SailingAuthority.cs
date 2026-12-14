@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using AllInOne.PortalList;
 using UnityEngine;
 
 namespace AllInOne.Sailing;
@@ -11,7 +10,7 @@ internal static class SailingAuthority
 	private sealed class Connection { internal float AnchorAt, RowAt, WindAt; internal int LastPay; }
 	private readonly record struct Stroke(int Token, ZDOID Ship, ZDOID Actor, int Seat, int Gear,
 		float Cost, float StaminaBefore, float Expires, bool Paid);
-	private static readonly Dictionary<ZRpc, Connection> Connections = new();
+	private static readonly PeerChannel<Connection> Connections = new(NetworkProtocol.Sailing, Receive);
 	private static readonly Dictionary<long, Stroke> Pending = new();
 	private static readonly Dictionary<ZDOID, float> NextStroke = new();
 	private static readonly Dictionary<(ZDOID, int), (ZDOID Actor, float Until)> Seats = new();
@@ -47,15 +46,7 @@ internal static class SailingAuthority
 		if (!net || Time.unscaledTime < pollAt) return;
 		float now = Time.unscaledTime;
 		pollAt = now + .3f;
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || !net.IsServer() && !peer.m_server || Connections.ContainsKey(rpc)) continue;
-			Connections.Add(rpc, new Connection());
-			rpc.Register<ZPackage>(NetworkProtocol.Sailing, Receive);
-		}
-		foreach (var rpc in new List<ZRpc>(Connections.Keys))
-			if (!rpc.IsConnected()) Connections.Remove(rpc);
+		Connections.Activate();
 		foreach (long sender in new List<long>(Pending.Keys))
 		{
 			var stroke = Pending[sender];
@@ -162,7 +153,7 @@ internal static class SailingAuthority
 			var peer = rpc == null ? null : net.GetPeer(rpc);
 			if (rpc != null && (peer == null || !peer.IsReady())) return;
 			long sender = rpc == null ? ZNet.GetUID() : peer.m_uid;
-			if (!PortalPermissions.PlayerFor(sender, out long player, out var position, out _)) return;
+			if (!WorldAccess.PlayerFor(sender, out long player, out var position, out _)) return;
 			var actor = rpc == null ? Player.m_localPlayer.GetZDOID() : peer.m_characterID;
 			switch (op)
 			{
@@ -222,7 +213,7 @@ internal static class SailingAuthority
 		var helm = prefab.GetComponentInChildren<ShipControlls>(true);
 		if (!helm) return;
 		var point = Point(record, prefab.transform, helm.m_attachPoint ? helm.m_attachPoint : helm.transform);
-		if (!(Vector3.Distance(position, point) <= 6f) || !PortalPermissions.CanChange(point, player)) return;
+		if (!(Vector3.Distance(position, point) <= 6f) || !WorldAccess.CanChange(point, player)) return;
 		var permit = Packet(Message.WindPermit);
 		permit.Write(id);
 		permit.Write((int)revision);
@@ -237,14 +228,14 @@ internal static class SailingAuthority
 		var record = ZDOMan.instance.GetZDO(id);
 		var prefab = ShipPrefab(record);
 		var controls = prefab ? prefab.GetComponentInChildren<ShipControlls>(true) : null;
-		if (!controls || BoatDismantle.Pending(id) || IsAnchorPending(id) || Vehicles.VehicleAuthority.IsReserved(id))
+		if (!controls || !VehicleAccess.CanStart(record))
 		{
 			SendTo(sender, Packet(Message.Denied));
 			return;
 		}
 		var worldPoint = Point(record, prefab.transform, controls.m_attachPoint ? controls.m_attachPoint : controls.transform);
 		float range = Mathf.Clamp(controls.m_maxUseRange + .65f, 1.5f, 6f);
-		if (!(Vector3.Distance(playerPosition, worldPoint) <= range) || !PortalPermissions.CanChange(worldPoint, player))
+		if (!(Vector3.Distance(playerPosition, worldPoint) <= range) || !WorldAccess.CanChange(worldPoint, player))
 		{
 			SendTo(sender, Packet(Message.Denied));
 			return;
@@ -298,7 +289,7 @@ internal static class SailingAuthority
 		var actor = stroke.Actor;
 		var ship = ZDOMan.instance?.GetZDO(stroke.Ship);
 		if (!SailingModule.RowEnabled.Value || !Mathf.Approximately(SailingModule.StrokeCost, stroke.Cost) ||
-			!PortalPermissions.PlayerFor(sender, out _, out var position, out _) || !CanRow(actor, position, ship, stroke.Seat, out int side))
+			!WorldAccess.PlayerFor(sender, out _, out var position, out _) || !CanRow(actor, position, ship, stroke.Seat, out int side))
 		{
 			Pending.Remove(sender);
 			return;

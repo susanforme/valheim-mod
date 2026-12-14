@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using AllInOne;
-using AllInOne.PortalList;
 using HarmonyLib;
 using Jotunn.Managers;
 using Jotunn.Utils;
@@ -21,7 +20,8 @@ namespace MVBP;
 [HarmonyPatch]
 internal static class PrefabAuthority
 {
-	private static readonly Dictionary<ZRpc, int> Connections = new();
+	private static readonly PeerChannel<int> Connections = new(NetworkProtocol.PrefabIntent, PlaceRequest, NetworkProtocol.PrefabPermit, Permit,
+		NetworkProtocol.PrefabRemoval, RemoveRequest, NetworkProtocol.PrefabOwner, RemoveAtOwner);
 	private static readonly Dictionary<ZDOID, float> Removing = new();
 	private static readonly AccessTools.FieldRef<Player, GameObject> Ghost =
 		AccessTools.FieldRefAccess<Player, GameObject>("m_placementGhost");
@@ -58,24 +58,8 @@ internal static class PrefabAuthority
 			Notice(Loc.T("PrefabAuthority.Build_request_timed_out_Check_the_server"));
 		}
 		if (lastAdmin != LocalAdmin) { lastAdmin = LocalAdmin; MorePrefabs.Dirty = true; }
-		foreach (var rpc in Connections.Keys.Where(r => !r.IsConnected()).ToArray()) Connections.Remove(rpc);
 		foreach (var id in Removing.Where(kv => kv.Value < Time.unscaledTime).Select(kv => kv.Key).ToArray()) Removing.Remove(id);
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || Connections.ContainsKey(rpc) || !(net.IsServer() || peer.m_server)) continue;
-			Connections.Add(rpc, 0);
-			if (net.IsServer())
-			{
-				rpc.Register<ZPackage>(NetworkProtocol.PrefabIntent, PlaceRequest);
-				rpc.Register<ZPackage>(NetworkProtocol.PrefabRemoval, RemoveRequest);
-			}
-			else
-			{
-				rpc.Register<ZPackage>(NetworkProtocol.PrefabPermit, Permit);
-				rpc.Register<ZPackage>(NetworkProtocol.PrefabOwner, RemoveAtOwner);
-			}
-		}
+		Connections.Activate();
 	}
 
 	private static void Notice(string text)
@@ -104,7 +88,7 @@ internal static class PrefabAuthority
 		var peer = rpc == null ? null : net.GetPeer(rpc);
 		if (rpc != null && (peer == null || peer.m_rpc != rpc || peer.m_uid == ZNet.GetUID())) return false;
 		long sender = peer?.m_uid ?? ZNet.GetUID();
-		if (!PortalPermissions.PlayerFor(sender, out var player, out var position, out _)) return false;
+		if (!WorldAccess.PlayerFor(sender, out var player, out var position, out _)) return false;
 		bool admin = rpc == null || net.IsAdmin(rpc.GetSocket().GetHostName());
 		var prefab = ZNetScene.instance.GetPrefab(hash);
 		if (!prefab) return false;
@@ -122,7 +106,7 @@ internal static class PrefabAuthority
 		if (!tool || !tool.m_pieces.Contains(prefab)) return false;
 		float reach = 7f;
 		if (CameraConfig.Enabled?.Value == true) reach = Mathf.Max(reach, CameraConfig.distanceCanBuildFromAvatar.Value);
-		if (!((position - point).sqrMagnitude <= reach * reach) || !PortalPermissions.CanChange(point, player) ||
+		if (!((position - point).sqrMagnitude <= reach * reach) || !WorldAccess.CanChange(point, player) ||
 			Location.IsInsideNoBuildLocation(point)) return false;
 		if (removed == null) return !Character.InInterior(point) || prefab.GetComponent<Piece>().m_allowedInDungeons;
 		long creator = removed.GetLong(ZDOVars.s_creator);

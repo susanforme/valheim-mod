@@ -1,0 +1,76 @@
+using AllInOne;
+using static Recorder;
+using TeleportCreatures;
+using AllInOne.Vehicles.Carts;
+
+// Exercise the production Harmony callbacks directly. Player and transport endpoints
+// are counters, so these tests do not require Unity or assert multiplayer behavior.
+var player = Player.m_localPlayer;
+int count = 0;
+void Check(bool condition)
+{
+	if (!condition) throw new InvalidOperationException($"Transit check {count + 1} failed: " + string.Join(",", Calls));
+	count++;
+}
+void Attempt(bool allowed = true, bool ran = true, bool result = true, bool started = true,
+	bool error = false, bool repeat = false)
+{
+	Calls.Clear();
+	bool proceed = TransitDeparture.Prefix(player, default, default, allowed, out var state);
+	try
+	{
+		if (error) return; // original threw, Harmony skips the postfix
+		player.Moving = started;
+		TransitDeparture.Postfix(player, default, default, true, ran && proceed, result, state);
+		if (repeat) TransitDeparture.Postfix(player, default, default, true, ran && proceed, result, state);
+	}
+	finally
+	{
+		TransitDeparture.Finalizer(player, default, default, state);
+		player.Moving = false;
+	}
+}
+void Cancelled()
+{
+	Check(!Calls.Any(x => x.Contains("accept")) && Calls.Count(x => x == "boat reject") == 1 &&
+		Calls.Count(x => x == "cart clear") == 1 && Calls.Count(x => x == "creature clear") == 1);
+}
+Attempt(allowed: false, ran: false);
+Cancelled();
+Check(!Calls.Any(x => x.Contains("prepare")));
+Attempt(allowed: false); // another prefix re-enabled the original without our checks
+Cancelled();
+Attempt(ran: false); // a later mod skipped TeleportTo and returned true
+Cancelled();
+Attempt(result: false);
+Cancelled();
+Attempt(started: false);
+Cancelled();
+Attempt(error: true);
+Cancelled();
+CreatureDeparture.Block = true;
+Attempt();
+Cancelled();
+Check(!Calls.Contains("cart prepare"));
+CreatureDeparture.Block = false;
+CartDeparture.Block = true;
+Attempt();
+Cancelled();
+CartDeparture.Block = false;
+Attempt(repeat: true);
+Check(Calls.SequenceEqual(new[] { "creature prepare", "cart prepare", "cart accept", "creature accept", "boat accept", "timer accept", "cart clear", "creature clear" }));
+player.Moving = true;
+Attempt(); // retry while already moving must not discard the first journey
+Check(Calls.Count == 0);
+TransitDeparture.Prefix(new Player(), default, default, true, out var remote);
+TransitDeparture.Finalizer(player, default, default, remote);
+Check(Calls.Count == 0);
+TransitDeparture.Prefix(player, default, default, true, out var outer);
+TransitDeparture.Prefix(player, default, default, true, out var inner);
+TransitDeparture.Finalizer(player, default, default, inner);
+Check(inner == null && Calls.Count == 2);
+TransitDeparture.Finalizer(player, default, default, outer);
+Cancelled();
+TransitDeparture.Finalizer(player, default, default, outer);
+Cancelled();
+Console.WriteLine($"{count} departure checks passed.");

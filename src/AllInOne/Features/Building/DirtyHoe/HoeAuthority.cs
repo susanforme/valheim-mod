@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using AllInOne.PortalList;
 using HarmonyLib;
 using Jotunn.Managers;
 using UnityEngine;
@@ -19,8 +18,7 @@ internal static partial class HoeAuthority
 		internal int Last;
 		internal float Next;
 	}
-	private static readonly Dictionary<ZRpc, Peer> peers = new();
-	private static readonly List<ZRpc> disconnected = new();
+	private static readonly PeerChannel<Peer> peers = new(NetworkProtocol.HoeIntent, Request, NetworkProtocol.HoeReply, Reply);
 	private static readonly Dictionary<ZDOID, float> removing = new();
 	private static readonly List<ZDOID> expired = new();
 	private static readonly AccessTools.FieldRef<Player, float> pressed =
@@ -59,20 +57,10 @@ internal static partial class HoeAuthority
 			waiting = null;
 			Notice(Loc.T("HoeAuthority.Dirty_Hoe_received_no_confirmation_Action_canceled"));
 		}
-		disconnected.Clear();
-		foreach (var rpc in peers.Keys) if (!rpc.IsConnected()) disconnected.Add(rpc);
-		foreach (var rpc in disconnected) peers.Remove(rpc);
 		expired.Clear();
 		foreach (var pair in removing) if (pair.Value < Time.unscaledTime) expired.Add(pair.Key);
 		foreach (var key in expired) removing.Remove(key);
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || peers.ContainsKey(rpc) || (!net.IsServer() && !peer.m_server)) continue;
-			peers.Add(rpc, new Peer());
-			if (net.IsServer()) rpc.Register<ZPackage>(NetworkProtocol.HoeIntent, Request);
-			else rpc.Register<ZPackage>(NetworkProtocol.HoeReply, Reply);
-		}
+		peers.Activate();
 	}
 
 	private static void Notice(string message)
@@ -83,7 +71,7 @@ internal static partial class HoeAuthority
 	private static bool Allowed(long sender, Operation op, Vector3 point, float radius, int hash, long river, ZDOID target)
 	{
 		if (!net || !net.IsServer() || !MyDirtyHoeMod.Enabled || !ZNetScene.instance || ZDOMan.instance == null ||
-			!(radius >= 0 && radius <= 256f) || !PortalPermissions.PlayerFor(sender, out var player, out var origin, out _))
+			!(radius >= 0 && radius <= 256f) || !WorldAccess.PlayerFor(sender, out var player, out var origin, out _))
 			return false;
 		float reach = 9f;
 		if (CameraConfig.Enabled?.Value == true) reach = Mathf.Max(reach, CameraConfig.distanceCanBuildFromAvatar.Value);
@@ -99,7 +87,7 @@ internal static partial class HoeAuthority
 		}
 		var delta = point - origin;
 		if (!(delta.x * delta.x + delta.z * delta.z <= reach * reach) ||
-			!PortalPermissions.CanChange(point, player, radius)) return false;
+			!WorldAccess.CanChange(point, player, radius)) return false;
 		switch (op)
 		{
 			case Operation.Path:
@@ -125,7 +113,7 @@ internal static partial class HoeAuthority
 				var obj = ZDOMan.instance.GetZDO(target);
 				if (obj == null || !obj.IsValid() || removing.ContainsKey(target) ||
 					obj.GetPrefab() != hash || (obj.GetPosition() - point).sqrMagnitude > 1f ||
-					!PortalPermissions.CanChange(obj, player)) return false;
+					!WorldAccess.CanChange(obj, player)) return false;
 				if (op == Operation.PlantUndo)
 				{
 					if (!MainConfig.enablePlanting.Value || obj.GetLong(ZDOVars.s_creator) != player) return false;
@@ -166,7 +154,7 @@ internal static partial class HoeAuthority
 				int length = packet.Size() - 56;
 				accepted = length > 0 && packet.ReadInt() == length &&
 					Allowed(peer.m_uid, op, point, radius, hash, river, target) &&
-					PortalPermissions.PlayerFor(peer.m_uid, out var player, out _, out _) && CheckPath(packet, point, player);
+					WorldAccess.PlayerFor(peer.m_uid, out var player, out _, out _) && CheckPath(packet, point, player);
 			}
 			else if (packet.Size() == 52) accepted = Allowed(peer.m_uid, op, point, radius, hash, river, target);
 		}

@@ -36,7 +36,7 @@ internal static class LegacySettings
 			void Copy<T>(string section, string key, string newKey = null, Func<string, string> convert = null)
 			{
 				string group = (useItem ? "UseItem - " : "Signs - ") + section;
-				var id = new ConfigDefinition(group, newKey ?? key);
+				var id = Settings.Definition(group, newKey ?? key);
 				if (target.ContainsKey(id) || current.ContainsKey(id) ||
 					!source.TryGetValue(new ConfigDefinition(section, key), out var text)) return;
 				try

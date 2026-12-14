@@ -110,6 +110,7 @@ internal static class GuardianPower
 
 	internal static void Reset()
 	{
+		_nextRefresh = 0;
 		_loaded = false;
 		Known.Clear();
 	}
@@ -120,7 +121,7 @@ internal static class Patch_Player_UpdateGuardianPower
 {
 	private static void Postfix(Player __instance, ref float ___m_guardianPowerCooldown)
 	{
-		if (AllInOnePlugin.PassiveGuardianPower != null && AllInOnePlugin.PassiveGuardianPower.Value && (object)__instance == Player.m_localPlayer)
+		if (Settings.Ready && AllInOnePlugin.PassiveGuardianPower != null && AllInOnePlugin.PassiveGuardianPower.Value && (object)__instance == Player.m_localPlayer)
 		{
 			___m_guardianPowerCooldown = 0f;
 		}
@@ -134,7 +135,7 @@ internal static class Patch_Player_ActivateGuardianPower_Cooldown
 
 	private static void Postfix(Player __instance)
 	{
-		if (AllInOnePlugin.GuardianPowerCooldown == null)
+		if (!Settings.Ready || AllInOnePlugin.GuardianPowerCooldown == null)
 		{
 			return;
 		}

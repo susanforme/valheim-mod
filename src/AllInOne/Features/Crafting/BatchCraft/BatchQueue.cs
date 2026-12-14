@@ -621,6 +621,8 @@ namespace AzuAntiArthriticCrafting.Patches
 			{
 				return 0;
 			}
+			using var context = AdventureBackpacks.Features.CraftingContext.Enter();
+			List<Container> boxes = null;
 			if (instance.m_selectedRecipe.ItemData is { } upgrade)
 			{
 				int levels = 0;
@@ -632,10 +634,10 @@ namespace AzuAntiArthriticCrafting.Patches
 						if (!localPlayer.HaveRequirements(recipe, false, quality)) break;
 						foreach (var req in recipe.m_resources)
 						{
-							if (req?.m_resItem == null) continue;
+							if (!ImpactfulSkills.IngredientQuality.IsSpentAt(req, localPlayer.GetCurrentCraftingStation())) continue;
 							string key = req.m_resItem.m_itemData.m_shared.m_name;
 							if (!remaining.TryGetValue(key, out int available))
-								available = AzuAntiArthriticCrafting.Utilities.Utilities.GetAvailableItems(key);
+								available = AzuAntiArthriticCrafting.Utilities.Utilities.GetAvailableItems(key, boxes ??= AzuAntiArthriticCrafting.Utilities.Utilities.Sources(localPlayer));
 							remaining[key] = available - req.GetAmount(quality);
 							if (remaining[key] < 0) return levels;
 						}
@@ -667,15 +669,14 @@ namespace AzuAntiArthriticCrafting.Patches
 				Piece.Requirement[] resources = recipe.m_resources;
 				foreach (Piece.Requirement requirement in resources)
 				{
-					if (requirement == null || requirement.m_resItem == null || requirement.m_amount < 1)
+					if (!ImpactfulSkills.IngredientQuality.IsSpentAt(requirement, localPlayer.GetCurrentCraftingStation()) || requirement.m_amount < 1)
 					{
 						continue;
 					}
 					string text = requirement.m_resItem.m_itemData?.m_shared?.m_name ?? "";
 					if (!string.IsNullOrEmpty(text) && localPlayer.IsKnownMaterial(text))
 					{
-						int availableItems = AzuAntiArthriticCrafting.Utilities.Utilities.GetAvailableItems(text);
-						num += availableItems / requirement.m_amount;
+						num += AzuAntiArthriticCrafting.Utilities.Utilities.Batches(requirement, boxes ??= AzuAntiArthriticCrafting.Utilities.Utilities.Sources(localPlayer));
 						if (num >= 100)
 						{
 							num = 100;
@@ -692,7 +693,7 @@ namespace AzuAntiArthriticCrafting.Patches
 				Piece.Requirement[] resources2 = recipe.m_resources;
 				foreach (Piece.Requirement requirement2 in resources2)
 				{
-					if (requirement2 != null && !(requirement2.m_resItem == null) && requirement2.m_amount >= 1)
+					if (ImpactfulSkills.IngredientQuality.IsSpentAt(requirement2, localPlayer.GetCurrentCraftingStation()) && requirement2.m_amount >= 1)
 					{
 						flag = true;
 						string text2 = requirement2.m_resItem.m_itemData?.m_shared?.m_name ?? "";
@@ -701,7 +702,7 @@ namespace AzuAntiArthriticCrafting.Patches
 							num2 = 0;
 							break;
 						}
-						int num3 = AzuAntiArthriticCrafting.Utilities.Utilities.GetAvailableItems(text2) / requirement2.m_amount;
+						int num3 = AzuAntiArthriticCrafting.Utilities.Utilities.Batches(requirement2, boxes ??= AzuAntiArthriticCrafting.Utilities.Utilities.Sources(localPlayer));
 						if (num3 < num2)
 						{
 							num2 = num3;

@@ -40,6 +40,7 @@ internal static class SyncMovedPiece
 			var bed = go.GetComponent<Bed>();
 			bool spawn = bed && !Settings.Dedicated && Game.instance && Player.m_localPlayer && CurrentBed(bed);
 			go.transform.SetPositionAndRotation(record.GetPosition(), record.GetRotation());
+			ContainerScanner.Invalidate();
 			if (spawn) Game.instance.GetPlayerProfile().SetCustomSpawnPoint(Spawn(bed));
 			if (go.TryGetComponent(out WearNTear wear))
 			{

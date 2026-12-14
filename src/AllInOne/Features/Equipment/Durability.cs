@@ -9,6 +9,8 @@ internal static class Durability
 {
 	private const float TopUpInterval = 2f;
 
+	private static float _appliedRate;
+
 	private static float _vanillaRate = 1f;
 
 	private static bool _rateCaptured;
@@ -29,6 +31,15 @@ internal static class Durability
 		}
 	}
 
+	internal static void Reset()
+	{
+		if (_overriding && Mathf.Approximately(Game.m_durabilityRate, _appliedRate))
+			Game.m_durabilityRate = _vanillaRate;
+		_rateCaptured = false;
+		_overriding = false;
+		_nextTopUp = 0;
+	}
+
 	internal static void CaptureVanillaRate()
 	{
 		_vanillaRate = Game.m_durabilityRate;
@@ -37,13 +48,14 @@ internal static class Durability
 
 	internal static void Enforce()
 	{
+		if (!Settings.Ready) return;
 		if (AllInOnePlugin.InfiniteDurability.Value)
 		{
 			if (!_rateCaptured)
 			{
 				CaptureVanillaRate();
 			}
-			float num = _vanillaRate * LossRate;
+			float num = _appliedRate = _vanillaRate * LossRate;
 			if (!Mathf.Approximately(Game.m_durabilityRate, num))
 			{
 				Game.m_durabilityRate = num;
@@ -95,7 +107,7 @@ internal static class Patch_Player_DamageArmorDurability
 {
 	private static bool Prefix()
 	{
-		if (!AllInOnePlugin.InfiniteDurability.Value)
+		if (!Settings.Ready || !AllInOnePlugin.InfiniteDurability.Value)
 		{
 			return true;
 		}

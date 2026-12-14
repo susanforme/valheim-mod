@@ -135,7 +135,7 @@ internal static class Config
 			foreach (var entry in source)
 			{
 				if (entry.Key.Section is not ("Server Settings" or "Blueprints" or "Directories" or "Keybindings" or "Plans" or "Visual")) continue;
-				var key = new ConfigDefinition("Planning - " + entry.Key.Section, entry.Key.Key);
+				var key = AllInOne.Settings.Definition("Planning - " + entry.Key.Section, entry.Key.Key);
 				if (!target.ContainsKey(key)) target.Add(key, entry.Value);
 			}
 		}

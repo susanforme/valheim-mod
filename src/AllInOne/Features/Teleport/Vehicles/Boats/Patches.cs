@@ -6,18 +6,6 @@ using AllInOne.Vehicles.Controls;
 
 namespace AllInOne.Vehicles.Boats;
 
-[HarmonyPatch(typeof(Player), "TeleportTo")]
-internal static class PlayerBoatTeleportPatch
-{
-	private static void Postfix(Player __instance, Vector3 pos, Quaternion rot, bool __result)
-	{
-		if (!(__instance != Player.m_localPlayer))
-		{
-			BoatTransport.RecordNativeResult(__instance, pos, rot, __result);
-		}
-	}
-}
-
 [HarmonyPatch(typeof(Player), "UpdateTeleport")]
 internal static class PlayerBoatArrivalPatch
 {
@@ -58,17 +46,18 @@ internal static class PlayerBoatDeathPatch
 [HarmonyPatch(typeof(Teleport), "Interact")]
 internal static class TeleportBoatTransitionPatch
 {
-	private static void Prefix(Teleport __instance)
+	private static void Prefix(Teleport __instance, Humanoid character, bool hold, bool __runOriginal, out bool __state)
 	{
-		if (BoatsModule.IsEnabled && !(__instance.m_targetPoint == null))
+		__state = __runOriginal && !hold && character == Player.m_localPlayer && BoatsModule.IsEnabled && __instance.m_targetPoint != null;
+		if (__state)
 		{
 			BoatTransport.EnterDungeonTransition();
 		}
 	}
 
-	private static void Postfix()
+	private static void Finalizer(bool __state)
 	{
-		BoatTransport.ExitDungeonTransition();
+		if (__state) BoatTransport.ExitDungeonTransition();
 	}
 }
 
@@ -84,17 +73,18 @@ internal static class TeleportBoatHoverPatch
 [HarmonyPatch(typeof(TeleportWorld), "Teleport")]
 internal static class TeleportWorldBoatTransitionPatch
 {
-	private static void Prefix()
+	private static void Prefix(Player player, bool __runOriginal, out bool __state)
 	{
-		if (BoatsModule.IsEnabled)
+		__state = __runOriginal && player == Player.m_localPlayer && BoatsModule.IsEnabled;
+		if (__state)
 		{
 			BoatTransport.EnterPortalTransition();
 		}
 	}
 
-	private static void Postfix()
+	private static void Finalizer(bool __state)
 	{
-		BoatTransport.ExitPortalTransition();
+		if (__state) BoatTransport.ExitPortalTransition();
 	}
 }
 

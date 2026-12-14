@@ -10,6 +10,17 @@ internal static class CookingSpeed
 {
 	private static readonly Dictionary<CookingStation, float[]> Base = new Dictionary<CookingStation, float[]>();
 
+	internal static void Reset()
+	{
+		foreach (var pair in Base)
+		{
+			if (!pair.Key || pair.Key.m_conversion == null || pair.Key.m_conversion.Count != pair.Value.Length) continue;
+			for (int i = 0; i < pair.Value.Length; i++)
+				if (pair.Key.m_conversion[i] != null) pair.Key.m_conversion[i].m_cookTime = pair.Value[i];
+		}
+		Base.Clear();
+	}
+
 	internal static void Apply(CookingStation c)
 	{
 		if (c == null || c.m_conversion == null)
@@ -78,6 +89,13 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 
 	private static void Postfix(CookingStation __instance)
 	{
+		if ((Production.AutoLoad || Production.AutoDeposit || Production.AutoFuel) && __instance.m_nview &&
+			__instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
+			ResourceTurn.Defer(__instance, Supply);
+	}
+
+	private static void Supply(CookingStation __instance)
+	{
 		if ((AllInOnePlugin.AutoCooking != null && !AllInOnePlugin.AutoCooking.Value) || (!Production.AutoDeposit && !Production.AutoLoad && !Production.AutoFuel) || __instance.m_slots == null || __instance.m_slots.Length == 0)
 		{
 			return;
@@ -93,6 +111,7 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			ZDO zDO = zNetView.GetZDO();
 			Vector3 position = __instance.transform.position;
 			bool recordCrafter = __instance.m_recordCrafter;
+			ProductionContainers sources = null;
 			bool flag = Production.AutoDeposit && !recordCrafter && AutomationRules.Allows(__instance, AutomationAction.Output);
 			if (flag)
 			{
@@ -100,11 +119,11 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			}
 			if (Production.AutoLoad && !recordCrafter && AutomationRules.Allows(__instance, AutomationAction.Input) && (flag || !__instance.m_canOvercookItems))
 			{
-				Load(__instance, zNetView, zDO);
+				Load(__instance, zNetView, zDO, ref sources);
 			}
 			if (Production.AutoFuel && AutomationRules.Allows(__instance, AutomationAction.Fuel))
 			{
-				Refuel(__instance, zDO);
+				Refuel(__instance, zDO, ref sources);
 			}
 		}
 	}
@@ -117,7 +136,7 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			if (!(text == "") && IsDone(c, text) && (!someoneNear || AboutToBurn(c, zdo, i, text)))
 			{
 				GameObject gameObject = ((ObjectDB.instance != null) ? ObjectDB.instance.GetItemPrefab(text) : null);
-				if (!(gameObject == null) && Production.Deposit(gameObject, 1, c) > 0)
+				if (!(gameObject == null) && Production.Deposit(gameObject, 1, c, out _, cheated: zdo.GetBool(ZDOVars.s_cheatedQueued + i)) > 0)
 				{
 					Clear(zdo, i);
 					nview.InvokeRPC(ZNetView.Everybody, "RPC_SetSlotVisual", i, "");
@@ -127,7 +146,7 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 		}
 	}
 
-	private static bool Burning(CookingStation c, ZDO zdo)
+	private static bool Burning(CookingStation c, ZDO zdo, ref ProductionContainers sources)
 	{
 		if (c.m_requireFire && _isFireLit != null && (bool)_isFireLit.Invoke(c, null))
 		{
@@ -143,19 +162,20 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 		}
 		if (Production.AutoFuel && AutomationRules.Allows(c, AutomationAction.Fuel))
 		{
-			return Production.CountNearby(c.m_fuelItem.m_itemData.m_shared.m_name, c) > 0;
+			sources ??= Production.Inputs(c);
+			return sources.HasAtLeast(c.m_fuelItem.m_itemData.m_shared.m_name, 1);
 		}
 		return false;
 	}
 
-	private static void Load(CookingStation c, ZNetView nview, ZDO zdo)
+	private static void Load(CookingStation c, ZNetView nview, ZDO zdo, ref ProductionContainers sources)
 	{
 		if (c.m_conversion == null || c.m_conversion.Count == 0)
 		{
 			return;
 		}
 		int num = FreeSlot(c, zdo);
-		if (num < 0 || !Burning(c, zdo))
+		if (num < 0 || !Burning(c, zdo, ref sources))
 		{
 			return;
 		}
@@ -168,19 +188,15 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			string name = item.m_from.m_itemData.m_shared.m_name;
 			string name2 = item.m_from.gameObject.name;
 			int num2 = ((AllInOnePlugin.CookingReserve != null) ? Mathf.Max(0, AllInOnePlugin.CookingReserve.Value) : 0);
-			int num3 = ((num2 > 0) ? Production.CountNearby(name, c) : int.MaxValue);
-			while (num >= 0 && num3 > num2 && Production.TakeOne(name, c))
+			sources ??= Production.Inputs(c);
+			while (num >= 0 && sources.TryTake(name, num2, out bool cheated))
 			{
 				zdo.Set("slot" + num, name2);
 				zdo.Set("slot" + num, 0f);
 				zdo.Set("slotstatus" + num, 0);
-				zdo.Set(ZDOVars.s_cheatedQueued + num, value: false);
+				zdo.Set(ZDOVars.s_cheatedQueued + num, cheated);
 				nview.InvokeRPC(ZNetView.Everybody, "RPC_SetSlotVisual", num, name2);
 				c.m_addEffect.Create(c.m_slots[num].position, Quaternion.identity);
-				if (num3 != int.MaxValue)
-				{
-					num3--;
-				}
 				num = FreeSlot(c, zdo);
 			}
 			if (num < 0)
@@ -190,14 +206,16 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 		}
 	}
 
-	private static void Refuel(CookingStation c, ZDO zdo)
+	private static void Refuel(CookingStation c, ZDO zdo, ref ProductionContainers sources)
 	{
 		if (c.m_useFuel && !(c.m_fuelItem == null) && c.m_maxFuel > 0 && HaveRaw(c, zdo))
 		{
 			string name = c.m_fuelItem.m_itemData.m_shared.m_name;
 			float num = zdo.GetFloat(ZDOVars.s_fuel);
+			if (num + 1 > c.m_maxFuel) return;
+			sources ??= Production.Inputs(c);
 			int num2 = 0;
-			while (num <= (float)(c.m_maxFuel - 1) && num2 < 10 && Production.TakeOne(name, c))
+			while (num <= (float)(c.m_maxFuel - 1) && num2 < 10 && sources.TryTake(name, 0, out _))
 			{
 				num += 1f;
 				num2++;

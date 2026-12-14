@@ -61,7 +61,7 @@ internal static class StoragePreferences
 		// Include temporarily unloaded records too. A server can still see a
 		// valid box on the other side of a sector boundary.
 		var ids = Skipped.Where(id => ZDOMan.instance.GetZDO(id) is not ZDO zdo ||
-			LogisticsModule.Within(center, zdo.GetPosition(), radius + 8f)).Take(MaxSent + 1).ToArray();
+			WorldAccess.Within(center, zdo.GetPosition(), radius + 8f)).Take(MaxSent + 1).ToArray();
 		if (ids.Length > MaxSent) return false;
 		packet.Write(ids.Length);
 		foreach (var id in ids) packet.Write(id);

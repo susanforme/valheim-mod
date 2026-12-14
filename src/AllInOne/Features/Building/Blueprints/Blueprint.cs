@@ -163,7 +163,7 @@ internal class Blueprint
 	internal static Blueprint Load(string path)
 	{
 		string[] array = File.ReadAllLines(path, Encoding.UTF8);
-		if (array.Length == 0 || array[0] != FileHeader)
+		if (array.Length == 0 || array[0] != FileHeader && !WorldSave.IsLegacyBlueprint(path, array[0]))
 		{
 			return null;
 		}
@@ -202,6 +202,9 @@ internal class Blueprint
 	internal static List<string> ListFiles()
 	{
 		Directory.CreateDirectory(DataPaths.Blueprints);
-		return new List<string>(Directory.GetFiles(DataPaths.Blueprints, "*" + DataPaths.BlueprintExtension));
+		var files = new List<string>(Directory.GetFiles(DataPaths.Blueprints, "*" + DataPaths.BlueprintExtension));
+		if (files.Count == 0 && Directory.Exists(DataPaths.LegacyBlueprints))
+			files.AddRange(Directory.GetFiles(DataPaths.LegacyBlueprints, "*.vtbp"));
+		return files;
 	}
 }

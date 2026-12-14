@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using AllInOne.Domestication;
-using AllInOne.PortalList;
 using UnityEngine;
 
 namespace AllInOne.Pantry;
@@ -12,24 +10,14 @@ namespace AllInOne.Pantry;
 internal static class PantryAuthority
 {
 	private sealed class Connection { internal int Last; }
-	private static readonly ConditionalWeakTable<ZRpc, Connection> Connections = new();
+	private static readonly PeerChannel<Connection> Connections = new(NetworkProtocol.PantryFeed, Receive);
 	private static readonly Dictionary<ZDOID, float> LastGrant = new();
 	private static readonly List<ZDOID> Expired = new();
-	private static float registerAt, cleanupAt;
+	private static float cleanupAt;
 
 	internal static void Tick()
 	{
-		if (Time.unscaledTime < registerAt) return;
-		registerAt = Time.unscaledTime + 0.5f;
-		var net = ZNet.instance;
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || (!net.IsServer() && !peer.m_server) ||
-				Connections.TryGetValue(rpc, out _)) continue;
-			Connections.Add(rpc, new Connection());
-			rpc.Register<ZPackage>(NetworkProtocol.PantryFeed, Receive);
-		}
+		Connections.Activate();
 		if (Time.unscaledTime < cleanupAt) return;
 		cleanupAt = Time.unscaledTime + 30f;
 		foreach (var pair in LastGrant) if (!Reserved(pair.Value)) Expired.Add(pair.Key);
@@ -41,7 +29,8 @@ internal static class PantryAuthority
 	{
 		LastGrant.Clear();
 		Expired.Clear();
-		registerAt = cleanupAt = 0;
+		Connections.Clear();
+		cleanupAt = 0;
 	}
 
 	internal static bool Request(ZDOID animal, ZDOID chest, int food, int token)
@@ -107,7 +96,8 @@ internal static class PantryAuthority
 		var animal = ZDOMan.instance.GetZDO(animalId);
 		var chest = ZDOMan.instance.GetZDO(chestId);
 		if (animal == null || !animal.IsValid() || animal.GetOwner() != sender ||
-			chest == null || !chest.IsValid() || chest.GetOwner() != sender ||
+			!ResourceTurn.CanAutomate(chest) || chest.GetOwner() != sender ||
+			chest.GetBool(SaveKeys.ChestIgnore) || !string.IsNullOrEmpty(chest.GetString(SaveKeys.ChestReceipts)) ||
 			animal.GetFloat(ZDOVars.s_health, 1f) <= 0 || !PantryModule.Allowed(animal) ||
 			chest.GetLong(ZDOVars.s_creator) == 0 || chest.GetInt(ZDOVars.s_inUse) != 0 ||
 			!(Vector3.Distance(chest.GetPosition(), animal.GetPosition()) <= PantryModule.Radius.Value)) return false;
@@ -123,16 +113,14 @@ internal static class PantryAuthority
 
 		// Server-owned AI has no player identity and may only use public, unwarded chests.
 		long player = 0;
-		if (!(Settings.Dedicated && sender == ZNet.GetUID()) &&
-			!PortalPermissions.PlayerFor(sender, out player, out _, out _)) return false;
-		if (box.m_privacy != Container.PrivacySetting.Public &&
-			(box.m_privacy != Container.PrivacySetting.Private || chest.GetLong(ZDOVars.s_creator) != player)) return false;
-		if (!PortalPermissions.CanChange(chest, player) || !PortalPermissions.CanChange(animal, player)) return false;
+		bool serverAI = Settings.Dedicated && sender == ZNet.GetUID();
+		if (!serverAI && !WorldAccess.PlayerFor(sender, out player, out _, out _)) return false;
+		if (!ContainerAccess.Allows(box, chest, player, serverAI)) return false;
+		if (!WorldAccess.CanChange(chest, player) || !WorldAccess.CanChange(animal, player)) return false;
 
 		// Dedicated servers don't necessarily have live objects for the sender's zone.
 		// Read the serialized inventory directly, never save this copy to the world.
-		var bytes = chest.GetByteArray(ZDOVars.s_items);
-		if (bytes == null || bytes.Length == 0) return false;
+		if (!ContainerContents.TryRead(chest, out var bytes) || bytes == null || bytes.Length == 0) return false;
 		// Temporary inventories resolve the item prefabs without spawning every item in
 		// the box. Supply their shared data for the same food and reserve checks as the AI.
 		var inventory = new Inventory(true);

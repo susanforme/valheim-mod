@@ -31,7 +31,11 @@ internal static class SaveKeys
 	internal const string SkillState = "AllInOne.Skills.State.";
 	internal const string SkillFloor = "AllInOne.Skills.Floor.";
 	internal const string SkillPeak = "AllInOne.Skills.Peak.";
+	internal const string LegacySkillState = "BES_SKILL_STATE_V1_";
+	internal const string LegacySkillFloor = "BES_FLOOR_";
+	internal const string LegacySkillPeak = "BES_CATCHUP_PEAK_V1_";
 	internal const string SkillsImported = "AllInOne.Skills.Imported";
+	internal const string SkillsPending = "AllInOne.Skills.Pending";
 	internal const string ShipPrefix = "AllInOne.Longship.";
 	internal const string ShipWindOn = "AllInOne.Sailing.WindOn";
 	internal const string StorageSkipped = "AllInOne.Logistics.Skipped.";
@@ -52,7 +56,7 @@ internal static class SaveKeys
 	internal const string StackPreferences = "AllInOne.Inventory.StackPreferences";
 	internal const string CraftFavorites = "AllInOne.Crafting.Favorites";
 	internal const string CraftTutorial = "AllInOne.Crafting.Tutorial";
-	internal static readonly int FloraPlaceAnywhere = "AllInOne.Flora.PlaceAnywhere".GetStableHashCode();
+	internal const string FloraPlaceAnywhere = "AllInOne.Flora.PlaceAnywhere";
 	internal const string GuardianPowers = "AllInOne.GuardianPowers";
 	internal const string LockedSlots = "AllInOne.Inventory.LockedSlots";
 	internal const string LegacyStorageLocks = "InventoryTools.Locks";
@@ -60,10 +64,20 @@ internal static class SaveKeys
 	internal const string HomeCooldown = "AllInOne.Teleport.Cooldown.Home";
 	internal const string PlayerCooldown = "AllInOne.Teleport.Cooldown.Player";
 	internal const string MapCooldown = "AllInOne.Teleport.Cooldown.Map";
+	internal const string UnboundImported = "AllInOne.Unbound41.Imported";
+	internal const string LegacyLockedSlots = "vt_locked_slots";
+	internal const string LegacyGuardianPowers = "vt_powers";
+	internal const string LegacyHomeCooldown = "vt_cd_home";
+	internal const string LegacyPlayerCooldown = "vt_cd_player";
+	internal const string LegacyMapCooldown = "vt_cd_map";
 
 	internal const string SmelterPrefab = "AllInOne.Smelter.HeldPrefab";
 	internal const string SmelterCount = "AllInOne.Smelter.HeldCount";
+	internal const string LegacySmelterPrefab = "vt_hold_prefab";
+	internal const string LegacySmelterCount = "vt_hold_count";
+	internal const string SmelterImported = "AllInOne.Smelter.Imported";
 	internal const string BlueprintNoSupport = "AllInOne.Blueprint.NoSupport";
+	internal const string LegacyBlueprintNoSupport = "vt_bp_nosupport";
 
 	// DirtyHoe
 	internal const string HoeClCount = "mdh_cl_count";

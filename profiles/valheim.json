@@ -12,57 +12,65 @@
         "Dig Preview": "Off"
       }
     },
-    "Anonymous.AllInOne.cfg": {
-      "1. Death": {
+    "Anonymous.AllInOne.defaults.cfg": {
+      "Death": {
         "KeepInventory": true,
         "KeepSkills": true,
         "KeepFood": false
       },
-      "4. Craft from Containers": {
-        "CraftFromContainers": true,
-        "CraftRange": 25
+      "Resources": {
+        "RangeMeters": 25,
+        "LeaveOne": false
       },
-      "19. Building": {
-        "AreaRepairRadius": 15
+      "Crafting.Containers": {
+        "Enabled": true,
+        "RangeMeters": 0,
+        "LeaveOne": "Inherit"
       },
-      "BuildMenu - Display": {
-        "Enable Recipe Pinning": false,
-        "Show Pin Indicator": false,
-        "Pinned Tab": false
+      "Building.Repair": {
+        "RangeMeters": 15
       },
-      "36. Production": {
+      "Building.Menu.Display": {
+        "EnableRecipePinning": false,
+        "ShowPinIndicator": false,
+        "PinnedTab": false
+      },
+      "Production": {
         "PerStationAutomation": true
       },
-      "FastSwap - General": {
+      "Production.General": {
+        "LeaveOne": "On"
+      },
+      "Equipment.FastSwap.General": {
         "Enabled": true
       },
-      "FastSwap - Balance": {
+      "Equipment.FastSwap.Balance": {
         "SprintStaminaCost": 0
       },
-      "FastSwap - Features": {
+      "Equipment.FastSwap.Features": {
         "AllowAttackCancel": true,
         "AllowWeaponSwitchWhileRunning": true,
         "LimitSlowdownRemovalToEquipmentAndConsumables": true
       },
-      "Automation - 10- Kiln": {
-        "Radius": 2
+      "Production.Kiln": {
+        "RangeMeters": 2
       },
-      "Achievements - General": {
+      "Achievements.General": {
         "Enabled": true
       },
-      "Reclaim - 2 - Inventory Recycle": {
-        "DiscardHotkey(s)": "Backspace + LeftAlt"
+      "Crafting.Reclaim.InventoryRecycle": {
+        "DiscardHotkey": "Backspace + LeftAlt"
       },
-      "Tame - General": {
+      "Taming.General": {
         "TamedFedMultiplier": 4
       },
-      "ExtraSlots - Extra slots": {
-        "Slots progression enabled": false
+      "Inventory.Slots.ExtraSlots": {
+        "SlotsProgressionEnabled": false
       },
-      "Encyclopedia": {
+      "Crafting.Encyclopedia": {
         "Enabled": false
       },
-      "23. Map": {
+      "Map": {
         "AutoPinPortals": true
       }
     },
@@ -792,7 +800,7 @@
   },
   "configOwners": {
     "Azumatt.HearthBelow.cfg": "Azumatt-HearthBelow",
-    "Anonymous.AllInOne.cfg": "Anonymous-AllInOne",
+    "Anonymous.AllInOne.defaults.cfg": "Anonymous-AllInOne",
     "Raelaziel.OdinHorse.cfg": "OdinPlus-OdinHorse",
     "shudnal.Seasons.cfg": "shudnal-Seasons",
     "shudnal.Seasons/Spring.json": "shudnal-Seasons",
@@ -817,7 +825,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "47.4.0",
+      "version": "48.0.0",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true

@@ -32,7 +32,6 @@ namespace AllInOne.MultiUser
 				if (world == null) { boxes = new(); sources = new(); }
 			}
 			if (world == null || !ZNet.instance || !ZNetScene.instance) return;
-			if (Settings.Dedicated && Enabled) InventorySize.EnsurePrefabs();
 			ChestAuthority.Tick();
 			if (!Settings.Dedicated && Settings.Ready) Client.ChestTransfers.Tick();
 		}
@@ -45,7 +44,7 @@ namespace AllInOne.MultiUser
 		// an ownership handoff. A logistics lease, however, is always exclusive.
 		internal static bool AllowsNearby(ZDO record, Container live)
 		{
-			if (Logistics.LogisticsModule.Reserved(record)) return false;
+			if (ChestRequests.Blocked(record)) return false;
 			if (record.GetInt(ZDOVars.s_inUse) == 0 && (!live || !live.IsInUse())) return true;
 			return Enabled && (!live || Shareable(live));
 		}
@@ -80,20 +79,12 @@ namespace AllInOne.MultiUser
 			}
 		}
 
-		[HarmonyPrefix, HarmonyPatch(typeof(Container), "RPC_RequestOpen")]
-		private static bool Open(Container __instance, long uid, long playerID) =>
-			Grant(__instance, uid, playerID, "RPC_OpenResponse");
-
-		[HarmonyPrefix, HarmonyPatch(typeof(Container), "RPC_RequestStack")]
-		private static bool Stack(Container __instance, long uid, long playerID) =>
-			Grant(__instance, uid, playerID, "RPC_StackResponse");
-
-		private static bool Grant(Container box, long sender, long id, string response)
+		internal static bool Grant(Container box, long sender, long id, string response)
 		{
 			if (!Shareable(box) || !box.m_nview.IsOwner() || (Settings.Ready && !Enabled)) return true;
 			var player = Player.GetPlayer(id);
 			bool allowed = Enabled && player && !player.IsDead() && player.m_nview && player.m_nview.IsValid() &&
-				player.m_nview.GetZDO().GetOwner() == sender && box.CheckAccess(id) &&
+				player.m_nview.GetZDO().GetOwner() == sender && ContainerAccess.AllowsLive(box, id) &&
 				(response != "RPC_OpenResponse" || Vector3.Distance(player.transform.position, box.transform.position) <=
 					player.m_maxInteractDistance + 1f + Mathf.Max(0f, box.m_hoverOffset)) &&
 				(!box.m_checkGuardStone || WardAccess.Allows(box.transform.position, id));

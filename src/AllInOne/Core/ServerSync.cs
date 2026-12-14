@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx;
+using ConfigSchemaSync = AllInOne.ConfigSchemaSync;
 using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
@@ -150,6 +151,7 @@ namespace ServerSync
 			[HarmonyPostfix]
 			private static void Postfix(ZNet __instance)
 			{
+				if (serverRpc != null) EndSession(true);
 				isServer = __instance.IsServer();
 				foreach (var sync in configSyncs)
 				{
@@ -165,10 +167,11 @@ namespace ServerSync
 			[HarmonyPostfix]
 			private static void Postfix(ZNet __instance, ZNetPeer peer)
 			{
-				if (__instance.IsServer())
-				{
-					return;
-				}
+				// The initial snapshot is deliberately sent before PeerInfo. Do not
+				// require a ready UID here; only the server connection is trusted.
+				if (__instance.IsServer() || !peer.m_server || peer.m_rpc == null) return;
+				if (serverRpc != null && serverRpc != peer.m_rpc) EndSession(false);
+				serverRpc = peer.m_rpc;
 				foreach (ConfigSync configSync in configSyncs)
 				{
 					peer.m_rpc.Register<ZPackage>(configSync.Name + " ConfigSync", configSync.RPC_FromServerConfigSync);
@@ -187,20 +190,33 @@ namespace ServerSync
 		private class ResetConfigsOnShutdown
 		{
 			[HarmonyPostfix]
-			private static void Postfix()
+			private static void Postfix() => EndSession(true);
+		}
+
+		internal static void DisconnectServer(ZRpc rpc)
+		{
+			if (rpc != null && rpc == serverRpc) EndSession(false);
+		}
+
+		private static void EndSession(bool offline)
+		{
+			isServer = false;
+			serverRpc = null;
+			bool wasProcessing = ProcessingServerUpdate;
+			ProcessingServerUpdate = true;
+			try
 			{
-				isServer = false;
-				ProcessingServerUpdate = true;
-				foreach (ConfigSync configSync in configSyncs)
+				foreach (ConfigSync sync in configSyncs)
 				{
-					configSync.resetConfigsFromServer();
-					configSync.IsSourceOfTruth = true;
-					configSync.InitialSyncDone = false;
-					configSync.configValueCache.Clear();
-					configSync.cacheExpirations.Clear();
+					sync.InitialSyncDone = false;
+					sync.beforeSnapshot = null;
+					sync.configValueCache.Clear();
+					sync.receiveTimeout.Clear();
+					sync.resetConfigsFromServer();
+					sync.IsSourceOfTruth = offline;
 				}
-				ProcessingServerUpdate = false;
 			}
+			finally { ProcessingServerUpdate = wasProcessing; }
 		}
 
 		[HarmonyPatch(typeof(ZNet), "RPC_PeerInfo")]
@@ -351,6 +367,14 @@ namespace ServerSync
 			[HarmonyPostfix]
 			private static void Postfix(Dictionary<Assembly, BufferingSocket> __state, ZNet __instance, ZRpc rpc)
 			{
+				if (!__instance.IsServer() && serverRpc == rpc)
+				{
+					// No timer while the user is typing a password. Once PeerInfo
+					// arrives, the server should already have sent its snapshot.
+					foreach (var sync in configSyncs)
+						if (!sync.InitialSyncDone) sync.receiveTimeout.Wait(Time.unscaledTime);
+					return;
+				}
 				ZNetPeer peer;
 				if (__instance.IsServer())
 				{
@@ -377,6 +401,7 @@ namespace ServerSync
 					}
 					BufferingSocket bufferingSocket2 = __state[Assembly.GetExecutingAssembly()];
 					bufferingSocket2.finished = true;
+					if (!bufferingSocket2.Original.IsConnected()) return;
 					for (int i = 0; i < bufferingSocket2.Package.Count; i++)
 					{
 						if (i == bufferingSocket2.versionMatchQueued)
@@ -463,14 +488,9 @@ namespace ServerSync
 			}
 		}
 
-		private class InvalidDeserializationTypeException : Exception
-		{
-			public string expected = null;
-
-			public string received = null;
-
-			public string field = "";
-		}
+		private readonly ConfigSchemaSync schema = new();
+		private ParsedConfigs? beforeSnapshot;
+		private static ZRpc? serverRpc;
 
 		public static bool ProcessingServerUpdate;
 
@@ -500,9 +520,9 @@ namespace ServerSync
 
 		private const byte COMPRESSED_CONFIG = 4;
 
-		private readonly Dictionary<string, SortedDictionary<int, byte[]>> configValueCache = new Dictionary<string, SortedDictionary<int, byte[]>>();
+		private readonly Dictionary<long, ConfigSchemaSync.Fragments> configValueCache = new();
 
-		private readonly List<KeyValuePair<long, string>> cacheExpirations = new List<KeyValuePair<long, string>>();
+		private readonly ConfigSchemaSync.ReceiveTimeout receiveTimeout = new();
 
 		private static long packageCounter;
 
@@ -545,7 +565,7 @@ namespace ServerSync
 			new VersionCheck(this);
 		}
 
-		public SyncedConfigEntry<T> AddConfigEntry<T>(ConfigEntry<T> configEntry)
+		public SyncedConfigEntry<T> AddConfigEntry<T>(ConfigEntry<T> configEntry, bool synchronized = true)
 		{
 			OwnConfigEntryBase ownConfigEntryBase = configData(configEntry);
 			SyncedConfigEntry<T> syncedEntry = ownConfigEntryBase as SyncedConfigEntry<T>;
@@ -564,6 +584,9 @@ namespace ServerSync
 				};
 				allConfigs.Add(syncedEntry);
 			}
+			syncedEntry.SynchronizedConfig = synchronized;
+			var id = configEntry.Definition;
+			schema.Register(id.Section, id.Key, syncedEntry, configType(configEntry), synchronized);
 			return syncedEntry;
 		}
 
@@ -573,6 +596,7 @@ namespace ServerSync
 			{
 				throw new Exception("Cannot have multiple settings with the same name or with a reserved name (serverversion)");
 			}
+			schema.Register("Internal", customValue.Identifier, customValue, customValue.Type, true);
 			allCustomValues.Add(customValue);
 			allCustomValues = new HashSet<CustomSyncedValueBase>(allCustomValues.OrderByDescending((CustomSyncedValueBase v) => v.Priority));
 			customValue.ValueChanged += delegate
@@ -586,54 +610,60 @@ namespace ServerSync
 
 		private void RPC_FromServerConfigSync(ZRpc rpc, ZPackage package)
 		{
-			if (isServer) return;
+			var net = ZNet.instance;
+			if (isServer || !net || net.HaveStopped || net.IsServer() ||
+				!ConfigSchemaSync.FromServer(rpc, serverRpc, net.GetServerPeer()?.m_rpc) ||
+				!rpc.IsConnected()) return;
 			IsSourceOfTruth = false;
-			if (HandleConfigSyncRPC(0L, package, clientUpdate: false))
+			if (HandleConfigSyncRPC(package))
 			{
+				if (configValueCache.Count == 0) receiveTimeout.Clear();
 				InitialSyncDone = true;
 			}
 		}
 
-		private bool HandleConfigSyncRPC(long sender, ZPackage package, bool clientUpdate)
+		internal void CheckTimeout()
+		{
+			if (serverRpc != null && receiveTimeout.Expired(Time.unscaledTime)) FailSync(Mismatch());
+		}
+
+		private static void FailSync(Exception error)
+		{
+			AllInOne.AllInOnePlugin.Log.LogError(Loc.T("ServerSync.AllInOne_configuration_sync_failed") + error.Message);
+			var connection = serverRpc;
+			EndSession(false);
+			if (connection != null && connection.IsConnected()) connection.GetSocket().Close();
+			if (Game.instance != null) Game.instance.Logout();
+		}
+
+		private bool HandleConfigSyncRPC(ZPackage package)
 		{
 			try
 			{
-				if (isServer || clientUpdate) return false;
-				cacheExpirations.RemoveAll(delegate(KeyValuePair<long, string> kv)
-				{
-					if (kv.Key < DateTimeOffset.Now.Ticks)
-					{
-						configValueCache.Remove(kv.Value);
-						return true;
-					}
-					return false;
-				});
+				if (receiveTimeout.Expired(Time.unscaledTime)) throw Mismatch();
 				byte b = package.ReadByte();
-				if ((b & 2) != 0)
+				if (b == FRAGMENTED_CONFIG)
 				{
-					long num = package.ReadLong();
-					string text2 = sender.ToString() + num;
-					if (!configValueCache.TryGetValue(text2, out SortedDictionary<int, byte[]> value))
+					long id = package.ReadLong();
+					int index = package.ReadInt();
+					int count = package.ReadInt();
+					if (!configValueCache.TryGetValue(id, out var fragments))
 					{
-						value = new SortedDictionary<int, byte[]>();
-						configValueCache[text2] = value;
-						cacheExpirations.Add(new KeyValuePair<long, string>(DateTimeOffset.Now.AddSeconds(60.0).Ticks, text2));
+						configValueCache[id] = fragments = new ConfigSchemaSync.Fragments(count);
+						receiveTimeout.Wait(Time.unscaledTime);
 					}
-					int key = package.ReadInt();
-					int num2 = package.ReadInt();
-					value.Add(key, package.ReadByteArray());
-					if (value.Count < num2)
-					{
-						return false;
-					}
-					configValueCache.Remove(text2);
-					package = new ZPackage(value.Values.SelectMany((byte[] a) => a).ToArray());
+					var data = fragments.Add(index, count, package.ReadByteArray());
+					if (package.GetPos() != package.Size()) throw Mismatch();
+					if (data == null) return false;
+					configValueCache.Remove(id);
+					package = new ZPackage(data);
 					b = package.ReadByte();
 				}
 				ProcessingServerUpdate = true;
-				if ((b & 4) != 0)
+				if (b == COMPRESSED_CONFIG)
 				{
 					byte[] buffer = package.ReadByteArray();
+					if (package.GetPos() != package.Size()) throw Mismatch();
 					MemoryStream stream = new MemoryStream(buffer);
 					MemoryStream memoryStream = new MemoryStream();
 					using (DeflateStream deflateStream = new DeflateStream(stream, CompressionMode.Decompress))
@@ -643,44 +673,49 @@ namespace ServerSync
 					package = new ZPackage(memoryStream.ToArray());
 					b = package.ReadByte();
 				}
-				bool full = (b & PARTIAL_CONFIGS) == 0;
-				ParsedConfigs parsedConfigs = ReadConfigsFromPackage(package);
-				if (!full && !InitialSyncDone) return false;
-				if (full && (parsedConfigs.configValues.Count != allConfigs.Count(c => c.SynchronizedConfig)
-					|| parsedConfigs.customValues.Count != allCustomValues.Count))
-					throw new InvalidDataException(Loc.T("ServerSync.Server_and_client_AllInOne_settings_differ"));
+				if (b != 0 && b != PARTIAL_CONFIGS) throw Mismatch();
+				bool full = b == 0;
+				var received = ReadConfigsFromPackage(package, full);
+				// A hot reload may overtake a large fragmented login snapshot. Keep
+				// only the latest validated value per key, without enabling gameplay.
+				if (!full && !InitialSyncDone)
+				{
+					receiveTimeout.Wait(Time.unscaledTime);
+					Merge(beforeSnapshot ??= new ParsedConfigs(), received);
+					return false;
+				}
+				if (full && beforeSnapshot != null)
+				{
+					Merge(received, beforeSnapshot);
+					beforeSnapshot = null;
+				}
 				ConfigFile file = AllInOne.Settings.File;
 				bool saveChanges = file.SaveOnConfigSet;
 				file.SaveOnConfigSet = false;
 				try
 				{
-					foreach (var pair in parsedConfigs.configValues)
+					foreach (var pair in received.configValues)
 					{
-						pair.Key.LocalBaseValue ??= pair.Key.BaseConfig.BoxedValue;
-						pair.Key.BaseConfig.BoxedValue = pair.Value;
+						var item = pair.Key;
+						if (item.LocalBaseValue == null)
+						{
+							item.LocalBaseValue = item.BaseConfig.BoxedValue;
+							configAttribute<ConfigurationManagerAttributes>(item.BaseConfig).ReadOnly = true;
+						}
+						item.BaseConfig.BoxedValue = pair.Value;
+					}
+					foreach (var pair in received.customValues)
+					{
+						pair.Key.LocalBaseValue ??= pair.Key.BoxedValue;
+						pair.Key.BoxedValue = pair.Value;
 					}
 				}
 				finally { file.SaveOnConfigSet = saveChanges; }
-				foreach (KeyValuePair<CustomSyncedValueBase, object> customValue in parsedConfigs.customValues)
-				{
-					if (!isServer)
-					{
-						CustomSyncedValueBase key2 = customValue.Key;
-						if (key2.LocalBaseValue == null)
-						{
-							key2.LocalBaseValue = customValue.Key.BoxedValue;
-						}
-					}
-					customValue.Key.BoxedValue = customValue.Value;
-				}
-				serverLockedSettingChanged();
 				return true;
 			}
 			catch (Exception error)
 			{
-				InitialSyncDone = false;
-				AllInOne.AllInOnePlugin.Log.LogError(Loc.T("ServerSync.AllInOne_configuration_sync_failed") + error.Message);
-				if (Game.instance != null) Game.instance.Logout();
+				FailSync(error);
 				return false;
 			}
 			finally
@@ -689,117 +724,80 @@ namespace ServerSync
 			}
 		}
 
-		private ParsedConfigs ReadConfigsFromPackage(ZPackage package)
+		private static void Merge(ParsedConfigs target, ParsedConfigs delta)
 		{
-			ParsedConfigs parsedConfigs = new ParsedConfigs();
-			Dictionary<string, OwnConfigEntryBase> dictionary = allConfigs.Where((OwnConfigEntryBase c) => c.SynchronizedConfig).ToDictionary((OwnConfigEntryBase c) => c.BaseConfig.Definition.Section + "_" + c.BaseConfig.Definition.Key, (OwnConfigEntryBase c) => c);
-			Dictionary<string, CustomSyncedValueBase> dictionary2 = allCustomValues.ToDictionary((CustomSyncedValueBase c) => c.Identifier, (CustomSyncedValueBase c) => c);
-			int num = package.ReadInt();
-			for (int num2 = 0; num2 < num; num2++)
+			foreach (var pair in delta.configValues) target.configValues[pair.Key] = pair.Value;
+			foreach (var pair in delta.customValues) target.customValues[pair.Key] = pair.Value;
+		}
+
+		private static InvalidDataException Mismatch() =>
+			new InvalidDataException(Loc.T("ServerSync.Server_and_client_AllInOne_settings_differ"));
+
+		// Decode the entire packet before changing a single setting. The registry
+		// is updated by AddConfigEntry/AddCustomValue, never rebuilt on a delta.
+		private ParsedConfigs ReadConfigsFromPackage(ZPackage package, bool full)
+		{
+			var parsed = new ParsedConfigs();
+			bool expectVersion = full && CurrentVersion != null;
+			int count = package.ReadInt();
+			if (!schema.ValidCount(full, count, expectVersion)) throw Mismatch();
+			for (int i = 0; i < count; i++)
 			{
-				string text = package.ReadString();
-				string text2 = package.ReadString();
-				string text3 = package.ReadString();
-				WireTypes.TryGetValue(text3, out Type type);
-				if (text3 == "" || type != null)
+				string section = package.ReadString();
+				string key = package.ReadString();
+				if (!WireTypes.TryGetValue(package.ReadString(), out var wireType)) throw Mismatch();
+				if (section == "Internal" && key == "serverversion")
 				{
-					object obj;
-					try
-					{
-						obj = ((text3 == "") ? null : ReadValueWithTypeFromZPackage(package, type));
-					}
-					catch (InvalidDeserializationTypeException ex)
-					{
-						UnityEngine.Debug.LogWarning("Got unexpected struct internal type " + ex.received + " for field " + ex.field + " struct " + text3 + " for " + text2 + " in section " + text + " for mod " + (DisplayName ?? Name) + ", expecting " + ex.expected);
-						continue;
-					}
-					OwnConfigEntryBase value2;
-					if (text == "Internal")
-					{
-						CustomSyncedValueBase value;
-						if (text2 == "serverversion")
-						{
-							if (obj?.ToString() != CurrentVersion)
-							{
-								throw new InvalidDataException("Received server version is not equal: server version = " + (obj?.ToString() ?? "null") + "; local version = " + (CurrentVersion ?? "unknown"));
-							}
-						}
-						else if (dictionary2.TryGetValue(text2, out value))
-						{
-							if ((text3 == "" && (!value.Type.IsValueType || Nullable.GetUnderlyingType(value.Type) != null)) || GetZPackageTypeString(value.Type) == text3)
-							{
-								parsedConfigs.customValues[value] = obj;
-								continue;
-							}
-							UnityEngine.Debug.LogWarning("Got unexpected type " + text3 + " for internal value " + text2 + " for mod " + (DisplayName ?? Name) + ", expecting " + value.Type.AssemblyQualifiedName);
-						}
-					}
-					else if (dictionary.TryGetValue(text + "_" + text2, out value2))
-					{
-						Type type2 = configType(value2.BaseConfig);
-						if ((text3 == "" && (!type2.IsValueType || Nullable.GetUnderlyingType(type2) != null)) || GetZPackageTypeString(type2) == text3)
-						{
-							Type settingType = value2.BaseConfig.SettingType;
-							parsedConfigs.configValues[value2] = settingType.IsEnum ? Enum.ToObject(settingType, obj) : obj;
-							continue;
-						}
-						UnityEngine.Debug.LogWarning("Got unexpected type " + text3 + " for " + text2 + " in section " + text + " for mod " + (DisplayName ?? Name) + ", expecting " + type2.AssemblyQualifiedName);
-					}
-					else
-					{
-						UnityEngine.Debug.LogWarning("Received unknown config entry " + text2 + " in section " + text + " for mod " + (DisplayName ?? Name) + ". This may happen if client and server versions of the mod do not match.");
-					}
+					if (!expectVersion || wireType != typeof(string) || package.ReadString() != CurrentVersion)
+						throw Mismatch();
+					expectVersion = false;
 					continue;
 				}
-				UnityEngine.Debug.LogWarning("Got invalid type " + text3 + ", abort reading of received configs");
-				return new ParsedConfigs();
+				object entry = schema.Lookup(section, key, wireType);
+				if (entry == null) throw Mismatch();
+				object value = ReadValueWithTypeFromZPackage(package, wireType);
+				if (entry is OwnConfigEntryBase config)
+				{
+					if (parsed.configValues.ContainsKey(config) || !config.SynchronizedConfig) throw Mismatch();
+					var setting = config.BaseConfig;
+					if (setting.SettingType.IsEnum) value = Enum.ToObject(setting.SettingType, value);
+					if (setting.Description.AcceptableValues?.IsValid(value) == false ||
+						value is float f && (float.IsNaN(f) || float.IsInfinity(f))) throw Mismatch();
+					parsed.configValues.Add(config, value);
+				}
+				else if (entry is CustomSyncedValueBase custom && !parsed.customValues.ContainsKey(custom))
+					parsed.customValues.Add(custom, value);
+				else throw Mismatch();
 			}
-			return parsedConfigs;
+			if (expectVersion || package.GetPos() != package.Size()) throw Mismatch();
+			return parsed;
 		}
 
-		private static bool isWritableConfig(OwnConfigEntryBase config)
-		{
-			ConfigSync configSync = configSyncs.FirstOrDefault((ConfigSync cs) => cs.allConfigs.Contains(config));
-			if (configSync == null)
-			{
-				return true;
-			}
-			return configSync.IsSourceOfTruth || !config.SynchronizedConfig || config.LocalBaseValue == null;
-		}
-
-		private void serverLockedSettingChanged()
-		{
-			foreach (OwnConfigEntryBase allConfig in allConfigs)
-			{
-				configAttribute<ConfigurationManagerAttributes>(allConfig.BaseConfig).ReadOnly = !isWritableConfig(allConfig);
-			}
-		}
+		private static bool isWritableConfig(OwnConfigEntryBase config) =>
+			!config.SynchronizedConfig || config.LocalBaseValue == null;
 
 		private void resetConfigsFromServer()
 		{
-			ConfigFile configFile = null;
-			bool saveOnConfigSet = false;
-			foreach (OwnConfigEntryBase item in allConfigs.Where((OwnConfigEntryBase config) => config.LocalBaseValue != null))
+			ConfigFile file = AllInOne.Settings.File;
+			bool saveOnConfigSet = file.SaveOnConfigSet;
+			file.SaveOnConfigSet = false;
+			try
 			{
-				if (configFile == null)
+				foreach (var item in allConfigs)
 				{
-					configFile = item.BaseConfig.ConfigFile;
-					saveOnConfigSet = configFile.SaveOnConfigSet;
-					configFile.SaveOnConfigSet = false;
+					if (item.LocalBaseValue == null) continue;
+					item.BaseConfig.BoxedValue = item.LocalBaseValue;
+					item.LocalBaseValue = null;
+					configAttribute<ConfigurationManagerAttributes>(item.BaseConfig).ReadOnly = false;
 				}
-				item.BaseConfig.BoxedValue = item.LocalBaseValue;
-				item.LocalBaseValue = null;
+				foreach (var item in allCustomValues)
+				{
+					if (item.LocalBaseValue == null) continue;
+					item.BoxedValue = item.LocalBaseValue;
+					item.LocalBaseValue = null;
+				}
 			}
-			if (configFile != null)
-			{
-				configFile.SaveOnConfigSet = saveOnConfigSet;
-			}
-			foreach (CustomSyncedValueBase item2 in allCustomValues.Where((CustomSyncedValueBase config) => config.LocalBaseValue != null))
-			{
-				item2.BoxedValue = item2.LocalBaseValue;
-				item2.LocalBaseValue = null;
-			}
-			serverLockedSettingChanged();
+			finally { file.SaveOnConfigSet = saveOnConfigSet; }
 		}
 
 		private IEnumerator<bool> distributeConfigToPeers(ZNetPeer peer, ZPackage package)
@@ -810,9 +808,9 @@ namespace ServerSync
 				yield break;
 			}
 			byte[] data = package.GetArray();
-			if (data != null && data.LongLength > 250000)
+			if (data != null && data.LongLength > ConfigSchemaSync.ChunkSize)
 			{
-				int fragments = (int)(1 + (data.LongLength - 1) / 250000);
+				int fragments = (int)(1 + (data.LongLength - 1) / ConfigSchemaSync.ChunkSize);
 				long packageIdentifier = ++packageCounter;
 				int fragment = 0;
 				while (fragment < fragments)
@@ -821,14 +819,17 @@ namespace ServerSync
 					{
 						yield return item;
 					}
-					if (peer.m_socket.IsConnected())
+					if (Connected())
 					{
 						ZPackage fragmentedPackage = new ZPackage();
-						fragmentedPackage.Write((byte)2);
+						fragmentedPackage.Write(FRAGMENTED_CONFIG);
 						fragmentedPackage.Write(packageIdentifier);
 						fragmentedPackage.Write(fragment);
 						fragmentedPackage.Write(fragments);
-						fragmentedPackage.Write(data.Skip(250000 * fragment).Take(250000).ToArray());
+						int offset = ConfigSchemaSync.ChunkSize * fragment;
+						var chunk = new byte[Math.Min(ConfigSchemaSync.ChunkSize, data.Length - offset)];
+						Buffer.BlockCopy(data, offset, chunk, 0, chunk.Length);
+						fragmentedPackage.Write(chunk);
 						SendPackage(fragmentedPackage);
 						if (fragment != fragments - 1)
 						{
@@ -846,7 +847,9 @@ namespace ServerSync
 			{
 				yield return item2;
 			}
-			SendPackage(package);
+			if (Connected()) SendPackage(package);
+			bool Connected() => ZNet.instance && !ZNet.instance.HaveStopped && peer.m_rpc != null &&
+				peer.m_socket != null && peer.m_socket.IsConnected();
 			void SendPackage(ZPackage pkg)
 			{
 				string text = Name + " ConfigSync";
@@ -861,10 +864,10 @@ namespace ServerSync
 			}
 			IEnumerable<bool> waitForQueue()
 			{
-				float timeout = Time.time + 30f;
-				while (peer.m_socket.GetSendQueueSize() > 20000)
+				float timeout = Time.unscaledTime + 30f;
+				while (Connected() && peer.m_socket.GetSendQueueSize() > 20000)
 				{
-					if (Time.time > timeout)
+					if (Time.unscaledTime > timeout)
 					{
 						UnityEngine.Debug.Log($"Disconnecting {peer.m_uid} after 30 seconds config sending timeout");
 						peer.m_rpc.Invoke("Error", ZNet.ConnectionStatus.ErrorConnectFailed);
@@ -900,7 +903,7 @@ namespace ServerSync
 			if (rawData != null && rawData.LongLength > 10000)
 			{
 				ZPackage compressedPackage = new ZPackage();
-				compressedPackage.Write((byte)4);
+				compressedPackage.Write(COMPRESSED_CONFIG);
 				MemoryStream output = new MemoryStream();
 				using (DeflateStream deflateStream = new DeflateStream(output, System.IO.Compression.CompressionLevel.Optimal))
 				{
@@ -1321,6 +1324,7 @@ namespace ServerSync
 		{
 			if (!__instance.IsServer())
 			{
+				global::ServerSync.ConfigSync.DisconnectServer(peer.m_rpc);
 				return;
 			}
 			foreach (VersionCheck versionCheck in versionChecks)

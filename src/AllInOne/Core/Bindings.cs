@@ -9,6 +9,7 @@ public partial class AllInOnePlugin
 {
 	private void BindProductionSettings()
 	{
+		ResourceRules.Bind();
 		new LazyVikings.Plugin().Initialize();
 		ProductionSpeed = Settings.Bind("36. Production", "ProductionSpeed", 1f, Loc.T("Bindings.Production_Speed"), Loc.T("config.Bindings.ProductionSpeed.help"), new AcceptableValueRange<float>(1f, 10f));
 		ProductionCapacity = Settings.Bind("36. Production", "ProductionCapacity", 1f, Loc.T("Bindings.Production_Capacity"), Loc.T("config.Bindings.ProductionCapacity.help"), new AcceptableValueRange<float>(1f, 10f));
@@ -20,7 +21,7 @@ public partial class AllInOnePlugin
 		AutoCooking = Settings.Bind("36. Production", "AutoCooking", true, Loc.T("Bindings.Include_cooking_stations"), Loc.T("config.Bindings.AutoCooking.help"));
 		CookingReserve = Settings.Bind("36. Production", "CookingReserve", 0, Loc.T("Bindings.Keep_raw_food_in_chests_per_item"), Loc.T("config.Bindings.CookingReserve.help"), new AcceptableValueRange<int>(0, 1000));
 		AutoFuelSmelters = Settings.Bind("36. Production", "AutoFuelSmelters", false, Loc.T("Bindings.Refuel_smelters_from_chests"), Loc.T("config.Bindings.AutoFuelSmelters.help"));
-		ProductionChestRange = Settings.Bind("36. Production", "ProductionChestRange", 10f, Loc.T("Bindings.Production_Chest_Range"), Loc.T("config.Bindings.ProductionChestRange.help"), new AcceptableValueRange<float>(2f, 200f));
+		ProductionChestRange = Settings.Bind("36. Production", "ProductionChestRange", 10f, Loc.T("Bindings.Production_Chest_Range"), Loc.T("config.Bindings.ProductionChestRange.help"), new AcceptableValueRange<float>(0f, 200f));
 		InfiniteFireFuel = Settings.Bind("36. Production", "InfiniteFireFuel", false, Loc.T("Bindings.Fires_never_run_out_of_fuel"), Loc.T("config.Bindings.InfiniteFireFuel.help"));
 		ShowProductionTime = Settings.Bind("36. Production", "ShowProductionTime", false, Loc.T("Bindings.Show_time_left"), Loc.T("config.Bindings.ShowProductionTime.help"));
 		AutomationNoInput = Settings.Bind("36. Production", "AutomationNoInput", "", Loc.T("Bindings.Automation_No_Input"), Loc.T("config.Bindings.AutomationNoInput.help"));
@@ -33,7 +34,7 @@ public partial class AllInOnePlugin
 		ProtectRareWood = Settings.Bind("21. Feed Stations", "ProtectRareWood", true, Loc.T("Bindings.Keep_rare_wood_out"), Loc.T("config.Bindings.ProtectRareWood.help"));
 
 		CraftFromContainers = Settings.Bind("4. Craft from Containers", "CraftFromContainers", true, Loc.T("Bindings.Use_nearby_containers"), Loc.T("config.Bindings.CraftFromContainers.help"));
-		CraftRange = Settings.Bind("4. Craft from Containers", "CraftRange", 25f, Loc.T("Bindings.Craft_Range"), Loc.T("config.Bindings.CraftRange.help"), new AcceptableValueRange<float>(5f, 200f));
+		CraftRange = Settings.Bind("4. Craft from Containers", "CraftRange", 0f, Loc.T("Bindings.Craft_Range"), Loc.T("config.Bindings.CraftRange.help"), new AcceptableValueRange<float>(0f, 200f));
 		ShowHaveCount = Settings.Bind("4. Craft from Containers", "ShowHaveCount", false, Loc.T("Bindings.Show_required_owned"), Loc.T("config.Bindings.ShowHaveCount.help"));
 		AllInOne.CraftFromContainers.Initialize(this);
 	}

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using AllInOne.PortalList;
 using AllInOne.Vehicles.Boats;
 using AllInOne.Vehicles.Carts;
 using UnityEngine;
@@ -23,7 +21,7 @@ internal static class VehicleAuthority
 		internal bool Confirmed;
 	}
 
-	private static readonly ConditionalWeakTable<ZRpc, Connection> Connections = new();
+	private static readonly PeerChannel<Connection> Connections = new(NetworkProtocol.VehicleTransfer, Receive);
 	private static readonly Dictionary<ZDOID, Ticket> Tickets = new();
 	private static readonly Dictionary<ZDOID, (long Owner, int Token, float Until)> Busy = new();
 	private static int serial;
@@ -45,6 +43,7 @@ internal static class VehicleAuthority
 	internal static void Reset()
 	{
 		source = recent = ZDOID.None;
+		Connections.Clear();
 		Tickets.Clear();
 		Busy.Clear();
 		pollAt = 0;
@@ -55,13 +54,7 @@ internal static class VehicleAuthority
 		var net = ZNet.instance;
 		if (!net || Time.unscaledTime < pollAt) return;
 		pollAt = Time.unscaledTime + 0.5f;
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || (!net.IsServer() && !peer.m_server) || Connections.TryGetValue(rpc, out _)) continue;
-			Connections.Add(rpc, new Connection());
-			rpc.Register<ZPackage>(NetworkProtocol.VehicleTransfer, Receive);
-		}
+		Connections.Activate();
 		if (Busy.Count > 0)
 			foreach (var pair in Busy.Where(p => p.Value.Until < Time.unscaledTime).ToList()) Busy.Remove(pair.Key);
 		if (Tickets.Count > 0)
@@ -141,7 +134,8 @@ internal static class VehicleAuthority
 	}
 
 	internal static bool IsReserved(ZDOID id) =>
-		Busy.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime;
+		Busy.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime ||
+		Tickets.TryGetValue(id, out var ticket) && ticket.Confirmed && ticket.Until > Time.unscaledTime;
 
 	private static void Free(ZDOID id, long sender, int token)
 	{
@@ -205,10 +199,9 @@ internal static class VehicleAuthority
 	{
 		if (player == null || !player.IsValid() || player.GetOwner() != sender || player.GetFloat(ZDOVars.s_health, 1f) <= 0 ||
 			!Enum.IsDefined(typeof(VehicleKind), kind) || !Enum.IsDefined(typeof(CartTransitionKind), transition) ||
-			!ZNetScene.instance || ZDOMan.instance == null || id.IsNone() ||
-			(Busy.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime)) return false;
+			!ZNetScene.instance || ZDOMan.instance == null || id.IsNone()) return false;
 		var record = ZDOMan.instance.GetZDO(id);
-		if (record == null || !record.IsValid() || Logistics.LogisticsModule.Reserved(record)) return false;
+		if (!VehicleAccess.CanStart(record)) return false;
 		bool boat = kind == VehicleKind.Boat;
 		var cartRules = CartsModule.Policy.ServerPolicy.Carts;
 		var boatRules = BoatsModule.Policy.ServerPolicy.Boats;
@@ -217,14 +210,14 @@ internal static class VehicleAuthority
 		var live = ZNetScene.instance.FindInstance(id);
 		var obj = live ? live : ZNetScene.instance.GetPrefab(record.GetPrefab());
 		if (!obj) return false;
-		if (!PortalPermissions.PlayerFor(sender, out long user, out _, out _) ||
-			!PortalPermissions.CanChange(record, user)) return false;
+		if (!WorldAccess.PlayerFor(sender, out long user, out _, out _) ||
+			!WorldAccess.CanChange(record, user)) return false;
 		if (boat)
 		{
 			var ship = obj.GetComponent<Ship>();
 			if (!BoatsModule.ServerEnabled || !boatRules.Enabled || transition == CartTransitionKind.Basement ||
 				!BoatTransitionPolicy.IsEnabled(boatRules.Teleport, (BoatTransitionKind)transition) ||
-				!ship || Sailing.ShipPhysics.Anchored(record) || Sailing.SailingAuthority.IsAnchorPending(id) || BoatTransport.HasPlayersAboard(ship) || record.GetLong(ZDOVars.s_user) != 0) return false;
+				!ship || Sailing.ShipPhysics.Anchored(record) || BoatTransport.HasPlayersAboard(ship) || record.GetLong(ZDOVars.s_user) != 0) return false;
 		}
 		else
 		{
@@ -244,7 +237,7 @@ internal static class VehicleAuthority
 			if (live && cart.m_attachedObject && cart.m_attachedObject.GetComponent<Character>() is Character attached &&
 				attached.GetZDOID() != (kind == VehicleKind.Cart ? player.m_uid : puller)) return false;
 		}
-		var box = obj.GetComponentInChildren<Container>();
+		var box = obj.GetComponentInChildren<Container>(true);
 		if (live && box && (box.IsInUse() || !box.CheckAccess(user))) return false;
 		if (transition == CartTransitionKind.Portal)
 		{
@@ -259,16 +252,7 @@ internal static class VehicleAuthority
 				allowAll = portal.m_allowAllItems;
 			}
 			else if (boat || !TransportModule.DirectTravelAllowed) return false;
-			if (box)
-			{
-				string cargo = record.GetString(ZDOVars.s_items);
-				if (!string.IsNullOrEmpty(cargo))
-				{
-					var inventory = new Inventory("Vehicle", null, box.m_width, box.m_height);
-					inventory.Load(new ZPackage(cargo));
-					if (!CargoAllowed(inventory, allowAll)) return false;
-				}
-			}
+			if (box && !CargoAllowed(Logistics.LogisticsWorld.ReadCargo(record, box), allowAll)) return false;
 		}
 		Busy[id] = (sender, token, Time.unscaledTime + 126);
 		if (record.GetOwner() != sender) record.SetOwner(sender);

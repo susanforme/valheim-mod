@@ -522,7 +522,7 @@ internal class QSSConfig
 
 		foreach (var pair in AllInOne.Settings.File)
 		{
-			if (!pair.Key.Section.StartsWith("Stack - ", StringComparison.Ordinal) ||
+			if (!AllInOne.ConfigSchema.InGroup(pair.Key.Section, AllInOne.ConfigSchema.Stack) ||
 				pair.Value.SettingType == typeof(KeyboardShortcut) || pair.Value == GeneralConfig.ConfigTemplate ||
 				(AllInOne.Settings.Remote && !localOptions.Contains(pair.Value))) continue;
 			pair.Value.BoxedValue = pair.Value.DefaultValue;

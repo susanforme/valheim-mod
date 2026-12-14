@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AllInOne.PortalList;
 using HarmonyLib;
 using UnityEngine;
 
@@ -27,7 +26,7 @@ internal static class MoveAuthority
 		internal int LastToken;
 		internal float Retry;
 	}
-	private static readonly Dictionary<ZRpc, PeerState> Peers = new();
+	private static readonly PeerChannel<PeerState> Peers = new(NetworkProtocol.MoveFurniture, Receive);
 	private static readonly Dictionary<ZDOID, Lease> Leases = new();
 	private static readonly PeerState Host = new();
 	private static float nextCheck;
@@ -45,16 +44,7 @@ internal static class MoveAuthority
 		if (Time.unscaledTime < nextCheck) return;
 		nextCheck = Time.unscaledTime + .2f;
 		var net = ZNet.instance;
-		foreach (var peer in net.GetPeers())
-		{
-			var rpc = peer.m_rpc;
-			if (rpc == null || !peer.IsReady() || (!net.IsServer() && !peer.m_server) || Peers.ContainsKey(rpc)) continue;
-			Peers.Add(rpc, new PeerState());
-			rpc.Register<ZPackage>(NetworkProtocol.MoveFurniture, Receive);
-		}
-		if (Peers.Count > 0)
-			foreach (var pair in Peers.ToArray())
-				if (!pair.Key.IsConnected() || net.GetPeer(pair.Key) == null) Peers.Remove(pair.Key);
+		Peers.Activate();
 		if (!net.IsServer() || Leases.Count == 0) return;
 		foreach (var lease in Leases.Values.ToArray())
 		{
@@ -188,7 +178,7 @@ internal static class MoveAuthority
 	private static bool Actor(Lease lease, out Vector3 position)
 	{
 		position = default;
-		if (lease.Character.IsNone() || !PortalPermissions.PlayerFor(lease.Sender, out var user, out position, out _) ||
+		if (lease.Character.IsNone() || !WorldAccess.PlayerFor(lease.Sender, out var user, out position, out _) ||
 			user != lease.User) return false;
 		if (lease.Connection != null)
 		{
@@ -203,7 +193,7 @@ internal static class MoveAuthority
 	private static bool Start(Lease lease)
 	{
 		if (!MoveModule.Active || Leases.ContainsKey(lease.Id) || Leases.Values.Any(l => l.Sender == lease.Sender) ||
-			!PortalPermissions.PlayerFor(lease.Sender, out lease.User, out _, out _)) return false;
+			!WorldAccess.PlayerFor(lease.Sender, out lease.User, out _, out _)) return false;
 		var actor = ZDOMan.instance.GetZDO(lease.Character);
 		if (actor == null || !actor.IsValid()) return false;
 		lease.Tool = actor.GetInt(ZDOVars.s_rightItem);
@@ -219,7 +209,7 @@ internal static class MoveAuthority
 			record.GetLong(SaveKeys.MovedFurniture) != lease.Previous || record.GetFloat(ZDOVars.s_health, 1f) <= 0) return false;
 		prefab = ZNetScene.instance.GetPrefab(record.GetPrefab());
 		if (!MoveModule.Allowed(prefab, record, lease.User, lease.Tool) ||
-			!PortalPermissions.CanChange(record, lease.User) || Location.IsInsideNoBuildLocation(lease.From)) return false;
+			!WorldAccess.CanChange(record, lease.User) || Location.IsInsideNoBuildLocation(lease.From)) return false;
 		var live = ZNetScene.instance.FindInstance(lease.Id);
 		return !live || Available(live, lease.User);
 	}
@@ -227,7 +217,7 @@ internal static class MoveAuthority
 	private static bool Available(GameObject live, long user)
 	{
 		foreach (var box in live.GetComponentsInChildren<Container>(true))
-			if (!box.CheckAccess(user) || box.IsInUse() || (box.m_open && box.m_open.activeSelf)) return false;
+			if (!ContainerAccess.AllowsLive(box, user) || box.IsInUse() || (box.m_open && box.m_open.activeSelf)) return false;
 		return true;
 	}
 
@@ -238,7 +228,7 @@ internal static class MoveAuthority
 			!Actor(lease, out var position) || !(Vector3.Distance(position, lease.To) <= MoveModule.Grip) ||
 			!(Vector3.Distance(lease.From, lease.To) <= MoveModule.Carry) ||
 			!(Vector3.Distance(position, lease.From) <= MoveModule.Carry) ||
-			!Source(lease, out var record, out var prefab) || !PortalPermissions.CanChange(lease.To, lease.User) ||
+			!Source(lease, out var record, out var prefab) || !WorldAccess.CanChange(lease.To, lease.User) ||
 			Location.IsInsideNoBuildLocation(lease.To) || !Station(prefab.GetComponent<Piece>(), lease)) return false;
 		// The sign bit records an identity rotation, which vanilla omits on the wire.
 		lease.Expected = (lease.Previous & long.MaxValue) + 1;

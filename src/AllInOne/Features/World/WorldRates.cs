@@ -8,6 +8,7 @@ internal static class Patch_Game_UpdateWorldRates
 {
 	private static void Postfix()
 	{
+		if (!Settings.Ready) return;
 		Durability.CaptureVanillaRate();
 		Durability.Enforce();
 		SkillGain.CaptureVanillaRate();

@@ -3,7 +3,6 @@ using System.Collections;
 using System.Runtime.CompilerServices;
 using System.Linq;
 using AllInOne;
-using AllInOne.PortalList;
 using HarmonyLib;
 using UnityEngine;
 
@@ -138,7 +137,7 @@ internal static class InteractionAuthority
 	private static bool Approve(long sender, Operation operation, ZDO target, string before, string after)
 	{
 		if (!MyLittleUI.Enabled || !ZNetScene.instance || target == null || !target.IsValid() ||
-			!PortalPermissions.PlayerFor(sender, out long player, out var pos, out _)) return false;
+			!WorldAccess.PlayerFor(sender, out long player, out var pos, out _)) return false;
 		var prefab = ZNetScene.instance.GetPrefab(target.GetPrefab());
 		if (!prefab || prefab.GetComponent<Player>()) return false;
 		var point = target.GetPosition();
@@ -147,12 +146,11 @@ internal static class InteractionAuthority
 			var chest = prefab.GetComponentInChildren<Container>(true);
 			if (!MyLittleUI.chestCustomName.Value || !chest || prefab.name == "piece_plan_totem" ||
 				!ValidName(after) || before != target.GetString(ZDOVars.s_text) ||
-				chest.m_privacy != Container.PrivacySetting.Public &&
-					(chest.m_privacy != Container.PrivacySetting.Private || target.GetLong(ZDOVars.s_creator) != player))
+				!ContainerAccess.Allows(chest, target, player) || AllInOne.MultiUser.ChestRequests.Blocked(target))
 				return false;
 			point += target.GetRotation() * (chest.transform.position - prefab.transform.position);
 			if (!(Vector3.Distance(pos, point) <= 6f + Mathf.Max(0, chest.m_hoverOffset)) ||
-				chest.m_checkGuardStone && !PortalPermissions.CanChange(point, player)) return false;
+				chest.m_checkGuardStone && !WorldAccess.CanChange(point, player)) return false;
 			if (target.IsOwner()) return Commit(target, player, before, after);
 			var owner = ZNet.instance.GetPeer(target.GetOwner());
 			if (owner == null || !owner.IsReady() || owner.m_rpc == null) return false;
@@ -166,7 +164,7 @@ internal static class InteractionAuthority
 			owner.m_rpc.Invoke(NetworkProtocol.LittleRename, edit);
 			return true;
 		}
-		if (!(Vector3.Distance(pos, point) <= 6f) || !PortalPermissions.CanChange(point, player)) return false;
+		if (!(Vector3.Distance(pos, point) <= 6f) || !WorldAccess.CanChange(point, player)) return false;
 		if (operation == Operation.Repair)
 			return MyLittleUI.inventoryEnableRepairOnHold.Value && MyLittleUI.hoverHoldToMassRepair.Value &&
 				prefab.GetComponentInChildren<CraftingStation>(true)?.m_canRepair == true;
@@ -180,10 +178,10 @@ internal static class InteractionAuthority
 	private static bool Commit(ZDO target, long player, string before, string after)
 	{
 		if (!MyLittleUI.Enabled || !MyLittleUI.chestCustomName.Value || !target.IsValid() ||
-			!target.IsOwner() || before != target.GetString(ZDOVars.s_text) || !ValidName(after)) return false;
+			!target.IsOwner() || AllInOne.MultiUser.ChestRequests.Blocked(target) || before != target.GetString(ZDOVars.s_text) || !ValidName(after)) return false;
 		var instance = ZNetScene.instance.FindInstance(target.m_uid);
 		var box = instance ? instance.GetComponentInChildren<Container>(true) : null;
-		if (box && (!box.m_nview || box.m_nview.GetZDO() != target || !box.CheckAccess(player) ||
+		if (box && (!box.m_nview || box.m_nview.GetZDO() != target || !ContainerAccess.AllowsLive(box, player) ||
 			box.m_checkGuardStone && !WardAccess.Allows(box.transform.position, player))) return false;
 		target.Set(ZDOVars.s_text, after);
 		ZDOMan.instance.ForceSendZDO(target.m_uid);

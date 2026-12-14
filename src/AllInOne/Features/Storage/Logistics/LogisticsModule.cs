@@ -4,7 +4,6 @@ using BepInEx.Configuration;
 using UnityEngine;
 using AllInOne.MultiUser;
 using AllInOne.MultiUser.Client;
-using AllInOne.PortalList;
 using Item = ItemDrop.ItemData;
 
 namespace AllInOne.Logistics;
@@ -72,9 +71,9 @@ internal static partial class LogisticsModule
 	private static bool Access(Container box, Player player, float reach)
 	{
 		return player && player == Player.m_localPlayer && !player.IsDead() && !player.IsTeleporting() &&
-			IsStorage(box) && Within(player.transform.position, box.transform.position, reach) &&
+			IsStorage(box) && WorldAccess.Within(player.transform.position, box.transform.position, reach) &&
 			AllowsTransfer(box.m_nview.GetZDO(), box) &&
-			box.CheckAccess(player.GetPlayerID()) &&
+			ContainerScanner.CanAccess(box, player.GetPlayerID()) &&
 			(!box.m_checkGuardStone || PrivateArea.CheckAccess(box.transform.position, 0, flash: false));
 	}
 
@@ -83,8 +82,8 @@ internal static partial class LogisticsModule
 
 	internal static bool ServerAccess(Container box, long user)
 	{
-		return user != 0 && IsStorage(box) && box.CheckAccess(user) &&
-			(!box.m_checkGuardStone || PortalPermissions.CanChange(box.transform.position, user));
+		return user != 0 && IsStorage(box) && ContainerAccess.AllowsLive(box, user) &&
+			(!box.m_checkGuardStone || WorldAccess.CanChange(box.transform.position, user));
 	}
 
 	internal static bool Idle(Container box)
@@ -93,9 +92,6 @@ internal static partial class LogisticsModule
 		return !box.m_inUse && zdo.GetInt(ZDOVars.s_inUse) != 1 && !(box.m_wagon && box.m_wagon.IsAttached()) &&
 			string.IsNullOrEmpty(zdo.GetString(SaveKeys.ChestReceipts));
 	}
-
-	internal static bool Within(Vector3 origin, Vector3 point, float radius) =>
-		(point - origin).sqrMagnitude <= radius * radius;
 
 	internal static bool AllowGround(Item item)
 	{

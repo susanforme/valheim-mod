@@ -189,11 +189,8 @@ public class ABAPI
 
 	public static Inventory GetBackpackInventory(ItemDrop.ItemData itemData)
 	{
-		if (itemData == null)
-		{
-			return null;
-		}
-		return GetBackpack(itemData)?.Inventory;
+		// Reading inventory alone does not require building a complete definition.
+		return itemData.IsBackpack() ? itemData.Data()?.GetOrCreate<BackpackComponent>()?.GetInventory() : null;
 	}
 
 	public static bool TryGetBackpackInventory(ItemDrop.ItemData itemData, out Inventory inventory)
@@ -393,6 +390,8 @@ public class ABAPI
 
 	private static Backpack? ConvertBackpackItem(BackpackComponent component)
 	{
+		Inventory inventory = component?.GetInventory();
+		if (inventory == null) return null;
 		BackpackDefinition backPackDefinitionFromComponent = GetBackPackDefinitionFromComponent(component);
 		if (backPackDefinitionFromComponent == null)
 		{
@@ -403,7 +402,7 @@ public class ABAPI
 			Name = backPackDefinitionFromComponent.ItemName,
 			ItemData = component.Item,
 			Definition = backPackDefinitionFromComponent,
-			Inventory = component.GetInventory()
+			Inventory = inventory
 		};
 	}
 

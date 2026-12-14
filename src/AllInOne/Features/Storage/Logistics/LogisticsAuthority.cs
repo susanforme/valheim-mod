@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using AllInOne.MultiUser;
-using AllInOne.PortalList;
 using Item = ItemDrop.ItemData;
 
 namespace AllInOne.Logistics;
@@ -11,7 +10,7 @@ namespace AllInOne.Logistics;
 internal static class LogisticsAuthority
 {
 	internal enum Operation : byte { Move, Sort, SortAll, Unload, Ground, Prepare, Result, Gather, Tidy, Rename }
-	private static readonly Dictionary<ZRpc, int> Connections = new();
+	private static readonly PeerChannel<int> Connections = new(NetworkProtocol.Logistics, Receive);
 	private static readonly Dictionary<ZDOID, Job> Reservations = new();
 	private static readonly Dictionary<ZDOID, (long Stamp, float Until)> ClientLocks = new();
 	private static readonly List<Job> Jobs = new();
@@ -79,7 +78,7 @@ internal static class LogisticsAuthority
 		{
 			var record = ZDOMan.instance?.GetZDO(id);
 			if (record != null && record.GetByteArray(ZDOVars.s_itemData) != null &&
-				Reserved(record) && LogisticsModule.Within(position, record.GetPosition(), 4f)) return true;
+				Reserved(record) && WorldAccess.Within(position, record.GetPosition(), 4f)) return true;
 		}
 		return false;
 	}
@@ -97,14 +96,7 @@ internal static class LogisticsAuthority
 		if (now >= nextPoll)
 		{
 			nextPoll = now + .25f;
-			foreach (var peer in net.GetPeers())
-			{
-				var rpc = peer.m_rpc;
-				if (rpc == null || !peer.IsReady() || !net.IsServer() && !peer.m_server || Connections.ContainsKey(rpc)) continue;
-				Connections.Add(rpc, 0);
-				rpc.Register<ZPackage>(NetworkProtocol.Logistics, Receive);
-			}
-			foreach (var rpc in Connections.Keys.Where(rpc => !rpc.IsConnected()).ToArray()) Connections.Remove(rpc);
+			Connections.Activate();
 			foreach (var id in ClientLocks.Keys.ToArray())
 			{
 				var zdo = ZDOMan.instance.GetZDO(id);
@@ -150,6 +142,15 @@ internal static class LogisticsAuthority
 				Finish(i, moved);
 			}
 		}
+	}
+
+	// Let requests arriving during the normal update reserve their targets first.
+	// A lease acquired in an earlier turn is still completed by Tick, never stolen.
+	internal static void LateTick()
+	{
+		if (!session || session.HaveStopped || !ReferenceEquals(session, ZNet.instance) ||
+			!session.IsServer() || !ZNetScene.instance || ZDOMan.instance == null || !Settings.Ready) return;
+		float now = Time.unscaledTime;
 		if (LogisticsModule.GroundEnabled && GroundStorage.Ready && now >= nextGround)
 		{
 			nextGround = now + GroundStorage.Interval;
@@ -294,7 +295,7 @@ internal static class LogisticsAuthority
 				request.Targets = NearbyTargets(source.Position, LogisticsModule.CargoRange, request.User, source, 12, skipped);
 			if (operation is Operation.SortAll or Operation.Tidy or Operation.Gather)
 			{
-				if (!PortalPermissions.PlayerFor(sender, out _, out var position, out _)) { Reply(rpc, -1); return; }
+				if (!WorldAccess.PlayerFor(sender, out _, out var position, out _)) { Reply(rpc, -1); return; }
 				var nearby = NearbyTargets(position, LogisticsModule.Range, request.User, null, LogisticsModule.MaxWarehouse, skipped);
 				// Pin the selected destination and source even if they are farther
 				// away than the default cut-off. Each box must be leased only once.
@@ -321,10 +322,10 @@ internal static class LogisticsAuthority
 			return LogisticsModule.GroundEnabled && item != null && LogisticsModule.AllowGround(item) &&
 				box.CanAccess(job.User) && box.Idle &&
 				GroundStorage.CanCollect(box, item, job.Drop.GetPosition()) &&
-				PortalPermissions.CanChange(job.Drop.GetPosition(), job.User);
+				WorldAccess.CanChange(job.Drop.GetPosition(), job.User);
 		}
 
-		if (!PortalPermissions.PlayerFor(job.Sender, out job.User, out var position, out _)) return false;
+		if (!WorldAccess.PlayerFor(job.Sender, out job.User, out var position, out _)) return false;
 		if (job.Operation is not (Operation.SortAll or Operation.Tidy) &&
 			(job.Source == null || !job.Source.CanAccess(job.User) || !job.Source.Idle))
 			return false;
@@ -336,16 +337,16 @@ internal static class LogisticsAuthority
 		{
 			if (!LogisticsModule.CargoEnabled || !job.Source.Cargo ||
 				job.Source.Record.GetLong(ZDOVars.s_user) != 0 ||
-				!LogisticsModule.Within(position, job.Source.Position, LogisticsModule.InteractionRange(job.Source.Prefab))) return false;
+				!WorldAccess.Within(position, job.Source.Position, LogisticsModule.InteractionRange(job.Source.Prefab))) return false;
 			position = job.Source.Position;
 		}
 		else if (!LogisticsModule.Enabled || job.Source != null &&
-			!LogisticsModule.Within(position, job.Source.Position, LogisticsModule.Range)) return false;
+			!WorldAccess.Within(position, job.Source.Position, LogisticsModule.Range)) return false;
 		float reach = job.Operation == Operation.Unload ? LogisticsModule.CargoRange : LogisticsModule.Range;
 		foreach (var target in job.Targets)
 			if (target == null || !target.CanAccess(job.User) || !target.Idle ||
 				job.Operation == Operation.Unload && target.Cargo && !ShipToCart(job.Source, target) ||
-				!LogisticsModule.Within(position, target.Position, reach)) return false;
+				!WorldAccess.Within(position, target.Position, reach)) return false;
 		return true;
 	}
 
@@ -353,15 +354,15 @@ internal static class LogisticsAuthority
 		source != null && source.Prefab.GetComponentInParent<Ship>() &&
 		(target.Prefab.m_wagon || target.Prefab.GetComponentInParent<Vagon>()) &&
 		target.Record.GetLong(ZDOVars.s_user) == 0 && !target.Record.GetBool(ZDOVars.s_attachJointHash) &&
-		!Vehicles.VehicleAuthority.IsReserved(target.Record.m_uid);
+		!VehicleAccess.Busy(target.Record.m_uid);
 
 	private static LogisticsWorld.Box[] NearbyTargets(Vector3 position, float radius, long user,
 		LogisticsWorld.Box source, int limit, HashSet<ZDOID> skipped)
 	{
 		return LogisticsWorld.Nearby(position, radius).Where(zdo => zdo != source?.Record && !skipped.Contains(zdo.m_uid) &&
-			!Reserved(zdo) && LogisticsModule.Within(position, zdo.GetPosition(), radius + 6f))
+			!Reserved(zdo) && WorldAccess.Within(position, zdo.GetPosition(), radius + 6f))
 			.Select(LogisticsWorld.FindBox).Where(box => box != null && box.Idle &&
-				(!box.Cargo || ShipToCart(source, box)) && LogisticsModule.Within(position, box.Position, radius) && box.CanAccess(user))
+				(!box.Cargo || ShipToCart(source, box)) && WorldAccess.Within(position, box.Position, radius) && box.CanAccess(user))
 			.OrderByDescending(box => box.Cargo).ThenBy(box => (position - box.Position).sqrMagnitude).Take(limit).ToArray();
 	}
 
@@ -375,7 +376,8 @@ internal static class LogisticsAuthority
 		if (source != null && job.Operation != Operation.Gather) records.Insert(0, source);
 		foreach (var zdo in records)
 		{
-			if (Reserved(zdo) || job.Leases.Any(entry => entry.Zdo == zdo)) return false;
+			if (ChestRequests.Blocked(zdo) || ChestAuthority.InFlight(zdo.m_uid) || job.Leases.Any(entry => entry.Zdo == zdo) ||
+				job.Operation == Operation.Ground && !ResourceTurn.CanAutomate(zdo)) return false;
 			if (!zdo.IsOwner() && zdo.HasOwner())
 			{
 				var rpc = ZNet.instance.GetPeer(zdo.GetOwner())?.m_rpc;
@@ -386,12 +388,14 @@ internal static class LogisticsAuthority
 
 		foreach (var lease in job.Leases)
 		{
+			if (job.Operation != Operation.Ground) ResourceTurn.Manual(lease.Zdo);
 			Reservations.Add(lease.Zdo.m_uid, job);
 			if (lease.Zdo.IsOwner() || lease.Owner == 0) continue;
 			var packet = Packet(Operation.Prepare);
 			packet.Write(job.Stamp);
 			packet.Write(lease.Zdo.m_uid);
 			packet.Write(lease.Revision);
+			packet.Write(job.Operation == Operation.Ground);
 			ZNet.instance.GetPeer(lease.Owner)?.m_rpc?.Invoke(NetworkProtocol.Logistics, packet);
 		}
 		Jobs.Add(job);
@@ -403,13 +407,16 @@ internal static class LogisticsAuthority
 		long stamp = packet.ReadLong();
 		var id = packet.ReadZDOID();
 		int revision = packet.ReadInt();
+		bool ground = packet.ReadBool();
 		if (stamp <= 0 || packet.GetPos() != packet.Size()) return;
 		var server = ZNet.instance.GetServerPeer();
 		if (server == null || !server.IsReady() || server.m_uid == 0) return;
 		var zdo = ZDOMan.instance.GetZDO(id);
-		if (zdo == null || !zdo.IsValid() || !zdo.IsOwner() || zdo.OwnerRevision != revision || Reserved(zdo)) return;
+		if (ChestRequests.Blocked(zdo) || !zdo.IsOwner() || zdo.OwnerRevision != revision) return;
 		var box = LogisticsWorld.FindBox(zdo);
 		if (box != null ? !box.Idle : !LogisticsModule.GroundEnabled || LogisticsWorld.GroundItem(zdo) == null) return;
+		if (ground && !ResourceTurn.CanAutomate(zdo)) return;
+		if (!ground) ResourceTurn.Manual(zdo);
 		ClientLocks[id] = (stamp, Time.unscaledTime + 6);
 		// Yield ownership in the same replicated update as the stamp. After
 		// this point the former owner cannot emit newer native position or
@@ -480,9 +487,9 @@ internal static class LogisticsAuthority
 					records[drop.m_nview.GetZDO().m_uid] = drop.m_nview.GetZDO();
 		foreach (var peer in peers)
 		{
-			if (!peer.IsReady() || !PortalPermissions.PlayerFor(peer.m_uid, out _, out var position, out _)) continue;
+			if (!peer.IsReady() || !WorldAccess.PlayerFor(peer.m_uid, out _, out var position, out _)) continue;
 			foreach (var obj in LogisticsWorld.Nearby(position, scan))
-				if (LogisticsModule.Within(position, obj.GetPosition(), scan) &&
+				if (WorldAccess.Within(position, obj.GetPosition(), scan) &&
 					obj.GetByteArray(ZDOVars.s_itemData) is { Length: > 2 }) records[obj.m_uid] = obj;
 		}
 		var drops = records.Values.ToArray();
@@ -497,7 +504,7 @@ internal static class LogisticsAuthority
 			var point = drop.GetPosition();
 			var targets = LogisticsWorld.Nearby(point, GroundStorage.SearchRange)
 				.Where(zdo => zdo.GetLong(ZDOVars.s_creator) != 0 && !Reserved(zdo) &&
-					LogisticsModule.Within(point, zdo.GetPosition(), GroundStorage.SearchRange + 6f))
+					WorldAccess.Within(point, zdo.GetPosition(), GroundStorage.SearchRange + 6f))
 				.Select(LogisticsWorld.FindBox).Where(box => box != null && !box.Cargo && box.Idle &&
 					GroundStorage.CanCollect(box, item, point))
 				.OrderBy(box => (box.Position - point).sqrMagnitude);

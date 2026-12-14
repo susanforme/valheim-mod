@@ -51,7 +51,7 @@ internal static class PortalPins
 		Settings.File.SettingChanged += (_, e) =>
 		{
 			if (e.ChangedSetting == AllInOnePlugin.AutoPinPortals ||
-				e.ChangedSetting.Definition.Section.StartsWith("Compass - ", System.StringComparison.Ordinal)) next = 0;
+				ConfigSchema.InGroup(e.ChangedSetting.Definition.Section, ConfigSchema.Compass)) next = 0;
 		};
 	}
 

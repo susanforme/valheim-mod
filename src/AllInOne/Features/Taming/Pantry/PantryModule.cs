@@ -23,6 +23,7 @@ internal static class PantryModule
 	private static readonly Dictionary<ZDOID, float> NextCheck = new();
 	private static readonly Dictionary<ZDOID, Meal> Pending = new();
 	private static readonly List<ZDOID> Work = new();
+	private static readonly Queue<(ZDOID Id, int Token)> Approved = new();
 
 	private static class Access
 	{
@@ -34,7 +35,8 @@ internal static class PantryModule
 	{
 		internal Tameable Animal;
 		internal Container Chest;
-		internal int Token, Food;
+		internal int Food;
+		internal ContainerPermit Permit;
 		internal float Deadline;
 	}
 
@@ -63,10 +65,11 @@ internal static class PantryModule
 		excluded = FeaturePolicy.ReadSet(exclusions.Value);
 		Settings.File.SettingChanged += (_, e) =>
 		{
-			if (e.ChangedSetting.Definition.Section != Section) return;
+			if (e.ChangedSetting.Definition.Section != Radius.Definition.Section) return;
 			excluded = FeaturePolicy.ReadSet(exclusions.Value);
 			NextCheck.Clear();
 			Pending.Clear();
+			Approved.Clear();
 		};
 	}
 
@@ -122,7 +125,6 @@ internal static class PantryModule
 			Work.Clear();
 			foreach (var entry in NextCheck) if (entry.Value <= Time.time) Work.Add(entry.Key);
 			foreach (var id in Work) NextCheck.Remove(id);
-			ContainerScanner.All.RemoveWhere(box => !box);
 		}
 		if (Pending.Count == 0) return;
 		Work.Clear();
@@ -132,7 +134,7 @@ internal static class PantryModule
 			if (!Pending.TryGetValue(id, out var meal)) continue;
 			try
 			{
-				if (Time.unscaledTime < meal.Deadline && (meal.Token != 0 || Prepare(id, meal))) continue;
+				if (Time.unscaledTime < meal.Deadline && (meal.Permit.Token != 0 || Prepare(id, meal))) continue;
 			}
 			catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("PantryModule.Automatic_feeding_check_failed") + e.Message); }
 			Pending.Remove(id);
@@ -161,7 +163,9 @@ internal static class PantryModule
 			box.GetInventory() == null || !ChestType(box) || ContainerScanner.IsOpen(box)) return false;
 		var view = ContainerScanner.GetNView(box);
 		return view && view.IsValid() && view.GetZDO().GetLong(ZDOVars.s_creator) != 0 &&
-			box.CheckAccess(player) && (Settings.Dedicated || WardAccess.Allows(box.transform.position, player));
+			ResourceTurn.CanAutomate(view.GetZDO()) &&
+			!view.GetZDO().GetBool(SaveKeys.ChestIgnore) && string.IsNullOrEmpty(view.GetZDO().GetString(SaveKeys.ChestReceipts)) &&
+			ContainerAccess.AllowsLive(box, player, serverAI: Settings.Dedicated) && (Settings.Dedicated || WardAccess.Allows(box.transform.position, player));
 	}
 
 	private static Container FindChest(MonsterAI ai, long player)
@@ -170,7 +174,7 @@ internal static class PantryModule
 		float distance = float.PositiveInfinity;
 		bool owned = false;
 		Vector3 origin = ai.transform.position;
-		foreach (var box in ContainerScanner.All)
+		foreach (var box in ContainerScanner.Candidates(origin, Radius.Value))
 		{
 			if (!Usable(box, player, origin)) continue;
 			bool mine = box.IsOwner();
@@ -204,16 +208,39 @@ internal static class PantryModule
 		var item = SelectFood(ai, chest.GetInventory());
 		if (item == null) return false;
 		meal.Food = item.m_dropPrefab.name.GetStableHashCode();
-		meal.Token = ++serial;
+		var actor = ZDOMan.instance.GetZDO(id);
+		if (actor == null || !actor.IsValid() || !actor.IsOwner()) return false;
+		var record = chest.m_nview.GetZDO();
 		meal.Deadline = Time.unscaledTime + 4f;
-		return PantryAuthority.Request(id, ContainerScanner.GetNView(chest).GetZDO().m_uid, meal.Food, meal.Token);
+		meal.Permit = new ContainerPermit(++serial, record.OwnerRevision, actor.OwnerRevision, meal.Deadline);
+		// The host receives a synchronous reply even when Request returns false.
+		return PantryAuthority.Request(id, record.m_uid, meal.Food, meal.Permit.Token) || meal.Permit.Granted;
 	}
 
 	internal static void Reply(ZDOID id, int token, bool granted)
 	{
-		if (!Pending.TryGetValue(id, out var meal) || token == 0 || meal.Token != token) return;
-		Pending.Remove(id);
-		if (!Ready || !granted || Time.unscaledTime >= meal.Deadline ||
+		if (!Pending.TryGetValue(id, out var meal) || token == 0 || meal.Permit.Token != token) return;
+		if (!granted || !Ready || Time.unscaledTime >= meal.Deadline) { Pending.Remove(id); return; }
+		if (meal.Permit.Approve(token)) Approved.Enqueue((id, token));
+	}
+
+	internal static void LateTick()
+	{
+		// Keep a grant inert until manual requests for this frame are known.
+		int count = Approved.Count;
+		while (count-- > 0 && Approved.Count > 0)
+		{
+			var (id, token) = Approved.Dequeue();
+			if (!Pending.TryGetValue(id, out var meal) || meal.Permit.Token != token) continue;
+			Pending.Remove(id);
+			try { Commit(id, meal); }
+			catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("PantryModule.Automatic_feeding_check_failed") + e.Message); }
+		}
+	}
+
+	private static void Commit(ZDOID id, Meal meal)
+	{
+		if (!Ready || Time.unscaledTime >= meal.Deadline ||
 			!HungryOwner(id, meal.Animal, out var ai, out long player) ||
 			!Usable(meal.Chest, player, ai.transform.position) || !meal.Chest.IsOwner()) return;
 
@@ -222,12 +249,16 @@ internal static class PantryModule
 		var item = SelectFood(ai, inventory);
 		if (item == null || item.m_dropPrefab.name.GetStableHashCode() != meal.Food) return;
 		var animal = ZDOMan.instance.GetZDO(id);
-		if (animal == null || !animal.IsValid() || !animal.IsOwner() || !meal.Chest.IsOwner()) return;
+		if (animal == null || !animal.IsValid() || !animal.IsOwner() || !meal.Chest.IsOwner() ||
+			!Usable(meal.Chest, player, ai.transform.position)) return;
+		var chest = meal.Chest.m_nview.GetZDO();
+		if (!meal.Permit.Valid(chest.OwnerRevision, animal.OwnerRevision, Time.unscaledTime) ||
+			!WorldAccess.CanChange(chest, player) ||
+			!WorldAccess.CanChange(animal, player)) return;
 		var last = animal.GetLong(ZDOVars.s_tameLastFeeding);
 		// RemoveOneItem notifies Container.OnContainerChanged, which saves the owner's ZDO.
 		var target = Access.Target;
 		if (!inventory.RemoveOneItem(item)) return;
-		ContainerScanner.Invalidate();
 		try
 		{
 			target(ai) = null;
@@ -249,6 +280,7 @@ internal static class PantryModule
 	internal static void Shutdown()
 	{
 		Pending.Clear();
+		Approved.Clear();
 		NextCheck.Clear();
 		Work.Clear();
 		PantryAuthority.Clear();

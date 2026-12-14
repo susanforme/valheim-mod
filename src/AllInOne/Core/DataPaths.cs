@@ -16,5 +16,8 @@ internal static class DataPaths
 
 	internal static string Blueprints => Path.Combine(Root, "Blueprints");
 
+	internal static string LegacyBlueprints => Path.Combine(Paths.ConfigPath, "Unbound_blueprints");
+
 	internal static string MapPins => Path.Combine(Root, "MapPins.txt");
+	internal static string LegacyMapPins => Path.Combine(Paths.ConfigPath, "Unbound_pins.txt");
 }
