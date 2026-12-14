@@ -7,6 +7,25 @@ using MagicaCloth2;
 
 namespace BuildingPieces.Patches
 {
+	// The asset cannot own scene objects. Supply a missing control anchor only on a live ship.
+	[HarmonyPatch(typeof(Ship), nameof(Ship.Awake))]
+	internal static class TrailerShipControls
+	{
+		private static void Postfix(Ship __instance)
+		{
+			if (AllInOne.Settings.Dedicated || __instance.m_controlGuiPos || !__instance.m_nview ||
+				!__instance.m_nview.IsValid() || global::Utils.GetPrefabName(__instance.gameObject) != "Trailership") return;
+			var anchor = __instance.transform.Find("ControlGui");
+			if (!anchor)
+			{
+				anchor = new GameObject("ControlGui").transform;
+				anchor.SetParent(__instance.transform, false);
+				anchor.localPosition = new Vector3(1f, 1.696f, -6.54f);
+			}
+			__instance.m_controlGuiPos = anchor;
+		}
+	}
+
 	[HarmonyPatch]
 	internal static class ArmorStandPatches
 	{

@@ -1,5 +1,8 @@
 using SlotSettings = ExtraSlots.ExtraSlots;
 using ExtraSlots;
+using AllInOne.InventoryFeatures.Storage;
+using AllInOne.MultiUser;
+using AllInOne.MultiUser.Client;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -377,17 +380,75 @@ public static class InventoryInteraction
 		}
 	}
 
+	// Vanilla routes release-to-drop through OnReleasedItem only for touch.
+	// Preserve click-to-pick-up when the mouse is released over the source.
+	[HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.UpdateItemDrag))]
+	private static class ReleaseOverEquipmentSlot
+	{
+		private static void Postfix(InventoryGui __instance)
+		{
+			if (!__instance.m_dragGo || __instance.m_dragItem == null || !ZInput.IsMouseActive() ||
+				ZInput.IsTouchActive() || !ZInput.GetMouseButtonUp(0) || __instance.m_splitDialog.IsActive) return;
+			var grid = __instance.m_playerGrid;
+			if (GridHover.Cell(grid) is not Vector2i pos || Slots.GetSlotInGrid(pos) is not { IsEquipmentSlot: true, IsActive: true } ||
+				(__instance.m_dragInventory == grid.m_inventory && __instance.m_dragItem.m_gridPos == pos)) return;
+			__instance.OnReleasedItem(grid, grid.m_inventory.GetItemAt(pos.x, pos.y), pos);
+		}
+	}
+
 	[HarmonyPatch(typeof(InventoryGui), "OnSelectedItem")]
 	public static class InventoryGui_OnSelectedItem_GetEquippedDragItem
 	{
-		public static bool Prefix(InventoryGui __instance, InventoryGrid grid, Vector2i pos)
+		public static bool Prefix(InventoryGui __instance, InventoryGrid grid, ItemDrop.ItemData item, Vector2i pos)
 		{
 			if ((bool)Player.m_localPlayer && !Player.m_localPlayer.IsTeleporting() && (bool)__instance.m_dragGo && __instance.m_dragItem != null && __instance.m_dragInventory != null)
 			{
+				// Vanilla unequips both items before DropItem and re-equips the old
+				// resident afterwards. Handle deliberate gear drops before either step.
+				if (grid && grid.m_inventory == Slots.PlayerInventory &&
+					Slots.GetSlotInGrid(pos) is { IsEquipmentSlot: true } slot)
+				{
+					if (DropEquipment(__instance, grid, slot, item))
+					{
+						__instance.SetActiveGroup(grid.m_uiGroup, playSound: false);
+						__instance.m_moveItemEffects.Create(__instance.transform.position, Quaternion.identity);
+						__instance.IsSplitDropping = false;
+						if (ZInput.IsTouchActive()) grid.SetTouchSelection(pos);
+						__instance.SetupDragItem(null, null, 1);
+						__instance.UpdateCraftingPanel();
+					}
+					return false;
+				}
 				return PassDropItem("InventoryGui.OnSelectedItem", grid, __instance.m_dragInventory, __instance.m_dragItem, pos);
 			}
 			return true;
 		}
+	}
+
+	private static bool DropEquipment(InventoryGui gui, InventoryGrid grid, Slots.Slot slot, ItemDrop.ItemData resident)
+	{
+		if (!global::ExtraSlots.API.IsReady() || SlotSettings.IsAwaitingForSlotsUpdate()) return false;
+		var player = Player.m_localPlayer;
+		var from = gui.m_dragInventory;
+		var bag = grid.m_inventory;
+		var item = gui.m_dragItem;
+		int amount = gui.m_dragAmount;
+		if (from == bag) return EquipmentDrop.TryEquip(player, item, amount, slot, resident);
+
+		// Take into an empty cell before swapping. Never send worn equipment
+		// back to a chest, or undress the player while waiting for its owner.
+		var box = gui.m_currentContainer;
+		if (!EquipmentDrop.CanAccept(player, item, amount, slot, resident) || item.m_shared.m_questItem ||
+			!from.ContainsItem(item) || !BackpackAccess.CanTransfer(player, box, from, bag, item)) return false;
+		var pos = resident == null ? slot.GridPosition : EquipmentRow.FindFreeNormal(bag);
+		if (pos.x < 0) return false;
+		void Delivered(ItemDrop.ItemData placed) => EquipmentDrop.EquipDelivered(player, placed, item, slot, resident);
+		if (ChestModule.Remote(from, out var remote))
+			return remote == box && ChestTransfers.Start(box, bag, ActionKind.Take, item, amount, pos, onDelivered: Delivered);
+
+		if ((!box.IsBackpackProxy() && !box.IsOwner()) || !grid.DropItem(from, item, amount, pos)) return false;
+		Delivered(bag.GetItemAt(pos.x, pos.y));
+		return true;
 	}
 
 	[HarmonyPatch(typeof(InventoryGrid), "DropItem")]
@@ -1110,7 +1171,7 @@ public static class InventoryInteraction
 		{
 			return true;
 		}
-		if (item.m_gridPos == pos)
+		if (fromInventory == grid.m_inventory && item.m_gridPos == pos)
 		{
 			return true;
 		}

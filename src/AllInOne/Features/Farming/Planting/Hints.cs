@@ -35,7 +35,9 @@ internal static class HoverTextPatches
 
 	private static string BuildAreaHint(string actionText)
 	{
-		return "\n[<color=yellow><b>" + CurrentModifierKey + " + $KEY_Use</b></color>] " + actionText + Loc.T("Hints.area");
+		// Valheim's token delimiters do not include full-width punctuation.
+		// Resolve the action before placing it next to localized text.
+		return Loc.T("Hints.area", CurrentModifierKey, Loc.GameText(actionText));
 	}
 
 	[HarmonyPatch(typeof(Beehive), "GetHoverText")]
@@ -63,7 +65,7 @@ internal static class HoverTextPatches
 				ReplantDB.Registry.ContainsKey(Utils.GetPrefabName(__instance.gameObject)) &&
 				ReplantDB.Registry.TryGetValue(ModUtils.GetReplantPrefabKey(__instance), out var value))
 			{
-				text = text + Loc.T("Hints.Replant_as") + value.Pickable.GetHoverName() + "</color>";
+				text += Loc.T("Hints.Replant_as", value.Pickable.GetHoverName());
 			}
 			__result += Localization.instance.Localize(text);
 		}

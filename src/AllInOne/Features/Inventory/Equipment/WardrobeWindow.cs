@@ -14,7 +14,7 @@ internal static partial class Wardrobe
 	private static readonly List<Option> Options = new();
 	private static readonly HashSet<string> KnownNames = new();
 	private static readonly HashSet<string> OfferedNames = new();
-	private static Rect window = new(160f, 145f, 390f, 340f);
+	private static Rect window = new(160f, 145f, 510f, 452f);
 	private static Vector2 scroll;
 	private static Slot selectedSlot;
 	private static Slot renderedSlot;
@@ -67,12 +67,7 @@ internal static partial class Wardrobe
 				FindOptions(Player.m_localPlayer, selectedSlot);
 		}
 		if (!IsOpen) return;
-		GameplayWindows.EnsureStyles();
-		window.width = Mathf.Min(410f, UiScale.Width - 12f);
-		window.height = Mathf.Min(360f, UiScale.Height - 12f);
-		window.x = Mathf.Clamp(window.x, 0f, UiScale.Width - window.width);
-		window.y = Mathf.Clamp(window.y, 0f, UiScale.Height - window.height);
-		window = GUILayout.Window(22132, window, DrawWindow, Loc.T("wardrobe.title"), GameplayWindows.WindowStyle);
+		window = GameplayWindows.Window(22132, window, DrawWindow, Loc.T("wardrobe.title"));
 	}
 
 	private static void FindOptions(Player player, Slot slot)
@@ -111,31 +106,34 @@ internal static partial class Wardrobe
 		var player = Player.m_localPlayer;
 		var slot = renderedSlot;
 		string[] slots = { Loc.T("wardrobe.helmet"), Loc.T("wardrobe.chest"), Loc.T("wardrobe.legs"), Loc.T("wardrobe.cape") };
-		int tab = GUILayout.Toolbar((int)selectedSlot, slots, GameplayWindows.ButtonStyle);
-		if (tab != (int)slot)
+		for (int i = 0; i < slots.Length; i++)
 		{
-			selectedSlot = (Slot)tab;
-			scroll = Vector2.zero;
+			if (GUI.Toggle(new Rect(24 + i * 117, 60, 111, 36), i == (int)selectedSlot, slots[i], GameplayWindows.ButtonStyle)
+				&& i != (int)selectedSlot)
+			{
+				selectedSlot = (Slot)i;
+				scroll = Vector2.zero;
+			}
 		}
 		var saved = ReadSaved(player)[(int)slot];
-		GUILayout.BeginHorizontal();
-		DrawChoice(player, slot, saved, default, Loc.T("wardrobe.use_equipped"));
-		DrawChoice(player, slot, saved, new Look(0, -1), Loc.T("wardrobe.hide_piece"));
-		GUILayout.EndHorizontal();
-		scroll = GUILayout.BeginScrollView(scroll);
-		foreach (var option in Options) DrawChoice(player, slot, saved, option.Look, option.Label);
-		if (Options.Count == 0) GUILayout.Label(Loc.T("wardrobe.no_looks"), GameplayWindows.DescStyle);
-		GUILayout.EndScrollView();
-		if (GUILayout.Button(Loc.T("close_2"), GameplayWindows.ButtonStyle)) pendingToggle = true;
-		GUI.DragWindow(new Rect(0f, 0f, window.width, 21f));
-	}
+		DrawChoice(new Rect(24, 106, 226, 36), default, Loc.T("wardrobe.use_equipped"));
+		DrawChoice(new Rect(260, 106, 226, 36), new Look(0, -1), Loc.T("wardrobe.hide_piece"));
+		GUI.Label(new Rect(24, 154, 462, 220), GUIContent.none, GameSkin.Inset);
+		if (Options.Count == 0)
+			GUI.Label(new Rect(36, 164, 438, 200), Loc.T("wardrobe.no_looks"), GameSkin.Center);
+		scroll = GUI.BeginScrollView(new Rect(30, 159, 450, 210), scroll, new Rect(0, 0, 432, Options.Count * 35));
+		var (first, last) = WindowLayout.Visible(scroll.y, 210, 35, Options.Count);
+		for (int i = first; i < last; i++)
+			DrawChoice(new Rect(0, i * 35, 432, 35), Options[i].Look, Options[i].Label, true);
+		GUI.EndScrollView();
+		if (GUI.Button(new Rect(185, 388, 140, 40), Loc.T("close_2"))) pendingToggle = true;
 
-	private static void DrawChoice(Player player, Slot slot, Look saved, Look look, string label)
-	{
-		bool active = saved == look;
-		var color = GUI.color;
-		if (active) GUI.color = new Color(1f, .83f, .45f, color.a);
-		if (GUILayout.Button(label, GameplayWindows.ButtonStyle) && !active) Save(player, slot, look);
-		GUI.color = color;
+		void DrawChoice(Rect area, Look look, string label, bool row = false)
+		{
+			bool active = saved == look;
+			var style = row ? (active ? GameSkin.Selected : GameSkin.Row) : GameplayWindows.ButtonStyle;
+			bool clicked = row ? GUI.Button(area, label, style) : GUI.Toggle(area, active, label, style);
+			if (clicked && !active) Save(player, slot, look);
+		}
 	}
 }

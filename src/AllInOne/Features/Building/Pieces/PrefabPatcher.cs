@@ -24,6 +24,40 @@ namespace BuildingPieces.PrefabManagement
 
 		private static WearNTear wearNTearRef;
 
+		// Hull variants, shields and sail cloth are optional and vary by game build.
+		private static void CopyTrailerVisuals(GameObject trailer)
+		{
+			var source = ZNetScene.instance.GetPrefab("VikingShip");
+			if (!source) return;
+			var from = source.transform.Find("ship/visual");
+			var to = trailer.transform.Find("ship/visual");
+			if (from && to)
+			{
+				foreach (var path in TrailerShipHullPaths)
+				{
+					var hull = to.Find(path);
+					var original = from.Find(path);
+					if (hull && original && hull.TryGetComponent<MeshFilter>(out var target) &&
+						original.TryGetComponent<MeshFilter>(out var mesh) && mesh.sharedMesh)
+						target.sharedMesh = mesh.sharedMesh;
+				}
+			}
+			var storage = to ? to.Find("Customize/storage") : null;
+			var shield = ZNetScene.instance.GetPrefab("ShieldBanded");
+			var renderer = shield ? shield.GetComponentInChildren<MeshRenderer>(true) : null;
+			if (storage && renderer && renderer.sharedMaterial)
+			{
+				foreach (Transform child in storage)
+					if (child.name.StartsWith("Shield", StringComparison.Ordinal) && child.TryGetComponent<MeshRenderer>(out var target))
+						target.sharedMaterial = renderer.sharedMaterial;
+			}
+			var sail = GameObjectExtensions.FindDeepChild(trailer, "sail_full");
+			var originalSail = GameObjectExtensions.FindDeepChild(source, "sail_full");
+			if (sail && originalSail && sail.TryGetComponent<Cloth>(out var cloth) &&
+				originalSail.TryGetComponent<Cloth>(out var template) && cloth.coefficients.Length == template.coefficients.Length)
+				cloth.coefficients = template.coefficients;
+		}
+
 		internal static void PatchPrefabIfNeeded(GameObject prefab)
 		{
 			if (!prefab)
@@ -56,56 +90,16 @@ namespace BuildingPieces.PrefabManagement
 				break;
 			case "Trailership":
 			{
-				if (!PackSettings.Dedicated)
+				if (!PackSettings.Dedicated) CopyTrailerVisuals(prefab);
+				if (prefab.TryGetComponent<Ship>(out var ship))
 				{
-					GameObject prefab2 = ZNetScene.instance.GetPrefab("VikingShip");
-					Transform transform = prefab2.transform.Find("ship/visual");
-					Transform transform2 = prefab.transform.Find("ship/visual");
-					string[] trailerShipHullPaths = TrailerShipHullPaths;
-					foreach (string n2 in trailerShipHullPaths)
-					{
-						if (transform2.Find(n2).TryGetComponent<MeshFilter>(out var component) && transform.Find(n2).TryGetComponent<MeshFilter>(out var component2))
-						{
-							component.mesh = component2.mesh;
-						}
-					}
-					Material material = ZNetScene.instance.GetPrefab("ShieldBanded").GetComponentInChildren<MeshRenderer>().material;
-					Transform transform3 = transform2.Find("Customize/storage");
-					if ((bool)material && (bool)transform3)
-					{
-						int childCount = transform3.childCount;
-						for (int num13 = 0; num13 < childCount; num13++)
-						{
-							Transform child = transform3.GetChild(num13);
-							if ((bool)child && child.name.StartsWith("Shield"))
-							{
-								child.GetComponent<MeshRenderer>().material = material;
-							}
-						}
-					}
-					Cloth component3 = GameObjectExtensions.FindDeepChild(prefab, "sail_full").GetComponent<Cloth>();
-					Cloth component4 = GameObjectExtensions.FindDeepChild(prefab2, "sail_full").GetComponent<Cloth>();
-					if ((bool)component3 && (bool)component4)
-					{
-						component3.coefficients = component4.coefficients;
-					}
+					ship.m_sailForceOffset = 2f;
+					ship.m_sailForceFactor = 0.05f;
 				}
-				Ship component5 = prefab.GetComponent<Ship>();
-				if ((bool)component5)
-				{
-					GameObject gameObject8 = new GameObject("ControlGui");
-					gameObject8.transform.parent = prefab.transform;
-					gameObject8.transform.localPosition = new Vector3(1f, 1.696f, -6.54f);
-					component5.m_controlGuiPos = gameObject8.transform;
-					component5.m_sailForceOffset = 2f;
-					component5.m_sailForceFactor = 0.05f;
-				}
-				ShipControlls component6 = GameObjectExtensions.FindDeepChild(prefab, "rudder_button").GetComponent<ShipControlls>();
-				Transform transform4 = prefab.transform.Find("sit locations/sit_box (4)/attachpoint");
-				if ((bool)component6 && (bool)transform4)
-				{
-					component6.m_attachPoint = transform4.transform;
-				}
+				var rudder = GameObjectExtensions.FindDeepChild(prefab, "rudder_button");
+				var seat = prefab.transform.Find("sit locations/sit_box (4)/attachpoint");
+				if (rudder && seat && rudder.TryGetComponent<ShipControlls>(out var controls))
+					controls.m_attachPoint = seat;
 				break;
 			}
 			case "TreasureChest_mountaincave":

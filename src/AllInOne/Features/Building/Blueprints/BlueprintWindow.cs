@@ -13,7 +13,6 @@ internal static partial class BlueprintTool
 	private static string newName;
 	private static Vector2 scroll;
 	private static bool focusName;
-	private static GUIStyle textStyle;
 	private const string NameField = "AllInOne.Blueprint.Name";
 
 	private static void OpenLibrary()
@@ -42,23 +41,7 @@ internal static partial class BlueprintTool
 		_extraYaw = 0;
 		_offsetFor = null;
 		edit = Edit.None;
-		if (reveal) scroll = new Vector2(0, Mathf.Max(0, library.Files.IndexOf(library.Selected) - 1) * 27);
-	}
-
-	private static void DrawLibrary()
-	{
-		float fit = Mathf.Min(1f, Mathf.Min(UiScale.Width / _rect.width, UiScale.Height / _rect.height));
-		if (fit <= 0) return;
-		_rect.x = Mathf.Clamp(_rect.x, 0, UiScale.Width / fit - _rect.width);
-		_rect.y = Mathf.Clamp(_rect.y, 0, UiScale.Height / fit - _rect.height);
-		var matrix = GUI.matrix;
-		try
-		{
-			if (fit < 1) GUI.matrix = matrix * Matrix4x4.Scale(new Vector3(fit, fit, 1));
-			_rect = GUI.Window(22102, _rect, DrawContents, Loc.T("blueprint.files.title"), GameplayWindows.WindowStyle);
-			if (_rect.Contains(Event.current.mousePosition)) Input.ResetInputAxes();
-		}
-		finally { GUI.matrix = matrix; }
+		if (reveal) scroll = new Vector2(0, Mathf.Max(0, library.Files.IndexOf(library.Selected) - 1) * 32);
 	}
 
 	private static bool Button(Rect area, string caption, bool allowed = true)
@@ -72,77 +55,75 @@ internal static partial class BlueprintTool
 
 	private static void DrawContents(int id)
 	{
-		float width = _rect.width - 28, bottom = _rect.height - 42;
+		float width = _rect.width - 48, bottom = _rect.height - 64;
 		var label = GameplayWindows.LabelStyle;
 		var desc = GameplayWindows.DescStyle;
 		bool browse = edit == Edit.None && !PlanAuthority.Waiting;
-		GUI.Label(new Rect(14, 25, width - 110, 24), Loc.T("blueprint.count", library.Files.Count), label);
-		if (Button(new Rect(width - 86, 23, 100, 24), Loc.T("blueprint.files.refresh"), browse))
+		GUI.Label(new Rect(24, 56, width - 124, 34), Loc.T("blueprint.count", library.Files.Count), label);
+		if (Button(new Rect(width - 92, 56, 116, 34), Loc.T("blueprint.files.refresh"), browse))
 		{
 			library.Refresh(preferredPath);
 			SelectionChanged();
 		}
 
-		float height = bottom - 238;
-		var viewport = new Rect(14, 54, width, height);
+		GUI.Label(new Rect(24, 100, width, 168), GUIContent.none, GameSkin.Inset);
+		var viewport = new Rect(30, 104, width - 12, 160);
 		if (library.Files.Count == 0)
-			GUI.Label(viewport, Loc.T("blueprint.files.empty"), desc);
+			GUI.Label(new Rect(40, 104, width - 32, 160), Loc.T("blueprint.files.empty"), desc);
 		else
 		{
-			scroll = GUI.BeginScrollView(viewport, scroll, new Rect(0, 0, width - 20, library.Files.Count * 27));
-			int first = Mathf.Max(0, Mathf.FloorToInt(scroll.y / 27));
-			for (int i = first; i < library.Files.Count && i * 27 < scroll.y + height; i++)
+			scroll = GUI.BeginScrollView(viewport, scroll, new Rect(0, 0, width - 30, library.Files.Count * 32));
+			var (first, last) = WindowLayout.Visible(scroll.y, viewport.height, 32, library.Files.Count);
+			bool enabled = GUI.enabled;
+			GUI.enabled = enabled && browse;
+			for (int i = first; i < last; i++)
 			{
 				var file = library.Files[i];
-				var row = new Rect(0, i * 27, width - 20, 25);
-				var background = GUI.backgroundColor;
-				if (file == library.Selected) GUI.backgroundColor = new Color(1f, .69f, .26f);
-				string name = Path.GetFileNameWithoutExtension(file.Name);
-				bool clicked = Button(row, name, browse);
-				GUI.backgroundColor = background;
-				if (clicked)
+				var row = new Rect(0, i * 32, width - 30, 32);
+				if (GUI.Button(row, Path.GetFileNameWithoutExtension(file.Name),
+					file == library.Selected ? GameSkin.Selected : GameSkin.Row))
 				{
 					library.Select(file);
 					SelectionChanged(reveal: false);
 				}
 			}
+			GUI.enabled = enabled;
 			GUI.EndScrollView();
 		}
 
-		float y = bottom - 178;
+		float y = 274;
 		var selected = library.Selected;
 		if (selected != null)
 		{
-			GUI.Label(new Rect(14, y, width, 24), selected.Name, label);
-			DrawManagement(y + 26, width, browse);
+			GUI.Label(new Rect(24, y, width, 28), selected.Name, GameSkin.Caption);
+			DrawManagement(y + 32, width, browse);
 		}
 		var bp = library.Current;
 		if (bp != null && edit == Edit.None)
 		{
-			GUI.Label(new Rect(14, y + 60, width, 22),
+			GUI.Label(new Rect(24, y + 72, width, 26),
 				Loc.T("blueprint.files.summary", bp.Count, library.Extents.x, library.Extents.y, library.Extents.z), label);
-			GUI.Label(new Rect(14, y + 86, width - 190, 25), Loc.T("blueprint.files.angle", _extraYaw), label);
-			if (Button(new Rect(width - 166, y + 86, 86, 25), Loc.T("blueprint.files.left"), browse))
+			GUI.Label(new Rect(24, y + 104, width - 242, 34), Loc.T("blueprint.files.angle", _extraYaw), label);
+			if (Button(new Rect(width - 208, y + 104, 110, 34), Loc.T("blueprint.files.left"), browse))
 				_extraYaw = (_extraYaw + 270) % 360;
-			if (Button(new Rect(width - 72, y + 86, 86, 25), Loc.T("blueprint.files.right"), browse))
+			if (Button(new Rect(width - 86, y + 104, 110, 34), Loc.T("blueprint.files.right"), browse))
 				_extraYaw = (_extraYaw + 90) % 360;
 		}
 
 		string status = Status();
-		GUI.Label(new Rect(14, bottom - 62, width, 60), status, desc);
+		GUI.Label(new Rect(24, bottom - 80, width, 76), status, desc);
 		bool place = browse && bp != null && Fits(library.Extents) && Blueprint.CanPaste(PlanAuthority.Admin, false);
-		if (Button(new Rect(14, bottom, width - 118, 28), Loc.T("place_here"), place))
+		if (Button(new Rect(24, bottom, width - 146, 40), Loc.T("place_here"), place))
 			StartPaste(Player.m_localPlayer, _extraYaw);
-		if (Button(new Rect(width - 96, bottom, 110, 28), Loc.T("close_2"))) CloseLibrary();
-		GUI.DragWindow(new Rect(0, 0, _rect.width, 22));
+		if (Button(new Rect(width - 108, bottom, 132, 40), Loc.T("close_2"))) CloseLibrary();
 	}
 
 	private static void DrawManagement(float y, float width, bool browse)
 	{
-		var left = new Rect(14, y, width / 2 - 4, 26);
-		var right = new Rect(18 + width / 2, y, width / 2 - 4, 26);
+		var left = new Rect(24, y, width / 2 - 6, 34);
+		var right = new Rect(30 + width / 2, y, width / 2 - 6, 34);
 		if (library.Legacy)
-			GUI.Label(new Rect(14, y, width, 26), Loc.T("blueprint.files.legacy"), GameplayWindows.DescStyle);
+			GUI.Label(new Rect(24, y, width, 34), Loc.T("blueprint.files.legacy"), GameplayWindows.DescStyle);
 		else if (edit == Edit.None)
 		{
 			if (Button(left, Loc.T("blueprint.files.rename"), browse))
@@ -156,13 +137,11 @@ internal static partial class BlueprintTool
 		else
 		{
 			bool rename = edit == Edit.Rename;
-			var field = new Rect(14, y, width, 30);
+			var field = new Rect(24, y, width, 34);
 			if (rename)
 			{
 				GUI.SetNextControlName(NameField);
-				if (textStyle == null || textStyle.font != GameplayWindows.LabelStyle.font)
-					textStyle = new GUIStyle(GUI.skin.textField) { font = GameplayWindows.LabelStyle.font, fontSize = 14 };
-				newName = GUI.TextField(field, newName, 64, textStyle);
+				newName = GUI.TextField(field, newName, 64);
 				if (focusName && Event.current.type == EventType.Repaint)
 				{
 					GUI.FocusControl(NameField);

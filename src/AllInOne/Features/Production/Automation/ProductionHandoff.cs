@@ -4,8 +4,7 @@ namespace AllInOne;
 
 internal static partial class Production
 {
-	// Validate the station type on the server's own prefab. Per-device rules
-	// only spend from owned boxes, so they must never authorize a transfer.
+	// Shared automation only. Coal automation checks its own device rules and radius.
 	internal static bool SupportsHandoff(GameObject prefab)
 	{
 		if (!Settings.Ready || !prefab) return false;

@@ -168,13 +168,13 @@ internal static class Compass
 			top = Mathf.Max(top, 6f + .28f * AllInOnePlugin.ClockSize.Value);
 		float x = UiScale.Width / 2, y = Mathf.Min(UiScale.Height - 68*s, top + 26*s);
 		GameplayWindows.EnsureStyles();
-		label ??= new GUIStyle(GameplayWindows.LabelStyle) { alignment = TextAnchor.MiddleCenter, richText = false };
+		if (label == null || label.font != GameplayWindows.LabelStyle.font)
+			label = new GUIStyle(GameplayWindows.LabelStyle) { alignment = TextAnchor.MiddleCenter, richText = false };
 		label.fontSize = Mathf.RoundToInt(17*s);
 		var old = GUI.color;
 		try
 		{
-			GUI.color = new Color(.045f,.034f,.025f,.65f);
-			GUI.DrawTexture(new Rect(x-368*s,y-21*s,736*s,42*s), Texture2D.whiteTexture);
+			GameplayWindows.Panel(new Rect(x-380*s,y-29*s,760*s,58*s), .82f);
 			GUI.color = ink.Value;
 			GUI.DrawTexture(new Rect(x-360*s,y+13*s,720*s,s), Texture2D.whiteTexture);
 			for (int i = 0; i < 72; ++i)

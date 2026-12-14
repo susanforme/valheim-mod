@@ -6,7 +6,7 @@ namespace AllInOne.Portals;
 
 internal static class PortalDialog
 {
-	private const float Row = 28;
+	private const float Row = 36, Width = 768, Height = 288;
 	private const string Field = "AllInOne.PortalList.Name";
 	private static Destination source;
 	private static List<Destination> choices;
@@ -16,7 +16,6 @@ internal static class PortalDialog
 	private static int selected, openedFrame;
 	private static float expires, height;
 	private static Vector2 scroll;
-	private static GUIStyle option, field;
 	private static Rect rect;
 
 	internal static int ClosedFrame { get; private set; } = -1;
@@ -43,9 +42,8 @@ internal static class PortalDialog
 		focus = true;
 		scroll = Vector2.zero;
 		openedFrame = Time.frameCount;
-		float width = Mathf.Min(760, UiScale.Width - 16);
-		height = Mathf.Clamp(UiScale.Height - 250, Row, Row * 11);
-		rect = new Rect((UiScale.Width - width) / 2, Mathf.Max(8, (UiScale.Height - 220 - height) / 2), width, 220);
+		height = Row * Mathf.Min(choices.Count + 1, 8);
+		rect = new Rect((UiScale.Width - Width) / 2, (UiScale.Height - Height) / 2, Width, Height);
 	}
 
 	internal static void Close()
@@ -55,7 +53,6 @@ internal static class PortalDialog
 		choices = null;
 		name = null;
 		pending = ZDOID.None;
-		field = option = null;
 	}
 
 	internal static void Input()
@@ -115,74 +112,78 @@ internal static class PortalDialog
 	internal static void Draw()
 	{
 		if (!IsOpen || ConfigActions.ManagerOpen) return;
-		GameplayWindows.EnsureStyles();
-		field ??= new GUIStyle(GUI.skin.textField) { font = GameplayWindows.LabelStyle.font, fontSize = 16 };
-		option ??= new GUIStyle(GameplayWindows.ButtonStyle)
-		{
-			alignment = TextAnchor.MiddleLeft, richText = true, clipping = TextClipping.Clip, wordWrap = false
-		};
-		rect.height = 220 + (expanded ? height : 0);
-		rect.y = Mathf.Clamp(rect.y, 0, Mathf.Max(0, UiScale.Height - rect.height));
-		rect = GUI.Window(22104, rect, Contents, PortalText.Current.Title, GameplayWindows.WindowStyle);
+		rect.height = Height + (expanded ? height + 12 : 0);
+		rect = GameplayWindows.Window(22104, rect, Contents, PortalText.Current.Title);
 	}
 
 	private static void Contents(int id)
 	{
+		const float left = 196, width = Width - left - 28;
 		var text = PortalText.Current;
-		var label = GameplayWindows.LabelStyle;
-		var button = GameplayWindows.ButtonStyle;
 		bool pad = ZInput.IsGamepadActive();
-		float left = Mathf.Min(rect.width * .28f, 180f);
-		float width = rect.width - left - 18f;
-		GUI.Label(new Rect(18, 42, left - 24, Row), text.Name, label);
+		GUI.Label(new Rect(28, 64, left - 32, Row), text.Name, GameSkin.Caption);
 		GUI.SetNextControlName(Field);
-		name = GUI.TextField(new Rect(left, 40, width, Row), name, field);
+		name = GUI.TextField(new Rect(left, 64, width, Row), name);
 		if (focus && Time.frameCount != openedFrame && Event.current.type == EventType.Repaint)
 		{
 			GUI.FocusControl(Field);
 			focus = false;
 		}
-		GUI.Label(new Rect(18, 80, left - 24, Row), (pad ? "X ↑↓  " : "") + text.Target, label);
+		GUI.Label(new Rect(28, 116, left - 32, Row), (pad ? "X ↑↓  " : "") + text.Target, GameSkin.Caption);
 		bool ping = selected != 0 && PortalDomain.CanPing;
-		float listWidth = width - (ping ? 104 : 0);
-		if (GUI.Button(new Rect(left, 78, listWidth, Row), (expanded ? "▲  " : "▼  ") + Option(selected), option))
+		float listWidth = width - (ping ? 122 : 0);
+		var target = new Rect(left, 116, listWidth, Row);
+		if (GUI.Button(target, GUIContent.none))
 		{
 			expanded = !expanded;
 			RevealSelection();
 		}
-		if (ping && GUI.Button(new Rect(rect.width - 114, 78, 96, Row),
-			(pad ? "Y  " : "") + Localization.instance.Localize("$hud_ping"), button))
+		target.width -= 30;
+		DrawOption(target, selected);
+		GUI.Label(new Rect(target.xMax, target.y, 26, Row), expanded ? "▲" : "▼", GameSkin.Center);
+		if (ping && GUI.Button(new Rect(Width - 138, 116, 110, Row),
+			(pad ? "Y  " : "") + Localization.instance.Localize("$hud_ping")))
 		{
 			Ping();
 			return;
 		}
-		float y = 116;
+
+		float y = 168;
 		if (expanded)
 		{
-			scroll = GUI.BeginScrollView(new Rect(left, y, width, height), scroll,
-				new Rect(0, 0, width - 24, Row * (choices.Count + 1)));
-			int first = Mathf.Max(0, Mathf.FloorToInt(scroll.y / Row));
-			int last = Mathf.Min(choices.Count, first + Mathf.CeilToInt(height / Row));
-			for (int i = first; i <= last; ++i)
+			GUI.Label(new Rect(left, 156, width, height + 8), GUIContent.none, GameSkin.Inset);
+			scroll = GUI.BeginScrollView(new Rect(left + 4, 160, width - 8, height), scroll,
+				new Rect(0, 0, width - 26, Row * (choices.Count + 1)));
+			var (first, last) = WindowLayout.Visible(scroll.y, height, Row, choices.Count + 1);
+			for (int i = first; i < last; ++i)
 			{
-				if (GUI.Button(new Rect(0, i * Row, width - 24, Row - 1), (i == selected ? "●  " : "    ") + Option(i), option))
+				var row = new Rect(0, i * Row, width - 26, Row);
+				if (GUI.Button(row, GUIContent.none, i == selected ? GameSkin.Selected : GameSkin.Row))
 				{
 					selected = i;
 					expanded = false;
 				}
+				DrawOption(row, i);
 			}
 			GUI.EndScrollView();
-			y += height;
+			y += height + 12;
 		}
-		if (GUI.Button(new Rect(left, y, width, Row),
-			(preferred ? "[✓]  " : "[   ]  ") + (pad ? "L3  " : "") + text.Default, option))
-			preferred = !preferred;
-		if (GUI.Button(new Rect(rect.width - 272, y + 46, 120, 36),
-			(pad ? "B  " : "") + Localization.instance.Localize("$menu_cancel"), button)) Close();
-		else if (GUI.Button(new Rect(rect.width - 138, y + 46, 120, 36),
-			(pad ? "A  " : "") + Localization.instance.Localize("$menu_ok"), button)) Submit();
-		GUI.DragWindow(new Rect(0, 0, rect.width, 30));
+		if (GUI.Button(new Rect(28, y, left + 32, Row), GUIContent.none, GameSkin.Row)) preferred = !preferred;
+		GUI.Label(new Rect(28, y, left - 32, Row), (pad ? "L3  " : "") + text.Default, GameSkin.Caption);
+		GameSkin.DrawCheck(new Rect(left, y + 4, 28, 28), preferred);
+		if (GUI.Button(new Rect(Width - 284, y + 52, 120, 42),
+			(pad ? "B  " : "") + Localization.instance.Localize("$menu_cancel"))) Close();
+		else if (GUI.Button(new Rect(Width - 148, y + 52, 120, 42),
+			(pad ? "A  " : "") + Localization.instance.Localize("$menu_ok"))) Submit();
 	}
 
-	private static string Option(int index) => index == 0 ? PortalText.Current.None : choices[index - 1].Option(source.Position);
+	private static void DrawOption(Rect row, int index)
+	{
+		var portal = index == 0 ? null : choices[index - 1];
+		string distance = portal?.Distance(source.Position) ?? "";
+		float right = distance.Length == 0 ? 0 : 125;
+		GUI.Label(new Rect(row.x + 12, row.y, row.width - 24 - right, Row),
+			portal?.Label ?? PortalText.Current.None, GameSkin.PortalName);
+		if (right > 0) GUI.Label(new Rect(row.xMax - right - 12, row.y, right, Row), distance, GameSkin.Distance);
+	}
 }

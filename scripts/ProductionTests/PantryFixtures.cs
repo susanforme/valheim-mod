@@ -26,7 +26,7 @@ class Effects { public void Create(Vector3 position, Quaternion rotation) {} }
 static class Strings { public static int GetStableHashCode(this string name) => name.GetHashCode(); }
 namespace UnityEngine
 {
-    record struct Quaternion { public static Quaternion identity => default; }
+    record struct Quaternion { public static Quaternion identity => default; public static Vector3 operator *(Quaternion q, Vector3 v) => v; }
     static class Time { public static float unscaledTime, time; }
 }
 namespace BepInEx.Configuration

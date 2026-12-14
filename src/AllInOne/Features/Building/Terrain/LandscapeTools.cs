@@ -521,10 +521,7 @@ internal static partial class LandscapeTools
 		{
 			gameObject.GetComponent<ItemDrop>().m_itemData.m_shared.m_useDurabilityDrain = 1f;
 		}
-		if (LandscapeSettings.staminaUsage.Value)
-		{
-			gameObject.GetComponent<ItemDrop>().m_itemData.m_shared.m_attack.m_attackStamina = 5f;
-		}
+		gameObject.GetComponent<ItemDrop>().m_itemData.m_shared.m_attack.m_attackStamina = LandscapeSettings.staminaUsage.Value ? 5f : 0f;
 		ApplyHoeStatusEffect(gameObject);
 		ItemManager.Instance.AddItem(customItem);
 	}
@@ -694,14 +691,7 @@ internal static partial class LandscapeTools
 			{
 				prefab.GetComponent<ItemDrop>().m_itemData.m_shared.m_useDurabilityDrain = 0f;
 			}
-			if (LandscapeSettings.staminaUsage.Value)
-			{
-				prefab.GetComponent<ItemDrop>().m_itemData.m_shared.m_attack.m_attackStamina = 5f;
-			}
-			else
-			{
-				prefab.GetComponent<ItemDrop>().m_itemData.m_shared.m_attack.m_attackStamina = 0f;
-			}
+			prefab.GetComponent<ItemDrop>().m_itemData.m_shared.m_attack.m_attackStamina = LandscapeSettings.staminaUsage.Value ? 5f : 0f;
 			ApplyHoeStatusEffect(prefab);
 			if (!Settings.Dedicated) RefreshEquipmentStatusEffects(Player.m_localPlayer);
 			array = new string[8] { "mm_paved_smooth", "mm_paved_flatten", "mm_paint_paved", "mm_place_stone", "mm_place_rock_01", "mm_place_rock_02", "mm_place_pond_01", "mm_place_pond_02" };

@@ -44,15 +44,7 @@ internal static class Recycle
 
 	private static bool _armed = true;
 
-	private static AccessTools.FieldRef<InventoryGrid, List<InventoryElement>> _elementsRef;
-
 	private static AccessTools.FieldRef<InventoryGui, ItemDrop.ItemData> _dragItemRef;
-
-	private static Texture2D _barBg;
-
-	private static Texture2D _barFill;
-
-	private static GUIStyle _label;
 
 	internal static Plan Build(ItemDrop.ItemData item, bool all)
 	{
@@ -367,94 +359,17 @@ internal static class Recycle
 		{
 			return null;
 		}
-		if (_elementsRef == null)
-		{
-			_elementsRef = AccessTools.FieldRefAccess<InventoryGrid, List<InventoryElement>>("m_elements");
-		}
-		if (_elementsRef == null)
-		{
-			return null;
-		}
-		List<InventoryElement> list = _elementsRef(instance.m_playerGrid);
-		if (list == null)
-		{
-			return null;
-		}
-		Vector3 pointerPosition = ZInput.pointerPosition;
-		for (int i = 0; i < list.Count; i++)
-		{
-			InventoryElement inventoryElement = list[i];
-			if (inventoryElement == null)
-			{
-				continue;
-			}
-			RectTransform elementRectTransform = inventoryElement.GetElementRectTransform();
-			if (!(elementRectTransform == null))
-			{
-				Vector2 point = elementRectTransform.InverseTransformPoint(pointerPosition);
-				if (elementRectTransform.rect.Contains(point))
-				{
-					Vector2i position = inventoryElement.Position;
-					return inventory.GetItemAt(position.x, position.y);
-				}
-			}
-		}
-		return null;
-	}
-
-	private static void EnsureStyles()
-	{
-		if (_barBg == null)
-		{
-			_barBg = Solid(new Color(0f, 0f, 0f, 0.75f));
-			_barFill = Solid(new Color(1f, 0.78f, 0.35f, 0.95f));
-		}
-		if (_label == null)
-		{
-			_label = new GUIStyle(GUI.skin.label);
-			_label.fontSize = 13;
-			_label.alignment = TextAnchor.MiddleLeft;
-			_label.normal.textColor = Color.white;
-		}
-	}
-
-	private static Texture2D Solid(Color color)
-	{
-		Texture2D texture2D = new Texture2D(1, 1);
-		texture2D.SetPixel(0, 0, color);
-		texture2D.Apply();
-		texture2D.hideFlags = HideFlags.HideAndDontSave;
-		return texture2D;
+		var position = GridHover.Cell(instance.m_playerGrid);
+		return position.HasValue ? inventory.GetItemAt(position.Value.x, position.Value.y) : null;
 	}
 
 	internal static void Draw()
 	{
-		if (_target != null && AllInOnePlugin.RecycleEnabled != null && AllInOnePlugin.RecycleEnabled.Value)
-		{
-			EnsureStyles();
-			Vector2 vector = UiScale.Pointer();
-			float num = vector.x + 20f;
-			float y = vector.y;
-			if (_blocked != null)
-			{
-				GUIStyle gUIStyle = new GUIStyle(_label);
-				gUIStyle.normal.textColor = new Color(1f, 0.55f, 0.45f);
-				Vector2 vector2 = gUIStyle.CalcSize(new GUIContent(_blocked));
-				GUI.DrawTexture(new Rect(num - 4f, y - 11f, vector2.x + 8f, 22f), _barBg);
-				GUI.Label(new Rect(num, y - 10f, vector2.x, 20f), _blocked, gUIStyle);
-			}
-			else
-			{
-				float num2 = Mathf.Max(0.1f, AllInOnePlugin.RecycleHoldSeconds.Value);
-				float num3 = Mathf.Clamp01((Time.time - _startTime) / num2);
-				string text = Localization.instance.Localize(Loc.T("breaking_down") + _target.m_shared.m_name) + (_all ? (" x" + _target.m_stack) : "");
-				float num4 = Mathf.Max(130f, _label.CalcSize(new GUIContent(text)).x + 8f);
-				GUI.DrawTexture(new Rect(num - 4f, y - 26f, num4 + 8f, 44f), _barBg);
-				GUI.Label(new Rect(num, y - 24f, num4, 20f), text, _label);
-				GUI.DrawTexture(new Rect(num, y, num4, 8f), _barBg);
-				GUI.DrawTexture(new Rect(num, y, num4 * num3, 8f), _barFill);
-			}
-		}
+		if (_target == null || AllInOnePlugin.RecycleEnabled?.Value != true) return;
+		float duration = Mathf.Max(.1f, AllInOnePlugin.RecycleHoldSeconds.Value);
+		string text = _blocked == null ? Localization.instance.Localize(Loc.T("breaking_down") + _target.m_shared.m_name)
+			+ (_all ? (" ×" + _target.m_stack) : "") : null;
+		GameplayWindows.Progress(text, _blocked, (Time.time - _startTime) / duration);
 	}
 
 	internal static void AppendTooltip(ItemDrop.ItemData item, ref string tooltip)

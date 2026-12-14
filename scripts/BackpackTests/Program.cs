@@ -68,6 +68,7 @@ Require(AllInOne.BackpackRuntime.WithContents(carried, 2) == 7 && carried.Loads 
 carried.Contents = null;
 Require(AllInOne.BackpackRuntime.WithContents(carried, 2) == 2, "Unreadable contents affected weight.");
 Console.WriteLine("Backpack base and contents weight passed.");
+EquipmentChecks.Run();
 
 var inventory = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../src/AllInOne/Features/Inventory"));
 string Read(string path) => File.ReadAllText(Path.Combine(inventory, path));
@@ -88,12 +89,12 @@ var assets = Directory.GetFiles(Path.Combine(inventory, "Assets"), "AdventureBac
 Require(assets.Length == 16 && assets.All(path => new FileInfo(path).Length > 0), "Bundle names or content lost.");
 Console.WriteLine("Shared patch owner, API identity and 16 legacy bundle names passed.");
 
-public sealed class Inventory
+public sealed partial class Inventory
 {
 	public float Weight;
 	public float GetTotalWeight() => Weight;
 }
-public sealed class Player
+public sealed partial class Player
 {
 	public static Player m_localPlayer;
 	public Inventory Bag = new();

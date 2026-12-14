@@ -65,6 +65,8 @@ internal static class MenuModule
 	{
 		HammerTables.Tick();
 		if (Settings.Dedicated) return;
+		// Some game builds have no BuildUi.OnDestroy. Unity invalidates the wrapper on destruction.
+		if (!ReferenceEquals(ui, null) && !ui) ReleaseButtons();
 		if (!ReferenceEquals(owner, Player.m_localPlayer))
 		{
 			SaveUsage(owner);
@@ -92,7 +94,6 @@ internal static class MenuModule
 		ReleaseButtons();
 		SaveUsage(owner);
 		owner = null;
-		ui = null;
 		usage.Clear();
 		changed = false;
 	}
@@ -184,11 +185,20 @@ internal static class MenuModule
 		_ => pieces
 	};
 
+	// A replacement HUD may awake before the next tick. Detach the old buttons
+	// before the new menu can subscribe any of its own during Awake.
+	[HarmonyPrefix, HarmonyPatch(typeof(BuildUi), nameof(BuildUi.Awake))]
+	private static void Attach(BuildUi __instance)
+	{
+		if (ReferenceEquals(ui, __instance)) return;
+		ReleaseButtons();
+		ui = __instance;
+	}
+
 	[HarmonyPostfix, HarmonyPatch(typeof(BuildUi), nameof(BuildUi.Awake)), HarmonyPriority(Priority.Last)]
 	[HarmonyAfter("org.bepinex.helpers.PieceManager", "com.jotunn.jotunn")]
 	private static void Setup(BuildUi __instance)
 	{
-		ui = __instance;
 		if (!ui.m_tabHandler || ui.m_pieceLists.Count == 0 || ui.m_pieceLists.Count != ui.m_tabHandler.m_tabs.Count ||
 			ui.m_tabButtons.Count != ui.m_pieceLists.Count || ui.m_pieceLists[0] is not ByUsagePieceList byUsage)
 		{
@@ -238,11 +248,11 @@ internal static class MenuModule
 		if (!Subscribed.Add(__instance)) Localization.OnLanguageChange -= __instance.RefreshSearchTerm;
 	}
 
-	[HarmonyPrefix, HarmonyPatch(typeof(BuildUi), nameof(BuildUi.OnDestroy))]
 	private static void ReleaseButtons()
 	{
 		foreach (var button in Subscribed) Localization.OnLanguageChange -= button.RefreshSearchTerm;
 		Subscribed.Clear();
+		ui = null;
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(BuildUi), nameof(BuildUi.UpdatePieceButtons))]

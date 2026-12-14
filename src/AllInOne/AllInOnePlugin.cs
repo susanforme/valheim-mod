@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.4";
+	public const string PluginVersion = "48.0.8";
 
 	internal static ManualLogSource Log;
 
@@ -581,7 +581,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			catch (Exception ex)
 			{
 				num++;
-				Log.LogWarning(Loc.T("AllInOnePlugin.Patch_failed") + type.Name + " - " + (ex.InnerException ?? ex).Message);
+				Log.LogWarning(Loc.T("AllInOnePlugin.Patch_failed") + type.Name + " - " + ex);
 			}
 		}
 		if (num > 0)
@@ -659,13 +659,13 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void OnGUI()
 	{
 		if (Settings.Dedicated || !Settings.Ready) return;
+		using var skin = GameSkin.Use();
 		InventoryModule.DrawBar();
 		UiScale.Begin();
 		try
 		{
 			MapDomain.Draw();
 			Sailing.SailingModule.Draw();
-			StorageDomain.Draw();
 			InventoryModule.DrawWindow();
 			BuildingDomain.Draw();
 			PlayerListWindow.Draw();
@@ -698,6 +698,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		ExtensionSettings.Shutdown();
 		if (!Settings.Dedicated)
 		{
+			GameSkin.Reset();
 			AllInOne.CraftFromContainers.Shutdown();
 			Diving.DiveVisuals.Restore();
 		}

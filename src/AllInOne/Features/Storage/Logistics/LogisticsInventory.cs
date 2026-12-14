@@ -15,11 +15,27 @@ internal static class LogisticsInventory
 		internal Inventory Copy;
 		internal Vector2i Capacity;
 		internal byte[] Packed;
+		internal HashSet<Vector2i> Occupied;
+
+		internal Vector2i FreeSlot(bool topFirst)
+		{
+			Occupied ??= new HashSet<Vector2i>(Copy.m_inventory.Select(stack => stack.m_gridPos));
+			for (int dy = 0; dy < Capacity.y; ++dy)
+			{
+				int y = topFirst ? dy : Capacity.y - dy - 1;
+				for (int x = 0; x < Capacity.x; ++x)
+				{
+					var slot = new Vector2i(x, y);
+					if (Occupied.Add(slot)) return slot;
+				}
+			}
+			return ChestOrder.Any;
+		}
 	}
 
 	internal static int Commit(LogisticsAuthority.Operation operation, LogisticsWorld.Box source, ZDO drop,
 		IEnumerable<LogisticsWorld.Box> boxes, Vector2i slot, Item expected, int amount,
-		Vector2i? destination = null, Item other = null)
+		Vector2i? destination = null, Item other = null, LogisticsAuthority.Pick[] selection = null)
 	{
 		var targets = boxes.Select(Project).ToArray();
 		if (targets.Any(target => target == null)) return -1;
@@ -32,6 +48,23 @@ internal static class LogisticsInventory
 		Item ground = null;
 		switch (operation)
 		{
+			case LogisticsAuthority.Operation.MoveSelection:
+				if (selection == null || slot != ChestOrder.Any && !Inside(slot, origin.Capacity)) return -1;
+				moved = 0;
+				foreach (var pick in selection)
+				{
+					var from = targets[pick.Source];
+					var selectedItem = ChestOrder.At(from.Copy, pick.Slot);
+					if (selectedItem == null || !ChestOrder.Equal(selectedItem, pick.Expected) ||
+						selectedItem.m_shared.m_questItem || selectedItem.m_equipped || !Inside(pick.Slot, from.Capacity)) return -1;
+					int count = moved == 0 && slot != ChestOrder.Any && ChestOrder.At(origin.Copy, slot) == null &&
+						Accepts(origin, selectedItem)
+						? Drop(from, selectedItem, selectedItem.m_stack, origin, slot, null, changed)
+						: MoveStack(from, selectedItem, origin, changed);
+					if (count < 0) return -1;
+					moved += count;
+				}
+				break;
 			case LogisticsAuthority.Operation.Move:
 				var item = ChestOrder.At(origin.Copy, slot);
 				if (targets.Length != 1 || origin.Box.Record == targets[0].Box.Record ||
@@ -73,12 +106,13 @@ internal static class LogisticsInventory
 					// Regular sorting first frees slots when stack merging is enabled.
 					// A transfer can free a slot needed by an earlier kind.
 					var rearranged = new HashSet<Update>();
-					for (int pass = 0; pass < 10; ++pass)
+					for (int pass = 0; pass < 2; ++pass)
 					{
 						int count = Consolidate(targets, rearranged, null);
 						if (count == 0) break;
 						moved += count;
 					}
+					moved += GroupFamilies(targets, rearranged);
 					foreach (var target in rearranged) Sort(target);
 					changed.UnionWith(rearranged);
 				}
@@ -141,7 +175,7 @@ internal static class LogisticsInventory
 		return copy == null ? null : new Update { Box = box, Copy = copy, Capacity = capacity };
 	}
 
-	// Gather pins the chosen chest first. Tidy only moves between chests that
+	// Gather pins the chosen chest first. The exact pass moves between chests that
 	// already contain the prefab, preferring the largest holding, then nearest.
 	// Never move one stack back out of a destination on the same pass.
 	private static int Consolidate(Update[] boxes, HashSet<Update> changed, GameObject selected)
@@ -173,12 +207,48 @@ internal static class LogisticsInventory
 
 		void MoveTo(Update from, Item item, Update to)
 		{
-			if (item.m_stack <= 0) return;
+			if (item.m_stack <= 0 || !GroundStorage.Allows(to.Box.Record, item)) return;
 			int count = Transfer(item, item.m_stack, to, changed);
 			if (count == 0) return;
 			Decrease(from.Copy, item, count, changed, from);
 			moved += count;
 		}
+	}
+
+	// Move whole stacks towards the largest existing family first. Only move
+	// downhill in this fixed ordering, so a stack cannot bounce between boxes.
+	private static int GroupFamilies(Update[] boxes, HashSet<Update> changed)
+	{
+		var groups = boxes.SelectMany(box => box.Copy.m_inventory
+			.Where(item => !item.m_shared.m_questItem && !item.m_equipped && Inside(item.m_gridPos, box.Capacity))
+			.Select(item => (box, item, family: StorageGroups.Family(item.m_dropPrefab.name))))
+			.Where(entry => entry.family != null).GroupBy(entry => entry.family)
+			.OrderBy(group => group.Key, StringComparer.Ordinal);
+		int moved = 0;
+		foreach (var family in groups)
+		{
+			var holders = family.GroupBy(entry => entry.box)
+				.OrderByDescending(group => group.Sum(entry => (long)entry.item.m_stack)).ToArray();
+			for (int i = 0; i + 1 < holders.Length; i++)
+			{
+				var target = holders[i].Key;
+				for (int j = holders.Length - 1; j > i; --j)
+				foreach (var (source, item, _) in holders[j])
+				{
+					if (item.m_stack <= 0 || item.m_stack > item.m_shared.m_maxStackSize ||
+						!Accepts(target, item) || !GroundStorage.Allows(target.Box.Record, item)) continue;
+					var slot = target.FreeSlot(true);
+					if (slot == ChestOrder.Any) break;
+					var copy = ChestOrder.Portion(item, item.m_stack);
+					copy.m_gridPos = slot;
+					target.Copy.m_inventory.Add(copy);
+					changed.Add(target);
+					moved += item.m_stack;
+					Decrease(source.Copy, item, item.m_stack, changed, source);
+				}
+			}
+		}
+		return moved;
 	}
 
 	private static int Unload(Update origin, Update[] targets, HashSet<Update> changed)
@@ -259,6 +329,13 @@ internal static class LogisticsInventory
 		return amount;
 	}
 
+	private static int MoveStack(Update source, Item item, Update destination, HashSet<Update> changed)
+	{
+		int moved = Transfer(item, item.m_stack, destination, changed);
+		if (moved > 0) Decrease(source.Copy, item, moved, changed, source);
+		return moved;
+	}
+
 	private static int Transfer(Item item, int amount, Update destination, HashSet<Update> changed)
 	{
 		if (amount < 1 || item.m_shared.m_maxStackSize < 1 || !Accepts(destination, item)) return 0;
@@ -275,7 +352,7 @@ internal static class LogisticsInventory
 		}
 		while (remaining > 0)
 		{
-			var slot = FreeSlot(inventory, destination.Capacity, inventory.TopFirst(item));
+			var slot = destination.FreeSlot(inventory.TopFirst(item));
 			if (slot.x < 0) break;
 			int delta = Math.Min(remaining, item.m_shared.m_maxStackSize);
 			var part = ChestOrder.Portion(item, delta);
@@ -290,23 +367,16 @@ internal static class LogisticsInventory
 	private static void Decrease(Inventory inventory, Item item, int count, HashSet<Update> changed, Update origin)
 	{
 		item.m_stack -= count;
-		if (item.m_stack == 0) inventory.m_inventory.Remove(item);
+		if (item.m_stack == 0)
+		{
+			inventory.m_inventory.Remove(item);
+			origin.Occupied?.Remove(item.m_gridPos);
+		}
 		changed.Add(origin);
 	}
 
 	private static bool Inside(Vector2i position, Vector2i capacity) =>
 		position.x >= 0 && position.y >= 0 && position.x < capacity.x && position.y < capacity.y;
-
-	private static Vector2i FreeSlot(Inventory inventory, Vector2i capacity, bool topFirst)
-	{
-		for (int dy = 0; dy < capacity.y; ++dy)
-		{
-			int y = topFirst ? dy : capacity.y - dy - 1;
-			for (int x = 0; x < capacity.x; ++x)
-				if (inventory.GetItemAt(x, y) == null) return new Vector2i(x, y);
-		}
-		return ChestOrder.Any;
-	}
 
 	private static int Sort(Update target)
 	{
@@ -320,9 +390,7 @@ internal static class LogisticsInventory
 			if (Inside(item.m_gridPos, target.Capacity)) sortable.m_inventory.Add(item);
 			else overflow.Add(item);
 		}
-		var before = sortable.GetAllItems().Select(item => (item, item.m_gridPos, item.m_stack)).ToArray();
-		AllInOne.Storage.SortModule.SortInternal(sortable);
-		int moved = before.Count(old => old.item.m_gridPos != old.m_gridPos || old.item.m_stack != old.m_stack);
+		int moved = AllInOne.Storage.SortModule.SortInternal(sortable);
 		copy.m_inventory.Clear();
 		copy.m_inventory.AddRange(sortable.GetAllItems());
 		copy.m_inventory.AddRange(overflow);

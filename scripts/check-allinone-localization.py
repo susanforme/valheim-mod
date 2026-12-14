@@ -25,7 +25,7 @@ def read(language):
 
 
 def placeholders(text):
-    return set(re.findall(r"\{\d+[^}]*\}|\$\d+", text))
+    return set(re.findall(r"\{\d+[^}]*\}|\$\d+|\$[A-Za-z][A-Za-z0-9_]*", text))
 
 
 def references(path, text):
@@ -67,6 +67,18 @@ def references(path, text):
     if "Building" in path.parts and "Terrain" in path.parts:
         for key in re.findall(r'RampText.Get\("([^"]+)"\s*[,)]', text):
             yield "token." + key
+        if path.name in {"ClutterCatalog.cs", "RockBootstrap.cs"}:
+            prefix = "clutter_" if path.name == "ClutterCatalog.cs" else "piece_hoe_rock_"
+            for names in re.findall(r'\b(?:Bundle)?PrefabNames\s*=\s*new string\[\d*\]\s*\{([^}]+)\}', text):
+                for name in re.findall(r'"(\w+)"', names):
+                    yield "token." + prefix + name.lower()
+    if "Flora" in path.parts and path.name == "StaticContent.cs":
+        # PieceDB.Name defaults to key. Match the outer initializer even for nested resource lists.
+        for _, body in re.findall(r'new PieceDB\s*\n([ \t]*)\{(.*?)^\1\}', text, re.M | re.S):
+            name = re.search(r'\bName\s*=\s*"(\w+)"', body) or re.search(r'\bkey\s*=\s*"(\w+)"', body)
+            if name:
+                yield "token.pe" + name[1] + "Name"
+                yield "token.pe" + name[1] + "Description"
     if "Storage" in path.parts:
         for key in re.findall(r'GetRelevantTranslation\([^,]+, "([^"]+)"\)', text):
             yield "token.quickstackstore_" + key.lower()
@@ -86,6 +98,12 @@ def main():
     for key in sorted(en.keys() & zh.keys()):
         if placeholders(en[key]) != placeholders(zh[key]):
             errors.append(f"Placeholders differ: {key}")
+        # Configuration help contains literal examples, e.g. prefab tokens.
+        # In live hints Valheim will swallow adjacent Chinese punctuation.
+        if not key.endswith(".help") and not key.startswith("ExtraSlots."):
+            for language, text in (("en", en[key]), ("zh", zh[key])):
+                if re.search(r"\$[A-Za-z][A-Za-z0-9_]*[^\x00-\x7f]", text):
+                    errors.append(f"{language}: missing separator after game token in {key}")
     for path in sorted(ROOT.rglob("*.cs")):
         if {"obj", "bin"} & set(path.parts):
             continue

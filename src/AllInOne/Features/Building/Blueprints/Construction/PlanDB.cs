@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using Jotunn;
 using Jotunn.Managers;
 using UnityEngine;
@@ -10,53 +9,11 @@ namespace PlanBuild.Plans;
 
 internal class PlanDB
 {
-	private class PieceRequirements
-	{
-		private readonly Dictionary<string, int> requirements;
-
-		public PieceRequirements(Dictionary<string, int> requirements)
-		{
-			this.requirements = requirements;
-		}
-
-		public override int GetHashCode()
-		{
-			int num = 13;
-			IOrderedEnumerable<KeyValuePair<string, int>> orderedEnumerable = requirements.OrderBy((KeyValuePair<string, int> kvp) => kvp.Key);
-			foreach (KeyValuePair<string, int> item in orderedEnumerable)
-			{
-				num = num * 7 + item.Key.GetHashCode();
-				num = num * 7 + item.Value.GetHashCode();
-			}
-			return num;
-		}
-
-		public override bool Equals(object obj)
-		{
-			if (!(obj is PieceRequirements pieceRequirements))
-			{
-				return false;
-			}
-			if (requirements.Count == pieceRequirements.requirements.Count)
-			{
-				return !requirements.Except(pieceRequirements.requirements).Any();
-			}
-			return false;
-		}
-
-		public override string ToString()
-		{
-			return string.Join(", ", requirements.Select((KeyValuePair<string, int> x) => x.Key + ":" + x.Value));
-		}
-	}
-
 	private static PlanDB _instance;
 
 	public readonly Dictionary<string, Piece> PlanToOriginalMap = new Dictionary<string, Piece>();
 
 	public readonly Dictionary<string, PlanPiecePrefab> OriginalToPlanMap = new Dictionary<string, PlanPiecePrefab>();
-
-	public Dictionary<string, List<Piece>> NamePiecePrefabMapping = new Dictionary<string, List<Piece>>();
 
 	public static PlanDB Instance => _instance ?? (_instance = new PlanDB());
 
@@ -115,12 +72,6 @@ internal class PlanDB
 							PieceManager.Instance.AddPiece(planPiecePrefab);
 							PlanToOriginalMap.Add(planPiecePrefab.PiecePrefab.name, planPiecePrefab.OriginalPiece);
 							OriginalToPlanMap.Add(component.name, planPiecePrefab);
-							if (!NamePiecePrefabMapping.TryGetValue(component.m_name, out var value2))
-							{
-								value2 = new List<Piece>();
-								NamePiecePrefabMapping.Add(component.m_name, value2);
-							}
-							value2.Add(component);
 						}
 					}
 					catch (Exception arg)
@@ -148,55 +99,7 @@ internal class PlanDB
 				Jotunn.Logger.LogWarning($"Error while adding plan {key} to table: {arg2}");
 			}
 		}
-		WarnDuplicatesWithDifferentResources();
-	}
-
-	private void WarnDuplicatesWithDifferentResources()
-	{
-		Dictionary<string, IEnumerable<IGrouping<PieceRequirements, Piece>>> dictionary = new Dictionary<string, IEnumerable<IGrouping<PieceRequirements, Piece>>>();
-		foreach (KeyValuePair<string, List<Piece>> item in NamePiecePrefabMapping)
-		{
-			List<Piece> value = item.Value;
-			if (value.Count != 1)
-			{
-				IEnumerable<IGrouping<PieceRequirements, Piece>> enumerable = from x in value
-					group x by GetResourceMap(x);
-				if (enumerable.Count() > 1)
-				{
-					dictionary[item.Key] = enumerable;
-				}
-			}
-		}
-		if (!dictionary.Any())
-		{
-			return;
-		}
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendLine("Warning for mod developers:\nMultiple pieces with the same m_name but different resource requirements, this will cause issues with Player.m_knownRecipes!");
-		foreach (KeyValuePair<string, IEnumerable<IGrouping<PieceRequirements, Piece>>> item2 in dictionary)
-		{
-			stringBuilder.AppendLine("Piece.m_name: " + item2.Key);
-			foreach (IGrouping<PieceRequirements, Piece> item3 in item2.Value)
-			{
-				stringBuilder.AppendLine($" Requirements: {item3.Key}");
-				stringBuilder.AppendLine(" Pieces: " + string.Join(", ", item3.Select((Piece x) => x.name)) + "\n");
-			}
-		}
-		Jotunn.Logger.LogWarning(stringBuilder.ToString());
-	}
-
-	private PieceRequirements GetResourceMap(Piece y)
-	{
-		Dictionary<string, int> dictionary = new Dictionary<string, int>();
-		Piece.Requirement[] array = y.m_resources ?? Array.Empty<Piece.Requirement>();
-		foreach (Piece.Requirement requirement in array)
-		{
-			if (!(requirement?.m_resItem == null))
-			{
-				dictionary[requirement.m_resItem.m_itemData.m_shared.m_name] = requirement.m_amount;
-			}
-		}
-		return new PieceRequirements(dictionary);
+		PlanManager.UpdateKnownRecipes();
 	}
 
 	internal IEnumerable<PlanPiecePrefab> GetPlanPiecePrefabs()
@@ -239,11 +142,6 @@ internal class PlanDB
 	internal bool FindOriginalByPrefabName(string name, out Piece originalPiece)
 	{
 		return PlanToOriginalMap.TryGetValue(name, out originalPiece);
-	}
-
-	internal bool FindOriginalByPieceName(string m_name, out List<Piece> originalPieces)
-	{
-		return NamePiecePrefabMapping.TryGetValue(m_name, out originalPieces);
 	}
 
 	internal bool FindPlanByPrefabName(string name, out PlanPiecePrefab planPiecePrefab)

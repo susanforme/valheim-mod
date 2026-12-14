@@ -93,6 +93,7 @@ public static class EquipmentPanel
 		{
 			if (!(Player.m_localPlayer == null))
 			{
+				BagScroll.Top();
 				UpdatePanel();
 			}
 		}
@@ -875,7 +876,10 @@ public static class EquipmentPanel
 
 	internal static void UpdateInventorySlots()
 	{
-		InventoryGui.instance.m_playerGrid.m_gridRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, (float)Slots.InventoryHeightPlayer * InventoryGui.instance.m_playerGrid.m_elementSpace);
+		var grid = InventoryGui.instance.m_playerGrid;
+		var layout = new BagRows(Slots.InventoryHeightPlayer);
+		grid.m_gridRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Math.Min(layout.Count, BagRows.Full) * grid.m_elementSpace);
+		BagScroll.Update(InventoryGui.instance, layout);
 		if (originalScale == Vector3.zero && InventoryGui.instance.m_playerGrid.m_elements.Count > 0)
 		{
 			Image icon = InventoryGui.instance.m_playerGrid.m_elements[0].m_icon;
@@ -884,14 +888,18 @@ public static class EquipmentPanel
 				originalScale = icon.transform.localScale;
 			}
 		}
-		int inventorySizePlayer = Slots.InventorySizePlayer;
+		int inventorySizePlayer = layout.Count * grid.m_width;
 		for (int i = 0; i < Math.Min(Slots.slots.Length, InventoryGui.instance.m_playerGrid.m_elements.Count - inventorySizePlayer); i++)
 		{
 			SetSlotBackgroundImage(InventoryGui.instance.m_playerGrid.m_elements[inventorySizePlayer + i], Slots.slots[i]);
 		}
-		for (int j = 0; j < Math.Min(inventorySizePlayer, InventoryGui.instance.m_playerGrid.m_elements.Count); j++)
+		for (int row = 0; row < layout.Count; row++)
 		{
-			SetInventorySlotBackgroundImage(InventoryGui.instance.m_playerGrid.m_elements[j], LightenedSlots.IsRowAffected(j / Slots.InventoryWidth));
+			if (!BagScroll.Visible(row)) continue;
+			bool lightened = LightenedSlots.IsRowAffected(row);
+			int end = Math.Min((row + 1) * grid.m_width, grid.m_elements.Count);
+			for (int j = row * grid.m_width; j < end; j++)
+				SetInventorySlotBackgroundImage(grid.m_elements[j], lightened);
 		}
 		if (isDirty && Slots.PlayerInventory != null && (bool)InventoryGui.instance.m_playerGrid)
 		{
@@ -1270,10 +1278,12 @@ public static class EquipmentPanel
 				equipmentBackgroundImage.overrideSprite = background;
 			}
 		}
-		int num = Slots.InventoryHeightPlayer - 4;
+		var layout = new BagRows(Slots.InventoryHeightPlayer);
+		int num = Math.Min(0, layout.Count - BagRows.Full);
+		float expansion = layout.Height - BagRows.Full;
 		if ((bool)inventoryBackground)
 		{
-			inventoryBackground.anchorMin = new Vector2(0f, -1f * ((float)num / 4f - 0.01f * (float)Math.Max(num - 1, 0)));
+			inventoryBackground.anchorMin = new Vector2(0f, -expansion / BagRows.Full);
 			if ((bool)inventorySelectedFrame)
 			{
 				inventorySelectedFrame.anchorMin = inventoryBackground.anchorMin;
@@ -1285,7 +1295,7 @@ public static class EquipmentPanel
 		}
 		if (SlotSettings.fixContainerPosition.Value)
 		{
-			InventoryGui.instance.m_container.pivot = new Vector2(0f, 1f + (float)num * 0.2f);
+			InventoryGui.instance.m_container.pivot = new Vector2(0f, 1f + expansion * 0.2f);
 		}
 		if (updateSidePanelsInFrames >= 0)
 		{
@@ -1513,6 +1523,7 @@ public static class EquipmentPanel
 
 	internal static void ClearPanel()
 	{
+		BagScroll.Clear();
 		inventoryDarken = null;
 		inventoryBackground = null;
 		equipmentBackground = null;

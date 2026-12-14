@@ -1,7 +1,7 @@
 // Adapted from Goldenrevolver’s Quick Stack Store Sort Trash Restock 1.4.16 (Copyright © Goldenrevolver 2022).
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
+using AllInOne.Logistics;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
@@ -21,7 +21,7 @@ public static class SortModule
 
 	private static bool ShouldSortItem(ItemDrop.ItemData item, UserConfig playerConfig, int inventoryHeight, int inventoryWidth, bool includeHotbar)
 	{
-		return !playerConfig.IsItemNameFavorited(item.m_shared) && ShouldSortSlot(item.m_gridPos, playerConfig, inventoryHeight, inventoryWidth, includeHotbar);
+		return !item.m_equipped && !item.m_shared.m_questItem && !playerConfig.IsItemNameFavorited(item.m_shared) && ShouldSortSlot(item.m_gridPos, playerConfig, inventoryHeight, inventoryWidth, includeHotbar);
 	}
 
 	private static bool ShouldSortSlot(Vector2i slot, UserConfig playerConfig, int playerInventoryHeight, int playerInventoryWidth, bool includeHotbar)
@@ -116,27 +116,25 @@ public static class SortModule
 		SortInternal(inventory, playerConfig);
 	}
 
-	internal static void SortInternal(Inventory inventory, UserConfig playerConfig = null)
+	internal static int SortInternal(Inventory inventory, UserConfig playerConfig = null, bool protectBar = false)
 	{
-		Stopwatch stopwatch = new Stopwatch();
-		stopwatch.Start();
-		bool includeHotbar = playerConfig == null || (StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value != StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && StorageSettings.SortConfig.SortIncludesHotkeyBar.Value);
-		List<Vector2i> allowedSlots = GetAllowedSlots(inventory, includeHotbar, playerConfig);
-		List<ItemDrop.ItemData> list = ((playerConfig != null) ? inventory.m_inventory.Where((ItemDrop.ItemData item) => ShouldSortItem(item, playerConfig, inventory.GetHeight(), inventory.GetWidth(), includeHotbar)).ToList() : new List<ItemDrop.ItemData>(inventory.m_inventory));
-		if (!AllInOne.Settings.Ready || allowedSlots.Count < list.Count) return;
-		if (StorageSettings.SortConfig.SortMergesStacks.Value)
-		{
-			MergeStacks(list, inventory);
-		}
-		list.Sort((ItemDrop.ItemData a, ItemDrop.ItemData b) => SortCompare(a, b));
-		for (int num = 0; num < list.Count; num++)
-		{
-			Helper.Log($"Sorting item from ({list[num].m_gridPos}) to ({allowedSlots[num]})", StorageSettings.DebugSeverity.Everything);
-			list[num].m_gridPos = allowedSlots[num];
-		}
-		stopwatch.Stop();
-		Helper.Log($"Sorting time: {stopwatch.Elapsed}", StorageSettings.DebugSeverity.AlsoSpeedTests);
-		inventory.Changed(false, false);
+		if (!Settings.Ready || playerConfig != null && (MultiUser.Client.ChestTransfers.Busy ||
+			StorageTransfers.WaitingForOwner || InventoryGui.instance && (InventoryGui.instance.m_dragItem != null ||
+			InventoryGui.instance.m_splitDialog.IsActive))) return -1;
+		bool includeHotbar = playerConfig == null || (!protectBar && !NearbyStorageWindow.IsOpen &&
+			StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value != StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar &&
+			StorageSettings.SortConfig.SortIncludesHotkeyBar.Value);
+		var slots = GetAllowedSlots(inventory, includeHotbar, playerConfig);
+		var items = playerConfig == null ? new List<ItemDrop.ItemData>(inventory.m_inventory) :
+			inventory.m_inventory.Where(item => ShouldSortItem(item, playerConfig, inventory.GetHeight(), inventory.GetWidth(), includeHotbar)).ToList();
+		if (slots.Count < items.Count) return -1;
+		var before = items.Select(item => (item, item.m_gridPos, item.m_stack)).ToArray();
+		if (StorageSettings.SortConfig.SortMergesStacks.Value) MergeStacks(items, inventory);
+		items.Sort(SortCompare);
+		for (int i = 0; i < items.Count; i++) items[i].m_gridPos = slots[i];
+		int moved = before.Count(old => old.item.m_gridPos != old.m_gridPos || old.item.m_stack != old.m_stack);
+		if (moved > 0) inventory.Changed();
+		return moved;
 	}
 
 	private static List<Vector2i> GetAllowedSlots(Inventory inventory, bool includeHotbar, UserConfig playerConfig)
@@ -159,7 +157,7 @@ public static class SortModule
 		{
 			foreach (ItemDrop.ItemData item in inventory.m_inventory)
 			{
-				if (playerConfig.IsItemNameOrSlotFavorited(item))
+				if (item.m_equipped || item.m_shared.m_questItem || playerConfig.IsItemNameOrSlotFavorited(item))
 				{
 					hashSet.Add(item.m_gridPos);
 				}
@@ -215,7 +213,7 @@ public static class SortModule
 				if (num2 <= 0)
 				{
 					item3.m_stack = 0;
-					inventory.RemoveItem(item3);
+					inventory.m_inventory.Remove(item3);
 					toMerge.Remove(item3);
 				}
 				else

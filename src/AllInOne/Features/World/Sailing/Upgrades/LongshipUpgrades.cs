@@ -1319,6 +1319,7 @@ public class LongshipUpgrades
 			return null;
 		}
 		Texture2D texture2D = new Texture2D(source.width, source.height, TextureFormat.RGBA32, source.mipmapCount > 1);
+		var previous = RenderTexture.active;
 		RenderTexture temporary = RenderTexture.GetTemporary(source.width, source.height, 0, RenderTextureFormat.Default, RenderTextureReadWrite.Default);
 		try
 		{
@@ -1330,7 +1331,7 @@ public class LongshipUpgrades
 		}
 		finally
 		{
-			RenderTexture.active = null;
+			RenderTexture.active = previous;
 			RenderTexture.ReleaseTemporary(temporary);
 		}
 		return texture2D;

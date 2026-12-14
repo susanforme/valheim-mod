@@ -52,23 +52,23 @@ public class IconExport : ConsoleCommand
 		string exportLocation = ExportPaths.GetExportLocation(fileName, "icons", text);
 		int width = icon.texture.width;
 		int height = icon.texture.height;
-		RenderTexture temporary = RenderTexture.GetTemporary(width, height);
-		Graphics.Blit(icon.texture, temporary);
-		RenderTexture active = RenderTexture.active;
-		RenderTexture.active = temporary;
-		int num = (int)icon.rect.width;
-		int num2 = (int)icon.rect.height;
-		int num3 = (int)(icon.textureRect.x - icon.textureRectOffset.x);
-		int num4 = (int)(icon.textureRect.y - icon.textureRectOffset.y);
-		Texture2D texture2D = new Texture2D(num, num2);
-		texture2D.ReadPixels(new Rect(num3, num4, num, num2), 0, 0);
-		texture2D.Apply();
-		RenderTexture.active = active;
-		RenderTexture.ReleaseTemporary(temporary);
+		var texture = new Texture2D((int)icon.rect.width, (int)icon.rect.height);
+		var previous = RenderTexture.active;
+		var temporary = RenderTexture.GetTemporary(width, height);
 		try
 		{
-			File.WriteAllBytes(exportLocation, AllInOne.UiImages.EncodeToPNG(texture2D));
+			Graphics.Blit(icon.texture, temporary);
+			RenderTexture.active = temporary;
+			var origin = icon.textureRect.position - icon.textureRectOffset;
+			texture.ReadPixels(new Rect((int)origin.x, (int)origin.y, texture.width, texture.height), 0, 0);
+			texture.Apply();
+			File.WriteAllBytes(exportLocation, AllInOne.UiImages.EncodeToPNG(texture));
 		}
-		finally { Object.Destroy(texture2D); }
+		finally
+		{
+			RenderTexture.active = previous;
+			RenderTexture.ReleaseTemporary(temporary);
+			Object.Destroy(texture);
+		}
 	}
 }

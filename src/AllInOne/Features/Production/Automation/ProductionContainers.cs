@@ -13,16 +13,35 @@ internal sealed class ProductionContainers
 	private readonly ZNetView view;
 	private readonly long creator;
 	private readonly int stationRevision;
-	private readonly bool checkWard, playerBuiltOnly;
+	private readonly bool checkWard, playerBuiltOnly, allowHandoff;
+	private readonly Smelter kiln;
+	private bool requested;
+	internal bool Waiting { get; private set; }
 	private readonly float radiusSquared;
 
 	internal static ProductionContainers Nearby(GameObject station, float radius, bool checkWard,
 		bool playerBuiltOnly = false, bool includeOpen = false) =>
 		new(station, radius, checkWard, playerBuiltOnly, includeOpen);
 
-	private ProductionContainers(GameObject station, float radius, bool checkWard, bool playerBuiltOnly, bool includeOpen)
+	internal static ProductionContainers ForKiln(Smelter kiln, float radius, bool checkWard) =>
+		new(kiln.gameObject, radius, checkWard, playerBuiltOnly: true, includeOpen: true, kiln: kiln);
+
+	internal static ProductionContainers ForFurnace(Smelter furnace, float radius, bool checkWard, bool coal) =>
+		new(furnace.gameObject, radius, checkWard, playerBuiltOnly: true, includeOpen: false, coal: coal);
+
+	private float DistanceSquared(Vector3 point)
+	{
+		float distance = (station.transform.position - point).sqrMagnitude;
+		return kiln && kiln.m_outputPoint
+			? Math.Min(distance, (kiln.m_outputPoint.position - point).sqrMagnitude) : distance;
+	}
+
+	private ProductionContainers(GameObject station, float radius, bool checkWard, bool playerBuiltOnly, bool includeOpen,
+		Smelter kiln = null, bool coal = false)
 	{
 		this.station = station;
+		this.kiln = kiln;
+		allowHandoff = !playerBuiltOnly || kiln || coal;
 		this.checkWard = checkWard;
 		this.playerBuiltOnly = playerBuiltOnly;
 		radiusSquared = radius * radius;
@@ -37,12 +56,15 @@ internal sealed class ProductionContainers
 		var local = Settings.Dedicated ? null : Player.m_localPlayer;
 		bool server = net && net.IsServer();
 		if (creator == 0 && local && server && !ZNet.IsOpenServer()) creator = local.GetPlayerID();
-		bool canRequest = !playerBuiltOnly && local && local.GetPlayerID() == creator;
-		foreach (var box in ContainerScanner.Candidates(position, radius))
+		bool canRequest = local && (playerBuiltOnly || local.GetPlayerID() == creator);
+		// One broad search covers both the kiln pivot and the outlet. Apply the
+		// configured radius to each point independently, including at commit.
+		float search = kiln && kiln.m_outputPoint ? radius + Vector3.Distance(position, kiln.m_outputPoint.position) : radius;
+		foreach (var box in ContainerScanner.Candidates(position, search))
 		{
-			if (!box || !((box.transform.position - position).sqrMagnitude <= radiusSquared) || !Available(box) ||
+			if (!box || !(DistanceSquared(box.transform.position) <= radiusSquared) || !Available(box, allowBusy: kiln) ||
 				(!includeOpen && ContainerScanner.IsOpen(box))) continue;
-			if (!box.m_nview.IsOwner() && (playerBuiltOnly ||
+			if (!box.m_nview.IsOwner() && (!allowHandoff ||
 				(box.m_nview.GetZDO().HasOwner() ? !canRequest : !server))) continue;
 			if (box.GetComponentInParent<Player>() || box.GetComponentInParent<PlanBuild.Plans.PlanPiece>() ||
 				box.GetComponentInParent<Incinerator>() || box.GetComponentInParent<TombStone>() ||
@@ -51,8 +73,8 @@ internal sealed class ProductionContainers
 			if (Permitted(box)) Boxes.Add(box);
 		}
 		if (Boxes.Count > 1)
-			Boxes.Sort((left, right) => (left.transform.position - position).sqrMagnitude
-				.CompareTo((right.transform.position - position).sqrMagnitude));
+			Boxes.Sort((left, right) => DistanceSquared(left.transform.position)
+				.CompareTo(DistanceSquared(right.transform.position)));
 	}
 
 	private bool Permitted(Container box) => ContainerAccess.AllowsLive(box, creator) &&
@@ -61,27 +83,41 @@ internal sealed class ProductionContainers
 	private bool Eligible(Container box) =>
 		Settings.Ready && station && view && view.IsValid() && view.IsOwner() && view.GetZDO().OwnerRevision == stationRevision &&
 		Available(box) && !ContainerScanner.IsOpen(box) &&
-		(box.transform.position - station.transform.position).sqrMagnitude <= radiusSquared;
+		DistanceSquared(box.transform.position) <= radiusSquared;
 
 	private bool Acquire(Container box)
 	{
-		if (!Eligible(box)) return false;
+		if (!Eligible(box))
+		{
+			if (kiln && box && (ContainerScanner.IsOpen(box) || !ResourceTurn.CanAutomate(box))) Waiting = true;
+			return false;
+		}
 		var owner = box.m_nview;
 		if (!owner.IsOwner())
 		{
-			if (playerBuiltOnly || !Permitted(box)) return false;
+			if (!allowHandoff || !Permitted(box)) return false;
 			if (!owner.GetZDO().HasOwner() && ZNet.instance && ZNet.instance.IsServer())
 				owner.ClaimOwnership();
 			else
 			{
-				if (!Settings.Dedicated && Player.m_localPlayer && Player.m_localPlayer.GetPlayerID() == creator)
+				if (!Settings.Dedicated && Player.m_localPlayer && (playerBuiltOnly || Player.m_localPlayer.GetPlayerID() == creator))
+				{
+					if (playerBuiltOnly && requested) return false;
 					ChestHandoff.Prefetch(box, view);
+					requested = true;
+					Waiting = true;
+				}
 				return false;
 			}
 		}
 		var record = owner.GetZDO();
 		int revision = record.OwnerRevision;
-		return owner.IsOwner() && ChestHandoff.Acquire(box) && Eligible(box) && owner.IsOwner() &&
+		if (!owner.IsOwner() || !ChestHandoff.Acquire(box))
+		{
+			if (kiln) Waiting = true;
+			return false;
+		}
+		return Eligible(box) && owner.IsOwner() &&
 			ReferenceEquals(record, owner.GetZDO()) && record.OwnerRevision == revision;
 	}
 
@@ -115,6 +151,22 @@ internal sealed class ProductionContainers
 			if (!Prepare(box, name, 0)) continue;
 			if (reserve > 0 && !HasAtLeast(name, reserve + 1)) return false;
 			if (Consume(box, name, out cheated)) return true;
+		}
+		return false;
+	}
+
+	internal bool TryTakeFuel(ItemDrop fuel, int keepInBox)
+	{
+		// Avoid bouncing a shared chest between peers if we already have fuel.
+		string name = fuel.m_itemData.m_shared.m_name;
+		foreach (var box in Boxes)
+			if (box && box.m_nview && box.m_nview.IsOwner() && TryTake(box, name, keepInBox, out _)) return true;
+		if (!allowHandoff) return false;
+		foreach (var box in Boxes)
+		{
+			if (!box || !box.m_nview || box.m_nview.IsOwner()) continue;
+			if (TryTake(box, name, keepInBox, out _)) return true;
+			if (Waiting) break;
 		}
 		return false;
 	}
@@ -162,7 +214,9 @@ internal sealed class ProductionContainers
 
 	internal bool TryStore(Container box, ItemDrop.ItemData item, int amount)
 	{
-		if (!box || amount <= 0 || !DrawerRules.Accepts(box, item) || !Acquire(box)) return false;
+		if (!box || amount <= 0 || !DrawerRules.Accepts(box, item)) return false;
+		if (kiln && ChestOrder.Capacity(box.GetInventory(), item, ChestOrder.Any) <= 0) return false;
+		if (!Acquire(box)) return false;
 		var inventory = box.GetInventory();
 		if (ChestOrder.Capacity(inventory, item, ChestOrder.Any) <= 0) return false;
 		var copy = ChestOrder.Copy(inventory);
@@ -180,16 +234,16 @@ internal sealed class ProductionContainers
 		return true;
 	}
 
-	private static bool Available(Container box)
+	private static bool Available(Container box, bool allowBusy = false)
 	{
 		if (!box || box.m_loading || box.GetInventory() == null || !box.m_nview ||
 			!box.m_nview.IsValid() || (box.m_wagon && box.m_wagon.InUse())) return false;
 		var state = box.m_nview.GetZDO();
-		return ResourceTurn.CanAutomate(box) && !state.GetBool(SaveKeys.ChestIgnore) &&
+		return (allowBusy || ResourceTurn.CanAutomate(box)) && !state.GetBool(SaveKeys.ChestIgnore) &&
 			string.IsNullOrEmpty(state.GetString(SaveKeys.ChestReceipts));
 	}
 
-	private static bool PlayerBuilt(Container box)
+	internal static bool PlayerBuilt(Container box)
 	{
 		var piece = box.GetComponentInParent<Piece>();
 		return piece && piece.IsPlacedByPlayer() && !box.GetComponentInParent<Vagon>() &&

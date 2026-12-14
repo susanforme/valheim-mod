@@ -6,23 +6,13 @@ namespace AllInOne;
 
 internal static class SmelterHold
 {
-	private static AccessTools.FieldRef<Smelter, ZNetView> _nview;
-
 	private static ZDO Zdo(Smelter s)
 	{
-		if (_nview == null)
-		{
-			_nview = AccessTools.FieldRefAccess<Smelter, ZNetView>("m_nview");
-		}
-		ZNetView zNetView = _nview(s);
-		if (!zNetView || !zNetView.IsValid() || !zNetView.IsOwner())
-		{
-			return null;
-		}
-		return zNetView.GetZDO();
+		var view = s ? s.m_nview : null;
+		return view && view.IsValid() && view.IsOwner() ? view.GetZDO() : null;
 	}
 
-	internal static bool Add(Smelter s, string prefab, int count)
+	internal static bool Add(Smelter s, string prefab, int count, bool kiln = false, bool cheated = false)
 	{
 		ZDO zDO = Zdo(s);
 		if (zDO == null || count <= 0)
@@ -37,6 +27,16 @@ internal static class SmelterHold
 		}
 		int held = zDO.GetInt(SaveKeys.SmelterCount);
 		if (held < 0 || held > int.MaxValue - count) return false;
+		if (held > 0 && (zDO.GetBool(SaveKeys.SmelterCheated) != cheated ||
+			(zDO.GetLong(SaveKeys.KilnRetryUntil) != 0) != kiln)) return false;
+		// A new batch must not extend the deadline of an older one. World time
+		// travels with the ZDO across ownership changes and world reloads.
+		if (held == 0 && kiln)
+		{
+			if (!ZNet.instance) return false;
+			zDO.Set(SaveKeys.KilnRetryUntil, ZNet.instance.GetTime().AddSeconds(10).Ticks);
+			zDO.Set(SaveKeys.SmelterCheated, cheated);
+		}
 		zDO.Set(SaveKeys.SmelterPrefab, prefab);
 		zDO.Set(SaveKeys.SmelterCount, held + count);
 		return true;
@@ -44,6 +44,7 @@ internal static class SmelterHold
 
 	internal static void Flush(Smelter s, ZDO zdo)
 	{
+		if (!Settings.Ready || zdo == null || Zdo(s) != zdo) return;
 		WorldSave.ImportHold(zdo);
 		string text = zdo.GetString(SaveKeys.SmelterPrefab);
 		if (text == "")
@@ -55,22 +56,24 @@ internal static class SmelterHold
 		// A modded prefab may not have been registered yet. Preserve the held item.
 		if (gameObject == null || num <= 0) return;
 		bool waiting = false;
-		if (Production.AutoDeposit && AutomationRules.Allows(s, AutomationAction.Output))
+		long until = zdo.GetLong(SaveKeys.KilnRetryUntil);
+		bool cheated = zdo.GetBool(SaveKeys.SmelterCheated);
+		if (until != 0)
+		{
+			if (CoalAutomation.TryStoreOutput(s, gameObject.GetComponent<ItemDrop>(), num, cheated, out waiting)) num = 0;
+			waiting = waiting && ZNet.instance && ZNet.instance.GetTime().Ticks < until;
+		}
+		else if (Production.AutoDeposit && AutomationRules.Allows(s, AutomationAction.Output))
 		{
 			num -= Production.Deposit(gameObject, num, s, out waiting);
 		}
-		if (num > 0 && !waiting)
+		if (num <= 0 || !waiting)
 		{
-			DropAtOutput(s, gameObject, num);
-			num = 0;
-		}
-		if (num <= 0)
-		{
-			zdo.Set(SaveKeys.SmelterPrefab, "");
-			zdo.Set(SaveKeys.SmelterCount, 0);
+			Clear(zdo);
+			if (num > 0) DropAtOutput(s, gameObject, num, cheated);
 			s.m_produceEffects.Create(s.transform.position, s.transform.rotation);
 		}
-		else
+		else if (num != zdo.GetInt(SaveKeys.SmelterCount))
 		{
 			zdo.Set(SaveKeys.SmelterCount, num);
 		}
@@ -91,19 +94,29 @@ internal static class SmelterHold
 			GameObject gameObject = ((ObjectDB.instance != null) ? ObjectDB.instance.GetItemPrefab(text) : null);
 			if (!(gameObject == null))
 			{
-				zDO.Set(SaveKeys.SmelterPrefab, "");
-				zDO.Set(SaveKeys.SmelterCount, 0);
-				DropAtOutput(s, gameObject, count);
+				bool cheated = zDO.GetBool(SaveKeys.SmelterCheated);
+				Clear(zDO);
+				DropAtOutput(s, gameObject, count, cheated);
 			}
 		}
 	}
 
-	private static void DropAtOutput(Smelter s, GameObject item, int count)
+	private static void Clear(ZDO state)
 	{
-		Transform transform = ((s.m_outputPoint != null) ? s.m_outputPoint : s.transform);
+		state.Set(SaveKeys.SmelterPrefab, "");
+		state.Set(SaveKeys.SmelterCount, 0);
+		if (state.GetLong(SaveKeys.KilnRetryUntil) == 0) return;
+		state.Set(SaveKeys.KilnRetryUntil, 0L);
+		state.Set(SaveKeys.SmelterCheated, false);
+	}
+
+	private static void DropAtOutput(Smelter s, GameObject item, int count, bool cheated)
+	{
+		var transform = s.m_outputPoint ? s.m_outputPoint : s.transform;
 		for (int i = 0; i < count; i++)
 		{
-			ItemDrop.OnCreateNew(UnityEngine.Object.Instantiate(item, transform.position + Vector3.up * 0.3f, transform.rotation));
+			var drop = UnityEngine.Object.Instantiate(item, transform.position + Vector3.up * 0.3f, transform.rotation);
+			ItemDrop.OnCreateNew(drop.GetComponent<ItemDrop>(), cheated);
 		}
 	}
 }

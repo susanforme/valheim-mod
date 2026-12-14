@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using AllInOne.Logistics;
+using AllInOne.InventoryFeatures;
 
 static void Require(bool ok, string message)
 {
@@ -95,3 +97,84 @@ Require(TransferScope.Refill(20, 19, 21, 6) == (0, 21), "Full target requested a
 var firstRefill = TransferScope.Refill(20, 12, 15, 2);
 Require(TransferScope.Refill(20, firstRefill.Projected, 15, 8) == (3, 20), "A second box ignored an unsettled refill.");
 Console.WriteLine("Storage transfer scope, late ownership replies and projected refill checks passed.");
+
+foreach (var (width, height) in new[] { (5, 6), (8, 12), (10, 12), (1, 1), (19, 7) })
+{
+	var pages = new StoragePage(width, height);
+	var seen = new HashSet<(int, int)>();
+	for (int page = 0; page < pages.Count; ++page)
+	for (int i = 0; i < StoragePage.Size; ++i)
+	{
+		var (x, y) = pages.Slot(page, i);
+		if (x == -1 && y == -1) continue;
+		Require(x >= 0 && x < width && y >= 0 && y < height && seen.Add((x, y)),
+			"An empty or occupied chest cell mapped to an invalid or duplicated address.");
+	}
+	Require(seen.Count == width * height, "Pagination made part of the chest unreachable.");
+}
+var woodPages = new StoragePage(5, 6);
+Require(woodPages.Slot(0, 5) == (-1, -1) && woodPages.Slot(1, 0) == (0, 3),
+	"Padding on a short chest row must not accept a drop into another row.");
+var meat = StorageGroups.Family("RawMeat");
+Require(meat != null && meat == StorageGroups.Family("DeerMeat") && meat == StorageGroups.Family("CookedWolfMeat") &&
+	meat != StorageGroups.Family("MeatPlatter") && meat != StorageGroups.Family("WolfPelt") &&
+	StorageGroups.Family("UnknownMaterial") == null, "Meat grouping mixed unrelated prefabs.");
+Require(StorageGroups.Family("CopperOre") != StorageGroups.Family("Copper") &&
+	StorageGroups.Family("Wood") == StorageGroups.Family("FineWood"), "Raw and processed material families diverged.");
+Console.WriteLine("Storage page coverage, drop coordinates and prefab families passed.");
+
+for (int count = 1; count <= 14; ++count)
+{
+	var bag = new BagRows(count);
+	if (count <= 4)
+	{
+		Require(!bag.Scrollable && bag.Height == count && bag.Travel == 0, "Short bags must not grow.");
+		continue;
+	}
+	Require(bag.Scrollable && bag.Height > 4.15f && bag.Height < 4.3f, "Show a sliver of the fifth row.");
+	Require(bag.Visible(0, 4) && !bag.Visible(0, 5) && bag.Visible(bag.Travel, 0) &&
+		bag.Visible(bag.Travel, count - 1) && !bag.Visible(bag.Travel, count), "Clipping and pinned row disagree.");
+	float offset = 0;
+	for (int row = 4; row < count; row++)
+	{
+		float next = bag.Step(offset, 1);
+		Require(next > offset && next <= bag.Travel && next + bag.Height >= row + 1, "Wheel hid a row.");
+		Require(bag.Follow(offset, row) == next, "Gamepad selection must scroll into view.");
+		offset = next;
+	}
+	Require(offset + bag.Height == count && bag.Step(offset, 1) == offset, "Last row must fit exactly.");
+	Require(bag.Follow(offset, 0) == offset && bag.Follow(offset, count) == offset, "Pinned slots must not scroll.");
+	for (int row = count - 4; row > 0; --row)
+	{
+		float next = bag.Step(offset, -1);
+		Require(next < offset && next == row - 1 && bag.Follow(offset, row) == next, "Failed to scroll back.");
+		offset = next;
+	}
+	Require(offset == 0 && bag.Step(offset, -1) == 0, "Scrolling past the top.");
+}
+Console.WriteLine("Inventory preview, wheel bounds and selection passed for 1–14 rows.");
+
+var area = new AllInOne.Storage.SelectionArea();
+static bool Selectable(int i) => i != 10 && i != 17;
+area.Begin(19, 8, false);
+area.Extend(9, Selectable);
+Require(area.Selected.SetEquals([9, 11, 18, 19]), "Reverse rectangle included a hole or wrapped a row.");
+area.Begin(0, 8, true);
+area.Extend(11, Selectable);
+area.Extend(0, Selectable);
+Require(area.Selected.SetEquals([0, 9, 11, 18, 19]), "Shrinking an additive drag lost the first selection.");
+area.Begin(9, 8, true);
+area.Extend(18, Selectable);
+Require(area.Selected.SetEquals([0, 11, 19]), "Subtracting a rectangle changed unrelated cells.");
+area.Begin(19, 8, true);
+area.Extend(19, Selectable);
+Require(area.Selected.SetEquals([0, 11]), "Click did not toggle the selected stack.");
+area.Begin(0, 8, false);
+area.Extend(111, Selectable);
+Require(area.Selected.Count == 110, "Large grid selection lost stacks.");
+for (int i = 0; i < 10000; i++)
+	Require(!area.Extend(111, static _ => throw new Exception("Unchanged cell rescanned.")), "Unchanged cell repainted.");
+area.Clear();
+Require(area.Selected.Count == 0, "Window state leaked.");
+Console.WriteLine("Selection rectangles, additive and subtractive clicks, holes and unchanged cells passed.");
+SelectionChecks.Run(Require);

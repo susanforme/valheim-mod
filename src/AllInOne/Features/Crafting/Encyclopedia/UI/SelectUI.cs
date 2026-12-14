@@ -13,7 +13,7 @@ public class SelectUI : MonoBehaviour
 	{
 		BaseUI baseUI = BaseUI.CreateBaseUI();
 		SelectUI selectUI = baseUI.gameObject.AddComponent<SelectUI>();
-		selectUI.transform.SetParent(parent);
+		selectUI.transform.SetParent(parent, false);
 		((RectTransform)selectUI.transform).anchoredPosition = anchoredPosition;
 		baseUI.SetSize(usePluginSize: false, itemsX, itemsY);
 		if (activeTypes != null)

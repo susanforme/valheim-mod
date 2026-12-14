@@ -1,6 +1,6 @@
-public class ItemDrop
+public partial class ItemDrop
 {
-	public class ItemData
+	public partial class ItemData
 	{
 		public bool Locked;
 		public Inventory Contents;

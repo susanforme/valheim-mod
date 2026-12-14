@@ -64,7 +64,7 @@ internal static partial class StorageTransfers
 		if (count == 0)
 		{
 			if (StorageSettings.RestockConfig.ShowRestockResultMessage.Value)
-				player.Message(MessageHud.MessageType.Center, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageNothing, "RestockResultMessageNothing"), 0, (Sprite)null, false);
+				NearbyStorageWindow.Notify(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageNothing, "RestockResultMessageNothing"));
 			return;
 		}
 		list.Sort((RestockData a, RestockData b) => -1 * Helper.CompareSlotOrder(a.itemData.m_gridPos, b.itemData.m_gridPos));
@@ -128,7 +128,7 @@ internal static partial class StorageTransfers
 				text = $"Invalid restock: Restocked more items than we originally had ({movedCount}/{totalCount})";
 				Helper.LogO(text);
 			}
-			player.Message(MessageHud.MessageType.Center, text, 0, (Sprite)null, false);
+			NearbyStorageWindow.Notify(text);
 		}
 	}
 }

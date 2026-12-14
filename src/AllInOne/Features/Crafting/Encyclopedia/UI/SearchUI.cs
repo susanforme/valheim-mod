@@ -43,7 +43,7 @@ public class SearchUI : MonoBehaviour
 
 	private bool hasInit;
 
-	private readonly Vector2 itemSpacing = new Vector2(50f, 50f);
+	private readonly Vector2 itemSpacing = Vector2.one * PanelLayout.Cell;
 
 	private Action typeToggleOnChange;
 
@@ -121,7 +121,8 @@ public class SearchUI : MonoBehaviour
 				displayItems.Add(component);
 			}
 		}
-		UpdateSearch(recalculateActive: false);
+		// A layout change must not navigate away from an open recipe.
+		RefreshPage();
 	}
 
 	private void Update()
@@ -183,14 +184,20 @@ public class SearchUI : MonoBehaviour
 		{
 			RecalculateActive();
 		}
+		RefreshPage();
+	}
+
+	private void RefreshPage()
+	{
+		if (displayItems.Count == 0) return;
 		int num = listItems.Count((ListItem i) => i.isActive && i.item.IsKnown);
 		maxPages = Mathf.Max(Mathf.CeilToInt((float)num / (float)displayItems.Count) - 1, 0);
-		int num2 = Mathf.Min(currentPage, maxPages);
+		currentPage = Mathf.Clamp(currentPage, 0, maxPages);
 		List<ListItem> list = (from i in listItems
 			where i.isActive && i.item.IsKnown
 			orderby !i.item.IsKnown
-			select i).Skip(num2 * displayItems.Count).Take(displayItems.Count).ToList();
-		pageText.text = $"{num2 + 1}/{maxPages + 1}";
+			select i).Skip(currentPage * displayItems.Count).Take(displayItems.Count).ToList();
+		pageText.text = $"{currentPage + 1}/{maxPages + 1}";
 		for (int num3 = 0; num3 < displayItems.Count; num3++)
 		{
 			displayItems[num3].gameObject.SetActive(value: true);

@@ -9,14 +9,15 @@ namespace AllInOne.Logistics;
 
 internal static class LogisticsAuthority
 {
-	internal enum Operation : byte { Move, Sort, SortAll, Unload, Ground, Prepare, Result, Gather, Tidy, Rename }
+	internal enum Operation : byte { Move, Sort, SortAll, Unload, Ground, Prepare, Result, Gather, Tidy, Rename, MoveSelection }
 	private static readonly PeerChannel<int> Connections = new(NetworkProtocol.Logistics, Receive);
 	private static readonly Dictionary<ZDOID, Job> Reservations = new();
 	private static readonly Dictionary<ZDOID, (long Stamp, float Until)> ClientLocks = new();
 	private static readonly List<Job> Jobs = new();
 	private static ZNet session;
 	private static int sequence, groundIndex;
-	private static float nextPoll, nextGround, nextRequest, nextNotice;
+	private static float nextPoll, nextGround, nextRequest, nextNotice, waitingUntil;
+	internal static bool AwaitingResult => Time.unscaledTime < waitingUntil;
 	private static long lastStamp;
 
 	private sealed class Job
@@ -31,6 +32,7 @@ internal static class LogisticsAuthority
 		internal Vector2i Slot;
 		internal Vector2i? Destination;
 		internal Item Other;
+		internal Pick[] Selection;
 		internal int Amount;
 		internal string Before, After;
 		internal LogisticsWorld.Box[] Targets = Array.Empty<LogisticsWorld.Box>();
@@ -53,7 +55,7 @@ internal static class LogisticsAuthority
 		Jobs.Clear();
 		session = null;
 		sequence = groundIndex = 0;
-		nextPoll = nextGround = nextRequest = nextNotice = 0;
+		nextPoll = nextGround = nextRequest = nextNotice = waitingUntil = 0;
 		lastStamp = 0;
 	}
 
@@ -131,7 +133,7 @@ internal static class LogisticsAuthority
 								moved = 1;
 							}
 							else moved = LogisticsInventory.Commit(job.Operation, job.Source, job.Drop, job.Targets,
-								job.Slot, job.Expected, job.Amount, job.Destination, job.Other);
+								job.Slot, job.Expected, job.Amount, job.Destination, job.Other, job.Selection);
 						}
 					}
 				}
@@ -166,15 +168,78 @@ internal static class LogisticsAuthority
 			lease.Zdo.GetLong(SaveKeys.LogisticsLease) != stamp;
 	}
 
+	// For a selection the primary lease is the receiving box. Each other
+	// lease is a unique source, even when several stacks share it.
+	internal readonly struct Pick(int source, Vector2i slot, Item expected)
+	{
+		internal readonly int Source = source;
+		internal readonly Vector2i Slot = slot;
+		internal readonly Item Expected = expected;
+	}
+
+	internal static bool RequestSelection(Container destination, List<Storage.SelectedStack> stacks, Vector2i start)
+	{
+		var player = Player.m_localPlayer;
+		if (!LogisticsModule.Enabled || !LogisticsModule.Access(destination, player) || !LogisticsModule.Idle(destination) ||
+			stacks.Count is < 1 or > StoragePage.Size) return false;
+		foreach (var entry in stacks)
+			if (!LogisticsModule.Access(entry.Box, player) || !LogisticsModule.Idle(entry.Box) || entry.Box == destination) return false;
+		return Request(Operation.MoveSelection, destination, null, start, 0, selection: stacks);
+	}
+
+	private static bool ReadSelection(Job request, ZPackage packet)
+	{
+		int count = packet.ReadInt();
+		if (count is < 1 or > StoragePage.Size || request.Source == null) return false;
+		request.Slot = packet.ReadVector2i();
+		request.Selection = new Pick[count];
+		var seen = new HashSet<(ZDOID, Vector2i)>();
+		var boxes = new List<LogisticsWorld.Box>();
+		for (int i = 0; i < count; i++)
+		{
+			var id = packet.ReadZDOID();
+			var slot = packet.ReadVector2i();
+			if (id == request.Source.Record.m_uid || !seen.Add((id, slot))) return false;
+			int index = boxes.FindIndex(box => box.Record.m_uid == id);
+			if (index < 0)
+			{
+				var box = LogisticsWorld.FindBox(id);
+				if (box == null) return false;
+				index = boxes.Count;
+				boxes.Add(box);
+			}
+			var item = ChestOrder.ReadItem(packet);
+			if (item == null || item.m_shared.m_questItem) return false;
+			request.Selection[i] = new Pick(index, slot, item);
+		}
+		request.Targets = boxes.ToArray();
+		return true;
+	}
+
 	internal static bool Request(Operation operation, Container source, Container target, Vector2i slot, int amount,
-		Vector2i? destination = null, string before = null, string after = null)
+		Vector2i? destination = null, string before = null, string after = null, List<Storage.SelectedStack> selection = null)
 	{
 		var net = ZNet.instance;
-		if (!net || ZDOMan.instance == null || Time.unscaledTime < nextRequest || operation is not (Operation.SortAll or Operation.Tidy) &&
+		if (!net || ZDOMan.instance == null || AwaitingResult || Time.unscaledTime < nextRequest || operation is not (Operation.SortAll or Operation.Tidy) &&
 			(!LogisticsModule.IsStorage(source) || Reserved(source.m_nview.GetZDO()))) return false;
 		var packet = Packet(operation);
 		packet.Write(++sequence);
 		packet.Write(source ? source.m_nview.GetZDO().m_uid : ZDOID.None);
+		if (operation == Operation.MoveSelection)
+		{
+			packet.Write(selection.Count);
+			packet.Write(slot);
+			try
+			{
+				foreach (var entry in selection)
+				{
+					packet.Write(entry.Box.m_nview.GetZDO().m_uid);
+					packet.Write(entry.Slot);
+					ChestOrder.WriteItem(packet, entry.Item);
+				}
+			}
+			catch (System.IO.InvalidDataException) { return false; }
+		}
 		if (operation is Operation.Move or Operation.Gather)
 		{
 			var item = ChestOrder.At(source.GetInventory(), slot);
@@ -205,15 +270,18 @@ internal static class LogisticsAuthority
 		}
 		if (Batch(operation) && !StoragePreferences.Write(packet, operation == Operation.Unload ? source : null)) return false;
 		if (packet.Size() > 16000) return false;
+		var rpc = net.IsServer() ? null : net.GetServerPeer()?.m_rpc;
+		if (!net.IsServer() && (rpc == null || !Connections.ContainsKey(rpc) || !rpc.IsConnected())) return false;
 		nextRequest = Time.unscaledTime + .4f;
+		// During the lease our own reserved chests temporarily fail Access.
+		// Keep their page stable until the result, without retrying the write.
+		waitingUntil = Time.unscaledTime + 4f;
 		if (net.IsServer())
 		{
 			packet.SetPos(0);
 			Receive(null, packet);
 			return true;
 		}
-		var rpc = net.GetServerPeer()?.m_rpc;
-		if (rpc == null || !Connections.ContainsKey(rpc) || !rpc.IsConnected()) return false;
 		rpc.Invoke(NetworkProtocol.Logistics, packet);
 		return true;
 	}
@@ -254,7 +322,7 @@ internal static class LogisticsAuthority
 				return;
 			}
 			if (operation is not (Operation.Move or Operation.Sort or Operation.SortAll or Operation.Unload or
-				Operation.Gather or Operation.Tidy or Operation.Rename)) return;
+				Operation.Gather or Operation.Tidy or Operation.Rename or Operation.MoveSelection)) return;
 			var peer = rpc != null ? net.GetPeer(rpc) : null;
 			if (rpc != null && (peer == null || !peer.IsReady())) return;
 			int id = packet.ReadInt();
@@ -266,6 +334,7 @@ internal static class LogisticsAuthority
 			if (sourceId.IsNone() != (operation is Operation.SortAll or Operation.Tidy)) { Reply(rpc, -1); return; }
 			var source = sourceId.IsNone() ? null : LogisticsWorld.FindBox(sourceId);
 			var request = new Job { Operation = operation, Sender = sender, Requester = rpc, Source = source };
+			if (operation == Operation.MoveSelection && !ReadSelection(request, packet)) { Reply(rpc, -1); return; }
 			if (operation is Operation.Move or Operation.Gather)
 			{
 				request.Targets = new[] { LogisticsWorld.FindBox(packet.ReadZDOID()) };
@@ -467,11 +536,12 @@ internal static class LogisticsAuthority
 
 	private static void Notify(int moved, bool renamed, ZDOID[] ids)
 	{
+		waitingUntil = 0;
 		if (!Player.m_localPlayer) return;
 		foreach (var id in ids) CargoExtras.Highlight(id);
-		if (Time.unscaledTime < nextNotice) return;
+		if (!NearbyStorageWindow.IsOpen && Time.unscaledTime < nextNotice) return;
 		nextNotice = Time.unscaledTime + .5f;
-		Player.m_localPlayer.Message(MessageHud.MessageType.Center, moved < 0 ? Loc.T("logistics.rejected") :
+		NearbyStorageWindow.Notify(moved < 0 ? Loc.T("logistics.rejected") :
 			renamed ? Loc.T("logistics.renamed") : moved == 0 ? Loc.T("logistics.no_move") : Loc.T("logistics.changed", moved));
 	}
 

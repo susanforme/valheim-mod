@@ -242,12 +242,10 @@ internal static class ShipSenseHud
 		float s = scale.Value;
 		label.fontSize = Mathf.RoundToInt(13 * s);
 		float line = 21 * s;
-		var area = Bounds(248 * s, lines * line + (hp && bar.Value ? 6 : 0) * s + 8 * s);
+		var area = Bounds(264 * s, lines * line + (hp && bar.Value ? 6 : 0) * s + 24 * s);
 		var old = GUI.color;
-		GUI.color = new Color(.07f, .09f, .12f, .85f);
-		GUI.DrawTexture(area, Texture2D.whiteTexture);
-		GUI.color = old;
-		float y = area.y + 4 * s;
+		GameplayWindows.Panel(area, .91f);
+		float y = area.y + 12 * s;
 		void Write(string text)
 		{
 			GUI.Label(new Rect(area.x, y, area.width, line), text, label);

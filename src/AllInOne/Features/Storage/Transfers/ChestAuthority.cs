@@ -191,7 +191,10 @@ internal static class ChestAuthority
 			}
 			int expected = packet.ReadInt();
 			var order = ReadOrder(packet);
-			if ((!ChestModule.Enabled && !order.Warehouse) || ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected ||
+			// Even an exclusive chest routes a multi-drag through the server.
+			// With sharing off, only its actual owner may submit it.
+			if (ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected ||
+				!ChestModule.Enabled && !order.Warehouse && (order.Parts == null || zdo.GetOwner() != sender) ||
 				!Allowed(zdo, order, user, point))
 			{
 				Reply(rpc, id, token, false);
@@ -203,7 +206,7 @@ internal static class ChestAuthority
 				return;
 			}
 			var owner = net.GetPeer(zdo.GetOwner())?.m_rpc;
-			if (owner == null || !Connections.ContainsKey(owner) || !owner.IsConnected() || owner == rpc && !order.Warehouse)
+			if (owner == null || !Connections.ContainsKey(owner) || !owner.IsConnected() || owner == rpc && !order.Warehouse && order.Parts == null)
 			{
 				Reply(rpc, id, token, false);
 				return;
@@ -236,12 +239,14 @@ internal static class ChestAuthority
 		var box = prefab ? prefab.GetComponentInChildren<Container>(true) : null;
 		if (!box || zdo.GetBool(SaveKeys.ChestIgnore) || prefab.GetComponent<Player>() ||
 			!ContainerAccess.Allows(box, zdo, player)) return false;
+		if (order.Parts != null && (!order.ValidSelection() || !Logistics.LogisticsModule.StorageType(box))) return false;
 		if (order.Warehouse)
 		{
 			var target = Logistics.LogisticsWorld.FindBox(zdo);
 			return Logistics.LogisticsModule.Enabled && target != null && target.AllowsTransfer && target.CanAccess(player) &&
-				order.ValidWarehouse() &&
-				WorldAccess.Within(point, target.Position, Logistics.LogisticsModule.Range);
+				order.ValidWarehouse() && WorldAccess.Within(point, target.Position, Logistics.LogisticsModule.Range) &&
+				(!order.Nearby || AreaDepositAllowed(target, order) &&
+					WorldAccess.Within(point, target.Position, StorageSettings.QuickStackConfig.QuickStackToNearbyRange.Value));
 		}
 		float range = 6f + Mathf.Max(0, box.m_hoverOffset);
 		if (order.Nearby)
@@ -267,7 +272,7 @@ internal static class ChestAuthority
 
 	private static bool Commit(ZDO zdo, string token, long player, ChestOrder order)
 	{
-		if ((!ChestModule.Enabled && !order.Warehouse) || ChestRequests.Blocked(zdo) || !zdo.IsOwner()) return false;
+		if ((!ChestModule.Enabled && !order.Warehouse && order.Parts == null) || ChestRequests.Blocked(zdo) || !zdo.IsOwner()) return false;
 		if (order.Warehouse) return CommitWarehouse(zdo, token, player, order);
 		var instance = ZNetScene.instance.FindInstance(zdo.m_uid);
 		var box = instance ? instance.GetComponentInChildren<Container>() : null;
@@ -282,7 +287,7 @@ internal static class ChestAuthority
 		if (order.Nearby && order.Kind == ActionKind.Put &&
 			(!Logistics.GroundStorage.Allows(zdo, order.Offer) || !new StorageTransfers.StackTargets(inventory).Matches(order.Offer))) return false;
 		var copy = ChestOrder.Copy(inventory);
-		if (!DrawerRules.Accepts(box, order.Offer) || !order.Apply(copy) || !zdo.IsOwner()) return false;
+		if (!order.Accepts(box) || !order.Apply(copy) || !zdo.IsOwner()) return false;
 		ResourceTurn.Manual(zdo);
 
 		// Publish the result and receipt in the same Unity turn. The server waits for
@@ -300,14 +305,27 @@ internal static class ChestAuthority
 		return true;
 	}
 
+	private static bool AreaDepositAllowed(Logistics.LogisticsWorld.Box box, ChestOrder order)
+	{
+		if (!CompatibilitySupport.AllowAreaStackingRestocking()) return false;
+		if (box.Prefab.GetComponent<Piece>() ? box.Record.GetLong(ZDOVars.s_creator) == 0 &&
+			!StorageSettings.QuickStackRestockConfig.AllowAreaStackingToPhysicalNonPlayerBuiltContainers.Value :
+			box.Prefab.m_name != "piece_chest_drawer" &&
+			!StorageSettings.QuickStackRestockConfig.AllowAreaStackingToNonPhysicalContainers.Value) return false;
+		return StorageSettings.QuickStackConfig.QuickStackToNearbyRange.Value > 0 &&
+			Logistics.GroundStorage.Allows(box.Record, order.Offer) &&
+			(!CompatibilitySupport.TryGetRestrictedContainer(box.Prefab.m_name, out var restricted) ||
+				restricted == order.Offer.m_dropPrefab.name);
+	}
+
 	private static bool CommitWarehouse(ZDO zdo, string token, long player, ChestOrder order)
 	{
 		string receipts = zdo.GetString(SaveKeys.ChestReceipts);
 		if (receipts.Contains(token)) return true;
 		var target = Logistics.LogisticsWorld.FindBox(zdo);
 		if (!order.ValidWarehouse() || receipts.Length >= 48 * 512 || !Logistics.LogisticsModule.Enabled || target == null ||
-			!target.AllowsTransfer || !target.CanAccess(player) ||
-			!DrawerRules.Accepts(target.Live, order.Offer)) return false;
+			!target.AllowsTransfer || !target.CanAccess(player) || order.Nearby && !AreaDepositAllowed(target, order) ||
+			!order.Accepts(target.Live)) return false;
 		var copy = Logistics.LogisticsWorld.ReadInventory(target, out var capacity, warehouse: true);
 		if (copy == null) return false;
 		if (order.Kind == ActionKind.Put || order.Kind == ActionKind.Move || order.Offer != null)

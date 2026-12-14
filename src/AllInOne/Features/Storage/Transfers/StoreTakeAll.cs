@@ -88,12 +88,17 @@ internal static partial class StorageTransfers
 			{
 				// Owner commits may replace the live inventory during this loop.
 				var item = ChestOrder.At(from, expected.m_gridPos);
-				if (!ChestOrder.Equal(item, expected)) continue;
+				if (!ChestOrder.Equal(item, expected) || warehouse && !take &&
+					LogisticsModule.ProtectedSlot(player, from, item.m_gridPos, item)) continue;
 				moved |= TransferStack(player, box, item, take, warehouse);
 			}
 			return moved;
 		}
-		finally { Session.End(token); }
+		finally
+		{
+			Session.End(token);
+			if (warehouse && moved && !ChestTransfers.Busy && InventoryGui.instance) InventoryGui.instance.UpdateCraftingPanel();
+		}
 	}
 
 	// Open chest, area stack and warehouse actions use one debit path. Remote

@@ -1,4 +1,7 @@
 using AllInOne;
+using AllInOne.Display;
+using System.Text;
+using AllInOne.Preloader;
 using Newtonsoft.Json.Linq;
 using System.Reflection;
 
@@ -24,6 +27,28 @@ void Check(string language, string expected)
     using var reader = new StreamReader(Assembly.GetExecutingAssembly()
         .GetManifestResourceStream($"AllInOne.Localization.{expected}.json")!);
     var words = JObject.Parse(reader.ReadToEnd());
+    var rows = new StringBuilder();
+    const string itemStyle = "<color=#ffffffff>{0}</color>", amountStyle = "<color=#ffa500ff>{0}</color>";
+    game.Words.Remove("Charcoal paste");
+    ChestPreviewText.Append(rows, "{1} {0}", itemStyle, amountStyle, "Charcoal paste", 12);
+    string paste = expected == "zh" ? "木炭膏" : "Charcoal paste";
+    if (rows.ToString() != $"\n<color=#ffa500ff>12</color> <color=#ffffffff>{paste}</color>")
+        throw new Exception($"{language} lost the closed chest translation or styling");
+    game.Words["Charcoal paste"] = "external-title";
+    game.Words["$item_wood"] = "localized-wood";
+    ChestPreviewText.Append(rows.Clear(), "{0} x{1}", "{0}", "{0}", "Charcoal paste", 2);
+    ChestPreviewText.Append(rows, "{0} x{1}", "{0}", "{0}", "$item_wood", 3);
+    ChestPreviewText.Append(rows, "{0} x{1}", "{0}", "{0}", "Other Mod Item", 5);
+    if (rows.ToString() != "\nexternal-title x2\nlocalized-wood x3\nOther Mod Item x5")
+        throw new Exception("Closed chest preview must resolve individual names and preserve custom layouts");
+    foreach (var action in new[] { "$inventory_pickup", "$piece_beehive_extract" })
+    {
+        game.Words[action] = expected + "-action";
+        var hint = Loc.T("Hints.area", "$KEY_AltKeys", Loc.GameText(action));
+        if (!hint.Contains(expected + "-action") || hint.Contains(action) ||
+            !hint.Contains("$KEY_AltKeys + $KEY_Use</b>") || !Loc.T("Hints.Replant_as", "plant").Contains("plant</color>"))
+            throw new Exception($"{language} lost the area action, key binding or replant hint");
+    }
     foreach (var key in new[] { "item_blueprintrune", "item_blueprintrune_desc", "item_plan_hammer",
                                 "item_plan_hammer_description", "piece_plan_delete", "piece_blueprint_capture" })
     {
@@ -37,7 +62,9 @@ var setup = typeof(Loc).GetMethod("Setup", BindingFlags.Static | BindingFlags.No
 setup.Invoke(null, [new Localization(), game, "English"]);
 if (Loc.CurrentLanguage != "Chinese") throw new Exception("Unrelated language table changed the UI");
 game.Words.Clear();
+int previewRevision = Loc.Revision;
 setup.Invoke(null, [game, game, "Chinese"]);
+if (Loc.Revision == previewRevision) throw new Exception("Reloading translations retained stale chest previews");
 Check("Chinese", "zh");
 Check("English", "en");
 Check("Chinese_Trad", "zh");
@@ -45,6 +72,17 @@ Check("German", "en");
 game = Localization.instance = new Localization();
 Check("Chinese", "zh");
 Console.WriteLine("Valheim JSON, spawn and archery rules, headless preferences and blueprint language registration passed.");
+DevcommandsChecks.Run();
+AllInOne.TerrainTools.HoeChecks.Run();
+for (uint mode = 0; mode < 1024; mode++)
+{
+    uint updated = ConsoleInput.InputMode(mode, 1);
+    if ((updated & 0x40) != 0 || (updated & ~0xc0u) != (mode & ~0xc0u) ||
+        ((mode & 0x40) != 0 && (updated & 0x80) == 0) || ConsoleInput.InputMode(updated, 1) != updated ||
+        ConsoleInput.InputMode(mode, 2) != mode || ConsoleInput.InputMode(mode, 0) != mode)
+        throw new Exception("Unexpected console mode change");
+}
+Console.WriteLine("Console QuickEdit, shared terminal and input mode preservation checks passed.");
 
 // Stand-ins for the game language table and preferences. No game or network is running.
 class Localization
@@ -53,7 +91,7 @@ class Localization
     public readonly Dictionary<string, string> Words = new();
     public string Language;
     public string GetSelectedLanguage() => Language;
-    public string Localize(string id) => Words.GetValueOrDefault(id);
+    public string Localize(string id) => Words.GetValueOrDefault(id, id);
     public void AddWord(string key, string value) => Words[key] = value;
 }
 namespace UnityEngine

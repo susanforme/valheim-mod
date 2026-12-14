@@ -17,6 +17,38 @@ internal static class ChestTransfers
 		internal Inventory Bag, Chest;
 		internal ChestOrder Order;
 		internal float QueryAt;
+		internal DepositBatch Deposit;
+		internal Action<Item> OnDelivered;
+	}
+
+	// A single click may offer several stacks to the same chest. Project
+	// each once, including unsettled offers, instead of replaying the entire
+	// ticket history for each successive stack.
+	internal sealed class DepositBatch
+	{
+		private readonly Dictionary<Inventory, Inventory> projected = new();
+		private readonly HashSet<Vector2i> moved = new();
+		private bool failed;
+
+		internal Inventory Project(Inventory chest)
+		{
+			if (!projected.TryGetValue(chest, out var copy)) projected.Add(chest, copy = Copy(chest));
+			return copy;
+		}
+
+		internal void Confirm(Vector2i slot, bool success)
+		{
+			if (success) moved.Add(slot);
+			else failed = true;
+		}
+
+		internal void Finish()
+		{
+			projected.Clear();
+			if (Busy) Logistics.NearbyStorageWindow.Notify(Loc.T("logistics.window.pending"));
+			else if (failed) Logistics.NearbyStorageWindow.Notify(Loc.T("ChestTransfers.Contents_or_permissions_changed_Action_canceled"));
+			else StorageTransfers.ReportQuickStackResult(owner, moved.Count);
+		}
 	}
 
 	private static readonly Dictionary<string, Transfer> Pending = new();
@@ -37,7 +69,7 @@ internal static class ChestTransfers
 	private static void Notice(string text)
 	{
 		if (!owner || Time.unscaledTime < noticeAt) return;
-		owner.Message(MessageHud.MessageType.Center, text);
+		Logistics.NearbyStorageWindow.Notify(text);
 		noticeAt = Time.unscaledTime + 1;
 	}
 
@@ -98,6 +130,9 @@ internal static class ChestTransfers
 		Inventory preview = null;
 		foreach (var pending in Pending.Values)
 		{
+			// Keep the real cells visible until the one receipt for this chest arrives.
+			// Replaying a large drag on every grid repaint would clone both inventories.
+			if (pending.Order.Parts != null) continue;
 			if (pending.Chest == inventory)
 			{
 				preview ??= Copy(inventory);
@@ -114,7 +149,7 @@ internal static class ChestTransfers
 	}
 
 	internal static bool Start(Container box, Inventory bag, ActionKind kind, Item item, int amount, Vector2i to,
-		bool swap = false, bool warehouse = false)
+		bool swap = false, bool warehouse = false, DepositBatch deposit = null, Action<Item> onDelivered = null)
 	{
 		if ((!warehouse && !ChestModule.Enabled || warehouse && !Logistics.LogisticsModule.Enabled) ||
 			!ChestModule.Shareable(box) || !warehouse && box.m_nview.IsOwner() || !box.m_nview.HasOwner() ||
@@ -130,20 +165,20 @@ internal static class ChestTransfers
 			!local.CanConsumeItem(item, true))) return false;
 		if (kind == ActionKind.Put && (!DrawerRules.Accepts(box, item) || bag == null || !bag.ContainsItem(item))) return false;
 		var slot = kind == ActionKind.Put ? to : item.m_gridPos;
-		if (Pending.Values.Any(t => t.Id == zdo.m_uid && slot != Any &&
-			(t.Order.Slot == slot || t.Order.Kind == ActionKind.Move && t.Order.Destination == slot))) return false;
+		if (Pending.Values.Any(t => t.Id == zdo.m_uid && (t.Order.Parts != null || slot != Any &&
+			(t.Order.Slot == slot || t.Order.Kind == ActionKind.Move && t.Order.Destination == slot)))) return false;
 		var order = new ChestOrder
 		{
 			Kind = kind, Amount = amount, Slot = slot, Destination = to,
 			PlayerSlot = kind == ActionKind.Put ? item.m_gridPos : to,
 			Expected = At(chest, slot)?.Clone(),
-			Nearby = !warehouse && StorageTransfers.VisitingNearby, Warehouse = warehouse
+			Nearby = deposit != null || !warehouse && StorageTransfers.VisitingNearby, Warehouse = warehouse
 		};
 		Item outgoing = null;
 		if (kind is ActionKind.Put or ActionKind.Take or ActionKind.Move)
 		{
 			var target = kind == ActionKind.Take ? bag : chest;
-			var projected = Preview(target) ?? target;
+			var projected = deposit?.Project(target) ?? Preview(target) ?? target;
 			var other = At(projected, to);
 			if (other != null && !Stackable(item, other))
 			{
@@ -160,7 +195,27 @@ internal static class ChestTransfers
 			if (outgoing.m_shared.m_questItem || !bag.ContainsItem(outgoing)) return false;
 			order.Offer = Portion(outgoing, kind == ActionKind.Put ? order.Amount : outgoing.m_stack);
 		}
-		if (!order.Apply(Copy(chest))) return false;
+		if (warehouse && order.Offer != null && Logistics.LogisticsModule.ProtectedSlot(local, bag, order.PlayerSlot, outgoing)) return false;
+		if (!order.Apply(deposit?.Project(chest) ?? Copy(chest))) return false;
+		return Submit(local, zdo, chest, bag, order, outgoing, deposit, onDelivered) && (warehouse || order.Amount == amount);
+	}
+
+	internal static bool StartSelection(Container box, Inventory bag, ChestOrder[] parts, bool warehouse)
+	{
+		var local = Player.m_localPlayer;
+		if (parts.Length == 0 || !local || owner != local || !ChestModule.Shareable(box) || !box.m_nview.HasOwner() ||
+			!StorageTransfers.CanAccess(box, local) || !Logistics.LogisticsModule.StorageType(box) ||
+			(warehouse ? !Logistics.LogisticsModule.Enabled || !Logistics.LogisticsModule.Access(box, local) :
+				InventoryGui.instance.m_currentContainer != box || !ChestModule.Enabled && !box.IsOwner())) return false;
+		var order = new ChestOrder { Kind = parts[0].Kind, Warehouse = warehouse, Parts = parts };
+		var chest = box.GetInventory();
+		if (!order.ValidSelection() || !order.Accepts(box) || !order.Apply(Copy(chest))) return false;
+		return Submit(local, box.m_nview.GetZDO(), chest, bag, order, null, null);
+	}
+
+	private static bool Submit(Player local, ZDO zdo, Inventory chest, Inventory bag, ChestOrder order, Item outgoing,
+		DepositBatch deposit, Action<Item> onDelivered = null)
+	{
 		string token = local.GetPlayerID().ToString("X16") + Guid.NewGuid().ToString("N");
 		var save = NetworkProtocol.CreatePacket();
 		save.Write(zdo.m_uid);
@@ -177,15 +232,38 @@ internal static class ChestTransfers
 			local.UnequipItem(outgoing, false);
 			if (!bag.RemoveItem(outgoing, order.Offer.m_stack)) return false;
 		}
+		if (order.Parts != null && order.Kind == ActionKind.Put)
+		{
+			// Validate *all* debits before touching the first slot. No callbacks
+			// between removals, and no refund is needed for an invalid plan.
+			var debits = new Item[order.Parts.Length];
+			for (int i = 0; i < debits.Length; i++)
+			{
+				var part = order.Parts[i];
+				var item = debits[i] = At(bag, part.PlayerSlot);
+				if (item == null || item.m_stack < part.Amount || item.m_shared.m_questItem ||
+					Logistics.LogisticsModule.ProtectedSlot(local, bag, part.PlayerSlot, item) ||
+					!Equal(Portion(item, part.Amount), part.Offer)) return false;
+			}
+			for (int i = 0; i < debits.Length; i++)
+			{
+				var item = debits[i];
+				local.RemoveEquipAction(item);
+				if (item.m_stack == order.Parts[i].Amount) bag.m_inventory.Remove(item);
+				else item.m_stack -= order.Parts[i].Amount;
+			}
+		}
 		// Persist escrow alongside the player's inventory. Replies consume a ticket
 		// exactly once, even if the UI closes, the player dies or the owner changes.
 		local.m_customData.Add(prefix + token, save.GetBase64());
 		Pending.Add(token, new Transfer
 		{
-			Id = zdo.m_uid, Bag = bag, Chest = chest, Order = order, QueryAt = Time.unscaledTime + 4
+			Id = zdo.m_uid, Bag = bag, Chest = chest, Order = order, Deposit = deposit, OnDelivered = onDelivered,
+			QueryAt = Time.unscaledTime + 4
 		});
 		if (bag != null) reserveUntil = Time.unscaledTime + 4;
-		if (ChestAuthority.Submit(zdo, token, order)) return warehouse || order.Amount == amount;
+		if (order.Parts != null && order.Kind == ActionKind.Put) bag.Changed();
+		if (ChestAuthority.Submit(zdo, token, order)) return true;
 		Resolve(zdo.m_uid, token, false);
 		Notice(Loc.T("ChestTransfers.Chest_connection_not_ready_Try_again_shortly"));
 		return false;
@@ -198,25 +276,43 @@ internal static class ChestTransfers
 		Pending.Remove(token);
 		owner.m_customData.Remove(prefix + token);
 		var order = pending.Order;
+		if (order.Parts != null)
+		{
+			using var batch = InventoryFeatures.PlayerInventoryOperations.Batch(pending.Bag);
+			foreach (var part in order.Parts) Deliver(pending, part, success);
+		}
+		else Deliver(pending, order, success);
+		pending.Deposit?.Confirm(order.PlayerSlot, success);
+		if (!Busy && !StorageTransfers.WaitingForOwner) pending.Deposit?.Finish();
+		if (!success) Notice(Loc.T("ChestTransfers.Contents_or_permissions_changed_Action_canceled"));
+		if (!Busy && InventoryGui.instance && !StorageTransfers.WaitingForOwner) InventoryGui.instance.UpdateCraftingPanel();
+		return true;
+	}
+
+	private static void Deliver(Transfer pending, ChestOrder order, bool success)
+	{
 		var item = success ? order.ReturnItem : order.Offer;
 		if (item != null)
 		{
-			var buffer = new Inventory("AllInOne", null, 1, 1);
-			buffer.m_inventory.Add(item);
-			if (success && order.Kind == ActionKind.Drop && owner.DropItem(buffer, item, item.m_stack)) return true;
-			if (success && order.Kind == ActionKind.Eat && owner.ConsumeItem(buffer, item, true)) return true;
+			Inventory Buffer()
+			{
+				var buffer = new Inventory("AllInOne", null, 1, 1);
+				buffer.m_inventory.Add(item);
+				return buffer;
+			}
+			if (success && order.Kind == ActionKind.Drop && owner.DropItem(Buffer(), item, item.m_stack)) return;
+			if (success && order.Kind == ActionKind.Eat && owner.ConsumeItem(Buffer(), item, true)) return;
 			var target = pending.Bag ?? owner.GetInventory();
 			var slot = order.PlayerSlot;
 			bool placed = slot != Any && Capacity(target, item, slot) >= item.m_stack &&
 				target.AddItem(item, item.m_stack, slot.x, slot.y);
+			if (placed && success && order.Kind == ActionKind.Take && pending.Order.Parts == null)
+				pending.OnDelivered?.Invoke(At(target, slot));
 			if (!placed && item.m_stack > 0 && !target.AddItem(item))
 			{
 				// The bag can fill while awaiting confirmation. Drop only the remainder.
-				owner.DropItem(buffer, item, item.m_stack);
+				owner.DropItem(Buffer(), item, item.m_stack);
 			}
 		}
-		if (!success) Notice(Loc.T("ChestTransfers.Contents_or_permissions_changed_Action_canceled"));
-		if (InventoryGui.instance) InventoryGui.instance.UpdateCraftingPanel();
-		return true;
 	}
 }

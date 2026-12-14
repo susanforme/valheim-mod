@@ -105,5 +105,7 @@ internal static class NetworkProtocol
 	// MultiUser
 	internal const string ChestHandoff = "AllInOne.Chest.Handoff";
 	internal const string ChestHandoffReply = "AllInOne.Chest.HandoffReply";
+	internal const byte SelectionTag = 0xff;
+	internal const int SelectionLimit = 256;
 	internal const string ChestTransfer = "AllInOne.Chest.Transfer";
 }

@@ -50,6 +50,9 @@ public class BaseUI : MonoBehaviour
 	private bool canBeHidden;
 
 	private bool usePluginSize = true;
+	private RectTransform panel;
+	private Vector2 panelSize;
+	private int panelHeader;
 
 	public bool BlockInput { get; private set; }
 
@@ -92,7 +95,7 @@ public class BaseUI : MonoBehaviour
 		Plugin.showRecentItems.SettingChanged += UpdateLastViewItemsParent;
 		if ((bool)InventoryGui.instance)
 		{
-			base.transform.SetParent(InventoryGui.instance.m_player);
+			base.transform.SetParent(InventoryGui.instance.m_player, false);
 			((RectTransform)base.transform).anchoredPosition = new Vector2(665f, -45f);
 			UpdateVisibility();
 		}
@@ -118,8 +121,8 @@ public class BaseUI : MonoBehaviour
 			ItemSizeX = Plugin.columnCount.Value;
 			ItemSizeY = Plugin.rowCount.Value;
 		}
-		root.sizeDelta = new Vector2((float)ItemSizeX * 50f + 10f, (float)ItemSizeY * 50f + 100f);
-		dragHandler.sizeDelta = root.sizeDelta + new Vector2(10f, 10f);
+		root.sizeDelta = new Vector2(ItemSizeX * PanelLayout.Cell + PanelLayout.Frame, ItemSizeY * PanelLayout.Cell + PanelLayout.Toolbars);
+		dragHandler.sizeDelta = root.sizeDelta + Vector2.one * PanelLayout.Frame;
 		this.RebuildedSize?.Invoke();
 	}
 
@@ -204,8 +207,35 @@ public class BaseUI : MonoBehaviour
 		return component;
 	}
 
+	internal void AttachToPanel(RectTransform parent, int header)
+	{
+		panel = parent;
+		panelHeader = header;
+		var view = (RectTransform)transform;
+		// Jotunn's canvas and InventoryGui can have different scale factors.
+		view.SetParent(parent, false);
+		view.anchorMin = view.anchorMax = view.pivot = Vector2.one * .5f;
+		view.localScale = Vector3.one;
+		dragHandler.anchoredPosition = root.anchoredPosition = Vector2.zero;
+		view.anchoredPosition3D = new Vector3(0f, -header * 0.5f, 0f);
+		dragHandler.GetComponent<Image>().enabled = false;
+		FitPanel();
+	}
+
+	private void FitPanel()
+	{
+		var size = panel.rect.size;
+		if (size == panelSize) return;
+		panelSize = size;
+		var (columns, rows, scale) = PanelLayout.Fit(size.x, size.y, panelHeader);
+		if (scale <= 0f) return; // Layout may not be ready until the inventory opens.
+		transform.localScale = new Vector3(scale, scale, 1f);
+		if (columns != ItemSizeX || rows != ItemSizeY) SetSize(false, columns, rows);
+	}
+
 	private void LateUpdate()
 	{
+		if (panel && root.gameObject.activeSelf) FitPanel();
 		root.anchoredPosition = dragHandler.anchoredPosition;
 	}
 

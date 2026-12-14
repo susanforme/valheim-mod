@@ -1,0 +1,166 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using AllInOne.MultiUser;
+using AllInOne.Storage;
+using Prefab = UnityEngine.GameObject;
+using Item = ItemDrop.ItemData;
+
+static class SelectionChecks
+{
+	internal static void Run(Action<bool, string> check)
+	{
+		var target = new Inventory("bag", null, 3, 2);
+		target.m_inventory.Add(new Item { m_gridPos = new(1, 1), m_stack = 47 });
+		var slots = new DropSlots(target, new(2, 1), false, (pos, _) => pos.y == 0 || pos.x == 0);
+		var incoming = new Item { m_stack = 12 };
+		check(slots.Reserve(incoming, out var slot, out int amount) && slot == new Vector2i(2, 1) && amount == 12,
+			"First stack missed the drop target.");
+		check(slots.Reserve(incoming, out slot, out amount) && slot == new Vector2i(1, 1) && amount == 3,
+			"Partial stack overflowed or a protected slot was used.");
+		check(!slots.Reserve(incoming, out _, out _), "Two pending transfers reserved the same slot.");
+		var rearrange = new DropSlots(target, new(1, 1), true);
+		check(rearrange.Reserve(incoming, out slot, out _) && slot == new Vector2i(2, 1),
+			"Rearranging a selection must not overwrite an occupant.");
+		check(rearrange.Reserve(incoming, out slot, out _) && slot == new Vector2i(0, 0),
+			"Drop did not wrap to the beginning of the grid.");
+		var source = new Inventory("chest", null, 8, 4);
+		var parts = new List<ChestOrder>();
+		for (int i = 0; i < 24; i++)
+		{
+			var position = new Vector2i(i % 8, i / 8);
+			var item = new Item { m_gridPos = position, m_stack = i + 1 };
+			source.m_inventory.Add(item);
+			parts.Add(new ChestOrder { Kind = ActionKind.Take, Amount = i + 1, Expected = item.Clone(),
+				Warehouse = true, Slot = position, Destination = new(position.x, position.y + 1),
+				PlayerSlot = new(position.x, position.y + 1) });
+		}
+		var order = new ChestOrder { Kind = ActionKind.Take, Parts = parts.ToArray(), Warehouse = true };
+		check(order.ValidWarehouse(), "Valid warehouse selection rejected.");
+		var packet = new ZPackage();
+		order.Write(packet);
+		var restored = ChestOrder.Read(packet);
+		var copy = ChestOrder.Copy(source);
+		check(restored.Apply(copy) && copy.m_inventory.Count == 0 &&
+			restored.Parts.Sum(part => part.ReturnItem.m_stack) == 300, "Round-trip lost stack contents.");
+		check(!restored.Apply(copy), "Duplicate withdrawal succeeded.");
+		copy = ChestOrder.Copy(source);
+		copy.m_inventory[23].m_stack--;
+		check(!restored.Apply(copy) && source.m_inventory.Sum(item => item.m_stack) == 300,
+			"Stale last slot was accepted or affected the live source.");
+		var last = parts.Last();
+		last.Slot = parts[0].Slot;
+		check(!order.ValidSelection(), "Repeated physical slot accepted.");
+		last.Slot = new(7, 2);
+		last.PlayerSlot = last.Destination = parts[0].PlayerSlot;
+		check(!order.ValidSelection(), "Overlapping bag reservations accepted.");
+		last.PlayerSlot = last.Destination = new(7, 3);
+		last.Offer = new Item { m_stack = 1 };
+		check(!order.ValidSelection(), "Swap disguised as a batch withdrawal.");
+		last.Offer = null;
+		foreach (var part in parts)
+		{
+			part.Kind = ActionKind.Put;
+			part.Destination = part.Slot;
+			part.Offer = part.Expected;
+			part.Expected = null;
+		}
+		order.Kind = ActionKind.Put;
+		copy = new Inventory("target", null, 8, 4);
+		check(order.ValidSelection() && order.Apply(copy) && !order.Apply(copy) &&
+			copy.m_inventory.Sum(item => item.m_stack) == 300, "Repeated deposit changed total.");
+		var first = parts[0];
+		first.Expected = copy.GetItemAt(0, 0).Clone();
+		first.Expected.m_variant++;
+		check(!order.ValidSelection(), "Unrelated items would swap.");
+		first.Expected = null;
+		packet = new ZPackage();
+		first.Write(packet);
+		check(ChestOrder.Read(packet) is { Parts: null, Warehouse: true }, "Single-stack receipt no longer loads.");
+		Console.WriteLine("Batch order encoding, legacy receipts, stale contents, disjoint slots and item totals passed.");
+	}
+}
+
+// Stand-ins for the game types used by ChestOrder. This checks the order
+// format and snapshot operations, not Valheim networking or item serialization.
+readonly record struct Vector2i(int x, int y);
+class Container
+{
+	public string m_name => "chest";
+	public static implicit operator bool(Container c) => c != null;
+}
+static class DrawerRules { public static bool Accepts(Container box, Item item) => true; }
+class Inventory(string name, object background, int width, int height)
+{
+	public readonly List<Item> m_inventory = new();
+	public readonly object Background = background;
+	public string GetName() => name;
+	public int GetWidth() => width;
+	public int GetHeight() => height;
+	public List<Item> GetAllItems() => m_inventory;
+	public Item GetItemAt(int x, int y) => m_inventory.Find(item => item.m_gridPos == new Vector2i(x, y));
+	public bool TopFirst(Item item) => true;
+	public Vector2i FindEmptySlot(bool top) => throw new Exception("Expected a precise destination.");
+}
+namespace UnityEngine { class GameObject
+{
+	public static readonly Prefab Instance = new();
+	public static implicit operator bool(Prefab p) => p != null;
+	public bool TryGetComponent(out ItemDrop drop) { drop = new(); return true; }
+} }
+class ObjectDB
+{
+	public static ObjectDB instance = new();
+	public Prefab GetItemPrefab(int id) => Prefab.Instance;
+}
+static class Version { public enum Item { ChunksNCheats } }
+class ItemDrop
+{
+	public readonly Item m_itemData = new();
+	internal class ItemData
+	{
+		internal enum ItemType { Consumable }
+		internal class Shared
+		{
+			public int m_maxStackSize = 50;
+			public bool m_questItem { get; set; }
+			public ItemType m_itemType => ItemType.Consumable;
+			public int[] m_icons => [0, 1];
+		}
+		public Shared m_shared = new();
+		public int m_stack, m_variant, m_quality = 1;
+		public int m_worldLevel => 0;
+		public long m_crafterID => 0;
+		public string m_crafterName => "";
+		public bool m_equipped; public bool m_cheated => false;
+		public bool m_pickedUp => true;
+		public float m_durability = 1;
+		public Dictionary<string, string> m_customData = new();
+		public Prefab m_dropPrefab = Prefab.Instance;
+		public Vector2i m_gridPos;
+		public Item Clone() => (Item)MemberwiseClone();
+		public bool IsSameType(Item item) => item.m_dropPrefab == m_dropPrefab;
+		public void Save(ZPackage p) => p.Write(m_stack);
+		public static (int, Item) Load(ZPackage p, Version.Item version) => (1, new() { m_stack = p.ReadInt() });
+	}
+}
+class ZPackage
+{
+	private readonly MemoryStream bytes = new();
+	private int read;
+	public int Size() => (int)bytes.Length;
+	public int GetPos() => read;
+	private BinaryWriter Writer => new(bytes);
+	private BinaryReader Reader { get { bytes.Position = read; return new(bytes); } }
+	public void Write(bool value) => Writer.Write(value);
+	public void Write(byte value) => Writer.Write(value);
+	public void Write(int value) => Writer.Write(value);
+	public void Write(float value) => Writer.Write(value);
+	public void Write(Vector2i value) { Write(value.x); Write(value.y); }
+	public byte ReadByte() { var value = Reader.ReadByte(); read++; return value; }
+	public bool ReadBool() => ReadByte() != 0;
+	public int ReadInt() { var value = Reader.ReadInt32(); read += 4; return value; }
+	public float ReadSingle() { var value = Reader.ReadSingle(); read += 4; return value; }
+	public Vector2i ReadVector2i() => new(ReadInt(), ReadInt());
+}

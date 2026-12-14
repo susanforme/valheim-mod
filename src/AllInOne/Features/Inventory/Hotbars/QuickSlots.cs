@@ -26,8 +26,6 @@ internal static class QuickSlots
 
 	private static GUIStyle _shadowStyle;
 
-	private static Texture2D _slotBg;
-
 	internal static bool ModifierHeld
 	{
 		get
@@ -165,7 +163,7 @@ internal static class QuickSlots
 		_hintStyle.fontSize = num5;
 		float num6 = AllInOnePlugin.QuickSlotBarX.Value * ((float)Screen.width - num3);
 		float y = AllInOnePlugin.QuickSlotBarY.Value * ((float)Screen.height - value);
-		Color color = new Color(0f, 0f, 0f, Mathf.Clamp01(AllInOnePlugin.QuickSlotBarOpacity.Value));
+		Color color = new Color(1f, 1f, 1f, Mathf.Clamp01(AllInOnePlugin.QuickSlotBarOpacity.Value));
 		for (int i = 0; i < num; i++)
 		{
 			Rect rect = new Rect(num6 + (float)i * (value + num2), y, value, value);
@@ -173,7 +171,7 @@ internal static class QuickSlots
 			{
 				Color color2 = GUI.color;
 				GUI.color = color;
-				GUI.DrawTexture(rect, _slotBg);
+				GUI.Label(rect, GUIContent.none, GameSkin.Slot);
 				GUI.color = color2;
 			}
 			ItemDrop.ItemData itemAt = inventory.GetItemAt(i, row);
@@ -217,13 +215,7 @@ internal static class QuickSlots
 
 	private static void EnsureStyles()
 	{
-		if (_slotBg == null)
-		{
-			_slotBg = new Texture2D(1, 1);
-			_slotBg.SetPixel(0, 0, Color.white);
-			_slotBg.Apply();
-		}
-		if (_countStyle == null)
+		if (_countStyle == null || _countStyle.font != GUI.skin.label.font)
 		{
 			_countStyle = new GUIStyle(GUI.skin.label);
 			_countStyle.alignment = TextAnchor.LowerRight;
@@ -234,7 +226,7 @@ internal static class QuickSlots
 			_countStyle.clipping = TextClipping.Overflow;
 			_countStyle.wordWrap = false;
 		}
-		if (_hintStyle == null)
+		if (_hintStyle == null || _hintStyle.font != GUI.skin.label.font)
 		{
 			_hintStyle = new GUIStyle(GUI.skin.label);
 			_hintStyle.alignment = TextAnchor.UpperLeft;
@@ -244,7 +236,7 @@ internal static class QuickSlots
 			_hintStyle.normal.textColor = new Color(1f, 0.83f, 0.45f);
 			_hintStyle.padding = new RectOffset(0, 0, 0, 0);
 		}
-		if (_shadowStyle == null)
+		if (_shadowStyle == null || _shadowStyle.font != GUI.skin.label.font)
 		{
 			_shadowStyle = new GUIStyle(GUI.skin.label);
 			_shadowStyle.padding = new RectOffset(0, 0, 0, 0);

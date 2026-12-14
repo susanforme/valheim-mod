@@ -62,11 +62,11 @@ internal static partial class BlueprintTool
 
 	private static float _offsetValue;
 
-	private static Rect _rect = new Rect(100f, 70f, 500f, 455f);
+	private static Rect _rect = new Rect(100f, 70f, 584f, 560f);
 
 	private static float _extraYaw;
 
-	private static Rect _selectRect = new Rect(150f, 150f, 420f, 320f);
+	private static Rect _selectRect = new Rect(150f, 150f, 460f, 332f);
 
 	internal static bool IsPasting => _pasting != null;
 	private static Player builder;
@@ -343,56 +343,26 @@ internal static partial class BlueprintTool
 	{
 		if (!Active(Player.m_localPlayer)) return;
 		if (SelectOpen)
-		{
-			DrawSelect();
-		}
+			_selectRect = GameplayWindows.Window(22103, _selectRect, DrawSelectContents, Loc.T("select_area_copy"));
 		if (ConfirmOpen)
-		{
-			GameplayWindows.EnsureStyles();
-			DrawLibrary();
-		}
-	}
-
-	private static void DrawSelect()
-	{
-		GameplayWindows.EnsureStyles();
-		_selectRect = GUILayout.Window(22103, _selectRect, DrawSelectContents, Loc.T("select_area_copy"), GameplayWindows.WindowStyle);
-		if (_selectRect.Contains(Event.current.mousePosition))
-		{
-			Input.ResetInputAxes();
-		}
+			_rect = GameplayWindows.Window(22102, _rect, DrawContents, Loc.T("blueprint.files.title"));
 	}
 
 	private static void DrawSelectContents(int id)
 	{
-		float value = AllInOnePlugin.BlueprintRadius.Value;
-		float value2 = AllInOnePlugin.BlueprintUp.Value;
-		float value3 = AllInOnePlugin.BlueprintDown.Value;
+		float radius = AllInOnePlugin.BlueprintRadius.Value;
 		var (count, containers, farthest) = BlueprintPreview.Selection;
-		GUILayout.Space(6f);
-		GUILayout.Label("  " + Loc.T("highlighted_pieces_what_gets_copied"), GameplayWindows.DescStyle);
-		GUILayout.Space(6f);
-		GUILayout.Label("  " + Loc.T("pieces") + ": " + count, GameplayWindows.LabelStyle);
-		GUILayout.Label("  " + Loc.T("chests") + ": " + containers, GameplayWindows.LabelStyle);
-		GUILayout.Label("  " + Loc.T("blueprint.farthest", farthest, value), GameplayWindows.LabelStyle);
-		if (farthest > value - 2f)
-		{
-			GUILayout.Label("  " + Loc.T("close_edge_raise_radius"), GameplayWindows.DescStyle);
-		}
-		GUILayout.Space(8f);
-		GUILayout.Label("  " + Loc.T("blueprint.bounds", value, value2, value3), GameplayWindows.LabelStyle);
-		GUILayout.Space(10f);
-		GUILayout.BeginHorizontal();
-		if (GUILayout.Button(Loc.T("copy"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
-		{
-			Capture(Player.m_localPlayer);
-		}
-		if (GUILayout.Button(Loc.T("cancel"), GameplayWindows.ButtonStyle, GUILayout.Height(28f)))
-		{
-			SelectOpen = false;
-		}
-		GUILayout.EndHorizontal();
-		GUI.DragWindow(new Rect(0f, 0f, 10000f, 22f));
+		GUI.Label(new Rect(28, 54, 404, 30), Loc.T("highlighted_pieces_what_gets_copied"), GameplayWindows.DescStyle);
+		GUI.Label(new Rect(24, 91, 412, 120), GUIContent.none, GameSkin.Inset);
+		GUI.Label(new Rect(38, 100, 192, 32), Loc.T("pieces") + ": " + count, GameSkin.Caption);
+		GUI.Label(new Rect(236, 100, 186, 32), Loc.T("chests") + ": " + containers, GameSkin.Caption);
+		GUI.Label(new Rect(38, 134, 384, 30), Loc.T("blueprint.farthest", farthest, radius));
+		GUI.Label(new Rect(38, 166, 384, 30), Loc.T("blueprint.bounds", radius,
+			AllInOnePlugin.BlueprintUp.Value, AllInOnePlugin.BlueprintDown.Value));
+		if (farthest > radius - 2f)
+			GUI.Label(new Rect(24, 218, 412, 36), Loc.T("close_edge_raise_radius"), GameSkin.Warning);
+		if (GUI.Button(new Rect(24, 266, 198, 40), Loc.T("cancel"))) SelectOpen = false;
+		if (GUI.Button(new Rect(238, 266, 198, 40), Loc.T("copy"))) Capture(Player.m_localPlayer);
 	}
 
 	internal static void UpdatePreview()

@@ -1,11 +1,49 @@
 using System;
 using System.Collections.Generic;
 using AllInOne;
+using VNEI.UI;
 
 static void Require(bool ok, string message)
 {
 	if (!ok) throw new InvalidOperationException(message);
 }
+
+var craftingGrid = PanelLayout.Fit(590, 660, PanelLayout.CraftingHeader);
+Require(craftingGrid == (11, 9, 1f), "The crafting grid should fill the panel at native inventory scale.");
+Require(PanelLayout.Fit(0, 0, PanelLayout.CraftingHeader) == default, "A hidden panel must wait for layout.");
+Require(PanelLayout.Fit(590, 660, PanelLayout.AugaHeader) == (11, 10, 1f), "Auga already reserves tab space.");
+foreach (int header in new[] { PanelLayout.CraftingHeader, PanelLayout.AugaHeader })
+foreach (int width in new[] { 260, 310, 480, 560, 590, 760, 1200 })
+foreach (int height in new[] { 280, 410, 600, 659, 660, 780, 1080 })
+{
+    var (columns, rows, scale) = PanelLayout.Fit(width, height, header);
+    Require(columns >= 6 && rows >= 4 && scale > 0 && scale <= 1, "Unusable encyclopedia grid.");
+    Require((columns * 50 + 10) * scale <= width + 0.01f, "Grid exceeds panel width.");
+    Require((rows * 50 + 100) * scale + header + 10 <= height + 0.01f, "Grid overlaps the tabs or footer.");
+    if (width >= 310 && height >= header + 310) Require(scale == 1, "Normal panels should inherit canvas scale.");
+}
+Console.WriteLine("Encyclopedia layout passed hidden, narrow, standard, resized and Auga panel checks.");
+
+Require(PanelLayout.Tabs(0, 0, 0, 105, 1) == default, "Hidden tab strip must wait for layout.");
+foreach (int count in new[] { 1, 2, 4, 5, 6, 9, 4, 2 })
+foreach (float panelWidth in new[] { 260f, 396f, 590f, 760f })
+foreach (float firstX in new[] { -550f, -270f, 75f })
+{
+    float left = -panelWidth / 2, right = panelWidth / 2;
+    // A wider third-party tab followed by the encyclopedia at the right edge.
+    float total = (count - 1) * 103 + 130;
+    var (x, ratio, gap) = PanelLayout.Tabs(left, right, firstX, total, count);
+    Require(x >= left && ratio > 0 && ratio <= 1 && gap >= 0, "Invalid tab placement or scale.");
+    if (total + 4 * (count - 1) + 16 <= panelWidth)
+        Require(ratio == 1, "Hiding tabs should restore the original widths.");
+    for (int i = 0; i < count; i++)
+    {
+        x += (i == 0 ? 130 : 103) * ratio;
+        Require(x <= right + .01f, "The last tab went outside the visible crafting panel.");
+        x += gap;
+    }
+}
+Console.WriteLine("Crafting tab bounds passed for narrow, resized and crowded panels.");
 
 Require(!CraftProgress.OwnsQueue(true, false, true, false), "Display controls own their recipe queue.");
 Require(!CraftProgress.OwnsQueue(true, false, false, true), "Native multi-craft cannot also run the custom queue.");

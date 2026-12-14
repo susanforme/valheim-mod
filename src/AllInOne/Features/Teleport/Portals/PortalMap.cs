@@ -550,15 +550,12 @@ internal static class PortalMap
 
 	internal static void Draw()
 	{
-		if (Active && !(_map == null) && _map.m_mode == Minimap.MapMode.Large)
-		{
-			GUIStyle style = new GUIStyle(GameplayWindows.LabelStyle)
-			{
-				alignment = TextAnchor.MiddleCenter,
-				richText = false
-			};
-			GUI.Box(new Rect(UiScale.Width / 2f - 290f, 55f, 580f, 66f), GUIContent.none);
-			GUI.Label(new Rect(UiScale.Width / 2f - 280f, 59f, 560f, 55f), Loc.T("portal_map_select") + "\n" + (_waiting ? "…" : Pins.Count.ToString()), style);
-		}
+		if (!Active || !_map || _map.m_mode != Minimap.MapMode.Large) return;
+		float width = Mathf.Min(640, UiScale.Width - 12);
+		float x = (UiScale.Width - width) / 2;
+		GameplayWindows.Panel(new Rect(x, 52, width, 86), .94f);
+		GUI.Label(new Rect(x + 14, 64, width - 28, 32),
+			_waiting ? Loc.T("portal.map.loading") : Loc.T("portal.map.count", Pins.Count), GameSkin.Title);
+		GUI.Label(new Rect(x + 14, 96, width - 28, 28), Loc.T("portal_map_select"), GameSkin.Center);
 	}
 }

@@ -1,9 +1,12 @@
 // Offline runtime substitutes. The query, filtering and commit paths are the production source.
 namespace UnityEngine
 {
-    class Object { public static implicit operator bool(Object value) => value != null; }
+    class Object { public static GameObject Instantiate(GameObject go, Vector3 p, Quaternion q) => go; public static implicit operator bool(Object value) => value != null; }
     record struct Vector3(float x)
     {
+        public static Vector3 up => default;
+        public static Vector3 operator +(Vector3 l, Vector3 r) => new(l.x+r.x);
+        public static Vector3 operator *(Vector3 l, float n) => new(l.x*n);
         public static Vector3 operator -(Vector3 l, Vector3 r) => new(l.x-r.x);
         public float sqrMagnitude => x*x;
         public static float Distance(Vector3 a, Vector3 b) => Math.Abs(a.x - b.x);
@@ -16,8 +19,10 @@ namespace UnityEngine
         public string name;
         public readonly ZNetView View = new();
         public GameObject transform => this;
+        public Quaternion rotation => default;
+        public Vector3 InverseTransformPoint(Vector3 point) => point-position;
         public Vector3 position = new(0);
-        public T GetComponent<T>() where T:class => View as T;
+        public T GetComponent<T>() where T:class => View as T ?? Component as T;
         public T GetComponentInParent<T>() where T:class => new Piece() as T;
     }
 }
@@ -26,6 +31,14 @@ class ZDO : UnityEngine.Object
 {
     public ZDOID m_uid = new(1);
     public bool Owner = true;
+    public UnityEngine.Vector3 GetPosition() => default;
+    public UnityEngine.Quaternion GetRotation() => default;
+    private readonly Dictionary<string,object> fields = new();
+    public void Set(string key, object value) => fields[key] = value;
+    public long GetLong(string key) => (long)fields.GetValueOrDefault(key, 0L);
+    public int GetInt(string key, int fallback=0) => (int)fields.GetValueOrDefault(key, fallback);
+    public bool GetBool(string key) => (bool)fields.GetValueOrDefault(key, false);
+    public string GetString(string key) => (string)fields.GetValueOrDefault(key, "");
     public int OwnerRevision;
     public bool IsOwner() => Owner;
     public bool GetBool(int key) => true;
@@ -38,10 +51,14 @@ class ZNetView : ZDO
 {
     public float GetFloat(int key) => 0;
     public ZNetView GetZDO() => this;
+    public int FuelCalls;
+    public void InvokeRPC(string name)
+    {
+        if (!Owner || name != "RPC_AddFuel") throw new Exception("Invalid furnace dispatch");
+        FuelCalls++;
+    }
     public bool HasOwner() => true;
     public void ClaimOwnership() => throw new Exception("Unexpected claim");
-    public bool GetBool(string key) => false;
-    public string GetString(string key) => "";
 }
 class Piece : UnityEngine.Object { public long GetCreator() => 42; public bool IsPlacedByPlayer() => true; }
 class Vagon : UnityEngine.Object { public bool InUse() => false; }
@@ -62,7 +79,8 @@ class ZNet : UnityEngine.Object
 {
     public static ZNet instance = new();
     public bool IsServer() => true;
-    public DateTime GetTime() => DateTime.UtcNow;
+    public DateTime Now = DateTime.UtcNow;
+    public DateTime GetTime() => Now;
     public static bool IsOpenServer() => true;
 }
 static class Game { public const int m_worldLevel = 0; }
@@ -90,6 +108,8 @@ class Container(float x, int count) : UnityEngine.GameObject
 class ItemDrop : UnityEngine.Object
 {
     public UnityEngine.GameObject gameObject = new();
+    public static readonly List<bool> Drops = new();
+    public static void OnCreateNew(ItemDrop drop, bool cheated) => Drops.Add(cheated);
     public ItemData m_itemData = new();
     public class ItemData
     {
@@ -97,7 +117,7 @@ class ItemDrop : UnityEngine.Object
         public bool m_cheated;
         public byte m_worldLevel;
         public ItemData m_shared => this;
-        public string m_name => "Wood";
+        public string m_name = "Wood";
         public int m_stack = 1;
         public ItemData Clone() => (ItemData)MemberwiseClone();
     }
@@ -125,7 +145,6 @@ class Inventory
 }
 namespace AllInOne
 {
-    static class SaveKeys { public const string ChestIgnore = "ignore", ChestReceipts = "receipts"; }
     static partial class Settings { public static bool Ready = true, Dedicated = true, StationRules; }
     static class ResourceTurn { public static void Defer<T>(T target, Action<T> action) => action(target); public static void ManualStation(UnityEngine.Component station) {} public static void Manual(Container box) => box.Busy = true; public static bool CanAutomate(ZDO zdo) => true; public static bool CanAutomate(Container box) => !box.Busy; }
     static class ContainerScanner
@@ -162,7 +181,7 @@ namespace AllInOne
             public const int Any = -1;
             public static Inventory Copy(Inventory inv) => new() { m_inventory = inv.m_inventory.Select(i => i.Clone()).ToList() };
             public static int Capacity(Inventory inv, ItemDrop.ItemData item, int slot) => 50 - inv.CountItems(item.m_shared.m_name);
-            public static ItemDrop.ItemData Portion(ItemDrop.ItemData item, int n) => new() { m_stack = n };
+            public static ItemDrop.ItemData Portion(ItemDrop.ItemData item, int n) { var copy = item.Clone(); copy.m_stack = n; return copy; }
             public static bool Insert(Inventory inv, ItemDrop.ItemData item, int slot) { inv.m_inventory.Add(item); return true; }
         }
     }

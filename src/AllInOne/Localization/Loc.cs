@@ -22,6 +22,7 @@ internal static class Loc
 	private static Localization installed;
 	private static float nextLanguageCheck;
 	internal static string CurrentLanguage { get; private set; } = "English";
+	internal static int Revision { get; private set; }
 
 	private static Dictionary<string, string> Read(string code)
 	{
@@ -108,7 +109,7 @@ internal static class Loc
 
 	// Some UI paths let Valheim or the calling module perform the final substitution.
 	private static IEnumerable<string> Placeholders(string text) =>
-		Regex.Matches(text, @"\{\d+[^}]*\}|\$\d+").Cast<Match>()
+		Regex.Matches(text, @"\{\d+[^}]*\}|\$\d+|\$[A-Za-z][A-Za-z0-9_]*").Cast<Match>()
 			.Select(match => match.Value).Distinct().OrderBy(value => value, StringComparer.Ordinal);
 
 	private static void Apply(Localization game, string language)
@@ -142,6 +143,7 @@ internal static class Loc
 		}
 
 		installed = game;
+		Revision++;
 		if (game == null) return;
 		foreach (string key in English.Keys)
 			if (key.StartsWith(TokenPrefix, StringComparison.Ordinal))

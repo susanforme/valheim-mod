@@ -22,7 +22,7 @@ internal static class EncyclopediaModule
 	private static string Source => File.Exists(FileName) ? FileName : Legacy;
 	private static string loadedFrom;
 	private static DateTime stamp;
-	private static float pollFile, pollTabs;
+	private static float pollFile;
 	private static ZNetScene world;
 	private static InventoryGui inventory;
 	private static bool registered, indexed, failed, attached, knownOnly, filtered;
@@ -116,12 +116,7 @@ internal static class EncyclopediaModule
 				Indexing.UpdateKnown();
 				Plugin.GetMainUI().CreateBaseUI();
 				indexed = true;
-			}
-			if (attached && !Plugin.IsAugaLoaded() && Time.unscaledTime >= pollTabs)
-			{
-				pollTabs = Time.unscaledTime + 1f;
-				MainVneiHandler.Instance.UpdateOtherTabs();
-				MainVneiHandler.Instance.UpdateTabPosition();
+				if (attached && !Plugin.IsAugaLoaded()) MainVneiHandler.Instance.UpdateTabPosition();
 			}
 			Plugin.Instance.Update();
 		}
@@ -151,7 +146,6 @@ internal static class EncyclopediaModule
 		world = null;
 		inventory = null;
 		failed = false;
-		pollTabs = 0;
 	}
 
 	internal static void Shutdown()

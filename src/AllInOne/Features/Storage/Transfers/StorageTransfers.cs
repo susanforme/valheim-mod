@@ -67,6 +67,8 @@ internal static partial class StorageTransfers
 	private static void Run(Player player, HandoffUse use, bool onlyCurrent, Container explicitBox = null)
 	{
 		if (!Active(player) || !InventoryGui.instance || !InventoryGui.instance.m_container ||
+			NearbyStorageWindow.IsOpen && (LogisticsAuthority.AwaitingResult || InventoryGui.instance.m_dragItem != null ||
+				InventoryGui.instance.m_splitDialog.IsActive) ||
 			Session.Busy || ChestTransfers.Busy) return;
 		var opened = explicitBox ?? InventoryGui.instance.m_currentContainer;
 		var scope = Scope(opened, onlyCurrent, use);

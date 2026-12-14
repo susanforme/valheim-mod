@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 using Jotunn;
 using Jotunn.Managers;
@@ -21,29 +22,30 @@ internal static class PlanManager
 
 	public static void UpdateKnownRecipes()
 	{
-		Player localPlayer = Player.m_localPlayer;
-		if (localPlayer == null)
+		if (AllInOne.Settings.Dedicated || !PlanAuthority.Ready) return;
+		var localPlayer = Player.m_localPlayer;
+		if (!localPlayer) return;
+		var table = PieceManager.Instance.GetPieceTable("_PlanHammerPieceTable");
+		if (!table) return;
+
+		// Valheim stores one known-recipe key for variants such as the three gifts.
+		// Test each prefab independently, then update the shared key once.
+		var known = new Dictionary<string, bool>(StringComparer.Ordinal);
+		foreach (var plan in PlanDB.Instance.GetPlanPiecePrefabs())
 		{
-			return;
+			if (!plan.Piece) continue;
+			var name = plan.Piece.m_name;
+			if (known.TryGetValue(name, out bool unlocked) && unlocked) continue;
+			known[name] = plan.Piece.m_enabled && plan.OriginalPiece &&
+				PlanAuthority.Allows(plan.OriginalPiece.gameObject, PlanAuthority.Admin) &&
+				(Config.ShowAllPieces.Value || localPlayer.HaveRequirements(plan.OriginalPiece, Player.RequirementMode.IsKnown));
 		}
-		Jotunn.Logger.LogDebug("Updating known Recipes");
-		foreach (PlanPiecePrefab planPiecePrefab in PlanDB.Instance.GetPlanPiecePrefabs())
+		foreach (var entry in known)
 		{
-			if (!PlanAuthority.Allows(planPiecePrefab.OriginalPiece.gameObject, PlanAuthority.Admin) || (!Config.ShowAllPieces.Value && !PlayerKnowsPiece(localPlayer, planPiecePrefab.OriginalPiece)))
-			{
-				if (localPlayer.m_knownRecipes.Contains(planPiecePrefab.Piece.m_name))
-				{
-					localPlayer.m_knownRecipes.Remove(planPiecePrefab.Piece.m_name);
-					Jotunn.Logger.LogDebug("Removing planned piece from m_knownRecipes: " + planPiecePrefab.Piece.m_name);
-				}
-			}
-			else if (!localPlayer.m_knownRecipes.Contains(planPiecePrefab.Piece.m_name))
-			{
-				localPlayer.m_knownRecipes.Add(planPiecePrefab.Piece.m_name);
-				Jotunn.Logger.LogDebug("Adding planned piece to m_knownRecipes: " + planPiecePrefab.Piece.m_name);
-			}
+			if (entry.Value) localPlayer.m_knownRecipes.Add(entry.Key);
+			else localPlayer.m_knownRecipes.Remove(entry.Key);
 		}
-		PieceManager.Instance.GetPieceTable("_PlanHammerPieceTable").UpdateAvailable(localPlayer.m_knownRecipes, localPlayer, hideUnavailable: true, noPlacementCost: false);
+		table.UpdateAvailable(localPlayer.m_knownRecipes, localPlayer, hideUnavailable: true, noPlacementCost: false);
 	}
 
 	public static void UpdateAllPlanPieceTextures()
@@ -86,22 +88,6 @@ internal static class PlanManager
 			return false;
 		}
 		return true;
-	}
-
-	private static bool PlayerKnowsPiece(Player player, Piece originalPiece)
-	{
-		if (!PlanDB.Instance.FindOriginalByPieceName(originalPiece.m_name, out var originalPieces))
-		{
-			return player.HaveRequirements(originalPiece, Player.RequirementMode.IsKnown);
-		}
-		foreach (Piece item in originalPieces)
-		{
-			if (player.HaveRequirements(item, Player.RequirementMode.IsKnown))
-			{
-				return true;
-			}
-		}
-		return false;
 	}
 
 	[HarmonyPatch(typeof(Player), "HaveRequirements", new Type[]

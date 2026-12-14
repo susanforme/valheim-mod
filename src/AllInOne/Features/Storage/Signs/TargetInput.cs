@@ -169,6 +169,9 @@ internal static class TargetInput
 	[HarmonyPostfix, HarmonyPatch(typeof(HotkeyBar), "Update")]
 	private static void Numbers(HotkeyBar __instance)
 	{
+		// Harmony also runs this postfix on the extra bars whose Update was skipped.
+		// Their labels and gamepad actions belong to QuickBars.
+		if (!__instance || __instance.name != InventoryFeatures.QuickBars.vanillaBarName) return;
 		var player = Player.m_localPlayer;
 		// Vanilla filters out JoyAltKeys while handling JoyHotbarUse. If another
 		// patch already dispatched this frame, never replay the item interaction.

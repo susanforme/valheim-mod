@@ -97,14 +97,16 @@ public class SmelterPatch
 		{
 			return true;
 		}
+		if (CoalAutomation.IsKiln(smelter))
+		{
+			var output = smelter.GetItemConversion(ore)?.m_to;
+			var state = smelter.m_nview.GetZDO();
+			bool cheated = (state.GetBool(ZDOVars.s_cheatedQueued) || state.GetBool(ZDOVars.s_cheated)) &&
+				!PlayerProfile.s_bypassCheatChecks;
+			return !CoalAutomation.HandleOutput(smelter, output, stack, cheated);
+		}
 		switch (__instance.m_name)
 		{
-		case "$piece_charcoalkiln":
-			if (DeviceRules._enableKiln.Value == Toggle.On && (DeviceRules._kilnAutomation.Value == Automation.Deposit || DeviceRules._kilnAutomation.Value == Automation.Both))
-			{
-				return Spawn(DeviceRules._kilnRadius.Value, DeviceRules._kilnIgnorePrivateAreaCheck.Value == Toggle.On);
-			}
-			break;
 		case "$piece_smelter":
 			if (DeviceRules._enableSmelter.Value == Toggle.On && (DeviceRules._smelterAutomation.Value == Automation.Deposit || DeviceRules._smelterAutomation.Value == Automation.Both))
 			{
@@ -177,6 +179,7 @@ public class SmelterPatch
 		float val = 0f;
 		bool flag = false;
 		bool flag2 = false;
+		bool furnace = false;
 		switch (__instance.m_name)
 		{
 		case "$piece_charcoalkiln":
@@ -187,22 +190,6 @@ public class SmelterPatch
 			val = DeviceRules._kilnRadius.Value;
 			flag = DeviceRules._kilnIgnorePrivateAreaCheck.Value == Toggle.On;
 			flag2 = true;
-			break;
-		case "$piece_smelter":
-			if (DeviceRules._enableSmelter.Value == Toggle.Off || DeviceRules._smelterAutomation.Value == Automation.Deposit)
-			{
-				return;
-			}
-			val = DeviceRules._smelterRadius.Value;
-			flag = DeviceRules._smelterIgnorePrivateAreaCheck.Value == Toggle.On;
-			break;
-		case "$piece_blastfurnace":
-			if (DeviceRules._enableBlastFurnace.Value == Toggle.Off || DeviceRules._blastfurnaceAutomation.Value == Automation.Deposit)
-			{
-				return;
-			}
-			val = DeviceRules._blastfurnaceRadius.Value;
-			flag = DeviceRules._blastfurnaceIgnorePrivateAreaCheck.Value == Toggle.On;
 			break;
 		case "$piece_spinningwheel":
 			if (DeviceRules._enableSpinningWheel.Value == Toggle.Off || DeviceRules._spinningwheelAutomation.Value == Automation.Deposit)
@@ -236,14 +223,6 @@ public class SmelterPatch
 			val = DeviceRules._hotTubRadius.Value;
 			flag = DeviceRules._hotTubIgnorePrivateAreaCheck.Value == Toggle.On;
 			break;
-		case "$cws_stone_kiln":
-			if (!DeviceRules._hasOdinSteelWorks || DeviceRules._enableSteelKiln.Value == Toggle.Off || DeviceRules._steelKilnAutomation.Value == Automation.Deposit)
-			{
-				return;
-			}
-			val = DeviceRules._steelKilnRadius.Value;
-			flag = DeviceRules._steelKilnIgnorePrivateAreaCheck.Value == Toggle.On;
-			break;
 		case "$cws_slack_tub":
 			if (!DeviceRules._hasOdinSteelWorks || DeviceRules._enableSteelSlackTub.Value == Toggle.Off || DeviceRules._steelSlackTubAutomation.Value == Automation.Deposit)
 			{
@@ -252,14 +231,22 @@ public class SmelterPatch
 			val = DeviceRules._steelSlackTubRadius.Value;
 			flag = DeviceRules._steelSlackTubIgnorePrivateAreaCheck.Value == Toggle.On;
 			break;
+		case "$piece_smelter":
+		case "$piece_blastfurnace":
+		case "$cws_stone_kiln":
+			furnace = true;
+			break;
 		default:
 			return;
 		}
 		int room = __instance.m_maxOre - __instance.GetQueueSize();
 		bool needsFuel = __instance.m_fuelItem && __instance.GetFuel() + 1 <= __instance.m_maxFuel;
 		if (!needsFuel && room <= 0) return;
-		var sources = DeviceSupply.GetNearbyContainers(__instance.gameObject, val, !flag);
-		if (needsFuel && DeviceSupply.TakeFuel(sources, __instance.m_fuelItem)) __instance.m_nview.InvokeRPC("RPC_AddFuel");
+		var sources = furnace ? CoalAutomation.SupplyFurnace(__instance, needsFuel)
+			: DeviceSupply.GetNearbyContainers(__instance.gameObject, val, !flag);
+		if (sources == null) return;
+		if (!furnace && needsFuel && DeviceSupply.TakeFuel(sources, __instance.m_fuelItem))
+			__instance.m_nview.InvokeRPC("RPC_AddFuel");
 		if (room <= 0 || __instance.m_conversion == null) return;
 
 		// All vanilla wood recipes produce coal. Check its threshold once per update,
@@ -277,6 +264,8 @@ public class SmelterPatch
 		foreach (var box in sources.Boxes)
 		foreach (var recipe in __instance.m_conversion)
 		{
+			// A fuel request must never request a second handoff for ore.
+			if (!box || !box.m_nview || !box.m_nview.IsOwner()) break;
 			if (recipe == null || !recipe.m_from || DontProcessAllWoods(__instance, recipe)) continue;
 			if (!sources.TryTake(box, recipe.m_from.m_itemData.m_shared.m_name, DeviceSupply.Reserve, out var cheated)) continue;
 			__instance.m_nview.InvokeRPC("RPC_AddOre", recipe.m_from.gameObject.name, cheated);

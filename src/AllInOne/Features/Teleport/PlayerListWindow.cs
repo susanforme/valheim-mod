@@ -11,7 +11,7 @@ internal static class PlayerListWindow
 
 	private const int WindowId = 22101;
 
-	private static Rect _rect = new Rect(120f, 120f, 380f, 320f);
+	private static Rect _rect;
 
 	private static Vector2 _scroll;
 
@@ -21,25 +21,25 @@ internal static class PlayerListWindow
 	{
 		if (!AllInOnePlugin.TeleportPlayerEnabled.Value)
 		{
-			IsOpen = false;
+			Reset();
 			return;
 		}
 		Player localPlayer = Player.m_localPlayer;
 		if (localPlayer == null || localPlayer.IsDead())
 		{
-			IsOpen = false;
+			Reset();
 			return;
 		}
 		KeyboardShortcut value = AllInOnePlugin.TeleportPlayerKey.Value;
 		if (GuiKey.IsMouse(value) && value.IsDown() && CanToggle())
 		{
-			IsOpen = !IsOpen;
+			Toggle();
 		}
 	}
 
 	private static bool CanToggle()
 	{
-		if (!ConfigActions.ManagerOpen && !BuildCamera.IsActive && Player.m_localPlayer != null && !Player.m_localPlayer.IsDead() && AllInOnePlugin.TeleportPlayerEnabled.Value && (Chat.instance == null || !Chat.instance.HasFocus()) && !Console.IsVisible())
+		if ((IsOpen || !GameplayWindows.AnyOpen) && !ConfigActions.ManagerOpen && !BuildCamera.IsActive && Player.m_localPlayer != null && !Player.m_localPlayer.IsDead() && AllInOnePlugin.TeleportPlayerEnabled.Value && (Chat.instance == null || !Chat.instance.HasFocus()) && !Console.IsVisible())
 		{
 			return !TextInput.IsVisible();
 		}
@@ -55,57 +55,53 @@ internal static class PlayerListWindow
 		if (_pendingToggle && Event.current.type == EventType.Layout)
 		{
 			_pendingToggle = false;
-			IsOpen = !IsOpen;
+			if (CanToggle()) Toggle();
 		}
-		if (IsOpen)
-		{
-			GameplayWindows.EnsureStyles();
-			_rect = GUILayout.Window(22101, _rect, DrawContents, Loc.T("teleport_player_2"), GameplayWindows.WindowStyle);
-			if (_rect.Contains(Event.current.mousePosition))
-			{
-				Input.ResetInputAxes();
-			}
-		}
+		if (!IsOpen || ConfigActions.ManagerOpen) return;
+		_rect = GameplayWindows.Window(WindowId, _rect, DrawContents, Loc.T("teleport_player_2"));
+	}
+
+	internal static void Reset()
+	{
+		IsOpen = _pendingToggle = false;
+		_scroll = Vector2.zero;
+	}
+
+	private static void Toggle()
+	{
+		IsOpen = !IsOpen;
+		if (!IsOpen) return;
+		_scroll = Vector2.zero;
+		_rect = new Rect((UiScale.Width - 520) / 2, (UiScale.Height - 414) / 2, 520, 414);
 	}
 
 	private static void DrawContents(int id)
 	{
-		_scroll = GUILayout.BeginScrollView(_scroll);
-		List<ZNet.PlayerInfo> others = GetOthers();
+		const float row = 46;
+		var others = GetOthers();
+		float remaining = Cooldowns.Remaining(SaveKeys.PlayerCooldown, AllInOnePlugin.TeleportPlayerCooldown.Value);
+		GUI.Label(new Rect(24, 60, 472, 240), GUIContent.none, GameSkin.Inset);
 		if (others.Count == 0)
+			GUI.Label(new Rect(32, 60, 456, 240), Loc.T("no_other_players_online"), GameSkin.Center);
+		_scroll = GUI.BeginScrollView(new Rect(30, 65, 460, 230), _scroll, new Rect(0, 0, 442, others.Count * row));
+		var (first, last) = WindowLayout.Visible(_scroll.y, 230, row, others.Count);
+		for (int i = first; i < last; i++)
 		{
-			GUILayout.Label(Loc.T("no_other_players_online"), GameplayWindows.LabelStyle);
-		}
-		float num = Cooldowns.Remaining(SaveKeys.PlayerCooldown, AllInOnePlugin.TeleportPlayerCooldown.Value);
-		bool flag = num > 0f;
-		for (int i = 0; i < others.Count; i++)
-		{
-			ZNet.PlayerInfo info = others[i];
-			GUILayout.BeginHorizontal();
-			GUILayout.Label("  " + info.m_name, GameplayWindows.LabelStyle, GUILayout.Width(200f));
+			var info = others[i];
+			float y = i * row;
+			GUI.Label(new Rect(12, y, 288, row), info.m_name, GameplayWindows.LabelStyle);
+			var action = new Rect(308, y + 5, 128, row - 10);
 			if (!info.m_publicPosition)
-			{
-				GUILayout.Label(Loc.T("position_hidden"), GameplayWindows.DescStyle);
-			}
-			else if (flag)
-			{
-				GUILayout.Label(StationTimers.Format(num), GameplayWindows.DescStyle);
-			}
-			else if (GUILayout.Button(Loc.T("go"), GameplayWindows.ButtonStyle, GUILayout.Width(90f)))
-			{
+				GUI.Label(action, Loc.T("position_hidden"), GameSkin.Center);
+			else if (remaining > 0)
+				GUI.Label(action, StationTimers.Format(remaining), GameSkin.Center);
+			else if (GUI.Button(action, Loc.T("go")))
 				TeleportTo(info);
-			}
-			GUILayout.EndHorizontal();
 		}
-		GUILayout.Space(8f);
-		GUILayout.Label(Loc.T("players_who_turned_off_map_position"), GameplayWindows.DescStyle);
-		GUILayout.Space(6f);
-		if (GUILayout.Button(Loc.T("close_2"), GameplayWindows.ButtonStyle, GUILayout.Height(24f)))
-		{
-			IsOpen = false;
-		}
-		GUILayout.EndScrollView();
-		GUI.DragWindow(new Rect(0f, 0f, 10000f, 22f));
+		GUI.EndScrollView();
+		if (others.Count != 0)
+			GUI.Label(new Rect(28, 303, 464, 40), Loc.T("players_who_turned_off_map_position"), GameplayWindows.DescStyle);
+		if (GUI.Button(new Rect(186, 350, 148, 40), Loc.T("close_2"))) Reset();
 	}
 
 	private static List<ZNet.PlayerInfo> GetOthers()
@@ -144,7 +140,7 @@ internal static class PlayerListWindow
 				return;
 			}
 			Cooldowns.MarkUsed(SaveKeys.PlayerCooldown);
-			IsOpen = false;
+			Reset();
 			localPlayer.Message(MessageHud.MessageType.Center, Loc.T("teleporting_to", info.m_name));
 		}
 	}

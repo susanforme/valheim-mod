@@ -244,11 +244,7 @@ namespace AllInOne.Stations
 		internal static int Reserve => AllInOne.ResourceRules.LeaveOne(DeviceRules._leaveOne.Value) ? 1 : 0;
 
 		internal static bool TakeFuel(AllInOne.ProductionContainers sources, ItemDrop fuel)
-		{
-			foreach (var box in sources.Boxes)
-				if (sources.TryTake(box, fuel.m_itemData.m_shared.m_name, Reserve, out _)) return true;
-			return false;
-		}
+			=> sources.TryTakeFuel(fuel, Reserve);
 
 		public static Stopwatch GetGameObjectStopwatch(GameObject gameObject) =>
 			Stopwatches.GetValue(gameObject, _ => new Stopwatch());

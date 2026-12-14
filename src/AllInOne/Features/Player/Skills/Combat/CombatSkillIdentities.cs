@@ -146,7 +146,9 @@ internal static class CombatSkillIdentities
 
 	private static readonly FieldInfo HitBackstabBonusField = AccessTools.Field(typeof(HitData), "m_backstabBonus");
 
-	private static readonly FieldInfo HitSecondaryField = AccessTools.Field(typeof(HitData), "m_secondary");
+	// Optional on older game builds. Current HitData has no secondary flag.
+	private static readonly FieldInfo HitSecondaryField = typeof(HitData).GetField("m_secondary",
+		BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
 
 	private static readonly FieldInfo HitPushForceField = AccessTools.Field(typeof(HitData), "m_pushForce");
 

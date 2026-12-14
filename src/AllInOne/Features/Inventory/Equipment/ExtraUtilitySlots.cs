@@ -119,11 +119,12 @@ public static class ExtraUtilitySlots
 					Previous = current
 				};
 				current = __state;
-				if (Slots.IsValidPlayer(__instance) && item?.m_shared != null && Slots.IsUtilitySlotItem(item) && !Slots.IsCustomSlotItem(item) && __instance.m_utilityItem != null && !IsItemEquipped(item))
+				if (Slots.IsValidPlayer(__instance) && Slots.IsUtilitySlotItem(item) && !Slots.IsCustomSlotItem(item) && !IsItemEquipped(item))
 				{
 					__state.Humanoid = __instance;
 					__state.Item = item;
-					__state.Slot = GetSlotForItem(item);
+					__state.Slot = replacement.Item == item ? replacement.Slot :
+						__instance.m_utilityItem == null ? -1 : GetSlotForItem(item);
 				}
 			}
 
@@ -394,6 +395,25 @@ public static class ExtraUtilitySlots
 	private static readonly HashSet<StatusEffect> tempEffects = new HashSet<StatusEffect>();
 
 	private static readonly List<HashSet<string>> uniqueEquipped = new List<HashSet<string>>();
+
+	// Visual utility slots can be reordered. Target the worn instance, not the UI index.
+	private static (ItemDrop.ItemData Item, int Slot) replacement;
+
+	internal static bool EquipReplacing(Player player, ItemDrop.ItemData item, ItemDrop.ItemData resident)
+	{
+		if (!Slots.IsUtilitySlotItem(item) || Slots.IsCustomSlotItem(item)) return player.EquipItem(item);
+
+		bool Conflicts(ItemDrop.ItemData other) => other != null && other != resident &&
+			uniqueEquipped.Any(group => group.Contains(item.m_shared.m_name) && group.Contains(other.m_shared.m_name));
+		if (Conflicts(player.m_utilityItem) || GetEquippedItems(player).Any(Conflicts)) return false;
+		if (resident == null || !player.IsItemEquiped(resident))
+			return (player.m_utilityItem == null || GetEmptySlot() >= 0) && player.EquipItem(item);
+
+		var previous = replacement;
+		replacement = (item, GetUtilityItemIndex(player, resident));
+		try { return player.EquipItem(item); }
+		finally { replacement = previous; }
+	}
 
 	public static int ActiveSlots => Mathf.Clamp(SlotSettings.extraUtilitySlotsAmount.Value, 0, 4);
 

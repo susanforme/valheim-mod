@@ -1,217 +1,219 @@
+using System;
+using AllInOne.MultiUser;
+using AllInOne.MultiUser.Client;
+using AllInOne.Storage;
+using HarmonyLib;
 using UnityEngine;
+using Item = ItemDrop.ItemData;
 
 namespace AllInOne.Logistics;
 
 internal static partial class NearbyStorageWindow
 {
-	private const string NameField = "AllInOne.NearbyName";
-	private static Container editing;
-	private static string originalName = "", editedName = "";
-	private static bool focusName;
-	private static Row pressed;
-	private static Vector2 pointer, down;
-	private static int pointerControl, dragAmount;
-	private static bool dragging, half, direct, releasePointer;
-	private static Entry dropTarget;
-	private static Vector2i dropSlot;
+	internal static bool IsStorageGrid(InventoryGrid candidate) => IsOpen && candidate == grid;
 
-	private static void DrawBoxSettings(float width, float y, Container box)
+	internal static SelectedStack StackAt(int index)
 	{
-		if (!box || box != editing) editing = null;
-		var left = new Rect(14, y, width - 230, 23);
-		var middle = new Rect(width - 212, y, 111, 23);
-		var right = new Rect(width - 97, y, 111, 23);
-		if (!editing)
+		var cell = cells[index];
+		return cell.Origin == null ? default : new SelectedStack(cell.Origin.Box, cell.Slot, cell.Item, cell.Count);
+	}
+
+	internal static bool DestinationAt(ref Vector2i slot, out Container box)
+	{
+		box = null;
+		if (!Ready || !ChestOrder.Valid(view, slot)) return false;
+		var cell = cells[slot.y * Columns + slot.x];
+		if (cell.Origin != null && !cell.Current() || cell.Origin == null && byBox) return false;
+		box = (cell.Origin ?? target).Box;
+		slot = cell.Origin == null ? ChestOrder.Any : cell.Slot;
+		return box;
+	}
+
+	internal static bool OverDestination(GameObject hit, out Container box)
+	{
+		box = null;
+		if (!Ready || hit != panel.gameObject || !destination.rectTransform.rect.Contains(
+			destination.rectTransform.InverseTransformPoint(ZInput.pointerPosition))) return false;
+		box = target.Box;
+		return box;
+	}
+
+	private static Cell picked;
+	private static bool Active => IsOpen && gui && gui == InventoryGui.instance && !gui.m_currentContainer &&
+		LogisticsModule.Enabled && owner && owner == Player.m_localPlayer && !owner.IsDead() && !owner.IsTeleporting();
+	private static bool Ready => Active && !LogisticsAuthority.AwaitingResult && !ChestTransfers.Busy && !StorageTransfers.WaitingForOwner &&
+		!gui.m_splitDialog.IsActive && !TextInput.IsVisible();
+
+	internal static void Notify(string text)
+	{
+		if (IsOpen)
 		{
-			GUI.Label(left, Loc.T("logistics.window.destination",
-				target?.Label ?? Loc.T("logistics.window.noDestination")), labelStyle);
-			bool skipped = box && StoragePreferences.IsSkipped(box);
-			if (Button(middle, skipped ? Loc.T("logistics.window.unskip") : Loc.T("logistics.window.skip"),
-				box && ReadyForAction, Loc.T("logistics.window.skipHint"), skipped))
+			status.text = text;
+			noticeUntil = Time.unscaledTime + 3;
+			nextScan = 0;
+		}
+		else if (Player.m_localPlayer) Player.m_localPlayer.Message(MessageHud.MessageType.Center, text);
+	}
+
+	private static void Submit(bool accepted)
+	{
+		if (!accepted) Notify(Loc.T("logistics.window.rejected"));
+		else if (LogisticsAuthority.AwaitingResult) Notify(Loc.T("logistics.window.pending"));
+		else nextScan = 0;
+	}
+
+	private static void Switch(bool split)
+	{
+		GridSelection.Clear();
+		byBox = split;
+		page = 0;
+		dirty = true;
+	}
+
+	private static void Cycle(int delta)
+	{
+		target = Nearby[(Nearby.IndexOf(target) + delta + Nearby.Count) % Nearby.Count];
+		if (byBox) { GridSelection.Clear(); page = 0; }
+		dirty = true;
+	}
+
+	private static void ChangePage(int delta)
+	{
+		GridSelection.Clear();
+		page = Mathf.Clamp(page + delta, 0, pages - 1);
+		dirty = true;
+	}
+
+	private static void FilterBy(string text)
+	{
+		search = text.Trim();
+		Switch(false);
+		Filter();
+	}
+
+	private sealed class Prompt(string original, Action<string> apply) : TextReceiver
+	{
+		public string GetText() => original;
+		public void SetText(string text)
+		{
+			if (Active) apply(text.Trim());
+		}
+	}
+
+	private static void Search()
+	{
+		if (TextInput.instance) TextInput.instance.RequestText(new Prompt(search, FilterBy), Loc.T("logistics.window.search"), 80);
+	}
+
+	private static void Rename()
+	{
+		var box = target.Box;
+		if (!LogisticsModule.CanRename(box)) { Notify(Loc.T("logistics.window.renameHint")); return; }
+		var original = LogisticsModule.Label(box.m_nview.GetZDO());
+		TextInput.instance.RequestText(new Prompt(original, text => Submit(LogisticsModule.RequestRename(box, original, text))),
+			Loc.T("logistics.window.rename"), 32);
+	}
+
+	// Don't let the inventory's Use binding close it while entering a name.
+	[HarmonyPrefix, HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.Update))]
+	private static bool Typing() => !IsOpen || !TextInput.instance ||
+		!(TextInput.instance.m_queuedSign is Prompt && TextInput.instance.m_panel.activeSelf);
+
+	private static void SortBag()
+	{
+		if (!Ready) return;
+		int moved = SortModule.SortInternal(owner.GetInventory(), UserConfig.GetPlayerConfig(owner.GetPlayerID()), protectBar: true);
+		Notify(moved < 0 ? Loc.T("logistics.window.rejected") : moved == 0 ?
+			Loc.T("logistics.window.sorted") : Loc.T("logistics.changed", moved));
+	}
+
+	private static void Gather()
+	{
+		if (!Ready || gui.m_dragInventory != dragSource || !picked.Current()) return;
+		Submit(LogisticsModule.RequestGather(target.Box, picked.Origin.Box, picked.Slot));
+		CancelDrag();
+	}
+
+	private static void FindSimilar(InventoryGrid _, Item item, Vector2i pos)
+	{
+		if (!Active || item == null || gui.m_dragItem != null) return;
+		FilterBy(item.m_dropPrefab ? item.m_dropPrefab.name : Loc.GameText(item.m_shared.m_name));
+	}
+
+	private static void CancelDrag()
+	{
+		gui.SetupDragItem(null, null, 0);
+		gui.IsSplitDropping = false;
+		picked = default;
+	}
+
+	private static void Click(InventoryGrid _, Item item, Vector2i pos, InventoryGrid.Modifier mod)
+	{
+		if (!Ready || !ChestOrder.Valid(view, pos)) return;
+		var cell = cells[pos.y * Columns + pos.x];
+		if (cell.Origin != null && !cell.Current()) { Notify(Loc.T("logistics.window.changed")); return; }
+		if (gui.m_dragItem != null)
+		{
+			bool fromBox = gui.m_dragInventory == dragSource;
+			if (!fromBox && gui.m_dragInventory != owner.GetInventory()) return;
+			if (fromBox && !picked.Current()) { CancelDrag(); Notify(Loc.T("logistics.window.changed")); return; }
+			var source = fromBox ? picked.Origin.Box : null;
+			var from = fromBox ? picked.Slot : gui.m_dragItem.m_gridPos;
+			if (!fromBox && !ReferenceEquals(ChestOrder.At(owner.GetInventory(), from), gui.m_dragItem)) return;
+			if (cell.Origin == null)
 			{
-				StoragePreferences.Toggle(box);
-				nextScan = 0;
+				if (byBox) return;
+				Submit(fromBox ? LogisticsModule.RequestMove(source, from, target.Box, gui.m_dragAmount) :
+					LogisticsModule.RequestStore(target.Box, from, gui.m_dragAmount));
 			}
-			if (Button(right, Loc.T("logistics.window.rename"), box && ReadyForAction && LogisticsModule.CanRename(box),
-				Loc.T("logistics.window.renameHint")))
-			{
-				editing = box;
-				originalName = editedName = LogisticsModule.Label(box.m_nview.GetZDO());
-				focusName = true;
-			}
+			else if (source != cell.Origin.Box || from != cell.Slot)
+				Submit(LogisticsModule.RequestDrop(source, from, cell.Origin.Box, cell.Slot, gui.m_dragAmount));
+			CancelDrag();
 			return;
 		}
-
-		var ev = Event.current;
-		bool enter = ev.type == EventType.KeyDown && (ev.keyCode == KeyCode.Return || ev.keyCode == KeyCode.KeypadEnter)
-			&& GUI.GetNameOfFocusedControl() == NameField;
-		if (enter) ev.Use();
-		GUI.SetNextControlName(NameField);
-		editedName = GUI.TextField(left, editedName, 32, textStyle);
-		if (focusName && ev.type == EventType.Repaint)
+		if (item == null || cell.Item == null || !ChestOrder.Equal(item, cell.Item)) return;
+		if (mod == InventoryGrid.Modifier.Move)
 		{
-			GUI.FocusControl(NameField);
-			focusName = false;
-		}
-		bool allowed = ReadyForAction && LogisticsModule.CanRename(box);
-		bool save = Button(middle, Loc.T("logistics.window.saveName"), allowed, Loc.T("logistics.window.renameHint"));
-		if (Button(right, Loc.T("cancel"))) editing = null;
-		else if (allowed && (save || enter))
-		{
-			bool accepted = LogisticsModule.RequestRename(box, originalName, editedName.Trim());
-			if (accepted) editing = null;
-			Submit(accepted);
-		}
-	}
-
-	private static void BeginGestureFrame()
-	{
-		var ev = Event.current;
-		pointer = ev.mousePosition;
-		dropTarget = null;
-		pointerControl = GUIUtility.GetControlID(WindowId, FocusType.Passive);
-		if (pressed == null)
-		{
-			if (GUIUtility.hotControl == pointerControl) GUIUtility.hotControl = 0;
+			Submit(LogisticsModule.RequestTake(cell.Origin.Box, cell.Slot, cell.Count));
 			return;
 		}
-		if (GUIUtility.hotControl != pointerControl ||
-			ev.type == EventType.Layout && !Input.GetMouseButton(0) && !Input.GetMouseButtonUp(0))
+		picked = cell;
+		if (mod == InventoryGrid.Modifier.Split && cell.Count > 1) gui.ShowSplitDialog(item, dragSource);
+		else gui.SetupDragItem(item, dragSource, cell.Count);
+	}
+
+	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.OnSelectedItem))]
+	private static bool Select(InventoryGui __instance, InventoryGrid grid, Item item, Vector2i pos, InventoryGrid.Modifier mod)
+	{
+		if (!IsOpen || __instance != gui) return true;
+		if (grid == NearbyStorageWindow.grid) { Click(grid, item, pos, mod); return false; }
+		if (gui.m_dragInventory == dragSource)
 		{
-			EndGesture();
-			return;
-		}
-		if (ev.type != EventType.MouseDrag || ev.button != 0) return;
-		if ((pointer - down).sqrMagnitude >= 16f) dragging = true;
-		ev.Use();
-	}
-
-	private static void Press(Row row)
-	{
-		var ev = Event.current;
-		pressed = row;
-		down = pointer;
-		half = ev.shift;
-		direct = ev.control || ev.command;
-		dragAmount = half ? (row.Count + 1) / 2 : row.Count;
-		if (!half && selected == row && !string.IsNullOrWhiteSpace(quantity))
-			int.TryParse(quantity, out dragAmount);
-		GUIUtility.hotControl = pointerControl;
-		GUI.FocusControl(null);
-		ev.Use();
-	}
-
-	private static void EndGesture()
-	{
-		releasePointer |= pressed != null;
-		pressed = null;
-		dropTarget = null;
-		dragging = false;
-	}
-
-	private static void ScrollDuringDrag(Rect view, Rect content, ref Vector2 scroll)
-	{
-		if (!dragging || Event.current.type != EventType.Repaint || !view.Contains(pointer)) return;
-		float speed = 360f * Mathf.Min(.05f, Time.unscaledDeltaTime);
-		if (content.height > view.height)
-		{
-			if (pointer.y < view.yMin + 18) scroll.y -= speed;
-			if (pointer.y > view.yMax - 18) scroll.y += speed;
-			scroll.y = Mathf.Clamp(scroll.y, 0, content.height - view.height + 18);
-		}
-		if (content.width > view.width)
-		{
-			if (pointer.x < view.xMin + 18) scroll.x -= speed;
-			if (pointer.x > view.xMax - 18) scroll.x += speed;
-			scroll.x = Mathf.Clamp(scroll.x, 0, content.width - view.width + 18);
-		}
-	}
-
-	private static bool CanDrop(Entry entry, Vector2i slot)
-	{
-		if (!ReadyForAction || pressed.Item.m_shared.m_questItem || pressed.Item.m_equipped ||
-			pressed.Origin == backpack && Protected(pressed) || dragAmount <= 0 || dragAmount > pressed.Count)
+			if (Ready && grid == gui.m_playerGrid && picked.Current())
+				Submit(LogisticsModule.RequestDrop(picked.Origin.Box, picked.Slot, null, pos, gui.m_dragAmount));
+			else Notify(Loc.T("logistics.window.changed"));
+			CancelDrag();
 			return false;
-		if (entry.Slots.TryGetValue(slot, out var here))
-		{
-			if (here == pressed || here.Item.m_shared.m_questItem || here.Item.m_equipped) return false;
-			if (LogisticsInventory.StackCompatible(pressed.Item, here.Item) ?
-				here.Count >= here.Item.m_shared.m_maxStackSize : dragAmount != pressed.Count) return false;
 		}
-		if (entry == backpack && LogisticsModule.ProtectedSlot(owner, owner.GetInventory(), slot, here?.Item))
+		if (grid != gui.m_playerGrid || gui.m_dragItem != null) return true;
+		if (SlotLock.Enabled && Input.GetKey(KeyCode.LeftAlt) && Ready)
+		{
+			SlotLock.Toggle(pos);
+			Notify(SlotLock.IsLocked(pos) ? Loc.T("slot_locked") : Loc.T("slot_unlocked"));
 			return false;
-		var source = pressed.Origin.Box;
-		return (pressed.Origin == backpack || LogisticsModule.Access(source, owner)) &&
-			(entry == backpack || LogisticsModule.Access(entry.Box, owner)) &&
-			(pressed.Origin == backpack || entry == backpack || pressed.Origin == entry || Idle(source) && Idle(entry.Box));
-	}
-
-	private static void MarkDrop(Rect rect, Entry entry, Vector2i slot)
-	{
-		dropTarget = entry;
-		dropSlot = slot;
-		if (!dragging || Event.current.type != EventType.Repaint) return;
-		bool allowed = CanDrop(entry, slot);
-		hover = allowed ? Loc.T("logistics.window.dropHere", entry.Label, slot.y + 1, slot.x + 1) :
-			Loc.T("logistics.window.dropBlocked");
-		var color = GUI.color;
-		GUI.color = allowed ? new Color(.3f, .92f, .52f, .4f) : new Color(.91f, .25f, .14f, .4f);
-		GUI.DrawTexture(rect, Texture2D.whiteTexture);
-		GUI.color = color;
-	}
-
-	private static void HandleRelease()
-	{
-		var ev = Event.current;
-		if (pressed == null || ev.rawType != EventType.MouseUp || ev.button != 0) return;
-		GUIUtility.hotControl = 0;
-		ev.Use();
-		try
-		{
-			if (dropTarget == null || !Current(pressed)) return;
-			if (dropTarget == pressed.Origin && dropSlot == pressed.Slot)
-			{
-				if (dragging) return;
-				Select(pressed);
-				if (half) quantity = dragAmount.ToString();
-				if (direct && ReadyForAction && !pressed.Item.m_shared.m_questItem)
-				{
-					bool bag = pressed.Origin == backpack;
-					if (bag && target == null) Notify(Loc.T("logistics.window.noDestination"));
-					else Move(take: !bag);
-				}
-				return;
-			}
-
-			if (!dragging) return;
-			if (dragAmount <= 0 || dragAmount > pressed.Count)
-			{
-				Notify(Loc.T("logistics.window.invalidQuantity", pressed.Count));
-				return;
-			}
-			if (!CanDrop(dropTarget, dropSlot))
-			{
-				Notify(Loc.T("logistics.window.dropBlocked"));
-				return;
-			}
-			// The destination can become occupied while the pointer is moving.
-			// Never swap with an unseen item or silently retarget the transfer.
-			if (dropTarget.Slots.TryGetValue(dropSlot, out var expected))
-			{
-				if (!Current(expected)) return;
-			}
-			else
-			{
-				var inventory = dropTarget == backpack ? owner.GetInventory() : dropTarget.Box.GetInventory();
-				if (inventory.GetItemAt(dropSlot.x, dropSlot.y) != null)
-				{
-					nextScan = 0;
-					Notify(Loc.T("logistics.window.changed"));
-					return;
-				}
-			}
-			Submit(LogisticsModule.RequestDrop(pressed.Origin.Box, pressed.Slot, dropTarget.Box, dropSlot, dragAmount));
 		}
-		finally { EndGesture(); }
+		if (mod != InventoryGrid.Modifier.Move) return true;
+		// With m_currentContainer == null vanilla Ctrl-click drops items on the ground.
+		if (Ready && item != null && ReferenceEquals(ChestOrder.At(owner.GetInventory(), pos), item))
+			Submit(LogisticsModule.RequestStore(target.Box, pos, item.m_stack));
+		return false;
+	}
+
+	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.OnDropOutside))]
+	private static bool DropOutside(InventoryGui __instance)
+	{
+		if (!IsOpen || __instance != gui || gui.m_dragInventory != dragSource) return true;
+		CancelDrag();
+		return false;
 	}
 }

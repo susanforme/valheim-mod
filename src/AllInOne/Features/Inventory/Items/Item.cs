@@ -1874,7 +1874,6 @@ internal class Item
 			Vector3 vector = componentsInChildren2.Aggregate(Vector3.positiveInfinity, (Vector3 cur, Renderer renderer) => (!(renderer is ParticleSystemRenderer)) ? Vector3.Min(cur, renderer.bounds.min) : cur);
 			Vector3 vector2 = componentsInChildren2.Aggregate(Vector3.negativeInfinity, (Vector3 cur, Renderer renderer) => (!(renderer is ParticleSystemRenderer)) ? Vector3.Max(cur, renderer.bounds.max) : cur);
 			Vector3 vector3 = vector2 - vector;
-			component.targetTexture = RenderTexture.GetTemporary((int)rect.width, (int)rect.height);
 			float num = Mathf.Max(vector3.x, vector3.z);
 			float num2 = Mathf.Min(vector3.x, vector3.z);
 			float num3 = (num + num2) / Mathf.Sqrt(2f) / Mathf.Tan(component.fieldOfView * ((float)Math.PI / 180f));
@@ -1883,18 +1882,27 @@ internal class Item
 			vector4.y = vector2.y;
 			transform2.position = vector4 + new Vector3(0f, num3, 0f);
 			component2.transform.position = transform2.position + new Vector3(-2f, 0f, 0.2f) / 3f * (0f - num3);
-			component.Render();
-			RenderTexture active = RenderTexture.active;
-			RenderTexture.active = component.targetTexture;
-			Texture2D texture2D = new Texture2D((int)rect.width, (int)rect.height, TextureFormat.RGBA32, mipChain: false);
-			texture2D.ReadPixels(rect, 0, 0);
-			texture2D.Apply();
-			RenderTexture.active = active;
-			item.m_itemData.m_shared.m_icons = new Sprite[1] { Sprite.Create(texture2D, rect, new Vector2(0.5f, 0.5f)) };
-			UnityEngine.Object.DestroyImmediate(gameObject);
-			component.targetTexture.Release();
-			UnityEngine.Object.Destroy(component);
-			UnityEngine.Object.Destroy(component2);
+			var previous = RenderTexture.active;
+			var temporary = RenderTexture.GetTemporary((int)rect.width, (int)rect.height);
+			try
+			{
+				component.targetTexture = temporary;
+				component.Render();
+				RenderTexture.active = temporary;
+				var texture = new Texture2D((int)rect.width, (int)rect.height, TextureFormat.RGBA32, mipChain: false);
+				texture.ReadPixels(rect, 0, 0);
+				texture.Apply();
+				item.m_itemData.m_shared.m_icons = new[] { Sprite.Create(texture, rect, new Vector2(0.5f, 0.5f)) };
+			}
+			finally
+			{
+				component.targetTexture = null;
+				RenderTexture.active = previous;
+				RenderTexture.ReleaseTemporary(temporary);
+				UnityEngine.Object.DestroyImmediate(gameObject);
+				UnityEngine.Object.Destroy(component.gameObject);
+				UnityEngine.Object.Destroy(component2.gameObject);
+			}
 		}
 	}
 
@@ -1931,6 +1939,7 @@ internal class Item
 	{
 		return delegate(ConfigEntryBase cfg)
 		{
+			using var skin = AllInOne.GameSkin.Use();
 			bool locked = cfg.Description.Tags.Select((object a) => (!(a.GetType().Name == "ConfigurationManagerAttributes")) ? ((bool?)null) : ((bool?)a.GetType().GetField("ReadOnly")?.GetValue(a))).FirstOrDefault((bool? v) => v.HasValue) == true;
 			List<Requirement> newReqs = new List<Requirement>();
 			bool wasUpdated = false;
@@ -1965,7 +1974,7 @@ internal class Item
 						}
 					}
 				}
-				if (flag != GUILayout.Toggle(flag, "Individual costs per upgrade level"))
+				if (flag != AllInOne.GameSkin.Toggle(flag, Loc.T("item.editor.individualCosts")))
 				{
 					flag = !flag;
 					wasUpdated = true;
@@ -2006,7 +2015,7 @@ internal class Item
 			{
 				for (int num6 = 2; num6 <= maxQuality; num6++)
 				{
-					GUILayout.Label($"Upgrade level {num6 - 1}:");
+					GUILayout.Label(Loc.T("item.editor.upgrade", num6 - 1));
 					DisplayQuality(num6);
 				}
 			}
@@ -2076,6 +2085,7 @@ internal class Item
 
 	private static void drawDropsConfigTable(ConfigEntryBase cfg)
 	{
+		using var skin = AllInOne.GameSkin.Use();
 		bool valueOrDefault = cfg.Description.Tags.Select((object a) => (!(a.GetType().Name == "ConfigurationManagerAttributes")) ? ((bool?)null) : ((bool?)a.GetType().GetField("ReadOnly")?.GetValue(a))).FirstOrDefault((bool? v) => v.HasValue) == true;
 		List<DropTarget> list = new List<DropTarget>();
 		bool flag = false;
@@ -2107,7 +2117,7 @@ internal class Item
 			});
 			GUILayout.EndHorizontal();
 			GUILayout.BeginHorizontal();
-			GUILayout.Label("Chance: ");
+			GUILayout.Label(Loc.T("item.editor.chance"));
 			float num3 = item.chance;
 			float num4 = GUILayout.HorizontalSlider(num3, 0f, 1f, new GUIStyle(GUI.skin.horizontalSlider)
 			{
@@ -2129,7 +2139,7 @@ internal class Item
 			GUILayout.Label((num3 * 100f).ToString(CultureInfo.InvariantCulture) + "%");
 			GUILayout.EndHorizontal();
 			GUILayout.BeginHorizontal();
-			GUILayout.Label("Amount: ");
+			GUILayout.Label(Loc.T("item.editor.amount"));
 			int num5 = item.min;
 			if (int.TryParse(GUILayout.TextField(num5.ToString(), new GUIStyle(GUI.skin.textField)
 			{
@@ -2152,7 +2162,7 @@ internal class Item
 			GUILayout.EndHorizontal();
 			GUILayout.BeginHorizontal();
 			bool flag3 = item.levelMultiplier;
-			if (GUILayout.Toggle(flag3, "Level scaling drop amount") != flag3)
+			if (AllInOne.GameSkin.Toggle(flag3, Loc.T("item.editor.scaleDrop")) != flag3)
 			{
 				flag3 = !flag3;
 				flag = true;
@@ -2214,7 +2224,7 @@ internal class Item
 			{
 				if (cfg.Definition.Key.StartsWith("Upgrading"))
 				{
-					ui.Toggle(individualQualities, "Individual costs per upgrade level", delegate(bool val)
+					ui.Toggle(individualQualities, Loc.T("item.editor.individualCosts"), delegate(bool val)
 					{
 						if (!locked)
 						{
@@ -2258,7 +2268,7 @@ internal class Item
 				{
 					for (int num2 = 2; num2 <= maxQuality; num2++)
 					{
-						ui.Label($"Upgrade level {num2 - 1}:");
+						ui.Label(Loc.T("item.editor.upgrade", num2 - 1));
 						RenderQualityRows(num2);
 						ui.Space(2f);
 					}
@@ -2319,7 +2329,7 @@ internal class Item
 				{
 					using (ui.Horizontal())
 					{
-						ui.Button("+ Add Requirement", delegate
+						ui.Button(Loc.T("item.editor.addMaterial"), delegate
 						{
 							reqs.Add(new Requirement
 							{
@@ -2403,7 +2413,7 @@ internal class Item
 						}
 						using (ui.Horizontal())
 						{
-							ui.Label("Chance:", 55f);
+							ui.Label(Loc.T("item.editor.chance"), 55f);
 							ui.Slider(drop.chance, 0f, 1f, delegate(float val)
 							{
 								if (!locked)
@@ -2415,7 +2425,7 @@ internal class Item
 						}
 						using (ui.Horizontal())
 						{
-							ui.Label("Amount:", 55f);
+							ui.Label(Loc.T("item.editor.amount"), 55f);
 							ui.TextField(drop.min.ToString(), delegate(string val)
 							{
 								if (!locked && int.TryParse(val, out var result))
@@ -2436,7 +2446,7 @@ internal class Item
 						}
 						using (ui.Horizontal())
 						{
-							ui.Toggle(drop.levelMultiplier, "Level scaling drop amount", delegate(bool val)
+							ui.Toggle(drop.levelMultiplier, Loc.T("item.editor.scaleDrop"), delegate(bool val)
 							{
 								if (!locked && val != drop.levelMultiplier)
 								{
@@ -2448,14 +2458,14 @@ internal class Item
 					}
 					if (i < drops.Count - 1)
 					{
-						ui.Separator(1f, new Color(0.12f, 0.22f, 0.32f, 0.35f));
+						ui.Separator(1f, new Color(.85f, .61f, .32f, .35f));
 					}
 				}
 				if (drops.Count == 0 && !locked)
 				{
 					using (ui.Horizontal())
 					{
-						ui.Button("+ Add Creature Drop", delegate
+						ui.Button(Loc.T("item.editor.addDrop"), delegate
 						{
 							drops.Add(new DropTarget
 							{

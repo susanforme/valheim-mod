@@ -8,7 +8,7 @@ namespace AllInOne.TerrainTools;
 
 internal static class TerrainModule
 {
-	internal static ConfigEntry<bool> Enabled, Radius, Sharpness, Shovel, Hover;
+	internal static ConfigEntry<bool> Enabled, Radius, Sharpness, Shovel, Hover, HoeStaminaUsage;
 	internal static ConfigEntry<float> MaxRadius, CheckRadius;
 	private static ConfigEntry<float> radiusStep, sharpnessStep;
 	private static ConfigEntry<KeyCode> radiusKey, sharpnessKey;
@@ -26,6 +26,8 @@ internal static class TerrainModule
 		string main = "Terrain - Global", group = Loc.T("TerrainModule.Terrain_tool");
 		Enabled = Settings.Module(main, "Enabled", true, group, Loc.T("TerrainModule.Enabled"),
 			Loc.T("config.TerrainModule.Enabled.help"));
+		HoeStaminaUsage = Settings.Module(main, "HoeStaminaUsage", false, group, Loc.T("terrain.hoeStamina.name"),
+			Loc.T("terrain.hoeStamina.help"));
 		Shovel = Settings.Module("Terrain - Shovel", "Shovel", true, group, Loc.T("TerrainModule.Shovel"),
 			Loc.T("config.TerrainModule.Shovel.help"));
 		CheckRadius = Settings.Module(main, "placementCheckRadius", .9f, group, Loc.T("TerrainModule.placement_Check_Radius"),
@@ -162,8 +164,10 @@ internal static class TerrainModule
 			!Player.m_localPlayer || !TerrainAuthority.Ghost(Player.m_localPlayer)) return;
 		var p = TerrainAuthority.Ghost(Player.m_localPlayer).transform.position;
 		if (!Heightmap.GetHeight(p, out float y)) return;
-		GUI.Box(new Rect(Screen.width / 2f - 110, Screen.height / 2f + 48, 220, 28),
-			Loc.T("TerrainModule.Ground_height_m", y) + (tool.Precise ? Loc.T("TerrainModule.m", height) : ""));
+		var area = new Rect(UiScale.Width / 2 - 146, UiScale.Height / 2 + 48, 292, 46);
+		GameplayWindows.Panel(area, .92f);
+		GUI.Label(area,
+			Loc.T("TerrainModule.Ground_height_m", y) + (tool.Precise ? Loc.T("TerrainModule.m", height) : ""), GameSkin.Center);
 	}
 }
 

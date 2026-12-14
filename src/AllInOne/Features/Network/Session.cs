@@ -90,6 +90,7 @@ internal static class Session
 		Display.DisplayModule.ResetSession();
 		WorldAccess.Clear();
 		SteamLimits.Reset();
+		DevcommandsCompat.Reset();
 		PublicPositions.Reset();
 		WorldUpdates.Reset();
 		Production.ResetSession();

@@ -183,7 +183,7 @@ internal static class ChestHoverText
 			}
 			void AddItemLine(string itemName, int amount)
 			{
-				result.AppendFormat("\n" + DisplayModule.chestContentEntryFormat.Value, string.Format(itemFormat, itemName), string.Format(amountFormat, amount));
+				ChestPreviewText.Append(result, DisplayModule.chestContentEntryFormat.Value, itemFormat, amountFormat, itemName, amount);
 			}
 		}
 
@@ -193,9 +193,15 @@ internal static class ChestHoverText
 			{
 				return;
 			}
+			if (previewRevision != Loc.Revision)
+			{
+				ResetHoverCache();
+				previewRevision = Loc.Revision;
+			}
 			string key = __instance.m_nview.GetZDO().ToString();
 			string text = __instance.m_nview.GetZDO().GetString(ZDOVars.s_text);
-			if (hoverTextCache.TryGetValue(key, out var cached) && cached.Name == text && __instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID()))
+			bool canView = __instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID());
+			if (canView && hoverTextCache.TryGetValue(key, out var cached) && cached.Name == text)
 			{
 				__result = cached.Hover;
 				return;
@@ -223,7 +229,7 @@ internal static class ChestHoverText
 				result.Append(___m_name);
 				result.Append(")");
 			}
-			if (__instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID()))
+			if (canView)
 			{
 				result.Append(" ");
 				if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.Percentage)
@@ -258,13 +264,15 @@ internal static class ChestHoverText
 						result.Append("\n[<color=#ffff00ff><b>$KEY_JoyAltKeys + $KEY_Use</b></color>] $hud_rename");
 					}
 				}
-				if (DisplayModule.chestContentEnabled.Value)
-				{
-					AddChestContent(__instance);
-				}
 			}
 			__result = Localization.instance.Localize(result.ToString());
-			if (__instance.CheckAccess(Game.instance.GetPlayerProfile().GetPlayerID())) hoverTextCache[key] = (text, __result);
+			if (canView && DisplayModule.chestContentEnabled.Value)
+			{
+				result.Clear();
+				AddChestContent(__instance);
+				__result += result.ToString();
+			}
+			if (canView) hoverTextCache[key] = (text, __result);
 		}
 	}
 
@@ -348,6 +356,7 @@ internal static class ChestHoverText
 	private static string initialName;
 
 	private static readonly Dictionary<string, (string Name, string Hover)> hoverTextCache = new();
+	private static int previewRevision;
 
 	private static bool IsPlanBuildTotem(Container container)
 	{

@@ -48,13 +48,20 @@ public class DisplayItem : MonoBehaviour, IPointerClickHandler, IEventSystemHand
 		this.baseUI = baseUI;
 	}
 
-	public void SetItem(Item target, int quality)
+	private void OnDestroy() => Unsubscribe();
+
+	private void Unsubscribe()
 	{
 		if (item != null)
 		{
 			item.onFavoriteChanged.RemoveListener(this);
 			item.onKnownChanged.RemoveListener(this);
 		}
+	}
+
+	public void SetItem(Item target, int quality)
+	{
+		Unsubscribe();
 		item = target;
 		this.quality = quality;
 		image.gameObject.SetActive(item != null);

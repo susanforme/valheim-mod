@@ -134,7 +134,7 @@ internal static class PantryModule
 			if (!Pending.TryGetValue(id, out var meal)) continue;
 			try
 			{
-				if (Time.unscaledTime < meal.Deadline && (meal.Permit.Token != 0 || Prepare(id, meal))) continue;
+				if (Time.unscaledTime < meal.Deadline && (meal.Permit.Token != 0 || TryPrepareMeal(id, meal))) continue;
 			}
 			catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("PantryModule.Automatic_feeding_check_failed") + e.Message); }
 			Pending.Remove(id);
@@ -192,7 +192,8 @@ internal static class PantryModule
 
 	// The owner of the animal requests an idle chest using the animal as the origin.
 	// A grant on its own is insufficient (MultiUserChest can grant without switching owner).
-	private static bool Prepare(ZDOID id, Meal meal)
+	// HarmonyX treats a method named Prepare as a patch initialization hook.
+	private static bool TryPrepareMeal(ZDOID id, Meal meal)
 	{
 		if (!HungryOwner(id, meal.Animal, out var ai, out long player)) return false;
 		bool selected = !meal.Chest;

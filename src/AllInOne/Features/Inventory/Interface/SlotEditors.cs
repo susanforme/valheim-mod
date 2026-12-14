@@ -20,6 +20,7 @@ internal static class SlotEditors
 
 	private static void Draw(ConfigEntryBase entry)
 	{
+		using var skin = AllInOne.GameSkin.Use();
 		var config = (ConfigEntry<string>)entry;
 		bool ordered = config == SlotSettings.vanillaSlotsOrder;
 		string[] values = config.Value.Split(',');

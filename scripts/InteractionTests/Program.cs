@@ -1,5 +1,21 @@
 using AllInOne;
 
+foreach (var (width, height) in new[] { (768, 288), (768, 588), (520, 414), (584, 560), (460, 332), (510, 452) })
+foreach (var (screenW, screenH) in new[] { (1920, 1080), (1280, 720), (800, 600), (640, 360), (320, 180) })
+{
+    var (x, y, scale) = WindowLayout.Fit(screenW, screenH, -50, 2000, width, height);
+    if (scale <= 0 || scale > 1 || x < 0 || y < 0 || (x + width) * scale > screenW + .01 ||
+        (y + height) * scale > screenH + .01)
+        throw new Exception("Gameplay dialog outside the scaled viewport");
+}
+if (WindowLayout.Visible(0, 288, 36, 0) != (0, 0) ||
+    WindowLayout.Visible(0, 288, 36, 8193) != (0, 8) ||
+    WindowLayout.Visible(18, 288, 36, 8193) != (0, 9) ||
+    WindowLayout.Visible(8185 * 36, 288, 36, 8193) != (8185, 8193) ||
+    WindowLayout.Visible(320, 160, 32, 2) != (2, 2))
+    throw new Exception("List bounds after scrolling or removing entries");
+Console.WriteLine("Gameplay dialog scaling and visible list rows passed.");
+
 // Invoke the actual capture path, including the common live-container policy.
 // Even a rejected serialized record would disclose the original contents.
 var piece = new Piece();

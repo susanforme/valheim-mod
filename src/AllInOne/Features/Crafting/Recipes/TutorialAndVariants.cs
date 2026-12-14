@@ -251,8 +251,10 @@ public class TutorialOverlay : MonoBehaviour
 	{
 		tutorialTextPanel = new GameObject("TutorialTextPanel", typeof(RectTransform), typeof(Image));
 		tutorialTextPanel.transform.SetParent(canvasTransform, worldPositionStays: false);
-		tutorialTextPanel.GetComponent<Image>().color = new Color(0.1f, 0.08f, 0.06f, 0.95f);
-		tutorialTextPanel.transform.SetParent(canvasTransform, worldPositionStays: false);
+		var background = tutorialTextPanel.GetComponent<Image>();
+		background.sprite = Jotunn.Managers.GUIManager.Instance.GetSprite("woodpanel_settings");
+		background.type = Image.Type.Sliced;
+		background.color = background.sprite ? Color.white : new Color(.16f, .09f, .04f, .95f);
 		tutorialTextPanel.transform.SetAsLastSibling();
 		if (!tutorialTextPanel.GetComponent<GraphicRaycaster>())
 		{

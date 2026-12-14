@@ -44,11 +44,11 @@ internal static class StorageDomain
 	internal static void TickClient()
 	{
 		NearbyStorageWindow.Tick();
+		GridSelection.Tick();
 		if (Settings.Ready && ZNet.instance && !ZNet.instance.HaveStopped) ChestSizes.Poll();
 	}
 
 	internal static void LateTick() => LogisticsAuthority.LateTick();
-	internal static void Draw() => NearbyStorageWindow.Draw();
 
 	internal static void ResetSession()
 	{
@@ -57,11 +57,12 @@ internal static class StorageDomain
 		ContainerScanner.Reset();
 		ChestModule.ResetSession();
 		LogisticsAuthority.Reset();
-		if (!Settings.Dedicated) NearbyStorageWindow.Close();
+		if (!Settings.Dedicated) { GridSelection.Clear(); NearbyStorageWindow.Close(); }
 	}
 
 	internal static void Shutdown()
 	{
+		if (!Settings.Dedicated) { GridSelection.Clear(); NearbyStorageWindow.Close(); }
 		GroundStorage.Reset();
 		Signs.SignModule.Shutdown();
 	}

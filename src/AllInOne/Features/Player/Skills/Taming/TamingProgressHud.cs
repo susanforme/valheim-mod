@@ -117,10 +117,13 @@ public static class TamingProgressHud
 			failedHud = hud;
 			return false;
 		}
+		if (!hud.m_hoverName.font) return false;
 		GameObject obj = new GameObject("ImpactfulSkills_TamingProgress", typeof(RectTransform))
 		{
 			layer = hud.m_rootObject.layer
 		};
+		// Assign the game font before TMP.Awake looks for the absent default font.
+		obj.SetActive(false);
 		RectTransform obj2 = (RectTransform)obj.transform;
 		obj2.SetParent(hud.m_rootObject.transform, worldPositionStays: false);
 		obj2.anchorMin = new Vector2(0.5f, 0f);
@@ -136,6 +139,7 @@ public static class TamingProgressHud
 		progressText.overflowMode = TextOverflowModes.Overflow;
 		progressText.raycastTarget = false;
 		progressText.enabled = false;
+		obj.SetActive(true);
 		return true;
 	}
 }

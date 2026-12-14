@@ -62,6 +62,9 @@ internal static class EquipmentRow
 	internal static void Move(Inventory inventory, ItemDrop.ItemData item, bool equipped)
 	{
 		if (!CanMove(inventory, item)) return;
+		// Keep the original cell available for the previous resident when
+		// ExtraSlots swaps a manually equipped item into its dedicated slot.
+		if (equipped && global::ExtraSlots.Slots.IsEquipmentSlotItem(item)) return;
 		var layout = Layout(inventory);
 		int y = item.m_gridPos.y;
 		if (y >= layout.Rows || y == layout.QuickRow || layout.IsEquipment(y) == equipped) return;

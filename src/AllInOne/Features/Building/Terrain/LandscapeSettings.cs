@@ -375,7 +375,7 @@ internal static partial class LandscapeSettings
 			Loc.T("MainConfig.Dirty_Hoe_Commands"), Loc.T("MainConfig.Piece_Remove_Radius"), Loc.T("MainConfig.Radius_to_set_when_using_the_remove_2"), range: new AcceptableValueRange<float>(1f, 50f));
 		durabilityDrain = Bind("Misc Settings", "Enable Durability Drain", true,
 			Loc.T("MainConfig.Dirty_Hoe_Miscellaneous"), Loc.T("MainConfig.Enable_Durability_Drain"), Loc.T("MainConfig.Enable_durability_drain_for_the_hoe"));
-		staminaUsage = Bind("Misc Settings", "Enable Stamina Usage", true,
+		staminaUsage = Bind("Misc Settings", "Enable Stamina Usage", false,
 			Loc.T("MainConfig.Dirty_Hoe_Miscellaneous"), Loc.T("MainConfig.Enable_Stamina_Usage"), Loc.T("MainConfig.Enable_stamina_usage_for_the_hoe"));
 		resourceCosts = Bind("Misc Settings", "Enable Resource Costs", true,
 			Loc.T("MainConfig.Dirty_Hoe_Miscellaneous"), Loc.T("MainConfig.Enable_Resource_Costs"), Loc.T("MainConfig.Require_materials_for_raising_paving_placing_rocks"));

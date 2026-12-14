@@ -13,6 +13,7 @@ public static class SoftReferenceCompatibility
 
 	public static void Patch(AssemblyDefinition assembly)
 	{
+		ConsoleInput.DisableQuickEdit();
 		var module = assembly.MainModule;
 		var type = module.GetType("SoftReferenceableAssets.SoftReference`1");
 		if (type == null || type.GenericParameters.Count != 1 ||

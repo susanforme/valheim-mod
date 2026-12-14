@@ -62,7 +62,7 @@ internal static class PublicPositions
 		if (!net.IsServer() || now < next) return;
 		next = now + Interval;
 		Snapshot.Clear();
-		if (!Settings.Dedicated && net.m_publicReferencePosition && !net.m_characterID.IsNone())
+		if (!Settings.Dedicated && net.m_publicReferencePosition && !net.m_characterID.IsNone() && !DevcommandsCompat.HideHost)
 		{
 			var host = net.GetReferencePosition();
 			if (WorldUpdates.Valid(host)) Snapshot[net.m_characterID] = host;

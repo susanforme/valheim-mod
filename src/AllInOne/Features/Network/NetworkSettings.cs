@@ -49,6 +49,7 @@ internal static class NetworkSettings
 			}
 
 		OwnScheduler = true;
+		DevcommandsCompat.Reset();
 		foreach (var name in new[] { "Update", "SendZDOToPeers2", "SendZDOs", "CreateSyncList", "ServerSortSendZDOS" })
 		{
 			var method = AccessTools.DeclaredMethod(typeof(ZDOMan), name);
@@ -58,6 +59,12 @@ internal static class NetworkSettings
 			foreach (var owner in patches.Owners)
 			{
 				if (owner == AllInOnePlugin.PluginGuid) continue;
+				if (name == "SendZDOs" && owner == DevcommandsCompat.Owner)
+				{
+					// Optional plugin changes must not interrupt ZNet.Awake.
+					try { if (DevcommandsCompat.BindSendHooks(patches)) continue; }
+					catch (System.Exception error) { AllInOnePlugin.Log.LogDebug(error); }
+				}
 				// Don't turn off or remove another plugin's patches.
 				// ReturnToSender replaces the caller instead of patching the send method.
 				if (name == "Update" && owner != "redseiko.valheim.returntosender") continue;

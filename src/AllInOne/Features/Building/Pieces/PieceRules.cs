@@ -190,6 +190,7 @@ internal static class PieceRules
 
 	private static void Draw(ConfigEntryBase entry)
 	{
+		using var skin = AllInOne.GameSkin.Use();
 		GUILayout.BeginVertical();
 		if (error.Length != 0) GUILayout.Label(error);
 		if (!PieceCatalog.Ready) { GUILayout.Label(Loc.T("Rules.Enter_a_world_and_wait_for_synchronization")); GUILayout.EndVertical(); return; }
@@ -219,18 +220,18 @@ internal static class PieceRules
 			}
 			GUILayout.Label($"{Loc.PieceName(config.PieceName)}  {config.Name}");
 			GUI.enabled = before && !PackSettings.Remote;
-			draft.Enabled = GUILayout.Toggle(draft.Enabled, Loc.T("Rules.Enabled"));
-			draft.CreativeMode = GUILayout.Toggle(draft.CreativeMode, Loc.T("Rules.Creative_Mode"));
-			draft.AllowedInDungeons = GUILayout.Toggle(draft.AllowedInDungeons, Loc.T("Rules.Allowed_In_Dungeons"));
+			draft.Enabled = AllInOne.GameSkin.Toggle(draft.Enabled, Loc.T("Rules.Enabled"));
+			draft.CreativeMode = AllInOne.GameSkin.Toggle(draft.CreativeMode, Loc.T("Rules.Creative_Mode"));
+			draft.AllowedInDungeons = AllInOne.GameSkin.Toggle(draft.AllowedInDungeons, Loc.T("Rules.Allowed_In_Dungeons"));
 			draft.PieceTable = Choice(Loc.T("Rules.Piece_Table"), draft.PieceTable, PieceTables.GetAcceptableValueList());
 			draft.Category = Choice(Loc.T("Rules.Category"), draft.Category, PieceCategoryManager.GetAcceptableValueList());
 			draft.CraftingStation = Choice(Loc.T("Rules.Crafting_Station"), draft.CraftingStation, CraftingStations.GetAcceptableValueList());
 			GUILayout.Label(Loc.T("Rules.Materials_e_g_Wood_2_Stone_1"));
 			draft.Requirements = GUILayout.TextField(draft.Requirements);
-			draft.OffsetPatch = GUILayout.Toggle(draft.OffsetPatch, Loc.T("Rules.Center_automatically"));
-			draft.PlacementPatch = GUILayout.Toggle(draft.PlacementPatch, Loc.T("Rules.Fix_placement_collision"));
-			draft.ClipGround = GUILayout.Toggle(draft.ClipGround, Loc.T("Rules.Clip_Ground"));
-			draft.ClipEverything = GUILayout.Toggle(draft.ClipEverything, Loc.T("Rules.Clip_Everything"));
+			draft.OffsetPatch = AllInOne.GameSkin.Toggle(draft.OffsetPatch, Loc.T("Rules.Center_automatically"));
+			draft.PlacementPatch = AllInOne.GameSkin.Toggle(draft.PlacementPatch, Loc.T("Rules.Fix_placement_collision"));
+			draft.ClipGround = AllInOne.GameSkin.Toggle(draft.ClipGround, Loc.T("Rules.Clip_Ground"));
+			draft.ClipEverything = AllInOne.GameSkin.Toggle(draft.ClipEverything, Loc.T("Rules.Clip_Everything"));
 			GUILayout.Label(Loc.T("Rules.Placement_offset_X_Y_Z"));
 			GUILayout.BeginHorizontal();
 			x = GUILayout.TextField(x); y = GUILayout.TextField(y); z = GUILayout.TextField(z);

@@ -206,7 +206,7 @@ internal static class TerrainAuthority
 		bool free = Free(player) || ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey());
 		float stamina = Free(player) ? 0 : player.GetBuildStamina();
 		if ((!free && !player.HaveRequirements(piece, Player.RequirementMode.CanBuild)) ||
-			!player.HaveStamina(stamina) || (item.m_shared.m_useDurability && item.m_durability <= 0)) return;
+			!HoeStamina.CanUse(player, stamina) || (item.m_shared.m_useDurability && item.m_durability <= 0)) return;
 		running = permit;
 		try
 		{

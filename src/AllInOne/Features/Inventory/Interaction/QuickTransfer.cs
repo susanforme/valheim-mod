@@ -40,6 +40,7 @@ public static class QuickTransfer
 				}
 				if (item.IsEquipable() && grid.m_inventory == Player.m_localPlayer.GetInventory())
 				{
+					if (global::ExtraSlots.Slots.IsEquipmentSlotItem(item)) return;
 					switch (item.m_shared.m_itemType)
 					{
 					case ItemDrop.ItemData.ItemType.Helmet:

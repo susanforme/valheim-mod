@@ -20,8 +20,67 @@ internal static partial class StorageTransfers
 			!CompatibilitySupport.IsEquipOrQuickSlot(inventoryHeight, inventoryWidth, item.m_gridPos);
 	}
 
-	internal static void DoQuickStack(Player player, bool onlyQuickStackToCurrentContainer = false, Container currentContainerOverride = null) =>
-		Run(player, HandoffUse.Stack, onlyQuickStackToCurrentContainer, currentContainerOverride);
+	internal static void DoQuickStack(Player player, bool onlyQuickStackToCurrentContainer = false, Container currentContainerOverride = null)
+	{
+		if (NearbyStorageWindow.IsOpen && !onlyQuickStackToCurrentContainer && !currentContainerOverride &&
+			InventoryGui.instance && !InventoryGui.instance.m_currentContainer)
+			Deposit(player);
+		else Run(player, HandoffUse.Stack, onlyQuickStackToCurrentContainer, currentContainerOverride);
+	}
+
+	// Reuse the area permissions, filters and transfer tickets. The warehouse
+	// also accepts new kinds and non-stackables, unlike ordinary quick stack.
+	private static void Deposit(Player player)
+	{
+		if (!Active(player) || Session.Busy || ChestTransfers.Busy || LogisticsAuthority.AwaitingResult || !LogisticsModule.Enabled ||
+			InventoryGui.instance.m_dragItem != null || InventoryGui.instance.m_splitDialog.IsActive ||
+			!CompatibilitySupport.AllowAreaStackingRestocking()) return;
+		float range = Mathf.Min(Reach(HandoffUse.Stack), LogisticsModule.Range);
+		if (!(range > 0)) return;
+		var bag = player.GetInventory();
+		var items = OrderedItems(player, bag, false);
+		var center = player.transform.position;
+		var boxes = ContainerScanner.Candidates(center, range)
+			.Where(box => box && WorldAccess.Within(center, box.transform.position, range) &&
+				CheckPieceConfigs(box) && LogisticsModule.Access(box, player) && !StoragePreferences.IsSkipped(box))
+			.OrderBy(box => (box.transform.position - center).sqrMagnitude).ToList();
+		var deposit = new ChestTransfers.DepositBatch();
+		int token = Session.Begin();
+		try
+		{
+			using var batch = InventoryFeatures.PlayerInventoryOperations.Batch(bag);
+			var destinations = new List<(Container box, StackTargets index)>();
+			foreach (var box in boxes)
+			{
+				if (!box.m_nview.HasOwner()) continue;
+				if (!box.m_inUse) box.Load();
+				destinations.Add((box, new StackTargets(box.GetInventory(), true)));
+			}
+			foreach (var item in items)
+			{
+				if (!bag.ContainsItem(item) || LogisticsModule.ProtectedSlot(player, bag, item.m_gridPos, item)) continue;
+				string family = item.m_dropPrefab ? StorageGroups.Family(item.m_dropPrefab.name) : null;
+				for (int priority = 0; priority < 3 && bag.ContainsItem(item); priority++)
+				{
+					if (priority == 1 && family == null) continue;
+					foreach (var (box, index) in destinations)
+					{
+						if (index.Priority(item, family) != priority || !box || !box.m_nview || !box.m_nview.IsValid() ||
+							!DrawerRules.Accepts(box, item) || !GroundStorage.Allows(box.m_nview.GetZDO(), item)) continue;
+						var inventory = box.GetInventory();
+						if (priority > 0 && inventory.m_inventory.Count >= inventory.GetWidth() * inventory.GetHeight()) continue;
+						if (!ChestTransfers.Start(box, bag, ActionKind.Put, item, item.m_stack, ChestOrder.Any,
+							warehouse: true, deposit: deposit)) continue;
+						index.Record(item, family);
+						if (!bag.ContainsItem(item)) break;
+					}
+				}
+			}
+		}
+		finally { Session.End(token); }
+		deposit.Finish();
+		if (!ChestTransfers.Busy && items.Count > 0) InventoryGui.instance.UpdateCraftingPanel();
+	}
 
 	// The requester and owner use the same test for a matching item. The
 	// requester builds one index per box, rather than rescanning every stack.
@@ -30,20 +89,31 @@ internal static partial class StorageTransfers
 		private readonly HashSet<string> names;
 		private readonly string restricted;
 		private readonly bool trophies;
+		private readonly HashSet<string> families;
 
-		internal StackTargets(Inventory inventory)
+		internal StackTargets(Inventory inventory, bool group = false)
 		{
 			names = null;
+			families = group ? new HashSet<string>() : null;
 			trophies = false;
 			if (CompatibilitySupport.TryGetRestrictedContainer(inventory.m_name, out restricted)) return;
 			restricted = null;
 			names = new HashSet<string>();
 			foreach (var item in inventory.GetAllItems())
 			{
-				names.Add(item.m_shared.m_name);
+				Record(item, group && item.m_dropPrefab ? StorageGroups.Family(item.m_dropPrefab.name) : null);
 				if (item.m_shared.m_itemType == Item.ItemType.Trophy) trophies = true;
 			}
 		}
+
+		internal void Record(Item item, string family)
+		{
+			names?.Add(item.m_shared.m_name);
+			if (family != null) families?.Add(family);
+		}
+
+		internal int Priority(Item item, string family) => Matches(item) ? 0 :
+			restricted != null ? -1 : family != null && families.Contains(family) ? 1 : 2;
 
 		internal bool Matches(Item item)
 		{
@@ -92,12 +162,12 @@ internal static partial class StorageTransfers
 	{
 		if (StorageSettings.QuickStackConfig.ShowQuickStackResultMessage.Value)
 		{
-			player.Message(MessageHud.MessageType.Center, movedCount switch
+			NearbyStorageWindow.Notify(movedCount switch
 			{
 				0 => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickStackResultMessageNone, "QuickStackResultMessageNone"),
 				1 => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickStackResultMessageOne, "QuickStackResultMessageOne"),
 				_ => string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickStackResultMessageMore, "QuickStackResultMessageMore"), movedCount),
-			}, 0, (Sprite)null, false);
+			});
 		}
 	}
 }

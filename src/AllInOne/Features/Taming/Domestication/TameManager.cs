@@ -188,17 +188,23 @@ internal static partial class TameManager
 
 	private static void cloneChickenEgg(GameObject target, GameObject grown, float duration)
 	{
-		var source = ChickenEggPrefab.GetComponent<EggGrow>();
-		var egg = Edit<EggGrow>(target, "m_notGrowingObject","m_growTime","m_tamed","m_grownPrefab");
-		if (!egg.m_notGrowingObject && source.m_notGrowingObject)
-		{
-			var marker = Object.Instantiate(source.m_notGrowingObject,target.transform);
-			egg.m_notGrowingObject = marker;
-			undo.Push(() => { if (marker) Object.DestroyImmediate(marker); });
-		}
+		var egg = Edit<EggGrow>(target, "m_growTime","m_tamed","m_grownPrefab");
 		egg.m_growTime = duration;
 		egg.m_tamed = true;
 		egg.m_grownPrefab = grown;
+	}
+
+	// DragonEgg can be a persistent game asset. Give each live egg its own
+	// indicator before the game first updates its effects.
+	[HarmonyPrefix, HarmonyPatch(typeof(EggGrow), nameof(EggGrow.Start))]
+	private static void InitializeEggIndicator(EggGrow __instance)
+	{
+		if (Settings.Dedicated || __instance.m_notGrowingObject || !ChickenEggPrefab) return;
+		var name = Utils.GetPrefabName(__instance.name);
+		if (!(TameModule.Hatch && name == "DragonEgg") && !name.EndsWith("Egg_LMTY", StringComparison.Ordinal)) return;
+		var source = ChickenEggPrefab.GetComponent<EggGrow>();
+		if (source && source.m_notGrowingObject)
+			__instance.m_notGrowingObject = Object.Instantiate(source.m_notGrowingObject, __instance.transform, false);
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(Tameable),"IsHungry"), HarmonyPriority(Priority.First)]

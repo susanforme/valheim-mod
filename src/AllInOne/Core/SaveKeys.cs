@@ -75,6 +75,8 @@ internal static class SaveKeys
 
 	internal const string SmelterPrefab = "AllInOne.Smelter.HeldPrefab";
 	internal const string SmelterCount = "AllInOne.Smelter.HeldCount";
+	internal const string KilnRetryUntil = "AllInOne.Smelter.KilnRetryUntil";
+	internal const string SmelterCheated = "AllInOne.Smelter.HeldCheated";
 	internal const string LegacySmelterPrefab = "vt_hold_prefab";
 	internal const string LegacySmelterCount = "vt_hold_count";
 	internal const string SmelterImported = "AllInOne.Smelter.Imported";

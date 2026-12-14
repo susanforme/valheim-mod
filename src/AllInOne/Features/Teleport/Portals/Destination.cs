@@ -67,10 +67,10 @@ internal sealed class Destination
 	internal string FriendlyName => string.IsNullOrEmpty(Display) ? PortalText.Current.Unnamed : Display;
 	internal string Label => (PortalDomain.Colour.Value ? Arrow : "") + FriendlyName;
 
-	internal string Option(Vector3 from)
+	internal string Distance(Vector3 from)
 	{
-		if (PortalDomain.HideDistance.Value) return Label;
+		if (PortalDomain.HideDistance.Value) return "";
 		int distance = (int)Vector3.Distance(Position, from);
-		return Label + (distance >= 1000 ? Loc.T("Destination.km", distance / 1000f) : Loc.T("Destination.m", distance));
+		return distance >= 1000 ? Loc.T("Destination.km", distance / 1000f) : Loc.T("Destination.m", distance);
 	}
 }

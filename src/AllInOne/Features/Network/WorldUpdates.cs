@@ -82,7 +82,7 @@ internal static class WorldUpdates
 		position = default;
 		if (peer.m_characterID.IsNone()) return false;
 		var data = ZDOMan.instance?.GetZDO(peer.m_characterID);
-		if (data == null || data.GetOwner() != peer.m_uid || Weight(data) != PlayerWeight) return false;
+		if (data == null || data.GetOwner() != peer.m_uid || Weight(data) != PlayerWeight || DevcommandsCompat.HidePeer(data)) return false;
 		position = data.GetPosition();
 		return Valid(position);
 	}

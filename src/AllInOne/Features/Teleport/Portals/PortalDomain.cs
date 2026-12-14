@@ -134,7 +134,11 @@ internal static class PortalDomain
 	{
 		session = null;
 		PortalMapNetwork.Reset();
-		if (!Settings.Dedicated) PortalMap.ResetSession();
+		if (!Settings.Dedicated)
+		{
+			PortalMap.ResetSession();
+			PlayerListWindow.Reset();
+		}
 		ResetWorld();
 	}
 

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using Item = ItemDrop.ItemData;
 
@@ -17,6 +18,48 @@ internal sealed class ChestOrder
 	internal Vector2i Slot, Destination, PlayerSlot;
 	internal Item Expected, Other, Offer;
 	internal bool Nearby, Warehouse;
+	internal ChestOrder[] Parts;
+
+	// A drag has one direction and one receipt per physical chest. Only exact,
+	// disjoint slots are allowed. In particular a batch cannot encode swaps.
+	internal bool ValidSelection()
+	{
+		if (Parts is not { Length: > 0 and <= NetworkProtocol.SelectionLimit } || Nearby ||
+			Kind is not (ActionKind.Put or ActionKind.Take or ActionKind.Move)) return false;
+		var chest = new HashSet<Vector2i>();
+		var bag = new HashSet<Vector2i>();
+		foreach (var part in Parts)
+		{
+			if (part == null || part.Parts != null || part.Kind != Kind || part.Nearby || part.Warehouse != Warehouse ||
+				part.Amount is < 1 or > ushort.MaxValue || part.Slot.x < 0 || part.Slot.y < 0 ||
+				part.PlayerSlot.x < 0 || part.PlayerSlot.y < 0 || !chest.Add(part.Slot) ||
+				part.Other != null || part.Expected?.m_shared.m_questItem == true ||
+				part.Expected?.m_equipped == true || part.Offer?.m_shared.m_questItem == true) return false;
+			if (Kind == ActionKind.Move)
+			{
+				if (part.Destination != part.PlayerSlot || !chest.Add(part.Destination)) return false;
+			}
+			else if (part.PlayerSlot.y == 0 || !bag.Add(part.PlayerSlot)) return false;
+			if (Kind == ActionKind.Put)
+			{
+				if (part.Destination != part.Slot || part.Offer == null || part.Offer.m_stack != part.Amount ||
+					part.Offer.m_equipped || part.Expected != null && !Stackable(part.Offer, part.Expected)) return false;
+			}
+			else if (part.Offer != null || part.Expected == null || part.Amount > part.Expected.m_stack ||
+				part.Destination != part.PlayerSlot) return false;
+		}
+		return true;
+	}
+
+	internal bool Accepts(Container box)
+	{
+		if (Parts == null) return DrawerRules.Accepts(box, Offer);
+		if (Kind != ActionKind.Put) return true;
+		foreach (var part in Parts)
+			if (!DrawerRules.Accepts(box, part.Offer) || box && box.m_name == "piece_chest_drawer" &&
+				part.Offer.m_dropPrefab != Parts[0].Offer.m_dropPrefab) return false;
+		return true;
+	}
 
 	internal Item ReturnItem => Kind switch
 	{
@@ -53,7 +96,10 @@ internal sealed class ChestOrder
 	// shared-chest operations or obtain a swap return for an automatic placement.
 	internal bool ValidWarehouse()
 	{
-		if (!Warehouse || Nearby || Amount <= 0 || Amount > ushort.MaxValue ||
+		// Both flags designate an area deposit, never a swap or withdrawal.
+		if (Nearby && (Kind != ActionKind.Put || Slot != Any || PlayerSlot.y <= 0 || PlayerSlot.x < 0)) return false;
+		if (Parts != null) return Warehouse && ValidSelection();
+		if (!Warehouse || Amount <= 0 || Amount > ushort.MaxValue ||
 			Expected?.m_shared.m_questItem == true || Other?.m_shared.m_questItem == true ||
 			Offer?.m_shared.m_questItem == true) return false;
 		return Kind switch
@@ -85,7 +131,10 @@ internal sealed class ChestOrder
 		int max = item.m_shared.m_maxStackSize;
 		if (slot == Any)
 		{
-			if (inventory.FindEmptySlot(inventory.TopFirst(item)).x >= 0) return max;
+			// Fully occupied inventories cannot have a free cell. Avoid the
+			// game's per-slot linear search for each rejected offer.
+			if (inventory.m_inventory.Count < inventory.GetWidth() * inventory.GetHeight() &&
+				inventory.FindEmptySlot(inventory.TopFirst(item)).x >= 0) return max;
 			return inventory.GetAllItems().Where(other => Stackable(other, item))
 				.Sum(other => Math.Max(0, other.m_shared.m_maxStackSize - other.m_stack));
 		}
@@ -125,6 +174,11 @@ internal sealed class ChestOrder
 
 	internal bool Apply(Inventory copy)
 	{
+		if (Parts != null)
+		{
+			foreach (var part in Parts) if (!part.Apply(copy)) return false;
+			return true;
+		}
 		if (Amount < 1 || Amount > ushort.MaxValue || (Slot != Any && !Valid(copy, Slot))) return false;
 		var source = At(copy, Slot);
 		if (!Equal(source, Expected) || source?.m_shared.m_questItem == true ||
@@ -197,6 +251,20 @@ internal sealed class ChestOrder
 
 	internal void Write(ZPackage packet)
 	{
+		if (Parts != null)
+		{
+			packet.Write(NetworkProtocol.SelectionTag);
+			packet.Write(Warehouse);
+			packet.Write(Parts.Length);
+			foreach (var part in Parts) part.WriteSingle(packet);
+			return;
+		}
+		WriteSingle(packet);
+		if (Warehouse) packet.Write(true);
+	}
+
+	private void WriteSingle(ZPackage packet)
+	{
 		packet.Write((byte)Kind);
 		packet.Write(Amount);
 		packet.Write(Slot);
@@ -206,20 +274,37 @@ internal sealed class ChestOrder
 		WriteItem(packet, Expected);
 		WriteItem(packet, Other);
 		WriteItem(packet, Offer);
-		// Older escrow records end after Offer. Ordinary transfers retain that format.
-		if (Warehouse) packet.Write(true);
 	}
 
 	internal static ChestOrder Read(ZPackage packet)
 	{
-		var order = new ChestOrder
+		byte tag = packet.ReadByte();
+		if (tag == NetworkProtocol.SelectionTag)
 		{
-			Kind = (ActionKind)packet.ReadByte(), Amount = packet.ReadInt(),
-			Slot = packet.ReadVector2i(), Destination = packet.ReadVector2i(), PlayerSlot = packet.ReadVector2i(),
-			Nearby = packet.ReadBool(), Expected = ReadItem(packet), Other = ReadItem(packet), Offer = ReadItem(packet)
-		};
+			bool warehouse = packet.ReadBool();
+			int count = packet.ReadInt();
+			if (count is < 1 or > NetworkProtocol.SelectionLimit) throw new InvalidDataException();
+			var parts = new ChestOrder[count];
+			for (int i = 0; i < count; i++)
+			{
+				parts[i] = ReadSingle(packet, packet.ReadByte());
+				parts[i].Warehouse = warehouse;
+			}
+			var batch = new ChestOrder { Parts = parts, Warehouse = warehouse, Kind = parts[0].Kind };
+			if (!batch.ValidSelection() || packet.GetPos() != packet.Size()) throw new InvalidDataException();
+			return batch;
+		}
+		var order = ReadSingle(packet, tag);
+		// Older escrow records end after Offer. Ordinary transfers retain that format.
 		if (packet.Size() - packet.GetPos() == 1 && packet.ReadBool()) order.Warehouse = true;
-		if (order.Warehouse && order.Nearby) throw new InvalidDataException();
+		if (order.Warehouse && order.Nearby && !order.ValidWarehouse()) throw new InvalidDataException();
 		return order;
 	}
+
+	private static ChestOrder ReadSingle(ZPackage packet, byte kind) => new()
+	{
+		Kind = (ActionKind)kind, Amount = packet.ReadInt(),
+		Slot = packet.ReadVector2i(), Destination = packet.ReadVector2i(), PlayerSlot = packet.ReadVector2i(),
+		Nearby = packet.ReadBool(), Expected = ReadItem(packet), Other = ReadItem(packet), Offer = ReadItem(packet)
+	};
 }

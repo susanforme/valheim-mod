@@ -17,7 +17,7 @@ class Station : Component
     public float GetFuel() => Fuel;
 }
 class Fireplace : Station { public bool m_canRefill = true, m_infiniteFuel = false; }
-class Smelter : Station { public int m_maxOre = 10; }
+partial class Smelter : Station { public int m_maxOre = 10; }
 class Fermenter : Station { public void Interact() {} }
 class CookingStation : Station { public bool m_useFuel = true, m_recordCrafter = false, m_canOvercookItems = false; }
 class Turret {}
@@ -45,7 +45,7 @@ namespace AllInOne
         public static int GetPullAmount(Inventory inv, string name, int qty) => Math.Min(inv.CountItems(name), qty);
     }
     static class EquipmentRow { public static Vector2i FindFreeNormal(Inventory inv) => default; }
-    static class ResourceRules { public const float CraftRange = 5; }
+    static class ResourceRules { public const float CraftRange = 5; public static float ProductionRange(float range) => range; }
 }
 class Beehive : Station { public ItemDrop m_honeyItem = new(); }
 class SapCollector : Station { public ItemDrop m_spawnItem = new(); }
