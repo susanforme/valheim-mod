@@ -4,9 +4,9 @@
 
 [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
-**48.0.3** 修复了启动时额外槽位初始化中断和退出时按键名称还原失败的问题。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
+**48.0.4** 修复游戏自带 JSON 库与插件不兼容导致的启动中断。启动中断会影响装备槽、弹药槽、蓝图符文和规划锤的翻译。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-如果旧版启动时出现 `FieldAccessException`，请先备份角色和世界，更新并重启后确认日志出现“已加载 AllInOne v48.0.3”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
+如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，更新并重启后确认日志出现“已加载 AllInOne v48.0.4”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
 
 本版改用游戏材质显示船桨，并在木筏生成时添加座位。整合包还将 [More World Locations](https://thunderstore.io/c/valheim/p/warpalicious/More_World_Locations_AIO/changelog/) 更新到 5.2.7，修复港口资源和地下遗迹谜题。各端请一并更新该插件的 DLL、资源清单和 Bundles 目录。
 

@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.3";
+	public const string PluginVersion = "48.0.4";
 
 	internal static ManualLogSource Log;
 
@@ -545,6 +545,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	private void Start()
 	{
+		// SetupLanguage may have run before our patches. Install tokens before UI built in Start.
+		if (!Settings.Dedicated) Loc.Poll();
 		CraftingModule.Start(gameObject);
 		if (Settings.Dedicated) return;
 		QuickTeleport.QuickTeleportPlugin.CheckConflicts();

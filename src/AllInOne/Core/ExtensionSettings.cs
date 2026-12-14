@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 
 using BepInEx.Configuration;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 namespace AllInOne;
@@ -98,7 +100,7 @@ internal static class ArcheryRecipes
 	internal static Combat.RecipesConfig Read()
 	{
 		using var reader = new StreamReader(typeof(ArcheryRecipes).Assembly.GetManifestResourceStream(Filename));
-		string initial = Newtonsoft.Json.Linq.JObject.Parse(reader.ReadToEnd()).ToString(Newtonsoft.Json.Formatting.None);
+		string initial = RuleJson.Compact(JObject.Parse(reader.ReadToEnd()));
 		if (!LegacyModuleConfig.HasValue(Section, "Rules"))
 		{
 			try
@@ -109,7 +111,7 @@ internal static class ArcheryRecipes
 					Path.Combine(BepInEx.Paths.PluginPath, "ishid4-BetterArchery", Filename) })
 				{
 					if (!File.Exists(path)) continue;
-					initial = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path)).ToString(Newtonsoft.Json.Formatting.None);
+					initial = RuleJson.Compact(JObject.Parse(File.ReadAllText(path)));
 					break;
 				}
 			}
@@ -136,7 +138,7 @@ internal static class ArcheryRecipes
 	{
 		try
 		{
-			var config = Newtonsoft.Json.JsonConvert.DeserializeObject<Combat.RecipesConfig>(raw);
+			var config = JsonConvert.DeserializeObject<Combat.RecipesConfig>(raw);
 			var names = new HashSet<string>(StringComparer.Ordinal);
 			foreach (var recipe in config.recipes)
 				if (string.IsNullOrWhiteSpace(recipe.name) || !names.Add(recipe.name) || string.IsNullOrWhiteSpace(recipe.item)

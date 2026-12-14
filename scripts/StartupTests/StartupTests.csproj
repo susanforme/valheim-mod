@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Plugin>../../src/AllInOne</Plugin>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Pfhoenix.Valheim.ModProjectReferences" Version="1.0.26" GeneratePathProperty="true" ExcludeAssets="all" NoWarn="NU1701" />
+    <Reference Include="Newtonsoft.Json;0Harmony">
+      <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
+    </Reference>
+    <Compile Include="$(Plugin)/Core/RuleJson.cs;$(Plugin)/Localization/Loc.cs" />
+    <EmbeddedResource Include="$(Plugin)/Localization/Translations/*.json" LogicalName="AllInOne.Localization.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(Plugin)/Features/World/WorldSpawns.json;$(Plugin)/Features/Combat/Archery/Assets/BetterArcheryRecipes.json" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

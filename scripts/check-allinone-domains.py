@@ -24,6 +24,11 @@ project = xml.parse(root / 'AllInOne.csproj')
 # Publicized reference assemblies let these calls compile even if the shipped
 # plugin will fail on Mono at slot initialization and key-map restoration.
 assert project.findtext('PropertyGroup/AllowUnsafeBlocks') == 'true', 'Missing Mono access metadata for publicized game fields'
+# Newer Json.NET packages have the same assembly identity but emit calls
+# unavailable in the game, interrupting Awake before slot and language patches.
+json_ref = project.find("ItemGroup/Reference[@Include='Newtonsoft.Json']")
+assert json_ref is not None and json_ref.findtext("HintPath") == "$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/Newtonsoft.Json.dll"
+assert json_ref.findtext("Private") == "false" and project.find("ItemGroup/PackageReference[@Include='Newtonsoft.Json']") is None
 assert 'typeof(Sailing.Oars)' in entry, 'Dedicated servers also need the raft seat patch'
 for resource in project.iter('EmbeddedResource'):
     exclusions = set()

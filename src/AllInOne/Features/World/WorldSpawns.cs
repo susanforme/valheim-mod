@@ -40,12 +40,12 @@ internal static class WorldSpawns
 	{
 		using var reader = new StreamReader(typeof(WorldSpawns).Assembly.GetManifestResourceStream("AllInOne.WorldSpawns.json"));
 		var defaults = JObject.Parse(reader.ReadToEnd());
-		string initial = defaults.ToString(Formatting.None);
+		string initial = RuleJson.Compact(defaults);
 		if (!LegacyModuleConfig.HasValue(Section, "Rules"))
 		{
 			try
 			{
-				initial = Import(Path.GetDirectoryName(Settings.File.ConfigFilePath), defaults).ToString(Formatting.None);
+				initial = RuleJson.Compact(Import(Path.GetDirectoryName(Settings.File.ConfigFilePath), defaults));
 			}
 			catch (Exception ex)
 			{
