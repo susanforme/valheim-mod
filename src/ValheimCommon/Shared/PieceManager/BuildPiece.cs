@@ -247,7 +247,7 @@ public class BuildPiece
 			string englishName = new Regex("[=\\n\\t\\\\\"\\'\\[\\]]*").Replace(english.Localize(pieceName), "").Trim();
 			string localizedName = Localization.instance.Localize(pieceName).Trim();
 			int order = 0;
-			cfg.category = piece.owner.Bind(englishName, "Build Table Category", piece.Category.Category, new ConfigDescription("Build Category where " + localizedName + " is available.", null, new ConfigurationManagerAttributes
+			cfg.category = piece.owner.Bind(pieceName, englishName, "Build Table Category", piece.Category.Category, new ConfigDescription("Build Category where " + englishName + " is available.", null, new ConfigurationManagerAttributes
 			{
 				Order = (order -= 1),
 				Category = localizedName
@@ -258,7 +258,7 @@ public class BuildPiece
 				Browsable = (cfg.category.Value == BuildPieceCategory.Custom),
 				Category = localizedName
 			};
-			cfg.customCategory = piece.owner.Bind(englishName, "Custom Build Category", piece.Category.custom, new ConfigDescription("", null, customTableAttributes));
+			cfg.customCategory = piece.owner.Bind(pieceName, englishName, "Custom Build Category", piece.Category.custom, new ConfigDescription("", null, customTableAttributes));
 			cfg.category.SettingChanged += BuildTableConfigChanged;
 			cfg.customCategory.SettingChanged += BuildTableConfigChanged;
 			if (cfg.category.Value == BuildPieceCategory.Custom)
@@ -270,7 +270,7 @@ public class BuildPiece
 				piecePrefab.m_category = (Piece.PieceCategory)cfg.category.Value;
 			}
 			Piece.UsageTagFlags customTag = ((cfg.category.Value == BuildPieceCategory.Custom) ? PiecePrefabManager.GetCustomTag(cfg.customCategory.Value) : ((Piece.UsageTagFlags)0));
-			cfg.usage = piece.owner.Bind(englishName, "Build Menu Tags", piecePrefab.m_usage & ~customTag, new ConfigDescription("Tags " + localizedName + " is listed under in the build menu.", null, new ConfigurationManagerAttributes
+			cfg.usage = piece.owner.Bind(pieceName, englishName, "Build Menu Tags", piecePrefab.m_usage & ~customTag, new ConfigDescription("Tags " + englishName + " is listed under in the build menu.", null, new ConfigurationManagerAttributes
 			{
 				Order = (order -= 1),
 				Category = localizedName
@@ -281,7 +281,7 @@ public class BuildPiece
 				piecePrefab.m_usage = cfg.usage.Value | customTag;
 				PiecePrefabManager.RefreshBuildMenu();
 			};
-			cfg.tools = piece.owner.Bind(englishName, "Tools", string.Join(", ", piece.activeTools), new ConfigDescription("Comma separated list of tools where " + localizedName + " is available.", null, customTableAttributes));
+			cfg.tools = piece.owner.Bind(pieceName, englishName, "Tools", string.Join(", ", piece.activeTools), new ConfigDescription("Comma separated list of tools where " + englishName + " is available.", null, customTableAttributes));
 			piece.activeTools = (from s in cfg.tools.Value.Split(',')
 				select s.Trim()).ToArray();
 			cfg.tools.SettingChanged += (object _, EventArgs _) =>
@@ -343,26 +343,26 @@ public class BuildPiece
 				PieceConfig pieceConfig3 = cfg;
 				string text = englishName;
 				CraftingTable table = piece.Extension.ExtensionStations.First().Table;
-				string description = "Crafting station that " + localizedName + " extends.";
+				string description = "Crafting station that " + englishName + " extends.";
 				object[] array = new object[1];
 				ConfigurationManagerAttributes configurationManagerAttributes = new ConfigurationManagerAttributes();
 				int num = order - 1;
 				order = num;
 				configurationManagerAttributes.Order = num;
 				array[0] = configurationManagerAttributes;
-				pieceConfig3.extensionTable = piece.owner.Bind(text, "Extends Station", table, new ConfigDescription(description, null, array));
-				cfg.customExtentionTable = piece.owner.Bind(englishName, "Custom Extend Station", piece.Extension.ExtensionStations.First().custom ?? "", new ConfigDescription("", null, customTableAttributes));
+				pieceConfig3.extensionTable = piece.owner.Bind(pieceName, text, "Extends Station", table, new ConfigDescription(description, null, array));
+				cfg.customExtentionTable = piece.owner.Bind(pieceName, englishName, "Custom Extend Station", piece.Extension.ExtensionStations.First().custom ?? "", new ConfigDescription("", null, customTableAttributes));
 				PieceConfig pieceConfig4 = cfg;
 				string text2 = englishName;
 				float maxStationDistance = piece.Extension.ExtensionStations.First().maxStationDistance;
-				string description2 = "Distance from the station that " + localizedName + " can be placed.";
+				string description2 = "Distance from the station that " + englishName + " can be placed.";
 				object[] array2 = new object[1];
 				ConfigurationManagerAttributes configurationManagerAttributes2 = new ConfigurationManagerAttributes();
 				num = order - 1;
 				order = num;
 				configurationManagerAttributes2.Order = num;
 				array2[0] = configurationManagerAttributes2;
-				pieceConfig4.maxStationDistance = piece.owner.Bind(text2, "Max Station Distance", maxStationDistance, new ConfigDescription(description2, null, array2));
+				pieceConfig4.maxStationDistance = piece.owner.Bind(pieceName, text2, "Max Station Distance", maxStationDistance, new ConfigDescription(description2, null, array2));
 				hideWhenNoneAttributes = new List<ConfigurationManagerAttributes>();
 				cfg.extensionTable.SettingChanged += ExtensionTableConfigChanged;
 				cfg.customExtentionTable.SettingChanged += ExtensionTableConfigChanged;
@@ -382,15 +382,15 @@ public class BuildPiece
 				PieceConfig pieceConfig5 = cfg;
 				string text3 = englishName;
 				CraftingTable table2 = piece.Crafting.Stations.First().Table;
-				string description3 = "Crafting station where " + localizedName + " is available.";
+				string description3 = "Crafting station where " + englishName + " is available.";
 				object[] array3 = new object[1];
 				ConfigurationManagerAttributes configurationManagerAttributes4 = new ConfigurationManagerAttributes();
 				int num = order - 1;
 				order = num;
 				configurationManagerAttributes4.Order = num;
 				array3[0] = configurationManagerAttributes4;
-				pieceConfig5.table = piece.owner.Bind(text3, "Crafting Station", table2, new ConfigDescription(description3, null, array3));
-				cfg.customTable = piece.owner.Bind(englishName, "Custom Crafting Station", piece.Crafting.Stations.First().custom ?? "", new ConfigDescription("", null, customTableAttributes));
+				pieceConfig5.table = piece.owner.Bind(pieceName, text3, "Crafting Station", table2, new ConfigDescription(description3, null, array3));
+				cfg.customTable = piece.owner.Bind(pieceName, englishName, "Custom Crafting Station", piece.Crafting.Stations.First().custom ?? "", new ConfigDescription("", null, customTableAttributes));
 				cfg.table.SettingChanged += TableConfigChanged;
 				cfg.customTable.SettingChanged += TableConfigChanged;
 				ConfigurationManagerAttributes configurationManagerAttributes5 = new ConfigurationManagerAttributes();
@@ -401,7 +401,7 @@ public class BuildPiece
 				ConfigurationManagerAttributes item2 = configurationManagerAttributes5;
 				hideWhenNoneAttributes2.Add(item2);
 			}
-			cfg.craft = itemConfig("Crafting Costs", new SerializedRequirements(piece.RequiredItems.Requirements).ToString(), "Item costs to craft " + localizedName);
+			cfg.craft = itemConfig("Crafting Costs", new SerializedRequirements(piece.RequiredItems.Requirements).ToString(), "Item costs to craft " + englishName);
 			cfg.craft.SettingChanged += (object _, EventArgs _) =>
 			{
 				if ((bool)ObjectDB.instance && ObjectDB.instance.GetItemPrefab("YmirRemains") != null)
@@ -424,7 +424,7 @@ public class BuildPiece
 				Conversion conversion = piece.Conversions[num2];
 				conversion.config = new Conversion.ConversionConfig();
 				int index = num2;
-				conversion.config.input = piece.owner.Bind(englishName, text4 + "Conversion Input Item", conversion.Input, new ConfigDescription("Conversion input item within " + englishName, null, new ConfigurationManagerAttributes
+				conversion.config.input = piece.owner.Bind(pieceName, englishName, text4 + "Conversion Input Item", conversion.Input, new ConfigDescription("Conversion input item within " + englishName, null, new ConfigurationManagerAttributes
 				{
 					Category = localizedName
 				}));
@@ -440,7 +440,7 @@ public class BuildPiece
 						}
 					}
 				};
-				conversion.config.output = piece.owner.Bind(englishName, text4 + "Conversion Output Item", conversion.Output, new ConfigDescription("Conversion output item within " + englishName, null, new ConfigurationManagerAttributes
+				conversion.config.output = piece.owner.Bind(pieceName, englishName, text4 + "Conversion Output Item", conversion.Output, new ConfigDescription("Conversion output item within " + englishName, null, new ConfigurationManagerAttributes
 				{
 					Category = localizedName
 				}));
@@ -534,7 +534,7 @@ public class BuildPiece
 					Order = (order -= 1),
 					Category = localizedName
 				};
-				return piece.owner.Bind(englishName, name, value, new ConfigDescription(desc, null, configurationManagerAttributes6));
+				return piece.owner.Bind(pieceName, englishName, name, value, new ConfigDescription(desc, null, configurationManagerAttributes6));
 			}
 		}
 		foreach (BuildPiece registeredPiece3 in registeredPieces)
@@ -846,7 +846,7 @@ public class BuildPiece
 			string text2 = (valueOrDefault ? req.itemName : text);
 			flag = flag || text2 != req.itemName;
 			bool flag2 = req.recover;
-			if (GUILayout.Toggle(req.recover, "Recover", new GUIStyle(GUI.skin.toggle)
+			if (GUILayout.Toggle(req.recover, ValheimCommon.UiText.T("vc_cost_recover"), new GUIStyle(GUI.skin.toggle)
 			{
 				fixedWidth = 67f
 			}) != req.recover)

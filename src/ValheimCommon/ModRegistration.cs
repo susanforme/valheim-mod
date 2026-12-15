@@ -48,7 +48,7 @@ public sealed class ModRegistration : IDisposable
         if (save) generated.Save();
     }
 
-    internal ConfigEntry<T> Bind<T>(string group, string name, T value, ConfigDescription description)
+    internal ConfigEntry<T> Bind<T>(string token, string group, string name, T value, ConfigDescription description)
     {
         bool autoSave = generated.SaveOnConfigSet;
         generated.SaveOnConfigSet = false;
@@ -56,6 +56,7 @@ public sealed class ModRegistration : IDisposable
         {
             var entry = generated.Bind(group, name, value, description);
             sync.AddConfigEntry(entry).SynchronizedConfig = true;
+            if (persistent) ConfigLabels.RegisterGenerated(entry, token, typeof(ModRegistration).Assembly);
             return entry;
         }
         finally { generated.SaveOnConfigSet = autoSave; }

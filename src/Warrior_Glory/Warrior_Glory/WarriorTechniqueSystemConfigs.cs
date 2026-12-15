@@ -1,3 +1,4 @@
+using static ValheimCommon.UiText;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -111,9 +112,9 @@ public static class WarriorTechniqueSystemConfigs
 	private static readonly List<WarriorTechniqueActivationSourceDef> ActivationSourceDefs = new List<WarriorTechniqueActivationSourceDef>();
 	private static readonly List<WarriorTechniqueProgressModifierSourceDef> ProgressModifierSourceDefs = new List<WarriorTechniqueProgressModifierSourceDef>();
 	private static readonly List<WarriorTechniqueOnProcStatusEffectSourceDef> OnProcStatusEffectSourceDefs = new List<WarriorTechniqueOnProcStatusEffectSourceDef>();
-	private static readonly string[] SourceTypeDisplayOptions = new string[2] { "Status Effect", "Item" };
-	private static readonly string[] TechniqueDisplayOptions = new string[3] { "Execution", "Discipline", "Suppression" };
-	private static readonly string[] TriggerTechniqueDisplayOptions = new string[4] { "Any", "Execution", "Discipline", "Suppression" };
+	private static readonly Options SourceTypeDisplayOptions = new("vc_editor_status_effect", "vc_editor_item");
+	private static readonly Options TechniqueDisplayOptions = new("wg_editor_execution", "wg_editor_discipline", "wg_editor_suppression");
+	private static readonly Options TriggerTechniqueDisplayOptions = new("vc_editor_any", "wg_editor_execution", "wg_editor_discipline", "wg_editor_suppression");
 	private static readonly HashSet<string> ExpandedActivationRows = new HashSet<string>();
 	private static readonly HashSet<string> ExpandedProgressModifierRows = new HashSet<string>();
 	private static readonly HashSet<string> ExpandedOnProcRows = new HashSet<string>();
@@ -659,7 +660,7 @@ public static class WarriorTechniqueSystemConfigs
 	private static void DrawCombinedSourcesConfig()
 	{
 		GUILayout.BeginVertical("box");
-		GUILayout.Label("Warrior Technique Sources", new GUIStyle(GUI.skin.label)
+		GUILayout.Label(T("wg_editor_warrior_technique_sources"), new GUIStyle(GUI.skin.label)
 		{
 			fontStyle = FontStyle.Bold
 		});
@@ -679,9 +680,9 @@ public static class WarriorTechniqueSystemConfigs
 		bool flag = false;
 		GUILayout.BeginVertical("box");
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("Activation Sources");
+		GUILayout.Label(T("vc_editor_activation_sources"));
 		GUILayout.FlexibleSpace();
-		if (GUILayout.Button("Restore All Defaults", GUILayout.Width(150f)))
+		if (GUILayout.Button(T("vc_editor_restore_all_defaults"), GUILayout.Width(150f)))
 		{
 			entry.BoxedValue = defaultRaw ?? string.Empty;
 			ExpandedActivationRows.Clear();
@@ -701,7 +702,7 @@ public static class WarriorTechniqueSystemConfigs
 			bool isModifiedRow = flag3 && !EditableActivationRowsEqual(editableActivationRow, value);
 			bool flag4 = !flag3;
 			string text2 = (string.IsNullOrWhiteSpace(editableActivationRow.DisplayName) ? editableActivationRow.SourceName : editableActivationRow.DisplayName);
-			string header = text2 + "  |  " + GetSourceTypeDisplayName(editableActivationRow.SourceTypeRaw) + "  |  " + NormalizeConcreteTechniqueRaw(editableActivationRow.TechniqueRaw);
+			string header = EditorName(text2) + "  |  " + GetSourceTypeDisplayName(editableActivationRow.SourceTypeRaw) + "  |  " + TechniqueName(NormalizeConcreteTechniqueRaw(editableActivationRow.TechniqueRaw));
 			header = ApplyRowHeaderColor(header, flag4, isModifiedRow);
 			GUILayout.BeginHorizontal("box");
 			if (GUILayout.Button(flag2 ? "▼" : "▶", GUILayout.Width(28f)))
@@ -712,12 +713,12 @@ public static class WarriorTechniqueSystemConfigs
 			{
 				richText = true
 			});
-			if (!flag4 && GUILayout.Button("R", GUILayout.Width(28f)))
+			if (!flag4 && GUILayout.Button(T("vc_editor_reset"), GUILayout.Width(64f)))
 			{
 				CopyActivationRow(value, editableActivationRow);
 				flag = true;
 			}
-			if (GUILayout.Button("X", GUILayout.Width(28f)))
+			if (GUILayout.Button(T("vc_editor_remove"), GUILayout.Width(68f)))
 			{
 				list.RemoveAt(i);
 				ExpandedActivationRows.Remove(text);
@@ -730,15 +731,15 @@ public static class WarriorTechniqueSystemConfigs
 			if (flag2)
 			{
 				GUILayout.BeginVertical("box");
-				flag |= DrawStringField("Display Name", ref editableActivationRow.DisplayName);
+				flag |= DrawStringField(T("vc_editor_display_name"), ref editableActivationRow.DisplayName, displayName: true);
 				flag |= DrawSourceTypeField(ref editableActivationRow.SourceTypeRaw);
-				flag |= DrawStringField("Source Name", ref editableActivationRow.SourceName);
+				flag |= DrawStringField(T("vc_editor_source_name"), ref editableActivationRow.SourceName);
 				flag |= DrawConcreteTechniqueField(ref editableActivationRow.TechniqueRaw);
 				GUILayout.EndVertical();
 			}
 		}
 		GUILayout.Space(4f);
-		if (GUILayout.Button("+ Add Activation Source"))
+		if (GUILayout.Button(T("vc_editor_add_activation_source")))
 		{
 			list.Add(new EditableActivationRow
 			{
@@ -763,9 +764,9 @@ public static class WarriorTechniqueSystemConfigs
 		bool flag = false;
 		GUILayout.BeginVertical("box");
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("Progress Modifiers");
+		GUILayout.Label(T("vc_editor_progress_modifiers"));
 		GUILayout.FlexibleSpace();
-		if (GUILayout.Button("Restore All Defaults", GUILayout.Width(150f)))
+		if (GUILayout.Button(T("vc_editor_restore_all_defaults"), GUILayout.Width(150f)))
 		{
 			entry.BoxedValue = defaultRaw ?? string.Empty;
 			ExpandedProgressModifierRows.Clear();
@@ -786,7 +787,7 @@ public static class WarriorTechniqueSystemConfigs
 			bool flag4 = !flag3;
 			string text2 = (string.IsNullOrWhiteSpace(editableProgressModifierRow.DisplayName) ? editableProgressModifierRow.SourceName : editableProgressModifierRow.DisplayName);
 			string text3 = NormalizeSignedIntText(editableProgressModifierRow.MaxProgressModifierRaw, "0");
-			string header = text2 + "  |  " + GetSourceTypeDisplayName(editableProgressModifierRow.SourceTypeRaw) + "  |  " + NormalizeConcreteTechniqueRaw(editableProgressModifierRow.TechniqueRaw) + "  |  " + text3 + " Required Hits";
+			string header = EditorName(text2) + "  |  " + GetSourceTypeDisplayName(editableProgressModifierRow.SourceTypeRaw) + "  |  " + TechniqueName(NormalizeConcreteTechniqueRaw(editableProgressModifierRow.TechniqueRaw)) + "  |  " + T("vc_editor_required_hits", text3);
 			header = ApplyRowHeaderColor(header, flag4, isModifiedRow);
 			GUILayout.BeginHorizontal("box");
 			if (GUILayout.Button(flag2 ? "▼" : "▶", GUILayout.Width(28f)))
@@ -797,12 +798,12 @@ public static class WarriorTechniqueSystemConfigs
 			{
 				richText = true
 			});
-			if (!flag4 && GUILayout.Button("R", GUILayout.Width(28f)))
+			if (!flag4 && GUILayout.Button(T("vc_editor_reset"), GUILayout.Width(64f)))
 			{
 				CopyProgressModifierRow(value, editableProgressModifierRow);
 				flag = true;
 			}
-			if (GUILayout.Button("X", GUILayout.Width(28f)))
+			if (GUILayout.Button(T("vc_editor_remove"), GUILayout.Width(68f)))
 			{
 				list.RemoveAt(i);
 				ExpandedProgressModifierRows.Remove(text);
@@ -815,16 +816,16 @@ public static class WarriorTechniqueSystemConfigs
 			if (flag2)
 			{
 				GUILayout.BeginVertical("box");
-				flag |= DrawStringField("Display Name", ref editableProgressModifierRow.DisplayName);
+				flag |= DrawStringField(T("vc_editor_display_name"), ref editableProgressModifierRow.DisplayName, displayName: true);
 				flag |= DrawSourceTypeField(ref editableProgressModifierRow.SourceTypeRaw);
-				flag |= DrawStringField("Source Name", ref editableProgressModifierRow.SourceName);
+				flag |= DrawStringField(T("vc_editor_source_name"), ref editableProgressModifierRow.SourceName);
 				flag |= DrawConcreteTechniqueField(ref editableProgressModifierRow.TechniqueRaw);
-				flag |= DrawStringField("Progress Modifier", ref editableProgressModifierRow.MaxProgressModifierRaw);
+				flag |= DrawStringField(T("vc_editor_progress_modifier"), ref editableProgressModifierRow.MaxProgressModifierRaw);
 				GUILayout.EndVertical();
 			}
 		}
 		GUILayout.Space(4f);
-		if (GUILayout.Button("+ Add Progress Modifier"))
+		if (GUILayout.Button(T("vc_editor_add_progress_modifier")))
 		{
 			list.Add(new EditableProgressModifierRow
 			{
@@ -850,9 +851,9 @@ public static class WarriorTechniqueSystemConfigs
 		bool flag = false;
 		GUILayout.BeginVertical("box");
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("On-Proc Effects");
+		GUILayout.Label(T("vc_editor_on_proc_effects"));
 		GUILayout.FlexibleSpace();
-		if (GUILayout.Button("Restore All Defaults", GUILayout.Width(150f)))
+		if (GUILayout.Button(T("vc_editor_restore_all_defaults"), GUILayout.Width(150f)))
 		{
 			entry.BoxedValue = defaultRaw ?? string.Empty;
 			ExpandedOnProcRows.Clear();
@@ -872,7 +873,7 @@ public static class WarriorTechniqueSystemConfigs
 			bool isModifiedRow = flag3 && !EditableOnProcRowsEqual(editableOnProcRow, value);
 			bool flag4 = !flag3;
 			string text2 = (string.IsNullOrWhiteSpace(editableOnProcRow.DisplayName) ? editableOnProcRow.SourceName : editableOnProcRow.DisplayName);
-			string header = text2 + "  |  " + GetSourceTypeDisplayName(editableOnProcRow.SourceTypeRaw) + "  |  " + NormalizeTriggerTechniqueRaw(editableOnProcRow.TriggerTechniqueRaw) + "  |  " + editableOnProcRow.StatusEffectName;
+			string header = EditorName(text2) + "  |  " + GetSourceTypeDisplayName(editableOnProcRow.SourceTypeRaw) + "  |  " + TechniqueName(NormalizeTriggerTechniqueRaw(editableOnProcRow.TriggerTechniqueRaw)) + "  |  " + FieldHint(editableOnProcRow.StatusEffectName);
 			header = ApplyRowHeaderColor(header, flag4, isModifiedRow);
 			GUILayout.BeginHorizontal("box");
 			if (GUILayout.Button(flag2 ? "▼" : "▶", GUILayout.Width(28f)))
@@ -883,12 +884,12 @@ public static class WarriorTechniqueSystemConfigs
 			{
 				richText = true
 			});
-			if (!flag4 && GUILayout.Button("R", GUILayout.Width(28f)))
+			if (!flag4 && GUILayout.Button(T("vc_editor_reset"), GUILayout.Width(64f)))
 			{
 				CopyOnProcRow(value, editableOnProcRow);
 				flag = true;
 			}
-			if (GUILayout.Button("X", GUILayout.Width(28f)))
+			if (GUILayout.Button(T("vc_editor_remove"), GUILayout.Width(68f)))
 			{
 				list.RemoveAt(i);
 				ExpandedOnProcRows.Remove(text);
@@ -901,16 +902,16 @@ public static class WarriorTechniqueSystemConfigs
 			if (flag2)
 			{
 				GUILayout.BeginVertical("box");
-				flag |= DrawStringField("Display Name", ref editableOnProcRow.DisplayName);
+				flag |= DrawStringField(T("vc_editor_display_name"), ref editableOnProcRow.DisplayName, displayName: true);
 				flag |= DrawSourceTypeField(ref editableOnProcRow.SourceTypeRaw);
-				flag |= DrawStringField("Source Name", ref editableOnProcRow.SourceName);
+				flag |= DrawStringField(T("vc_editor_source_name"), ref editableOnProcRow.SourceName);
 				flag |= DrawTriggerTechniqueField(ref editableOnProcRow.TriggerTechniqueRaw);
-				flag |= DrawStringField("Status Effect", ref editableOnProcRow.StatusEffectName);
+				flag |= DrawStringField(T("vc_editor_status_effect"), ref editableOnProcRow.StatusEffectName);
 				GUILayout.EndVertical();
 			}
 		}
 		GUILayout.Space(4f);
-		if (GUILayout.Button("+ Add On-Proc Effect"))
+		if (GUILayout.Button(T("vc_editor_add_on_proc_effect")))
 		{
 			list.Add(new EditableOnProcRow
 			{
@@ -929,13 +930,47 @@ public static class WarriorTechniqueSystemConfigs
 		}
 	}
 
-	private static bool DrawStringField(string label, ref string value)
+	private static string TechniqueName(string raw) => raw switch
+	{
+		"Execution" => T("wg_editor_execution"),
+		"Discipline" => T("wg_editor_discipline"),
+		"Suppression" => T("wg_editor_suppression"),
+		_ => T("vc_editor_any")
+	};
+
+	private static string EditorName(string value) => value switch
+	{
+		"Silent Thorn Armor" => T("wg_row_silent_thorn_armor"),
+		"Bog Cultist Armor" => T("wg_row_bog_cultist_armor"),
+		"Snow Talon Armor" => T("wg_row_snow_talon_armor"),
+		"Nocturne Blade Armor" => T("wg_row_nocturne_blade_armor"),
+		"Fallen Oni Armor" => T("wg_row_fallen_oni_armor"),
+		"Legionary" => T("wg_row_legionary"),
+		"Captain Armor" => T("wg_row_captain_armor"),
+		"Emir Armor" => T("wg_row_emir_armor"),
+		"Shogun Armor" => T("wg_row_shogun_armor"),
+		"Crusader Armor" => T("wg_row_crusader_armor"),
+		"Wukong Armor" => T("wg_row_wukong_armor"),
+		"Black Juggernaut Armor" => T("wg_row_black_juggernaut_armor"),
+		"Charred Warlord Armor" => T("wg_row_charred_warlord_armor"),
+		"Crusader Belt" => T("wg_row_crusader_belt"),
+		"Captain Belt" => T("wg_row_captain_belt"),
+		"Bog Cultist Belt" => T("wg_row_bog_cultist_belt"),
+		"Crusader Trinket" => T("wg_row_crusader_trinket"),
+		"New Activation Source" => T("wg_row_new_activation_source"),
+		"New Progress Modifier" => T("wg_row_new_progress_modifier"),
+		"New On-Proc Effect" => T("wg_row_new_on_proc_effect"),
+		_ => FieldHint(value)
+	};
+
+	private static bool DrawStringField(string label, ref string value, bool displayName = false)
 	{
 		GUILayout.BeginHorizontal();
 		GUILayout.Label(label, GUILayout.Width(135f));
-		string text = GUILayout.TextField(value ?? string.Empty);
+		string shown = (displayName ? EditorName(value) : FieldHint(value)) ?? string.Empty;
+		string text = GUILayout.TextField(shown);
 		GUILayout.EndHorizontal();
-		if (string.Equals(text, value ?? string.Empty, StringComparison.Ordinal))
+		if (string.Equals(text, shown, StringComparison.Ordinal))
 		{
 			return false;
 		}
@@ -947,8 +982,8 @@ public static class WarriorTechniqueSystemConfigs
 	{
 		int num = (IsItemSourceTypeRaw(raw) ? 1 : 0);
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("Source Type", GUILayout.Width(135f));
-		int num2 = GUILayout.SelectionGrid(num, SourceTypeDisplayOptions, 2);
+		GUILayout.Label(T("vc_editor_source_type"), GUILayout.Width(135f));
+		int num2 = GUILayout.SelectionGrid(num, SourceTypeDisplayOptions.Values, 2);
 		GUILayout.EndHorizontal();
 		if (num2 == num)
 		{
@@ -963,8 +998,8 @@ public static class WarriorTechniqueSystemConfigs
 		string text = NormalizeConcreteTechniqueRaw(raw);
 		int num = ((text == "Discipline") ? 1 : ((text == "Suppression") ? 2 : 0));
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("Technique", GUILayout.Width(135f));
-		int num2 = GUILayout.SelectionGrid(num, TechniqueDisplayOptions, 3);
+		GUILayout.Label(T("vc_editor_technique"), GUILayout.Width(135f));
+		int num2 = GUILayout.SelectionGrid(num, TechniqueDisplayOptions.Values, 3);
 		GUILayout.EndHorizontal();
 		if (num2 == num)
 		{
@@ -989,8 +1024,8 @@ public static class WarriorTechniqueSystemConfigs
 			_ => 0,
 		};
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("Trigger Technique", GUILayout.Width(135f));
-		int num2 = GUILayout.SelectionGrid(num, TriggerTechniqueDisplayOptions, 4);
+		GUILayout.Label(T("vc_editor_trigger_technique"), GUILayout.Width(135f));
+		int num2 = GUILayout.SelectionGrid(num, TriggerTechniqueDisplayOptions.Values, 4);
 		GUILayout.EndHorizontal();
 		if (num2 == num)
 		{
@@ -1038,9 +1073,9 @@ public static class WarriorTechniqueSystemConfigs
 	{
 		if (!IsItemSourceTypeRaw(raw))
 		{
-			return "Status Effect";
+			return T("vc_editor_status_effect");
 		}
-		return "Item";
+		return T("vc_editor_item");
 	}
 
 	private static bool IsItemSourceTypeRaw(string raw)

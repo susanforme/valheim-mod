@@ -1,7 +1,9 @@
+using static ValheimCommon.UiText;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using BepInEx;
 using BepInEx.Configuration;
 using ServerSync;
@@ -81,7 +83,7 @@ public static class InspirationSystemConfigs
 	private static CustomSyncedValue<string> externalRules;
 	private static ConfigSync authority;
 	private static readonly List<ExternalDefinitionPack> ExternalPacks = new List<ExternalDefinitionPack>();
-	private static readonly string[] SourceTypeDisplayOptions = new string[2] { "Status Effect", "Item Stat" };
+	private static readonly Options SourceTypeDisplayOptions = new("vc_editor_status_effect", "ms_editor_item_stat");
 	private static readonly HashSet<string> ExpandedSourceRows = new HashSet<string>();
 	private static readonly HashSet<string> ExpandedConsumerRows = new HashSet<string>();
 	private static void Log(string msg)
@@ -141,7 +143,8 @@ public static class InspirationSystemConfigs
 		}), synchronizedSetting: false);
 		_inspirationUiProgressTextMode = BindSynced(_mainConfig, configSync, "Inspiration - UI", "InspirationUiProgressTextMode", "Percent", new ConfigDescription("How Inspiration progress should be displayed.", ProgressTextModeOptions, new ConfigurationManagerAttributes
 		{
-			DispName = "Progress Text Mode"
+			DispName = "Progress Text Mode",
+			CustomDrawer = new Options("ms_progress_percent", "ms_progress_fraction", "ms_progress_hidden", "ms_progress_points").Draw
 		}), synchronizedSetting: false);
 		_sourcesConfig = BindSynced(_mainConfig, configSync, "Inspiration - Magic Supremacy", "Sources", BuildDefaultSourcesConfig(), new ConfigDescription("Edit Magic Supremacy Inspiration sources. Stored format: DisplayName|SourceType|SourceName|ActivatesInspiration|GainPercent|MaxBonus.", null, new ConfigurationManagerAttributes
 		{
@@ -150,7 +153,7 @@ public static class InspirationSystemConfigs
 			HideDefaultButton = true,
 			CustomDrawer = (ConfigEntryBase entry) =>
 			{
-				DrawCombinedConfig("Magic Supremacy", _sourcesConfig, _consumersConfig, BuildDefaultSourcesConfig(), BuildDefaultConsumersConfig());
+				DrawCombinedConfig(T("ms_editor_magic_supremacy"), _sourcesConfig, _consumersConfig, BuildDefaultSourcesConfig(), BuildDefaultConsumersConfig());
 			}
 		}));
 		_consumersConfig = BindSynced(_mainConfig, configSync, "Inspiration - Magic Supremacy", "Consumers", BuildDefaultConsumersConfig(), new ConfigDescription("Edit Magic Supremacy Inspiration consumers. Stored format: DisplayName|PrefabName|PrimaryCost|SecondaryCost.", null, new ConfigurationManagerAttributes
@@ -356,6 +359,12 @@ public static class InspirationSystemConfigs
 					DrawCombinedConfig(pack.DisplayName, pack.GeneratedSourcesConfig, pack.GeneratedConsumersConfig, pack.DefaultSourcesRaw, pack.DefaultConsumersRaw);
 				}
 			}));
+			var display = pack.ProxySourcesEntry.Description.Tags.OfType<ConfigurationManagerAttributes>().First();
+			ValheimCommon.ConfigLabels.Track(_ =>
+			{
+				display.Category = T("ms_external_title", pack.DisplayName);
+				display.Description = T("ms_external_description");
+			});
 			pack.ProxyConsumersEntry = _mainConfig.Bind(section, "External Consumers", string.Empty, new ConfigDescription("Visual editor for generated external Inspiration consumers. Real values are stored in Configs.", null, new ConfigurationManagerAttributes
 			{
 				DispName = "",
@@ -792,14 +801,14 @@ public static class InspirationSystemConfigs
 	private static void DrawCombinedConfig(string modName, ConfigEntryBase sourcesEntry, ConfigEntryBase consumersEntry, string defaultSourcesRaw, string defaultConsumersRaw)
 	{
 		GUILayout.BeginVertical("box");
-		GUILayout.Label(string.IsNullOrWhiteSpace(modName) ? "Inspiration" : modName, new GUIStyle(GUI.skin.label)
+		GUILayout.Label(string.IsNullOrWhiteSpace(modName) ? T("ms_editor_inspiration") : modName, new GUIStyle(GUI.skin.label)
 		{
 			fontStyle = FontStyle.Bold
 		});
 		GUILayout.Space(4f);
-		DrawSourcesConfig(sourcesEntry, defaultSourcesRaw, "Sources");
+		DrawSourcesConfig(sourcesEntry, defaultSourcesRaw, T("ms_editor_sources"));
 		GUILayout.Space(6f);
-		DrawConsumersConfig(consumersEntry, defaultConsumersRaw, "Consumers");
+		DrawConsumersConfig(consumersEntry, defaultConsumersRaw, T("ms_editor_consumers"));
 		GUILayout.EndVertical();
 	}
 
@@ -810,9 +819,9 @@ public static class InspirationSystemConfigs
 		bool flag = false;
 		GUILayout.BeginVertical("box");
 		GUILayout.BeginHorizontal();
-		GUILayout.Label(string.IsNullOrWhiteSpace(title) ? "Inspiration Sources" : title);
+		GUILayout.Label(string.IsNullOrWhiteSpace(title) ? T("ms_editor_inspiration_sources") : title);
 		GUILayout.FlexibleSpace();
-		if (GUILayout.Button("Restore All Defaults", GUILayout.Width(150f)))
+		if (GUILayout.Button(T("vc_editor_restore_all_defaults"), GUILayout.Width(150f)))
 		{
 			entry.BoxedValue = defaultRaw ?? string.Empty;
 			ExpandedSourceRows.Clear();
@@ -831,8 +840,10 @@ public static class InspirationSystemConfigs
 			bool flag4 = flag3 && !EditableSourceRowsEqual(editableSourceRow, value);
 			bool flag5 = !flag3;
 			string text = (string.IsNullOrWhiteSpace(editableSourceRow.DisplayName) ? editableSourceRow.SourceName : editableSourceRow.DisplayName);
-			string text2 = (editableSourceRow.ActivatesInspiration ? "Activates" : "Bonus Only");
-			string text3 = text + "  |  " + editableSourceRow.SourceTypeRaw + "  |  " + text2 + "  |  +" + editableSourceRow.GainPercentRaw + "%  |  +" + editableSourceRow.MaxBonusRaw + " Max";
+			string text2 = (editableSourceRow.ActivatesInspiration ? T("ms_editor_activates") : T("ms_editor_bonus_only"));
+			string text3 = T("ms_editor_source_row", EditorName(text),
+				SourceTypeDisplayOptions.Values[NormalizeSourceTypeForConfig(editableSourceRow.SourceTypeRaw) == "ItemStat" ? 1 : 0],
+				text2, editableSourceRow.GainPercentRaw, editableSourceRow.MaxBonusRaw);
 			if (flag5)
 			{
 				text3 = "<color=#86D9FF>" + text3 + "</color>";
@@ -857,7 +868,7 @@ public static class InspirationSystemConfigs
 			{
 				richText = true
 			});
-			if (!flag5 && GUILayout.Button("R", GUILayout.Width(28f)))
+			if (!flag5 && GUILayout.Button(T("vc_editor_reset"), GUILayout.Width(64f)))
 			{
 				editableSourceRow.DisplayName = value.DisplayName;
 				editableSourceRow.SourceTypeRaw = value.SourceTypeRaw;
@@ -867,7 +878,7 @@ public static class InspirationSystemConfigs
 				editableSourceRow.MaxBonusRaw = value.MaxBonusRaw;
 				flag = true;
 			}
-			if (GUILayout.Button("X", GUILayout.Width(28f)))
+			if (GUILayout.Button(T("vc_editor_remove"), GUILayout.Width(68f)))
 			{
 				list.RemoveAt(i);
 				flag = true;
@@ -879,22 +890,22 @@ public static class InspirationSystemConfigs
 			if (flag2)
 			{
 				GUILayout.BeginVertical("box");
-				flag |= DrawStringField("Display Name", ref editableSourceRow.DisplayName);
+				flag |= DrawStringField(T("vc_editor_display_name"), ref editableSourceRow.DisplayName, displayName: true);
 				flag |= DrawSourceTypeField(editableSourceRow);
-				flag |= DrawStringField("Source Name", ref editableSourceRow.SourceName);
+				flag |= DrawStringField(T("vc_editor_source_name"), ref editableSourceRow.SourceName);
 				bool activatesInspiration = editableSourceRow.ActivatesInspiration;
-				editableSourceRow.ActivatesInspiration = GUILayout.Toggle(editableSourceRow.ActivatesInspiration, "Activates Inspiration");
+				editableSourceRow.ActivatesInspiration = GUILayout.Toggle(editableSourceRow.ActivatesInspiration, T("ms_editor_activates_inspiration"));
 				if (activatesInspiration != editableSourceRow.ActivatesInspiration)
 				{
 					flag = true;
 				}
-				flag |= DrawStringField("Gain Percent", ref editableSourceRow.GainPercentRaw);
-				flag |= DrawStringField("Max Bonus", ref editableSourceRow.MaxBonusRaw);
+				flag |= DrawStringField(T("ms_editor_gain_percent"), ref editableSourceRow.GainPercentRaw);
+				flag |= DrawStringField(T("ms_editor_max_bonus"), ref editableSourceRow.MaxBonusRaw);
 				GUILayout.EndVertical();
 			}
 		}
 		GUILayout.Space(4f);
-		if (GUILayout.Button("+ Add Source"))
+		if (GUILayout.Button(T("ms_editor_add_source")))
 		{
 			list.Add(new EditableSourceRow
 			{
@@ -921,9 +932,9 @@ public static class InspirationSystemConfigs
 		bool flag = false;
 		GUILayout.BeginVertical("box");
 		GUILayout.BeginHorizontal();
-		GUILayout.Label(string.IsNullOrWhiteSpace(title) ? "Inspiration Consumers" : title);
+		GUILayout.Label(string.IsNullOrWhiteSpace(title) ? T("ms_editor_inspiration_consumers") : title);
 		GUILayout.FlexibleSpace();
-		if (GUILayout.Button("Restore All Defaults", GUILayout.Width(150f)))
+		if (GUILayout.Button(T("vc_editor_restore_all_defaults"), GUILayout.Width(150f)))
 		{
 			entry.BoxedValue = defaultRaw ?? string.Empty;
 			ExpandedConsumerRows.Clear();
@@ -942,7 +953,7 @@ public static class InspirationSystemConfigs
 			bool flag4 = flag3 && !EditableConsumerRowsEqual(editableConsumerRow, value);
 			bool flag5 = !flag3;
 			string text = (string.IsNullOrWhiteSpace(editableConsumerRow.DisplayName) ? editableConsumerRow.PrefabName : editableConsumerRow.DisplayName);
-			string text2 = text + "  |  Primary " + editableConsumerRow.PrimaryCostRaw + "  |  Secondary " + editableConsumerRow.SecondaryCostRaw;
+			string text2 = T("ms_editor_consumer_row", EditorName(text), editableConsumerRow.PrimaryCostRaw, editableConsumerRow.SecondaryCostRaw);
 			if (flag5)
 			{
 				text2 = "<color=#86D9FF>" + text2 + "</color>";
@@ -967,7 +978,7 @@ public static class InspirationSystemConfigs
 			{
 				richText = true
 			});
-			if (!flag5 && GUILayout.Button("R", GUILayout.Width(28f)))
+			if (!flag5 && GUILayout.Button(T("vc_editor_reset"), GUILayout.Width(64f)))
 			{
 				editableConsumerRow.DisplayName = value.DisplayName;
 				editableConsumerRow.PrefabName = value.PrefabName;
@@ -975,7 +986,7 @@ public static class InspirationSystemConfigs
 				editableConsumerRow.SecondaryCostRaw = value.SecondaryCostRaw;
 				flag = true;
 			}
-			if (GUILayout.Button("X", GUILayout.Width(28f)))
+			if (GUILayout.Button(T("vc_editor_remove"), GUILayout.Width(68f)))
 			{
 				list.RemoveAt(i);
 				flag = true;
@@ -987,15 +998,15 @@ public static class InspirationSystemConfigs
 			if (flag2)
 			{
 				GUILayout.BeginVertical("box");
-				flag |= DrawStringField("Display Name", ref editableConsumerRow.DisplayName);
-				flag |= DrawStringField("Prefab Name", ref editableConsumerRow.PrefabName);
-				flag |= DrawStringField("Primary Cost", ref editableConsumerRow.PrimaryCostRaw);
-				flag |= DrawStringField("Secondary Cost", ref editableConsumerRow.SecondaryCostRaw);
+				flag |= DrawStringField(T("vc_editor_display_name"), ref editableConsumerRow.DisplayName, displayName: true);
+				flag |= DrawStringField(T("ms_editor_prefab_name"), ref editableConsumerRow.PrefabName);
+				flag |= DrawStringField(T("ms_editor_primary_cost"), ref editableConsumerRow.PrimaryCostRaw);
+				flag |= DrawStringField(T("ms_editor_secondary_cost"), ref editableConsumerRow.SecondaryCostRaw);
 				GUILayout.EndVertical();
 			}
 		}
 		GUILayout.Space(4f);
-		if (GUILayout.Button("+ Add Consumer"))
+		if (GUILayout.Button(T("ms_editor_add_consumer")))
 		{
 			list.Add(new EditableConsumerRow
 			{
@@ -1069,13 +1080,46 @@ public static class InspirationSystemConfigs
 		return false;
 	}
 
-	private static bool DrawStringField(string label, ref string value)
+	private static string EditorName(string value) => value switch
+	{
+		"Inspiration Ring SE" => T("ms_row_inspiration_ring_se"),
+		"Inspiration Ring Mistlands" => T("ms_row_inspiration_ring_mistlands"),
+		"Inspiration Ring Ashlands" => T("ms_row_inspiration_ring_ashlands"),
+		"Cookie Riko Moon SE" => T("ms_row_cookie_riko_moon_se"),
+		"Cookie Riko Sun SE" => T("ms_row_cookie_riko_sun_se"),
+		"Mushroomcaller Tome" => T("ms_row_mushroomcaller_tome"),
+		"Deathcaller Tome" => T("ms_row_deathcaller_tome"),
+		"Frostcaller Tome" => T("ms_row_frostcaller_tome"),
+		"Firecaller Tome" => T("ms_row_firecaller_tome"),
+		"Stonecaller Tome" => T("ms_row_stonecaller_tome"),
+		"Lightcaller Tome" => T("ms_row_lightcaller_tome"),
+		"Stormcaller Tome" => T("ms_row_stormcaller_tome"),
+		"Lightcaller Set" => T("ms_row_lightcaller_set"),
+		"Totemcaller Utility" => T("ms_row_totemcaller_utility"),
+		"Windcaller Utility" => T("ms_row_windcaller_utility"),
+		"Totemcaller Totemaku" => T("ms_row_totemcaller_totemaku"),
+		"Totemcaller Boomerang" => T("ms_row_totemcaller_boomerang"),
+		"Frostcaller Frostspike" => T("ms_row_frostcaller_frostspike"),
+		"Firecaller Orbit" => T("ms_row_firecaller_orbit"),
+		"Windcaller Parasol" => T("ms_row_windcaller_parasol"),
+		"Lightcaller Candle" => T("ms_row_lightcaller_candle"),
+		"Lightcaller Luminaris" => T("ms_row_lightcaller_luminaris"),
+		"Stormcaller Thundersurge" => T("ms_row_stormcaller_thundersurge"),
+		"Bloodcaller Concord" => T("ms_row_bloodcaller_concord"),
+		"Bloodcaller Requiem" => T("ms_row_bloodcaller_requiem"),
+		"New Source" => T("ms_row_new_source"),
+		"New Consumer" => T("ms_row_new_consumer"),
+		_ => FieldHint(value)
+	};
+
+	private static bool DrawStringField(string label, ref string value, bool displayName = false)
 	{
 		GUILayout.BeginHorizontal();
 		GUILayout.Label(label, GUILayout.Width(135f));
-		string text = GUILayout.TextField(value ?? string.Empty);
+		string shown = (displayName ? EditorName(value) : FieldHint(value)) ?? string.Empty;
+		string text = GUILayout.TextField(shown);
 		GUILayout.EndHorizontal();
-		if (string.Equals(text, value ?? string.Empty, StringComparison.Ordinal))
+		if (string.Equals(text, shown, StringComparison.Ordinal))
 		{
 			return false;
 		}
@@ -1087,8 +1131,8 @@ public static class InspirationSystemConfigs
 	{
 		int num = (IsItemSourceTypeRaw(row.SourceTypeRaw) ? 1 : 0);
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("Source Type", GUILayout.Width(135f));
-		int num2 = GUILayout.SelectionGrid(num, SourceTypeDisplayOptions, 2);
+		GUILayout.Label(T("vc_editor_source_type"), GUILayout.Width(135f));
+		int num2 = GUILayout.SelectionGrid(num, SourceTypeDisplayOptions.Values, 2);
 		GUILayout.EndHorizontal();
 		if (num2 == num)
 		{

@@ -1,10 +1,10 @@
 # ValheimCommon
 
-ValheimCommon 1.0.0 是本地 MOD 共用的运行库。包含 ServerSync、物品和建造管理、内容分组、双语本地化、内嵌资源读取、XML 编解码和带镜像的存档读写。相关实现源自 Dreanegade 系列及 Ketanol 的 DreadRifts。每个 MOD 自行维护玩法、资源和译文。
+ValheimCommon 1.0.1 是本地 MOD 共用的运行库。包含 ServerSync、物品和建造管理、内容分组、双语本地化、内嵌资源读取、XML 编解码和带镜像的存档读写。相关实现源自 Dreanegade 系列及 Ketanol 的 DreadRifts。每个 MOD 自行维护玩法、资源和译文。
 
 ## 安装
 
-单机、房主、专服及加入者都需要 BepInExPack Valheim 5.4.2360、YamlDotNet 16.3.1 和一份 ValheimCommon 1.0.0。当前使用方为 Magic_Supremacy 3.1.8、Hunter_Legacy 1.1.17、Warrior_Glory 1.1.2 和 DreadRifts 0.1.24。相同 MOD 在各端使用相同版本。
+单机、房主、专服及加入者都需要 BepInExPack Valheim 5.4.2360、YamlDotNet 16.3.1 和一份 ValheimCommon 1.0.1。当前使用方为 Magic_Supremacy 3.1.8、Hunter_Legacy 1.1.17、Warrior_Glory 1.1.2 和 DreadRifts 0.1.24。相同 MOD 在各端使用相同版本。
 
 ## 其他项目接入
 
@@ -14,7 +14,7 @@ ValheimCommon 1.0.0 是本地 MOD 共用的运行库。包含 ServerSync、物�
 [BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
 ```
 
-包清单添加 `Anonymous-ValheimCommon-1.0.0`。使用物品或建造管理器时，在插件 Awake 内创建 `using var registration = new ValheimCommon.ModRegistration(this, sync);`，在该作用域内注册物品与建筑。每个插件用自己的 GUID 创建 ServerSync.ConfigSync 并设置必需版本。客户端只在当前会话使用服务端规则。主配置中的详细配置开关控制是否持久化生成项，修改后需重启。
+包清单添加 `Anonymous-ValheimCommon-1.0.1`。使用物品或建造管理器时，在插件 Awake 内创建 `using var registration = new ValheimCommon.ModRegistration(this, sync);`，在该作用域内注册物品与建筑。每个插件用自己的 GUID 创建 ServerSync.ConfigSync 并设置必需版本。客户端只在当前会话使用服务端规则。主配置中的详细配置开关控制是否持久化生成项，修改后需重启。
 
 ## Languages
 

@@ -1,3 +1,4 @@
+using static ValheimCommon.UiText;
 using ValheimCommon;
 using System;
 using System.Collections;
@@ -566,7 +567,7 @@ public class Item
 						ItemConfig itemConfig2 = (itemCraftConfigs[item][configKey] = new ItemConfig());
 						ItemConfig cfg = itemConfig2;
 						List<ConfigurationManagerAttributes> hideWhenNoneAttributes = new List<ConfigurationManagerAttributes>();
-						cfg.table = item.owner.Bind(englishName, "Crafting Station" + text, item.Recipes[configKey].Crafting.Stations.First().Table, new ConfigDescription("Crafting station where " + englishName + " is available.", null, new ConfigurationManagerAttributes
+						cfg.table = item.owner.Bind(name, englishName, "Crafting Station" + text, item.Recipes[configKey].Crafting.Stations.First().Table, new ConfigDescription("Crafting station where " + englishName + " is available.", null, new ConfigurationManagerAttributes
 						{
 							Order = (order -= 1),
 							Browsable = ((item.configurationVisible & Configurability.Recipe) != 0),
@@ -579,7 +580,7 @@ public class Item
 							Browsable = (CustomTableBrowsability() && (item.configurationVisible & Configurability.Recipe) != 0),
 							Category = localizedName
 						};
-						cfg.customTable = item.owner.Bind(englishName, "Custom Crafting Station" + text, item.Recipes[configKey].Crafting.Stations.First().custom ?? "", new ConfigDescription("", null, customTableAttributes));
+						cfg.customTable = item.owner.Bind(name, englishName, "Custom Crafting Station" + text, item.Recipes[configKey].Crafting.Stations.First().custom ?? "", new ConfigDescription("", null, customTableAttributes));
 						cfg.table.SettingChanged += TableConfigChanged;
 						cfg.customTable.SettingChanged += TableConfigChanged;
 						ConfigurationManagerAttributes configurationManagerAttributes = new ConfigurationManagerAttributes
@@ -590,7 +591,7 @@ public class Item
 							Category = localizedName
 						};
 						hideWhenNoneAttributes.Add(configurationManagerAttributes);
-						cfg.tableLevel = item.owner.Bind(englishName, "Crafting Station Level" + text, item.Recipes[configKey].Crafting.Stations.First().level, new ConfigDescription("Required crafting station level to craft " + englishName + ".", null, configurationManagerAttributes));
+						cfg.tableLevel = item.owner.Bind(name, englishName, "Crafting Station Level" + text, item.Recipes[configKey].Crafting.Stations.First().level, new ConfigDescription("Required crafting station level to craft " + englishName + ".", null, configurationManagerAttributes));
 						cfg.tableLevel.SettingChanged += (object _, EventArgs _) =>
 						{
 							if (activeRecipes.ContainsKey(item) && activeRecipes[item].TryGetValue(configKey, out var value))
@@ -651,12 +652,12 @@ public class Item
 								Category = localizedName
 							};
 							hideWhenNoneAttributes.Add(configurationManagerAttributes2);
-							return item.owner.Bind(englishName, name2, value, new ConfigDescription(desc, null, configurationManagerAttributes2));
+							return item.owner.Bind(name, englishName, name2, value, new ConfigDescription(desc, null, configurationManagerAttributes2));
 						}
 					}
 					if ((item.configurability & Configurability.Drop) != 0)
 					{
-						ConfigEntry<string> configEntry = (itemDropConfigs[item] = item.owner.Bind(englishName, "Drops from", new SerializedDrop(item.DropsFrom.Drops).ToString(), new ConfigDescription(englishName + " drops from this creature.", null, new ConfigurationManagerAttributes
+						ConfigEntry<string> configEntry = (itemDropConfigs[item] = item.owner.Bind(name, englishName, "Drops from", new SerializedDrop(item.DropsFrom.Drops).ToString(), new ConfigDescription(englishName + " drops from this creature.", null, new ConfigurationManagerAttributes
 						{
 							CustomDrawer = drawDropsConfigTable,
 							Category = localizedName,
@@ -673,7 +674,7 @@ public class Item
 						Conversion conversion = item.Conversions[num];
 						conversion.config = new Conversion.ConversionConfig();
 						int index = num;
-						conversion.config.input = item.owner.Bind(englishName, text2 + "Conversion Input Item", conversion.Input, new ConfigDescription("Input item to create " + englishName, null, new ConfigurationManagerAttributes
+						conversion.config.input = item.owner.Bind(name, englishName, text2 + "Conversion Input Item", conversion.Input, new ConfigDescription("Input item to create " + englishName, null, new ConfigurationManagerAttributes
 						{
 							Category = localizedName,
 							Browsable = ((item.configurationVisible & Configurability.Recipe) != 0)
@@ -691,7 +692,7 @@ public class Item
 								}
 							}
 						};
-						conversion.config.piece = item.owner.Bind(englishName, text2 + "Conversion Piece", conversion.Piece, new ConfigDescription("Conversion piece used to create " + englishName, null, new ConfigurationManagerAttributes
+						conversion.config.piece = item.owner.Bind(name, englishName, text2 + "Conversion Piece", conversion.Piece, new ConfigDescription("Conversion piece used to create " + englishName, null, new ConfigurationManagerAttributes
 						{
 							Category = localizedName,
 							Browsable = ((item.configurationVisible & Configurability.Recipe) != 0)
@@ -700,7 +701,7 @@ public class Item
 						{
 							UpdatePiece();
 						};
-						conversion.config.customPiece = item.owner.Bind(englishName, text2 + "Conversion Custom Piece", conversion.customPiece ?? "", new ConfigDescription("Custom conversion piece to create " + englishName, null, new ConfigurationManagerAttributes
+						conversion.config.customPiece = item.owner.Bind(name, englishName, text2 + "Conversion Custom Piece", conversion.customPiece ?? "", new ConfigDescription("Custom conversion piece to create " + englishName, null, new ConfigurationManagerAttributes
 						{
 							Category = localizedName,
 							Browsable = ((item.configurationVisible & Configurability.Recipe) != 0)
@@ -924,7 +925,7 @@ public class Item
 					traderAttributes = new List<ConfigurationManagerAttributes>();
 					item.traderConfig = new TraderConfig
 					{
-						trader = item.owner.Bind(englishName, "Trader Selling", item.Trade.Trader, new ConfigDescription("Which traders sell " + englishName + ".", null, new ConfigurationManagerAttributes
+						trader = item.owner.Bind(name, englishName, "Trader Selling", item.Trade.Trader, new ConfigDescription("Which traders sell " + englishName + ".", null, new ConfigurationManagerAttributes
 						{
 							Order = (order -= 1),
 							Browsable = ((item.configurationVisible & Configurability.Trader) != 0),
@@ -968,7 +969,7 @@ public class Item
 				void statcfg<T>(string configName, string description, Func<ItemDrop.ItemData.SharedData, T> readDefault, Action<ItemDrop.ItemData.SharedData, T> setValue)
 				{
 					ItemDrop.ItemData.SharedData shared2 = item.Prefab.GetComponent<ItemDrop>().m_itemData.m_shared;
-					ConfigEntry<T> cfg2 = item.owner.Bind(englishName, configName, readDefault(shared2), new ConfigDescription(description, null, new ConfigurationManagerAttributes
+					ConfigEntry<T> cfg2 = item.owner.Bind(name, englishName, configName, readDefault(shared2), new ConfigDescription(description, null, new ConfigurationManagerAttributes
 					{
 						Category = localizedName,
 						Browsable = ((item.configurationVisible & Configurability.Stats) != 0)
@@ -1003,7 +1004,7 @@ public class Item
 						Category = localizedName
 					};
 					traderAttributes.Add(configurationManagerAttributes2);
-					ConfigEntry<T> configEntry3 = item.owner.Bind(englishName, name2, value, new ConfigDescription(desc, null, configurationManagerAttributes2));
+					ConfigEntry<T> configEntry3 = item.owner.Bind(name, englishName, name2, value, new ConfigDescription(desc, null, configurationManagerAttributes2));
 					configEntry3.SettingChanged += (object _, EventArgs _) =>
 					{
 						item.ReloadTraderConfiguration();
@@ -1627,7 +1628,7 @@ public class Item
 						}
 					}
 				}
-				if (flag != GUILayout.Toggle(flag, "Individual costs per upgrade level"))
+				if (flag != GUILayout.Toggle(flag, T("vc_cost_per_level")))
 				{
 					flag = !flag;
 					wasUpdated = true;
@@ -1668,7 +1669,7 @@ public class Item
 			{
 				for (int num6 = 2; num6 <= maxQuality; num6++)
 				{
-					GUILayout.Label($"Upgrade level {num6 - 1}:");
+					GUILayout.Label(T("vc_upgrade_level", num6 - 1));
 					DisplayQuality(num6);
 				}
 			}
@@ -1769,7 +1770,7 @@ public class Item
 			});
 			GUILayout.EndHorizontal();
 			GUILayout.BeginHorizontal();
-			GUILayout.Label("Chance: ");
+			GUILayout.Label(T("vc_drop_chance"));
 			float num2 = item.chance;
 			if (float.TryParse(GUILayout.TextField((num2 * 100f).ToString(CultureInfo.InvariantCulture), new GUIStyle(GUI.skin.textField)
 			{
@@ -1779,7 +1780,7 @@ public class Item
 				num2 = result / 100f;
 				flag = true;
 			}
-			GUILayout.Label("% Amount: ");
+			GUILayout.Label(T("vc_drop_amount"));
 			int num3 = item.min;
 			if (int.TryParse(GUILayout.TextField(num3.ToString(), new GUIStyle(GUI.skin.textField)
 			{
@@ -1802,7 +1803,7 @@ public class Item
 			GUILayout.EndHorizontal();
 			GUILayout.BeginHorizontal();
 			bool flag4 = item.levelMultiplier;
-			if (GUILayout.Toggle(flag4, "Level scaling drop amount") != flag4)
+			if (GUILayout.Toggle(flag4, T("vc_drop_scaling")) != flag4)
 			{
 				flag4 = !flag4;
 				flag = true;

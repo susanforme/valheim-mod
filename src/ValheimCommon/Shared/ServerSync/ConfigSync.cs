@@ -739,6 +739,7 @@ public class ConfigSync
 		return parsedConfigs;
 	}
 
+	internal static bool CanEdit(ConfigEntryBase entry) => configData(entry) is { } data && isWritableConfig(data);
 	private static bool isWritableConfig(OwnConfigEntryBase config)
 	{
 		ConfigSync configSync = configSyncs.FirstOrDefault((ConfigSync cs) => cs.allConfigs.Contains(config));

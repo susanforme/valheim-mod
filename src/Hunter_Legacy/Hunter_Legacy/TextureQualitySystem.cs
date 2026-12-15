@@ -38,7 +38,10 @@ internal static class TextureQualitySystem
 		}
 		_bundle = bundle;
 		_log = logger;
-		_quality = config.Bind("General", "Texture Quality", "HD", new ConfigDescription("Select Vanilla-style or HD textures for this mod. Requires a full game restart.", new AcceptableValueList<string>("Vanilla", "HD"))).Value;
+		_quality = config.Bind("General", "Texture Quality", "HD", new ConfigDescription("Select Vanilla-style or HD textures for this mod. Requires a full game restart.", new AcceptableValueList<string>("Vanilla", "HD"), new ConfigurationManagerAttributes
+		{
+			CustomDrawer = new ValheimCommon.UiText.Options("vc_texture_vanilla", "vc_texture_hd").Draw
+		})).Value;
 		_initialized = true;
 		string[] allAssetNames = bundle.GetAllAssetNames();
 		foreach (string text in allAssetNames)

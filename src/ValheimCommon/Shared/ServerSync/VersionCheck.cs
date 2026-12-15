@@ -1,3 +1,4 @@
+using static ValheimCommon.UiText;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -132,9 +133,9 @@ internal class VersionCheck
 	{
 		if (ReceivedMinimumRequiredVersion == null)
 		{
-			return DisplayName + " is not installed on the server.";
+			return T("vc_net_missing", DisplayName);
 		}
-		return (new System.Version(CurrentVersion) >= new System.Version(ReceivedMinimumRequiredVersion)) ? (DisplayName + " may not be higher than version " + ReceivedCurrentVersion + ". You have version " + CurrentVersion + ".") : (DisplayName + " needs to be at least version " + ReceivedMinimumRequiredVersion + ". You have version " + CurrentVersion + ".");
+		return (new System.Version(CurrentVersion) >= new System.Version(ReceivedMinimumRequiredVersion)) ? T("vc_net_too_new", DisplayName, ReceivedCurrentVersion, CurrentVersion) : T("vc_net_too_old", DisplayName, ReceivedMinimumRequiredVersion, CurrentVersion);
 	}
 
 	private string ErrorServer(ZRpc rpc)
@@ -214,7 +215,7 @@ internal class VersionCheck
 	{
 		if (!__instance.IsServer() && ConfigSync.MissingSnapshots.Any())
 		{
-			syncError = (ValheimCommon.Language.Chinese ? "未收到完整的服务器配置，请检查模组版本。 " : "Missing server settings. Check mod versions. ") + string.Join(", ", ConfigSync.MissingSnapshots);
+			syncError = T("vc_net_sync", string.Join(", ", ConfigSync.MissingSnapshots));
 			Debug.LogError(syncError);
 			Logout();
 			return false;
@@ -312,7 +313,7 @@ internal class VersionCheck
 			if (!__instance.m_connectionFailedError.text.Contains(item.Key))
 			{
 				TMP_Text connectionFailedError2 = __instance.m_connectionFailedError;
-				connectionFailedError2.text = connectionFailedError2.text + "\nServer expects you to have " + item.Key + " (Version: " + item.Value + ") installed.";
+				connectionFailedError2.text = connectionFailedError2.text + "\n" + T("vc_net_required", item.Key, item.Value);
 				flag = true;
 			}
 		}

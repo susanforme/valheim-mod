@@ -13,6 +13,8 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using UnityEngine;
 
+using static ValheimCommon.UiText;
+
 namespace CreatureManager;
 
 [PublicAPI]
@@ -420,6 +422,7 @@ public class Creature
 							Category = localizedName
 						}
 					}).ToArray()));
+					ValheimCommon.ConfigLabels.RegisterGenerated(customConfig.config, name, typeof(Creature).Assembly);
 					customConfig.config.SettingChanged += (object _, EventArgs _) =>
 					{
 						configChanged();
@@ -560,14 +563,14 @@ public class Creature
 			GUILayout.Label("% ");
 			string tooltip = GUI.tooltip;
 			bool flag2 = drop.Value.MultiplyDropByLevel;
-			bool flag3 = GUILayout.Toggle(flag2, new GUIContent(flag2 ? "per level" : "fixed", "Loot is multiplied by the creature's level."));
+			bool flag3 = GUILayout.Toggle(flag2, new GUIContent(T(flag2 ? "ms_drop_level" : "ms_drop_fixed"), T("ms_drop_level_hint")));
 			if (flag3 != flag2 && !valueOrDefault)
 			{
 				flag2 = flag3;
 				flag = true;
 			}
 			bool flag4 = drop.Value.DropOnePerPlayer;
-			bool flag5 = GUILayout.Toggle(flag4, new GUIContent(flag4 ? "per player" : "independent", "Drops one per player."));
+			bool flag5 = GUILayout.Toggle(flag4, new GUIContent(T(flag4 ? "ms_drop_player" : "ms_drop_independent"), T("ms_drop_player_hint")));
 			if (flag5 != flag4 && !valueOrDefault)
 			{
 				flag4 = flag5;

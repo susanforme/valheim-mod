@@ -11,6 +11,8 @@ internal static class RiftLocalization
 	{
 		private static void Prefix(ref string __0)
 		{
+			// Jötunn builds this label from the stable Hammer category ID.
+			if (__0 == "$jotunn_cat_dreadrifts") __0 = "⟦dr_title⟧";
 			if (Catalog.Contains(__0))
 			{
 				__0 = Catalog.Resolve(__0, Language.Chinese);

@@ -173,7 +173,6 @@ public class Localizer
 			localizationObjects.Add(new WeakReference<Localization>(__instance));
 		}
 		localizationLanguage.Add(__instance, language);
-		if (__instance == Localization.instance) ValheimCommon.ConfigLabels.Apply(language);
 		Dictionary<string, string> texts = new Dictionary<string, string>();
 		MergeTranslation(texts, ReadEmbeddedTranslation(typeof(Localizer).Assembly, "English.Shared"), "English.Shared");
 		if (ValheimCommon.Language.IsChinese(language))
@@ -185,6 +184,7 @@ public class Localizer
 		{
 			UpdatePlaceholderText(__instance, key);
 		}
+		if (__instance == Localization.instance) ValheimCommon.ConfigLabels.Apply(language);
 	}
 
 	private static void MergePlugin(BaseUnityPlugin plugin, string language, Dictionary<string, string> texts)

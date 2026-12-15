@@ -1,3 +1,4 @@
+using static ValheimCommon.UiText;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -587,8 +588,8 @@ public static class CustomSkills
 		Skills.Skill skill = __instance.GetSkill(registeredSkill.Type);
 		skill.m_level += value;
 		skill.m_level = Mathf.Clamp(skill.m_level, 0f, 100f);
-		___m_player?.Message(MessageHud.MessageType.TopLeft, "Skill increased " + Localization.instance.Localize("$skill_" + (int)registeredSkill.Type) + ": " + (int)skill.m_level, 0, skill.m_info.m_icon);
-		Console.instance?.Print("Skill " + registeredSkill.ConsoleName + " = " + skill.m_level);
+		___m_player?.Message(MessageHud.MessageType.TopLeft, T("vc_skill_increased", Localization.instance.Localize("$skill_" + (int)registeredSkill.Type), (int)skill.m_level), 0, skill.m_info.m_icon);
+		Console.instance?.Print(T("vc_skill_value", registeredSkill.ConsoleName, skill.m_level));
 		return false;
 	}
 
@@ -600,7 +601,7 @@ public static class CustomSkills
 			return true;
 		}
 		__instance.ResetSkill(registeredSkill.Type);
-		Console.instance?.Print("Skill " + registeredSkill.ConsoleName + " reset");
+		Console.instance?.Print(T("vc_skill_reset", registeredSkill.ConsoleName));
 		return false;
 	}
 

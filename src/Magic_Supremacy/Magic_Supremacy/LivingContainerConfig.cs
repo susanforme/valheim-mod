@@ -1,3 +1,4 @@
+using static ValheimCommon.UiText;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -125,39 +126,46 @@ internal static class LivingContainerConfig
 			select l).ToList();
 		GUILayout.BeginVertical();
 		GUILayout.BeginHorizontal();
-		GUILayout.Label("Prefab", GUILayout.Width(200f));
-		GUILayout.Label("Min", GUILayout.Width(36f));
-		GUILayout.Label("Max", GUILayout.Width(36f));
-		GUILayout.Label("Ratio", GUILayout.Width(44f));
-		GUILayout.Space(22f);
+		GUILayout.Label(T("ms_editor_prefab"), GUILayout.Width(200f));
+		GUILayout.Label(T("ms_editor_min"), GUILayout.Width(46f));
+		GUILayout.Label(T("ms_editor_max"), GUILayout.Width(46f));
+		GUILayout.Label(T("ms_editor_ratio"), GUILayout.Width(44f));
+		GUILayout.Space(68f);
 		GUILayout.EndHorizontal();
+		bool changed = false;
 		for (int num = 0; num < list.Count; num++)
 		{
 			string[] array = list[num].Split(',');
 			if (array.Length >= 4)
 			{
 				GUILayout.BeginHorizontal();
-				array[0] = GUILayout.TextField(array[0], GUILayout.Width(200f));
-				array[1] = GUILayout.TextField(array[1], GUILayout.Width(36f));
-				array[2] = GUILayout.TextField(array[2], GUILayout.Width(36f));
+				string shown = array[0] == "ItemPrefab" ? T("vc_field_prefab") : array[0];
+				string edited = GUILayout.TextField(shown, GUILayout.Width(200f));
+				if (edited != shown) array[0] = edited;
+				array[1] = GUILayout.TextField(array[1], GUILayout.Width(46f));
+				array[2] = GUILayout.TextField(array[2], GUILayout.Width(46f));
 				array[3] = GUILayout.TextField(array[3], GUILayout.Width(44f));
-				if (GUILayout.Button("X", GUILayout.Width(22f)))
+				if (GUILayout.Button(T("vc_editor_remove"), GUILayout.Width(68f)))
 				{
 					list.RemoveAt(num);
+					changed = true;
 					num--;
 				}
 				else
 				{
-					list[num] = string.Join(",", array);
+					string row = string.Join(",", array);
+					changed |= row != list[num];
+					list[num] = row;
 				}
 				GUILayout.EndHorizontal();
 			}
 		}
-		if (GUILayout.Button("+ Add Entry", GUILayout.Width(120f)))
+		if (GUILayout.Button(T("ms_editor_add_entry"), GUILayout.Width(120f)))
 		{
 			list.Add("ItemPrefab,1,1,1");
+			changed = true;
 		}
-		entry.BoxedValue = string.Join("\n", list);
+		if (changed && ConfigSync.CanEdit(entry)) entry.BoxedValue = string.Join("\n", list);
 		GUILayout.EndVertical();
 	}
 }

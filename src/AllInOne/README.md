@@ -2,7 +2,7 @@
 
 基于 [leka2002 的 Unbound v41](https://www.nexusmods.com/valheim/mods/3702) 整理。项目使用 .NET Framework 4.8，主插件与移植模块编译到同一个 `AllInOne.dll`。
 
-[内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
+[中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
 **48.0.26** 建筑合批先筛选可合并的组，地形接缝只上传变化的通道。移动地点占比高时回到原版查询，小任务减少并行调度，重复采样复用高度缓冲。沿用现有开关。各端一同更新主插件和预加载器并重启。详见[第七轮复查与离线测试](Performance.md)。
 
