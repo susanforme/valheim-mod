@@ -1,0 +1,253 @@
+using System.Reflection;
+using System.Reflection.Emit;
+using AllInOne.CommunityPatch;
+using HarmonyLib;
+using UnityEngine;
+using Mono.Cecil;
+using Instruction = Mono.Cecil.Cil.Instruction;
+
+// Read the game's IL from the reference, including real locals and branch
+// targets. No Unity process or native detours are involved in these checks.
+static class Bindings
+{
+    const BindingFlags Hidden = BindingFlags.Static | BindingFlags.NonPublic;
+    static readonly Dictionary<short, OpCode> Opcodes = typeof(OpCodes).GetFields()
+        .Select(f => (OpCode)f.GetValue(null)).ToDictionary(op => op.Value);
+
+    internal static Action<HeightmapBuilder, HeightmapBuilder.HMBuildData> Verify()
+    {
+        using var game = ModuleDefinition.ReadModule(typeof(HeightmapBuilder).Assembly.Location);
+        (ILGenerator, List<CodeInstruction>) Read(MethodInfo method, DynamicMethod target)
+        {
+            var il = target.GetILGenerator();
+            var locals = method.GetMethodBody().LocalVariables.Select(v => il.DeclareLocal(v.LocalType)).ToArray();
+            var source = (MethodDefinition)game.LookupToken(method.MetadataToken);
+            var labels = source.Body.Instructions.Select(op => op.Operand).OfType<Instruction>()
+                .Distinct().ToDictionary(i => i, _ => il.DefineLabel());
+            var code = new List<CodeInstruction>();
+            foreach (var ins in source.Body.Instructions)
+            {
+                object operand = ins.Operand switch
+                {
+                    Instruction jump => labels[jump],
+                    ParameterDefinition parameter => (byte)(parameter.Index + (method.IsStatic ? 0 : 1)),
+                    Mono.Cecil.Cil.VariableDefinition local => locals[local.Index],
+                    MemberReference member => method.Module.ResolveMember(member.MetadataToken.ToInt32()),
+                    _ => ins.Operand
+                };
+                var op = new CodeInstruction(Opcodes[ins.OpCode.Value], operand);
+                if (labels.TryGetValue(ins, out var label)) op.labels.Add(label);
+                code.Add(op);
+            }
+            return (il, code);
+        }
+        static List<CodeInstruction> Rewrite(Type patch, params object[] args) =>
+            ((IEnumerable<CodeInstruction>)patch.GetMethod("Transpiler", Hidden).Invoke(null, args)).ToList();
+
+        foreach (var (patch, method, call) in new[]
+        {
+            (typeof(PathTiles), typeof(Pathfinding).GetMethod("GetPath"), "Touch"),
+            (typeof(SolidHeights), typeof(ZoneSystem).GetMethod("GetSolidHeight", [typeof(UnityEngine.Vector3),
+                typeof(float), typeof(float).MakeByRefType(), typeof(UnityEngine.Transform)]), "Read"),
+            (typeof(SupportPairs), typeof(WearNTear).GetMethod("UpdateSupport"), "Evaluate")
+        })
+        {
+            var (il, body) = Read(method, new DynamicMethod("probe", typeof(void), Type.EmptyTypes));
+            var changed = patch == typeof(PathTiles) ? Rewrite(patch, body, method) : Rewrite(patch, body, il, method);
+            if (changed.Count(op => op.operand is MethodInfo m && m.DeclaringType == patch && m.Name == call) != 1)
+                throw new Exception("Missing patch on " + method);
+            foreach (var branch in changed.Where(op => op.operand is Label))
+                if (changed.Count(op => op.labels.Contains((Label)branch.operand)) != 1)
+                    throw new Exception("Dangling branch in " + method);
+        }
+
+        // Reassess caching if walking ever repeats a hash within one update.
+        var walking = game.GetType("Character").Methods.Single(m => m.Name == "UpdateWalking");
+        var boolCalls = walking.Body.Instructions.Where(op => op.Operand is MethodReference { Name: "SetBool" } method &&
+            method.DeclaringType.Name == "ZSyncAnimation").ToArray();
+        var parameters = new HashSet<string>();
+        foreach (var call in boolCalls)
+        {
+            var load = call.Previous;
+            while (load != null && load.OpCode != Mono.Cecil.Cil.OpCodes.Ldsfld) load = load.Previous;
+            if (load?.Operand is not FieldReference hash || hash.DeclaringType.Name != "Character" ||
+                hash.FieldType.FullName != "System.Int32" || !parameters.Add(hash.Name))
+                throw new Exception("Review walking animation parameter reuse");
+        }
+        if (parameters.Count != 7) throw new Exception("Walking parameter count changed");
+        System.Console.WriteLine($"Walking: {boolCalls.Length} bool calls, {parameters.Count} distinct hash fields.");
+
+        foreach (var (patch, type, method, expected) in new[]
+        {
+            (typeof(VegetationSamples), typeof(ZoneSystem), "PlaceVegetation", 3),
+            (typeof(EquipmentFields), typeof(VisEquipment), "UpdateEquipmentVisuals", 20),
+            (typeof(ActiveAreas), typeof(ZDOMan), "ReleaseNearbyZDOS", 2),
+            (typeof(MistQueries), typeof(ParticleMist), "Emit", 4),
+            (typeof(MistQueries), typeof(ParticleMist), "MisterEmit", 2)
+        })
+        {
+            var source = QueryHooks.Unique(type, method);
+            var (il, inputBody) = Read(source, new DynamicMethod("probe", typeof(void), Type.EmptyTypes));
+            var output = Rewrite(patch, inputBody, il, source);
+            int count = output.Count(op => op.operand is MethodInfo m && m.DeclaringType == patch);
+            if (count != expected || output.Count != inputBody.Count + count)
+                throw new Exception($"Missing {method} patch, got {count} calls");
+            var untouched = inputBody.Where(op => op.operand is MethodInfo m &&
+                m.Name is "SetOwner" or "IsInPeerActiveArea" or "GetOwner" or "Emit" or "Range" or "get_onUnitSphere");
+            if (!untouched.SequenceEqual(output.Where(untouched.Contains)))
+                throw new Exception("Ownership or particle calls changed");
+            if (method == "Emit")
+            {
+                var broken = inputBody.Where(op => op.operand is not MethodInfo { Name: "IsInsideOtherDemister" }).ToList();
+                if (!Rewrite(patch, broken, il, source).SequenceEqual(broken))
+                    throw new Exception("Partial mist rewrite");
+                Rewrite(patch, inputBody, il, source);
+            }
+        }
+
+        // Execute the original area predicate, passing the two singleton values
+        // as arguments so no graphics manager or network scene is needed.
+        var bounds = new DynamicMethod("bounds", typeof(bool),
+            [typeof(Vector2s), typeof(Vector3), typeof(SimulationDistance), typeof(float)], typeof(Bindings), true);
+        var (areaIL, area) = Read(typeof(ZNetScene).GetMethod("PointInsideActiveArea"), bounds);
+        if (area[4].operand is not MethodInfo { Name: "GetSyncedSimulationDistance" } ||
+            area[7].operand is not FieldInfo { Name: "m_zoneSize" })
+            throw new Exception("Unexpected area inputs");
+        area[3] = new(OpCodes.Ldarg_2);
+        area[4] = new(OpCodes.Nop);
+        area[6] = new(OpCodes.Ldarg_3);
+        area[7] = new(OpCodes.Nop);
+        Emit(areaIL, area);
+        BatchChecks.Area = bounds.CreateDelegate<Func<Vector2s, Vector3, SimulationDistance, float, bool>>();
+        var getters = (IEnumerable<MethodBase>)typeof(ZdoReads).GetMethod("Targets", Hidden).Invoke(null, null);
+        foreach (MethodInfo get in getters)
+        {
+            var signature = get.GetParameters().Select(p => p.ParameterType).ToArray();
+            var read = new DynamicMethod("read", get.ReturnType, signature, typeof(Bindings), true);
+            var (il, inputGet) = Read(get, read);
+            var output = Rewrite(typeof(ZdoReads), inputGet, get);
+            if (output.Count(op => op.operand is MethodInfo { Name: "Read" }) != 1)
+                throw new Exception("ZDO getter mismatch " + get);
+            Emit(il, output);
+            BatchChecks.Getters.Add(get.ReturnType, read);
+        }
+        if (BatchChecks.Getters.Count != 7 || QueryHooks.Unique(typeof(ZDOHelper), "GetValueOrDefault")
+            .GetMethodBody().GetILAsByteArray().Length != 26) throw new Exception("Missing ZDO getter");
+
+        var ttl = typeof(ZoneSystem).GetMethod("UpdateTTL");
+        var (_, ttlCode) = Read(ttl, new DynamicMethod("ttl", typeof(void), Type.EmptyTypes));
+        var occupancy = Rewrite(typeof(ZoneOccupancy), ttlCode);
+        if (occupancy.Count(op => op.operand is MethodInfo { Name: "Occupied" }) != 1 ||
+            occupancy.Count(op => op.operand is MethodInfo { Name: "Destroy" }) != 1 ||
+            occupancy.Count(op => op.operand is MethodInfo { Name: "Remove" }) != 1)
+            throw new Exception("TTL occupancy hook or original unload missing");
+        if (typeof(Location).GetMethod("GetZoneLocation", [typeof(Vector2s)]).GetMethodBody().GetILAsByteArray().Length != 78 ||
+            typeof(Location).GetMethod("GetZoneLocation", [typeof(Vector3)]).GetMethodBody().GetILAsByteArray().Length != 85 ||
+            typeof(ZNetScene).GetMethod("HaveInstanceInSector").GetMethodBody().GetILAsByteArray().Length != 113 ||
+            QueryHooks.Unique(typeof(ZDOHelper), "Init").GetMethodBody().GetILAsByteArray().Length != 22 ||
+            QueryHooks.Unique(typeof(ZDOHelper), "InitAndSet").GetMethodBody().GetILAsByteArray().Length != 22)
+            throw new Exception("Unexpected reference signatures");
+        var writes = (IEnumerable<MethodBase>)typeof(ZdoWrites).GetMethod("Targets", Hidden).Invoke(null, null);
+        foreach (MethodInfo set in writes)
+        {
+            var signature = set.GetParameters().Select(p => p.ParameterType).ToArray();
+            var write = new DynamicMethod("set", typeof(bool), signature, typeof(Bindings), true);
+            var (il, inputSet) = Read(set, write);
+            var changed = Rewrite(typeof(ZdoWrites), inputSet, set);
+            if (changed.Count(op => op.operand is MethodInfo { Name: "Write" }) != 1)
+                throw new Exception("ZDO wrapper mismatch " + set);
+            Emit(il, changed);
+            WorldChecks.Setters.Add(signature[2], write);
+        }
+        if (WorldChecks.Setters.Count != 7) throw new Exception("Missing ZDO setter");
+
+        // Execute the reference game's support loop without instantiating a
+        // Unity building. Supply the two scratch lists and local inputs directly.
+        var support = typeof(WearNTear).GetMethod("UpdateSupport");
+        var pairs = new DynamicMethod("pairLoop", typeof(float),
+            [typeof(List<Vector3>), typeof(List<float>), typeof(Vector3), typeof(float)], typeof(Bindings), true);
+        var (builder, ops) = Read(support, pairs);
+        int begin = ops.FindIndex(ops.FindLastIndex(op => op.operand is MethodInfo { Name: "GetSupport" }),
+            op => op.operand is FieldInfo { Name: "s_tempSupportPoints" });
+        var done = (Label)ops[begin + 3].operand;
+        int end = ops.FindIndex(begin, op => op.labels.Contains(done));
+        var center = ops.Select(op => op.operand).OfType<LocalBuilder>().First(local => local.LocalIndex == 5);
+        var value = ops.Select(op => op.operand).OfType<LocalBuilder>().First(local => local.LocalIndex == 7);
+        builder.Emit(OpCodes.Ldarg_2);
+        builder.Emit(OpCodes.Stloc, center);
+        builder.Emit(OpCodes.Ldarg_3);
+        builder.Emit(OpCodes.Stloc, value);
+        var loop = ops.GetRange(begin, end - begin);
+        foreach (var op in loop)
+        {
+            if (op.operand is not FieldInfo field || op.opcode != OpCodes.Ldsfld) continue;
+            op.opcode = field.Name switch
+            {
+                "s_tempSupportPoints" => OpCodes.Ldarg_0,
+                "s_tempSupportPointValues" => OpCodes.Ldarg_1,
+                _ => throw new Exception("Unexpected shared scratch data")
+            };
+            op.operand = null;
+        }
+        Emit(builder, loop);
+        builder.MarkLabel(done);
+        builder.Emit(OpCodes.Ldloc, value);
+        builder.Emit(OpCodes.Ret);
+        SimulationChecks.ReferencePairs = pairs.CreateDelegate<Func<List<Vector3>, List<float>, Vector3, float, float>>();
+
+        var save = typeof(ZDOExtraData).GetMethod("PrepareSave");
+        var (gen, input) = Read(save, new DynamicMethod("save", typeof(void), Type.EmptyTypes));
+        var snapshot = Rewrite(typeof(ChunkSnapshot), input, gen);
+        if (snapshot.Count(op => op.operand is MethodInfo { Name: "Copy" }) != 7 ||
+            snapshot[1].operand is not MethodInfo { Name: "TryBatch" } ||
+            !snapshot[24].labels.Contains((Label)snapshot[2].operand))
+            throw new Exception("Save branch did not preserve the connection table");
+
+        var methods = (IEnumerable<MethodBase>)typeof(LocalTransforms).GetMethod("TargetMethods", Hidden).Invoke(null, null);
+        int replaced = 0;
+        foreach (MethodInfo method in methods)
+        {
+            var (generator, body) = Read(method, new DynamicMethod("transform", typeof(void), Type.EmptyTypes));
+            int expected = body.Where((op, i) => i > 0 && body[i - 1].opcode == OpCodes.Ldarg_0 &&
+                op.operand is MethodInfo { Name: "get_transform" } && op.labels.Count == 0).Count();
+            var output = Rewrite(typeof(LocalTransforms), body, generator);
+            int calls = output.Count(op => op.operand is MethodInfo { Name: "Own" });
+            if (expected != calls || output.Count != body.Count + calls) throw new Exception(method.Name);
+            replaced += calls;
+        }
+        if (replaced == 0) throw new Exception("No local transform reads found");
+        System.Console.WriteLine($"Reference IL matched seven save fields and {replaced} self-transform reads.");
+
+        var original = typeof(HeightmapBuilder).GetMethod("Build");
+        var target = new DynamicMethod("build", typeof(void),
+            [typeof(HeightmapBuilder), typeof(HeightmapBuilder.HMBuildData)], typeof(Bindings), true);
+        var (emit, instructions) = Read(original, target);
+        var grid = Rewrite(typeof(TerrainJobs), instructions, emit, original);
+        if (grid.Count(op => op.operand is MethodInfo { Name: "Fill" }) != 1) throw new Exception("Missing terrain branch");
+        Emit(emit, grid);
+        return target.CreateDelegate<Action<HeightmapBuilder, HeightmapBuilder.HMBuildData>>();
+    }
+
+    static void Emit(ILGenerator emit, List<CodeInstruction> grid)
+    {
+        foreach (var op in grid)
+        {
+            foreach (var label in op.labels) emit.MarkLabel(label);
+            switch (op.operand)
+            {
+                case null: emit.Emit(op.opcode); break;
+                case FieldInfo f: emit.Emit(op.opcode, f); break;
+                case MethodInfo m: emit.Emit(op.opcode, m); break;
+                case ConstructorInfo c: emit.Emit(op.opcode, c); break;
+                case LocalBuilder l: emit.Emit(op.opcode, l); break;
+                case Label l: emit.Emit(op.opcode, l); break;
+                case Type t: emit.Emit(op.opcode, t); break;
+                case byte i: emit.Emit(op.opcode, i); break;
+                case sbyte i: emit.Emit(op.opcode, i); break;
+                case float f: emit.Emit(op.opcode, f); break;
+                case double d: emit.Emit(op.opcode, d); break;
+                default: throw new Exception(op.ToString());
+            }
+        }
+    }
+}

@@ -20,7 +20,7 @@ public static class TamingProgressHud
 			}
 			if (Time.time >= nextPick)
 			{
-				nextPick = Time.time + 0.25f;
+				nextPick = Time.time + PickInterval;
 				shown = PickCreature(localPlayer);
 				if (shown != null && progressText == null && (failedHud == __instance || !TryCreateText(__instance)))
 				{
@@ -28,7 +28,8 @@ public static class TamingProgressHud
 				}
 				if (progressText != null)
 				{
-					progressText.text = ((shown != null) ? ProgressLine(shown) : "");
+					string text = shown != null ? ProgressLine(shown) : "";
+					if (progressText.text != text) progressText.text = text;
 				}
 			}
 			if (shown == null || progressText == null)
@@ -37,8 +38,9 @@ public static class TamingProgressHud
 				return;
 			}
 			Vector2 anchoredPosition = __instance.m_staminaBar2Root.anchoredPosition;
-			progressText.rectTransform.anchoredPosition = new Vector2(anchoredPosition.x, anchoredPosition.y + 62f);
-			progressText.enabled = true;
+			anchoredPosition.y += OffsetAboveStamina;
+			if (progressText.rectTransform.anchoredPosition != anchoredPosition) progressText.rectTransform.anchoredPosition = anchoredPosition;
+			if (!progressText.enabled) progressText.enabled = true;
 		}
 	}
 
@@ -56,7 +58,7 @@ public static class TamingProgressHud
 
 	private static void Hide()
 	{
-		if (progressText != null)
+		if (progressText != null && progressText.enabled)
 		{
 			progressText.enabled = false;
 		}
@@ -65,32 +67,33 @@ public static class TamingProgressHud
 	private static Tameable PickCreature(Player player)
 	{
 		float value = PerkConfig.TamingProgressDisplayRange.Value;
+		if (!(value >= 0)) return null;
+		float nearestSquared = value * value;
 		Vector3 position = player.transform.position;
 		Character hoverCreature = player.GetHoverCreature();
 		if (hoverCreature != null)
 		{
 			Tameable component = hoverCreature.GetComponent<Tameable>();
-			if (AnimalTaming.IsBeingTamed(component) && Vector3.Distance(position, hoverCreature.transform.position) <= value)
+			if ((position - hoverCreature.transform.position).sqrMagnitude <= nearestSquared && AnimalTaming.IsBeingTamed(component))
 			{
 				return component;
 			}
 		}
 		Tameable result = null;
-		float num = value;
 		foreach (Character allCharacter in Character.GetAllCharacters())
 		{
 			if (allCharacter == null || allCharacter.IsPlayer() || allCharacter.IsTamed())
 			{
 				continue;
 			}
-			float num2 = Vector3.Distance(position, allCharacter.transform.position);
-			if (!(num2 > num))
+			float squared = (position - allCharacter.transform.position).sqrMagnitude;
+			if (squared <= nearestSquared)
 			{
 				Tameable component2 = allCharacter.GetComponent<Tameable>();
 				if (AnimalTaming.IsBeingTamed(component2))
 				{
 					result = component2;
-					num = num2;
+					nearestSquared = squared;
 				}
 			}
 		}

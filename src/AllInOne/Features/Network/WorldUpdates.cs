@@ -16,6 +16,8 @@ internal static class WorldUpdates
 	internal static void Reset()
 	{
 		schedule = default;
+		weightScene = null;
+		bias = false;
 		Weights.Clear();
 	}
 
@@ -63,6 +65,20 @@ internal static class WorldUpdates
 		return code;
 	}
 
+	[HarmonyPostfix, HarmonyPatch(typeof(ZNetScene), "Awake")]
+	private static void NewPrefabs(ZNetScene __instance)
+	{
+		weightScene = __instance;
+		prefabCount = __instance ? __instance.m_prefabs?.Count ?? 0 : 0;
+		Weights.Clear();
+	}
+
+	private static void CheckPrefabs()
+	{
+		var scene = ZNetScene.instance;
+		if (!ReferenceEquals(weightScene, scene) || scene && prefabCount != scene.m_prefabs?.Count) NewPrefabs(scene);
+	}
+
 	private static int Weight(ZDO data)
 	{
 		int key = data.GetPrefab();
@@ -81,6 +97,7 @@ internal static class WorldUpdates
 	{
 		position = default;
 		if (peer.m_characterID.IsNone()) return false;
+		CheckPrefabs();
 		var data = ZDOMan.instance?.GetZDO(peer.m_characterID);
 		if (data == null || data.GetOwner() != peer.m_uid || Weight(data) != PlayerWeight || DevcommandsCompat.HidePeer(data)) return false;
 		position = data.GetPosition();
@@ -97,11 +114,31 @@ internal static class WorldUpdates
 		instructions.MethodReplacer(AccessTools.Method(typeof(ZNetPeer), "GetRefPos"),
 			AccessTools.Method(typeof(WorldUpdates), nameof(Interest)));
 
+	private static bool bias;
+	private static ZNetScene weightScene;
+	private static int prefabCount;
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZDOMan), "ServerSortSendZDOS")]
+	private static void BeginSort(List<ZDO> __0, out (bool Previous, PerformanceMetrics.Scope Sample) __state)
+	{
+		__state = (bias, PerformanceMetrics.Measure(WorkKind.Network));
+		PerformanceMetrics.Count(WorkKind.Network, __0?.Count ?? 0);
+		bias = NetworkSettings.Enhanced && NetworkSettings.Actors.Value;
+		if (bias) CheckPrefabs();
+	}
+
+	[HarmonyFinalizer, HarmonyPatch(typeof(ZDOMan), "ServerSortSendZDOS")]
+	private static void EndSort((bool Previous, PerformanceMetrics.Scope Sample) __state)
+	{
+		bias = __state.Previous;
+		__state.Sample.Dispose();
+	}
+
 	// Called only in the server sort. Keep the game's age correction and its one
 	// sort by ownership and type. Avoid Unity lookups on the per-object hot path.
 	private static void SetDistance(ZDO data, float distance)
 	{
-		if (NetworkSettings.Compatible && NetworkSettings.Enabled.Value && NetworkSettings.Improvements.Value && NetworkSettings.Actors.Value)
+		if (bias)
 			distance -= Weight(data);
 		data.m_tempSortValue = distance;
 	}

@@ -8,7 +8,7 @@ namespace AllInOne.Logistics;
 
 // Dedicated servers can replicate a remote zone's ZDOs without instantiating
 // its Unity objects. Container positions and policies stay available there.
-internal static class LogisticsWorld
+internal static partial class LogisticsWorld
 {
 	private static class Objects
 	{
@@ -95,14 +95,24 @@ internal static class LogisticsWorld
 
 	internal static List<ZDO> Nearby(Vector3 center, float radius)
 	{
-		var sector = ZoneSystem.GetZone(center);
 		var objects = new List<ZDO>();
-		var seen = new HashSet<ZoneSystem.SectorIndex>();
-		int extent = Mathf.Max(1, Mathf.CeilToInt(radius / 64f));
+		Fill(ZoneSystem.GetZone(center), Extent(radius), objects, new HashSet<ZoneSystem.SectorIndex>());
+		return objects;
+	}
+
+	private static bool HasContainer(int hash)
+	{
+		var root = ZNetScene.instance.GetPrefab(hash);
+		return root && root.GetComponentInChildren<Container>(true) != null;
+	}
+
+	private static int Extent(float radius) => Mathf.Max(1, Mathf.CeilToInt(radius / 64f));
+
+	private static void Fill(Vector2s sector, int extent, List<ZDO> objects, HashSet<ZoneSystem.SectorIndex> seen)
+	{
 		for (int x = -extent; x <= extent; ++x)
 		for (int y = -extent; y <= extent; ++y)
 			Objects.Find(ZDOMan.instance, new Vector2s(sector.x + x, sector.y + y), objects, seen);
-		return objects;
 	}
 
 	internal static Item GroundItem(ZDO record)

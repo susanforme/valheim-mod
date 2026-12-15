@@ -316,10 +316,7 @@ internal static partial class NearbyStorageWindow
 		Caption(singleButton, Loc.T("logistics.window.sort"));
 		Caption(gatherButton, Loc.T("logistics.window.gather"));
 		Caption(unloadButton, Loc.T("logistics.window.unload"));
-		int boxIndex = Nearby.IndexOf(target);
-		string name = Loc.T("logistics.window.boxLabel", boxIndex + 1, Loc.T("logistics.window.sourceDistance", target.Label, target.Distance));
-		if (totals.InBox(boxIndex) > 0) name = Loc.T("logistics.window.stack", name, totals.InBox(boxIndex));
-		destination.text = Loc.T("logistics.window.destination", name);
+		UpdateDestination();
 		summaryText = totals.Visible ? Loc.T("logistics.window.total", totals.Name, totals.Total, totals.Containers) :
 			Loc.T("logistics.window.summary", Nearby.Count, Unified.Count);
 		pageLabel.text = $"{page + 1} / {pages}";
@@ -335,6 +332,14 @@ internal static partial class NearbyStorageWindow
 		unloadButton.gameObject.SetActive(cargo);
 		gatherButton.gameObject.SetActive(!cargo);
 		hint = DefaultHint();
+	}
+
+	private static void UpdateDestination()
+	{
+		int boxIndex = Nearby.IndexOf(target);
+		string name = Loc.T("logistics.window.boxLabel", boxIndex + 1, Loc.T("logistics.window.sourceDistance", target.Label, target.Distance));
+		if (totals.InBox(boxIndex) > 0) name = Loc.T("logistics.window.stack", name, totals.InBox(boxIndex));
+		destination.text = Loc.T("logistics.window.destination", name);
 	}
 
 	private static string DefaultHint() => !showTools && totals.Visible ? summaryText : "";

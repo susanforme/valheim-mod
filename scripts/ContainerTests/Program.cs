@@ -98,14 +98,43 @@ for (int i = 0; i < 1000; ++i)
     Assert(actual.SequenceEqual(boxes.Where(Near)), "Exact query differs from linear scan");
 }
 
+index = new ContainerIndex<Box>(Read, box => box != mobile);
+foreach (var b in boxes) index.Add(b);
+for (int i = 0; i < 1000; ++i)
+{
+    float x = rng.Next(-220, 220), z = rng.Next(-220, 220), radius = rng.Next(1, 201);
+    bool Near(Box b) => (b.X - x) * (b.X - x) + (b.Z - z) * (b.Z - z) <= radius * radius;
+    Assert(index.Candidates(x, z, radius, 20 + i / 6).Where(Near).SequenceEqual(boxes.Where(Near)), "Bucket order differs from linear scan");
+}
+index.Add(mobile);
+mobile.X = -700;
+Assert(index.Candidates(-700, 0, 4, 101).Contains(mobile), "Cart entered bucket");
+mobile.X = 700;
+Assert(!index.Candidates(-700, 0, 4, 102).Contains(mobile), "Cart left bucket");
+var original = (boxes[0].X, boxes[0].Z);
+boxes[0].X = -700;
+boxes[0].Z = 0;
+index.Invalidate();
+Assert(index.Candidates(-700, 0, 4, 102)[0] == boxes[0], "Furniture moved across bins");
+index.Remove(boxes[0]);
+Assert(!index.Candidates(-700, 0, 4, 102).Contains(boxes[0]), "Deleted stationary box");
+Assert(index.Candidates(700, 0, 4, 102).Contains(mobile), "Ordinals after removal");
+
+var oldPoint = (boxes[1].X, boxes[1].Z);
+boxes[1].X = -900;
+boxes[1].Z = 0;
+for (int frame = 103; frame <= 136; ++frame) index.Candidates(-900, 0, 4, frame);
+Assert(index.Candidates(-900, 0, 4, 137).Contains(boxes[1]), "Missed external move during audit");
+(boxes[1].X, boxes[1].Z) = oldPoint;
+(boxes[0].X, boxes[0].Z) = original;
 // Exercise the old linear search and the new broad phase under the same workload.
 // Compare position reads and exact results. Wall time is informative, not a pass threshold.
-foreach (var (size, dense) in new[] { (80, false), (512, false), (80, true) })
+foreach (var (size, dense) in new[] { (80, false), (512, false), (2000, false), (80, true) })
 {
     index.Reset();
     var sample = dense
         ? Enumerable.Range(0, size).Select(i => new Box(i % 10, i / 10)).ToList()
-        : boxes.Take(size).ToList();
+        : size <= 512 ? boxes.Take(size).ToList() : Enumerable.Range(0, size).Select(i => new Box(rng.Next(-250, 250), rng.Next(-250, 250))).ToList();
     foreach (var b in sample) index.Add(b);
     int Measure(bool shared, int frames)
     {

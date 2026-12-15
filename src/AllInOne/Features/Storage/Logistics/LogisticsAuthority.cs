@@ -55,6 +55,7 @@ internal static class LogisticsAuthority
 		Reservations.Clear();
 		ClientLocks.Clear();
 		Jobs.Clear();
+		ground = null;
 		session = null;
 		sequence = groundIndex = 0;
 		nextPoll = nextGround = nextRequest = nextNotice = waitingUntil = 0;
@@ -559,12 +560,40 @@ internal static class LogisticsAuthority
 			renamed ? Loc.T("logistics.renamed") : moved == 0 ? Loc.T("logistics.no_move") : Loc.T("logistics.changed", moved));
 	}
 
+	private sealed class GroundScan
+	{
+		internal readonly LogisticsWorld.PollAreas Areas = new();
+		internal readonly Dictionary<ZDOID, ZDO> Records = new();
+		internal readonly List<ZDO> Drops = new();
+		internal readonly List<(LogisticsWorld.Box Box, float Distance, int Order)> Targets = new();
+	}
+
+	private static GroundScan ground;
+	private static bool collecting;
+
 	private static void CollectGround()
 	{
-		if (Jobs.Count >= 16) return;
+		if (Jobs.Count >= 16 || collecting) return;
+		using var sample = PerformanceMetrics.Measure(WorkKind.Ground);
+		var scan = ground ??= new GroundScan();
+		collecting = true;
+		try { CollectGround(scan); }
+		finally
+		{
+			PerformanceMetrics.Count(WorkKind.Ground, 0, pending: Jobs.Count);
+			scan.Areas.Clear();
+			scan.Records.Clear();
+			scan.Drops.Clear();
+			scan.Targets.Clear();
+			collecting = false;
+		}
+	}
+
+	private static void CollectGround(GroundScan batch)
+	{
 		var peers = ZNet.instance.GetPeers();
 		float scan = Math.Max(40f, GroundStorage.SearchRange);
-		var records = new Dictionary<ZDOID, ZDO>();
+		var records = batch.Records;
 		if (ItemDrop.s_instances != null)
 			foreach (var drop in ItemDrop.s_instances)
 				if (drop && drop.m_nview && drop.m_nview.IsValid())
@@ -572,28 +601,36 @@ internal static class LogisticsAuthority
 		foreach (var peer in peers)
 		{
 			if (!peer.IsReady() || !WorldAccess.PlayerFor(peer.m_uid, out _, out var position)) continue;
-			foreach (var obj in LogisticsWorld.Nearby(position, scan))
+			foreach (var obj in batch.Areas.Read(position, scan))
 				if (WorldAccess.Within(position, obj.GetPosition(), scan) &&
 					obj.GetByteArray(ZDOVars.s_itemData) is { Length: > 2 }) records[obj.m_uid] = obj;
 		}
-		var drops = records.Values.ToArray();
-		if (drops.Length == 0) return;
-		int count = Math.Min(32, drops.Length);
-		if (groundIndex >= drops.Length) groundIndex = 0;
+		var drops = batch.Drops;
+		foreach (var record in records.Values) drops.Add(record);
+		if (drops.Count == 0) return;
+		int count = Math.Min(32, drops.Count);
+		if (groundIndex >= drops.Count) groundIndex = 0;
 		for (int i = 0; i < count && Jobs.Count < 16; ++i)
 		{
 			var drop = drops[groundIndex];
-			groundIndex = (groundIndex + 1) % drops.Length;
-			if (Reserved(drop) || LogisticsWorld.GroundItem(drop) is not Item item || !LogisticsModule.AllowGround(item)) continue;
+			groundIndex = (groundIndex + 1) % drops.Count;
+			if (!drop.IsValid() || Reserved(drop) || LogisticsWorld.GroundItem(drop) is not Item item || !LogisticsModule.AllowGround(item)) continue;
 			var point = drop.GetPosition();
-			var targets = LogisticsWorld.Nearby(point, GroundStorage.SearchRange)
-				.Where(zdo => zdo.GetLong(ZDOVars.s_creator) != 0 && !Reserved(zdo) &&
-					WorldAccess.Within(point, zdo.GetPosition(), GroundStorage.SearchRange + 6f))
-				.Select(LogisticsWorld.FindBox).Where(box => box != null && !box.Cargo && box.Idle &&
-					GroundStorage.CanCollect(box, item, point))
-				.OrderBy(box => (box.Position - point).sqrMagnitude);
-			foreach (var target in targets)
+			var targets = batch.Targets;
+			targets.Clear();
+			float radius = GroundStorage.SearchRange;
+			foreach (var record in batch.Areas.Read(point, radius, storageOnly: true))
 			{
+				if (!record.IsValid() || record.GetLong(ZDOVars.s_creator) == 0 || Reserved(record) ||
+					!WorldAccess.Within(point, record.GetPosition(), radius + 6f)) continue;
+				var box = LogisticsWorld.FindBox(record);
+				if (box == null || box.Cargo || !box.Idle || !GroundStorage.CanCollect(box, item, point)) continue;
+				targets.Add((box, (box.Position - point).sqrMagnitude, targets.Count));
+			}
+			targets.Sort(static (a, b) => a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) : a.Order.CompareTo(b.Order));
+			foreach (var candidate in targets)
+			{
+				var target = candidate.Box;
 				// A full or restricted chest must not keep winning the lease on every poll.
 				if (!LogisticsInventory.CanCollect(target, item)) continue;
 				var job = new Job { Operation = Operation.Ground, User = target.Record.GetLong(ZDOVars.s_creator),

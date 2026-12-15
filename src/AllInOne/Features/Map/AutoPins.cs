@@ -210,6 +210,9 @@ internal static class AutoPins
 			{
 				continue;
 			}
+			// ListAll has already classified the loaded prefabs, including misses.
+			// Avoid crossing into Unity for unrelated buildings and effects.
+			if (Kinds.TryGetValue(key.GetPrefab(), out var known) && known == null) continue;
 			Vector3 position2 = item.Value.transform.position;
 			if (!Character.InInterior(position2) && !(Flat(position2 - position) > num * num))
 			{

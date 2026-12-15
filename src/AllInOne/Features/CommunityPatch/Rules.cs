@@ -17,6 +17,11 @@ internal static class Rules
 	internal static ConfigEntry<float> MaxDelay, Flicker, BossRange;
 	internal static ConfigEntry<float> Retention;
 
+	internal static ConfigEntry<bool> Diagnostics, SceneQueries, SpawnQueries, SupportGroups, TerrainJobs, SaveJobs;
+	internal static ConfigEntry<bool> NavigationTiles, SolidHeights, SupportPairs;
+	internal static ConfigEntry<bool> FieldReads, ActiveAreas, MistQueries, VegetationSamples;
+	internal static ConfigEntry<bool> ZoneOccupancy, LocationZones, ZdoWrites;
+	internal static ConfigEntry<float> DisplayBudget;
 	internal static ConfigEntry<bool> Batch, HeightEdges, PaintEdges, Normals, Shore, Shine, ParallelMap;
 	internal static ConfigEntry<float> ShoreWidth, ForestWidth;
 	internal static ConfigEntry<ShoreGround> Ground;
@@ -31,6 +36,23 @@ internal static class Rules
 		ConfigEntry<bool> Fix(string key, string group = correctness, bool enabled = true, bool local = false) =>
 			ExtensionSettings.Bind("CommunityPatch", group, key, enabled, local: local);
 
+		Diagnostics = Fix("Performance diagnostics", performance, false, local: true);
+		DisplayBudget = ExtensionSettings.Bind("CommunityPatch", "Client config", "Display work budget", 2f, new AcceptableValueRange<float>(0.25f, 10f), local: true);
+		VegetationSamples = Fix("Reuse vegetation samples", performance);
+		FieldReads = Fix("Reuse ZDO reads", performance);
+		ActiveAreas = Fix("Reuse active area bounds", performance);
+		MistQueries = Fix("Reuse mist positions", performance);
+		ZoneOccupancy = Fix("Index zone occupancy", performance);
+		LocationZones = Fix("Index location zones", performance);
+		ZdoWrites = Fix("Reuse ZDO field table", performance);
+		NavigationTiles = Fix("Merge path tile updates", performance);
+		SolidHeights = Fix("Select collision height", performance);
+		SupportPairs = Fix("Prune support pairs", performance);
+		TerrainJobs = Fix("Parallel terrain sampling", performance);
+		SaveJobs = Fix("Parallel save snapshot", performance);
+		SceneQueries = Fix("Reuse scene sectors", performance);
+		SpawnQueries = Fix("Reuse spawn queries", performance);
+		SupportGroups = Fix("Group support callbacks", performance);
 		ParallelMap = ExtensionSettings.Bind("CommunityPatch", "Fixes", "Base game: biome map on all CPU cores", true);
 		Batch = ExtensionSettings.Bind("CommunityPatch", "Client config", "Building Render Batching", true, local: true);
 		HeightEdges = Fix("Fix Terrain Height Seams", terrain, local: true);

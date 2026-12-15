@@ -216,7 +216,7 @@ internal static class AllyTransport
 
 	private static bool IsEligibleAllyPreviewCandidate(Character character, Player player, Vector3 playerPosition, EffectiveCreaturePolicy policy, PortalContext portalContext, float horizontalRadiusSquared, float verticalRadius)
 	{
-		if (character == null || !character.IsTamed() || character.m_nview == null || !character.m_nview.IsValid() || MountTransport.IsHandledAsMount(character) || IsCarriedByPlayer(character) || IsClaimedByAnotherPlayer(character, player))
+		if (character == null || !character.IsTamed() || character.m_nview == null || !character.m_nview.IsValid())
 		{
 			return false;
 		}
@@ -225,6 +225,7 @@ internal static class AllyTransport
 		{
 			return false;
 		}
+		if (MountTransport.IsHandledAsMount(character) || IsCarriedByPlayer(character) || IsClaimedByAnotherPlayer(character, player)) return false;
 		Tameable component = character.GetComponent<Tameable>();
 		bool isFollowingPlayer = character.GetComponent<MonsterAI>()?.GetFollowTarget() == player.gameObject;
 		bool hasCustomName = component != null && !string.IsNullOrWhiteSpace(component.GetText());

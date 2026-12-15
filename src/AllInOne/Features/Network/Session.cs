@@ -17,7 +17,26 @@ internal static class Session
 	private static float nextCheck;
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "Awake")]
-	private static void StartSession() => NetworkSettings.CheckConflicts();
+	private static void StartSession()
+	{
+		NetworkSettings.CheckConflicts();
+		CommunityPatch.ZoneOccupancy.Check();
+		CommunityPatch.LocationZones.Check();
+		CommunityPatch.ZdoWrites.Check();
+		CommunityPatch.ZdoReads.Check();
+		CommunityPatch.ActiveAreas.Check();
+		CommunityPatch.MistQueries.Check();
+		CommunityPatch.VegetationSamples.Check();
+		CommunityPatch.PathTiles.Check();
+		CommunityPatch.SolidHeights.Check();
+		CommunityPatch.SupportPairs.Check();
+		CommunityPatch.TerrainJobs.Check();
+		CommunityPatch.SectorChanges.Check();
+		CommunityPatch.SceneQueries.Check();
+		CommunityPatch.SpawnQueries.Check();
+		CommunityPatch.SupportGroups.Check();
+		if (!Settings.Dedicated) CraftFromContainers.CheckCountPatches();
+	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "OnDestroy")]
 	private static void OnDestroy(ZNet __instance) => EndSession(__instance);
@@ -93,6 +112,20 @@ internal static class Session
 		DevcommandsCompat.Reset();
 		PublicPositions.Reset();
 		WorldUpdates.Reset();
+		CommunityPatch.ZoneOccupancy.Reset();
+		CommunityPatch.LocationZones.Reset();
+		CommunityPatch.ZdoWrites.Reset();
+		CommunityPatch.ZdoReads.Reset();
+		CommunityPatch.ActiveAreas.Reset();
+		CommunityPatch.MistQueries.Reset();
+		CommunityPatch.VegetationSamples.Reset();
+		CommunityPatch.PathTiles.Reset();
+		CommunityPatch.SolidHeights.Reset();
+		CommunityPatch.SupportPairs.Reset();
+		CommunityPatch.TerrainJobs.Reset();
+		CommunityPatch.SceneQueries.Clear();
+		CommunityPatch.SpawnQueries.Clear();
+		PerformanceMetrics.Reset();
 		Production.ResetSession();
 		Durability.Reset();
 		SkillFeatures.SkillModule.ResetSession();

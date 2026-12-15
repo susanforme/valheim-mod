@@ -46,6 +46,10 @@ exact.Add("sToNe", 3, "石斧", "StoneAxe", 1);
 Require(exact.Visible && exact.Name == "石头" && exact.Total == 6 && exact.Containers == 1 &&
 	exact.InBox(0) == 0 && exact.InBox(2) == 6, "Case-insensitive exact prefab match should win.");
 
+exact.Clear();
+Require(!exact.Visible && exact.Total == 0 && exact.Containers == 0 && exact.Name == null, "New search inherited previous exact match.");
+exact.Add("woo", 1, "Wood", "Wood", 7);
+Require(exact.Visible && exact.Total == 7, "Reused search should accept partial matches again.");
 var many = new StorageTotals();
 for (int i = 0; i < 70; i++) many.Add("Stone", i, "Stone", "Stone", 50);
 Require(many.Total == 3500 && many.Containers == 70, "The 64-row display limit must not cap the total.");

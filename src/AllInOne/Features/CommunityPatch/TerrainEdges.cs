@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using HarmonyLib;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -173,10 +172,10 @@ internal static class TerrainEdges
 		z = i < w ? 0 : i < 2 * w ? i - w : i < 3 * w ? w : 4 * w - i;
 	}
 
-	internal static void Tick()
+	internal static void Tick(long deadline)
 	{
-		if (Work.Count == 0) return;
-		long until = Stopwatch.GetTimestamp() + Stopwatch.Frequency / 1000;
+		if (Work.Count == 0 || !FrameBudget.Available(deadline)) return;
+		using var sample = PerformanceMetrics.Measure(WorkKind.Terrain);
 		for (int i = 0; i < 4 && Work.Count > 0; i++)
 		{
 			var tile = Work.Dequeue();
@@ -195,7 +194,8 @@ internal static class TerrainEdges
 				if (!reported) AllInOnePlugin.Log.LogWarning(Loc.T("CommunityPatch.edges.fallback", e.Message));
 				reported = true;
 			}
-			if (Stopwatch.GetTimestamp() >= until) break;
+			PerformanceMetrics.Count(WorkKind.Terrain, 1, pending: Work.Count);
+			if (!FrameBudget.Available(deadline)) break;
 		}
 	}
 

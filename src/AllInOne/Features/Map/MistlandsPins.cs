@@ -104,6 +104,7 @@ internal static class MistlandsPins
 				{
 					continue;
 				}
+				if (Kinds.TryGetValue(item.Key.GetPrefab(), out var known) && string.IsNullOrEmpty(known)) continue;
 				Vector3 position2 = item.Value.transform.position;
 				if (Character.InInterior(position2))
 				{

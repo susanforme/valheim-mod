@@ -27,6 +27,11 @@ void Check(string language, string expected)
     using var reader = new StreamReader(Assembly.GetExecutingAssembly()
         .GetManifestResourceStream($"AllInOne.Localization.{expected}.json")!);
     var words = JObject.Parse(reader.ReadToEnd());
+    foreach (var metric in Enum.GetNames<WorkKind>())
+    {
+        string key = "CommunityPatch.perf." + metric;
+        if (words[key] == null || Loc.T(key) != (string)words[key]) throw new Exception("Missing metric " + key);
+    }
     var storageTitle = Loc.T("logistics.window.titleCount", 18);
     if (!storageTitle.Contains("18") || storageTitle != string.Format((string)words["logistics.window.titleCount"], 18) ||
         Loc.T("logistics.window.outside") != (string)words["logistics.window.outside"])
@@ -84,6 +89,8 @@ game = Localization.instance = new Localization();
 Check("Chinese", "zh");
 Console.WriteLine("Valheim JSON, spawn and archery rules, headless preferences and blueprint language registration passed.");
 DevcommandsChecks.Run();
+AllInOne.CommunityPatch.PerformanceChecks.Run();
+AllInOne.Logistics.LogisticsWorld.CheckAreas();
 AllInOne.TerrainTools.HoeChecks.Run();
 for (uint mode = 0; mode < 1024; mode++)
 {
@@ -107,7 +114,7 @@ class Localization
 }
 namespace UnityEngine
 {
-    static class Time { public static float unscaledTime; }
+    static class Time { public static int frameCount; public static float unscaledTime; }
     static class PlayerPrefs
     {
         public static int Reads;
@@ -117,6 +124,6 @@ namespace UnityEngine
 namespace AllInOne
 {
     static class DataPaths { internal static string LanguageFile(string code) => null; }
-    static class AllInOnePlugin { internal static LogSink Log { get; } = new(); }
-    class LogSink { public void LogWarning(string message) => throw new Exception(message); }
+    static class AllInOnePlugin { internal const string PluginGuid = "Test"; internal static LogSink Log { get; } = new(); }
+    class LogSink { public void LogInfo(string message) {} public void LogWarning(string message) => throw new Exception(message); }
 }

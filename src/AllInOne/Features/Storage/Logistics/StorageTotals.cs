@@ -17,6 +17,14 @@ internal sealed class StorageTotals
 	internal bool Visible => !ambiguous && Total > 0;
 	internal long InBox(int index) => Visible && counts.TryGetValue(index, out long value) ? value : 0;
 
+	internal void Clear()
+	{
+		counts.Clear();
+		Name = key = null;
+		Total = 0;
+		exact = ambiguous = false;
+	}
+
 	internal void Add(string query, int index, string name, string prefab, int count)
 	{
 		bool match = string.Equals(name, query, StringComparison.OrdinalIgnoreCase) ||

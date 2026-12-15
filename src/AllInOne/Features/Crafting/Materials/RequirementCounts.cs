@@ -12,13 +12,58 @@ namespace AllInOne;
 
 internal static partial class CraftFromContainers
 {
+	internal static void CheckCountPatches() => RequirementPanel.CheckCompatibility();
+
 	// A requirement panel redraw can query every ingredient individually. Keep
 	// its filtered list only for this call. Allocation always does a fresh query.
 	[HarmonyPatch]
 	private static class RequirementPanel
 	{
-		internal static bool Drawing;
-		internal static List<Container> Boxes;
+		private static readonly MaterialCountSnapshot Shared = new();
+		private static MaterialCountSnapshot snapshot;
+		private static List<Container> fallback;
+		private static int depth;
+		private static bool compatible;
+
+		internal static int Count(Player player, string name, int needed)
+		{
+			using var sample = PerformanceMetrics.Measure(WorkKind.Materials);
+			if (depth != 1) return Stored(GetNearbyContainers(player.transform.position), name, needed);
+			if (!compatible) return Stored(fallback ??= GetNearbyContainers(player.transform.position), name, needed);
+			if (snapshot == null)
+			{
+				bool reserve = ResourceRules.CraftLeaveOne;
+				int checkedItems = 0;
+				Shared.Clear();
+				foreach (var box in GetNearbyContainers(player.transform.position))
+				{
+					Shared.BeginBox();
+					foreach (var item in box.GetInventory().GetAllItems())
+					{
+						++checkedItems;
+						if (item?.m_shared != null && item.m_worldLevel >= Game.m_worldLevel)
+							Shared.Add(item.m_shared.m_name, item.m_stack, reserve);
+					}
+				}
+				PerformanceMetrics.Count(WorkKind.Materials, checkedItems);
+				snapshot = Shared;
+			}
+			else PerformanceMetrics.Count(WorkKind.Materials, 0, 1);
+			return snapshot.Read(name, needed);
+		}
+
+		internal static void CheckCompatibility()
+		{
+			compatible = false;
+			var method = AccessTools.Method(typeof(Inventory), nameof(Inventory.CountItems),
+				new[] { typeof(string), typeof(int), typeof(bool) });
+			if (method != null)
+			{
+				var hooks = Harmony.GetPatchInfo(method);
+				compatible = hooks == null || !System.Linq.Enumerable.Any(hooks.Owners, owner => owner != AllInOnePlugin.PluginGuid);
+			}
+			if (!compatible) CommunityPatch.QueryHooks.Warn("Inventory.CountItems");
+		}
 
 		[HarmonyTargetMethods]
 		private static IEnumerable<System.Reflection.MethodBase> Targets()
@@ -27,14 +72,20 @@ internal static partial class CraftFromContainers
 			yield return AccessTools.Method(typeof(Hud), nameof(Hud.SetupPieceInfo));
 		}
 
-		private static void Prefix(out (bool, List<Container>) __state)
+		private static void Prefix(out bool __state)
 		{
-			__state = (Drawing, Boxes);
-			Drawing = true;
-			Boxes = null;
+			__state = true;
+			++depth;
 		}
 
-		private static void Finalizer((bool, List<Container>) __state) => (Drawing, Boxes) = __state;
+		private static void Finalizer(bool __state)
+		{
+			if (!__state) return;
+			if (--depth != 0) return;
+			fallback = null;
+			snapshot = null;
+			Shared.Clear();
+		}
 	}
 
 	// One cost, one read-only inventory snapshot and one renderer per ingredient.
@@ -66,9 +117,7 @@ internal static partial class CraftFromContainers
 			{
 				int needed = fullCount ? int.MaxValue - available : required - available;
 				bool shortage = available < required;
-				var boxes = RequirementPanel.Drawing ? RequirementPanel.Boxes ??= GetNearbyContainers(player.transform.position)
-					: GetNearbyContainers(player.transform.position);
-				available += Stored(boxes, name, needed);
+				available += RequirementPanel.Count(player, name, needed);
 				if (shortage && available >= required)
 					label.color = Mathf.Sin(Time.time * 10f) > 0f ? flashColor.Value : unFlashColor.Value;
 			}

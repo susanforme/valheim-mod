@@ -35,7 +35,7 @@ internal static class ModUtils
 
 	internal static bool HasGrowSpace(Plant plant, Vector3 position)
 	{
-		return Physics.OverlapSphere(position, plant.m_growRadius, PlantCollisionMask).Length == 0;
+		return !Physics.CheckSphere(position, plant.m_growRadius, PlantCollisionMask, QueryTriggerInteraction.UseGlobal);
 	}
 
 	internal static bool PositionHasCollisions(Vector3 position)

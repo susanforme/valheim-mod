@@ -105,6 +105,9 @@ internal static class PackAssets
 		Database.Clear();
 		LongshipUpgrades.ItemNameTokens.Clear();
 		WorldBudget.Reset();
+		PerformanceMetrics.Reset();
+		SceneQueries.Clear();
+		SpawnQueries.Clear();
 		ContainerScanner.Reset();
 		if (!Settings.Dedicated)
 		{

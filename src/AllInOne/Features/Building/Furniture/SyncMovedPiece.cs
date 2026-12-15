@@ -53,9 +53,9 @@ internal static class SyncMovedPiece
 				if (map != next)
 				{
 					var reset = AccessTools.MethodDelegate<Action>(AccessTools.Method(typeof(WearNTear), "ClearCachedSupport"), wear);
-					if (map) map.m_clearConnectedWearNTearCache -= reset;
+					if (map) CommunityPatch.SupportGroups.Remove(map, reset);
 					Ground(wear) = next;
-					if (next) next.m_clearConnectedWearNTearCache += reset;
+					if (next) CommunityPatch.SupportGroups.Add(next, reset);
 				}
 			}
 			foreach (var area in go.GetComponentsInChildren<EffectArea>(true))

@@ -13,6 +13,8 @@ internal static class PublicPositions
 	private static Dictionary<ZDOID, Track> tracks = new(), staging = new();
 	private static float next, expires;
 	private static bool sent;
+	private static ZPackage broadcast;
+	private static readonly Dictionary<ZDOID, Vector3> Published = new();
 
 	private readonly struct Track
 	{
@@ -36,6 +38,8 @@ internal static class PublicPositions
 	{
 		next = expires = 0;
 		sent = false;
+		broadcast = null;
+		Published.Clear();
 		Snapshot.Clear();
 		tracks.Clear();
 		staging.Clear();
@@ -76,16 +80,32 @@ internal static class PublicPositions
 		if (!sent && Snapshot.Count == 0) return;
 		sent = Snapshot.Count > 0;
 		if (NetworkSettings.Interpolate) Commit(now);
-		var packet = NetworkProtocol.CreatePacket();
-		packet.Write(Snapshot.Count);
-		foreach (var pair in Snapshot)
+		// Keep sending at the configured cadence, including to late arrivals.
+		// Only reuse the serialized packet if every public ID and coordinate matches.
+		if (!Unchanged())
 		{
-			packet.Write(pair.Key);
-			packet.Write(pair.Value);
+			broadcast = NetworkProtocol.CreatePacket();
+			broadcast.Write(Snapshot.Count);
+			Published.Clear();
+			foreach (var pair in Snapshot)
+			{
+				broadcast.Write(pair.Key);
+				broadcast.Write(pair.Value);
+				Published.Add(pair.Key, pair.Value);
+			}
 		}
+		broadcast.SetPos(0);
 		foreach (var peer in net.m_peers)
 			if (peer.IsReady() && peer.m_rpc.IsConnected())
-				peer.m_rpc.Invoke(NetworkProtocol.PublicPositions, packet);
+				peer.m_rpc.Invoke(NetworkProtocol.PublicPositions, broadcast);
+	}
+
+	private static bool Unchanged()
+	{
+		if (broadcast == null || Published.Count != Snapshot.Count) return false;
+		foreach (var pair in Snapshot)
+			if (!Published.TryGetValue(pair.Key, out var position) || !position.Equals(pair.Value)) return false;
+		return true;
 	}
 
 	internal static void Receive(ZRpc rpc, ZPackage packet)

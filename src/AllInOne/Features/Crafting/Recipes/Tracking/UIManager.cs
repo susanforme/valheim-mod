@@ -1888,7 +1888,7 @@ internal class UIManager
 				{
 					RestoreMaterialCell(gatheringItemUI);
 				}
-				if (gatheringItemUI.Icon != null)
+				if (gatheringItemUI.Icon != null && gatheringItemUI.Icon.sprite != gatheringItemData.Icon)
 				{
 					gatheringItemUI.Icon.sprite = gatheringItemData.Icon;
 				}

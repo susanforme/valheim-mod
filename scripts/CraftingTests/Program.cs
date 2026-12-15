@@ -180,7 +180,29 @@ Require(expiry.Reply(13, true, 1) && !expiry.Use(new() { ("seed", 1) }, 5), "Exp
 var refusal = new PlantBudget<string>(14, 1, 10f);
 refusal.Add("seed", 1);
 Require(refusal.Reply(14, false, 2) && !refusal.Use(new() { ("seed", 1) }, 3), "Denied grid authorization reused");
-Console.WriteLine("Crafting tests passed");
+var preview = new MaterialCountSnapshot();
+int Preview()
+{
+	preview.Clear();
+	for (int box = 0; box < 80; ++box)
+	{
+		preview.BeginBox();
+		preview.Add("wood", 5, true);
+		preview.Add("wood", 2, true);
+		preview.Add("stone", 1, true);
+		preview.Add("iron", 4, false);
+	}
+	return preview.Read("wood", int.MaxValue);
+}
+Require(Preview() == 480 && preview.Read("wood", 10) == 10 && preview.Read("stone", 8) == 0 &&
+	preview.Read("iron", 500) == 320, "Per-box reserve, repeated stacks or count cap changed.");
+long allocated = GC.GetAllocatedBytesForCurrentThread();
+for (int i = 0; i < 1000; i++) Preview();
+long bytes = GC.GetAllocatedBytesForCurrentThread() - allocated;
+Require(bytes == 0, "Material counts allocated after warm-up.");
+preview.Clear();
+Require(preview.Read("wood", 32) == 0, "Stale material preview");
+Console.WriteLine($"Crafting tests passed, 80 boxes x 1000 preview counts allocated {bytes} bytes.");
 
 sealed class Stock(bool reserve, int low, int high) : IMaterialSource
 {

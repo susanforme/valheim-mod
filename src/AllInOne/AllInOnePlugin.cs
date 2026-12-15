@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.19";
+	public const string PluginVersion = "48.0.24";
 
 	internal static ManualLogSource Log;
 
@@ -593,6 +593,10 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void Update()
 	{
 		Settings.PollServerConfig();
+		PerformanceMetrics.Poll();
+		CommunityPatch.ZdoWrites.Poll();
+		CommunityPatch.ZdoReads.Poll();
+		CommunityPatch.TerrainJobs.Poll();
 		PeerSession.Tick();
 		CraftingModule.Tick();
 		InventoryModule.Tick();
@@ -648,8 +652,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		}
 		else ResourceTurn.Reset();
 		if (Settings.Dedicated || !Settings.Ready) return;
-		CommunityPatch.Client.TerrainEdges.Tick();
-		CommunityPatch.Client.BuildingBatch.Tick();
+		CommunityPatch.Client.FrameBudget.Tick();
 		InventoryModule.LateTick();
 		AllInOne.CraftFromContainers.LateUpdate();
 	}

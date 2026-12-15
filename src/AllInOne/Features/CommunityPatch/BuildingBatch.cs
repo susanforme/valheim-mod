@@ -47,6 +47,7 @@ internal static class BuildingBatch
 	private static readonly int UV = Shader.PropertyToID("_UVOffset"), Ash = Shader.PropertyToID("_TakingAshlandsDamage"),
 		Snow = Shader.PropertyToID("_SnowLevel"), Noise = Shader.PropertyToID("_ValueNoise"), Vertex = Shader.PropertyToID("_ValueNoiseVertex");
 	private static int cursor, adopt;
+	private static readonly CombineInstance[][] Inputs = new CombineInstance[65][];
 	private static bool enabled, failed;
 
 	private static Vector3Int Key(Vector3 p) => new(Mathf.FloorToInt(p.x / 16), Mathf.FloorToInt(p.y / 16), Mathf.FloorToInt(p.z / 16));
@@ -291,7 +292,15 @@ internal static class BuildingBatch
 	{
 		var origin = (Vector3)cell.Key * 16f;
 		var shift = Matrix4x4.Translate(-origin);
-		var input = new CombineInstance[parts.Count];
+		var input = parts.Count < Inputs.Length
+			? Inputs[parts.Count] ??= new CombineInstance[parts.Count]
+			: new CombineInstance[parts.Count];
+		try { Combine(cell, parts, count, shift, input, origin); }
+		finally { Array.Clear(input, 0, input.Length); }
+	}
+
+	private static void Combine(Cell cell, List<Part> parts, int count, Matrix4x4 shift, CombineInstance[] input, Vector3 origin)
+	{
 		bool offsets = false;
 		uint indices = 0;
 		for (int i = 0; i < parts.Count; i++)
@@ -357,9 +366,11 @@ internal static class BuildingBatch
 		}
 	}
 
-	internal static void Tick()
+	internal static void Tick(long deadline)
 	{
 		if (failed) return;
+		using var sample = PerformanceMetrics.Measure(WorkKind.Buildings);
+		PerformanceMetrics.Count(WorkKind.Buildings, 0, pending: Work.Count + adopt);
 		try
 		{
 			if (!Rules.Batch.Value || !ZNetScene.instance)
@@ -373,11 +384,15 @@ internal static class BuildingBatch
 				adopt = WearNTear.GetAllInstances().Count;
 			}
 			// On a live toggle, spread adoption of an already loaded base across frames.
-			if (adopt > 0)
+			if (adopt > 0 && FrameBudget.Available(deadline))
 			{
 				var all = WearNTear.GetAllInstances();
 				adopt = Math.Min(adopt, all.Count);
-				for (int i = 0; i < 96 && adopt > 0; ++i) Add(all[--adopt]);
+				for (int i = 0; i < 96 && adopt > 0; ++i)
+				{
+					Add(all[--adopt]);
+					if ((i & 7) == 7 && !FrameBudget.Available(deadline)) break;
+				}
 			}
 			// Bounded sampling also catches external material/transform changes.
 			for (int i = 0; i < Math.Min(Active.Count, 12); i++)
@@ -392,6 +407,7 @@ internal static class BuildingBatch
 					!part.Filter || part.Filter.sharedMesh != part.Source || r.sharedMaterial != part.Material ||
 					r.localToWorldMatrix != part.Matrix) Refresh(cell);
 			}
+			if (!FrameBudget.Available(deadline)) return;
 			int n = Math.Min(Work.Count, 24);
 			for (int i = 0; i < n; i++)
 			{
@@ -399,6 +415,7 @@ internal static class BuildingBatch
 				if (cell.Pieces.Count == 0) continue;
 				if (cell.After > Time.unscaledTime) { Work.Enqueue(cell); continue; }
 				cell.Queued = false;
+				PerformanceMetrics.Count(WorkKind.Buildings, cell.Pieces.Count, pending: Work.Count);
 				Build(cell);
 				break;
 			}

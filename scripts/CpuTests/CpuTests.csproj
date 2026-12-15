@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Patch>../../src/AllInOne/Features/CommunityPatch</Patch>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.10.4" PrivateAssets="all" />
+    <PackageReference Include="Pfhoenix.Valheim.ModProjectReferences" Version="1.0.26" GeneratePathProperty="true" ExcludeAssets="all" NoWarn="NU1701" />
+    <Reference Include="assembly_valheim;assembly_utils;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.ParticleSystemModule;UnityEngine.AIModule;0Harmony;Splatform">
+      <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
+    </Reference>
+    <Compile Include="$(Patch)/ZdoReads.cs;$(Patch)/ActiveAreas.cs;$(Patch)/MistQueries.cs;$(Patch)/VegetationSamples.cs" />
+    <Compile Include="$(Patch)/ZoneOccupancy.cs;$(Patch)/LocationZones.cs;$(Patch)/ZdoWrites.cs" />
+    <Compile Include="$(Patch)/PathTiles.cs;$(Patch)/SupportPairs.cs;$(Patch)/SolidHeights.cs" />
+    <Compile Include="$(Patch)/CpuWork.cs;$(Patch)/TerrainGrid.cs;$(Patch)/SavePerformance.cs;$(Patch)/BiomeMap.cs;$(Patch)/TerrainJobs.cs;$(Patch)/QueryHooks.cs;$(Patch)/LocalTransforms.cs" />
+  </ItemGroup>
+</Project>

@@ -12,7 +12,9 @@ internal static class ContainerScanner
 		if (!box) return (float.NaN, float.NaN);
 		var point = box.transform.position;
 		return (point.x, point.z);
-	});
+	}, static box => box && box.TryGetComponent<WearNTear>(out var wear) && wear.m_staticPosition &&
+		wear.m_piece && !box.GetComponentInParent<Rigidbody>() && !box.GetComponentInParent<ZSyncTransform>() &&
+		!box.GetComponentInParent<Ship>() && !box.GetComponentInParent<Vagon>());
 
 	internal static IReadOnlyList<Container> All => Index.All;
 	internal static void Register(Container box) => Index.Add(box);
@@ -27,8 +29,13 @@ internal static class ContainerScanner
 
 	// Only a broad phase. Never retain or mutate this list. Each operation must
 	// still check the exact radius, current actor and its own container rules.
-	internal static List<Container> Candidates(Vector3 center, float range) =>
-		Index.Candidates(center.x, center.z, range, Time.frameCount);
+	internal static List<Container> Candidates(Vector3 center, float range)
+	{
+		using var sample = PerformanceMetrics.Measure(WorkKind.Containers);
+		var boxes = Index.Candidates(center.x, center.z, range, Time.frameCount);
+		PerformanceMetrics.Count(WorkKind.Containers, boxes.Count, Index.CacheHit ? 1 : 0);
+		return boxes;
+	}
 
 	// Local-player reads. Server/AI actions supply their own validated identity
 	// and must check unloaded wards as well when acting on remote ZDOs.

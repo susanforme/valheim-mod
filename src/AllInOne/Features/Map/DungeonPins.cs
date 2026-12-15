@@ -5,9 +5,31 @@ using UnityEngine;
 
 namespace AllInOne;
 
+[HarmonyPatch]
 internal static class DungeonPins
 {
 	private static readonly AccessTools.FieldRef<ZNetScene, Dictionary<ZDO, ZNetView>> Instances = AccessTools.FieldRefAccess<ZNetScene, Dictionary<ZDO, ZNetView>>("m_instances");
+
+	private static readonly HashSet<LocationProxy> Locations = new();
+	private static readonly List<LocationProxy> Snapshot = new();
+
+	[HarmonyPostfix, HarmonyPatch(typeof(LocationProxy), "Awake")]
+	private static void Add(LocationProxy __instance)
+	{
+		if (_scene && _scene == ZNetScene.instance) Locations.Add(__instance);
+	}
+
+	[HarmonyPrefix, HarmonyPatch(typeof(LocationProxy), "OnDestroy")]
+	private static void Remove(LocationProxy __instance) => Locations.Remove(__instance);
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZNetScene), "OnDestroy")]
+	private static void Reset()
+	{
+		Locations.Clear();
+		Snapshot.Clear();
+		_scene = null;
+		_next = 0;
+	}
 
 	private static float _next;
 
@@ -15,14 +37,17 @@ internal static class DungeonPins
 
 	internal static void Poll()
 	{
-		if (_scene != ZNetScene.instance)
-		{
-			_scene = ZNetScene.instance;
-			_next = 0f;
-		}
-		if (AllInOnePlugin.AutoPinDungeons == null || !AllInOnePlugin.AutoPinDungeons.Value || _scene == null || ZoneSystem.instance == null || Minimap.instance == null)
+		if (AllInOnePlugin.AutoPinDungeons == null || !AllInOnePlugin.AutoPinDungeons.Value || !ZNetScene.instance || ZoneSystem.instance == null || Minimap.instance == null)
 		{
 			return;
+		}
+		if (_scene != ZNetScene.instance)
+		{
+			Reset();
+			_scene = ZNetScene.instance;
+			// Adopt existing proxies once when enabled mid-world.
+			foreach (var view in Instances(_scene).Values)
+				if (view && view.TryGetComponent<LocationProxy>(out var location)) Locations.Add(location);
 		}
 		Player localPlayer = Player.m_localPlayer;
 		if (localPlayer == null || localPlayer.IsDead() || localPlayer.IsTeleporting() || Character.InInterior(localPlayer.transform.position) || Time.time < _next || !_scene.IsAreaReady(localPlayer.transform.position))
@@ -32,23 +57,20 @@ internal static class DungeonPins
 		_next = Time.time + 2f;
 		float num = Mathf.Clamp(AllInOnePlugin.AutoPinRadius.Value, 10f, 40f);
 		Vector3 position = localPlayer.transform.position;
-		foreach (KeyValuePair<ZDO, ZNetView> item in Instances(_scene))
+		var instances = Instances(_scene);
+		Snapshot.Clear();
+		Snapshot.AddRange(Locations);
+		foreach (var component in Snapshot)
 		{
-			if (item.Key == null || item.Value == null)
-			{
-				continue;
-			}
-			Vector3 position2 = item.Value.transform.position;
+			if (!component || !component.TryGetComponent<ZNetView>(out var view) || !view.IsValid()) continue;
+			var record = view.GetZDO();
+			if (!instances.TryGetValue(record, out var active) || active != view) continue;
+			Vector3 position2 = view.transform.position;
 			if (Character.InInterior(position2) || (position2 - position).sqrMagnitude > num * num)
 			{
 				continue;
 			}
-			LocationProxy component = item.Value.GetComponent<LocationProxy>();
-			if (component == null)
-			{
-				continue;
-			}
-			int num2 = item.Key.GetInt(ZDOVars.s_location);
+			int num2 = record.GetInt(ZDOVars.s_location);
 			ZoneSystem.ZoneLocation zoneLocation = null;
 			foreach (ZoneSystem.ZoneLocation location in ZoneSystem.instance.m_locations)
 			{
@@ -72,5 +94,6 @@ internal static class DungeonPins
 				}
 			}
 		}
+		Snapshot.Clear();
 	}
 }

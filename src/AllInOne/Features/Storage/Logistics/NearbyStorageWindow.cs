@@ -52,7 +52,7 @@ internal static partial class NearbyStorageWindow
 	private static readonly HashSet<Container> Seen = new();
 	private static Player owner;
 	private static Entry target;
-	private static StorageTotals totals;
+	private static readonly StorageTotals totals = new();
 	private static string search = "", language;
 	private static bool byBox, dirty, inBase;
 	private static int page, pages;
@@ -101,7 +101,7 @@ internal static partial class NearbyStorageWindow
 		Array.Clear(cells, 0, cells.Length);
 		view?.m_inventory.Clear();
 		picked = default;
-		totals = null;
+		totals.Clear();
 		search = "";
 		byBox = dirty = showTools = false;
 		page = pages = 0;
@@ -194,6 +194,7 @@ internal static partial class NearbyStorageWindow
 
 	private static void Scan()
 	{
+		bool contentsChanged = false, distanceChanged = false;
 		bool relabel = language != Loc.CurrentLanguage;
 		language = Loc.CurrentLanguage;
 		Seen.Clear();
@@ -218,15 +219,17 @@ internal static partial class NearbyStorageWindow
 			{
 				Cache.Add(box, entry = new Entry(box));
 				Nearby.Add(entry);
+				contentsChanged = true;
 			}
 			if (Mathf.Abs(entry.Distance - distance) >= .1f)
 			{
 				entry.Distance = distance;
-				dirty = true;
+				distanceChanged = true;
 			}
 			if (!relabel && entry.Revision == record.DataRevision && entry.Width == inventory.GetWidth() &&
 				entry.Height == inventory.GetHeight()) continue;
 			if (!box.m_inUse && box.m_lastRevision != record.DataRevision) box.Load();
+			contentsChanged = true;
 			entry.Revision = record.DataRevision;
 			entry.Distance = distance;
 			entry.Width = inventory.GetWidth();
@@ -245,11 +248,20 @@ internal static partial class NearbyStorageWindow
 			foreach (var box in Removed) Cache.Remove(box);
 			Removed.Clear();
 			Nearby.RemoveAll(static entry => !Seen.Contains(entry.Box));
-			dirty = true;
+			contentsChanged = true;
 		}
-		if (Nearby.Count == 0 || !dirty) return;
-		Nearby.Sort(static (a, b) => a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) :
-			a.Box.GetInstanceID().CompareTo(b.Box.GetInstanceID()));
+		if (Nearby.Count == 0 || !contentsChanged && !distanceChanged) return;
+		// Movement normally changes distances without changing the display order.
+		// Keep the existing cell projection, drag source and per-box totals then.
+		bool reorder = false;
+		for (int i = 1; i < Nearby.Count; i++)
+			if (CompareEntries(Nearby[i - 1], Nearby[i]) > 0) { reorder = true; break; }
+		if (reorder) Nearby.Sort(CompareEntries);
+		else if (!contentsChanged)
+		{
+			if (!dirty && IsOpen) UpdateDestination();
+			return;
+		}
 		if (target == null || !Seen.Contains(target.Box))
 		{
 			target = Nearby.Find(static entry => !StoragePreferences.IsSkipped(entry.Box)) ??
@@ -259,23 +271,24 @@ internal static partial class NearbyStorageWindow
 		Filter();
 	}
 
+	private static int CompareEntries(Entry a, Entry b) => a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) :
+		a.Box.GetInstanceID().CompareTo(b.Box.GetInstanceID());
+
 	private static void Filter()
 	{
 		Unified.Clear();
-		totals = new StorageTotals();
+		totals.Clear();
 		for (int i = 0; i < Nearby.Count; i++)
 		{
 			var entry = Nearby[i];
-			bool all = search.Length == 0 || Matches(entry.Label);
+			if (search.Length == 0) { Unified.AddRange(entry.Items); continue; }
+			bool all = Matches(entry.Label);
 			foreach (var cell in entry.Items)
 			{
-				if (search.Length != 0)
-				{
-					var name = Loc.GameText(cell.Item.m_shared.m_name);
-					var prefab = cell.Item.m_dropPrefab ? cell.Item.m_dropPrefab.name : "";
-					if (Matches(name) || Matches(prefab)) totals.Add(search, i, name, prefab, cell.Count);
-					else if (!all) continue;
-				}
+				var name = Loc.GameText(cell.Item.m_shared.m_name);
+				var prefab = cell.Item.m_dropPrefab ? cell.Item.m_dropPrefab.name : "";
+				if (Matches(name) || Matches(prefab)) totals.Add(search, i, name, prefab, cell.Count);
+				else if (!all) continue;
 				Unified.Add(cell);
 			}
 		}

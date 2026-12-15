@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -18,6 +17,8 @@ internal static class SignDisplay
 		internal TextMeshProUGUI Count;
 		internal Image Icon;
 		internal bool RichText;
+		private long lastAmount = -1;
+		private string lastName;
 		internal Color Color;
 
 		internal void Restore()
@@ -33,6 +34,7 @@ internal static class SignDisplay
 		{
 			if (!Count)
 			{
+				lastAmount = -1;
 				Count = Object.Instantiate(Original, Original.transform.parent, false);
 				Count.name = "AllInOne.SignCount";
 				Count.enabled = true;
@@ -56,12 +58,29 @@ internal static class SignDisplay
 			Icon.enabled = showIcon;
 			if (showIcon) Icon.sprite = item.m_itemData.GetIcon();
 			Count.margin = showIcon ? new Vector4(Count.rectTransform.rect.width * .32f, 0, 0, 0) : Vector4.zero;
-			Count.text = showIcon ? quantity.ToString() : $"{Localize(item)}  {quantity}";
+			string name = showIcon ? null : Localize(item);
+			if (lastAmount == quantity && lastName == name) return;
+			lastAmount = quantity;
+			lastName = name;
+			Count.text = showIcon ? quantity.ToString() : $"{name}  {quantity}";
 		}
 	}
 
 	private static readonly Dictionary<Sign, Label> Labels = new();
 	private static readonly Dictionary<string, List<(Component Location, int Amount)>> Index = new();
+	private static readonly Stack<List<(Component Location, int Amount)>> Lists = new();
+	private static readonly List<Sign> Dead = new();
+
+	private static void RecycleIndex()
+	{
+		foreach (var entries in Index.Values)
+		{
+			entries.Clear();
+			if (Lists.Count < 256 && entries.Capacity <= 512) Lists.Push(entries);
+		}
+		Index.Clear();
+	}
+
 	private static readonly List<Piece> Pieces = new();
 	private static readonly HashSet<WearNTear> Highlights = new();
 	private static float refresh, until, blink, prune;
@@ -82,7 +101,9 @@ internal static class SignDisplay
 			if (label.Count) Object.Destroy(label.Count.gameObject);
 		}
 		Labels.Clear();
-		Index.Clear();
+		RecycleIndex();
+		Lists.Clear();
+		Dead.Clear();
 		Pieces.Clear();
 		Highlights.Clear();
 		refresh = until = blink = prune = 0;
@@ -155,7 +176,9 @@ internal static class SignDisplay
 		if (now >= prune)
 		{
 			prune = now + 5;
-			foreach (var dead in Labels.Keys.Where(s => !s).ToArray()) Labels.Remove(dead);
+			foreach (var sign in Labels.Keys) if (!sign) Dead.Add(sign);
+			foreach (var dead in Dead) Labels.Remove(dead);
+			Dead.Clear();
 		}
 		var player = Player.m_localPlayer;
 		if (!SignModule.Active || !player || player.IsDead() || !ObjectDB.instance)
@@ -163,7 +186,7 @@ internal static class SignDisplay
 			if (wasActive)
 			{
 				foreach (var label in Labels.Values) label.Restore();
-				Index.Clear();
+				RecycleIndex();
 				Highlights.Clear();
 				wasActive = false;
 			}
@@ -202,19 +225,19 @@ internal static class SignDisplay
 			long amount = Count(item, point, SignModule.Radius.Value, false, out _);
 			label.Paint(item, amount);
 		}
-		Index.Clear();
+		RecycleIndex();
 	}
 
 	private static void Add(Component location, string name, int amount)
 	{
 		if (amount <= 0 || string.IsNullOrEmpty(name)) return;
-		if (!Index.TryGetValue(name, out var entries)) Index.Add(name, entries = new());
+		if (!Index.TryGetValue(name, out var entries)) Index.Add(name, entries = Lists.Count > 0 ? Lists.Pop() : new());
 		entries.Add((location, amount));
 	}
 
 	private static void BuildIndex(Vector3 centre, float radius)
 	{
-		Index.Clear();
+		RecycleIndex();
 		foreach (var box in ContainerScanner.GetNearbyWithOpen(centre, radius))
 		{
 			if (!box || box.m_privacy != Container.PrivacySetting.Public || box.GetComponentInParent<Ship>() ||
@@ -283,7 +306,7 @@ internal static class SignDisplay
 		blink = 0;
 		BuildIndex(origin, range);
 		long amount = Count(item, origin, range, true, out var nearest);
-		Index.Clear();
+		RecycleIndex();
 		SignAuthority.Notify(nearest ? Loc.T("SignDisplay.Found_nearby", amount, Localize(item)) : Loc.T("SignDisplay.No_nearby", Localize(item)));
 		bool invert = ZInput.IsGamepadActive() ? ZInput.GetButton("JoyAltKeys") :
 			SignModule.Invert.Value != KeyCode.None && ZInput.GetKey(SignModule.Invert.Value);

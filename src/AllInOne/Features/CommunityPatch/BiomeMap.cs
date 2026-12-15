@@ -13,6 +13,7 @@ internal static class BiomeMap
 {
 	private const int Size = 2048;
 	private static bool reported;
+	private static readonly MethodInfo Clone = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
 
 	private static bool Compatible(MethodBase generate)
 	{
@@ -20,6 +21,11 @@ internal static class BiomeMap
 		if (generate.GetMethodBody()?.GetILAsByteArray().Length != 294 ||
 			AltBiomeWorldData.MapSpaceToWorldSpace(0) != -12282f ||
 			AltBiomeWorldData.MapSpaceToWorldSpace(2047) != 12282f) return false;
+		return CompatibleSamplers(generate);
+	}
+
+	internal static bool CompatibleSamplers(MethodBase generate)
+	{
 		foreach (var method in Harmony.GetAllPatchedMethods())
 		{
 			if (method != generate && method.DeclaringType != typeof(WorldGenerator) &&
@@ -48,18 +54,7 @@ internal static class BiomeMap
 			var data = new AltBiomeWorldData(Size) { dt = DateTime.Now, m_world = world };
 			var coords = new float[Size];
 			for (int i = 0; i < Size; ++i) coords[i] = AltBiomeWorldData.MapSpaceToWorldSpace(i);
-			// A constructor would reset shared noise, random state and biome caches.
-			// Share read-only river tables but isolate the mutable last-cell cache.
-			var clone = AccessTools.DeclaredMethod(typeof(object), "MemberwiseClone");
-			var workers = new WorldGenerator[count];
-			for (int i = 0; i < count; ++i)
-			{
-				var worker = (WorldGenerator)clone.Invoke(source, null);
-				worker.m_riverCacheLock = new ReaderWriterLockSlim();
-				worker.m_cachedRiverGrid = new Vector2i(int.MinValue, int.MinValue);
-				worker.m_cachedRiverPoints = null;
-				workers[i] = worker;
-			}
+			var workers = CreateWorkers(source, count);
 			try { Fill(data, coords, workers); }
 			finally { foreach (var worker in workers) worker.m_riverCacheLock.Dispose(); }
 
@@ -74,6 +69,22 @@ internal static class BiomeMap
 			reported = true;
 			return true;
 		}
+	}
+
+	internal static WorldGenerator[] CreateWorkers(WorldGenerator source, int count)
+	{
+		// A constructor would reset shared noise, random state and biome caches.
+		// Share read-only river tables but isolate the mutable last-cell cache.
+		var workers = new WorldGenerator[count];
+		for (int i = 0; i < count; ++i)
+		{
+			var worker = (WorldGenerator)Clone.Invoke(source, null);
+			worker.m_riverCacheLock = new ReaderWriterLockSlim();
+			worker.m_cachedRiverGrid = new Vector2i(int.MinValue, int.MinValue);
+			worker.m_cachedRiverPoints = null;
+			workers[i] = worker;
+		}
+		return workers;
 	}
 
 	internal static void Fill(AltBiomeWorldData data, float[] coords, WorldGenerator[] workers)

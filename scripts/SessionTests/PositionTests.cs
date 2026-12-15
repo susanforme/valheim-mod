@@ -23,6 +23,13 @@ internal static class PositionTests
 		packet = peer.m_rpc.Last;
 		if (peer.m_rpc.Sent != 2 || !NetworkProtocol.TryReadHeader(packet) || packet.ReadInt() != 1 ||
 			packet.ReadZDOID() != peer.m_characterID) throw new Exception("Dedicated server did not publish the public position.");
+		PublicPositions.Tick(net, 1.5f);
+		if (peer.m_rpc.Sent != 3 || !ReferenceEquals(peer.m_rpc.Last, packet))
+			throw new Exception("Unchanged positions should reuse the packet at the same cadence.");
+		peer.m_publicRefPos = false;
+		PublicPositions.Tick(net, 2f);
+		if (peer.m_rpc.Sent != 4 || !NetworkProtocol.TryReadHeader(peer.m_rpc.Last) || peer.m_rpc.Last.ReadInt() != 0)
+			throw new Exception("Private position remained in broadcast.");
 		Settings.Dedicated = false;
 		PublicPositions.Reset();
 		net = ZNet.instance = new ZNet(false);

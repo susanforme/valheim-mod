@@ -50,6 +50,25 @@ internal static class MaterialBudget
 		Math.Max(0, Math.Min(matching, total - (leaveOne && total > 0 ? 1 : 0)));
 }
 
+// Unqualified UI rows only. Quality-sensitive spending stays on live sources.
+internal sealed class MaterialCountSnapshot
+{
+	private readonly Dictionary<string, long> totals = new(StringComparer.Ordinal);
+	private readonly HashSet<string> reserved = new(StringComparer.Ordinal);
+
+	internal void Clear() { totals.Clear(); reserved.Clear(); }
+	internal void BeginBox() => reserved.Clear();
+	internal void Add(string name, int count, bool leaveOne)
+	{
+		if (string.IsNullOrEmpty(name) || count <= 0) return;
+		totals.TryGetValue(name, out long previous);
+		totals[name] = previous + MaterialBudget.Available(count, count, leaveOne && reserved.Add(name));
+	}
+
+	internal int Read(string name, int limit) =>
+		totals.TryGetValue(name, out long n) ? (int)Math.Min(n, Math.Max(0, limit)) : 0;
+}
+
 // Batch limits, previews and commits must charge duplicate material rows together.
 // Alternative recipes consume only the first matching row for each material.
 internal sealed class MaterialCosts

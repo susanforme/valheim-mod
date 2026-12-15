@@ -59,10 +59,19 @@ internal sealed class ProductionContainers
 		bool canRequest = local && (playerBuiltOnly || local.GetPlayerID() == creator);
 		// One broad search covers both the kiln pivot and the outlet. Apply the
 		// configured radius to each point independently, including at commit.
-		float search = kiln && kiln.m_outputPoint ? radius + Vector3.Distance(position, kiln.m_outputPoint.position) : radius;
+		bool dual = kiln && kiln.m_outputPoint;
+		var outlet = dual ? kiln.m_outputPoint.position : position;
+		float search = dual ? radius + Vector3.Distance(position, outlet) : radius;
+		// Reuse these two positions only while selecting and sorting. Acquire
+		// and Eligible continue to read live transforms for every transfer.
+		float Distance(Vector3 point)
+		{
+			float d = (position - point).sqrMagnitude;
+			return dual ? Math.Min(d, (outlet - point).sqrMagnitude) : d;
+		}
 		foreach (var box in ContainerScanner.Candidates(position, search))
 		{
-			if (!box || !(DistanceSquared(box.transform.position) <= radiusSquared) || !Available(box, allowBusy: kiln) ||
+			if (!box || !(Distance(box.transform.position) <= radiusSquared) || !Available(box, allowBusy: kiln) ||
 				(!includeOpen && ContainerScanner.IsOpen(box))) continue;
 			if (!box.m_nview.IsOwner() && (!allowHandoff ||
 				(box.m_nview.GetZDO().HasOwner() ? !canRequest : !server))) continue;
@@ -73,8 +82,8 @@ internal sealed class ProductionContainers
 			if (Permitted(box)) Boxes.Add(box);
 		}
 		if (Boxes.Count > 1)
-			Boxes.Sort((left, right) => DistanceSquared(left.transform.position)
-				.CompareTo(DistanceSquared(right.transform.position)));
+			Boxes.Sort((left, right) => Distance(left.transform.position)
+				.CompareTo(Distance(right.transform.position)));
 	}
 
 	private bool Permitted(Container box) => ContainerAccess.AllowsLive(box, creator) &&
