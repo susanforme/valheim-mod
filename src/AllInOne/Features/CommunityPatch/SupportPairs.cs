@@ -78,7 +78,11 @@ internal static class SupportPairs
 	{
 		patched = false;
 		var code = new List<CodeInstruction>(instructions);
-		if (original.GetMethodBody()?.GetILAsByteArray().Length != 1453) return code;
+		// 1.0.32 caches the neighbouring WearNTear alongside each contact.
+		// Preserve both the lookup and insertion before the final pair loop.
+		var length = original.GetMethodBody()?.GetILAsByteArray().Length;
+		if (length is not (1453 or 1459) || length == 1459 &&
+			code.FindAll(op => op.operand is FieldInfo { Name: "m_supportWearNTear" }).Count != 2) return code;
 		var get = QueryHooks.Unique(typeof(WearNTear), "GetSupport");
 		var com = QueryHooks.Unique(typeof(WearNTear), "GetCOM");
 		if (get == null || com == null || code.FindAll(op => op.Calls(get)).Count != 3) return code;

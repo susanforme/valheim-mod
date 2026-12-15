@@ -223,7 +223,7 @@ internal static partial class PlantGrid
 		planted.GetComponent<Piece>().SetCreator(player.GetPlayerID(), PlatformManager.DistributionPlatform.LocalUser.PlatformUserID);
 		if (cheated)
 		{
-			planted.GetComponent<ZNetView>().GetZDO().Set(ZDOVars.s_cheated, value: true);
+			CheatUtils.SetCheated(planted.GetComponent<ZNetView>().GetZDO(), true);
 		}
 	}
 }

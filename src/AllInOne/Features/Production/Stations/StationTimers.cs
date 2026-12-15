@@ -101,7 +101,7 @@ internal static class Patch_Fermenter_GetHoverText_Time
 			return;
 		}
 		ZDO zDO = zNetView.GetZDO();
-		if (string.IsNullOrEmpty(zDO.GetString(ZDOVars.s_content)))
+		if (zDO.GetInt(ZDOVars.s_content) == 0)
 		{
 			return;
 		}

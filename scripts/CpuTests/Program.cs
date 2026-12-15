@@ -4,6 +4,8 @@ using Mono.Cecil.Cil;
 
 // The private game binaries are optional and never replace the normal references.
 var localGame = Path.GetFullPath("../../../../../_game", AppContext.BaseDirectory);
+var managed = Path.Combine(localGame, "valheim_Data", "Managed");
+if (File.Exists(Path.Combine(managed, "assembly_valheim.dll"))) localGame = managed;
 var localUtils = Path.Combine(localGame, "assembly_utils.dll");
 var localValheim = Path.Combine(localGame, "assembly_valheim.dll");
 if (File.Exists(localUtils) && File.Exists(localValheim))
@@ -11,8 +13,12 @@ if (File.Exists(localUtils) && File.Exists(localValheim))
     var runtime = new FixtureContext();
     runtime.LoadFromAssemblyPath(localUtils);
     runtime.LoadFromAssemblyPath(localValheim);
-    runtime.LoadFromAssemblyPath(typeof(Noise).Assembly.Location).GetType("GameZdoChecks")
-        .GetMethod("Run").Invoke(null, null);
+    var fixture = runtime.LoadFromAssemblyPath(typeof(Noise).Assembly.Location);
+    fixture.GetType("GameZdoChecks").GetMethod("Run").Invoke(null, null);
+    var plugin = Path.GetFullPath("../../../../../src/AllInOne/bin/Release/net48/AllInOne.dll", AppContext.BaseDirectory);
+    if (localGame == managed && File.Exists(plugin))
+        fixture.GetType("GameCompatibility").GetMethod("Run").Invoke(null, [managed, plugin]);
+    else System.Console.WriteLine("Compatibility: full Managed directory and Release plugin required for patch checks.");
 }
 else System.Console.WriteLine("ZDO: skipping optional _game assembly comparison (both DLLs required).");
 

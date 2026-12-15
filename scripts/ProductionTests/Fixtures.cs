@@ -26,7 +26,7 @@ namespace UnityEngine
         public T GetComponentInParent<T>() where T:class => new Piece() as T;
     }
 }
-static class ZDOVars { public const int s_creator = 1, s_fuel = 2, s_tamed = 3, s_tameLastFeeding = 4; }
+static class ZDOVars { public const int s_creator = 1, s_fuel = 2, s_tamed = 3, s_tameLastFeeding = 4, s_cheatedQueued = 5; }
 class ZDO : UnityEngine.Object
 {
     public ZDOID m_uid = new(1);

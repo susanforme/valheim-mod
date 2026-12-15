@@ -4,6 +4,8 @@
 
 [中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
+**48.0.32** [适配新版建筑支撑缓存，修复发酵桶倒计时与自动入箱](Modules.md#48032-建筑支撑与生产设备)。修正种植和设备产物的来源标记。房主、专服与客户端一起更新并重启。
+
 **48.0.31** [适配 Valheim 1.0.32 的两种 ZDO 写入接口](Modules.md#48031-适配-valheim-1032)。支持复用已有字段表，保留原版变更判断。请备份存档，各端一起更新主插件与预加载器并重启。
 
 **48.0.30** [修复 Valheim 1.0.32 网络对象写入异常](Modules.md#48030-网络对象写入兼容性)，避免角色反复生成、怪物初始化中断和传送门更新失败。请先备份角色与世界，各端一起更新主插件和预加载器并重启。
@@ -58,7 +60,7 @@
 
 本版同时修复自动喂食和增强建造菜单的补丁加载失败，兼容独立安装的 Server Devcommands 1.120.0。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.0.31”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
+如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.0.32”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
 
 本版改用游戏材质显示船桨，并在木筏生成时添加座位。整合包还将 [More World Locations](https://thunderstore.io/c/valheim/p/warpalicious/More_World_Locations_AIO/changelog/) 更新到 5.2.7，修复港口资源和地下遗迹谜题。各端请一并更新该插件的 DLL、资源清单和 Bundles 目录。
 

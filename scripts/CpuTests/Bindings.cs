@@ -14,33 +14,36 @@ static class Bindings
     static readonly Dictionary<short, OpCode> Opcodes = typeof(OpCodes).GetFields()
         .Select(f => (OpCode)f.GetValue(null)).ToDictionary(op => op.Value);
 
+    internal static (ILGenerator, List<CodeInstruction>) ReadBody(ModuleDefinition game, MethodInfo method, DynamicMethod target)
+    {
+        var il = target.GetILGenerator();
+        var locals = method.GetMethodBody().LocalVariables.Select(v => il.DeclareLocal(v.LocalType)).ToArray();
+        var source = (MethodDefinition)game.LookupToken(method.MetadataToken);
+        var labels = source.Body.Instructions.Select(op => op.Operand).OfType<Instruction>()
+            .Distinct().ToDictionary(i => i, _ => il.DefineLabel());
+        var code = new List<CodeInstruction>();
+        foreach (var ins in source.Body.Instructions)
+        {
+            object operand = ins.Operand switch
+            {
+                Instruction jump => labels[jump],
+                ParameterDefinition parameter => (byte)(parameter.Index + (method.IsStatic ? 0 : 1)),
+                Mono.Cecil.Cil.VariableDefinition local => locals[local.Index],
+                MemberReference member => method.Module.ResolveMember(member.MetadataToken.ToInt32()),
+                _ => ins.Operand
+            };
+            var op = new CodeInstruction(Opcodes[ins.OpCode.Value], operand);
+            if (labels.TryGetValue(ins, out var label)) op.labels.Add(label);
+            code.Add(op);
+        }
+        return (il, code);
+    }
+
     internal static Action<HeightmapBuilder, HeightmapBuilder.HMBuildData> Verify()
     {
         using var game = ModuleDefinition.ReadModule(typeof(HeightmapBuilder).Assembly.Location);
-        (ILGenerator, List<CodeInstruction>) Read(MethodInfo method, DynamicMethod target)
-        {
-            var il = target.GetILGenerator();
-            var locals = method.GetMethodBody().LocalVariables.Select(v => il.DeclareLocal(v.LocalType)).ToArray();
-            var source = (MethodDefinition)game.LookupToken(method.MetadataToken);
-            var labels = source.Body.Instructions.Select(op => op.Operand).OfType<Instruction>()
-                .Distinct().ToDictionary(i => i, _ => il.DefineLabel());
-            var code = new List<CodeInstruction>();
-            foreach (var ins in source.Body.Instructions)
-            {
-                object operand = ins.Operand switch
-                {
-                    Instruction jump => labels[jump],
-                    ParameterDefinition parameter => (byte)(parameter.Index + (method.IsStatic ? 0 : 1)),
-                    Mono.Cecil.Cil.VariableDefinition local => locals[local.Index],
-                    MemberReference member => method.Module.ResolveMember(member.MetadataToken.ToInt32()),
-                    _ => ins.Operand
-                };
-                var op = new CodeInstruction(Opcodes[ins.OpCode.Value], operand);
-                if (labels.TryGetValue(ins, out var label)) op.labels.Add(label);
-                code.Add(op);
-            }
-            return (il, code);
-        }
+        (ILGenerator, List<CodeInstruction>) Read(MethodInfo method, DynamicMethod target) =>
+            ReadBody(game, method, target);
         static List<CodeInstruction> Rewrite(Type patch, params object[] args) =>
             ((IEnumerable<CodeInstruction>)patch.GetMethod("Transpiler", Hidden).Invoke(null, args)).ToList();
 

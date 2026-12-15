@@ -97,12 +97,11 @@ public class SmelterPatch
 		{
 			return true;
 		}
+		var state = smelter.m_nview.GetZDO();
+		bool cheated = ProductionContainers.OutputCheated(state, state.GetBool(ZDOVars.s_cheatedQueued));
 		if (CoalAutomation.IsKiln(smelter))
 		{
 			var output = smelter.GetItemConversion(ore)?.m_to;
-			var state = smelter.m_nview.GetZDO();
-			bool cheated = (state.GetBool(ZDOVars.s_cheatedQueued) || state.GetBool(ZDOVars.s_cheated)) &&
-				!PlayerProfile.s_bypassCheatChecks;
 			return !CoalAutomation.HandleOutput(smelter, output, stack, cheated);
 		}
 		switch (__instance.m_name)
@@ -155,7 +154,7 @@ public class SmelterPatch
 		{
 			var boxes = DeviceSupply.GetNearbyContainers(smelter.gameObject, depositRadius, !ignorePrivateAreaCheck);
 			var output = smelter.GetItemConversion(ore)?.m_to;
-			if (!boxes.TryStore(output, stack, DeviceRules._mustHave.Value == Toggle.On)) return true;
+			if (!boxes.TryStore(output, stack, DeviceRules._mustHave.Value == Toggle.On, cheated)) return true;
 			smelter.m_produceEffects.Create(smelter.transform.position, smelter.transform.rotation);
 			return false;
 		}

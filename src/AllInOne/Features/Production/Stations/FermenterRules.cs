@@ -13,26 +13,35 @@ namespace AllInOne.Stations;
 [HarmonyPatch]
 public class FermenterPatch
 {
-	private static readonly MethodInfo _methodDepositToContainers = AccessTools.Method(typeof(FermenterPatch), "DepositToContainers");
-
 	[HarmonyTranspiler]
 	[HarmonyPatch(typeof(Fermenter), "DelayedTap")]
 	private static IEnumerable<CodeInstruction> DelayedTapTranspiler(IEnumerable<CodeInstruction> instructions)
 	{
-		List<CodeInstruction> list = instructions.ToList();
-		for (int i = 0; i < list.Count; i++)
+		var code = instructions.ToList();
+		// The later branch checks the output flag. Only intercept the recipe null check.
+		var conversion = typeof(Fermenter).GetMethod("GetItemConversion",
+			BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(int) }, null);
+		int lookup = conversion?.ReturnType == typeof(Fermenter.ItemConversion)
+			? code.FindIndex(op => op.Calls(conversion)) : -1;
+		int branch = lookup + 3;
+		if (lookup < 0 || branch >= code.Count || code[lookup + 1].opcode != OpCodes.Stloc_0 ||
+			code[lookup + 2].opcode != OpCodes.Ldloc_0 ||
+			(code[branch].opcode != OpCodes.Brfalse && code[branch].opcode != OpCodes.Brfalse_S) ||
+			code[branch].operand is not Label done || !code.Any(op => op.labels.Contains(done) && op.opcode == OpCodes.Ret))
 		{
-			if (list[i].opcode == OpCodes.Brfalse)
-			{
-				int index = i;
-				list.Insert(++i, new CodeInstruction(OpCodes.Ldarg_0));
-				list.Insert(++i, new CodeInstruction(OpCodes.Ldloca, 0));
-				list.Insert(++i, new CodeInstruction(OpCodes.Call, _methodDepositToContainers));
-				list.Insert(++i, new CodeInstruction(OpCodes.Brtrue, list[index].operand));
-				return list.AsEnumerable();
-			}
+			CommunityPatch.QueryHooks.Warn(typeof(Fermenter), "DelayedTap");
+			return code;
 		}
-		return instructions;
+		code[branch].opcode = OpCodes.Brfalse;
+		code.InsertRange(branch + 1, new[]
+		{
+			new CodeInstruction(OpCodes.Ldarg_0),
+			new CodeInstruction(OpCodes.Ldloca_S, (byte)0),
+			new CodeInstruction(OpCodes.Call, typeof(FermenterPatch).GetMethod(nameof(DepositToContainers),
+				BindingFlags.NonPublic | BindingFlags.Static)),
+			new CodeInstruction(OpCodes.Brtrue, done)
+		});
+		return code;
 	}
 
 	private static bool DepositToContainers(Fermenter __instance, ref Fermenter.ItemConversion itemConversion)
@@ -44,7 +53,7 @@ public class FermenterPatch
 		bool flag = DeviceRules._fermenterIgnorePrivateAreaCheck.Value == Toggle.On;
 		var nearbyContainers = DeviceSupply.GetNearbyContainers(__instance.gameObject, radius, !flag);
 		int stored = 0;
-		bool cheated = __instance.m_delayedTapItemCheated;
+		bool cheated = ProductionContainers.OutputCheated(__instance.m_nview.GetZDO(), __instance.m_delayedTapItemCheated);
 		while (stored < itemConversion.m_producedItems &&
 			nearbyContainers.TryStore(itemConversion.m_to, 1,
 				DeviceRules._mustHave.Value == Toggle.On, cheated)) stored++;

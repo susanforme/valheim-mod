@@ -1,0 +1,105 @@
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.Loader;
+using HarmonyLib;
+using Mono.Cecil;
+
+// Use the installed build's metadata, including non-public members. Never start
+// the plugin or install Harmony detours in the offline test process.
+static class GameCompatibility
+{
+    public static void Run(string managed, string path)
+    {
+        using var resolver = new DefaultAssemblyResolver();
+        resolver.AddSearchDirectory(managed);
+        using var plugin = ModuleDefinition.ReadModule(path, new ReaderParameters { AssemblyResolver = resolver });
+        var names = plugin.AssemblyReferences.Select(a => a.Name)
+            .Where(n => File.Exists(Path.Combine(managed, n + ".dll"))).ToHashSet();
+        int references = 0, patches = 0;
+        foreach (var type in plugin.GetTypeReferences().Where(t => names.Contains(t.Scope.Name)))
+        {
+            if (type.Resolve() == null) throw new TypeLoadException(type.FullName);
+            references++;
+        }
+        foreach (var member in plugin.GetMemberReferences())
+        {
+            if (member.DeclaringType is ArrayType || !names.Contains(member.DeclaringType.Scope.Name)) continue;
+            if (member.Resolve() == null) throw new MissingMemberException(member.FullName);
+            references++;
+        }
+
+        // Harmony combines type-level and method-level target attributes.
+        // Dynamic TargetMethods are outside the scope of this metadata check.
+        foreach (var type in plugin.GetTypes())
+        {
+            var common = type.CustomAttributes.Where(a => a.AttributeType.Name == "HarmonyPatch").ToArray();
+            if (common.Length == 0) continue;
+            foreach (var patch in type.Methods)
+            {
+                var specific = patch.CustomAttributes.Where(a => a.AttributeType.Name == "HarmonyPatch").ToArray();
+                var transpiler = patch.Name == "Transpiler" || patch.CustomAttributes.Any(a => a.AttributeType.Name == "HarmonyTranspiler");
+                if (!transpiler && specific.Length == 0 && patch.Name is not ("Prefix" or "Postfix" or "Finalizer") &&
+                    !patch.CustomAttributes.Any(a => a.AttributeType.Name is "HarmonyPrefix" or "HarmonyPostfix" or "HarmonyFinalizer")) continue;
+                var args = common.Concat(specific).SelectMany(a => a.ConstructorArguments).ToArray();
+                var owner = args.Select(a => a.Value).OfType<TypeReference>().LastOrDefault();
+                if (owner == null || !names.Contains(owner.Scope.Name)) continue;
+                var name = args.Select(a => a.Value).OfType<string>().LastOrDefault();
+                name = args.LastOrDefault(a => a.Type.Name == "MethodType").Value switch
+                {
+                    (int)MethodType.Getter => "get_" + name, (int)MethodType.Setter => "set_" + name,
+                    (int)MethodType.Constructor => ".ctor", (int)MethodType.StaticConstructor => ".cctor", _ => name
+                };
+                if (name == null) continue;
+                var signature = args.LastOrDefault(a => a.Type.FullName == "System.Type[]").Value as CustomAttributeArgument[];
+                var matches = owner.Resolve().Methods.Where(m => m.Name == name && (signature == null ||
+                    m.Parameters.Select(p => p.ParameterType.FullName.TrimEnd('&')).SequenceEqual(
+                        signature.Select(a => ((TypeReference)a.Value).FullName)))).ToArray();
+                if (matches.Length != 1) throw new Exception($"{patch} matched {matches.Length} targets for {owner}.{name}");
+                patches++;
+                if (transpiler) continue;
+                foreach (var arg in patch.Parameters)
+                    if (!arg.Name.StartsWith("__") && !arg.CustomAttributes.Any(a => a.AttributeType.Name == "HarmonyArgument")
+                        && !matches[0].Parameters.Any(p => p.Name == arg.Name))
+                        throw new Exception($"{patch}: missing argument {arg.Name} on {matches[0]}");
+            }
+        }
+        System.Console.WriteLine($"Compatibility: {references} references, {patches} Harmony bindings in {names.Count} assemblies.");
+        var assembly = AssemblyLoadContext.GetLoadContext(typeof(GameCompatibility).Assembly).LoadFromAssemblyPath(path);
+        CheckRewrites(assembly);
+    }
+
+    static void CheckRewrites(Assembly plugin)
+    {
+        using var game = ModuleDefinition.ReadModule(typeof(WearNTear).Assembly.Location);
+        const BindingFlags declared = BindingFlags.DeclaredOnly | BindingFlags.NonPublic | BindingFlags.Public;
+        int count = 0;
+        void Verify(Type target, string name, string patch, string rewrite, params string[] expected)
+        {
+            var method = target.GetMethod(name, declared | BindingFlags.Instance | BindingFlags.Static);
+            var (il, code) = Bindings.ReadBody(game, method, new DynamicMethod(name, typeof(void), Type.EmptyTypes));
+            var type = plugin.GetType("AllInOne." + patch, true);
+            var apply = type.GetMethod(rewrite, declared | BindingFlags.Static);
+            var args = apply.GetParameters().Select(p => p.ParameterType == typeof(ILGenerator) ? (object)il :
+                p.ParameterType == typeof(MethodBase) ? (object)method : code).ToArray();
+            var result = ((IEnumerable<CodeInstruction>)apply.Invoke(null, args)).ToList();
+            foreach (var call in expected)
+                if (result.Count(op => op.operand is MethodInfo m && m.DeclaringType == type && m.Name == call) != 1)
+                    throw new Exception($"Missing or repeated {type}.{call} in {method}");
+            foreach (var branch in result.Where(op => op.operand is Label))
+                if (result.Count(op => op.labels.Contains((Label)branch.operand)) != 1)
+                    throw new Exception("Dangling branch in " + method);
+            count++;
+        }
+        Verify(typeof(WearNTear), "UpdateSupport", "CommunityPatch.SupportPairs", "Transpiler", "Evaluate");
+        Verify(typeof(WearNTear), "Start", "CommunityPatch.SupportGroups", "Attach", "Add");
+        Verify(typeof(WearNTear), "OnDestroy", "CommunityPatch.SupportGroups", "Detach", "Remove");
+        Verify(typeof(Fermenter), "DelayedTap", "Stations.FermenterPatch", "DelayedTapTranspiler", "DepositToContainers");
+        Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnQueries", "Rewrite", "Find", "Count");
+        Verify(typeof(ZNetScene), "CreateDestroyObjects", "CommunityPatch.SceneQueries", "Transpiler", "Find");
+        Verify(typeof(ZoneSystem), "PlaceVegetation", "CommunityPatch.VegetationSamples", "Transpiler", "Maximum", "Average", "Blocked");
+        Verify(typeof(HeightmapBuilder), "Build", "CommunityPatch.TerrainJobs", "Transpiler", "Fill");
+        Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "Collision", "Assign");
+        Verify(typeof(Heightmap), "RebuildRenderMesh", "CommunityPatch.TerrainMeshJobs", "Render", "Prepare");
+        System.Console.WriteLine($"Compatibility: {count} compiled transpilers checked against {game.Mvid}.");
+    }
+}

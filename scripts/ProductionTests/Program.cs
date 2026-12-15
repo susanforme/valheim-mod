@@ -347,3 +347,25 @@ FeedCoal();
 Check(receiver.GetInventory().CountItems("Wood") == 7, "Furnace consumed wood instead of coal.");
 Check(Stock() == 0 && furnace.m_nview.FuelCalls == 3, "Coal did not reach the steel kiln exactly once.");
 Console.WriteLine("Kiln to shared chest to smelter, blast furnace and optional steel kiln checks passed.");
+
+foreach (var source in new[] { 0, 1, 2 })
+foreach (var queued in new[] { false, true })
+foreach (var bypass in new[] { false, true })
+{
+    furnace.m_nview.Set("source", source);
+    PlayerProfile.s_bypassCheatChecks = bypass;
+    Check(ProductionContainers.OutputCheated(furnace.m_nview, queued) == (!bypass && (source == 2 || queued)),
+        "Station and ingredient flags did not match vanilla output.");
+}
+PlayerProfile.s_bypassCheatChecks = false;
+Production.AutoDeposit = true;
+Production.SharedOutput = [];
+foreach (bool marked in new[] { true, false })
+{
+    Check(SmelterHold.Add(furnace, "Coal", 2, cheated: marked) &&
+        !SmelterHold.Add(furnace, "Coal", 1, cheated: !marked), "Mixed unrelated output flags.");
+    SmelterHold.Flush(furnace, furnace.m_nview);
+    SmelterHold.Flush(furnace, furnace.m_nview);
+}
+Check(Production.SharedOutput.SequenceEqual(new[] { true, false }), "Held output duplicated or carried stale flags.");
+Console.WriteLine("Shared output flags, deferred deposits and batch isolation passed.");

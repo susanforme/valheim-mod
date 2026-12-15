@@ -35,8 +35,8 @@ internal static class SmelterHold
 		{
 			if (!ZNet.instance) return false;
 			zDO.Set(SaveKeys.KilnRetryUntil, ZNet.instance.GetTime().AddSeconds(10).Ticks);
-			zDO.Set(SaveKeys.SmelterCheated, cheated);
 		}
+		if (held == 0) zDO.Set(SaveKeys.SmelterCheated, cheated);
 		zDO.Set(SaveKeys.SmelterPrefab, prefab);
 		zDO.Set(SaveKeys.SmelterCount, held + count);
 		return true;
@@ -65,7 +65,7 @@ internal static class SmelterHold
 		}
 		else if (Production.AutoDeposit && AutomationRules.Allows(s, AutomationAction.Output))
 		{
-			num -= Production.Deposit(gameObject, num, s, out waiting);
+			num -= Production.Deposit(gameObject, num, s, out waiting, cheated: cheated);
 		}
 		if (num <= 0 || !waiting)
 		{
@@ -105,8 +105,7 @@ internal static class SmelterHold
 	{
 		state.Set(SaveKeys.SmelterPrefab, "");
 		state.Set(SaveKeys.SmelterCount, 0);
-		if (state.GetLong(SaveKeys.KilnRetryUntil) == 0) return;
-		state.Set(SaveKeys.KilnRetryUntil, 0L);
+		if (state.GetLong(SaveKeys.KilnRetryUntil) != 0) state.Set(SaveKeys.KilnRetryUntil, 0L);
 		state.Set(SaveKeys.SmelterCheated, false);
 	}
 
@@ -158,9 +157,11 @@ internal static class Patch_Smelter_Spawn_Deposit
 			return true;
 		}
 		bool waiting;
-		int num = Production.Deposit(gameObject, stack, __instance, out waiting);
+		var state = __instance.m_nview.GetZDO();
+		bool cheated = ProductionContainers.OutputCheated(state, state.GetBool(ZDOVars.s_cheatedQueued));
+		int num = Production.Deposit(gameObject, stack, __instance, out waiting, cheated: cheated);
 		stack -= num;
-		if (stack > 0 && waiting && SmelterHold.Add(__instance, gameObject.name, stack))
+		if (stack > 0 && waiting && SmelterHold.Add(__instance, gameObject.name, stack, cheated: cheated))
 		{
 			stack = 0;
 		}

@@ -123,7 +123,7 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 		{
 			return;
 		}
-		bool cheated = zdo.GetBool(ZDOVars.s_cheatedQueued);
+		bool cheated = ProductionContainers.OutputCheated(zdo, zdo.GetBool(ZDOVars.s_cheatedQueued));
 		int num2 = Production.Deposit(itemConversion.m_to.gameObject, itemConversion.m_producedItems, __instance, out _, cheated: cheated);
 		if (num2 > 0)
 		{
@@ -131,12 +131,11 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 			{
 				Vector3 position = __instance.m_outputPoint.position + Vector3.up * 0.3f;
 				var drop = UnityEngine.Object.Instantiate(itemConversion.m_to, position, Quaternion.identity);
-				drop.m_itemData.m_cheated |= cheated;
-				ItemDrop.OnCreateNew(drop);
+				ItemDrop.OnCreateNew(drop, cheated);
 			}
 			__instance.m_tapEffects.Create(__instance.transform.position, __instance.transform.rotation);
 			zdo.Set(ZDOVars.s_content, 0);
-			zdo.Set(ZDOVars.s_startTime, 0);
+			zdo.Set(ZDOVars.s_startTime, 0L);
 			zdo.Set(ZDOVars.s_cheatedQueued, value: false);
 		}
 	}

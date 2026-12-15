@@ -8,6 +8,11 @@ namespace AllInOne;
 // One owner update, one candidate search. Access and ownership are never cached across writes.
 internal sealed class ProductionContainers
 {
+	// Match Smelter.Spawn and Fermenter.DelayedTap. The queued ingredient
+	// is a bool, but the station itself uses CheatUtils' multi-state value.
+	internal static bool OutputCheated(ZDO station, bool queued) =>
+		(queued || CheatUtils.IsCheated(station)) && !PlayerProfile.s_bypassCheatChecks;
+
 	internal readonly List<Container> Boxes = new();
 	private readonly GameObject station;
 	private readonly ZNetView view;
