@@ -19,6 +19,7 @@ internal static class Rules
 
 	internal static ConfigEntry<bool> Diagnostics, SceneQueries, SpawnQueries, SupportGroups, TerrainJobs, SaveJobs;
 	internal static ConfigEntry<bool> NavigationTiles, SolidHeights, SupportPairs;
+	internal static ConfigEntry<bool> MeshBake, VertexColors, WorldLoading;
 	internal static ConfigEntry<bool> FieldReads, ActiveAreas, MistQueries, VegetationSamples;
 	internal static ConfigEntry<bool> ZoneOccupancy, LocationZones, ZdoWrites;
 	internal static ConfigEntry<float> DisplayBudget;
@@ -38,6 +39,9 @@ internal static class Rules
 
 		Diagnostics = Fix("Performance diagnostics", performance, false, local: true);
 		DisplayBudget = ExtensionSettings.Bind("CommunityPatch", "Client config", "Display work budget", 2f, new AcceptableValueRange<float>(0.25f, 10f), local: true);
+		MeshBake = Fix("Async terrain collision baking", performance);
+		VertexColors = Fix("Parallel terrain vertex colors", performance);
+		WorldLoading = Fix("Parallel world loading", performance);
 		VegetationSamples = Fix("Reuse vegetation samples", performance);
 		FieldReads = Fix("Reuse ZDO reads", performance);
 		ActiveAreas = Fix("Reuse active area bounds", performance);

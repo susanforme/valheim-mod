@@ -31,6 +31,8 @@ internal static class Session
 		CommunityPatch.SolidHeights.Check();
 		CommunityPatch.SupportPairs.Check();
 		CommunityPatch.TerrainJobs.Check();
+		CommunityPatch.TerrainMeshJobs.Check();
+		CommunityPatch.WorldLoading.Check();
 		CommunityPatch.SectorChanges.Check();
 		CommunityPatch.SceneQueries.Check();
 		CommunityPatch.SpawnQueries.Check();
@@ -123,6 +125,8 @@ internal static class Session
 		CommunityPatch.SolidHeights.Reset();
 		CommunityPatch.SupportPairs.Reset();
 		CommunityPatch.TerrainJobs.Reset();
+		CommunityPatch.TerrainMeshJobs.Reset();
+		CommunityPatch.WorldLoading.Reset();
 		CommunityPatch.SceneQueries.Clear();
 		CommunityPatch.SpawnQueries.Clear();
 		PerformanceMetrics.Reset();

@@ -35,6 +35,13 @@ internal static class BuildingMeshes
 		long size = (long)source.vertexCount * source.GetVertexBufferStride(0) + sub.indexCount * 4L;
 		if (sub.indexStart != 0 || size <= 0 || size > 2 * 1024 * 1024 || reserved + size > Limit) return null;
 
+		Request(source, sub, size, ref retry);
+		return null;
+	}
+
+	// Allocate callback state only for a newly submitted GPU readback.
+	private static void Request(Mesh source, SubMeshDescriptor sub, long size, ref bool retry)
+	{
 		Reading.Add(source);
 		reserved += size;
 		var token = generation;
@@ -107,6 +114,5 @@ internal static class BuildingMeshes
 		}
 		catch (Exception) { valid = false; }
 		finally { --pending; Complete(); }
-		return null;
 	}
 }

@@ -19,6 +19,8 @@ internal static class TerrainJobs
 		internal volatile bool Failed;
 		internal volatile bool Measure;
 		internal long Calls, Total, Peak, Points;
+		// CpuWork grants exclusive use. Each tile gets its own List copy and mask.
+		internal float[] NearHeights, FarHeights;
 	}
 
 	private static volatile Session current;
@@ -75,7 +77,8 @@ internal static class TerrainJobs
 			var source = session.Source;
 			var map = source.m_world.m_biomeData;
 			if (map != null && !map.IsReady) return false;
-			var grid = new TerrainGrid(data.m_width, data.m_scale, origin, data.m_distantLod, a, b, c, d);
+			ref var heights = ref (data.m_distantLod ? ref session.FarHeights : ref session.NearHeights);
+			var grid = new TerrainGrid(data.m_width, data.m_scale, origin, data.m_distantLod, a, b, c, d, ref heights);
 			var workers = BiomeMap.CreateWorkers(source, CpuWork.Limit);
 			try { CpuWork.Run(workers.Length, i => grid.Fill(workers[i], i, workers.Length)); }
 			finally { foreach (var worker in workers) worker.m_riverCacheLock.Dispose(); }

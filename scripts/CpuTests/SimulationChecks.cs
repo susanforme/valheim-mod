@@ -180,6 +180,15 @@ static class SimulationChecks
         {
             for (int i = 0; i < 10000; ++i) total += SupportPairs.Best(points, values, center, i % 200, out _);
         });
+        points.RemoveRange(2, points.Count - 2);
+        values.RemoveRange(2, values.Count - 2);
+        Checks.Benchmark("100,000 support passes, 2 contacts", () =>
+        {
+            for (int i = 0; i < 100000; ++i) total += Reference(i % 200);
+        }, () =>
+        {
+            for (int i = 0; i < 100000; ++i) total += SupportPairs.Best(points, values, center, i % 200, out _);
+        });
         GC.KeepAlive(total);
     }
 }

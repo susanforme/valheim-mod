@@ -15,10 +15,12 @@ internal sealed class TerrainGrid
 	private readonly bool distant, uniform;
 	private readonly int side;
 
-	internal TerrainGrid(int width, float scale, Vector3 origin, bool distant, Biome a, Biome b, Biome c, Biome d)
+	internal TerrainGrid(int width, float scale, Vector3 origin, bool distant, Biome a, Biome b, Biome c, Biome d,
+		ref float[] scratch)
 	{
 		side = width + 1;
-		Heights = new float[side * side];
+		if (scratch == null || scratch.Length != side * side) scratch = new float[side * side];
+		Heights = scratch;
 		Masks = new Color[side * side];
 		this.distant = distant;
 		this.a = a;

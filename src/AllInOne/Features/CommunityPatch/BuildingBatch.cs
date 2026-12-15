@@ -23,13 +23,14 @@ internal static class BuildingBatch
 		internal int Slot, Sample;
 	}
 
-	private readonly struct Part(MeshRenderer renderer, MeshFilter filter, Mesh source, Mesh cpu, Vector2 uv)
+	private struct Part(MeshRenderer renderer, MeshFilter filter, Mesh source, Material material, Matrix4x4 matrix, Vector2 uv)
 	{
 		internal readonly MeshRenderer Renderer = renderer;
 		internal readonly MeshFilter Filter = filter;
-		internal readonly Mesh Source = source, Readable = cpu;
-		internal readonly Material Material = renderer.sharedMaterial;
-		internal readonly Matrix4x4 Matrix = renderer.localToWorldMatrix;
+		internal readonly Mesh Source = source;
+		internal Mesh Readable;
+		internal readonly Material Material = material;
+		internal readonly Matrix4x4 Matrix = matrix;
 		internal readonly Vector2 Offset = uv;
 	}
 
@@ -225,7 +226,7 @@ internal static class BuildingBatch
 		return true;
 	}
 
-	private static void Collect(WearNTear piece, ref bool retry)
+	private static void Collect(WearNTear piece)
 	{
 		if (!Eligible(piece) || !Offset(piece, out var uv)) return;
 		foreach (var renderer in piece.m_renderers)
@@ -234,8 +235,9 @@ internal static class BuildingBatch
 				r.forceRenderingOff || r.additionalVertexStreams || r.isPartOfStaticBatch || r.lightmapIndex >= 0 ||
 				r == piece.m_snow || r == piece.m_snowWorn || r == piece.m_snowBroken ||
 				(piece.m_wet && r.transform.IsChildOf(piece.m_wet.transform)) || r.GetComponentInParent<LODGroup>() ||
-				r.GetComponentInParent<Animator>() || r.localToWorldMatrix.determinant <= 0 ||
-				!r.TryGetComponent<MeshFilter>(out var filter)) continue;
+				r.GetComponentInParent<Animator>() || !r.TryGetComponent<MeshFilter>(out var filter)) continue;
+			var matrix = r.localToWorldMatrix;
+			if (matrix.determinant <= 0) continue;
 			var source = filter.sharedMesh;
 			if (!source || source.vertexCount <= 0 || source.vertexCount > 16000 || source.subMeshCount != 1 ||
 				source.GetTopology(0) != MeshTopology.Triangles) continue;
@@ -248,12 +250,10 @@ internal static class BuildingBatch
 			if (r.HasPropertyBlock() && (!MaterialMan.instance ||
 				!MaterialMan.instance.m_blocks.TryGetValue(piece.gameObject.GetInstanceID(), out var props) ||
 				!props.m_assignedRenderers.Contains(r))) continue;
-			var cpu = BuildingMeshes.Read(source, ref retry);
-			if (!cpu) continue;
 			var key = (material, r.gameObject.layer, r.shadowCastingMode, r.receiveShadows, r.renderingLayerMask, r.lightProbeUsage, r.reflectionProbeUsage);
 			if (!Groups.TryGetValue(key, out var parts))
 				Groups.Add(key, parts = Pool.Count > 0 ? Pool.Pop() : new List<Part>());
-			parts.Add(new Part(r, filter, source, cpu, uv));
+			parts.Add(new Part(r, filter, source, material, matrix, uv));
 		}
 	}
 
@@ -272,7 +272,21 @@ internal static class BuildingBatch
 		bool retry = false;
 		try
 		{
-			foreach (var piece in cell.Pieces) Collect(piece, ref retry);
+			foreach (var piece in cell.Pieces) Collect(piece);
+			// Reading a GPU-only source is worthwhile only when its material
+			// and renderer settings have enough compatible parts to merge.
+			foreach (var parts in Groups.Values)
+			{
+				if (parts.Count < 3) continue;
+				int kept = 0;
+				for (int i = 0; i < parts.Count; ++i)
+				{
+					var part = parts[i];
+					part.Readable = BuildingMeshes.Read(part.Source, ref retry);
+					if (part.Readable) parts[kept++] = part;
+				}
+				if (kept < parts.Count) parts.RemoveRange(kept, parts.Count - kept);
+			}
 			if (retry) { Queue(cell); return; }
 			int remaining = 60000;
 			foreach (var parts in Groups.Values)
@@ -318,12 +332,13 @@ internal static class BuildingBatch
 			mesh.CombineMeshes(input, true, true);
 			if (mesh.vertexCount != count || mesh.subMeshCount != 1 || indices == 0 || mesh.GetIndexCount(0) != indices) return;
 			var first = parts[0].Renderer;
+			var material = parts[0].Material;
 			if (offsets)
 			{
-				if (!first.sharedMaterial.HasProperty("_MainTex")) return;
+				if (!material.HasProperty("_MainTex")) return;
 				mesh.GetUVs(0, UVs);
 				if (UVs.Count != count) return;
-				var scale = first.sharedMaterial.mainTextureScale;
+				var scale = material.mainTextureScale;
 				if (scale.x == 0 || scale.y == 0) return;
 				int start = 0;
 				foreach (var part in parts)
@@ -341,7 +356,7 @@ internal static class BuildingBatch
 			var filter = go.AddComponent<MeshFilter>();
 			filter.sharedMesh = mesh;
 			var target = go.AddComponent<MeshRenderer>();
-			target.sharedMaterial = first.sharedMaterial;
+			target.sharedMaterial = material;
 			target.shadowCastingMode = first.shadowCastingMode;
 			target.receiveShadows = first.receiveShadows;
 			target.renderingLayerMask = first.renderingLayerMask;

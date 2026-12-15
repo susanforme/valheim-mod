@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.24";
+	public const string PluginVersion = "48.0.26";
 
 	internal static ManualLogSource Log;
 

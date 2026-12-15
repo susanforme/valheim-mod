@@ -17,6 +17,7 @@ internal sealed class OccupiedZones<TKey, TView>(Func<TView, Vector2s?> locate)
 
 	internal void Clear()
 	{
+		if (source == null) return;
 		cursor.Dispose();
 		cursor = default;
 		source = null;

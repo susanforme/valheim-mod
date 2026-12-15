@@ -126,6 +126,25 @@ static class WorldChecks
         index.Clear();
         Compare(new(-47, 1), frame + 1);
         Assert(index.Find(new(), new(-47, 1), frame + 1, out _) == null, "Location from previous session");
+        markers.Clear();
+        for (int i = 0; i < 128; i++) markers.Add(new Marker(new Vector3(i * 64, 0, 0), false));
+        int mobileFrame = ++frame;
+        Assert(!index.PreferLinear(markers, mobileFrame), "Old frame used for mobile detection");
+        Compare(new(99, 0), mobileFrame);
+        Assert(index.PreferLinear(markers, mobileFrame), "Mobile scan should fall back");
+        Assert(!index.PreferLinear(markers, mobileFrame + 1), "Mobile decision crossed a frame");
+        Checks.Benchmark("128 mobile markers, 10000 queries", () =>
+        {
+            for (int i = 0; i < 10000; i++) Linear(new Vector2s(99, 0));
+        }, () =>
+        {
+            frame++;
+            for (int i = 0; i < 10000; i++)
+            {
+                if (index.PreferLinear(markers, frame)) Linear(new Vector2s(99, 0));
+                else index.Find(markers, new Vector2s(99, 0), frame, out _);
+            }
+        });
     }
 
     static void Writes()

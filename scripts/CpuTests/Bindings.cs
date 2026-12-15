@@ -62,6 +62,53 @@ static class Bindings
         }
 
         // Reassess caching if walking ever repeats a hash within one update.
+        static List<CodeInstruction> Apply(Type type, string name, params object[] args) =>
+            ((IEnumerable<CodeInstruction>)type.GetMethod(name, Hidden).Invoke(null, args)).ToList();
+        {
+            const string method = "LoadChunks";
+            var load = QueryHooks.Unique(typeof(ZDOMan), method);
+            var (_, inputLoad) = Read(load, new DynamicMethod(method, typeof(void), Type.EmptyTypes));
+            var rewritten = Apply(typeof(WorldLoading), "ChunkCode", inputLoad, load);
+            var calls = rewritten.Select(op => op.operand).OfType<MethodInfo>()
+                .Where(m => m.DeclaringType == typeof(WorldLoading)).Select(m => m.Name);
+            if (!calls.SequenceEqual(new[] { "Open", "Index", "Register" }))
+                throw new Exception("World load hook mismatch " + method);
+        }
+        var collision = QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh");
+        var (_, fromCollision) = Read(collision, new DynamicMethod("collision", typeof(void), Type.EmptyTypes));
+        var bind = Apply(typeof(TerrainMeshJobs), "Collision", fromCollision, collision);
+        int assign = bind.FindIndex(op => op.operand is MethodInfo { Name: "Assign" });
+        if (assign <= 0 || bind[assign - 1].opcode != OpCodes.Ldarg_0 ||
+            bind.Count != fromCollision.Count + 1 || bind.Any(op => op.operand is MethodInfo { Name: "set_sharedMesh" }))
+            throw new Exception("Unexpected collider handoff");
+        Action<Heightmap, WorldGenerator, Vector3> VertexLoop(bool patch)
+        {
+            var render = QueryHooks.Unique(typeof(Heightmap), "RebuildRenderMesh");
+            var targetLoop = new DynamicMethod("vertices", typeof(void),
+                [typeof(Heightmap), typeof(WorldGenerator), typeof(Vector3)], typeof(Bindings), true);
+            var (il, inputMesh) = Read(render, targetLoop);
+            var ops = patch ? Apply(typeof(TerrainMeshJobs), "Render", inputMesh, il, render) : inputMesh;
+            if (patch && ops.Count(op => op.operand is MethodInfo { Name: "Prepare" }) != 1)
+                throw new Exception("Missing vertex branch");
+            int begin = ops.FindIndex(op => op.operand is FieldInfo { Name: "s_tempVertices" });
+            int end = ops.FindIndex(op => op.operand is MethodInfo { Name: "GetVertices" }) - 3;
+            il.Emit(OpCodes.Ldarg_1);
+            il.Emit(OpCodes.Stloc_0);
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Ldfld, typeof(Heightmap).GetField("m_width"));
+            il.Emit(OpCodes.Ldc_I4_1);
+            il.Emit(OpCodes.Add);
+            il.Emit(OpCodes.Stloc_1);
+            il.Emit(OpCodes.Ldarg_2);
+            il.Emit(OpCodes.Stloc_2);
+            Emit(il, ops.GetRange(begin, end - begin));
+            foreach (var label in ops[end].labels) il.MarkLabel(label);
+            il.Emit(OpCodes.Ret);
+            return targetLoop.CreateDelegate<Action<Heightmap, WorldGenerator, Vector3>>();
+        }
+        LoadingChecks.Original = VertexLoop(false);
+        LoadingChecks.Patched = VertexLoop(true);
+
         var walking = game.GetType("Character").Methods.Single(m => m.Name == "UpdateWalking");
         var boolCalls = walking.Body.Instructions.Where(op => op.Operand is MethodReference { Name: "SetBool" } method &&
             method.DeclaringType.Name == "ZSyncAnimation").ToArray();

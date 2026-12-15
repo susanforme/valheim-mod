@@ -67,13 +67,28 @@ internal static class ChunkSnapshot
 		return output;
 	}
 
+	internal static bool HasParallelWork()
+	{
+		// A large chunk can still have just one substantial field table.
+		// A worker queue cannot split that single dictionary.
+		int large = 0;
+		if (ZDOExtraData.s_ints.Count >= 1024) ++large;
+		if (ZDOExtraData.s_floats.Count >= 1024) ++large;
+		if (ZDOExtraData.s_longs.Count >= 1024) ++large;
+		if (ZDOExtraData.s_strings.Count >= 1024) ++large;
+		if (ZDOExtraData.s_vec3.Count >= 1024) ++large;
+		if (ZDOExtraData.s_quats.Count >= 1024) ++large;
+		if (ZDOExtraData.s_byteArrays.Count >= 1024) ++large;
+		return large >= 2;
+	}
+
 	// Called after RegenerateConnectionHashData. The original save thread is
 	// blocked until all seven independent dictionaries have finished cloning.
 	// Do not read the ThreadStatic filter from a pool thread.
 	internal static bool TryBatch()
 	{
 		var ids = included;
-		if (ids == null || ids.Count < 4096 || !Rules.SaveJobs.Active() || !CpuWork.TryEnter()) return false;
+		if (ids == null || ids.Count < 4096 || !Rules.SaveJobs.Active() || !HasParallelWork() || !CpuWork.TryEnter()) return false;
 		try
 		{
 			using var sample = PerformanceMetrics.Measure(WorkKind.Save);

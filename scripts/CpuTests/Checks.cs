@@ -20,6 +20,8 @@ static class Checks
         var optimized = Bindings.Verify();
         WorldChecks.Run();
         BatchChecks.Run();
+        LoadingChecks.Run();
+        RenderChecks.Run();
         SimulationChecks.Run();
         Terrain(optimized);
         Saves();
@@ -105,6 +107,13 @@ static class Checks
         for (int i = -6; i <= 6; i++) Compare(i * 875, i * 1181, 64, 2, false);
         Compare(-4100, -6400, 64, 8, true);
         Compare(7300, 5100, 128, 3.7f, true);
+        foreach (var (expected, actual) in pairs)
+        {
+            Assert(MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(expected.m_baseHeights)).SequenceEqual(
+                MemoryMarshal.AsBytes(CollectionsMarshal.AsSpan(actual.m_baseHeights))), "Later tile overwrote earlier heights");
+            Assert(MemoryMarshal.AsBytes(expected.m_baseMask.AsSpan()).SequenceEqual(
+                MemoryMarshal.AsBytes(actual.m_baseMask.AsSpan())), "Later tile overwrote earlier masks");
+        }
         Assert(mixed > 0 && uniform > 0, "Mixed and single biome coverage");
         System.Console.WriteLine($"Terrain with deterministic noise, {pairs.Count} tiles, " +
             $"{points} bit-identical height and RGBA samples, {PerformanceMetrics.Tiles} parallel tiles, worker limit {CpuWork.Limit}.");
@@ -137,6 +146,7 @@ static class Checks
     {
         ZDOID.Reset();
         var ids = new HashSet<ZDOID>();
+        Assert(!ChunkSnapshot.HasParallelWork(), "Empty save scheduled workers");
         static void Add<T>(Dictionary<ZDOID, BinarySearchDictionary<int, T>> table, ZDOID id, T value)
         {
             var fields = new BinarySearchDictionary<int, T>();
@@ -194,6 +204,13 @@ static class Checks
         try { ChunkSnapshot.CloneBatch(ids); throw new Exception("Expected failed worker"); }
         catch (AggregateException e) when (e.GetBaseException() is NullReferenceException) { }
         Assert(ints == ZDOExtraData.s_saveInts && bytes == ZDOExtraData.s_saveByteArrays, "Partial commit");
+        ZDOExtraData.s_floats.Clear();
+        ZDOExtraData.s_longs.Clear();
+        ZDOExtraData.s_strings.Clear();
+        ZDOExtraData.s_vec3.Clear();
+        ZDOExtraData.s_quats.Clear();
+        ZDOExtraData.s_byteArrays.Clear();
+        Assert(!ChunkSnapshot.TryBatch(), "Single-table save scheduled workers");
         ids.Clear();
         Assert(!ChunkSnapshot.TryBatch(), "Small batch started workers");
         System.Console.WriteLine("20,000 ZDOs, 15,000 selected. All seven snapshots matched. Worker failure preserved the previous snapshot.");

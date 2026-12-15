@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using static AllInOne.CommunityPatch.Client.MeshEdits;
 
 namespace AllInOne.CommunityPatch.Client;
 
@@ -26,7 +27,9 @@ internal static class TerrainEdges
 		internal Vector2Int Center;
 		internal int Width, Span;
 		internal Edge[] Raw;
-		internal Color32[] Colors;
+		internal Color32[] Colors, PaintedRing;
+		internal Texture2D PaintSource;
+		internal uint SourceRevision, OverlayRevision;
 		internal Texture2D Overlay;
 		internal TerrainSkirt Skirt;
 		internal bool Captured, Failed;
@@ -40,6 +43,7 @@ internal static class TerrainEdges
 	private static readonly List<Vector3> Vertices = new(), Normals = new();
 	private static readonly List<Vector4> Tangents = new();
 	private static readonly List<Color32> Colors = new();
+	private static readonly Color32[] PaintRing = new Color32[4 * 256];
 	private static readonly float[] Drops = new float[4 * 256];
 	private static bool reported;
 
@@ -140,6 +144,8 @@ internal static class TerrainEdges
 
 	private static void Release(Tile tile)
 	{
+		tile.PaintedRing = null;
+		tile.PaintSource = null;
 		if (!tile.Overlay) return;
 		var material = tile.Map ? tile.Map.m_materialInstance : null;
 		if (material && material.GetTexture(Heightmap.s_shaderPropertyClearedMaskTex) == tile.Overlay)
@@ -182,9 +188,10 @@ internal static class TerrainEdges
 			if (!tile.Map) continue;
 			try
 			{
-				if (tile.Geometry || tile.Paint) Capture(tile);
+				bool capturedMesh = tile.Geometry;
+				if (capturedMesh || tile.Paint) Capture(tile);
 				tile.Queued = false;
-				Apply(tile);
+				Apply(tile, capturedMesh);
 			}
 			catch (Exception e)
 			{
@@ -229,12 +236,12 @@ internal static class TerrainEdges
 			paintChanged |= !Same(edge.Paint, pixel);
 			edge.Paint = pixel;
 		}
+		// A regeneration may have changed interior pixels even with an identical ring.
+		t.PaintSource = null;
 		t.Captured = true;
 		t.Geometry = t.Paint = false;
 		if (geometryChanged || paintChanged) Nearby(t, true, geometryChanged);
 	}
-
-	private static bool Same(Color32 a, Color32 b) => a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
 
 	private static Edge Shared(Edge raw, int x, int z, int w, out float drop)
 	{
@@ -277,7 +284,7 @@ internal static class TerrainEdges
 		return raw;
 	}
 
-	private static void Apply(Tile t)
+	private static void Apply(Tile t, bool capturedMesh)
 	{
 		if (!t.Mesh || !t.Map.m_materialInstance || !t.Map.m_paintMask) return;
 		var texture = t.Map.m_materialInstance.GetTexture(Heightmap.s_shaderPropertyClearedMaskTex);
@@ -286,6 +293,7 @@ internal static class TerrainEdges
 		Nearby(t, false);
 		int w = t.Width;
 		bool geometry = false, paint = false, skirt = false, adjusted = false;
+		MeshEdits edits = default;
 		for (int i = 0; i < t.Raw.Length; ++i)
 		{
 			Point(i, w, out int x, out int z);
@@ -296,39 +304,28 @@ internal static class TerrainEdges
 			adjusted |= different;
 			if (t.Reconcile && (t.Adjusted || different))
 			{
-				if (!geometry)
+				if (!geometry && !capturedMesh)
 				{
 					t.Mesh.GetVertices(Vertices);
 					t.Mesh.GetNormals(Normals);
 					t.Mesh.GetTangents(Tangents);
-					geometry = true;
 				}
-				int index = z * (w + 1) + x;
-				var pos = Vertices[index];
-				pos.y = value.Y;
-				Vertices[index] = pos;
-				Normals[index] = value.Normal;
-				Tangents[index] = value.Tangent;
+				geometry = true;
+				edits.Write(Vertices, Normals, Tangents, z * (w + 1) + x, value.Y, value.Normal, value.Tangent);
 			}
-			if (!canPaint || Same(raw.Paint, value.Paint)) continue;
-			if (!paint)
-			{
-				if (!t.Overlay) t.Overlay = Object.Instantiate(t.Map.m_paintMask);
-				else t.Overlay.SetPixels32(t.Map.m_paintMask.GetPixels32());
-				paint = true;
-			}
-			t.Overlay.SetPixel(x, z, value.Paint);
+			PaintRing[i] = value.Paint;
+			paint |= canPaint && !Same(raw.Paint, value.Paint);
 		}
 		if (geometry)
 		{
-			t.Mesh.SetVertices(Vertices);
-			t.Mesh.SetNormals(Normals);
-			t.Mesh.SetTangents(Tangents);
+			if (edits.Positions) t.Mesh.SetVertices(Vertices);
+			if (edits.Normals) t.Mesh.SetNormals(Normals);
+			if (edits.Tangents) t.Mesh.SetTangents(Tangents);
 			t.Adjusted = adjusted;
 		}
 		if (t.Reconcile && skirt)
 		{
-			if (!geometry) t.Mesh.GetVertices(Vertices);
+			if (!geometry && !capturedMesh) t.Mesh.GetVertices(Vertices);
 			t.Mesh.GetColors(Colors);
 			t.Skirt ??= new TerrainSkirt(t.Map);
 			t.Skirt.Build(w, Vertices, Colors, Drops);
@@ -342,66 +339,42 @@ internal static class TerrainEdges
 		if (!paint) Release(t);
 		else
 		{
+			var source = t.Map.m_paintMask;
+			// Only a neighbour notification can reuse the previous upload.
+			if (t.Overlay && texture == t.Overlay && source == t.PaintSource &&
+				source.updateCount == t.SourceRevision && t.Overlay.updateCount == t.OverlayRevision &&
+				Matches(t.PaintedRing, PaintRing, t.Raw.Length)) return;
+			if (!t.Overlay) t.Overlay = Object.Instantiate(source);
+			else t.Overlay.SetPixels32(source.GetPixels32());
+			for (int i = 0; i < t.Raw.Length; ++i)
+			{
+				if (Same(t.Raw[i].Paint, PaintRing[i])) continue;
+				Point(i, w, out int x, out int z);
+				t.Overlay.SetPixel(x, z, PaintRing[i]);
+			}
 			t.Overlay.Apply();
-			t.Map.m_materialInstance.SetTexture(Heightmap.s_shaderPropertyClearedMaskTex, t.Overlay);
+			if (texture != t.Overlay) t.Map.m_materialInstance.SetTexture(Heightmap.s_shaderPropertyClearedMaskTex, t.Overlay);
+			t.PaintedRing ??= new Color32[t.Raw.Length];
+			Array.Copy(PaintRing, t.PaintedRing, t.Raw.Length);
+			t.PaintSource = source;
+			t.SourceRevision = source.updateCount;
+			t.OverlayRevision = t.Overlay.updateCount;
 		}
 	}
 
 	private static void Tint(Tile t)
 	{
-		if (t.Colors != null)
-		{
-			t.Mesh.colors32 = t.Colors;
-			t.Colors = null;
-		}
-		if (!Rules.Shore.Value && !Rules.Shine.Value) return;
-		t.Mesh.GetColors(Colors);
-		int w = t.Width, last = Colors.Count - 1;
-		if (last != (w + 1) * (w + 1) - 1) return;
-		// True Ashlands and Mistlands encode multiple channels at one corner.
-		// Do not reinterpret those biomes or a custom mod's packed texture IDs.
-		int swamps = 0, plains = 0, forests = 0, protect = 0;
-		for (int i = 0; i < 4; i++)
-		{
-			var c = Colors[(i & 1) * w + (i >> 1) * w * (w + 1)];
-			int bit = 1 << i;
-			if (c.r + c.g + c.b + c.a > 255) protect |= bit;
-			else if (c.r == 255) swamps |= bit;
-			else if (c.a == 255) plains |= bit;
-			else if (c.b == 255) forests |= bit;
-		}
-		if (plains == 0 || (swamps | forests) == 0) return;
-		float shore = Rules.ShoreWidth.Value, forest = Rules.ForestWidth.Value;
-		bool ash = Rules.Ground.Value == ShoreGround.Ashlands;
+		var original = t.Colors;
 		bool shine = Rules.Shine.Value, coast = Rules.Shore.Value;
-		for (int z = 0; z <= w; z++)
-		for (int x = 0; x <= w; x++)
+		if (!coast && !shine)
 		{
-			int mask = (x == 0 ? 5 : x == w ? 10 : 15) & (z == 0 ? 3 : z == w ? 12 : 15);
-			if ((mask & protect) != 0 || (mask & plains) == 0) continue;
-			int index = z * (w + 1) + x;
-			Color c = Colors[index];
-			if (shine && (mask & forests) != 0) Blend(ref c.b, ref c.a, forest);
-			if (coast && (mask & swamps) != 0)
-			{
-				float strip = Blend(ref c.r, ref c.a, shore);
-				if (ash) { c.r += strip; c.a += strip; }
-				else c.b += strip;
-			}
-			Color32 output = c;
-			if (Same(output, Colors[index])) continue;
-			t.Colors ??= Colors.ToArray();
-			Colors[index] = output;
+			if (original != null) t.Mesh.colors32 = original;
+			t.Colors = null;
+			return;
 		}
-		if (t.Colors != null) t.Mesh.SetColors(Colors);
-	}
-
-	internal static float Blend(ref float left, ref float right, float sharpness)
-	{
-		float total = left + right;
-		float delta = (left - right) * sharpness;
-		left = Mathf.Clamp(delta, 0, total);
-		right = Mathf.Clamp(-delta, 0, total);
-		return total - left - right;
+		t.Mesh.GetColors(Colors);
+		if (MeshEdits.Tint(Colors, ref t.Colors, t.Width, shine, coast, Rules.ShoreWidth.Value,
+			Rules.ForestWidth.Value, Rules.Ground.Value == ShoreGround.Ashlands))
+			t.Mesh.SetColors(Colors);
 	}
 }

@@ -4,6 +4,10 @@
 
 [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
+**48.0.26** 建筑合批先筛选可合并的组，地形接缝只上传变化的通道。移动地点占比高时回到原版查询，小任务减少并行调度，重复采样复用高度缓冲。沿用现有开关。各端一同更新主插件和预加载器并重启。详见[第七轮复查与离线测试](Performance.md)。
+
+**48.0.25** 新增异步地形碰撞烘焙、近远景顶点颜色并行计算和分块世界读档优化。三个开关默认开启，联机由房主或专服同步。各端一同更新主插件和预加载器并重启。详见[第六轮适用条件与离线结果](Performance.md)。
+
 **48.0.24** 减少 ZDO 读取、装备刷新、活动区域判断、迷雾粒子和植被生成中的重复计算。四个开关默认开启，联机由房主或专服同步。各端一同更新主插件和预加载器并重启。详见[第五轮测试和 VPO 对照](Performance.md)。
 
 **48.0.23** 优化区域卸载、同帧地点查询和已有 ZDO 字段表的写入。三项默认开启，联机由房主或专服统一控制。各端一同更新主插件和预加载器并重启。详见[第四轮测试和适用条件](Performance.md)。
@@ -44,7 +48,7 @@
 
 本版同时修复自动喂食和增强建造菜单的补丁加载失败，兼容独立安装的 Server Devcommands 1.120.0。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，更新并重启后确认日志出现“已加载 AllInOne v48.0.24”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
+如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，更新并重启后确认日志出现“已加载 AllInOne v48.0.26”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
 
 本版改用游戏材质显示船桨，并在木筏生成时添加座位。整合包还将 [More World Locations](https://thunderstore.io/c/valheim/p/warpalicious/More_World_Locations_AIO/changelog/) 更新到 5.2.7，修复港口资源和地下遗迹谜题。各端请一并更新该插件的 DLL、资源清单和 Bundles 目录。
 

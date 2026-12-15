@@ -24,6 +24,12 @@ internal sealed class LocationIndex<T, TPosition>(Func<T, TPosition> position,
 		scanned = 0;
 	}
 
+	// When most markers encountered are mobile the index has to recheck
+	// nearly the entire prefix. Stop paying for it until the next frame.
+	internal bool PreferLinear(List<T> locations, int now) =>
+		frame == now && locations == source && length == locations.Count &&
+		scanned >= 8 && mobile.Count * 4 >= scanned * 3;
+
 	internal T Find(List<T> locations, Vector2s zone, int now, out int reads)
 	{
 		reads = 0;
@@ -104,7 +110,7 @@ internal static class LocationZones
 		if (!run || !compatible || Location.s_allLocations.Count < 8 || !Rules.LocationZones.Active()) return false;
 		// Avoid classifying markers for a single request.
 		int frame = Time.frameCount;
-		if (frame == lastQueryFrame) return true;
+		if (frame == lastQueryFrame) return !Index.PreferLinear(Location.s_allLocations, frame);
 		lastQueryFrame = frame;
 		return false;
 	}

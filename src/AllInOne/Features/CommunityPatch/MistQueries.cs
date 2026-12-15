@@ -41,7 +41,7 @@ internal struct MistSamples<T> where T : class
 		filled = 0;
 		length = items.Count;
 		version = ++generation;
-		if (enabled && (scratch == null || scratch.Length < length))
+		if (enabled && length > 0 && (scratch == null || scratch.Length < length))
 			scratch = new Volume[Math.Max(16, length * 2)];
 		return enabled;
 	}
