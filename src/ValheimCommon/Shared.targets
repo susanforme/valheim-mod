@@ -1,0 +1,32 @@
+<Project>
+  <Import Project="GameReferences.props" />
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)ValheimCommon.csproj" Private="false" />
+    <EmbeddedResource Include="Resources/*" Exclude="Resources/bundle.part*" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+  <!-- Keep each tracked part below GitHub's file size limit. Reassemble the original
+       bytes before the C# compiler embeds the bundle under its runtime resource name. -->
+  <UsingTask TaskName="JoinValheimBundle" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Parts ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true"/>
+      <OutputFile ParameterType="System.String" Required="true"/>
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        using (var output = File.Create(OutputFile))
+            foreach (var part in Parts)
+                using (var input = File.OpenRead(part.ItemSpec))
+                    input.CopyTo(output);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <ItemGroup Condition="Exists('Resources/bundle.part0')">
+    <BundlePart Include="Resources/bundle.part0;Resources/bundle.part1" />
+    <EmbeddedResource Include="$(IntermediateOutputPath)bundle" LogicalName="$(AssemblyName).assets.$(AssemblyName.ToLowerInvariant())" WithCulture="false" />
+  </ItemGroup>
+  <Target Name="PrepareAssetBundle" Condition="'@(BundlePart)' != ''" BeforeTargets="AssignTargetPaths" Inputs="@(BundlePart)" Outputs="$(IntermediateOutputPath)bundle">
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <JoinValheimBundle Parts="@(BundlePart)" OutputFile="$(IntermediateOutputPath)bundle" />
+  </Target>
+</Project>

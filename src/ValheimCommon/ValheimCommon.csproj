@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>annotations</Nullable>
+    <RootNamespace>ValheimCommon</RootNamespace>
+    <Version>1.0.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <Import Project="GameReferences.props" />
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/*.yml" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <PackageReference Include="YamlDotNet" Version="16.3.0" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
