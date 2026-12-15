@@ -119,6 +119,76 @@ jobs:
           if ($customConfig -and (Get-FileHash -LiteralPath (Join-Path $game $customConfig)).Hash -ne $customHash) {
             throw "Uninstaller changed player configuration: $customConfig"
           }
+      - name: 按版本命名并等分压缩安装包
+        shell: pwsh
+        run: |
+          function Split-EqualVolumes([string]$Source, [string[]]$Destinations) {
+            if ($Destinations.Count -ne 2) { throw '只支持等分为 2 个分卷。' }
+            $file = Get-Item -LiteralPath $Source
+            if ($file.Length -lt 2) { throw '压缩包过小，无法等分为 2 个分卷。' }
+            $partSize = [long][math]::Ceiling($file.Length / 2.0)
+            $inputStream = [IO.File]::OpenRead($file.FullName)
+            try {
+              $buffer = New-Object byte[] 8388608
+              for ($index = 0; $index -lt 2; $index++) {
+                $remaining = if ($index -eq 1) { $file.Length - $inputStream.Position } else { $partSize }
+                $output = [IO.File]::Create($Destinations[$index])
+                try {
+                  while ($remaining -gt 0) {
+                    $toRead = $buffer.Length
+                    if ($remaining -lt $toRead) { $toRead = [int]$remaining }
+                    $count = $inputStream.Read($buffer, 0, $toRead)
+                    if ($count -le 0) { throw '读取 7z 压缩包失败。' }
+                    $output.Write($buffer, 0, $count)
+                    $remaining -= $count
+                  }
+                } finally { $output.Dispose() }
+              }
+              if ($inputStream.Position -ne $file.Length) { throw '7z 分卷没有写完压缩包。' }
+            } finally { $inputStream.Dispose() }
+          }
+
+          $manifest = Get-Content -LiteralPath dist/manifest.json -Raw | ConvertFrom-Json
+          $version = [string]$manifest.version
+          if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$') {
+            throw "整合包版本不能用作文件名：$version"
+          }
+          $setupName = "Valheim-Modpack-Setup-$version.exe"
+          $manualName = "Valheim-Modpack-Manual-$version.zip"
+          $volumeNames = @(
+            "Valheim-Modpack-Setup-$version.7z.001",
+            "Valheim-Modpack-Setup-$version.7z.002"
+          )
+          Move-Item -LiteralPath dist/Valheim-Modpack-Setup.exe -Destination (Join-Path dist $setupName)
+          Move-Item -LiteralPath dist/Valheim-Modpack-Manual.zip -Destination (Join-Path dist $manualName)
+
+          $sevenZipCommand = Get-Command 7z.exe -ErrorAction SilentlyContinue
+          $sevenZip = if ($sevenZipCommand) { $sevenZipCommand.Source } else { Join-Path $env:ProgramFiles '7-Zip\7z.exe' }
+          if (!(Test-Path -LiteralPath $sevenZip -PathType Leaf)) { throw '未找到 7-Zip。' }
+
+          $archive = Join-Path $env:RUNNER_TEMP "Valheim-Modpack-Setup-$version.7z"
+          Push-Location dist
+          try {
+            & $sevenZip a -y -bso1 -bsp0 -mx=5 -mmt=on -- $archive $setupName
+            if ($LASTEXITCODE -ne 0) { throw "7z 压缩安装包失败（退出码 $LASTEXITCODE）。" }
+          } finally { Pop-Location }
+
+          $packed = (Get-Item -LiteralPath $archive).Length
+          $volumePaths = @($volumeNames | ForEach-Object { Join-Path dist $_ })
+          Split-EqualVolumes $archive $volumePaths
+          Remove-Item -LiteralPath $archive
+          $sizes = @($volumePaths | ForEach-Object { (Get-Item -LiteralPath $_).Length })
+          if (($sizes | Measure-Object -Sum).Sum -ne $packed -or [Math]::Abs($sizes[0] - $sizes[1]) -gt 1) {
+            throw "7z 分卷未等分压缩包：$($sizes -join ', ')。"
+          }
+          Push-Location dist
+          try {
+            & $sevenZip t -- $volumeNames[0]
+            if ($LASTEXITCODE -ne 0) { throw "7z 分卷校验失败（退出码 $LASTEXITCODE）。" }
+          } finally { Pop-Location }
+          Write-Host "保留安装包 EXE：$setupName"
+          Write-Host "$($volumeNames[0]) $($sizes[0])"
+          Write-Host "$($volumeNames[1]) $($sizes[1])"
       - name: 发布到 GitHub Releases
         shell: pwsh
         env:
@@ -134,17 +204,29 @@ jobs:
           }
 
           $manifest = Get-Content -LiteralPath dist/manifest.json -Raw | ConvertFrom-Json
+          $version = [string]$manifest.version
           $hash = (Get-FileHash -LiteralPath dist/manifest.json -Algorithm SHA256).Hash.ToLowerInvariant()
-          $manualZip = 'dist/Valheim-Modpack-Manual.zip'
-          $manualName = Split-Path $manualZip -Leaf
-          $baseTag = "v$($manifest.version)"
+          $setupName = "Valheim-Modpack-Setup-$version.exe"
+          $manualName = "Valheim-Modpack-Manual-$version.zip"
+          $releaseNames = @(
+            $setupName,
+            $manualName,
+            'manifest.json',
+            "Valheim-Modpack-Setup-$version.7z.001",
+            "Valheim-Modpack-Setup-$version.7z.002"
+          )
+          $releaseFiles = @($releaseNames | ForEach-Object { Join-Path dist $_ })
+          foreach ($file in $releaseFiles) {
+            if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "缺少发布文件：$file" }
+          }
+          $baseTag = "v$version"
           [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
           $commitMessage = (git show -s --encoding=UTF-8 --format=%B $env:GITHUB_SHA) -join "`n"
           if ($LASTEXITCODE -ne 0) { throw "读取构建提交 $env:GITHUB_SHA 失败。" }
           $commitUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
           $notesPath = Join-Path $env:RUNNER_TEMP 'valheim-release-notes.md'
           @(
-            '可双击 EXE 安装，或将 ZIP 中的文件直接解压到包含 valheim.exe 的目录。手动更新前请备份原有 MOD 和配置。manifest.json 记录 MOD 版本。'
+            "可双击 $setupName 安装。同一份 EXE 另有两个大小相等的 7z 分卷，请同时下载 .7z.001 和 .7z.002，再解压 .7z.001。也可将 $manualName 中的文件直接解压到包含 valheim.exe 的目录。手动更新前请备份原有 MOD 和配置。manifest.json 记录 MOD 版本。"
             ''
             '## 构建提交'
             "[$($env:GITHUB_SHA.Substring(0, 7))]($commitUrl)"
@@ -152,18 +234,34 @@ jobs:
             $commitMessage.TrimEnd()
           ) | Set-Content -LiteralPath $notesPath -Encoding utf8
 
+          function Add-ReleaseAssets([string]$tag, $release, [string[]]$files) {
+            $missing = @($files | Where-Object {
+              $name = Split-Path -Leaf $_
+              -not @($release.assets | Where-Object { $_.name -eq $name -and $_.state -eq 'uploaded' })
+            })
+            if (!$missing) { return }
+            gh release upload $tag @missing --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE -eq 0) { return }
+            $release = Get-PackRelease $tag
+            $stillMissing = @($files | Where-Object {
+              $name = Split-Path -Leaf $_
+              -not @($release.assets | Where-Object { $_.name -eq $name -and $_.state -eq 'uploaded' })
+            })
+            if ($stillMissing) { throw "上传附件到 $tag 失败：$($stillMissing -join ', ')" }
+          }
+
           foreach ($tag in @($baseTag, "$baseTag+$($hash.Substring(0, 12))")) {
             $release = Get-PackRelease $tag
             if (!$release) {
               $releaseArgs = @(
-                'release', 'create', $tag,
-                'dist/Valheim-Modpack-Setup.exe', $manualZip, 'dist/manifest.json',
+                'release', 'create', $tag
+              ) + $releaseFiles + @(
                 '--repo', $env:GITHUB_REPOSITORY,
                 '--target', $env:GITHUB_SHA,
                 '--title', "Valheim 整合包 $tag",
                 '--notes-file', $notesPath
               )
-              if ($manifest.version.Contains('-')) { $releaseArgs += '--prerelease' }
+              if ($version.Contains('-')) { $releaseArgs += '--prerelease' }
               gh @releaseArgs
               if ($LASTEXITCODE -eq 0) { exit 0 }
               # Another run may have published this tag after the lookup.
@@ -173,19 +271,8 @@ jobs:
             $sameManifest = $release.assets | Where-Object {
               $_.name -eq 'manifest.json' -and $_.state -eq 'uploaded' -and $_.digest -eq "sha256:$hash"
             }
-            $installer = $release.assets | Where-Object {
-              $_.name -eq 'Valheim-Modpack-Setup.exe' -and $_.state -eq 'uploaded'
-            }
-            if (!$release.draft -and $sameManifest -and $installer) {
-              $manual = $release.assets | Where-Object { $_.name -eq $manualName -and $_.state -eq 'uploaded' }
-              if (!$manual) {
-                gh release upload $tag $manualZip --repo $env:GITHUB_REPOSITORY
-                if ($LASTEXITCODE -ne 0) {
-                  $release = Get-PackRelease $tag
-                  $manual = $release.assets | Where-Object { $_.name -eq $manualName -and $_.state -eq 'uploaded' }
-                  if (!$manual) { throw "上传手动安装包到 $tag 失败，请查看上方 GitHub CLI 的错误信息。" }
-                }
-              }
+            if (!$release.draft -and $sameManifest) {
+              Add-ReleaseAssets $tag $release $releaseFiles
               Write-Host "已发布相同的整合包：$($release.html_url)"
               exit 0
             }

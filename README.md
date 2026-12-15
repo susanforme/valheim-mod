@@ -6,7 +6,7 @@
 - 可直接下载文件的 HTTPS 链接。链接可以带查询参数或跳转，GitHub runner 需要能无需登录地读取文件。
 - r2modman 或 Gale 导出的分享码，可带连字符或使用 32 位十六进制写法。Workflow 会先查 Thunderstore，再查 Hexium。
 
-构建通过安装和卸载验证后，会按版本自动创建 **Releases**，例如 `v1.0.1`，并附上 `Valheim-Modpack-Setup.exe`、`Valheim-Modpack-Manual.zip` 和 `manifest.json`。可直接在 Workflow 的 `version` 填新版本，省去为每次发布修改仓库文件的步骤。留空时使用输入 JSON 的版本或仓库的 `version.json`。
+构建通过安装和卸载验证后，会按版本自动创建 **Releases**，例如 `v1.0.1`，并附上 `Valheim-Modpack-Setup-1.0.1.exe`、`Valheim-Modpack-Manual-1.0.1.zip` 和 `manifest.json`。同一份 EXE 还会额外生成两个大小相等的 7z 分卷：`Valheim-Modpack-Setup-1.0.1.7z.001` 与 `.7z.002`。可直接在 Workflow 的 `version` 填新版本，省去为每次发布修改仓库文件的步骤。留空时使用输入 JSON 的版本或仓库的 `version.json`。
 
 同一版本已有发布时，新构建使用 `v1.0.1+<清单哈希>` 标签。清单相同且附件齐全时，工作流复用现有发布。
 
@@ -90,7 +90,7 @@ AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟
 
 ## 手动解压安装
 
-关闭 Valheim，从 Release 下载 `Valheim-Modpack-Manual.zip`。在 Steam 库中右键 Valheim，选择「管理 → 浏览本地文件」。将 ZIP 内的内容直接解压到打开的目录，让 `BepInEx/`、`winhttp.dll` 和 `valheim.exe` 位于同一层，然后从 Steam 启动游戏。
+关闭 Valheim，从 Release 下载 `Valheim-Modpack-Manual-<版本>.zip`。在 Steam 库中右键 Valheim，选择「管理 → 浏览本地文件」。将 ZIP 内的内容直接解压到打开的目录，让 `BepInEx/`、`winhttp.dll` 和 `valheim.exe` 位于同一层，然后从 Steam 启动游戏。
 
 手动解压会按解压工具的提示处理同名文件。已有 MOD 或配置时，请先备份，再由自己决定是否覆盖同名配置、清理旧版 MOD。
 
