@@ -71,7 +71,7 @@ internal static class ZoneOccupancy
 		compatible = patched && lookup?.GetMethodBody()?.GetILAsByteArray().Length == 113 &&
 			QueryHooks.Exclusive(lookup) && QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZoneSystem), "UpdateTTL")) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZoneSystem), "GetZone"));
-		if (!compatible) QueryHooks.Warn("ZoneSystem.UpdateTTL");
+		if (!compatible) QueryHooks.Warn(typeof(ZoneSystem), "UpdateTTL");
 	}
 
 	private static void Prefix(out bool __state)

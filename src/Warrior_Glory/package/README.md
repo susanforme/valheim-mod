@@ -1,6 +1,6 @@
 # Warrior_Glory 本地版
 
-本地移植基于 Dreanegade 的原版。单机安装本包、BepInEx、ValheimCommon 1.0.1 和 YamlDotNet 16.3.1。开房及专服要求服务器和所有玩家安装相同版本。请移除同名原版 DLL。
+本地移植基于 Dreanegade 的原版。单机安装本包、BepInEx、ValheimCommon 1.0.2 和 YamlDotNet 16.3.1。开房及专服要求服务器和所有玩家安装相同版本。请移除同名原版 DLL。
 
 简繁中文共用中文，其他语言显示英文。玩法按服务器配置执行。生成详细配置的开关需要重启。外部定义文件的增删需要重启服务端。原作者说明保留如下。
 

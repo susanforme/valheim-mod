@@ -30,7 +30,7 @@ internal static class ActiveAreas
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZNet), "GetDesiredSimulationDistance")) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(GraphicsSettingsManager), "GetSimulationDistance")) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(SimulationDistance), "GetSimulationDistance"));
-		if (!compatible) QueryHooks.Warn("ZDOMan.ReleaseNearbyZDOS");
+		if (!compatible) QueryHooks.Warn(typeof(ZDOMan), "ReleaseNearbyZDOS");
 	}
 
 	internal readonly struct Bounds

@@ -226,9 +226,13 @@ public class Item
 			return string.Join(",", Drops.Select((DropTarget r) => $"{r.creature}:{r.chance.ToString(CultureInfo.InvariantCulture)}:{r.min}:" + ((r.min == r.max) ? "" : $"{r.max}") + (r.levelMultiplier ? "" : ":0")));
 		}
 
-		private static Character fetchByName(ZNetScene netScene, string name)
+		private static Character fetchByName(ZNetScene netScene, string name, Func<string, string> fallback)
 		{
 			Character character = netScene.GetPrefab(name)?.GetComponent<Character>();
+			if (character == null && fallback?.Invoke(name) is string alias)
+			{
+				character = netScene.GetPrefab(alias)?.GetComponent<Character>();
+			}
 			if (character == null)
 			{
 				Debug.LogWarning("The drop target character '" + name + "' does not exist.");
@@ -236,17 +240,17 @@ public class Item
 			return character;
 		}
 
-		public Dictionary<Character, CharacterDrop.Drop> toCharacterDrops(ZNetScene netScene, GameObject item)
+		public Dictionary<Character, CharacterDrop.Drop> toCharacterDrops(ZNetScene netScene, Item item)
 		{
 			Dictionary<Character, CharacterDrop.Drop> dictionary = new Dictionary<Character, CharacterDrop.Drop>();
 			foreach (DropTarget drop in Drops)
 			{
-				Character character = fetchByName(netScene, drop.creature);
+				Character character = fetchByName(netScene, drop.creature, item.MissingDropTarget);
 				if ((object)character != null)
 				{
 					dictionary[character] = new CharacterDrop.Drop
 					{
-						m_prefab = item,
+						m_prefab = item.Prefab,
 						m_amountMin = drop.min,
 						m_amountMax = drop.max,
 						m_chance = drop.chance,
@@ -279,6 +283,8 @@ public class Item
 	public int MaximumRequiredStationLevel = int.MaxValue;
 	[Description("Assigns the item as a drop item to a creature.\nUses a creature name, a drop chance and a minimum and maximum amount.")]
 	public readonly DropTargets DropsFrom = new DropTargets();
+	// Resolve legacy names per item without rewriting the synchronized config.
+	internal Func<string, string>? MissingDropTarget;
 	[Description("Configures whether the item can be bought at the trader.\nDon't forget to set cost to something above 0 or the item will be sold for free.")]
 	public readonly Trade Trade = new Trade();
 	internal List<Conversion> Conversions = new List<Conversion>();
@@ -1457,7 +1463,7 @@ public class Item
 		{
 			serializedDrop = new SerializedDrop(value.Value);
 		}
-		foreach (KeyValuePair<Character, CharacterDrop.Drop> item in serializedDrop.toCharacterDrops(ZNetScene.s_instance, Prefab))
+		foreach (KeyValuePair<Character, CharacterDrop.Drop> item in serializedDrop.toCharacterDrops(ZNetScene.s_instance, this))
 		{
 			CharacterDrop characterDrop = item.Key.GetComponent<CharacterDrop>();
 			if ((object)characterDrop == null)

@@ -36,7 +36,11 @@ internal static class SupportGroups
 	internal static void Check()
 	{
 		compatible = addPatched && removePatched && QueryHooks.Compatible(typeof(WearNTear), "Start", "OnDestroy");
-		if (!compatible) QueryHooks.Warn(nameof(WearNTear));
+		if (!compatible)
+		{
+			QueryHooks.Warn(typeof(WearNTear), "Start");
+			QueryHooks.Warn(typeof(WearNTear), "OnDestroy");
+		}
 	}
 
 	internal static void Add(Heightmap map, Action callback)

@@ -133,6 +133,7 @@ namespace AllInOne
         public int DebugCount { get; private set; }
         public void LogDebug(string message) => DebugCount++;
         public void LogInfo(string message) {}
-        public void LogWarning(string message) => throw new Exception(message);
+        public Action<string> OnWarning = message => throw new Exception(message);
+        public void LogWarning(string message) => OnWarning(message);
     }
 }

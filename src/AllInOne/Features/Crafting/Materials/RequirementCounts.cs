@@ -62,7 +62,7 @@ internal static partial class CraftFromContainers
 				var hooks = Harmony.GetPatchInfo(method);
 				compatible = hooks == null || !System.Linq.Enumerable.Any(hooks.Owners, owner => owner != AllInOnePlugin.PluginGuid);
 			}
-			if (!compatible) CommunityPatch.QueryHooks.Warn("Inventory.CountItems");
+			if (!compatible) CommunityPatch.QueryHooks.Warn(typeof(Inventory), nameof(Inventory.CountItems));
 		}
 
 		[HarmonyTargetMethods]

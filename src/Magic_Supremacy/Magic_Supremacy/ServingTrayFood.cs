@@ -4,16 +4,16 @@ using UnityEngine;
 
 namespace Magic_Supremacy;
 
+[HarmonyPatch]
+[HarmonyAfter("org.bepinex.helpers.ItemManager", "org.bepinex.helpers.PieceManager")]
+[HarmonyBefore(ValheimCommon.CommonPlugin.Guid)]
 internal static class ServingTrayFood
 {
-	[HarmonyPatch(typeof(ObjectDB), "Awake")]
-	private static class ObjectDBPatch
-	{
-		private static void Postfix(ObjectDB __instance)
-		{
-			RegisterAll(__instance);
-		}
-	}
+	[HarmonyPostfix, HarmonyPatch(typeof(ObjectDB), "Awake")]
+	private static void OnAwake(ObjectDB __instance) => RegisterAll(__instance);
+
+	[HarmonyPostfix, HarmonyPatch(typeof(ObjectDB), "CopyOtherDB")]
+	private static void OnCopy(ObjectDB __instance) => RegisterAll(__instance);
 
 	private readonly struct Def
 	{
@@ -45,14 +45,11 @@ internal static class ServingTrayFood
 		new Def("FoodEitrMoonCookieRiko_DO", "Food"),
 		new Def("FoodEitrSunCookieRiko_DO", "Food")
 	};
-	internal static void Init(Harmony harmony)
-	{
-		harmony.PatchAll(typeof(ObjectDBPatch));
-	}
 
 	private static void RegisterAll(ObjectDB objectDB)
 	{
-		if (objectDB == null)
+		// The menu database can awaken before the vanilla item list is copied.
+		if (objectDB == null || !objectDB.GetItemPrefab("Wood"))
 		{
 			return;
 		}

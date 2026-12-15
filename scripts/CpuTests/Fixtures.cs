@@ -15,9 +15,18 @@ static class AllInOnePlugin
 {
     internal const string PluginGuid = "fixture";
     public static readonly Logger Log = new();
-    public class Logger { public void LogWarning(string msg) => throw new Exception(msg); }
+    public class Logger
+    {
+        public readonly List<string> Messages = new();
+        public void LogInfo(string msg) => Messages.Add(msg);
+        public void LogWarning(string msg)
+        {
+            if (!msg.StartsWith("CommunityPatch.zdo.unmatched")) throw new Exception(msg);
+            Messages.Add(msg);
+        }
+    }
 }
-static class Loc { public static string T(string msg, object arg) => msg + arg; }
+static class Loc { public static string T(string msg, params object[] args) => msg + string.Join(" ", args); }
 enum WorkKind { Save, Grid, Navigation, Solid, Support, Zones, Locations }
 static class PerformanceMetrics
 {

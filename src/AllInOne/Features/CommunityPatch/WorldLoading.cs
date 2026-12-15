@@ -63,8 +63,8 @@ internal static class WorldLoading
 				!QueryHooks.Exclusive(method)) chunks = false;
 		files = chunks && Safe(typeof(SaveFileHelper), "CreateZPackageForReading", 29) &&
 			Safe(typeof(SaveFileHelper), "OpenFileForReading", 34);
-		if (!chunks) QueryHooks.Warn("ZDOMan.LoadChunks");
-		else if (!files) QueryHooks.Warn("SaveFileHelper.OpenFileForReading");
+		if (!chunks) QueryHooks.Warn(typeof(ZDOMan), "LoadChunks");
+		else if (!files) QueryHooks.Warn(typeof(SaveFileHelper), "OpenFileForReading");
 	}
 
 	private static bool Safe(Type type, string name, int length)

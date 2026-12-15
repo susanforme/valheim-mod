@@ -86,7 +86,7 @@ internal static class MistQueries
 		compatible = local && distant && Safe(typeof(ParticleMist), "Emit", 229) &&
 			Safe(typeof(ParticleMist), "MisterEmit", 446) && Safe(typeof(Mister), "InsideMister", 114) &&
 			Safe(typeof(Mister), "IsInsideOtherMister", 119) && Safe(typeof(ParticleMist), "IsInsideOtherDemister", 92);
-		if (!compatible) QueryHooks.Warn("ParticleMist.Emit");
+		if (!compatible) QueryHooks.Warn(typeof(ParticleMist), "Emit");
 	}
 
 	private static bool Safe(Type type, string name, int size)

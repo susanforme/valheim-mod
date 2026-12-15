@@ -8,15 +8,54 @@ namespace AllInOne.CommunityPatch;
 
 internal static class QueryHooks
 {
-	internal static void Warn(string method) =>
-		AllInOnePlugin.Log.LogWarning(Loc.T("CommunityPatch.perf.fallback", method));
+	private static readonly HashSet<string> Warned = new(StringComparer.Ordinal);
+	private const BindingFlags Declared = BindingFlags.DeclaredOnly | BindingFlags.Public |
+		BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+
+	// Fallback checks run at every world entry. Inspect metadata only on the first
+	// failure and keep the original warning usable if Harmony cannot inspect a patch.
+	internal static void Warn(Type type, string name)
+	{
+		var key = type.FullName + "." + name;
+		lock (Warned)
+			if (!Warned.Add(key)) return;
+		try
+		{
+			var message = key + " [" + Describe(type, name) + "]";
+			AllInOnePlugin.Log?.LogWarning(Loc.T("CommunityPatch.perf.fallback", message));
+		}
+		catch (Exception) { /* Diagnostic failures must not interrupt world entry. */ }
+	}
+
+	private static string Describe(Type type, string name)
+	{
+		var details = new List<string>();
+		try
+		{
+			foreach (var method in type.GetMethods(Declared))
+			{
+				if (method.Name != name) continue;
+				string il, owners;
+				try { il = method.GetMethodBody()?.GetILAsByteArray()?.Length.ToString() ?? "-"; }
+				catch (Exception e) { il = e.GetType().Name; }
+				try
+				{
+					var patches = Harmony.GetPatchInfo(method);
+					owners = patches == null ? "" : string.Join(",", patches.Owners);
+				}
+				catch (Exception e) { owners = e.GetType().Name; }
+				details.Add($"{method} IL={il} Harmony=[{owners}]");
+			}
+		}
+		catch (Exception e) { details.Add(e.GetType().Name); }
+		return details.Count == 0 ? "MethodCount=0" : string.Join(" | ", details);
+	}
 
 	// Reject new overloads rather than guessing which call belongs to this version.
 	internal static MethodInfo Unique(Type type, string name)
 	{
 		MethodInfo match = null;
-		foreach (var method in type.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Public |
-			BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static))
+		foreach (var method in type.GetMethods(Declared))
 		{
 			if (method.Name != name) continue;
 			if (match != null) return null;

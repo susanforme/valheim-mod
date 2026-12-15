@@ -32,6 +32,35 @@ tests.LoadFromStream(bytes);
 var checks = tests.LoadFromAssemblyPath(typeof(Noise).Assembly.Location).GetType("Checks");
 checks.GetMethod("Run").Invoke(null, null);
 
+// Reproduce an engine update that keeps all Set wrappers but renames the
+// dictionary method. Only the game knows the new name, not the compiled mod.
+using var utils = ModuleDefinition.ReadModule(Path.Combine(AppContext.BaseDirectory, "assembly_utils.dll"),
+    new ReaderParameters { AssemblyResolver = resolver });
+using var game = ModuleDefinition.ReadModule(Path.Combine(AppContext.BaseDirectory, "assembly_valheim.dll"),
+    new ReaderParameters { AssemblyResolver = resolver });
+var setter = utils.GetType("BinarySearchDictionary`2").Methods.Single(m => m.Name == "SetValue");
+var helper = game.GetType("ZDOHelper").Methods.Single(m => m.Name == "InitAndSet");
+var call = helper.Body.Instructions.Select(op => op.Operand).OfType<MethodReference>().Single(m => m.Name == setter.Name);
+call.Name = setter.Name = "ChangedSetter";
+setter.Parameters.Add(new ParameterDefinition(utils.TypeSystem.Boolean));
+call.Parameters.Add(new ParameterDefinition(game.TypeSystem.Boolean));
+var invoke = helper.Body.Instructions.Single(op => op.Operand == call);
+helper.Body.GetILProcessor().InsertBefore(invoke, Instruction.Create(OpCodes.Ldc_I4_1));
+foreach (bool supported in new[] { true, false })
+{
+    if (!supported) helper.Body.GetILProcessor().InsertBefore(invoke, Instruction.Create(OpCodes.Nop));
+    var changed = new FixtureContext();
+    foreach (var module in new[] { utils, game })
+    {
+        using var stream = new MemoryStream();
+        module.Write(stream);
+        stream.Position = 0;
+        changed.LoadFromStream(stream);
+    }
+    changed.LoadFromAssemblyPath(typeof(Noise).Assembly.Location).GetType("WorldChecks")
+        .GetMethod("ChangedSetter").Invoke(null, [supported]);
+}
+
 public static class Noise
 {
     public static float Sample(float x, float y) => (float)(0.5 + 0.34 * Math.Sin(x + y * 1.7));

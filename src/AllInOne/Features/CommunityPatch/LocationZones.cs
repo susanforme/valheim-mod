@@ -96,7 +96,7 @@ internal static class LocationZones
 			point?.GetMethodBody()?.GetILAsByteArray().Length == 85 &&
 			QueryHooks.Exclusive(zone) && QueryHooks.Exclusive(point) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZoneSystem), "GetZone"));
-		if (!compatible) QueryHooks.Warn("Location.GetZoneLocation");
+		if (!compatible) QueryHooks.Warn(typeof(Location), "GetZoneLocation");
 	}
 
 	[HarmonyPostfix, HarmonyPatch("Awake")]

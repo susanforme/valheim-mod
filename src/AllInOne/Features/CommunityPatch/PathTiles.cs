@@ -23,7 +23,7 @@ internal static class PathTiles
 			if (method.Name is "GetPath" or "PokeArea" or "PokeTile" or "GetTile" or "GetNavTile" or "GetTilePos")
 				compatible &= QueryHooks.Exclusive(method);
 		}
-		if (!compatible) QueryHooks.Warn("Pathfinding.GetPath");
+		if (!compatible) QueryHooks.Warn(typeof(Pathfinding), "GetPath");
 	}
 
 	private static void Touch(Pathfinding nav, Vector3 from, Pathfinding.AgentType agent, Vector3 to)

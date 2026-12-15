@@ -20,7 +20,7 @@ namespace Magic_Supremacy;
 
 [BepInDependency("Azumatt.AzuExtendedPlayerInventory", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
-[BepInPlugin("Dreanegade.Magic_Supremacy", "Magic_Supremacy", "3.1.8")]
+[BepInPlugin("Dreanegade.Magic_Supremacy", "Magic_Supremacy", "3.1.9")]
 public class Magic_SupremacyPlugin : BaseUnityPlugin
 {
 	public enum Toggle
@@ -44,7 +44,7 @@ public class Magic_SupremacyPlugin : BaseUnityPlugin
 	}
 
 	internal const string ModName = "Magic_Supremacy";
-	internal const string ModVersion = "3.1.8";
+	internal const string ModVersion = "3.1.9";
 	internal const string Author = "Dreanegade";
 	private const string ModGUID = "Dreanegade.Magic_Supremacy";
 	private readonly Harmony _harmony = new Harmony("Dreanegade.Magic_Supremacy");
@@ -56,9 +56,9 @@ public class Magic_SupremacyPlugin : BaseUnityPlugin
 	internal static readonly ConfigSync ConfigSync = new ConfigSync("Dreanegade.Magic_Supremacy")
 	{
 		DisplayName = "Magic_Supremacy",
-		CurrentVersion = "3.1.8",
+		CurrentVersion = "3.1.9",
 		ModRequired = true,
-		MinimumRequiredVersion = "3.1.8"
+		MinimumRequiredVersion = "3.1.9"
 	};
 	private static ConfigEntry<Toggle> _serverConfigLocked = null;
 	private static ConfigEntry<Toggle> _recipeIsActiveConfig = null;
@@ -626,7 +626,8 @@ public class Magic_SupremacyPlugin : BaseUnityPlugin
 		item22.DropsFrom.Add("BlobTar", 0.03f, 1, 2);
 		item22.DropsFrom.Add("Tick", 0.01f, 1, 2);
 		item22.DropsFrom.Add("Seeker", 0.03f, 1, 2);
-		item22.DropsFrom.Add("Seeker_Brood", 0.005f, 1, 2);
+		item22.DropsFrom.Add("SeekerBrood", 0.005f, 1, 2);
+		item22.MissingDropTarget = name => name == "Seeker_Brood" ? "SeekerBrood" : null;
 		item22.DropsFrom.Add("SeekerBrute", 0.1f, 1, 2);
 		item22.DropsFrom.Add("Gjall", 0.2f, 1, 2);
 		item22.DropsFrom.Add("Volture", 0.01f, 1, 2);

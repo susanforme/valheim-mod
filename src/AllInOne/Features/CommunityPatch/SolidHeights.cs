@@ -21,7 +21,7 @@ internal static class SolidHeights
 	{
 		compatible = patched && QueryHooks.Exclusive(TargetMethod()) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(Utils), "InsertSortNoAlloc"));
-		if (!compatible) QueryHooks.Warn("ZoneSystem.GetSolidHeight");
+		if (!compatible) QueryHooks.Warn(typeof(ZoneSystem), "GetSolidHeight");
 	}
 
 	private static bool SkipSort() => compatible && Rules.SolidHeights.Active();

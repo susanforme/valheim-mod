@@ -211,8 +211,8 @@ static class Bindings
             var signature = set.GetParameters().Select(p => p.ParameterType).ToArray();
             var write = new DynamicMethod("set", typeof(bool), signature, typeof(Bindings), true);
             var (il, inputSet) = Read(set, write);
-            var changed = Rewrite(typeof(ZdoWrites), inputSet, set);
-            if (changed.Count(op => op.operand is MethodInfo { Name: "Write" }) != 1)
+            var changed = Rewrite(typeof(ZdoWrites), inputSet, set, il);
+            if (changed.Count(op => op.operand is MethodInfo { Name: "Find" }) != 1)
                 throw new Exception("ZDO wrapper mismatch " + set);
             Emit(il, changed);
             WorldChecks.Setters.Add(signature[2], write);
@@ -286,7 +286,7 @@ static class Bindings
         return target.CreateDelegate<Action<HeightmapBuilder, HeightmapBuilder.HMBuildData>>();
     }
 
-    static void Emit(ILGenerator emit, List<CodeInstruction> grid)
+    internal static void Emit(ILGenerator emit, List<CodeInstruction> grid)
     {
         foreach (var op in grid)
         {

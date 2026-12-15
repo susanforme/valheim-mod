@@ -18,6 +18,16 @@ namespace AllInOne.CommunityPatch
         {
             PerformanceMetrics.Reset();
             var log = AllInOnePlugin.Log;
+            var warnings = new List<string>();
+            var onWarning = log.OnWarning;
+            log.OnWarning = warnings.Add;
+            QueryHooks.Warn(typeof(PerformanceChecks), nameof(Run));
+            QueryHooks.Warn(typeof(PerformanceChecks), nameof(Run));
+            QueryHooks.Warn(typeof(PerformanceChecks), "Removed");
+            log.OnWarning = onWarning;
+            Assert(warnings.Count == 2 && warnings[0].Contains("Run() IL=") && warnings[0].Contains("Harmony=[") &&
+                warnings[1].Contains("Removed [MethodCount=0]"),
+                "one diagnostic per method including missing methods");
             PerformanceMetrics.Poll();
             Assert(!PerformanceMetrics.Enabled, "no timing work at normal log levels");
             log.DebugEnabled = true;

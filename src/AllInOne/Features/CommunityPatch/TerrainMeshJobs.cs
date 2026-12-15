@@ -37,8 +37,8 @@ internal static class TerrainMeshJobs
 			SafeColor(176, typeof(Heightmap.Biome));
 		bake = colors && bakeHook && QueryHooks.Exclusive(QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh")) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(Heightmap), "Regenerate"));
-		if (!colors) QueryHooks.Warn("Heightmap.RebuildRenderMesh");
-		else if (!bake) QueryHooks.Warn("Heightmap.RebuildCollisionMesh");
+		if (!colors) QueryHooks.Warn(typeof(Heightmap), "RebuildRenderMesh");
+		else if (!bake) QueryHooks.Warn(typeof(Heightmap), "RebuildCollisionMesh");
 	}
 
 	// The worker never owns a Unity object. Always join, even if preparing colors

@@ -116,7 +116,7 @@ internal static class SceneQueries
 	{
 		Cache.Clear();
 		compatible = patched && SectorChanges.Ready && QueryHooks.Compatible(typeof(ZNetScene), "CreateDestroyObjects");
-		if (!compatible) QueryHooks.Warn("ZNetScene.CreateDestroyObjects");
+		if (!compatible) QueryHooks.Warn(typeof(ZNetScene), "CreateDestroyObjects");
 	}
 
 	internal static void Clear() => Cache.Clear();

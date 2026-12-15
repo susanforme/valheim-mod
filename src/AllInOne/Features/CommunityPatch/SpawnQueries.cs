@@ -18,7 +18,7 @@ internal static class SpawnQueries
 		Clear();
 		compatible = patched && SectorChanges.Ready && QueryHooks.Compatible(typeof(SpawnSystem),
 			"UpdateSpawning", "UpdateSpawnList", "GetNrOfZDOInstances", "Spawn");
-		if (!compatible) QueryHooks.Warn("SpawnSystem.UpdateSpawnList");
+		if (!compatible) QueryHooks.Warn(typeof(SpawnSystem), "UpdateSpawnList");
 	}
 
 	internal static void Clear()

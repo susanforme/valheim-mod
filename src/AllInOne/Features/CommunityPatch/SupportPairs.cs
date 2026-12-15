@@ -20,7 +20,7 @@ internal static class SupportPairs
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(WearNTear), "FindSupportPoint")) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(WearNTear), "GetMaxSupport")) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(WearNTear), "GetMaterialProperties"));
-		if (!compatible) QueryHooks.Warn("WearNTear.UpdateSupport");
+		if (!compatible) QueryHooks.Warn(typeof(WearNTear), "UpdateSupport");
 	}
 
 	private static bool Enabled() => compatible && Rules.SupportPairs.Active();

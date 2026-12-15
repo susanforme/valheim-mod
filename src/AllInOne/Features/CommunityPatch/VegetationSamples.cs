@@ -20,7 +20,7 @@ internal static class VegetationSamples
 		compatible = patched && new List<float> { 1e8f, 1f, -1e8f }.Average() == 1f / 3f &&
 			inside?.GetMethodBody()?.GetILAsByteArray().Length == 154 && QueryHooks.Exclusive(inside) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZoneSystem), "PlaceVegetation"));
-		if (!compatible) QueryHooks.Warn("ZoneSystem.PlaceVegetation");
+		if (!compatible) QueryHooks.Warn(typeof(ZoneSystem), "PlaceVegetation");
 	}
 
 	internal struct Batch

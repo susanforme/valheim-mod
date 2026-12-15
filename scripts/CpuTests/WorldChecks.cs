@@ -147,8 +147,60 @@ static class WorldChecks
         });
     }
 
+    static bool PrepareWrites()
+    {
+        var prepare = typeof(ZdoWrites).GetMethod("Prepare", BindingFlags.Static | BindingFlags.NonPublic);
+        Assert(prepare.IsDefined(typeof(HarmonyLib.HarmonyPrepare)), "Setter guard must run before patching");
+        return (bool)prepare.Invoke(null, null);
+    }
+
+    public static void ChangedSetter(bool supported)
+    {
+        Assert(PrepareWrites() == supported, "Unexpected compatibility verdict");
+        const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic;
+        var resolve = typeof(ZdoWrites).GetMethod("Resolve", flags);
+        var report = typeof(ZdoWrites).GetMethod("Report", flags);
+        object[] args = [typeof(int), null, null];
+        var method = resolve.Invoke(null, args);
+        for (int i = 0; i < 2; i++) report.Invoke(null, [method, args[1], args[2]]);
+        var message = AllInOnePlugin.Log.Messages.Single();
+        Assert(message.Contains(supported ? "zdo.matched" : "zdo.unmatched") &&
+            message.Contains("InitAndSet") && message.Contains("ChangedSetter") && message.Contains("Boolean"),
+            "Runtime method diagnostic missing or repeated");
+        ZDOID.Reset();
+        var id = new ZDOID(123, 42);
+        if (supported)
+        {
+            // Execute the rewritten wrapper, including an existing field and a no-op update.
+            var setter = typeof(ZDOExtraData).GetMethod("Set", [typeof(ZDOID), typeof(int), typeof(long)]);
+            var dyn = new DynamicMethod("changed", typeof(bool), [typeof(ZDOID), typeof(int), typeof(long)], typeof(WorldChecks), true);
+            var il = dyn.GetILGenerator();
+            var input = new List<HarmonyLib.CodeInstruction>
+            {
+                new(OpCodes.Ldsfld, typeof(ZDOExtraData).GetField("s_longs")), new(OpCodes.Ldarg_0),
+                new(OpCodes.Ldarg_1), new(OpCodes.Ldarg_2),
+                new(OpCodes.Call, typeof(ZDOHelper).GetMethod("InitAndSet").MakeGenericMethod(typeof(long))), new(OpCodes.Ret)
+            };
+            var output = (IEnumerable<HarmonyLib.CodeInstruction>)typeof(ZdoWrites)
+                .GetMethod("Transpiler", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, [input, setter, il]);
+            Assert(output.Any(op => op.operand is MethodInfo { Name: "ChangedSetter" }), "New setter was not matched");
+            Bindings.Emit(il, output.ToList());
+            typeof(ZdoWrites).GetField("compatible", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, true);
+            ZdoWrites.Poll();
+            var run = dyn.CreateDelegate<Func<ZDOID, int, long, bool>>();
+            Assert(run(id, 10, 41) && run(id, 10, 42) && !run(id, 10, 42), "Adapted setter change flags");
+        }
+        else
+        {
+            Assert(ZDOExtraData.Set(id, 10, 42L) && !ZDOExtraData.Set(id, 10, 42L), "Original setter after update");
+        }
+        Assert(ZDOExtraData.GetLong(id, 10, -1) == 42L, "Changed setter readback");
+        System.Console.WriteLine($"ZDO: changed API, matched={supported}, original dirty flags and readback passed.");
+    }
+
     static void Writes()
     {
+        Assert(PrepareWrites(), "Compatible game lost ZDO write optimization");
         ZDOID.Reset();
         typeof(ZdoWrites).GetField("compatible", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, true);
         ZdoWrites.Poll();
@@ -180,17 +232,17 @@ static class WorldChecks
         byte[] bytes = [4, 5];
         Compare(ZDOExtraData.s_byteArrays, [bytes, bytes, new byte[] { 4, 5 }, Array.Empty<byte>()]);
         var old = new Dictionary<ZDOID, BinarySearchDictionary<int, int>>();
-        var next = new Dictionary<ZDOID, BinarySearchDictionary<int, int>>();
+        var runSet = Setters[typeof(int)].CreateDelegate<Func<ZDOID, int, int, bool>>();
         ZDOHelper.InitAndSet(old, id, 17, 0);
-        ZdoWrites.Write(next, id, 17, 0);
+        runSet(id, 17, 0);
         Checks.Benchmark("500,000 updates to an existing field", () =>
         {
             for (int i = 0; i < 500000; i++) ZDOHelper.InitAndSet(old, id, 17, i);
         }, () =>
         {
-            for (int i = 0; i < 500000; i++) ZdoWrites.Write(next, id, 17, i);
+            for (int i = 0; i < 500000; i++) runSet(id, 17, i);
         });
-        ZdoWrites.Reset();
+        ZDOExtraData.s_ints.Clear();        ZdoWrites.Reset();
         Compare(ZDOExtraData.s_ints, [1, 1, 3]);
         System.Console.WriteLine($"ZDO: {checkedWrites} writes to seven reference wrappers including reset. Field order, capacity and change flags matched.");
     }

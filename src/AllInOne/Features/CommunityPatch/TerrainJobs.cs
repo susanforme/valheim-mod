@@ -38,7 +38,7 @@ internal static class TerrainJobs
 		if (CpuWork.Limit < 2) return;
 		var build = QueryHooks.Unique(typeof(HeightmapBuilder), "Build");
 		compatible = patched && build != null && BiomeMap.CompatibleSamplers(build);
-		if (!compatible) QueryHooks.Warn("HeightmapBuilder.Build");
+		if (!compatible) QueryHooks.Warn(typeof(HeightmapBuilder), "Build");
 	}
 
 	// Read synchronized configuration and Unity session state only on the main thread.
