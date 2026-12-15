@@ -1,14 +1,14 @@
 #requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('Build', 'BuildMod', 'Detect', 'Install', 'Uninstall', 'Rollback')]
+    [ValidateSet('Build', 'BuildMod', 'Detect', 'Install', 'Uninstall', 'Rollback', 'Finalize')]
     [string]$Mode = 'Build',
     [string]$Profile = 'profiles/valheim.json',
     [string]$Project,
     [string]$ReleaseVersion,
     [string]$Compiler,
     [switch]$StageOnly,
-    [switch]$OverwriteConfigs,
+    [switch]$DestructiveInstallConfirmed,
     [switch]$SkipBackup,
     [switch]$ReportProgress,
     [string]$GameDirectory,
@@ -889,11 +889,38 @@ function Limit-InstallerBackups([string]$Root, [string]$Current, [string]$Data) 
     }
 }
 
+function Get-PreviousTree([string]$Game, $Transaction) {
+    if ($Transaction.previousTree -notmatch '^bepinex-[a-f0-9]{32}$') {
+        throw '旧 MOD 临时目录名称无效。'
+    }
+    Get-SafePath $Game ".valheim-modpack/$($Transaction.previousTree)"
+}
+
+function Complete-Modpack([string]$Game, $Transaction, [string]$Data) {
+    if (!$Transaction.previousTree) { return }
+    $savedTree = Get-PreviousTree $Game $Transaction
+    Remove-InstallSnapshot $savedTree $Data
+    if ([IO.Directory]::Exists($savedTree)) { throw "安装已完成，但旧 MOD 临时目录未能清理：$savedTree" }
+}
+
 function Restore-Modpack([string]$Game, $Transaction) {
     if (![IO.Directory]::Exists($Transaction.backup)) {
         throw "找不到回滚所需的文件：$($Transaction.backup)"
     }
     $failures = @()
+    if ($Transaction.previousTree) {
+        try {
+            $savedTree = Get-PreviousTree $Game $Transaction
+            if (![IO.Directory]::Exists($savedTree)) { throw "找不到旧 MOD 目录：$savedTree" }
+            $liveTree = Get-SafePath $Game 'BepInEx'
+            $failedTree = "$savedTree.failed"
+            if ([IO.Directory]::Exists($liveTree)) { [IO.Directory]::Move($liveTree, $failedTree) }
+            [IO.Directory]::Move($savedTree, $liveTree)
+            Remove-InstallSnapshot $failedTree (Split-Path $Transaction.backup)
+        } catch {
+            $failures += $_.Exception.Message
+        }
+    }
     foreach ($relative in $Transaction.paths) {
         try {
             $dest = Get-SafePath $Game $relative
@@ -983,6 +1010,13 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     }
     Assert-GameClosed
 
+    $clean = !$Uninstall -and $DestructiveInstallConfirmed
+    $replaceTree = $false
+    if ($clean) {
+        $liveTree = Get-SafePath $Game 'BepInEx'
+        if ([IO.File]::Exists($liveTree)) { throw "目录被文件占用：$liveTree" }
+        $replaceTree = [IO.Directory]::Exists($liveTree)
+    }
     $manifestPath = Get-SafePath $Game $installedManifest
     $old = $null
     $previous = @{}
@@ -993,6 +1027,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         if (!$old.PSObject.Properties['owned']) { throw '已安装的整合包文件清单不完整。' }
         foreach ($relative in $old.owned) {
             $path = Get-PayloadPath $Game $relative
+            if ($clean -and $relative -match '^BepInEx/') { continue }
             if ($relative -match $configPathPattern) { $previousConfigs[$relative] = $null }
             else { $previous[$relative] = $path }
         }
@@ -1034,17 +1069,19 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
                     throw "安装文件清单校验失败：$($file.path)"
                 }
                 $seen[$file.path] = $true
-                if ($file.path -match $configPathPattern) {
+                # Even byte-identical files must be staged for the new tree.
+                $freshFile = $clean -and $file.path -match '^BepInEx/'
+                if (!$freshFile -and $file.path -match $configPathPattern) {
                     if ([IO.Directory]::Exists($dest)) { continue }
                     if ([IO.File]::Exists($dest)) {
                         $currentHash = Get-Hash $dest
-                        if (!$OverwriteConfigs -and $currentHash -ne $previousConfigs[$file.path]) { continue }
+                        if ($currentHash -ne $previousConfigs[$file.path]) { continue }
                         if ($currentHash -eq $file.sha256) {
                             if ($previousConfigs.ContainsKey($file.path)) { $retained[$file.path] = $true }
                             continue
                         }
                     }
-                } else {
+                } elseif (!$freshFile) {
                     if ([IO.Directory]::Exists($dest)) { throw "文件路径被已有目录占用：$($file.path)" }
                     if ([IO.File]::Exists($dest)) {
                         $existing = Get-Item -LiteralPath $dest -Force
@@ -1061,6 +1098,9 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
                 $size += $file.size
             }
 
+            if ($clean -and !($pending.Keys -match '^BepInEx/core/')) {
+                throw '安装包缺少 BepInEx 核心文件，已停止破坏性安装。'
+            }
             if ($pending.Count) { Assert-Space $Work ($size + 16MB) }
             [long]$stagedBytes = 0
             $stagedFiles = 0
@@ -1088,7 +1128,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     $removed = @($previous.Keys | Where-Object {
         !$pending.ContainsKey($_) -and !$retained.ContainsKey($_) -and [IO.File]::Exists($previous[$_])
     })
-    $alreadyCurrent = !$Uninstall -and !$pending.Count -and !$removed.Count
+    $alreadyCurrent = !$Uninstall -and !$clean -and !$pending.Count -and !$removed.Count
     if ($alreadyCurrent -and $old) {
         $old.PSObject.Properties.Remove('owned')
         if ((ConvertTo-Json $old -Depth 15 -Compress) -ceq (ConvertTo-Json $manifest -Depth 15 -Compress)) {
@@ -1097,12 +1137,16 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         }
     }
 
-    $affected = $removed + @($pending.Keys | Where-Object { $_ -notmatch $configPathPattern }) + @($installedManifest)
+    $affected = $removed + @($pending.Keys | Where-Object {
+        $_ -notmatch $configPathPattern -and (!$replaceTree -or $_ -notmatch '^BepInEx/')
+    }) + @($installedManifest)
     $temporaryOnly = !$Uninstall -and ($SkipBackup -or $alreadyCurrent)
     Write-InstallProgress 'scan' 20
     $backupFiles = @(
         if ($temporaryOnly) {
-            $pathsToSave = $affected + @($pending.Keys | Where-Object { $_ -match $configPathPattern })
+            $pathsToSave = $affected
+            if (!$replaceTree) { $pathsToSave += @($pending.Keys | Where-Object { $_ -match $configPathPattern }) }
+            else { Get-TreeFiles $liveTree | Out-Null }
         } else {
             $pathsToSave = $loaderFiles + $installedManifest
         }
@@ -1182,6 +1226,11 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     }
 
     $transaction = [ordered]@{ backup = $backup; paths = @($affected | Sort-Object -Unique); temporary = $temporaryOnly }
+    if ($replaceTree) {
+        # Keep the complete original on the same volume until Inno Setup reaches ssDone.
+        $transaction.previousTree = 'bepinex-' + [guid]::NewGuid().ToString('N')
+        $savedTree = Get-PreviousTree $Game $transaction
+    }
     $transactionPath = Join-Path $Work 'transaction.json'
     $recordedCount = $transaction.paths.Count
     try { Save-Json $transactionPath $transaction }
@@ -1192,7 +1241,13 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
     $owned = New-Object 'System.Collections.Generic.List[string]'
     $deleted = New-Object 'System.Collections.Generic.List[string]'
     foreach ($relative in $retained.Keys) { $owned.Add($relative) }
+    $treeMoved = $false
     try {
+        if ($replaceTree) {
+            [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($savedTree))
+            [IO.Directory]::Move($liveTree, $savedTree)
+            $treeMoved = $true
+        }
         $reportedPercent = 80
         $processedFiles = 0
         Write-InstallProgress 'deploy' $reportedPercent "0 / $($pending.Count)"
@@ -1208,14 +1263,18 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             $file = $pending[$relative]
             $dest = Get-PayloadPath $Game $relative
             $src = Get-PayloadPath $payload $relative
-            if ($relative -match $configPathPattern) {
+            if ($clean -and $relative -match '^BepInEx/') {
+                if ([IO.File]::Exists($dest)) { throw "重建期间出现同名文件：$dest" }
+                Copy-PackFile $src $dest
+                if (!$replaceTree -and $relative -match $configPathPattern) { $transaction.paths += $relative }
+            } elseif ($relative -match $configPathPattern) {
                 if ([IO.Directory]::Exists($dest)) { continue }
                 if ([IO.File]::Exists($dest)) {
                     $currentHash = Get-Hash $dest
                     $saved = Get-SafePath $backup "game/$relative"
                     if (![IO.File]::Exists($saved) -or (Get-Hash $saved) -ne $currentHash) { continue }
-                    if (!$OverwriteConfigs -and $currentHash -ne $previousConfigs[$relative]) { continue }
-                    if (!$OverwriteConfigs -and $file.sha256 -eq $currentHash) {
+                    if ($currentHash -ne $previousConfigs[$relative]) { continue }
+                    if ($file.sha256 -eq $currentHash) {
                         $owned.Add($relative)
                         continue
                     }
@@ -1266,6 +1325,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
         if ($alreadyCurrent) { Write-CurrentVersion $Work }
     } catch {
         if ($Uninstall) { $transaction.paths = $deleted.ToArray() }
+        if ($replaceTree -and !$treeMoved) { $transaction.Remove('previousTree') }
         Restore-Modpack $Game $transaction
         throw
     }
@@ -1293,6 +1353,8 @@ if ($Mode -eq 'Build') {
             $game = [IO.Path]::GetFullPath($GameDirectory)
             if ($Mode -eq 'Rollback') {
                 Restore-Modpack $game (Read-Json (Join-Path $WorkDirectory 'transaction.json'))
+            } elseif ($Mode -eq 'Finalize') {
+                Complete-Modpack $game (Read-Json (Join-Path $WorkDirectory 'transaction.json')) $data
             } else {
                 Update-Game ($Mode -eq 'Uninstall') $game $WorkDirectory $data
             }

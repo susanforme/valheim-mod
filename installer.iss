@@ -30,7 +30,7 @@ zh.SelectDirLabel3=请选择包含 valheim.exe 的文件夹。
 zh.FinishedLabelNoIcons=整合包已安装。现在可以通过 Steam 启动 Valheim。
 
 [Tasks]
-Name: overwriteconfigs; Description: "用整合包配置覆盖已有同名配置"; GroupDescription: "MOD 配置"; Flags: unchecked
+Name: destructiveinstall; Description: "破坏性安装"; GroupDescription: "重新安装（清空整个 BepInEx 目录，含自装 MOD 和个人配置）"; Flags: unchecked
 Name: skipbackup; Description: "跳过本次安装的存档和旧 MOD 备份"; GroupDescription: "安装备份"; Flags: unchecked
 
 [Files]
@@ -70,7 +70,7 @@ type
   end;
 
 var
-  Deployed, Completed, InstallingPack, AlreadyCurrent: Boolean;
+  Deployed, Completed, InstallingPack, AlreadyCurrent, DestructiveConfirmed: Boolean;
   InstallPage: TOutputProgressWizardPage;
   ModPage: TInputOptionWizardPage;
   ModIds: TArrayOfString;
@@ -134,6 +134,32 @@ procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
 begin
   if InstallingPack then
     Cancel := False;
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+var
+  Warning: String;
+begin
+  Result := True;
+  if CurPageID <> wpReady then
+    Exit;
+  DestructiveConfirmed := False;
+  if not WizardIsTaskSelected('destructiveinstall') then
+    Exit;
+  Result := False;
+  if WizardSilent then
+    Exit;
+  Warning := '确认执行破坏性安装？' + #13#10#13#10 +
+    '将清空以下目录并按本次选择重新安装 MOD。' + #13#10 +
+    ExpandConstant('{app}\BepInEx') + #13#10#13#10 +
+    '其中的自装 MOD、个人配置、缓存、日志和其他文件都将被删除。' + #13#10 +
+    '游戏本体、角色和世界存档不会被删除。' + #13#10#13#10;
+  if WizardIsTaskSelected('skipbackup') then
+    Warning := Warning + '你已选择跳过备份。安装成功后将不保留旧文件副本。'
+  else
+    Warning := Warning + '安装前将备份原有 MOD 和存档。';
+  DestructiveConfirmed := MsgBox(Warning, mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES;
+  Result := DestructiveConfirmed;
 end;
 
 procedure UpdateWorkerProgress(const Line: String; Uninstall: Boolean; var Percent: Integer);
@@ -264,8 +290,8 @@ begin
     Args := Args + ' -GameDirectory "' + RemoveBackslashUnlessRoot(GameDir) + '"';
   if Mode = 'Install' then begin
     Args := Args + ' -SetupFile "' + ExpandConstant('{srcexe}') + '"';
-    if WizardIsTaskSelected('overwriteconfigs') then
-      Args := Args + ' -OverwriteConfigs';
+    if DestructiveConfirmed then
+      Args := Args + ' -DestructiveInstallConfirmed';
     if WizardIsTaskSelected('skipbackup') then
       Args := Args + ' -SkipBackup';
     if FileExists(Work + '\selected-mods.txt') then
@@ -324,6 +350,10 @@ begin
     Result := '请选择包含 valheim.exe 的游戏目录。';
     Exit;
   end;
+  if WizardIsTaskSelected('destructiveinstall') and (WizardSilent or not DestructiveConfirmed) then begin
+    Result := '破坏性安装必须在安装向导中手动确认。';
+    Exit;
+  end;
   if WizardSilent then
     Exit;
   SetArrayLength(Selection, GetArrayLength(ModIds));
@@ -360,6 +390,9 @@ begin
   end;
   if CurStep = ssDone then begin
     Completed := True;
+    if DestructiveConfirmed then
+      if not RunScript('Finalize', ExpandConstant('{tmp}\manage.ps1'), ExpandConstant('{app}')) then
+        ShowMaintenanceError;
     RollbackDir := ExpandConstant('{localappdata}\Valheim-Modpack\.rollback-') + ExtractFileName(ExpandConstant('{tmp}'));
     if DirExists(RollbackDir) and not DelTree(RollbackDir, True, True, True) then
       Log('无法清理临时回滚文件：' + RollbackDir);
