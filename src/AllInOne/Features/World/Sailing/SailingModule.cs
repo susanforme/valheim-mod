@@ -9,7 +9,7 @@ internal static class SailingModule
 	private static readonly global::LongshipUpgrades.LongshipUpgrades Upgrades = new();
 	private const string Section = "Sailing - Ships";
 	internal static ConfigEntry<bool> AnchorEnabled, RowEnabled;
-	internal static ConfigEntry<float> RowSpeed, StaminaCost;
+	internal static ConfigEntry<float> MaxRowSpeedRatio, StaminaCost;
 	private static ConfigEntry<bool> showRudder;
 	private static ConfigEntry<KeyboardShortcut> anchorShortcut;
 	private static Ship rowShip;
@@ -23,7 +23,7 @@ internal static class SailingModule
 		Upgrades.Initialize();
 		AnchorEnabled = Bind("Anchor", true, Loc.T("sailing.config.anchor"), Loc.T("sailing.config.anchor.help"));
 		RowEnabled = Bind("Rowing", true, Loc.T("sailing.config.row"), Loc.T("sailing.config.row.help"));
-		RowSpeed = Bind("MaxRowSpeed", 7f, Loc.T("sailing.config.speed"), Loc.T("sailing.config.speed.help"), range: new AcceptableValueRange<float>(0f, 15f));
+		MaxRowSpeedRatio = Bind("MaxRowSpeedRatio", 1f, Loc.T("sailing.config.speed"), Loc.T("sailing.config.speed.help"), range: new AcceptableValueRange<float>(0f, 3f));
 		StaminaCost = Bind("StaminaPerStroke", 3f, Loc.T("sailing.config.stamina"), Loc.T("sailing.config.stamina.help"), range: new AcceptableValueRange<float>(0f, 40f));
 		anchorShortcut = Bind("AnchorShortcut", new KeyboardShortcut(KeyCode.E, KeyCode.LeftShift), Loc.T("sailing.config.key"), Loc.T("sailing.config.key.help"), local: true);
 		showRudder = Bind("RudderHealth", true, Loc.T("sailing.config.hover"), Loc.T("sailing.config.hover.help"), local: true);

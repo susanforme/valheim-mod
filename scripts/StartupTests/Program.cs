@@ -27,6 +27,8 @@ void Check(string language, string expected)
     using var reader = new StreamReader(Assembly.GetExecutingAssembly()
         .GetManifestResourceStream($"AllInOne.Localization.{expected}.json")!);
     var words = JObject.Parse(reader.ReadToEnd());
+    foreach (var key in new[] { "sailing.config.speed", "sailing.config.speed.help", "config.Bindings.BoatSpeed.help" })
+        if (Loc.T(key) != (string)words[key]) throw new Exception($"{language} lost the sailing setting {key}");
     foreach (var metric in Enum.GetNames<WorkKind>())
     {
         string key = "CommunityPatch.perf." + metric;

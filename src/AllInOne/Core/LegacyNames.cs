@@ -248,7 +248,6 @@ internal static class LegacyNames
 			case "Rowing" when section is "Physics" or "Gameplay" or "Visual" or "Audio":
 				return new("Sailing - Ships", key switch
 				{
-					"MaxRowingSpeed" => "MaxRowSpeed",
 					"StaminaDrainAmount" => "StaminaPerStroke",
 					_ => key
 				});

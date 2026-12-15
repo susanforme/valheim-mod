@@ -7,42 +7,28 @@ namespace AllInOne;
 [HarmonyPatch(typeof(Ship), "CustomFixedUpdate")]
 internal static class Patch_Ship_CustomFixedUpdate_Speed
 {
-	private static Ship _ship;
+	private readonly record struct SpeedState(float Sail, float Paddle, float Drag);
 
-	private static float _sail;
-
-	private static float _paddle;
-
-	private static float _drag;
-
-	private static void Prefix(Ship __instance)
+	// Wrap the sailing skill's temporary modifiers and restore in reverse order.
+	[HarmonyPriority(Priority.First)]
+	private static void Prefix(Ship __instance, out SpeedState? __state)
 	{
-		_ship = null;
-		if (AllInOnePlugin.BoatSpeed != null)
-		{
-			float num = Mathf.Clamp(AllInOnePlugin.BoatSpeed.Value, 100f, 300f);
-			if (!(num <= 100.01f))
-			{
-				float num2 = num / 100f;
-				_ship = __instance;
-				_sail = __instance.m_sailForceFactor;
-				_paddle = __instance.m_backwardForce;
-				_drag = __instance.m_dampingForward;
-				__instance.m_sailForceFactor = _sail * num2;
-				__instance.m_backwardForce = _paddle * num2;
-				__instance.m_dampingForward = _drag / num2;
-			}
-		}
+		__state = null;
+		if (!Settings.Ready || AllInOnePlugin.BoatSpeed == null) return;
+		float scale = Mathf.Clamp(AllInOnePlugin.BoatSpeed.Value, 100f, 300f) / 100f;
+		if (!(scale > 1f)) return;
+		__state = new SpeedState(__instance.m_sailForceFactor, __instance.m_backwardForce, __instance.m_dampingForward);
+		__instance.m_sailForceFactor *= scale;
+		__instance.m_backwardForce *= scale;
+		__instance.m_dampingForward /= scale;
 	}
 
-	private static void Finalizer()
+	[HarmonyPriority(Priority.Last)]
+	private static void Finalizer(Ship __instance, SpeedState? __state)
 	{
-		if (!(_ship == null))
-		{
-			_ship.m_sailForceFactor = _sail;
-			_ship.m_backwardForce = _paddle;
-			_ship.m_dampingForward = _drag;
-			_ship = null;
-		}
+		if (__state is not { } original || !__instance) return;
+		__instance.m_sailForceFactor = original.Sail;
+		__instance.m_backwardForce = original.Paddle;
+		__instance.m_dampingForward = original.Drag;
 	}
 }

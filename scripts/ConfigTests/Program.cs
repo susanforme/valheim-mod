@@ -12,6 +12,9 @@ using var profile = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.
 var configs = profile.RootElement.GetProperty("configs");
 Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer must never seed the live user file.");
 var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
+Require(defaults.GetProperty("Sailing").GetProperty("BoatSpeed").GetInt32() == 125, "Expected 1.25x ship speed.");
+Require(defaults.GetProperty("Sailing.Ships").GetProperty("MaxRowSpeedRatio").GetSingle() == 0, "Full sail must still allow extra crew thrust.");
+Require(defaults.GetProperty("Display.Menu").GetProperty("LogLevel").GetString() == "Info", "Expected AllInOne information logs on a fresh install.");
 Require(!defaults.GetProperty("Crafting.Encyclopedia").GetProperty("Enabled").GetBoolean(), "The item encyclopedia must be opt-in.");
 Require(defaults.GetProperty("Gathering.Angling.Minigame").GetProperty("Enabled").GetString() == "On", "Hooked should be enabled on a fresh install.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");
@@ -36,6 +39,9 @@ Require(!defaults.GetProperty("Resources").GetProperty("LeaveOne").GetBoolean(),
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("LeaveOne").GetString() == "Inherit", "Crafting reserve must inherit");
 Require(defaults.GetProperty("Production.General").GetProperty("LeaveOne").GetString() == "On", "Keep independent production reserve");
 var samples = new (string oldSection, string oldKey, string section, string key)[] {
+	("34. Sailing", "BoatSpeed", "Sailing", "BoatSpeed"),
+	("Sailing - Ships", "MaxRowSpeedRatio", "Sailing.Ships", "MaxRowSpeedRatio"),
+	("0. Menu", "LogLevel", "Display.Menu", "LogLevel"),
 	("Resources", "RangeMeters", "Resources", "RangeMeters"),
 	("Resources", "LeaveOne", "Resources", "LeaveOne"),
 	("Hooked - 2 - Minigame", "Enabled", "Gathering.Angling.Minigame", "Enabled"),

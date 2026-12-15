@@ -163,6 +163,7 @@ VehicleTests.Run();
 PortalTests.Run();
 DomainTests.Run();
 ShipyardTests.Run();
+RowingSpeedTests.Run();
 PositionTests.Run();
 
 internal sealed class ZNet(bool server)

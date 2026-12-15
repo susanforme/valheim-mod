@@ -140,11 +140,10 @@ internal static class ShipPhysics
 		if (!(center.y - water - __instance.m_waterLevelOffset <= __instance.m_disableLevel)) return;
 		var forward = Vector3.ProjectOnPlane(body.transform.forward, Vector3.up).normalized;
 		float currentSpeed = Vector3.Dot(body.linearVelocity, forward);
-		float max = SailingModule.RowSpeed.Value;
-		float change = crew.Power * __instance.m_sailForceFactor;
-		if (max > 0)
-			change = change > 0 ? Mathf.Min(change, Mathf.Max(0, max - currentSpeed))
-				: Mathf.Max(change, Mathf.Min(0, -max - currentSpeed));
+		// ShipSpeed's prefix has already scaled both fields. The finalizer restores them after this push.
+		float change = RowingSpeed.LimitPush(crew.Power * __instance.m_sailForceFactor, currentSpeed,
+			SailingModule.MaxRowSpeedRatio.Value, __instance.m_sailForceFactor, __instance.m_dampingForward,
+			__instance.m_lastDepth, __instance.m_forceDistance);
 		body.AddForce(forward * change, ForceMode.VelocityChange);
 		float yaw = -crew.Turn * __instance.m_sailForceFactor * RowingCrew.Steering.Value;
 		if (yaw != 0) body.AddTorque(Vector3.up * yaw, ForceMode.VelocityChange);

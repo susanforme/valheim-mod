@@ -2,7 +2,7 @@
 
 <a id="index"></a>
 
-适用版本 **48.0.28**。共 **3,030 项**，其中常规配置 2,996 项，另有 34 项取决于联动模组和资源。按配置节与键名去重，按 F1 中文分类排列。
+适用版本 **48.0.29**。共 **3,030 项**，其中常规配置 2,996 项，另有 34 项取决于联动模组和资源。按配置节与键名去重，按 F1 中文分类排列。
 
 在游戏里打开 **F1 → ConfigurationManager → AllInOne**，用「00 分类导航」筛选，或直接搜索中文名。编辑文件时，在 `BepInEx/config/Anonymous.AllInOne.cfg` 中查找表格上方的 `[配置节]`，再查第一列的键名。
 
@@ -40,10 +40,11 @@
 
 ## 整合包预设差异
 
-[整合包清单](../../profiles/valheim.json) 在 `Anonymous.AllInOne.defaults.cfg` 中指定 47 项。下表只列与插件默认值不同的 20 项。修改本机已有设置请使用主配置文件。
+[整合包清单](../../profiles/valheim.json) 在 `Anonymous.AllInOne.defaults.cfg` 中指定 51 项。下表只列与插件默认值不同的 23 项。修改本机已有设置请使用主配置文件。
 
 | 配置名称 | 配置节与键 | 插件默认 | 整合包预设 |
 | --- | --- | --- | --- |
+| [日志级别](#g00-01) | `[Display.Menu]` `LogLevel` | 警告 `Warning` | 信息 `Info` |
 | [回收拖曳物品](#g03-51) | `[Crafting.Reclaim.InventoryRecycle]` `DiscardHotkey` | `Delete` | `Backspace + LeftAlt` |
 | [体力消耗](#g05-04) | `[Stamina]` `StaminaCost` | `100` | `50` |
 | [耐力恢复速度（%）](#g05-04) | `[Stamina]` `StaminaRegenPercent` | `100` | `200` |
@@ -63,6 +64,8 @@
 | [装备槽](#g03-28) | `[Inventory.Slots.ItemWeightFactor]` `EquipmentSlots` | `1` | `0` |
 | [弹药槽](#g03-28) | `[Inventory.Slots.ItemWeightFactor]` `AmmoSlots` | `1` | `0` |
 | [食物槽](#g03-28) | `[Inventory.Slots.ItemWeightFactor]` `FoodSlots` | `1` | `0` |
+| [划船速度上限（满帆比例）](#g08-38) | `[Sailing.Ships]` `MaxRowSpeedRatio` | `1` | `0` |
+| [船速](#g09-01) | `[Sailing]` `BoatSpeed` | `100` | `125` |
 | [显示传送门](#g08-02) | `[Map]` `AutoPinPortals` | 关闭 | 开启 |
 
 <a id="t00"></a>
@@ -4902,7 +4905,7 @@
 | --- | --- | --- | --- | --- |
 | 船锚<br>`Anchor` | 开启 | 开关 | 服务器 | 允许有权限的玩家在船舵处抛锚和起锚。 |
 | 多人划船<br>`Rowing` | 开启 | 开关 | 服务器 | 允许坐在船上并装备船桨的玩家划船。 |
-| 划船速度上限<br>`MaxRowSpeed` | `7` | 0～15 | 服务器 | 船桨推动船只前进或倒航的最高速度，单位为米每秒。设为 0 不限制速度。 |
+| 划船速度上限（满帆比例）<br>`MaxRowSpeedRatio` | `1` | 0～3 | 服务器 | 按本船强风满帆时的预计航速限制前进和倒划。1 表示 100%，0.5 表示 50%，0 表示不限速。只限制划桨加速，不会降低已有航速。 |
 | 每桨耐力消耗<br>`StaminaPerStroke` | `3` | 0～40 | 服务器 | 每名划船者划一桨消耗的耐力。 |
 | 船锚快捷键<br>`AnchorShortcut` | `E + LeftShift` | 快捷键 | 本机 | 在船舵处使用的键盘快捷键。手柄玩家按住替代操作修饰键，再按使用键。 |
 | 船舵提示显示船体耐久<br>`RudderHealth` | 开启 | 开关 | 本机 | 对准船舵时显示当前和最大船体耐久。 |
@@ -5055,7 +5058,7 @@
 
 | 配置名称与键名 | 默认值 | 取值 | 联机 | 说明 |
 | --- | --- | --- | --- | --- |
-| 船速<br>`BoatSpeed` | `100` | 100～300 | 服务器 | 船的最高速度（%）。100 为原版，200 则快一倍，加速也同样变快。对帆和划桨都有效，转弯半径不变。速度越快，撞上岩石时损坏越严重。多人游戏中使用船主的数值，所以大家应设为相同的值。 |
+| 船速<br>`BoatSpeed` | `100` | 100～300 | 服务器 | 100 表示原版船速，125 表示 1.25 倍。提高帆力和划桨推力，同时降低前进阻力。联机时由房主或专服统一设置。 |
 
 `[Weather]`
 
