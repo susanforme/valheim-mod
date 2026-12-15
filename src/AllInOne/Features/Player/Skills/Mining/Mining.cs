@@ -183,9 +183,13 @@ public static class Mining
 		float factor = SkillCaps.BonusFactor(skill, PerkConfig.MiningBonusesPastLevel100);
 		float level = Mathf.Round(skill * 100f);
 		// Ordinary damage bonuses apply once on the owner in MiningSkillBonus.
-		if (PerkConfig.EnableMiningCritHit.Value && level >= PerkConfig.RequiredLevelForMiningCrit.Value &&
-			UnityEngine.Random.value < PerkConfig.ChanceForMiningCritHit.Value)
-			hit.m_damage.m_pickaxe *= PerkConfig.CriticalHitDmgMult.Value;
+		if (PerkConfig.EnableMiningCritHit.Value)
+		{
+			float chanceCrit = PerkConfig.ChanceForMiningCritHit.Value *
+				RewardCurve.Fixed(level, PerkConfig.RequiredLevelForMiningCrit.Value, PerkConfig.LinearRewards.Value);
+			if (chanceCrit > 0f && UnityEngine.Random.value < chanceCrit)
+				hit.m_damage.m_pickaxe *= PerkConfig.CriticalHitDmgMult.Value;
+		}
 		if (!PerkConfig.AOEFeaturesEnabled || (!instance && !instance5) || !hit.m_hitCollider ||
 			VeinMine.Handles(instance ? instance.m_dropItems : instance5.m_dropItems)) return;
 

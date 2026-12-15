@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -53,15 +52,11 @@ internal static class UIRoot
 
 	public static event Action OnReady;
 
-	public static void Init(ManualLogSource log = null, Harmony harmony = null)
+	public static void Init(Harmony harmony = null)
 	{
 		if (!_initialized)
 		{
 			_initialized = true;
-			if (log != null)
-			{
-				UILog.Use(log);
-			}
 			if (IsHeadless)
 			{
 				UILog.Debug("headless - skipping GUI setup");

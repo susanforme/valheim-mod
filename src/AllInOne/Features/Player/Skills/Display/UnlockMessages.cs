@@ -12,7 +12,7 @@ internal static class UnlockMessages
 		private static void Prefix(Skills __instance, Skills.SkillType skillType, out (float level, float factor)? __state)
 		{
 			__state = null;
-			if (PerkConfig.ShowUnlockMessages.Value && !(__instance.m_player == null) && !(__instance.m_player != Player.m_localPlayer) && SkillPerks.BySkill.ContainsKey(skillType))
+			if (Settings.Ready && PerkConfig.ShowUnlockMessages.Value && !(__instance.m_player == null) && !(__instance.m_player != Player.m_localPlayer) && SkillPerks.BySkill.ContainsKey(skillType))
 			{
 				__state = Read(__instance.m_player, skillType);
 			}
@@ -24,26 +24,20 @@ internal static class UnlockMessages
 			{
 				return;
 			}
-			(float, float) value = __state.Value;
-			(float, float) tuple = Read(__instance.m_player, skillType);
-			(float, float) tuple2 = tuple;
-			(float, float) tuple3 = value;
-			if (tuple2.Item1 == tuple3.Item1 && tuple2.Item2 == tuple3.Item2)
+			var previous = __state.Value;
+			var current = Read(__instance.m_player, skillType);
+			if (previous == current) return;
+
+			List<string> messages = null;
+			foreach (var perk in SkillPerks.BySkill[skillType])
 			{
-				return;
+				if (perk.Level == null || perk.Linear || !perk.Enabled()) continue;
+				if (perk.Reached(previous.level, previous.factor) || !perk.Reached(current.level, current.factor)) continue;
+				messages ??= new List<string>();
+				messages.Add(Loc.GameText("$unlock_message").Replace("{0}", Loc.GameText(perk.Name)));
 			}
-			List<string> list = new List<string>();
-			foreach (SkillPerks.Perk item in SkillPerks.BySkill[skillType])
-			{
-				if (item.Level != null && item.Enabled() && !item.Reached(value.Item1, value.Item2) && item.Reached(tuple.Item1, tuple.Item2))
-				{
-					list.Add(Loc.GameText("$unlock_message").Replace("{0}", Loc.GameText(item.Name)));
-				}
-			}
-			if (list.Count > 0)
-			{
-				__instance.m_player.Message(MessageHud.MessageType.Center, string.Join("\n", list));
-			}
+			if (messages != null)
+				__instance.m_player.Message(MessageHud.MessageType.Center, string.Join("\n", messages));
 		}
 
 		private static (float level, float factor) Read(Player player, Skills.SkillType skillType)

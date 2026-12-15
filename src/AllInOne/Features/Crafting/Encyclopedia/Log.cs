@@ -1,12 +1,11 @@
-using BepInEx.Logging;
 
 namespace VNEI;
 
 internal static class Log
 {
-	internal static ManualLogSource _logSource;
+	internal static AllInOne.ModLog _logSource;
 
-	internal static void Init(ManualLogSource logSource)
+	internal static void Init(AllInOne.ModLog logSource)
 	{
 		_logSource = logSource;
 	}

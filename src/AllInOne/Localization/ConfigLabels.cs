@@ -52,7 +52,7 @@ internal static class ConfigLabels
 	{
 		return section switch
 		{
-			"0. Menu" when key == "TopicFilter" => (All, Loc.T("ConfigLabels.00_Categories")),
+			"0. Menu" when key is "TopicFilter" or "LogLevel" => (All, Loc.T("ConfigLabels.00_Categories")),
 
 			"Resources" => (Containers, Loc.T("ConfigLabels.Shared_rules")),
 			"36. Production" => key switch

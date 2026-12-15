@@ -260,7 +260,7 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 
 	private void InvalidPlanPiece()
 	{
-		Jotunn.Logger.LogWarning("Invalid PlanPiece , destroying self: " + base.name + " @ " + base.gameObject.transform.position.ToString());
+		AllInOne.AllInOnePlugin.Log.LogWarning("Invalid PlanPiece , destroying self: " + base.name + " @ " + base.gameObject.transform.position.ToString());
 		ZNetScene.instance.Destroy(base.gameObject);
 	}
 

@@ -44,7 +44,7 @@ internal static class Reclaimer
 			{
 				RecycleOneItemInInventory(recyclingAnalysisContext, inventory, player);
 			}
-			if (recyclingAnalysisContext.ShouldErrorDumpAnalysis || ReclaimModule.DebugAlwaysDumpAnalysisContext.Value.IsOn())
+			if (recyclingAnalysisContext.ShouldErrorDumpAnalysis || ReclaimModule.Log.DebugEnabled)
 			{
 				recyclingAnalysisContext.Dump();
 			}
@@ -384,7 +384,7 @@ internal static class Reclaimer
 		{
 			result.Amount = 1;
 		}
-		if (ReclaimModule.DebugAllowSpammyLogs.Value.IsOn())
+		if (ReclaimModule.Log.DebugEnabled)
 		{
 			ReclaimModule.Log.LogDebug("Calculations report.\n = = = " + resource.m_resItem.m_itemData.m_shared.m_name + " - " + $"REA:{resource.m_amount} APLS: {num} IQ:{itemData.m_quality} " + $"STK:{itemData.m_stack}({itemData.m_shared.m_maxStackSize}) SC:{num2} " + $"ATCRAP:{amountToCraftedRecipeAmountPercentage} A:{num}, " + $"RA:{num3} FA:{result.Amount}");
 		}
@@ -431,7 +431,7 @@ internal class RecyclingAnalysisContext
 
 	public void Dump()
 	{
-		if (ShouldErrorDumpAnalysis || ReclaimModule.DebugAlwaysDumpAnalysisContext.Value.IsOn())
+		if (ShouldErrorDumpAnalysis || ReclaimModule.Log.DebugEnabled)
 		{
 			var element = new
 			{
@@ -453,7 +453,8 @@ internal class RecyclingAnalysisContext
 			stringBuilder.AppendLine("\n==== Dump of recycling analysis was requested ====");
 			stringBuilder.AppendLine(ObjectDumper.Dump(element));
 			stringBuilder.AppendLine("==== Dump ends here ====");
-			ReclaimModule.Log.LogError(stringBuilder.ToString());
+			if (ShouldErrorDumpAnalysis) ReclaimModule.Log.LogError(stringBuilder.ToString());
+			else ReclaimModule.Log.LogDebug(stringBuilder.ToString());
 		}
 	}
 

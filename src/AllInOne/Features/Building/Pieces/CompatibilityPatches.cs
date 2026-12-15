@@ -105,7 +105,7 @@ namespace BuildingPieces.Patches
 		[HarmonyPatch("UpdateVisability")]
 		private static bool UpdateVisabilityPrefix(MineRock __instance)
 		{
-			Log.LogInfo("MineRock.UpdateVisability patch applied", Log.InfoLevel.High);
+			Log.LogDebug("MineRock.UpdateVisability patch applied");
 			if ((bool)__instance)
 			{
 				return __instance.m_nview != null;

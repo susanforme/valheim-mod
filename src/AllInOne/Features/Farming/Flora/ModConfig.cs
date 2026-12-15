@@ -7,7 +7,6 @@ namespace AllInOne.Flora;
 
 internal sealed class ModConfig
 {
-	private readonly ConfigEntry<bool> enableDebugMessages;
 	private readonly ConfigEntry<bool> showPickableSpawners;
 	private readonly ConfigEntry<bool> enableMiscFlora;
 	private readonly ConfigEntry<bool> enableDebris;
@@ -165,7 +164,6 @@ internal sealed class ModConfig
 	private readonly ConfigEntry<float> vineGrowthTime;
 	private readonly ConfigEntry<int> vineBerryRespawnTime;
 	private readonly ConfigEntry<int> vineBerryReturn;
-	internal bool EnableDebugMessages => enableDebugMessages.Value;
 	internal bool ShowPickableSpawners => showPickableSpawners.Value;
 	internal bool EnableMiscFlora => enableMiscFlora.Value;
 	internal bool EnableDebris => enableDebris.Value;
@@ -324,12 +322,10 @@ internal sealed class ModConfig
 	internal int VineBerryRespawnTime => vineBerryRespawnTime.Value;
 	internal int VineBerryReturn => vineBerryReturn.Value;
 
-
 	internal readonly CustomSyncedValue<string> SyncedExtraResources;
 
 	internal ModConfig()
 	{
-		enableDebugMessages = Settings.Module("Flora - General", "EnableDebugMessages", false, Loc.T("Flora.Plant_everything"), Loc.T("Flora.Enable_Debug_Messages"), Loc.T("config.Flora.EnableDebugMessages.help"), local: true);
 		showPickableSpawners = Settings.Module("Flora - General", "ShowPickableSpawners", true, Loc.T("Flora.Plant_everything"), Loc.T("Flora.Show_Pickable_Spawners"), Loc.T("config.Flora.ShowPickableSpawners.help"), local: true);
 		enableMiscFlora = Settings.Module("Flora - General", "EnableMiscFlora", true, Loc.T("Flora.Plant_everything"), Loc.T("Flora.Enable_Misc_Flora"), Loc.T("config.Flora.EnableMiscFlora.help"));
 		enableDebris = Settings.Module("Flora - General", "EnableDebris", true, Loc.T("Flora.Plant_everything"), Loc.T("Flora.Enable_Debris"), Loc.T("config.Flora.EnableDebris.help"));

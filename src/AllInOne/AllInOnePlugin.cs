@@ -2,7 +2,6 @@
 using System;
 using BepInEx;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
@@ -20,6 +19,7 @@ namespace AllInOne;
 [BepInDependency("Azumatt.AzuCraftyBoxes", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("bruce.valheim.comfymods.gizmo", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("BepIn.Sarcen.ValheimRAFT", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(Sailing.ShipyardHull.PluginGuid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("mkz.itemdrawers", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("WackyMole.WackysDatabase", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("advize.StumpsRegrow", BepInDependency.DependencyFlags.SoftDependency)]
@@ -85,9 +85,9 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.26";
+	public const string PluginVersion = "48.0.28";
 
-	internal static ManualLogSource Log;
+	internal static ModLog Log;
 
 	internal static ConfigEntry<bool> AutoPinDungeons;
 
@@ -119,7 +119,9 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	internal static ConfigEntry<bool> ShowProductionTime;
 
-	internal static ConfigEntry<bool> NoWeightLimit;
+	internal static ConfigEntry<bool> CustomCarryWeightEnabled;
+
+	internal static ConfigEntry<bool> UnlimitedCarryWeight;
 
 	internal static ConfigEntry<float> MaxCarryWeight;
 
@@ -186,12 +188,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	internal static ConfigEntry<KeyboardShortcut> TiltResetKey;
 
 	internal static ConfigEntry<float> DurabilityLossRate;
-
-
-
-
-
-
 
 	internal static ConfigEntry<bool> ArcheryTweaks;
 
@@ -305,9 +301,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	internal static ConfigEntry<bool> NoCraftCost;
 
-
-
-
 	internal static ConfigEntry<bool> StationRangeEnabled;
 
 	internal static ConfigEntry<float> StationBuildRange;
@@ -335,7 +328,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	internal static ConfigEntry<float> MeadCooldown;
 
 	internal static ConfigEntry<float> MeadDuration;
-
 
 	internal static ConfigEntry<bool> AutoEquipShield;
 
@@ -407,7 +399,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	internal static ConfigEntry<float> FogDensity;
 
-
 	internal static ConfigEntry<bool> VeinMineOre;
 
 	internal static ConfigEntry<bool> AutoEat;
@@ -451,7 +442,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	internal static ConfigEntry<bool> PassThroughTamed;
 
 	internal static ConfigEntry<float> TerrainToolRadius;
-
 
 	internal static ConfigEntry<float> SwimSpeedPercent;
 
@@ -503,7 +493,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	private void Awake()
 	{
-		Log = base.Logger;
+		Log = new ModLog(base.Logger);
 		Settings.Begin(Config);
 		ExtensionSettings.Begin(this);
 		_harmony = new Harmony(PluginGuid);
@@ -554,7 +544,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	// Only world and network handlers run on a headless server. Keep all UI and input hooks client-side.
 	private static bool ServerPatch(Type type) =>
-		SkillFeatures.SkillModule.ServerPatch(type) || Production.IsServerPatch(type)
+		type == typeof(CarryWeight) || SkillFeatures.SkillModule.ServerPatch(type) || Production.IsServerPatch(type)
 		|| TamingDomain.IsServerPatch(type) || StorageDomain.IsServerPatch(type) || InventoryModule.ServerPatch(type)
 		|| BuildingDomain.IsServerPatch(type) || FarmingModule.ServerPatch(type) || Combat.ArcheryModule.ServerPatch(type)
 		|| type.Namespace is "AllInOne.Portals" or "AllInOne.Display.Network" or "AllInOne.Angling"

@@ -20,7 +20,7 @@ internal class SelectionTools
 		blueprint.Category = "Clipboard";
 		if (!blueprint.Capture(selection, captureCurrentSnapPoints, keepMarkers))
 		{
-			Jotunn.Logger.LogWarning("Could not capture blueprint " + blueprint.ID);
+			AllInOne.AllInOnePlugin.Log.LogWarning("Could not capture blueprint " + blueprint.ID);
 			selection.Clear();
 		}
 		else
@@ -49,7 +49,7 @@ internal class SelectionTools
 			}
 			else
 			{
-				Jotunn.Logger.LogWarning("Could not select blueprint " + bp.ID + " in the piece table");
+				AllInOne.AllInOnePlugin.Log.LogWarning("Could not select blueprint " + bp.ID + " in the piece table");
 			}
 		}
 		BlueprintGUI.RefreshBlueprints(BlueprintLocation.Temporary);

@@ -154,7 +154,7 @@ internal static class LegacyNames
 				return new("BuildMenu - HammerTime", key);
 			case "PetPantry" when section is "1 - General" or "2 - Feeding":
 				return new("Pantry - Feeding", key);
-			case "TeleportCreatures" when section is "General" or "Allies Display" or "Enemies Display" or "Controls" or "Diagnostics":
+			case "TeleportCreatures" when section is "General" or "Allies Display" or "Enemies Display" or "Controls":
 				return key == "Force Server Config" ? null : new("Transport - General", key);
 			case "HUDCompass":
 				return Compass(section, key);

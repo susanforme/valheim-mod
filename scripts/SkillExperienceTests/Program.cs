@@ -177,11 +177,10 @@ namespace AllInOne.SkillFeatures
 	{
 		internal ConfigEntry<float> GlobalXpMultiplier = new(2);
 		internal float GetXpMultiplier(Skills.SkillType type) => 3;
-		internal ConfigEntry<bool> LogSkillXpEvents = new(false);
 	}
 	static class SkillServices { internal static ExtraSkillsConfig Settings = new(); internal static LogSink Log = new(); }
 	class LogSink { internal void LogInfo(string text) {} }
-	static class Logger { internal static void LogDebug(string text) {} internal static void LogInfo(string text) {} internal static void LogWarning(string text) {} }
+	static class Logger { internal static bool DebugEnabled => false; internal static void LogDebug(string text) {} internal static void LogInfo(string text) {} internal static void LogWarning(string text) {} }
 	static class PerkConfig
 	{
 		internal static ConfigEntry<bool> EnableAnimalWhisper = new(false), EnableVoyager = new(false),

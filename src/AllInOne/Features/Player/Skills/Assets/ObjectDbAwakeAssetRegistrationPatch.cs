@@ -19,7 +19,7 @@ internal static class ObjectDbAwakeAssetRegistrationPatch
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError("[BalrondExtraSkills] ObjectDB.Awake asset registration failed: " + ex);
+			AllInOnePlugin.Log.LogError("[BalrondExtraSkills] ObjectDB.Awake asset registration failed: " + ex);
 		}
 	}
 }

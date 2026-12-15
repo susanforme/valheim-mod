@@ -44,7 +44,7 @@ internal class PlanHammerPrefab
 	{
 		try
 		{
-			Jotunn.Logger.LogDebug("Creating PlanHammer item");
+			AllInOne.AllInOnePlugin.Log.LogDebug("Creating PlanHammer item");
 			PlanHammerItem = new CustomItem("PlanHammer", "Hammer", new ItemConfig
 			{
 				Name = "$item_plan_hammer",
@@ -68,7 +68,7 @@ internal class PlanHammerPrefab
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogWarning($"Error caught while creating the PlanHammer item: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Error caught while creating the PlanHammer item: {arg}");
 		}
 		finally
 		{
@@ -80,7 +80,7 @@ internal class PlanHammerPrefab
 	{
 		try
 		{
-			Jotunn.Logger.LogDebug("Creating PlanHammer piece table");
+			AllInOne.AllInOnePlugin.Log.LogDebug("Creating PlanHammer piece table");
 			CustomPieceTable customPieceTable = new CustomPieceTable("_PlanHammerPieceTable", new PieceTableConfig
 			{
 				CanRemovePieces = true
@@ -98,7 +98,7 @@ internal class PlanHammerPrefab
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogWarning($"Error caught while creating the PlanHammer table: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Error caught while creating the PlanHammer table: {arg}");
 		}
 		finally
 		{

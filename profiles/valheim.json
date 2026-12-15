@@ -1,5 +1,5 @@
 {
-  "version": "1.0.38",
+  "version": "1.0.39",
   "configs": {
     "BepInEx.cfg": {
       "Logging.Console": {
@@ -21,6 +21,9 @@
       "Resources": {
         "RangeMeters": 25,
         "LeaveOne": false
+      },
+      "Gathering.Angling.Minigame": {
+        "Enabled": "On"
       },
       "Crafting.Containers": {
         "Enabled": true,
@@ -65,8 +68,24 @@
         "TamedFedMultiplier": 4
       },
       "Weight": {
-        "NoWeightLimit": true,
-        "MaxCarryWeight": 600
+        "CustomCarryWeightEnabled": true,
+        "MaxCarryWeight": 600,
+        "UnlimitedCarryWeight": false
+      },
+      "Stamina": {
+        "StaminaCost": 50,
+        "StaminaRegenPercent": 200,
+        "StaminaRegenDelayPercent": 50,
+        "BuildStaminaRate": 0
+      },
+      "Food": {
+        "NoFoodDecay": true
+      },
+      "Skills.General": {
+        "GlobalXPMultiplier": 2
+      },
+      "Movement": {
+        "RunStaminaPercent": 50
       },
       "Inventory": {
         "ChestSizeEnabled": true,
@@ -844,7 +863,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "48.0.26",
+      "version": "48.0.28",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true

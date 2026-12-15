@@ -34,7 +34,7 @@ internal class BlueprintListDisplay
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogDebug($"Failed to create new category: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed to create new category: {arg}");
 		}
 	}
 
@@ -42,7 +42,7 @@ internal class BlueprintListDisplay
 	{
 		if (Blueprints.Any((BlueprintDetailContent i) => i.ID == id))
 		{
-			Jotunn.Logger.LogDebug($"Blueprint {id} already exists in {this}.");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Blueprint {id} already exists in {this}.");
 			return null;
 		}
 		BlueprintDetailContent newBp = new BlueprintDetailContent();
@@ -74,7 +74,7 @@ internal class BlueprintListDisplay
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogDebug($"Failed to load new blueprint: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed to load new blueprint: {arg}");
 		}
 		return newBp;
 	}
@@ -105,7 +105,7 @@ internal class BlueprintListDisplay
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogDebug($"Failed in BlueprintListDisplay: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed in BlueprintListDisplay: {arg}");
 		}
 	}
 }

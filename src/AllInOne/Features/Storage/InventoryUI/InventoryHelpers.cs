@@ -13,28 +13,8 @@ namespace AllInOne.Storage;
 
 public static class Helper
 {
-	internal static bool Logging(StorageSettings.DebugSeverity severity) =>
-		StorageSettings.DebugConfig.ShowDebugLogs?.Value is StorageSettings.DebugLevel.Log or StorageSettings.DebugLevel.Warning &&
-		severity <= (StorageSettings.DebugConfig.DebugSeverity?.Value ?? StorageSettings.DebugSeverity.Normal);
-
-	internal static void Log(object s, StorageSettings.DebugSeverity debugSeverity = StorageSettings.DebugSeverity.Normal)
-	{
-		if (Logging(debugSeverity)) LogO(s, StorageSettings.DebugConfig.ShowDebugLogs.Value);
-	}
-
-	internal static void LogO(object s, StorageSettings.DebugLevel OverrideLevel = StorageSettings.DebugLevel.Warning)
-	{
-		string message = "AllInOne / Quick Stack: " + ((s != null) ? s.ToString() : "null");
-		switch (OverrideLevel)
-		{
-		case StorageSettings.DebugLevel.Log:
-			UnityEngine.Debug.Log(message);
-			break;
-		case StorageSettings.DebugLevel.Warning:
-			UnityEngine.Debug.LogWarning(message);
-			break;
-		}
-	}
+	internal static void Log(object data) => AllInOnePlugin.Log.LogDebug("AllInOne / Quick Stack: " + data);
+	internal static void LogO(object data) => AllInOnePlugin.Log.LogWarning("AllInOne / Quick Stack: " + data);
 
 	internal static int CompareSlotOrder(Vector2i a, Vector2i b)
 	{

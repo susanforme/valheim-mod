@@ -81,7 +81,7 @@ internal class SelectionGUI
 	{
 		if (!Window)
 		{
-			Jotunn.Logger.LogDebug("Recreating SaveGUI");
+			AllInOne.AllInOnePlugin.Log.LogDebug("Recreating SaveGUI");
 			Window = UnityEngine.Object.Instantiate(Prefab, GUIManager.CustomGUIFront.transform);
 			Window.AddComponent<DragWindowCntrl>();
 			Image component = Window.GetComponent<Image>();

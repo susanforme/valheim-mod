@@ -344,9 +344,11 @@ public static class InventoryPanel
 			}
 			if (flag)
 			{
-				maxWeight = Mathf.FloorToInt(localPlayer.GetMaxCarryWeight());
-				int current = (DisplayModule.showWeightLeft.Value ? (maxWeight - totalWeight) : totalWeight);
-				RenderPanel(weightState, weightText, weightBar, current, maxWeight, totalWeight, totalWeight > maxWeight, hideNonpositiveMaximum: true);
+				bool unlimited = CarryWeight.Unlimited;
+				maxWeight = unlimited ? 0 : Mathf.FloorToInt(localPlayer.GetMaxCarryWeight());
+				int current = !unlimited && DisplayModule.showWeightLeft.Value ? maxWeight - totalWeight : totalWeight;
+				RenderPanel(weightState, weightText, weightBar, current, maxWeight, unlimited ? 0 : totalWeight,
+					!unlimited && totalWeight > maxWeight, hideNonpositiveMaximum: true);
 			}
 			if (flag2)
 			{
@@ -369,7 +371,7 @@ public static class InventoryPanel
 		{
 			if (flag2)
 			{
-				bar.SetMaxValue(maximum);
+				bar.SetMaxValue(Math.Max(1, maximum));
 				bar.SetValue(value);
 			}
 			if ((flag2 || state.GradientRevision != gradientRevision) && gradient != null && bar.m_maxValue != 0f)

@@ -118,7 +118,7 @@ namespace BuildingPieces.PieceManagement
 			{
 				if (!PieceManager.Instance.GetPieceCategory(text).HasValue)
 				{
-					Log.LogInfo("Adding custom piece category " + text, Log.InfoLevel.Medium);
+					Log.LogDebug("Adding custom piece category " + text);
 					Piece.PieceCategory pieceCategory = PieceManager.Instance.AddPieceCategory(text);
 					CustomCategories[text] = pieceCategory;
 					CreativeModeCategories.Add(pieceCategory);
@@ -754,10 +754,10 @@ namespace BuildingPieces.PieceManagement
 			}
 			foreach (PieceTable item in PieceTablesCache)
 			{
-				Log.LogInfo("Found piece table: " + item.name, Log.InfoLevel.Medium);
+				Log.LogDebug("Found piece table: " + item.name);
 				if (!DefaultPieceTableValuesMap.ContainsKey(item))
 				{
-					Log.LogInfo("Initializing default values for piece table: " + item.name, Log.InfoLevel.Medium);
+					Log.LogDebug("Initializing default values for piece table: " + item.name);
 					DefaultPieceTableValuesMap.Add(item, new PieceTableConfig(item.m_hideAdvancedMenu, item.m_canRemovePieces));
 				}
 			}
@@ -819,7 +819,7 @@ namespace BuildingPieces.PieceManagement
 			foreach (var config in prefabConfigs) sortedPieceGroups.Add(config);
 			if (!DefaultPieceTableValuesMap.ContainsKey(pieceTable))
 			{
-				Log.LogInfo("Initializing default values for piece table: " + pieceTable.name, Log.InfoLevel.Medium);
+				Log.LogDebug("Initializing default values for piece table: " + pieceTable.name);
 				DefaultPieceTableValuesMap.Add(pieceTable, new PieceTableConfig(pieceTable.m_hideAdvancedMenu, pieceTable.m_canRemovePieces));
 			}
 			if (!sortedPieceGroups.IsEmpty())
@@ -871,7 +871,7 @@ namespace BuildingPieces.PieceManagement
 			}
 			AddedPrefabs[pieceTable].Add(gameObject);
 			AddedPrefabsHashMap[pieceTable].Add(stableHashCode);
-			Log.LogInfo("Added Piece " + piece.m_name + " to PieceTable " + pieceTable.name, Log.InfoLevel.High);
+			Log.LogDebug("Added Piece " + piece.m_name + " to PieceTable " + pieceTable.name);
 			return true;
 		}
 
@@ -926,7 +926,7 @@ namespace BuildingPieces.PieceManagement
 					value.RemoveAt(num);
 				}
 			}
-			Log.LogInfo($"Removed {count - value.Count} custom pieces", Log.InfoLevel.Medium);
+			Log.LogDebug($"Removed {count - value.Count} custom pieces");
 		}
 
 		private static bool RemovePieceFromPieceTable(GameObject prefab, PieceTable pieceTable)
@@ -942,7 +942,7 @@ namespace BuildingPieces.PieceManagement
 			}
 			catch (Exception arg)
 			{
-				Log.LogInfo($"{prefab.name}: {arg}", Log.InfoLevel.Medium);
+				Log.LogDebug($"{prefab.name}: {arg}");
 				return false;
 			}
 		}

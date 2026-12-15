@@ -1,6 +1,5 @@
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using UnityEngine;
 
 namespace AllInOne.Vehicles.Carts;
@@ -13,9 +12,9 @@ internal static class CartsModule
 	internal static bool ServerEnabled => config.ServerEnabled;
 	internal static KeyboardShortcut TeleportCartHotkey => config.Shortcut.Value;
 	internal static bool IsHotkeyConfigured => TeleportCartHotkey.MainKey != KeyCode.None;
-	internal static ManualLogSource Log => AllInOnePlugin.Log;
-	internal static bool DiagnosticsEnabled => config.Diagnostics.Value;
-	internal static void LogDiagnostic(string message) { if (DiagnosticsEnabled) Log.LogInfo(message); }
+	internal static ModLog Log => AllInOnePlugin.Log;
+	internal static bool DiagnosticsEnabled => Log.DebugEnabled;
+	internal static void LogDiagnostic(string message) { if (DiagnosticsEnabled) Log.LogDebug(message); }
 	internal static void Reset() => config?.Reset();
 	internal static void Tick() => config.Tick();
 	internal static bool BasementsInstalled => Chainloader.PluginInfos.ContainsKey("com.rolopogo.Basement") ||

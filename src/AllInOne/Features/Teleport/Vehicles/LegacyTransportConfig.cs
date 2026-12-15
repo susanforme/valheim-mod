@@ -22,18 +22,14 @@ internal static class LegacyTransportConfig
 			values.Copy<float>("Dungeon", "Increase interaction hover distance by", "Dungeon Hover Bonus");
 			values.Copy<KeyboardShortcut>("UI", "Open Configuration Hotkey");
 			values.Copy<bool>("UI", "Show Welcome Message");
-			values.Copy<bool>("Diagnostics", "Enable Diagnostics", "Diagnostics");
 		});
 		ImportFile("Carts", "Carts", values =>
 		{
 			values.Copy<KeyboardShortcut>("Controls", "Teleport Nearest Cart Hotkey", "Hotkey", KeyCode.C);
-			values.Copy<bool>("Diagnostics", "Enable Cart Teleport Diagnostics", "Diagnostics");
 		});
 		ImportFile("Boats", "Boats", values =>
 		{
 			values.Copy<KeyboardShortcut>("Controls", "Teleport Boat Hotkey", "Hotkey", KeyCode.B);
-			values.Copy<bool>("Diagnostics", "Enable Boat Teleport Diagnostics", "Diagnostics");
-			values.Copy<bool>("Diagnostics", "Log Boat Teleport Destination", "Log Destination");
 		});
 	}
 

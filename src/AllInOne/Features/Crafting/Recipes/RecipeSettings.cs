@@ -9,7 +9,6 @@ using AllInOne.Recipes.Compatibility.AzuCraftyBoxes;
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using UnityEngine;
 
 namespace AllInOne.Recipes
@@ -38,7 +37,7 @@ namespace AllInOne.Recipes
 
 		internal static Shader? overlayShader;
 
-		internal static ManualLogSource Log => AllInOne.AllInOnePlugin.Log;
+		internal static ModLog Log => AllInOne.AllInOnePlugin.Log;
 
 		public static BaseUnityPlugin RandyInstance;
 

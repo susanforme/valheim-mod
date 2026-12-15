@@ -257,8 +257,8 @@ public static class TombStoneInteraction
 					__result = false;
 					return;
 				}
-				float recoveryMaxCarryWeight = GetRecoveryMaxCarryWeight(player, __instance.m_lootStatusEffect, equipmentPlacements);
-				__result = inventory2.GetTotalWeight() + inventory.GetTotalWeight() <= recoveryMaxCarryWeight;
+				__result = CarryWeight.Unlimited || inventory2.GetTotalWeight() + inventory.GetTotalWeight() <=
+					GetRecoveryMaxCarryWeight(player, __instance.m_lootStatusEffect, equipmentPlacements);
 			}
 		}
 	}

@@ -61,7 +61,7 @@ internal static class DebugLogging
 		}
 	}
 
-	internal static bool IsDebugEnabled => SlotSettings.loggingEnabled.Value && SlotSettings.loggingDebugEnabled.Value;
+	internal static bool IsDebugEnabled => AllInOnePlugin.Log.DebugEnabled;
 
 	internal static void LogItem(ItemDrop.ItemData item)
 	{

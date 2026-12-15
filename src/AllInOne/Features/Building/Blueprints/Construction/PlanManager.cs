@@ -14,7 +14,7 @@ internal static class PlanManager
 
 	internal static void Init()
 	{
-		Jotunn.Logger.LogInfo("Initializing PlanManager");
+		AllInOne.AllInOnePlugin.Log.LogInfo("Initializing PlanManager");
 		PlanBlacklist.Init();
 		if (!AllInOne.Settings.Dedicated) PlanCommands.Init();
 		Patches.Harmony.PatchAll(typeof(PlanManager));
@@ -118,7 +118,7 @@ internal static class PlanManager
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogWarning($"Error while executing Player.HaveRequirements({piece},{mode}): {arg}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Error while executing Player.HaveRequirements({piece},{mode}): {arg}");
 		}
 		return true;
 	}
@@ -146,7 +146,7 @@ internal static class PlanManager
 	{
 		if (__exception != null)
 		{
-			Jotunn.Logger.LogWarning($"Exception caught while executing Player.SetupPlacementGhost(): {__exception}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Exception caught while executing Player.SetupPlacementGhost(): {__exception}");
 		}
 		return null;
 	}

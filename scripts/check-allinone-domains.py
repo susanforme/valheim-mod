@@ -11,6 +11,16 @@ assert 'InventoryGui_SetupRequirement_AddAvailableAmount' not in display, 'two m
 assert 'CraftingModule.MaxCrafts(' in display and 'tempRecipe' not in display, 'duplicate craft capacity'
 
 
+# AllInOne must be able to silence its own output without touching global listeners.
+settings = (root / 'Core/Settings.cs').read_text()
+assert 'section == "0. Menu"' in settings and 'Bind("0. Menu", "LogLevel", LogOutput.Warning' in settings
+bypass = re.compile(r'\b(?:(?:ZLog|Debug|Jotunn\.Logger)\.Log\w*|CreateLogSource)\s*\(|\bManualLogSource\b')
+for path in root.rglob('*.cs'):
+    if 'obj' in path.parts or path == root / 'Core/ModLog.cs':
+        continue
+    assert not bypass.search(path.read_text()), f'Logging must use AllInOnePlugin.Log in {path}'
+
+
 # Local switches must never determine whether the server or an object owner can
 # process someone else's request. Check the bindings as well as the RPC handlers.
 def check_scope(source, local, synced):
@@ -45,7 +55,7 @@ assert re.search(r'Local<T>\([^{}]+\)\s*\{[^}]+local: true', skills), 'Local ski
 assert 'TotalLevelExcludedSkillIds = Local(' in skills
 perks = (root / 'Features/Player/Skills/Configuration/PerkConfig.cs').read_text()
 assert 'ShowUnlockMessages = BindClientConfig(' in perks and 'EnableUnlockMessages' not in perks
-local_keys = (root / 'Core/Settings.cs').read_text().split('LocalKeys =', 1)[1].split('};', 1)[0]
+local_keys = settings.split('LocalKeys =', 1)[1].split('};', 1)[0]
 for key in ['FogDensity', 'AutoPinPortals', 'Reset Snaps On New Piece']:
     assert f'"{key}"' in local_keys, key
 for key in ['WeatherIntensity', 'MapShare', 'AutoPinRadius', 'Extra Snap Points']:

@@ -111,7 +111,7 @@ internal class TerrainModGUI
 	{
 		if (!Window)
 		{
-			Jotunn.Logger.LogDebug("Recreating TerrainModGUI");
+			AllInOne.AllInOnePlugin.Log.LogDebug("Recreating TerrainModGUI");
 			Window = UnityEngine.Object.Instantiate(Prefab, GUIManager.CustomGUIFront.transform);
 			Window.AddComponent<DragWindowCntrl>();
 			Image component = Window.GetComponent<Image>();

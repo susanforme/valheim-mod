@@ -5,7 +5,6 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Text.RegularExpressions;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
@@ -13,7 +12,7 @@ namespace AllInOne.PlayerProgress;
 
 internal static class AchievementProgress
 {
-	internal static ManualLogSource Log;
+	internal static ModLog Log;
 
 	internal static void Initialize()
 	{
@@ -21,7 +20,7 @@ internal static class AchievementProgress
 		ValConfig.Init();
 		if (AllInOne.Settings.Dedicated) return;
 		ClearCheatedItemsCommand.Register();
-		Logger.LogInfo("Ready.");
+		AchievementProgress.Log.LogInfo("Ready.");
 	}
 }
 internal static class AchievementGatePatches
@@ -57,12 +56,12 @@ internal static class AchievementGatePatches
 		{
 			if (InitializeSweep.Running)
 			{
-				Logger.LogDebug("'" + achievement.m_id + "' is earned by holding other achievements, and was already due.");
+				AchievementProgress.Log.LogDebug("'" + achievement.m_id + "' is earned by holding other achievements, and was already due.");
 				Achievements.AchievementEvent(achievement, synchronize: false, showPopup: false);
 			}
 			else
 			{
-				Logger.LogInfo("Awarding '" + achievement.m_id + "', which is earned by holding other achievements.");
+				AchievementProgress.Log.LogInfo("Awarding '" + achievement.m_id + "', which is earned by holding other achievements.");
 				Achievements.AchievementEvent(achievement);
 			}
 		}
@@ -224,11 +223,11 @@ internal static class AchievementsPanelPatches
 			int num2 = ReplaceFieldReads(list, "m_clickable", "IsClickable");
 			if (!warned && num == 0)
 			{
-				Logger.LogWarning("Could not find the secret-achievement check in InventoryGui.UpdateAchievementsList, so secret achievements stay concealed there.");
+				AchievementProgress.Log.LogWarning("Could not find the secret-achievement check in InventoryGui.UpdateAchievementsList, so secret achievements stay concealed there.");
 			}
 			if (!warned && num2 == 0)
 			{
-				Logger.LogWarning("Could not find the clickable check in InventoryGui.UpdateAchievementsList, so achievements the game keeps shut stay shut.");
+				AchievementProgress.Log.LogWarning("Could not find the clickable check in InventoryGui.UpdateAchievementsList, so achievements the game keeps shut stay shut.");
 			}
 			warned |= num == 0 || num2 == 0;
 			return list;
@@ -246,7 +245,7 @@ internal static class AchievementsPanelPatches
 			if (ReplaceFieldReads(list, "m_isSecret", "IsSecret") == 0 && !warned)
 			{
 				warned = true;
-				Logger.LogWarning("Could not find the secret-achievement check in AchievementsGui.OnOpenAchievementDetails, so secret achievements stay concealed there.");
+				AchievementProgress.Log.LogWarning("Could not find the secret-achievement check in AchievementsGui.OnOpenAchievementDetails, so secret achievements stay concealed there.");
 			}
 			return list;
 		}
@@ -425,7 +424,7 @@ internal static class AchievementStatBackfill
 		PlayerProfile.PlayerStats[] playerStats = profile.m_playerStats;
 		if (playerStats == null || playerStats.Length <= 1)
 		{
-			Logger.LogWarning("The character's stat tables are not the shape this game version was expected to have; left alone.");
+			AchievementProgress.Log.LogWarning("The character's stat tables are not the shape this game version was expected to have; left alone.");
 			return;
 		}
 		PlayerProfile.PlayerStats playerStats2 = playerStats[0];
@@ -449,11 +448,11 @@ internal static class AchievementStatBackfill
 		num += Merge(playerStats2.m_piecesPlacedStats, playerStats3.m_piecesPlacedStats);
 		if (num > 0)
 		{
-			Logger.LogInfo($"Counted {num} stat(s) towards achievements on character '{profile.GetName()}' that the game had recorded but not counted.");
+			AchievementProgress.Log.LogInfo($"Counted {num} stat(s) towards achievements on character '{profile.GetName()}' that the game had recorded but not counted.");
 		}
 		else
 		{
-			Logger.LogDebug("Nothing to count towards achievements on character '" + profile.GetName() + "'.");
+			AchievementProgress.Log.LogDebug("Nothing to count towards achievements on character '" + profile.GetName() + "'.");
 		}
 	}
 
@@ -499,7 +498,7 @@ internal static class BestStatPatches
 				Raise(playerStats[Achievements.GetCurrentAchievementDifficultyIndex()].m_stats, stat, amount);
 				if (playerStats[1][stat] > amount)
 				{
-					Logger.LogDebug($"Kept {stat} at {playerStats[1][stat]} rather than lowering it to {amount}.");
+					AchievementProgress.Log.LogDebug($"Kept {stat} at {playerStats[1][stat]} rather than lowering it to {amount}.");
 				}
 				Achievements.AchievementStatSetEvent(stat, (uint)playerStats[1][stat]);
 			}
@@ -586,11 +585,11 @@ internal static class BestStatPatches
 		}
 		if (list.Count > 0)
 		{
-			Logger.LogInfo("Restored best stats on character '" + profile.GetName() + "' that the game had lowered: " + string.Join(", ", list) + ".");
+			AchievementProgress.Log.LogInfo("Restored best stats on character '" + profile.GetName() + "' that the game had lowered: " + string.Join(", ", list) + ".");
 		}
 		else
 		{
-			Logger.LogDebug("No lowered best stats to restore on character '" + profile.GetName() + "'.");
+			AchievementProgress.Log.LogDebug("No lowered best stats to restore on character '" + profile.GetName() + "'.");
 		}
 	}
 
@@ -630,7 +629,7 @@ internal static class CheatFlagPatches
 			if (__result && __instance.m_usedCheats && ValConfig.ClearCharacterCheatFlag.Value)
 			{
 				__instance.m_usedCheats = false;
-				Logger.LogInfo("Cleared the cheat flag on character '" + __instance.GetName() + "'.");
+				AchievementProgress.Log.LogInfo("Cleared the cheat flag on character '" + __instance.GetName() + "'.");
 			}
 		}
 	}
@@ -728,73 +727,8 @@ internal static class ClearCheatedItemsCommand
 			return true;
 		}
 		args.Context.AddString(Loc.T("AchievementProgress.Cleared_the_cheated_flag_from_item_s", list.Count, string.Join(", ", list)));
-		Logger.LogInfo(string.Format("{0} cleared the cheated flag from {1} item(s).", "clearcheateditems", list.Count));
+		AchievementProgress.Log.LogInfo(string.Format("{0} cleared the cheated flag from {1} item(s).", "clearcheateditems", list.Count));
 		return true;
-	}
-}
-internal class Logger
-{
-	public static LogLevel Level = LogLevel.Info;
-
-	public static void EnableDebugLogging(object sender, EventArgs e)
-	{
-		CheckEnableDebugLogging();
-	}
-
-	public static void CheckEnableDebugLogging()
-	{
-		if (ValConfig.EnableDebugMode.Value)
-		{
-			Level = LogLevel.Debug;
-		}
-		else
-		{
-			Level = LogLevel.Info;
-		}
-	}
-
-	public static void SetDebugLogging(bool state)
-	{
-		if (state)
-		{
-			Level = LogLevel.Debug;
-		}
-		else
-		{
-			Level = LogLevel.Info;
-		}
-	}
-
-	public static void LogDebug(string message)
-	{
-		if (Level >= LogLevel.Debug)
-		{
-			AchievementProgress.Log.LogInfo("[DEBUG]" + message);
-		}
-	}
-
-	public static void LogInfo(string message)
-	{
-		if (Level >= LogLevel.Info)
-		{
-			AchievementProgress.Log.LogInfo(message);
-		}
-	}
-
-	public static void LogWarning(string message)
-	{
-		if (Level >= LogLevel.Warning)
-		{
-			AchievementProgress.Log.LogWarning(message);
-		}
-	}
-
-	public static void LogError(string message)
-	{
-		if (Level >= LogLevel.Error)
-		{
-			AchievementProgress.Log.LogError(message);
-		}
 	}
 }
 internal class ValConfig
@@ -802,8 +736,6 @@ internal class ValConfig
 	internal static bool Active => Enabled.Value && AllInOne.Settings.Ready;
 
 	public static ConfigEntry<bool> Enabled;
-
-	public static ConfigEntry<bool> EnableDebugMode;
 
 	public static ConfigEntry<bool> ClearCharacterCheatFlag;
 
@@ -824,7 +756,6 @@ internal class ValConfig
 	public static void Init()
 	{
 		Enabled = AllInOne.Settings.Bind("Achievements - General", "Enabled", true, Loc.T("AchievementProgress.Enabled"), Loc.T("config.AchievementProgress.Enabled.help"));
-		EnableDebugMode = AllInOne.Settings.Bind("Achievements - General", "EnableDebugMode", false, Loc.T("CameraModule.Verbose_Logging"), Loc.T("config.AchievementProgress.EnableDebugMode.help"));
 		ClearCharacterCheatFlag = AllInOne.Settings.Bind("Achievements - CheatFlags", "ClearCharacterCheatFlag", true, Loc.T("AchievementProgress.Clear_Character_Cheat_Flag"), Loc.T("config.AchievementProgress.ClearCharacterCheatFlag.help"));
 		IgnoreWorldCheatFlag = AllInOne.Settings.Bind("Achievements - CheatFlags", "IgnoreWorldCheatFlag", true, Loc.T("AchievementProgress.Ignore_World_Cheat_Flag"), Loc.T("config.AchievementProgress.IgnoreWorldCheatFlag.help"));
 		ClearItemCheatFlagOnLoad = AllInOne.Settings.Bind("Achievements - CheatFlags", "ClearItemCheatFlagOnLoad", true, Loc.T("AchievementProgress.Clear_Item_Cheat_Flag_On_Load"), Loc.T("config.AchievementProgress.ClearItemCheatFlagOnLoad.help"));
@@ -834,8 +765,6 @@ internal class ValConfig
 		ShowSecretAchievements = AllInOne.Settings.Bind("Achievements - AchievementsPanel", "ShowSecretAchievements", false, Loc.T("AchievementProgress.Show_Secret_Achievements"), Loc.T("config.AchievementProgress.ShowSecretAchievements.help"));
 		VanillaOnlyRequirements = AllInOne.Settings.Bind("Achievements - Achievements", "VanillaOnlyRequirements", false, Loc.T("AchievementProgress.Vanilla_Only_Requirements"), Loc.T("config.AchievementProgress.VanillaOnlyRequirements.help"));
 
-		Logger.CheckEnableDebugLogging();
-		EnableDebugMode.SettingChanged += Logger.EnableDebugLogging;
 		VanillaOnlyRequirements.SettingChanged += VanillaRequirementPatches.Reapply;
 	}
 }
@@ -864,7 +793,7 @@ internal static class MainMenuPatches
 			if (num == 0 && !warned)
 			{
 				warned = true;
-				Logger.LogWarning("Could not find m_moddedText.SetActive in FejdStartup.SetupGui, so the main menu's modded label was not changed.");
+				AchievementProgress.Log.LogWarning("Could not find m_moddedText.SetActive in FejdStartup.SetupGui, so the main menu's modded label was not changed.");
 			}
 			return list;
 		}
@@ -917,7 +846,7 @@ internal static class VanillaRequirementPatches
 			{
 				return true;
 			}
-			Logger.LogWarning("Could not find Achievements.Initialize; VanillaOnlyRequirements will have no effect.");
+			AchievementProgress.Log.LogWarning("Could not find Achievements.Initialize; VanillaOnlyRequirements will have no effect.");
 			return false;
 		}
 
@@ -935,7 +864,7 @@ internal static class VanillaRequirementPatches
 			}
 			if (s_itemNames == null || s_pieceNames == null || s_creatureNames == null)
 			{
-				Logger.LogWarning("Vanilla content was not recorded before the achievements were set up; leaving their requirements as they are.");
+				AchievementProgress.Log.LogWarning("Vanilla content was not recorded before the achievements were set up; leaving their requirements as they are.");
 				return;
 			}
 			foreach (AchievementList achievementList in Achievements.m_instance.m_achievementLists)
@@ -976,11 +905,11 @@ internal static class VanillaRequirementPatches
 					default:
 						continue;
 					}
-					Logger.LogDebug($"{achievement.m_id}: dropped {num} non-vanilla requirements ({count} left).");
+					AchievementProgress.Log.LogDebug($"{achievement.m_id}: dropped {num} non-vanilla requirements ({count} left).");
 					if (num > 0 && !achievement.m_unlocked && achievement.CheckUnlocked())
 					{
 						Achievements.AchievementEvent(achievement, synchronize: false, showPopup: false);
-						Logger.LogInfo(achievement.m_id + " is complete with only vanilla requirements; unlocked it.");
+						AchievementProgress.Log.LogInfo(achievement.m_id + " is complete with only vanilla requirements; unlocked it.");
 					}
 				}
 			}
@@ -1001,7 +930,7 @@ internal static class VanillaRequirementPatches
 			});
 			if (dropped != null)
 			{
-				Logger.LogDebug(achievement.m_id + ": dropped " + string.Join(", ", dropped));
+				AchievementProgress.Log.LogDebug(achievement.m_id + ": dropped " + string.Join(", ", dropped));
 			}
 			return result;
 		}
@@ -1064,7 +993,7 @@ internal static class VanillaRequirementPatches
 		}
 		s_itemNames = hashSet;
 		s_pieceNames = hashSet2;
-		Logger.LogInfo($"Recorded {hashSet.Count} vanilla items and {hashSet2.Count} vanilla build pieces.");
+		AchievementProgress.Log.LogInfo($"Recorded {hashSet.Count} vanilla items and {hashSet2.Count} vanilla build pieces.");
 	}
 
 	private static void RecordCreatures(List<GameObject> prefabs)
@@ -1083,6 +1012,6 @@ internal static class VanillaRequirementPatches
 			}
 		}
 		s_creatureNames = hashSet;
-		Logger.LogInfo($"Recorded {hashSet.Count} vanilla creatures.");
+		AchievementProgress.Log.LogInfo($"Recorded {hashSet.Count} vanilla creatures.");
 	}
 }

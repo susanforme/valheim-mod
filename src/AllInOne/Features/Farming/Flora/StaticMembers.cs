@@ -8,7 +8,7 @@ namespace AllInOne.Flora;
 
 internal static class StaticMembers
 {
-	internal static ManualLogSource ModLogger => AllInOnePlugin.Log;
+	internal static ModLog ModLogger => AllInOnePlugin.Log;
 
 	internal static ModConfig config;
 
@@ -56,9 +56,7 @@ internal static class StaticMembers
 
 	internal static void Dbgl(string message, bool forceLog = false, LogLevel level = LogLevel.Info)
 	{
-		if (forceLog || config.EnableDebugMessages)
-		{
-			ModLogger.Log(level, message);
-		}
+		if (forceLog) ModLogger.Log(level, message);
+		else ModLogger.LogDebug(message);
 	}
 }

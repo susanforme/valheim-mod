@@ -309,7 +309,7 @@ internal static class SkillsReworkedCompat
 			s_srAssembly = assembly;
 			s_initialized = true;
 			s_nextInitializationRetryAt = 0f;
-			if (SkillServices.Settings != null && SkillServices.Settings.LogCompatibility.Value && SkillServices.Log != null)
+			if (SkillServices.Log?.InfoEnabled == true)
 			{
 				SkillServices.Log.LogInfo("[BES/SR] Capability bridge active for SkillsReworked " + Version + ": " + BindingStatus);
 			}
@@ -1174,7 +1174,7 @@ internal static class SkillsReworkedCompat
 			{
 				SkillServices.HarmonyInstance.Patch(s_tryResolveSkillName, new HarmonyMethod(methodInfo));
 				s_nameResolverPatched = true;
-				if (SkillServices.Settings != null && SkillServices.Settings.LogCompatibility.Value && SkillServices.Log != null)
+				if (SkillServices.Log?.InfoEnabled == true)
 				{
 					SkillServices.Log.LogInfo("[BES/SR] Installed BES config-name aliases on SkillsReworked skill resolver.");
 				}

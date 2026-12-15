@@ -198,7 +198,7 @@ namespace BuildingPieces.PrefabManagement
 				PrefabConfigManager.BindPrefabConfig(item.Value, piece);
 				UpdateDefaultRemoveSettings(piece);
 			}
-			Log.LogInfo("Initializing default icons", Log.InfoLevel.Medium);
+			Log.LogDebug("Initializing default icons");
 			if (!PackSettings.Dedicated) IconManager.Instance.GeneratePrefabIcons(EligiblePrefabMap.Values);
 		}
 
@@ -297,7 +297,7 @@ namespace BuildingPieces.PrefabManagement
 				component.m_canBeRemoved = false;
 				component.m_usage = UsageTagManager.GetPieceUsage(prefab);
 				AddedPieceComponent.Add(prefab.GetPrefabName());
-				Log.LogInfo("Created Piece component for: " + prefab.name, Log.InfoLevel.High);
+				Log.LogDebug("Created Piece component for: " + prefab.name);
 			}
 			if (component.m_icon == null)
 			{

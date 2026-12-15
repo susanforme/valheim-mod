@@ -13,9 +13,23 @@ var configs = profile.RootElement.GetProperty("configs");
 Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer must never seed the live user file.");
 var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
 Require(!defaults.GetProperty("Crafting.Encyclopedia").GetProperty("Enabled").GetBoolean(), "The item encyclopedia must be opt-in.");
+Require(defaults.GetProperty("Gathering.Angling.Minigame").GetProperty("Enabled").GetString() == "On", "Hooked should be enabled on a fresh install.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");
 Require(defaults.GetProperty("Production.Kiln").GetProperty("RangeMeters").GetInt32() == 2, "Incorrect kiln range");
 Require(defaults.GetProperty("Death").GetProperty("KeepSkills").GetBoolean(), "Incorrect skill policy");
+var weight = defaults.GetProperty("Weight");
+Require(weight.GetProperty("CustomCarryWeightEnabled").GetBoolean(), "Custom carry limit should be on");
+Require(weight.GetProperty("MaxCarryWeight").GetInt32() == 600, "Expected base carry limit of 600");
+Require(!weight.GetProperty("UnlimitedCarryWeight").GetBoolean(), "Unlimited carrying must be opt-in");
+Require(!weight.TryGetProperty("NoWeightLimit", out _), "Retired carry toggle in pack defaults");
+var stamina = defaults.GetProperty("Stamina");
+Require(stamina.GetProperty("StaminaCost").GetInt32() == 50, "Incorrect stamina cost");
+Require(stamina.GetProperty("StaminaRegenPercent").GetInt32() == 200, "Incorrect stamina regeneration");
+Require(stamina.GetProperty("StaminaRegenDelayPercent").GetInt32() == 50, "Incorrect stamina regeneration delay");
+Require(stamina.GetProperty("BuildStaminaRate").GetInt32() == 0, "Incorrect building stamina cost");
+Require(defaults.GetProperty("Food").GetProperty("NoFoodDecay").GetBoolean(), "Food bonuses should stay at full strength");
+Require(defaults.GetProperty("Skills.General").GetProperty("GlobalXPMultiplier").GetInt32() == 2, "Incorrect global skill XP multiplier");
+Require(defaults.GetProperty("Movement").GetProperty("RunStaminaPercent").GetInt32() == 50, "Incorrect running stamina cost");
 
 Require(defaults.GetProperty("Resources").GetProperty("RangeMeters").GetInt32() == 25, "Incorrect shared range");
 Require(!defaults.GetProperty("Resources").GetProperty("LeaveOne").GetBoolean(), "Incorrect shared item reserve");
@@ -24,6 +38,7 @@ Require(defaults.GetProperty("Production.General").GetProperty("LeaveOne").GetSt
 var samples = new (string oldSection, string oldKey, string section, string key)[] {
 	("Resources", "RangeMeters", "Resources", "RangeMeters"),
 	("Resources", "LeaveOne", "Resources", "LeaveOne"),
+	("Hooked - 2 - Minigame", "Enabled", "Gathering.Angling.Minigame", "Enabled"),
 	("Containers - General", "LeaveOne", "Crafting.Containers", "LeaveOne"),
 	("Automation - 02- General", "Leave One", "Production.General", "LeaveOne"),
 	("1. Death", "KeepInventory", "Death", "KeepInventory"),
@@ -55,7 +70,15 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("9. Inventory", "ItemWeightRules", "Inventory", "ItemWeightRules"),
 	("9. Inventory", "ItemWeightMultiplier", "Inventory", "ItemWeightMultiplier"),
 	("3. Weight", "MaxCarryWeight", "Weight", "MaxCarryWeight"),
-	("3. Weight", "NoWeightLimit", "Weight", "NoWeightLimit"),
+	("3. Weight", "CustomCarryWeightEnabled", "Weight", "CustomCarryWeightEnabled"),
+	("3. Weight", "UnlimitedCarryWeight", "Weight", "UnlimitedCarryWeight"),
+	("29. Stamina", "StaminaCost", "Stamina", "StaminaCost"),
+	("29. Stamina", "StaminaRegenPercent", "Stamina", "StaminaRegenPercent"),
+	("29. Stamina", "StaminaRegenDelayPercent", "Stamina", "StaminaRegenDelayPercent"),
+	("29. Stamina", "BuildStaminaRate", "Stamina", "BuildStaminaRate"),
+	("33. Food", "NoFoodDecay", "Food", "NoFoodDecay"),
+	("BalrondExtraSkills - 00 - General", "Global XP Multiplier", "Skills.General", "GlobalXPMultiplier"),
+	("44. Movement", "RunStaminaPercent", "Movement", "RunStaminaPercent"),
 	("ExtraSlots - Extra slots - Item weight factor", "Equipment slots", "Inventory.Slots.ItemWeightFactor", "EquipmentSlots"),
 	("ExtraSlots - Extra slots - Item weight factor", "Food slots", "Inventory.Slots.ItemWeightFactor", "FoodSlots"),
 	("ExtraSlots - Extra slots - Item weight factor", "Ammo slots", "Inventory.Slots.ItemWeightFactor", "AmmoSlots"),

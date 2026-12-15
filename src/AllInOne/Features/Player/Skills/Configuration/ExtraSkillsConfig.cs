@@ -146,10 +146,6 @@ internal sealed class ExtraSkillsConfig
 
 	internal ConfigEntry<bool> TotalHudShowSkillAverageWithSR { get; private set; }
 
-	internal ConfigEntry<bool> LogSkillXpEvents { get; private set; }
-
-	internal ConfigEntry<bool> LogCompatibility { get; private set; }
-
 	internal ConfigEntry<bool> VitalityEnabled { get; private set; }
 
 	internal ConfigEntry<float> VitalityGainMultiplier { get; private set; }
@@ -597,8 +593,6 @@ internal sealed class ExtraSkillsConfig
 		HookCustomSkillEnablement(SailingEnabled, 15007);
 		HookCustomSkillEnablement(TamingEnabled, 15008);
 		BindVanillaXp();
-		LogSkillXpEvents = Local("99 - Debug", "Log Skill XP Events", v: false, string.Empty, 100, advanced: true);
-		LogCompatibility = Local("99 - Debug", "Log Compatibility", v: true, string.Empty, 90, advanced: true);
 	}
 
 	private void HookHudLayout(ConfigEntry<float> entry)

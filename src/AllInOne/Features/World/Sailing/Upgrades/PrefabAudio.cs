@@ -93,7 +93,7 @@ internal static class PrefabAudio
 			if (warnedMixer != masterMixer)
 			{
 				warnedMixer = masterMixer;
-				Debug.LogWarning("shudnal.LongshipUpgrades: the game's Sfx mixer group was not found; audio routing was not changed.");
+				AllInOne.AllInOnePlugin.Log.LogWarning("shudnal.LongshipUpgrades: the game's Sfx mixer group was not found; audio routing was not changed.");
 			}
 			return;
 		}

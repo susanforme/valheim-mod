@@ -2,6 +2,7 @@ using System;
 using AllInOne.SkillFeatures;
 
 HaulingTests.Run();
+RewardCurveTests.Run();
 var rewards = new BreedingWindow();
 if (rewards.Accept(0) || !rewards.Accept(1) || rewards.Accept(1) || !rewards.Accept(4) ||
     !rewards.Accept(2) || rewards.Accept(2) || !rewards.Accept(70) || rewards.Accept(3) || rewards.Accept(70))

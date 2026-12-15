@@ -12,7 +12,9 @@ public static class ElementalMagic
 	[HarmonyPatch(typeof(Attack), "Start")]
 	internal static void AttackStartPostfix(Attack __instance, bool __result)
 	{
-		if (__result && PerkConfig.EnableElementalMagic.Value && PerkConfig.EnableElementalMagicSpreadReduction.Value && IsLocalPlayerElementalAttack(__instance) && !(Player.m_localPlayer.GetSkillLevel(Skills.SkillType.ElementalMagic) < (float)PerkConfig.ElementalMagicSpreadReductionLevel.Value))
+		if (__result && Settings.Ready && PerkConfig.EnableElementalMagic.Value && PerkConfig.EnableElementalMagicSpreadReduction.Value &&
+			IsLocalPlayerElementalAttack(__instance) && (PerkConfig.LinearRewards.Value ||
+				Player.m_localPlayer.GetSkillLevel(Skills.SkillType.ElementalMagic) >= PerkConfig.ElementalMagicSpreadReductionLevel.Value))
 		{
 			SetSpread(__instance, ComputeSpreadMultiplier());
 		}

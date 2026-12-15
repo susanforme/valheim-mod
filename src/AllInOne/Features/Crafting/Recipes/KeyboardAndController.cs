@@ -114,7 +114,7 @@ namespace AllInOne.Recipes
 		{
 			if (targetInputField == null)
 			{
-				UnityEngine.Debug.LogWarning("No target input field assigned for the virtual keyboard.");
+				AllInOnePlugin.Log.LogWarning("No target input field assigned for the virtual keyboard.");
 				return;
 			}
 			if (key == "Backspace")
@@ -149,7 +149,7 @@ namespace AllInOne.Recipes
 				}
 				else
 				{
-					UnityEngine.Debug.LogWarning("No keyboard buttons available to select.");
+					AllInOnePlugin.Log.LogWarning("No keyboard buttons available to select.");
 				}
 			}
 		}
@@ -189,7 +189,7 @@ namespace AllInOne.Recipes
 			}
 			else
 			{
-				UnityEngine.Debug.LogWarning($"SelectKey: Invalid index {index}");
+				AllInOnePlugin.Log.LogWarning($"SelectKey: Invalid index {index}");
 			}
 		}
 
@@ -227,12 +227,12 @@ namespace AllInOne.Recipes
 		{
 			if (KeyboardButtons.Count == 0)
 			{
-				UnityEngine.Debug.LogWarning("No buttons available for navigation.");
+				AllInOnePlugin.Log.LogWarning("No buttons available for navigation.");
 				return;
 			}
 			if (_selectedKeyIndex < 0)
 			{
-				UnityEngine.Debug.LogWarning("No key selected. Selecting the first key.");
+				AllInOnePlugin.Log.LogWarning("No key selected. Selecting the first key.");
 				SelectKey(0);
 				return;
 			}
@@ -266,7 +266,7 @@ namespace AllInOne.Recipes
 			}
 			else
 			{
-				UnityEngine.Debug.LogWarning($"HandleJoystickNavigation: Invalid new index {num4}");
+				AllInOnePlugin.Log.LogWarning($"HandleJoystickNavigation: Invalid new index {num4}");
 			}
 		}
 

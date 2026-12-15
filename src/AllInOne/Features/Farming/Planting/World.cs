@@ -11,7 +11,7 @@ internal static class ModContext
 	internal static ModConfig config;
 	internal static void Dbgl(string message)
 	{
-		if (config.EnableDebugMessages) AllInOnePlugin.Log.LogInfo("[Planting] " + message);
+		if (AllInOnePlugin.Log.DebugEnabled) AllInOnePlugin.Log.LogDebug("[Planting] " + message);
 	}
 }
 

@@ -17,7 +17,13 @@ namespace AllInOne.CommunityPatch
         public static void Run()
         {
             PerformanceMetrics.Reset();
+            var log = AllInOnePlugin.Log;
             PerformanceMetrics.Poll();
+            Assert(!PerformanceMetrics.Enabled, "no timing work at normal log levels");
+            log.DebugEnabled = true;
+            PerformanceMetrics.Poll();
+            Assert(PerformanceMetrics.Enabled, "debug enables timing work");
+            int previous = log.DebugCount;
             foreach (WorkKind kind in Enum.GetValues<WorkKind>())
             {
                 using var timer = PerformanceMetrics.Measure(kind);
@@ -26,7 +32,10 @@ namespace AllInOne.CommunityPatch
             }
             Time.unscaledTime += 31;
             PerformanceMetrics.Poll();
-            PerformanceMetrics.Reset();
+            Assert(log.DebugCount - previous == Enum.GetValues<WorkKind>().Length, "one debug report per task");
+            log.DebugEnabled = false;
+            PerformanceMetrics.Poll();
+            Assert(!PerformanceMetrics.Enabled, "leaving debug stops timing work");
             var source = new ZDOMan();
             var cache = new SectorQueryCache();
             List<ZDO> near = new(), far = new();
@@ -176,7 +185,7 @@ namespace AllInOne.CommunityPatch
     class Switch { public bool Value = true; public bool Active() => Value; }
     static class Rules
     {
-        public static Switch Diagnostics = new(), SpawnQueries = new(), SceneQueries = new(), SupportGroups = new();
+        public static Switch SpawnQueries = new(), SceneQueries = new(), SupportGroups = new();
         public static (float Value, int Other) DisplayBudget = (2, 0);
     }
 }

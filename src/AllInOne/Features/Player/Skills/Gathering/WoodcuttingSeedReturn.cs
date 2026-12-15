@@ -246,7 +246,7 @@ internal static class WoodcuttingSeedReturn
 		}
 		s_overrideSnapshot = text2 ?? string.Empty;
 		s_sceneId = ((ZNetScene.instance != null) ? ZNetScene.instance.GetInstanceID() : 0);
-		if (SkillServices.Settings != null && SkillServices.Settings.LogCompatibility.Value)
+		if (SkillServices.Log?.InfoEnabled == true)
 		{
 			SkillServices.Log?.LogInfo("[BES WoodCutting] Seed return registry contains " + SeedByTree.Count + " mature-tree mappings.");
 		}

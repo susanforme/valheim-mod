@@ -81,13 +81,14 @@ public static class Voyaging
 		private static void Prefix(WearNTear __instance, ref HitData hit)
 		{
 			if (!Active || hit == null || (hit.m_hitType == HitData.HitType.Boat && SkillServices.Settings.Sailing.Core)) return;
-			if (__instance.m_materialType == WearNTear.MaterialType.Wood && PerkConfig.EnableBoatDamageReduction.Value && !(Player.m_localPlayer == null) && !(Player.m_localPlayer.GetSkillLevel(VoyagingSkill) < (float)PerkConfig.BoatDamageReductionLevel.Value))
+			if (__instance.m_materialType == WearNTear.MaterialType.Wood && PerkConfig.EnableBoatDamageReduction.Value && !(Player.m_localPlayer == null) &&
+				(PerkConfig.LinearRewards.Value || Player.m_localPlayer.GetSkillLevel(VoyagingSkill) >= PerkConfig.BoatDamageReductionLevel.Value))
 			{
 				Ship component = __instance.GetComponent<Ship>();
 				if (!(component == null) && component.m_players.Contains(Player.m_localPlayer))
 				{
 					float num = Mathf.Clamp01(Player.m_localPlayer.GetBonusSkillFactor(VoyagingSkill, PerkConfig.VoyagerBonusesPastLevel100) * PerkConfig.VoyagerDamageReductionAmount.Value);
-					Logger.LogDebug($"Reducing Ship damage by {num * 100f}%");
+					if (Logger.DebugEnabled) Logger.LogDebug($"Reducing Ship damage by {num * 100f}%");
 					hit.m_damage.Modify(1f - num);
 				}
 			}
@@ -148,7 +149,7 @@ public static class Voyaging
 			if (Active && Player.m_localPlayer != null && Player.m_localPlayer.GetControlledShip() == ship)
 			{
 				float skillLevel = Player.m_localPlayer.GetSkillLevel(VoyagingSkill);
-				if (skillLevel >= PerkConfig.VoyagerPaddleSpeedBonusLevel.Value)
+				if (PerkConfig.LinearRewards.Value || skillLevel >= PerkConfig.VoyagerPaddleSpeedBonusLevel.Value)
 				{
 					return ship_motion * (1f + PerkConfig.VoyagerPaddleSpeedBonus.Value * (SkillCaps.BonusLevel(skillLevel, PerkConfig.VoyagerBonusesPastLevel100) / 100f));
 				}

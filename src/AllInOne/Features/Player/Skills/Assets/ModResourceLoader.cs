@@ -21,7 +21,7 @@ public sealed class ModResourceLoader
 		assetBundle = GetAssetBundleFromResources("balrondextraskills");
 		if (assetBundle == null)
 		{
-			Debug.LogWarning(AllInOnePlugin.PluginName + " AssetBundle not found (embedded resource endswith 'BalrondExtraSkills').");
+			AllInOnePlugin.Log.LogWarning(AllInOnePlugin.PluginName + " AssetBundle not found (embedded resource endswith 'BalrondExtraSkills').");
 			return;
 		}
 		string basePath = "Assets/Custom/BalrondExtraSkills/";
@@ -98,7 +98,7 @@ public sealed class ModResourceLoader
 			}
 			if (flag)
 			{
-				Debug.LogWarning(AllInOnePlugin.PluginName + " duplicate ZNetScene prefab skipped: " + gameObject.name);
+				AllInOnePlugin.Log.LogWarning(AllInOnePlugin.PluginName + " duplicate ZNetScene prefab skipped: " + gameObject.name);
 			}
 			else if (zNetScene.m_prefabs != null)
 			{
@@ -120,11 +120,11 @@ public sealed class ModResourceLoader
 				GameObject gameObject = assetBundle.LoadAsset<GameObject>(mainPath + text + ".prefab");
 				if (gameObject == null)
 				{
-					Debug.LogWarning("Could not find " + typeName + " with name: " + text + " at " + mainPath);
+					AllInOnePlugin.Log.LogWarning("Could not find " + typeName + " with name: " + text + " at " + mainPath);
 				}
 				else if (requireZNetView && gameObject.GetComponent<ZNetView>() == null)
 				{
-					Debug.LogWarning("Prefab has no ZNetView (skipped): " + text);
+					AllInOnePlugin.Log.LogWarning("Prefab has no ZNetView (skipped): " + text);
 				}
 				else
 				{
@@ -147,7 +147,7 @@ public sealed class ModResourceLoader
 			Sprite[] array = assetBundle.LoadAllAssets<Sprite>();
 			if (array == null || array.Length == 0)
 			{
-				Debug.LogWarning(AllInOnePlugin.PluginName + " No Sprite assets found in assetbundle.");
+				AllInOnePlugin.Log.LogWarning(AllInOnePlugin.PluginName + " No Sprite assets found in assetbundle.");
 				return;
 			}
 			foreach (Sprite sprite in array)
@@ -160,7 +160,7 @@ public sealed class ModResourceLoader
 		}
 		catch (Exception ex)
 		{
-			Debug.LogWarning(AllInOnePlugin.PluginName + " LoadSkillIcons failed: " + ex);
+			AllInOnePlugin.Log.LogWarning(AllInOnePlugin.PluginName + " LoadSkillIcons failed: " + ex);
 		}
 	}
 

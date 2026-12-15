@@ -64,7 +64,7 @@ internal class DeleteObjectsComponent : ToolComponentBase
 
 	private int RemoveObjects(Transform transform, float radius, Type[] includeTypes, Type[] excludeTypes)
 	{
-		Jotunn.Logger.LogDebug($"Entered RemoveVegetation {transform.position} / {radius}");
+		AllInOne.AllInOnePlugin.Log.LogDebug($"Entered RemoveVegetation {transform.position} / {radius}");
 		int num = 0;
 		ZNetScene instance = ZNetScene.instance;
 		try
@@ -95,11 +95,11 @@ internal class DeleteObjectsComponent : ToolComponentBase
 				UndoRemove action = new UndoRemove(list);
 				BlueprintUndo.Add(action, PlanAction.Terrain, startPosition, radius);
 			}
-			Jotunn.Logger.LogDebug($"Removed {num} objects");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Removed {num} objects");
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogWarning($"Error while removing objects: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Error while removing objects: {arg}");
 		}
 		return num;
 	}

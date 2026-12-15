@@ -1,6 +1,5 @@
 using AllInOne.SkillFeatures.Grid;
 using System;
-using BepInEx.Logging;
 using HarmonyLib;
 using Jotunn.Utils;
 
@@ -106,7 +105,7 @@ internal static class SkillModule
 		SkillServices.Instance = null;
 	}
 
-	private static void RunStage(ManualLogSource log, string name, Action action)
+	private static void RunStage(ModLog log, string name, Action action)
 	{
 		if (action == null)
 		{
@@ -122,7 +121,7 @@ internal static class SkillModule
 		}
 	}
 
-	private static void RegisterSkillsSafe(ManualLogSource log)
+	private static void RegisterSkillsSafe(ModLog log)
 	{
 		TryRegisterSkill(log, () => VitalitySkill.Instance, "VitalitySkill");
 		TryRegisterSkill(log, () => ArcanaSkill.Instance, "ArcanaSkill");
@@ -134,7 +133,7 @@ internal static class SkillModule
 		TryRegisterSkill(log, () => TamingSkill.Instance, "TamingSkill");
 	}
 
-	private static void TryRegisterSkill(ManualLogSource log, Func<BaseSkill> getter, string skillName)
+	private static void TryRegisterSkill(ModLog log, Func<BaseSkill> getter, string skillName)
 	{
 		try
 		{
@@ -156,9 +155,8 @@ internal static class SkillModule
 
 	private static void ReportCompatibility()
 	{
-		ExtraSkillsConfig settings = SkillServices.Settings;
-		ManualLogSource log = SkillServices.Log;
-		if (settings != null && log != null && settings.LogCompatibility.Value)
+		ModLog log = SkillServices.Log;
+		if (log?.InfoEnabled == true)
 		{
 			log.LogInfo("[Skills compatibility] BAO=" + ModPresenceCompat.IsBaoActive + ", MonsterMayhem=" + ModPresenceCompat.IsMonsterMayhemActive + " (Taming=" + MonsterMayhemTamingCompat.Status + "), SkillsReworked=" + SkillsReworkedCompat.IsActive + " (" + SkillsReworkedCompat.Version + "), DualMastery=" + ModPresenceCompat.IsDualMasteryActive + ", BetterArchery=" + ModPresenceCompat.IsBetterArcheryActive + ", OdinHorse=" + OdinHorseCompat.IsActive + " (" + OdinHorseCompat.Version + ", " + OdinHorseCompat.BindingStatus + "), Windstride=" + ModPresenceCompat.IsWindstrideBowAnimationsActive + ", NegativeSkills=" + NegativeSkillsCompat.IsActive + ", RuneforgingSkillId=" + 16050 + ", SRBindings={" + SkillsReworkedCompat.BindingStatus + "}");
 		}

@@ -147,14 +147,8 @@ internal static class SkillCaps
 		return BonusLevel(character.GetSkillLevel(skill), pastLevel100);
 	}
 
-	public static float BonusFactor(float skillFactor, ConfigEntry<bool> pastLevel100)
-	{
-		if (!pastLevel100.Value)
-		{
-			return Mathf.Clamp01(skillFactor);
-		}
-		return Mathf.Max(0f, skillFactor);
-	}
+	public static float BonusFactor(float skillFactor, ConfigEntry<bool> pastLevel100) =>
+		RewardCurve.Scaled(skillFactor, pastLevel100.Value);
 
 	public static float BonusLevel(float skillLevel, ConfigEntry<bool> pastLevel100)
 	{

@@ -125,5 +125,12 @@ namespace AllInOne
 {
     static class DataPaths { internal static string LanguageFile(string code) => null; }
     static class AllInOnePlugin { internal const string PluginGuid = "Test"; internal static LogSink Log { get; } = new(); }
-    class LogSink { public void LogInfo(string message) {} public void LogWarning(string message) => throw new Exception(message); }
+    class LogSink
+    {
+        public bool DebugEnabled { get; set; }
+        public int DebugCount { get; private set; }
+        public void LogDebug(string message) => DebugCount++;
+        public void LogInfo(string message) {}
+        public void LogWarning(string message) => throw new Exception(message);
+    }
 }

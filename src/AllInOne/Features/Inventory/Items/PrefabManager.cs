@@ -151,7 +151,7 @@ internal static class PrefabManager
 			}
 			else if (item != null)
 			{
-				Debug.LogWarning("ZNetScene already contains " + item.name + " it cannot be added twice.");
+				AllInOne.AllInOnePlugin.Log.LogWarning("ZNetScene already contains " + item.name + " it cannot be added twice.");
 			}
 		}
 	}

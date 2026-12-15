@@ -13,7 +13,6 @@ internal sealed class VehicleSettings<TServer, TPlayer, TPolicy>
 	internal readonly TransportDocument<TServer> Server;
 	internal readonly TransportDocument<TPlayer> Player;
 	internal readonly ConfigEntry<KeyboardShortcut> Shortcut;
-	internal readonly ConfigEntry<bool> Diagnostics;
 	private readonly ConfigEntry<bool> enabled;
 	private readonly TransportAdmin<TServer> admin;
 	private readonly Func<TServer, TPlayer, TPolicy> combine;
@@ -32,7 +31,6 @@ internal sealed class VehicleSettings<TServer, TPlayer, TPolicy>
 		string section = "Transport - " + kind, module = kind.ToLowerInvariant(), group = Loc.T("vehicle.group", label);
 		enabled = Settings.Module(section, "Enable Mod", true, group, Loc.T("vehicle.enabled", group), Loc.T("config.VehicleSettings.Enable_Mod.help"));
 		Shortcut = Settings.Module(section, "Hotkey", new KeyboardShortcut(key, KeyCode.LeftShift), group, Loc.T("vehicle.shortcut", label), hint, true);
-		Diagnostics = Settings.Module(section, "Diagnostics", false, group, Loc.T("VehicleSettings.Diagnostics"), Loc.T("config.VehicleSettings.Diagnostics.help"), true);
 		var serializer = new SerializerBuilder().DisableAliases().Build();
 		var parser = new DeserializerBuilder().Build();
 		Server = new TransportDocument<TServer>("server", serializer.Serialize(new TServer()), parser.Deserialize<TServer>, validateServer, false, module, "Teleport" + kind);

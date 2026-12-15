@@ -33,7 +33,7 @@ internal static class BlueprintManager
 
 	public static void Init()
 	{
-		Jotunn.Logger.LogInfo("Initializing BlueprintManager");
+		AllInOne.AllInOnePlugin.Log.LogInfo("Initializing BlueprintManager");
 		try
 		{
 			LocalBlueprints = new BlueprintDictionary();
@@ -52,7 +52,7 @@ internal static class BlueprintManager
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogWarning($"Error caught while initializing: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Error caught while initializing: {arg}");
 		}
 		static IEnumerator watchdog()
 		{
@@ -191,7 +191,7 @@ internal static class BlueprintManager
 		{
 			return;
 		}
-		Jotunn.Logger.LogInfo("Registering known blueprints");
+		AllInOne.AllInOnePlugin.Log.LogInfo("Registering known blueprints");
 		foreach (Blueprint value in LocalBlueprints.Values)
 		{
 			value.CreatePiece();

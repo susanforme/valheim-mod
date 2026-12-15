@@ -1455,7 +1455,7 @@ namespace BuildingPieces.PrefabManagement
 						SeasonalPiecePrefabMap[item] = prefab;
 						continue;
 					}
-					Log.LogInfo("Seasonal Piece: " + item + " already enabled", Log.InfoLevel.Medium);
+					Log.LogDebug("Seasonal Piece: " + item + " already enabled");
 					list.Add(item);
 				}
 				else

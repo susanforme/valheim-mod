@@ -1,5 +1,4 @@
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using UnityEngine;
 
 namespace AllInOne.Vehicles.Boats;
@@ -12,20 +11,18 @@ internal static class BoatsModule
 	internal static bool ServerEnabled => config.ServerEnabled;
 	internal static KeyboardShortcut TeleportBoatHotkey => config.Shortcut.Value;
 	internal static bool IsHotkeyConfigured => TeleportBoatHotkey.MainKey != KeyCode.None;
-	internal static ManualLogSource Log => AllInOnePlugin.Log;
-	internal static bool DiagnosticsEnabled => config.Diagnostics.Value;
-	internal static void LogDiagnostic(string message) { if (DiagnosticsEnabled) Log.LogInfo(message); }
+	internal static ModLog Log => AllInOnePlugin.Log;
+	internal static bool DiagnosticsEnabled => Log.DebugEnabled;
+	internal static void LogDiagnostic(string message) { if (DiagnosticsEnabled) Log.LogDebug(message); }
 	internal static void Reset() => config?.Reset();
 	internal static void Tick() => config.Tick();
-	private static ConfigEntry<bool> destination;
-	internal static void LogBoatDestination(string message) { if (destination.Value) Log.LogInfo(message); }
+	internal static void LogBoatDestination(string message) { Log.LogDebug(message); }
 
 	internal static void Bind()
 	{
 		config = new("Boats", Loc.T("TransportDocument.Boats"), KeyCode.B, NetworkProtocol.BoatAdmin,
 			Loc.T("BoatsModule.Aim_at_a_portal_or_dungeon_entrance"),
 			BoatServerPolicyValidator.Validate, PlayerBoatPreferencesValidator.Validate, EffectiveBoatPolicy.Create, BoatTransport.CancelPending);
-		destination = Settings.Module("Transport - Boats", "Log Destination", false, Loc.T("BoatsModule.Boat_Transport"), Loc.T("BoatsModule.Log_Destination"), Loc.T("config.BoatsModule.Log_Destination.help"), true);
 		config.Server.Add("Boats", "Enabled", Loc.T("BoatsModule.Bring_boats"), Loc.T("BoatsModule.Disable_to_prevent_boats_from_traveling_through"),
 			x => x.Boats.Enabled, (x, value) => x.Boats.Enabled = value);
 		config.Server.Add("Boats", "Teleport.Portals.Enabled", Loc.T("BoatsModule.Portals"), Loc.T("BoatsModule.Allow_boats_through_portals"),

@@ -31,7 +31,7 @@ internal static class ZNetSceneAssetRegistrationPatch
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError("[BalrondExtraSkills] ZNetScene asset registration failed: " + ex);
+			AllInOnePlugin.Log.LogError("[BalrondExtraSkills] ZNetScene asset registration failed: " + ex);
 		}
 	}
 }

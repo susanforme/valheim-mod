@@ -206,7 +206,7 @@ internal class Blueprint
 			format = Format.VBuild;
 		}
 		string[] array = File.ReadAllLines(fileLocation);
-		Jotunn.Logger.LogDebug($"Read {array.Length} lines from {fileLocation}");
+		AllInOne.AllInOnePlugin.Log.LogDebug($"Read {array.Length} lines from {fileLocation}");
 		Blueprint blueprint = FromArray(fileNameWithoutExtension, array, format);
 		blueprint.FileFormat = format;
 		blueprint.FileLocation = fileLocation;
@@ -214,7 +214,7 @@ internal class Blueprint
 		if (!AllInOne.Settings.Dedicated && File.Exists(blueprint.ThumbnailLocation))
 		{
 			blueprint.Thumbnail = AssetUtils.LoadTexture(blueprint.ThumbnailLocation, relativePath: false);
-			Jotunn.Logger.LogDebug("Read thumbnail data from " + blueprint.ThumbnailLocation);
+			AllInOne.AllInOnePlugin.Log.LogDebug("Read thumbnail data from " + blueprint.ThumbnailLocation);
 		}
 		return blueprint;
 	}
@@ -435,7 +435,7 @@ internal class Blueprint
 			{
 				textWriter.WriteLine(value);
 			}
-			Jotunn.Logger.LogDebug($"Wrote {PieceEntries.Length} pieces to {FileLocation}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Wrote {PieceEntries.Length} pieces to {FileLocation}");
 		}
 		if (FileFormat == Format.VBuild)
 		{
@@ -447,7 +447,7 @@ internal class Blueprint
 		if (Thumbnail != null)
 		{
 			File.WriteAllBytes(ThumbnailLocation, AllInOne.UiImages.EncodeToPNG(Thumbnail));
-			Jotunn.Logger.LogDebug("Wrote thumbnail data to " + ThumbnailLocation);
+			AllInOne.AllInOnePlugin.Log.LogDebug("Wrote thumbnail data to " + ThumbnailLocation);
 		}
 		return true;
 	}
@@ -494,7 +494,7 @@ internal class Blueprint
 	public bool Capture(Selection selection, bool captureCurrentSnapPoints = false, bool keepMarkers = false)
 	{
 		if (!PlanAuthority.Rune) return false;
-		Jotunn.Logger.LogDebug("Collecting piece information");
+		AllInOne.AllInOnePlugin.Log.LogDebug("Collecting piece information");
 		int num = 0;
 		List<Piece> list = new List<Piece>();
 		List<Vector3> list2 = new List<Vector3>();
@@ -521,7 +521,7 @@ internal class Blueprint
 				}
 				else
 				{
-					Jotunn.Logger.LogWarning($"Multiple center points! Ignoring @ {gameObject.transform.position}");
+					AllInOne.AllInOnePlugin.Log.LogWarning($"Multiple center points! Ignoring @ {gameObject.transform.position}");
 				}
 				if (!keepMarkers && PrivateArea.CheckAccess(gameObject.transform.position, 0, false))
 				{
@@ -545,7 +545,7 @@ internal class Blueprint
 			Piece component4 = gameObject.GetComponent<Piece>();
 			if (!BlueprintManager.CanCapture(component4))
 			{
-				Jotunn.Logger.LogWarning($"Ignoring piece {component4}, not able to make blueprint");
+				AllInOne.AllInOnePlugin.Log.LogWarning($"Ignoring piece {component4}, not able to make blueprint");
 				continue;
 			}
 			if (captureCurrentSnapPoints)
@@ -566,7 +566,7 @@ internal class Blueprint
 		{
 			return false;
 		}
-		Jotunn.Logger.LogDebug($"Found {num} pieces");
+		AllInOne.AllInOnePlugin.Log.LogDebug($"Found {num} pieces");
 		Vector3 vector;
 		if (transform == null)
 		{
@@ -579,7 +579,7 @@ internal class Blueprint
 				num2 = Math.Min(item3.m_nview.GetZDO().m_position.z, num2);
 				num4 = Math.Min(item3.m_nview.GetZDO().m_position.y, num4);
 			}
-			Jotunn.Logger.LogDebug($"{num3} - {num4} - {num2}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"{num3} - {num4} - {num2}");
 			vector = new Vector3(num3, num4, num2);
 		}
 		else
@@ -701,16 +701,16 @@ internal class Blueprint
 		{
 			return false;
 		}
-		Jotunn.Logger.LogDebug("Creating dynamic prefab " + PrefabName);
+		AllInOne.AllInOnePlugin.Log.LogDebug("Creating dynamic prefab " + PrefabName);
 		if (PieceEntries == null)
 		{
-			Jotunn.Logger.LogWarning("Could not create blueprint prefab: No pieces loaded");
+			AllInOne.AllInOnePlugin.Log.LogWarning("Could not create blueprint prefab: No pieces loaded");
 			return false;
 		}
 		GameObject prefab = PrefabManager.Instance.GetPrefab("piece_blueprint");
 		if (prefab == null)
 		{
-			Jotunn.Logger.LogWarning("Could not load blueprint stub from prefabs");
+			AllInOne.AllInOnePlugin.Log.LogWarning("Could not load blueprint stub from prefabs");
 			return false;
 		}
 		bool disabled = ZNetView.m_forceDisableInit;
@@ -959,7 +959,7 @@ internal class Blueprint
 				GameObject prefab2 = PrefabManager.Instance.GetPrefab(item.name);
 				if (!prefab2)
 				{
-					Jotunn.Logger.LogWarning("No prefab found for " + item.name + "! You are probably missing a dependency for blueprint " + Name);
+					AllInOne.AllInOnePlugin.Log.LogWarning("No prefab found for " + item.name + "! You are probably missing a dependency for blueprint " + Name);
 				}
 				else
 				{
@@ -983,7 +983,7 @@ internal class Blueprint
 				}
 				catch (Exception arg)
 				{
-					Jotunn.Logger.LogWarning($"Error while creating ghost of line: {pieceEntry.line}\n{arg}");
+					AllInOne.AllInOnePlugin.Log.LogWarning($"Error while creating ghost of line: {pieceEntry.line}\n{arg}");
 				}
 			}
 			if (Config.ShowGridConfig.Value)
@@ -993,7 +993,7 @@ internal class Blueprint
 		}
 		catch (Exception arg2)
 		{
-			Jotunn.Logger.LogWarning($"Error caught while instantiating {Name}: {arg2}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Error caught while instantiating {Name}: {arg2}");
 			result = false;
 		}
 		finally
@@ -1111,12 +1111,12 @@ internal class Blueprint
 			PieceTable pieceTable = PieceManager.Instance.GetPieceTable("_BlueprintPieceTable");
 			if (pieceTable == null)
 			{
-				Jotunn.Logger.LogWarning("_BlueprintPieceTable not found");
+				AllInOne.AllInOnePlugin.Log.LogWarning("_BlueprintPieceTable not found");
 				return;
 			}
 			if (pieceTable.m_pieces.Contains(Prefab))
 			{
-				Jotunn.Logger.LogInfo("Removing " + PrefabName + " from BlueprintRune");
+				AllInOne.AllInOnePlugin.Log.LogInfo("Removing " + PrefabName + " from BlueprintRune");
 				pieceTable.m_pieces.Remove(Prefab);
 			}
 			if (PieceManager.Instance.GetPiece(PrefabName) != null)

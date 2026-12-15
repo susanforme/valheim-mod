@@ -481,7 +481,7 @@ public class LongshipUpgrades
 			int num = pkg.ReadInt();
 			if (num != __instance.m_explored.Length)
 			{
-				ZLog.LogWarning("Map exploration array size missmatch:" + num + " VS " + __instance.m_explored.Length);
+				AllInOne.AllInOnePlugin.Log.LogWarning("Map exploration array size missmatch:" + num + " VS " + __instance.m_explored.Length);
 				__result = null;
 				return false;
 			}
@@ -603,8 +603,6 @@ public class LongshipUpgrades
 	private readonly Harmony harmony = new Harmony("shudnal.LongshipUpgrades");
 
 	internal static LongshipUpgrades instance;
-
-	internal static ConfigEntry<bool> loggingEnabled;
 
 	internal static ConfigEntry<bool> onlyCreatorUpgrades;
 
@@ -778,7 +776,6 @@ public class LongshipUpgrades
 
 	private static readonly HashSet<ZDOID> s_trackedShipZdos = new HashSet<ZDOID>();
 
-
 	private static float s_nextClientShipMapPruneTime = 0f;
 
 	private static readonly Stack<bool> s_mapTableDataCompressionFlags = new Stack<bool>();
@@ -814,7 +811,6 @@ public class LongshipUpgrades
 
 	public void ConfigInit()
 	{
-		loggingEnabled = config("General", "Logging enabled", defaultValue: false, string.Empty, synchronizedSetting: false);
 		onlyCreatorUpgrades = serverConfig("General", "Only creator can upgrade ship", defaultValue: true, string.Empty);
 		onlyCreatorStand = serverConfig("General", "Only creator can change trophy", defaultValue: true, string.Empty);
 		hintStationColor = config("Hint", "Station color", new Color(0.75f, 1f, 0.75f, 1f), string.Empty, synchronizedSetting: false);
@@ -903,10 +899,7 @@ public class LongshipUpgrades
 
 	public static void LogInfo(object data)
 	{
-		if (loggingEnabled.Value)
-		{
-			AllInOne.AllInOnePlugin.Log.LogInfo(data);
-		}
+		AllInOne.AllInOnePlugin.Log.LogInfo(data);
 	}
 
 	public static void LogWarning(object data)

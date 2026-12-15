@@ -181,7 +181,7 @@ public static class InventoryInteraction
 			if (!__instance.m_temoraryInventory && __instance == Slots.PlayerInventory)
 			{
 				__result = GetPlayerEmptySlots(__instance);
-				if (SlotSettings.loggingDebugEnabled.Value)
+				if (AllInOnePlugin.Log.DebugEnabled)
 				{
 					SlotSettings.LogDebug($"Inventory.GetEmptySlots: {__result}, PreventAutoPickupInQuickSlots: {Player_AutoPickup_PreventAutoPickupInExtraSlots.preventAddItem}");
 				}

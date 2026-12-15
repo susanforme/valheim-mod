@@ -298,7 +298,7 @@ internal static class AllyTransport
 			return;
 		}
 		long timestamp = Stopwatch.GetTimestamp();
-		CreatureTransportMetrics creatureTransportMetrics = (TransportModule.TransportProfilingEnabled ? new CreatureTransportMetrics() : null);
+		CreatureTransportMetrics creatureTransportMetrics = (TransportModule.DiagnosticsEnabled ? new CreatureTransportMetrics() : null);
 		_ = policy.ServerPolicy;
 		List<PendingCreature> list = new List<PendingCreature>();
 		int num = 0;
@@ -724,7 +724,7 @@ internal static class AllyTransport
 		int num3 = Mathf.Max(1, Mathf.FloorToInt((num - creaturePlacementConfig.DistanceFromPlayer + 0.001f) / num2) + 1);
 		int num4 = Mathf.Max(12, num3 * 7);
 		CreaturePlacementProbe creaturePlacementProbe = default(CreaturePlacementProbe);
-		bool flag = TransportModule.DiagnosticsEnabled && TransportModule.LogSkippedAnimals;
+		bool flag = TransportModule.DiagnosticsEnabled;
 		for (int i = 0; i < num4; i++)
 		{
 			metrics?.RecordCandidateEvaluated();

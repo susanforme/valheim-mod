@@ -30,12 +30,10 @@ public static class Swimming
 				return __instance.m_swimSpeed;
 			}
 			float skillFactor = __instance.GetSkillFactor(Skills.SkillType.Swim);
-			if ((float)PerkConfig.SwimSpeedRequiredLevel.Value > skillFactor * 100f)
-			{
-				return __instance.m_swimSpeed;
-			}
-			float num = 1f + PerkConfig.SwimmingSpeedFactor.Value * SkillCaps.BonusFactor(skillFactor, PerkConfig.SwimmingBonusesPastLevel100);
-			return __instance.m_swimSpeed + num;
+			// The old bonus combines a flat +1 with a level-dependent increase.
+			float flat = RewardCurve.Fixed(skillFactor * 100f, PerkConfig.SwimSpeedRequiredLevel.Value, PerkConfig.LinearRewards.Value);
+			if (flat <= 0f) return __instance.m_swimSpeed;
+			return __instance.m_swimSpeed + flat + PerkConfig.SwimmingSpeedFactor.Value * SkillCaps.BonusFactor(skillFactor, PerkConfig.SwimmingBonusesPastLevel100);
 		}
 	}
 
@@ -61,7 +59,7 @@ public static class Swimming
 				return swimCost;
 			}
 			float skillFactor = Player.m_localPlayer.GetSkillFactor(Skills.SkillType.Swim);
-			if ((float)PerkConfig.SwimStaminaReductionLevel.Value > skillFactor * 100f)
+			if (!PerkConfig.LinearRewards.Value && PerkConfig.SwimStaminaReductionLevel.Value > skillFactor * 100f)
 			{
 				return swimCost;
 			}

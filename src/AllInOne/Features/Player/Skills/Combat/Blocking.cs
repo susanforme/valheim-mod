@@ -16,7 +16,8 @@ public static class Blocking
 		[HarmonyPostfix]
 		private static void Postfix(float skillFactor, ref float __result)
 		{
-			if (PerkConfig.EnableBlocking.Value && !(Player.m_localPlayer == null) && Player.m_localPlayer.GetSkillLevel(Skills.SkillType.Blocking) >= (float)PerkConfig.BlockPowerRequiredLevel.Value)
+			if (Settings.Ready && PerkConfig.EnableBlocking.Value && Player.m_localPlayer != null &&
+				(PerkConfig.LinearRewards.Value || Player.m_localPlayer.GetSkillLevel(Skills.SkillType.Blocking) >= PerkConfig.BlockPowerRequiredLevel.Value))
 			{
 				float num = __result / (1f + skillFactor * 0.5f);
 				__result = Mathf.Max(__result, num + num * SkillCaps.BonusFactor(skillFactor, PerkConfig.BlockingBonusesPastLevel100) * PerkConfig.BlockPowerFactor.Value);
@@ -38,7 +39,7 @@ public static class Blocking
 			if (!(Player.m_localPlayer == null) && !(__instance != Player.m_localPlayer))
 			{
 				StaminaCharged = 0f;
-				CountingCharges = PerkConfig.EnableBlocking.Value;
+				CountingCharges = Settings.Ready && PerkConfig.EnableBlocking.Value;
 				ItemDrop.ItemData currentBlocker = __instance.GetCurrentBlocker();
 				__state = currentBlocker != null && currentBlocker.m_shared.m_timedBlockBonus > 1f && __instance.m_blockTimer != -1f && __instance.m_blockTimer < 0.25f;
 			}
@@ -52,13 +53,13 @@ public static class Blocking
 				return;
 			}
 			CountingCharges = false;
-			if (PerkConfig.EnableBlocking.Value && __result && (PerkConfig.EnableParryStaminaGain.Value || !__state))
+			if (Settings.Ready && PerkConfig.EnableBlocking.Value && __result && (PerkConfig.EnableParryStaminaGain.Value || !__state))
 			{
 				float skillLevel = Player.m_localPlayer.GetSkillLevel(Skills.SkillType.Blocking);
-				if (skillLevel >= (float)PerkConfig.BlockStaminaGainRequiredLevel.Value && StaminaCharged > 0f)
+				if (StaminaCharged > 0f && skillLevel > 0f && (PerkConfig.LinearRewards.Value || skillLevel >= PerkConfig.BlockStaminaGainRequiredLevel.Value))
 				{
 					float num = SkillCaps.BonusLevel(skillLevel, PerkConfig.BlockingBonusesPastLevel100) / 100f * PerkConfig.BlockStaminaGainFactor.Value * StaminaCharged;
-					Logger.LogDebug($"Blocking returning stamina {num}, block cost: {StaminaCharged}");
+					if (Logger.DebugEnabled) Logger.LogDebug($"Blocking returning stamina {num}, block cost: {StaminaCharged}");
 					__instance.AddStamina(num);
 				}
 			}

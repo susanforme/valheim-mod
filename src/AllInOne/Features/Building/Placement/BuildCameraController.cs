@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -43,8 +42,6 @@ namespace BuildingPlacement
 
 		internal static string ConnectionError;
 
-		public static readonly ManualLogSource BuildCameraCHELogger;
-
 		internal static bool BuildCameraActive;
 
 		internal static float CameraYaw;
@@ -70,8 +67,6 @@ namespace BuildingPlacement
 		internal static ConfigEntry<Toggle> moveWithRespectToWorld;
 
 		internal static ConfigEntry<KeyboardShortcut> toggleBuildMode;
-
-		internal static ConfigEntry<Toggle> verboseLogging;
 
 		internal static ConfigEntry<Toggle> demisterFollowCamera;
 
@@ -120,7 +115,6 @@ namespace BuildingPlacement
 			minimumComfortLevel = AllInOne.Settings.Bind("Camera - General", "Minimum Comfort Level", 1, Loc.T("CameraModule.Minimum_Comfort_Level"), Loc.T("config.CameraModule.Minimum_Comfort_Level.help"), new AcceptableValueRange<int>(1, 30));
 			moveWithRespectToWorld = AllInOne.Settings.Bind("Camera - General", "Move With Respect To World", Toggle.Off, Loc.T("CameraModule.Move_With_Respect_To_World"), Loc.T("config.CameraModule.Move_With_Respect_To_World.help"));
 			toggleBuildMode = AllInOne.Settings.Bind("Camera - Hotkeys", "Toggle build mode", new KeyboardShortcut(KeyCode.B), Loc.T("CameraModule.Toggle_build_mode"), Loc.T("config.CameraModule.Toggle_build_mode.help"));
-			verboseLogging = AllInOne.Settings.Bind("Camera - General", "Verbose Logging", Toggle.Off, Loc.T("CameraModule.Verbose_Logging"), Loc.T("config.CameraModule.Verbose_Logging.help"));
 			demisterFollowCamera = AllInOne.Settings.Bind("Camera - Mist", "Demister Follow Camera", Toggle.On, Loc.T("CameraModule.Demister_Follow_Camera"), Loc.T("config.CameraModule.Demister_Follow_Camera.help"));
 			demisterRangeMultiplier = AllInOne.Settings.Bind("Camera - Mist", "Demister Range Multiplier", 2.5f, Loc.T("CameraModule.Demister_Range_Multiplier"), Loc.T("config.CameraModule.Demister_Range_Multiplier.help"));
 			followDvergrCircletLight = AllInOne.Settings.Bind("Camera - Helmet Light", "Follow Dvergr Circlet Light", Toggle.On, Loc.T("CameraModule.Follow_Dvergr_Circlet_Light"), Loc.T("config.CameraModule.Follow_Dvergr_Circlet_Light.help"));
@@ -139,7 +133,6 @@ namespace BuildingPlacement
 			invertMouseLookHorizontal = AllInOne.Settings.Bind("Camera - Controls", "Invert Mouse Look Horizontal", Toggle.Off, Loc.T("CameraModule.Invert_Mouse_Look_Horizontal"), Loc.T("config.CameraModule.Invert_Mouse_Look_Horizontal.help"));
 			invertMouseLookVertical = AllInOne.Settings.Bind("Camera - Controls", "Invert Mouse Look Vertical", Toggle.Off, Loc.T("CameraModule.Invert_Mouse_Look_Vertical"), Loc.T("config.CameraModule.Invert_Mouse_Look_Vertical.help"));
 
-
 		}
 
 		internal void Tick()
@@ -157,7 +150,6 @@ namespace BuildingPlacement
 		static BuildCameraController()
 		{
 			ConnectionError = "";
-			BuildCameraCHELogger = BepInEx.Logging.Logger.CreateLogSource("BuildCameraCHE");
 			distanceCanBuildFromAvatar = null;
 			distanceCanBuildFromWorkbench = null;
 			resourcePickupRange = null;
@@ -168,7 +160,6 @@ namespace BuildingPlacement
 			minimumComfortLevel = null;
 			moveWithRespectToWorld = null;
 			toggleBuildMode = null;
-			verboseLogging = null;
 			demisterFollowCamera = null;
 			demisterRangeMultiplier = null;
 			followDvergrCircletLight = null;
@@ -314,7 +305,7 @@ namespace BuildingPlacement
 				if (Time.time >= _nextWarningTime)
 				{
 					_nextWarningTime = Time.time + 2f;
-					BuildCameraController.BuildCameraCHELogger.LogWarning("Dvergr camera light failed: " + ex.Message);
+					AllInOne.AllInOnePlugin.Log.LogWarning("Dvergr camera light failed: " + ex.Message);
 				}
 				Cleanup();
 			}
@@ -676,20 +667,20 @@ namespace BuildingPlacement
 			}
 			else if (!__instance.TakeInput())
 			{
-				Utils.LogWhenVerbose("Build Mode not enabled because chat, console, menu, inventory, map, or similar is open.");
+				AllInOne.AllInOnePlugin.Log.LogDebug("Build Mode not enabled because chat, console, menu, inventory, map, or similar is open.");
 			}
 			else if (!Utils.ToolIsEquipped(in __instance))
 			{
-				Utils.LogWhenVerbose("Build Mode not enabled because hammer is not equipped.");
+				AllInOne.AllInOnePlugin.Log.LogDebug("Build Mode not enabled because hammer is not equipped.");
 			}
 			else if (!Utils.BuildStationInRange(in __instance))
 			{
-				Utils.LogWhenVerbose("Build Mode not enabled because no build station (e.g. workbench) is in range.");
+				AllInOne.AllInOnePlugin.Log.LogDebug("Build Mode not enabled because no build station (e.g. workbench) is in range.");
 			}
 			else if (!Utils.CanUseCamera())
 			{
 				Utils.ShowComfortMessage();
-				Utils.LogWhenVerbose("Build Mode not enabled because the cozy and comfort requirement is not met.");
+				AllInOne.AllInOnePlugin.Log.LogDebug("Build Mode not enabled because the cozy and comfort requirement is not met.");
 			}
 			else
 			{
@@ -1122,15 +1113,6 @@ namespace BuildingPlacement
 
 		private static float _nextComfortMessageTime;
 
-		internal static void LogWhenVerbose(string message)
-		{
-			if (BuildCameraController.verboseLogging.Value == BuildCameraController.Toggle.On)
-			{
-				Player.m_localPlayer.Message(MessageHud.MessageType.TopLeft, message);
-				BuildCameraController.BuildCameraCHELogger.LogInfo(message);
-			}
-		}
-
 		public static bool InBuildMode()
 		{
 			if ((bool)Player.m_localPlayer)
@@ -1523,7 +1505,7 @@ namespace BuildingPlacement
 					else if (!item.InTar())
 					{
 						item.Load();
-						if (player.m_inventory.CanAddItem(item.m_itemData) && !(item.m_itemData.GetWeight() + player.m_inventory.GetTotalWeight() > player.GetMaxCarryWeight()))
+						if (player.m_inventory.CanAddItem(item.m_itemData) && !(item.m_itemData.GetWeight() + player.m_inventory.GetTotalWeight() > AllInOne.CarryWeight.PickupLimit(player)))
 						{
 							player.Pickup(item.gameObject);
 						}

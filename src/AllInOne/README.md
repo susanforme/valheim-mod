@@ -4,6 +4,10 @@
 
 [中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
+**48.0.28** [技能奖励默认逐级增长](Modules.md#48028-技能奖励)。跳跃高度、摔落减伤与安全落差在 25 级一起达到上限。新增两项服务器配置，房主、专服和所有客户端请更新主插件与预加载器并重启。
+
+**48.0.27** 自定义基础负重默认开启，上限 600，保留装备、世界倍率与负重技能加成。无限负重独立控制，默认关闭。[旧配置自动迁移](Modules.md#48027-负重设置)。同步项有变更，房主、专服和所有客户端请一同更新主插件与预加载器并重启。
+
 **48.0.26** 建筑合批先筛选可合并的组，地形接缝只上传变化的通道。移动地点占比高时回到原版查询，小任务减少并行调度，重复采样复用高度缓冲。沿用现有开关。各端一同更新主插件和预加载器并重启。详见[第七轮复查与离线测试](Performance.md)。
 
 **48.0.25** 新增异步地形碰撞烘焙、近远景顶点颜色并行计算和分块世界读档优化。三个开关默认开启，联机由房主或专服同步。各端一同更新主插件和预加载器并重启。详见[第六轮适用条件与离线结果](Performance.md)。
@@ -48,7 +52,7 @@
 
 本版同时修复自动喂食和增强建造菜单的补丁加载失败，兼容独立安装的 Server Devcommands 1.120.0。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，更新并重启后确认日志出现“已加载 AllInOne v48.0.26”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
+如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.0.28”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
 
 本版改用游戏材质显示船桨，并在木筏生成时添加座位。整合包还将 [More World Locations](https://thunderstore.io/c/valheim/p/warpalicious/More_World_Locations_AIO/changelog/) 更新到 5.2.7，修复港口资源和地下遗迹谜题。各端请一并更新该插件的 DLL、资源清单和 Bundles 目录。
 
@@ -57,6 +61,12 @@
 [整合设计、测试范围和实机验收](IntegrationReview.md)记录了各功能如何共享规则、资源与会话。离线检查使用 `python3 scripts/test-allinone.py`，有完整 Git 历史时加 `--historical-yaml` 复核旧整合包驯养清单。
 
 所有配置统一在 **F1 → ConfigurationManager → AllInOne** 中调整。展开 **00 分类导航**，可按一级分类筛选功能组，默认显示全部。名称与说明随游戏语言显示，分类映射见 [ConfigLabels.cs](Localization/ConfigLabels.cs)，排列顺序由[配置注册](Core/Bindings.cs)与各功能模块决定。
+
+**日志**　在「00 分类导航 → 日志级别」设置本机 AllInOne 的输出。客户端、房主和专服分别读取自己的 `BepInEx/config/Anonymous.AllInOne.cfg`，使用 `[Display.Menu]` 下的 `LogLevel`。升级后自动移除旧模块的日志选项，默认值为 `Warning`。
+
+- `Off` 关闭全部 AllInOne 日志。`Fatal`、`Error`、`Warning`、`Info` 记录所选级别及更严重的消息。
+- `Debug` 还会开启详细诊断和性能统计，建议排查问题后调回 `Warning`。控制台和文件仍遵循 BepInEx 自身的级别过滤。
+- F1 修改即时生效。专服保存配置文件后自动重载。要检查启动阶段的日志，请在启动前设置。游戏内提示和命令结果不受此设置影响。
 
 ## 从哪里开始
 

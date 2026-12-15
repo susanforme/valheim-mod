@@ -118,8 +118,6 @@ internal class StorageSettings
 
 	internal class DebugConfig
 	{
-		public static ConfigEntry<DebugLevel> ShowDebugLogs;
-		public static ConfigEntry<DebugSeverity> DebugSeverity;
 		public static ConfigEntry<ResetFavoritingData> ResetAllFavoritingData;
 	}
 
@@ -190,20 +188,6 @@ internal class StorageSettings
 		SortContainerOnOpen,
 		SortPlayerInventoryOnOpen,
 		Both
-	}
-
-	internal enum DebugLevel
-	{
-		Disabled,
-		Log,
-		Warning
-	}
-
-	internal enum DebugSeverity
-	{
-		Normal,
-		AlsoSpeedTests,
-		Everything
 	}
 
 	internal enum ResetFavoritingData
@@ -410,11 +394,9 @@ internal class StorageSettings
 		TrashConfig.TrashLabelColor = Bind(section, "TrashLabelColor", new Color(1f, 0.8482759f, 0f), Loc.T("StackConfig.Storage_Trash"), Loc.T("StackConfig.Trash_Label_Color"), Loc.T("config.StackConfig.TrashLabelColor.help"), local: true);
 
 		section = "Stack - 8 - Debugging";
-		DebugConfig.ShowDebugLogs = Bind(section, "ShowDebugLogs", DebugLevel.Disabled, Loc.T("StackConfig.Storage_Debug"), Loc.T("StackConfig.Show_Debug_Logs"), Loc.T("config.StackConfig.ShowDebugLogs.help"), local: true);
 		DebugConfig.ResetAllFavoritingData = Bind(section, "ResetAllFavoritingData", ResetFavoritingData.No, Loc.T("StackConfig.Storage_Debug"), Loc.T("StackConfig.Reset_All_Favoriting_Data"), Loc.T("config.StackConfig.ResetAllFavoritingData.help"), local: true);
 		DebugConfig.ResetAllFavoritingData.SettingChanged -= ResetAllFavoritingData_SettingChanged;
 		DebugConfig.ResetAllFavoritingData.SettingChanged += ResetAllFavoritingData_SettingChanged;
-		DebugConfig.DebugSeverity = Bind(section, "DebugSeverity", DebugSeverity.Normal, Loc.T("StackConfig.Storage_Debug"), Loc.T("StackConfig.Debug_Severity"), Loc.T("config.StackConfig.DebugSeverity.help"), local: true);
 
 		section = "Stack - 9 - Localization";
 		LocalizationConfig.TrashLabel = Bind(section, "TrashLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Trash_Label"), Loc.T("config.StackConfig.TrashLabel.help"), local: true);

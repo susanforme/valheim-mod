@@ -171,11 +171,11 @@ internal static class ForgingRefinement
 
 	internal static float RefineSkillFactor(Player player)
 	{
-		if (!RefinementEnabled || player == null)
+		if (!Settings.Ready || !RefinementEnabled || player == null)
 		{
 			return 0f;
 		}
-		if (Forging.ForgingLevel(player) < (float)PerkConfig.RefinementBonusLevel.Value)
+		if (!PerkConfig.LinearRewards.Value && Forging.ForgingLevel(player) < PerkConfig.RefinementBonusLevel.Value)
 		{
 			return 0f;
 		}

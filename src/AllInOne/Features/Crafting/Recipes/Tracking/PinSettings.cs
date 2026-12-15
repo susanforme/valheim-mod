@@ -194,8 +194,6 @@ internal sealed partial class PinModule
 
 	internal static ConfigEntry<float> KeyHintBarOffset;
 
-	internal static ConfigEntry<bool> EnableDebugLogging;
-
 	internal bool _mluiMapListEnabled => global::AllInOne.Display.DisplayModule.statusEffectsPositionEnabled?.Value ?? true;
 	internal bool _mluiNoMapListEnabled => global::AllInOne.Display.DisplayModule.statusEffectsPositionEnabledNomap?.Value ?? true;
 
@@ -456,6 +454,5 @@ internal sealed partial class PinModule
 		BottomRightPosition = Settings.Module("BatchCraft - Pins - 12 - Layout (Horizontal - Bottom Right)", "Position", new Vector2(-30f, 30f), Loc.T("PinSettings.Recipe_pins_Horizontal_bottom_right"), Loc.T("PinSettings.Position"), Loc.T("config.PinSettings.Position.help"), local: true);
 		AvoidKeyHintBar = Settings.Module("BatchCraft - Pins - 12 - Layout (Horizontal - Bottom Right)", "AvoidKeyHintBar", true, Loc.T("PinSettings.Recipe_pins_Horizontal_bottom_right"), Loc.T("PinSettings.Avoid_Key_Hint_Bar"), Loc.T("config.PinSettings.AvoidKeyHintBar.help"), local: true);
 		KeyHintBarOffset = Settings.Module("BatchCraft - Pins - 12 - Layout (Horizontal - Bottom Right)", "KeyHintBarOffset", 40f, Loc.T("PinSettings.Recipe_pins_Horizontal_bottom_right"), Loc.T("PinSettings.Key_Hint_Bar_Offset"), Loc.T("config.PinSettings.KeyHintBarOffset.help"), local: true, range: new AcceptableValueRange<float>(0f, 300f));
-		EnableDebugLogging = Settings.Module("BatchCraft - Pins - 13 - Debug", "EnableDebugLogging", false, Loc.T("PinSettings.Recipe_pins_Debug"), Loc.T("PinSettings.Enable_Logging"), Loc.T("config.PinSettings.EnableDebugLogging.help"), local: true);
 	}
 }

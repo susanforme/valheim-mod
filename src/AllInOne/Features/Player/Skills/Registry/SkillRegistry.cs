@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
-using BepInEx.Logging;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -67,7 +66,7 @@ public static class SkillRegistry
 			}
 			catch (Exception ex)
 			{
-				if (SkillServices.Settings != null && SkillServices.Settings.LogCompatibility.Value && SkillServices.Log != null)
+				if (SkillServices.Log != null)
 				{
 					SkillServices.Log.LogWarning("[BES localization] Failed to refresh custom skill labels: " + ex.Message);
 				}
@@ -530,7 +529,7 @@ public static class SkillRegistry
 		AddAlias(skill.NameToken, skill.SkillType);
 		AddAlias("skill_" + (int)skill.SkillType, skill.SkillType);
 		AddAlias(((int)skill.SkillType).ToString(), skill.SkillType);
-		Debug.Log($"[BalrondExtraSkills] Registered skill: {skill.SkillNameEnglish} (internal: {text}, type {(int)skill.SkillType})");
+		AllInOnePlugin.Log.LogInfo($"[BalrondExtraSkills] Registered skill: {skill.SkillNameEnglish} (internal: {text}, type {(int)skill.SkillType})");
 		Player localPlayer = Player.m_localPlayer;
 		if (localPlayer != null)
 		{
@@ -668,14 +667,14 @@ public static class SkillRegistry
 		{
 			if (SkillServices.Log != null)
 			{
-				ManualLogSource log = SkillServices.Log;
+				ModLog log = SkillServices.Log;
 				int num = (int)type;
 				log.LogWarning("[BES skills] Failed to reconcile Enabled state for skill " + num + ": " + ex.Message);
 			}
 		}
 		if (SkillServices.Log != null)
 		{
-			ManualLogSource log2 = SkillServices.Log;
+			ModLog log2 = SkillServices.Log;
 			string text;
 			if (Registered[type] == null)
 			{
@@ -723,7 +722,7 @@ public static class SkillRegistry
 		}
 		catch (Exception ex)
 		{
-			if (SkillServices.Settings != null && SkillServices.Settings.LogCompatibility.Value && SkillServices.Log != null)
+			if (SkillServices.Log != null)
 			{
 				SkillServices.Log.LogWarning("[BES skills] Could not refresh an open Skills dialog after config change: " + ex.Message);
 			}
@@ -763,7 +762,7 @@ public static class SkillRegistry
 		int fixedSkillId = skill.FixedSkillId;
 		if (fixedSkillId < 10000 || fixedSkillId > 39999)
 		{
-			Debug.LogWarning($"[BalrondExtraSkills] Skill '{skill.InternalKey}' uses ID outside recommended range 10000-39999: {fixedSkillId}");
+			AllInOnePlugin.Log.LogWarning($"[BalrondExtraSkills] Skill '{skill.InternalKey}' uses ID outside recommended range 10000-39999: {fixedSkillId}");
 		}
 		return (Skills.SkillType)fixedSkillId;
 	}
@@ -779,7 +778,7 @@ public static class SkillRegistry
 		{
 			if (value != type)
 			{
-				Debug.LogWarning("[BalrondExtraSkills] Alias collision for '" + raw + "' -> '" + text + "'");
+				AllInOnePlugin.Log.LogWarning("[BalrondExtraSkills] Alias collision for '" + raw + "' -> '" + text + "'");
 			}
 		}
 		else
@@ -923,7 +922,7 @@ public static class SkillRegistry
 					obj[2] = " is already represented by another SkillDef. BES module '";
 					obj[3] = value.InternalKey;
 					obj[4] = "' is disabled; the numeric ID will not be remapped.";
-					Debug.LogError(string.Concat(obj));
+					AllInOnePlugin.Log.LogError(string.Concat(obj));
 				}
 			}
 			else if (!CollisionDisabled.Contains(key) && flag)

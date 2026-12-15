@@ -32,7 +32,7 @@ internal class PlanDB
 
 	public void ScanPieceTables()
 	{
-		Jotunn.Logger.LogDebug("Scanning PieceTables for Pieces");
+		AllInOne.AllInOnePlugin.Log.LogDebug("Scanning PieceTables for Pieces");
 		PieceTable pieceTable = PieceManager.Instance.GetPieceTable("_PlanHammerPieceTable");
 		if (!pieceTable || !ZNetScene.instance) return;
 		IEnumerable<PieceTable> enumerable = AllInOne.BuildingCatalog.Tables().Where(IsValidPieceTable);
@@ -43,13 +43,13 @@ internal class PlanDB
 			{
 				if (!piece)
 				{
-					Jotunn.Logger.LogWarning("Invalid prefab in " + item.name + " PieceTable");
+					AllInOne.AllInOnePlugin.Log.LogWarning("Invalid prefab in " + item.name + " PieceTable");
 					continue;
 				}
 				Piece component = piece.GetComponent<Piece>();
 				if (!component)
 				{
-					Jotunn.Logger.LogWarning("Prefab " + piece.name + " has no Piece?!");
+					AllInOne.AllInOnePlugin.Log.LogWarning("Prefab " + piece.name + " has no Piece?!");
 				}
 				else
 				{
@@ -76,7 +76,7 @@ internal class PlanDB
 					}
 					catch (Exception arg)
 					{
-						Jotunn.Logger.LogWarning($"Error while creating plan of {component.name}: {arg}");
+						AllInOne.AllInOnePlugin.Log.LogWarning($"Error while creating plan of {component.name}: {arg}");
 					}
 				}
 			}
@@ -96,7 +96,7 @@ internal class PlanDB
 			}
 			catch (Exception arg2)
 			{
-				Jotunn.Logger.LogWarning($"Error while adding plan {key} to table: {arg2}");
+				AllInOne.AllInOnePlugin.Log.LogWarning($"Error while adding plan {key} to table: {arg2}");
 			}
 		}
 		PlanManager.UpdateKnownRecipes();
@@ -114,26 +114,26 @@ internal class PlanDB
 		{
 			return true;
 		}
-		Jotunn.Logger.LogWarning("Piece " + piece.name + " in Hammer not fully registered? Could not find prefab " + piece.gameObject.name);
+		AllInOne.AllInOnePlugin.Log.LogWarning("Piece " + piece.name + " in Hammer not fully registered? Could not find prefab " + piece.gameObject.name);
 		if (!ZNetScene.instance.m_prefabs.Contains(piece.gameObject))
 		{
-			Jotunn.Logger.LogWarning(" Not registered in ZNetScene.m_prefabs! Adding now");
+			AllInOne.AllInOnePlugin.Log.LogWarning(" Not registered in ZNetScene.m_prefabs! Adding now");
 			ZNetScene.instance.m_prefabs.Add(piece.gameObject);
 		}
 		if (!ZNetScene.instance.m_namedPrefabs.ContainsKey(piece.gameObject.name.GetStableHashCode()))
 		{
-			Jotunn.Logger.LogWarning(" Not registered in ZNetScene.m_namedPrefabs! Adding now");
+			AllInOne.AllInOnePlugin.Log.LogWarning(" Not registered in ZNetScene.m_namedPrefabs! Adding now");
 			ZNetScene.instance.m_namedPrefabs[piece.gameObject.name.GetStableHashCode()] = piece.gameObject;
 		}
 		GameObject gameObject = piece.gameObject.transform.parent?.gameObject;
 		if (!gameObject)
 		{
-			Jotunn.Logger.LogWarning(" Prefab has no parent?! Adding to Jotunn");
+			AllInOne.AllInOnePlugin.Log.LogWarning(" Prefab has no parent?! Adding to Jotunn");
 			PrefabManager.Instance.AddPrefab(piece.gameObject);
 		}
 		else if (gameObject.scene.buildIndex != -1)
 		{
-			Jotunn.Logger.LogWarning(" Prefab container not marked as DontDestroyOnLoad! Marking now");
+			AllInOne.AllInOnePlugin.Log.LogWarning(" Prefab container not marked as DontDestroyOnLoad! Marking now");
 			UnityEngine.Object.DontDestroyOnLoad(gameObject);
 		}
 		return PrefabManager.Instance.GetPrefab(piece.gameObject.name) != null;

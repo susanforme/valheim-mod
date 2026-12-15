@@ -201,10 +201,7 @@ public partial class DisplayModule : MonoBehaviour
 
 	public static void LogInfo(object data)
 	{
-		if (loggingEnabled.Value)
-		{
-			AllInOne.AllInOnePlugin.Log.LogInfo(data);
-		}
+		AllInOne.AllInOnePlugin.Log.LogInfo(data);
 	}
 
 	internal static void LogWarning(object data)

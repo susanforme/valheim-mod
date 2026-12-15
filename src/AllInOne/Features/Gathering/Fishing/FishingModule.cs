@@ -52,7 +52,7 @@ public static class FishingModule
 		Brutal
 	}
 
-	public static readonly ManualLogSource Log;
+	internal static ModLog Log => AllInOnePlugin.Log;
 
 	private static readonly Harmony harmony = new Harmony(AllInOnePlugin.PluginGuid + ".AnglingUI");
 
@@ -345,7 +345,7 @@ public static class FishingModule
 		uiAnchor = config("7 - Interface", "Anchor", BarAnchor.Right, string.Empty, synchronizedSetting: false);
 		uiOffsetX = config("7 - Interface", "Offset X", 0f, new ConfigDescription(string.Empty, new AcceptableValueRange<float>(-800f, 800f)), synchronizedSetting: false);
 		uiOffsetY = config("7 - Interface", "Offset Y", 0f, new ConfigDescription(string.Empty, new AcceptableValueRange<float>(-500f, 500f)), synchronizedSetting: false);
-		if (!AllInOne.Settings.Dedicated) UIRoot.Init(Log, harmony);
+		if (!AllInOne.Settings.Dedicated) UIRoot.Init(harmony);
 	}
 
 	internal static ConfigEntry<T> config<T>(string group, string name, T value, ConfigDescription description, bool synchronizedSetting = true)
@@ -360,7 +360,6 @@ public static class FishingModule
 
 	static FishingModule()
 	{
-		Log = BepInEx.Logging.Logger.CreateLogSource("Hooked");
 		DefaultBiomeLoot = new Dictionary<Heightmap.Biome, string>
 		{
 			[Heightmap.Biome.Meadows] = "Feathers:2:8:20, Dandelion:1:3:15, Resin:5:15:20, Mushroom:1:3:15, Raspberry:5:10:10",

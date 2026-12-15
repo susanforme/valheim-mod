@@ -1,6 +1,5 @@
 using System;
 using System.Diagnostics;
-using AllInOne.CommunityPatch;
 using UnityEngine;
 
 namespace AllInOne;
@@ -74,7 +73,7 @@ internal static class PerformanceMetrics
 
 	internal static void Poll()
 	{
-		if (!Rules.Diagnostics.Value || !Settings.Ready)
+		if (!AllInOnePlugin.Log.DebugEnabled || !Settings.Ready)
 		{
 			if (enabled) Reset();
 			return;
@@ -88,7 +87,7 @@ internal static class PerformanceMetrics
 		{
 			var s = Samples[i];
 			Samples[i] = default;
-			if (s.Calls > 0) AllInOnePlugin.Log.LogInfo(Loc.T("CommunityPatch.perf.sample",
+			if (s.Calls > 0) AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sample",
 				Loc.T("CommunityPatch.perf." + (WorkKind)i), s.Calls, s.Total * ms, s.Peak * ms, s.Checked, s.Hits, s.Pending));
 		}
 	}

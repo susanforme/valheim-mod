@@ -124,7 +124,7 @@ internal static class PlantGridState
 
 	private static void DebugTrace()
 	{
-		if (PerkConfig.EnableDebugMode.Value)
+		if (Logger.DebugEnabled)
 		{
 			string arg = ((SavedRowDirection == Vector3.zero) ? "none" : $"{HeadingOf(SavedRowDirection):F0}");
 			string text = $"snap={_snapEngaged} alt={AltPlacement} ghostYaw={BaseRotation.eulerAngles.y:F0} " + $"row={HeadingOf(RowDirection):F0} saved={arg} rotAway={OrientationRotatedAway()}";

@@ -1,5 +1,6 @@
 using AllInOne;
 using BepInEx.Configuration;
+using BepInEx.Logging;
 
 // Run the production importer against real BepInEx files. Use production
 // storage names and tame rules, capturing diagnostics without a Unity player.
@@ -71,6 +72,9 @@ Source("leka2.unbound", """
 KeepInventory = true
 KeepGearOnDeath = true
 保留技能 = true
+[3. Weight]
+NoWeightLimit = false
+MaxCarryWeight = 825
 [4. Craft from Containers]
 CraftRange = 47
 [9. Inventory]
@@ -92,6 +96,18 @@ TamedFedMultiplier = 15
 """);
 Source("Anonymous.AllInOne", "[1. Death]\nKeepFood = false");
 Source("fresh", """
+[Display.Menu]
+LogLevel = Off
+[Inventory.Backpacks.LogOutputConfiguration]
+LogLevel = Debug
+LoggingEnabled = true
+[Teleport.Transport.Carts]
+Diagnostics = true
+[World.Patches.Fixes.Performance]
+PerformanceDiagnostics = true
+[Storage.Stack.Debugging]
+ShowDebugLogs = Warning
+ResetAllFavoritingData = No
 [Death]
 KeepFood = false
 [Skills.Notifications]
@@ -104,6 +120,35 @@ OpenKey = F9 + LeftShift
 UnloadKey = F9 + LeftAlt
 """);
 var file = dir.Open();
+var logKey = Settings.Definition("0. Menu", "LogLevel");
+var level = file.Bind(logKey, LogOutput.Warning);
+Equal(LogOutput.Off, level.Value, "local log setting loaded before migration");
+using var source = new ManualLogSource("AllInOne.Tests");
+var log = new ModLog(source) { Level = level };
+var received = new List<LogLevel>();
+source.LogEvent += (_, entry) => received.Add(entry.Level);
+foreach (var (selection, expected) in new (LogOutput, string)[] {
+    (LogOutput.Off, ""),
+    (LogOutput.Fatal, "Fatal"),
+    (LogOutput.Error, "Fatal,Error"),
+    (LogOutput.Warning, "Fatal,Error,Warning"),
+    (LogOutput.Info, "Fatal,Error,Warning,Message,Info"),
+    (LogOutput.Debug, "Fatal,Error,Warning,Message,Info,Debug"),
+    (LogOutput.Off, "")
+})
+{
+    received.Clear();
+    level.Value = selection;
+    log.LogFatal("fatal");
+    log.LogError("error");
+    log.LogWarning("warning");
+    log.LogMessage("message");
+    log.LogInfo("info");
+    log.LogDebug("debug");
+    Equal(expected, string.Join(",", received), "live logging threshold " + selection);
+    Equal(selection == LogOutput.Debug, log.DebugEnabled, "diagnostic work " + selection);
+    Equal(selection >= LogOutput.Info, log.InfoEnabled, "information work " + selection);
+}
 var radius = new AcceptableValueRange<float>(1, 50);
 T Import<T>(string section, string key, T preset, AcceptableValueBase range = null)
 {
@@ -112,6 +157,10 @@ T Import<T>(string section, string key, T preset, AcceptableValueBase range = nu
     return file.Bind(dest, preset, new ConfigDescription("", range)).Value;
 }
 LegacyModuleConfig.Begin(file);
+const string weight = "3. Weight";
+Equal(false, Import(weight, "CustomCarryWeightEnabled", true), "Unbound weight opt-out");
+Equal(825f, Import(weight, "MaxCarryWeight", 600f), "Unbound custom limit");
+Equal(false, Import(weight, "UnlimitedCarryWeight", false), "no implicit unlimited carry");
 const string warehouse = "Logistics - Nearby Storage";
 Equal(true, Import(warehouse, "Auto show", true), "upgrade old warehouse default");
 file[Settings.Definition(warehouse, "Auto show")].BoxedValue = false;
@@ -193,6 +242,11 @@ var newFile = dir.PathOf("fresh");
 var saved = File.ReadAllLines(newFile);
 Equal(false, saved.Any(x => x.Contains("private-test-value")), "no orphans");
 Equal(false, saved.Any(x => x.Contains("EnableUnlockMessages")), "retired notification toggle removed");
+Equal(1, saved.Count(x => x.StartsWith("LogLevel =")), "one local log level");
+Equal(true, saved.Contains("LogLevel = Off"), "local logging opt-out preserved");
+Equal(false, saved.Any(x => x.StartsWith("LoggingEnabled =") || x.StartsWith("Diagnostics =") ||
+    x.StartsWith("PerformanceDiagnostics =") || x.StartsWith("ShowDebugLogs =")), "old log keys removed");
+Equal(true, saved.Contains("ResetAllFavoritingData = No"), "unrelated option in old debugging section preserved");
 string group = "";
 File.WriteAllLines(newFile, saved.Where(line =>
 {
@@ -206,9 +260,18 @@ Equal(true, Import("ImpactfulSkills - Client config", "ShowUnlockMessages", fals
 Equal(25f, Import("4. Craft from Containers", "CraftRange", 25f), "deleted key not resurrected");
 Equal(4f, Import("Automation - 10- Kiln", "Radius", 2f, radius), "save and reread");
 LegacyModuleConfig.End();
-Source("fresh", "[Storage.Logistics.NearbyStorage]\nAutoShow = false\n[Storage.Logistics]\nWarehouseRange = 27");
+Source("fresh", "[Weight]\nNoWeightLimit = true\nMaxCarryWeight = 720");
 file = dir.Open();
 LegacyModuleConfig.Begin(file);
+Equal(true, Import(weight, "CustomCarryWeightEnabled", false), "old pack switch takes priority over Unbound");
+Equal(720f, Import(weight, "MaxCarryWeight", 600f), "preserve local custom limit");
+Equal(false, Import(weight, "UnlimitedCarryWeight", false), "old true must never mean unlimited");
+LegacyModuleConfig.End();
+Source("fresh", "[Weight]\nNoWeightLimit = true\nCustomCarryWeightEnabled = false\nUnlimitedCarryWeight = true\n[Storage.Logistics.NearbyStorage]\nAutoShow = false\n[Storage.Logistics]\nWarehouseRange = 27");
+file = dir.Open();
+LegacyModuleConfig.Begin(file);
+Equal(false, Import(weight, "CustomCarryWeightEnabled", true), "new weight key wins");
+Equal(true, Import(weight, "UnlimitedCarryWeight", false), "preserve explicit unlimited choice");
 Equal(false, Import(warehouse, "Auto show", true), "partial local opt-out");
 Equal(27f, Import("Logistics", "Pause range", 15f), "migrate previous AllInOne ground pause distance");
 LegacyModuleConfig.End();
@@ -254,6 +317,7 @@ sealed class Fixture : IDisposable
 
 namespace AllInOne
 {
+    sealed class LocalizedDescriptionAttribute(string key) : System.ComponentModel.DescriptionAttribute(key);
     static class Settings
     {
         public static ConfigDefinition Definition(string section, string key)

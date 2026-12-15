@@ -139,8 +139,6 @@ public static class ArcheryModule
 
 	public const string NockedArrowFlipped = "ArrowCarapace,BoltCarapace";
 
-	public static ConfigEntry<int> DebugLevel;
-
 	public static RecipesConfig Recipes;
 
 	public static ConfigEntry<bool> WoodenArrowEverywhereEnabled;
@@ -150,7 +148,6 @@ public static class ArcheryModule
 	public static GameObject QuiverGO;
 
 	public static AudioSource PlayerAudioSource;
-
 
 	public const string EquipmentAndQuickSlotsGuid = "randyknapp.mods.equipmentandquickslots";
 
@@ -263,7 +260,6 @@ public static class ArcheryModule
 			RebuildArrowRetrieves();
 		};
 		UnlistedAmmoRetrieveChance = AllInOne.ExtensionSettings.Archery("Retrievable Arrows", "Unlisted Ammo Retrieve Chance", 0f, string.Empty);
-		DebugLevel = AllInOne.ExtensionSettings.Archery("Other", "Set Debug Log Level", 1, string.Empty);
 		RebuildArrowRetrieves();
 		Recipes = AllInOne.ArcheryRecipes.Read();
 		// Existing characters must be able to resolve the item even if crafting is disabled.
@@ -349,25 +345,13 @@ public static class ArcheryModule
 
 	public static void Log(string str = "", int warningType = 2)
 	{
-		int num = ((DebugLevel == null) ? 1 : DebugLevel.Value);
-		if (num == 0)
+		string message = "[" + typeof(ArcheryModule).Namespace + "]: " + str;
+		switch (warningType)
 		{
-			return;
-		}
-		if (warningType == 0)
-		{
-			Debug.LogError("[" + typeof(ArcheryModule).Namespace + "]: " + str);
-		}
-		if (num > 1)
-		{
-			if (warningType == 1)
-			{
-				Debug.LogWarning("[" + typeof(ArcheryModule).Namespace + "]: " + str);
-			}
-			if (num > 2 && warningType == 2)
-			{
-				Debug.Log("[" + typeof(ArcheryModule).Namespace + "]: " + str);
-			}
+			case 0: AllInOnePlugin.Log.LogError(message); break;
+			case 1: AllInOnePlugin.Log.LogWarning(message); break;
+			case 2: AllInOnePlugin.Log.LogInfo(message); break;
+			default: AllInOnePlugin.Log.LogDebug(message); break;
 		}
 	}
 

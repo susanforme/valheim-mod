@@ -145,7 +145,7 @@ public static class BlueprintMirror
 			}
 			else
 			{
-				Jotunn.Logger.LogWarning("Invalid mirror rotation override '" + text.Trim() + "', expected prefab:degrees with 0, 90, 180 or 270");
+				AllInOne.AllInOnePlugin.Log.LogWarning("Invalid mirror rotation override '" + text.Trim() + "', expected prefab:degrees with 0, 90, 180 or 270");
 			}
 		}
 		return dictionary;

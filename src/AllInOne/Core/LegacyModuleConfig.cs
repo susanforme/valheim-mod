@@ -36,6 +36,42 @@ internal static class LegacyModuleConfig
 				Path.GetFileName(file.ConfigFilePath), "ConfigFile.OrphanedEntries"));
 			return;
 		}
+		// BepInEx writes unbound keys back to disk. Only retire the old module
+		// logging entries, leaving other preferences and the new local level intact.
+		saved.Remove(new ConfigDefinition("Crafting.Containers.General", "IsDebug"));
+		saved.Remove(new ConfigDefinition("Storage.Stack.Debugging", "ShowDebugLogs"));
+		saved.Remove(new ConfigDefinition("Storage.Stack.Debugging", "DebugSeverity"));
+		saved.Remove(new ConfigDefinition("Inventory.Slots.General", "LoggingEnabled"));
+		saved.Remove(new ConfigDefinition("Inventory.Slots.General", "LoggingDebugEnabled"));
+		saved.Remove(new ConfigDefinition("Inventory.Backpacks.LogOutputConfiguration", "LoggingEnabled"));
+		saved.Remove(new ConfigDefinition("Inventory.Backpacks.LogOutputConfiguration", "LogLevel"));
+		saved.Remove(new ConfigDefinition("Crafting.Reclaim.ZDebug", "DebugAlwaysDumpAnalysisContext"));
+		saved.Remove(new ConfigDefinition("Crafting.Reclaim.ZDebug", "DebugAllowSpammyLogs"));
+		saved.Remove(new ConfigDefinition("Crafting.Batch.Pins.Debug", "EnableDebugLogging"));
+		saved.Remove(new ConfigDefinition("Building.Snapping.Global", "Verbosity"));
+		saved.Remove(new ConfigDefinition("Building.Camera.General", "VerboseLogging"));
+		saved.Remove(new ConfigDefinition("Building.Prefabs.General", "Verbosity"));
+		saved.Remove(new ConfigDefinition("Skills.Debug", "LogSkillXPEvents"));
+		saved.Remove(new ConfigDefinition("Skills.Debug", "LogCompatibility"));
+		saved.Remove(new ConfigDefinition("Skills.ClientConfig", "EnableDebugMode"));
+		saved.Remove(new ConfigDefinition("Combat.Bows.Other", "SetDebugLogLevel"));
+		saved.Remove(new ConfigDefinition("Teleport.Transit.General", "EnableTeleportDiagnostics"));
+		saved.Remove(new ConfigDefinition("Teleport.Transport.General", "EnableCreatureTeleportDiagnostics"));
+		saved.Remove(new ConfigDefinition("Teleport.Transport.General", "LogSkippedAnimals"));
+		saved.Remove(new ConfigDefinition("Teleport.Transport.General", "ProfileCreatureTransport"));
+		saved.Remove(new ConfigDefinition("Teleport.Transport.Portal", "Diagnostics"));
+		saved.Remove(new ConfigDefinition("Teleport.Transport.Carts", "Diagnostics"));
+		saved.Remove(new ConfigDefinition("Teleport.Transport.Boats", "Diagnostics"));
+		saved.Remove(new ConfigDefinition("Teleport.Transport.Boats", "LogDestination"));
+		saved.Remove(new ConfigDefinition("Sailing.Upgrades.General", "LoggingEnabled"));
+		saved.Remove(new ConfigDefinition("Farming.Planting.General", "EnableDebugMessages"));
+		saved.Remove(new ConfigDefinition("World.Patches.Fixes.Performance", "PerformanceDiagnostics"));
+		saved.Remove(new ConfigDefinition("Network.General", "ReportPatchConflicts"));
+		saved.Remove(new ConfigDefinition("Taming.General", "DebugOutput"));
+		saved.Remove(new ConfigDefinition("Farming.Flora.General", "EnableDebugMessages"));
+		saved.Remove(new ConfigDefinition("Display.Interface.General", "LoggingEnabled"));
+		saved.Remove(new ConfigDefinition("Achievements.General", "EnableDebugMode"));
+
 		var directory = Path.GetDirectoryName(file.ConfigFilePath);
 		Read("org.bepinex.plugins.network", "Network");
 		// The performance plugin takes precedence for the shared pathfinding option.
@@ -90,6 +126,17 @@ internal static class LegacyModuleConfig
 		Read("com.zellds.smartcraftstorage", "SmartCraftStorage");
 		Read("leka2.unbound", "Unbound");
 		ReadTameList(directory);
+
+		// The old toggle only raised the base limit. Never turn on unlimited
+		// carrying when importing an existing AllInOne or Unbound configuration.
+		var oldWeight = Settings.Definition("3. Weight", "NoWeightLimit");
+		var customWeight = Settings.Definition("3. Weight", "CustomCarryWeightEnabled");
+		Seed<bool>("3. Weight", "NoWeightLimit", null, oldWeight);
+		if (saved.TryGetValue(oldWeight, out var weight))
+		{
+			if (!saved.ContainsKey(customWeight)) saved[customWeight] = weight;
+			saved.Remove(oldWeight);
+		}
 
 		// Only the ground collection pause still uses the old distance setting.
 		var oldRange = Settings.Definition("Logistics", "Warehouse range");

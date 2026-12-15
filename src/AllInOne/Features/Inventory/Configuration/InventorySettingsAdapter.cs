@@ -19,14 +19,8 @@ public abstract class ConfigSyncBase
 {
 	protected static ConfigFile _config => AllInOne.Settings.File;
 	public ConfigFile Config => _config;
-	public static ConfigEntry<LogLevels> LogLevel;
-	public static ConfigEntry<bool> LoggingEnabled;
 
-	protected ConfigSyncBase(IPluginInfo mod)
-	{
-		LoggingEnabled = AllInOne.ExtensionSettings.Bind("AdventureBackpacks", "Log Output Configuration", "Logging Enabled", true, null, true);
-		LogLevel = AllInOne.ExtensionSettings.Bind("AdventureBackpacks", "Log Output Configuration", "Log Level", LogLevels.Warning, null, true);
-	}
+	protected ConfigSyncBase(IPluginInfo mod) { }
 
 	public abstract void InitializeConfigurationSettings();
 

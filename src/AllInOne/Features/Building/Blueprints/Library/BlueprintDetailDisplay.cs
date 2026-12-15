@@ -224,7 +224,7 @@ internal class BlueprintDetailDisplay
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogDebug($"Failed in BlueprintDetailDisplay: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed in BlueprintDetailDisplay: {arg}");
 		}
 	}
 }

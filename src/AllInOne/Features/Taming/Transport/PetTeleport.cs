@@ -2,7 +2,6 @@
 using System;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using TeleportCreatures;
 using UnityEngine;
 
@@ -10,7 +9,7 @@ namespace AllInOne;
 
 internal static class TransportModule
 {
-	private static ConfigEntry<bool> enabled, diagnostics, skipped, profile;
+	private static ConfigEntry<bool> enabled;
 	private static ConfigEntry<string> allyDisplay, enemyDisplay;
 	private static ConfigEntry<KeyboardShortcut> previous, next;
 	private static ConfigEntry<AllySelectionMode> mode;
@@ -20,10 +19,8 @@ internal static class TransportModule
 	private static bool active;
 
 	private static TransportAdmin<CreatureConfig> admin;
-	internal static ManualLogSource Log => AllInOnePlugin.Log;
-	internal static bool DiagnosticsEnabled => diagnostics.Value;
-	internal static bool LogSkippedAnimals => skipped.Value;
-	internal static bool TransportProfilingEnabled => DiagnosticsEnabled && profile.Value;
+	internal static ModLog Log => AllInOnePlugin.Log;
+	internal static bool DiagnosticsEnabled => Log.DebugEnabled;
 	internal static AllyTransportMessageMode AllyTransportMessageMode => AllyTransportDisplayPolicy.ParseMessageMode(allyDisplay.Value);
 	internal static AllyTransportMessageMode EnemyTransportMessageMode => AllyTransportDisplayPolicy.ParseMessageMode(enemyDisplay.Value);
 	internal static KeyboardShortcut PreviousAlliesModeHotkey => previous.Value;
@@ -46,9 +43,6 @@ internal static class TransportModule
 		enemyDisplay = Settings.Module(section, "Transport Message Mode", "Center", group, Loc.T("PetTeleport.Transport_Message_Mode"), Loc.T("config.PetTeleport.Transport_Message_Mode.help"), true, positions);
 		previous = Settings.Module(section, "Previous Allies Mode Hotkey", new KeyboardShortcut(KeyCode.LeftArrow, KeyCode.LeftShift), group, Loc.T("PetTeleport.Previous_Allies_Mode_Hotkey"), Loc.T("config.PetTeleport.Previous_Allies_Mode_Hotkey.help"), true);
 		next = Settings.Module(section, "Next Allies Mode Hotkey", new KeyboardShortcut(KeyCode.RightArrow, KeyCode.LeftShift), group, Loc.T("PetTeleport.Next_Allies_Mode_Hotkey"), Loc.T("config.PetTeleport.Next_Allies_Mode_Hotkey.help"), true);
-		diagnostics = Settings.Module(section, "Enable Creature Teleport Diagnostics", false, group, Loc.T("PetTeleport.Enable_Creature_Teleport_Diagnostics"), Loc.T("config.PetTeleport.Enable_Creature_Teleport_Diagnostics.help"), true);
-		skipped = Settings.Module(section, "Log Skipped Animals", false, group, Loc.T("PetTeleport.Log_Skipped_Animals"), Loc.T("config.PetTeleport.Log_Skipped_Animals.help"), true);
-		profile = Settings.Module(section, "Profile Creature Transport", false, group, Loc.T("PetTeleport.Profile_Creature_Transport"), Loc.T("config.PetTeleport.Profile_Creature_Transport.help"), true);
 
 		rules = new TransportDocument<CreatureConfig>("server", Templates.Server,
 			CreatureConfigYaml.DeserializeAndMigrate, CreatureConfigValidator.Validate, false);
@@ -130,11 +124,11 @@ internal static class TransportModule
 
 	internal static void LogDiagnostic(string message)
 	{
-		if (DiagnosticsEnabled) Log.LogInfo("TeleportCreatures: " + message);
+		if (DiagnosticsEnabled) Log.LogDebug("TeleportCreatures: " + message);
 	}
 
 	internal static void LogSkipped(string message)
 	{
-		if (DiagnosticsEnabled && LogSkippedAnimals) Log.LogInfo("TeleportCreatures: skipped animal: " + message);
+		if (DiagnosticsEnabled) Log.LogDebug("TeleportCreatures: skipped animal: " + message);
 	}
 }

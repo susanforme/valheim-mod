@@ -18,10 +18,10 @@ public static class Sneaking
 				if (Settings.Ready && PerkConfig.EnableStealth.Value && Player.m_localPlayer != null && __instance == Player.m_localPlayer)
 				{
 					float skillLevel = Player.m_localPlayer.GetSkillLevel(Skills.SkillType.Sneak);
-					if (!((double)skillLevel < (double)PerkConfig.SneakNoiseReductionLevel.Value))
+					if (PerkConfig.LinearRewards.Value || skillLevel >= PerkConfig.SneakNoiseReductionLevel.Value)
 					{
-						float num = Mathf.Max(0f, (float)((100.0 - (double)(PerkConfig.SneakNoiseReductionFactor.Value * SkillCaps.BonusLevel(skillLevel, PerkConfig.SneakBonusesPastLevel100))) / 100.0)) * range;
-						range = num;
+						float level = SkillCaps.BonusLevel(skillLevel, PerkConfig.SneakBonusesPastLevel100);
+						range *= Mathf.Max(0f, 1f - PerkConfig.SneakNoiseReductionFactor.Value * level / 100f);
 					}
 				}
 			}
@@ -64,14 +64,15 @@ public static class Sneaking
 
 		public static float ModifyBackstab(float backstab_base, Attack attack_instance)
 		{
-			if (!Settings.Ready || !PerkConfig.EnableSneakBonusDamage.Value || !attack_instance.m_character.IsPlayer() || (double)PerkConfig.SneakBackstabBonusLevel.Value > (double)attack_instance.m_character.GetSkillLevel(Skills.SkillType.Sneak))
+			if (!Settings.Ready || !PerkConfig.EnableSneakBonusDamage.Value || !attack_instance.m_character.IsPlayer() ||
+				(!PerkConfig.LinearRewards.Value && attack_instance.m_character.GetSkillLevel(Skills.SkillType.Sneak) < PerkConfig.SneakBackstabBonusLevel.Value))
 			{
 				return backstab_base;
 			}
 			float bonusSkillFactor = attack_instance.m_character.GetBonusSkillFactor(Skills.SkillType.Sneak, PerkConfig.SneakBonusesPastLevel100);
 			float num = backstab_base * (PerkConfig.SneakBackstabBonusFactor.Value * bonusSkillFactor);
 			float num2 = backstab_base + num;
-			Logger.LogDebug(string.Format($"Adding bonus backstab {num} = total ({num2})", Array.Empty<object>()));
+			if (Logger.DebugEnabled) Logger.LogDebug($"Adding bonus backstab {num} = total ({num2})");
 			return num2;
 		}
 	}

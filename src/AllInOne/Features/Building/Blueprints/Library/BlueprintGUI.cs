@@ -396,7 +396,7 @@ internal class BlueprintGUI
 		{
 			return;
 		}
-		Jotunn.Logger.LogDebug("Recreating BlueprintGUI");
+		AllInOne.AllInOnePlugin.Log.LogDebug("Recreating BlueprintGUI");
 		Window = UnityEngine.Object.Instantiate(Prefab, GUIManager.CustomGUIFront.transform);
 		Window.AddComponent<DragWindowCntrl>();
 		Image component = Window.GetComponent<Image>();
@@ -437,14 +437,14 @@ internal class BlueprintGUI
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogDebug($"Failed in the action overlay: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed in the action overlay: {arg}");
 		}
 		try
 		{
 			LocalTab.TabElements.Register(Window.transform, "Local", "$gui_bpmarket_localblueprints");
 			if (LocalTab.TabElements.TabContent.transform == null)
 			{
-				Jotunn.Logger.LogFatal("Tabcontent is null");
+				AllInOne.AllInOnePlugin.Log.LogFatal("Tabcontent is null");
 			}
 			LocalTab.ListDisplay.Register(LocalTab.TabElements.TabContent.transform, BlueprintLocation.Local);
 			LocalTab.DetailDisplay.Register(LocalTab.TabElements.TabContent.transform, BlueprintLocation.Local);
@@ -455,7 +455,7 @@ internal class BlueprintGUI
 		}
 		catch (Exception arg2)
 		{
-			Jotunn.Logger.LogDebug($"Failed in LocalTab: {arg2}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed in LocalTab: {arg2}");
 		}
 		try
 		{
@@ -469,7 +469,7 @@ internal class BlueprintGUI
 		}
 		catch (Exception arg3)
 		{
-			Jotunn.Logger.LogDebug($"Failed in ClipboardTab: {arg3}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed in ClipboardTab: {arg3}");
 		}
 		try
 		{
@@ -483,7 +483,7 @@ internal class BlueprintGUI
 		}
 		catch (Exception arg4)
 		{
-			Jotunn.Logger.LogDebug($"Failed in ServerTab: {arg4}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed in ServerTab: {arg4}");
 		}
 		Localization.instance.Localize(Instance.Window.transform);
 		Instance.Window.AddComponent<CloseGUIBehaviour>();

@@ -140,8 +140,9 @@ public partial class AllInOnePlugin
 		KeepFood = Settings.Bind("1. Death", "KeepFood", false, Loc.T("Bindings.Keep_food_buffs"), Loc.T("config.Bindings.KeepFood.help"));
 		KeepGearOnDeath = Settings.Bind("1. Death", "KeepGearOnDeath", false, Loc.T("Bindings.Keep_gear_and_hotbar_only"), Loc.T("config.Bindings.KeepGearOnDeath.help"));
 
-		NoWeightLimit = Settings.Bind("3. Weight", "NoWeightLimit", false, Loc.T("Bindings.No_weight_limit"), Loc.T("config.Bindings.NoWeightLimit.help"));
-		MaxCarryWeight = Settings.Bind("3. Weight", "MaxCarryWeight", 10000f, Loc.T("Bindings.Max_Carry_Weight"), Loc.T("config.Bindings.MaxCarryWeight.help"), new AcceptableValueRange<float>(300f, 100000f));
+		CustomCarryWeightEnabled = Settings.Bind("3. Weight", "CustomCarryWeightEnabled", true, Loc.T("Bindings.CustomCarryWeightEnabled"), Loc.T("config.Bindings.CustomCarryWeightEnabled.help"));
+		MaxCarryWeight = Settings.Bind("3. Weight", "MaxCarryWeight", 600f, Loc.T("Bindings.Max_Carry_Weight"), Loc.T("config.Bindings.MaxCarryWeight.help"), new AcceptableValueRange<float>(300f, 100000f));
+		UnlimitedCarryWeight = Settings.Bind("3. Weight", "UnlimitedCarryWeight", false, Loc.T("Bindings.UnlimitedCarryWeight"), Loc.T("config.Bindings.UnlimitedCarryWeight.help"));
 
 		SkillGainRate = Settings.Bind("14. Skills", "SkillGainRate", 1f, Loc.T("Bindings.Skill_gain_rate_1_vanilla"), Loc.T("config.Bindings.SkillGainRate.help"), new AcceptableValueRange<float>(0.1f, 20f));
 		Skills.SkillType[] types = SkillRates.Types;

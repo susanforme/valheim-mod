@@ -16,12 +16,7 @@ namespace BuildingPieces;
 
 internal static class Log
 {
-	internal enum InfoLevel { Low, Medium, High }
-	internal static ConfigEntry<InfoLevel> Verbosity;
-	internal static void LogInfo(object data, InfoLevel level = InfoLevel.Low)
-	{
-		if (Verbosity.Value >= level) AllInOnePlugin.Log.LogInfo(data);
-	}
+	internal static void LogInfo(object data) => AllInOnePlugin.Log.LogInfo(data);
 	internal static void LogDebug(object data) => AllInOnePlugin.Log.LogDebug(data);
 	internal static void LogWarning(object data) => AllInOnePlugin.Log.LogWarning(data);
 	internal static void LogError(object data) => AllInOnePlugin.Log.LogError(data);
@@ -85,7 +80,6 @@ internal static class PieceCatalog
 		wood = Bind("DvergrWoodPatch", false, Loc.T("MorePrefabs.Dvergr_Wood_Patch"), Loc.T("config.MorePrefabs.DvergrWoodPatch.help"), true);
 		beds = Bind("BedPatches", false, Loc.T("MorePrefabs.Bed_Patches"), Loc.T("config.MorePrefabs.BedPatches.help"));
 		barrels = Bind("FermenterPatches", false, Loc.T("MorePrefabs.Fermenter_Patches"), Loc.T("config.MorePrefabs.FermenterPatches.help"));
-		Log.Verbosity = Bind("Verbosity", Log.InfoLevel.Low, Loc.T("MorePrefabs.Verbosity"), Loc.T("config.MorePrefabs.Verbosity.help"), true);
 		PieceRules.Bind();
 	}
 

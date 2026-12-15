@@ -136,7 +136,7 @@ internal class PlanTotem : Container
 			}
 			catch (Exception arg)
 			{
-				Jotunn.Logger.LogWarning($"Exception caught while collecting plan piece {s_allPiece}: {arg}");
+				AllInOne.AllInOnePlugin.Log.LogWarning($"Exception caught while collecting plan piece {s_allPiece}: {arg}");
 			}
 		}
 		return (from pair in dictionary.AsEnumerable()
@@ -204,7 +204,7 @@ internal class PlanTotem : Container
 				}
 				catch (Exception arg)
 				{
-					Jotunn.Logger.LogWarning($"Exception caught while processing plan piece {item}: {arg}");
+					AllInOne.AllInOnePlugin.Log.LogWarning($"Exception caught while processing plan piece {item}: {arg}");
 				}
 			}
 			m_sortedRequired = (from pair in m_remainingRequirements.Select(delegate(KeyValuePair<string, int> pair)

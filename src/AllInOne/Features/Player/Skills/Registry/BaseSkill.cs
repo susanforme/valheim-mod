@@ -50,7 +50,7 @@ public abstract class BaseSkill
 		}
 		catch (Exception arg)
 		{
-			Debug.LogWarning($"[BalrondExtraSkills] Failed to auto-register skill '{InternalKey}': {arg}");
+			AllInOnePlugin.Log.LogWarning($"[BalrondExtraSkills] Failed to auto-register skill '{InternalKey}': {arg}");
 		}
 	}
 

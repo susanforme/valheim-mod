@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
@@ -9,7 +8,7 @@ namespace AllInOne.SkillFeatures;
 
 internal static class PatchDiagnostics
 {
-	internal static void Report(ManualLogSource log)
+	internal static void Report(ModLog log)
 	{
 		if (log != null)
 		{
@@ -65,7 +64,7 @@ internal static class PatchDiagnostics
 		return null;
 	}
 
-	private static void Check(ManualLogSource log, string label, MethodBase method, ref int checkedCount, ref int missingCount)
+	private static void Check(ModLog log, string label, MethodBase method, ref int checkedCount, ref int missingCount)
 	{
 		checkedCount++;
 		if (method == null)

@@ -17,6 +17,7 @@ internal static class RowVisuals
 		internal readonly Transform Model;
 		private readonly Quaternion modelRotation, visualRotation;
 		private readonly Vector3 modelPosition, visualPosition;
+		private readonly Vector3? originalScale;
 		private readonly Transform handle, originalHand, visual, spine;
 		private readonly Ship vessel;
 		private readonly Player rower;
@@ -43,7 +44,9 @@ internal static class RowVisuals
 			visual = avatar.transform;
 			visualPosition = visual.localPosition;
 			visualRotation = visual.localRotation;
-			lean = Utils.GetPrefabName(ship.gameObject) is "VikingShip" or "VikingShip_Ashlands";
+			bool holk = ShipyardHull.Enabled && ship.m_nview.IsValid() &&
+				ShipyardHull.Find(ship.m_nview.GetZDO().GetPrefab())?.HighSides == true;
+			lean = holk || Utils.GetPrefabName(ship.gameObject) is "VikingShip" or "VikingShip_Ashlands";
 			if (lean) spine = animator.GetBoneTransform(HumanBodyBones.Spine);
 			var equipment = player.m_visEquipment;
 			if (equipment && equipment.m_rightItemInstance &&
@@ -58,6 +61,14 @@ internal static class RowVisuals
 				if (mirrored && equipment.m_leftHand) handle.SetParent(equipment.m_leftHand, false);
 				modelPosition = Model.localPosition;
 				modelRotation = Model.localRotation;
+				// Match the long oar's reach on the Holk. The splash marker scales with the blade.
+				if (holk && Oars.IsStandard(equipment.m_currentRightItemHash))
+				{
+					var scale = Model.localScale;
+					originalScale = scale;
+					scale.z *= 5f / 3f;
+					Model.localScale = scale;
+				}
 				Model.localPosition = new Vector3(0, 0, -.08f);
 				Model.localRotation = Quaternion.Euler(0, 0, -90);
 			}
@@ -101,6 +112,7 @@ internal static class RowVisuals
 			{
 				Model.localRotation = modelRotation;
 				Model.localPosition = modelPosition;
+				if (originalScale is { } scale) Model.localScale = scale;
 			}
 			if (handle && originalHand && handle.parent != originalHand) handle.SetParent(originalHand, false);
 			if (visual && rower && visual != rower.transform)

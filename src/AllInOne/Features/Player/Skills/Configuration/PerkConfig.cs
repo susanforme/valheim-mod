@@ -7,13 +7,13 @@ namespace AllInOne.SkillFeatures;
 
 internal static class PerkConfig
 {
-	public static ConfigEntry<bool> EnableDebugMode;
-
 	public static bool AOEFeaturesEnabled = true;
 
 	public static ConfigEntry<KeyboardShortcut> AOEToggleHotkey;
 
 	public static ConfigEntry<bool> ShowUnlockMessages;
+
+	public static ConfigEntry<bool> LinearRewards;
 
 	public static ConfigEntry<bool> EnableWoodcutting;
 
@@ -98,6 +98,8 @@ internal static class PerkConfig
 	public static ConfigEntry<bool> RunBonusesPastLevel100;
 
 	public static ConfigEntry<bool> EnableJump;
+
+	public static ConfigEntry<int> JumpFullRewardLevel;
 
 	public static ConfigEntry<float> JumpHeightFactor;
 
@@ -572,13 +574,10 @@ internal static class PerkConfig
 	internal static void Initialize()
 	{
 		CreateConfigValues();
-		Logger.setDebugLogging(EnableDebugMode.Value);
 	}
 
 	private static void CreateConfigValues()
 	{
-		EnableDebugMode = AllInOne.ExtensionSettings.Bind("ImpactfulSkills", "Client config", "EnableDebugMode", false, null, true);
-		EnableDebugMode.SettingChanged += Logger.enableDebugLogging;
 		AOEToggleHotkey = BindClientConfig("Client config", "AOEToggleHotkey", new KeyboardShortcut(KeyCode.N), string.Empty);
 		ShowUnlockMessages = BindClientConfig("Client config", "ShowUnlockMessages", value: true, string.Empty);
 		EnableAnimalWhisper = BindServerConfig("AnimalHandling", "EnableAnimalWhisper", value: true, string.Empty);
@@ -752,6 +751,7 @@ internal static class PerkConfig
 		HaulingMaxLoadRatio = BindServerConfig("Hauling", "HaulingMaxLoadRatio", 1.5f, string.Empty, advanced: true, 1f, 5f);
 		HaulingBonusesPastLevel100 = BindServerConfig("Hauling", "HaulingBonusesPastLevel100", value: false, PastLevel100Description("Hauling"));
 		EnableJump = BindServerConfig("Jump", "EnableJump", value: true, string.Empty);
+		JumpFullRewardLevel = BindServerConfig("Jump", "JumpFullRewardLevel", 25, string.Empty, advanced: false, 1, 100);
 		JumpHeightFactor = BindServerConfig("Jump", "JumpHeightFactor", 125f, string.Empty, advanced: false, 50f, 300f);
 		JumpHeightRequiredLevel = BindServerConfig("Jump", "JumpHeightRequiredLevel", 10f, string.Empty, advanced: false, 0f, 100f);
 		EnableFallDamageReduction = BindServerConfig("Jump", "EnableFallDamageReduction", value: true, string.Empty);
@@ -846,6 +846,7 @@ internal static class PerkConfig
 		BowDistanceXPMaxDistance = BindServerConfig("WeaponSkills", "BowDistanceXPMaxDistance", 100f, string.Empty, advanced: false, 10f, 500f);
 		BowDistanceXPCurve = BindServerConfig("WeaponSkills", "BowDistanceXPCurve", 2f, string.Empty, advanced: false, 1f, 5f);
 		WeaponSkillBonusesPastLevel100 = BindServerConfig("WeaponSkills", "WeaponSkillBonusesPastLevel100", value: false, PastLevel100Description("weapon skill"));
+		LinearRewards = BindServerConfig("SkillRates", "LinearRewards", value: true, string.Empty);
 		EnableKnowledgeSharing = BindServerConfig("SkillRates", "EnableKnowledgeSharing", value: true, string.Empty);
 		AnimalTamingSkillGainRate = BindServerConfig("SkillRates", "AnimalTamingSkillGainRate", 1f, string.Empty, advanced: false, 0f, 50f);
 		VoyagerSkillGainRate = BindServerConfig("SkillRates", "VoyagerSkillGainRate", 4f, string.Empty, advanced: false, 0f, 50f);

@@ -55,10 +55,12 @@ public static class Cooking
 			{
 				return stamina_regen;
 			}
-			if ((float)PerkConfig.CookingStaminaRegenRequiredLevel.Value > player.GetSkillLevel(Skills.SkillType.Cooking))
+			if (!PerkConfig.LinearRewards.Value && player.GetSkillLevel(Skills.SkillType.Cooking) < PerkConfig.CookingStaminaRegenRequiredLevel.Value)
 			{
 				return stamina_regen;
 			}
+			float factor = PerkConfig.CookingStaminaRegenFactor.Value * player.GetBonusSkillFactor(Skills.SkillType.Cooking, PerkConfig.CookingBonusesPastLevel100);
+			if (factor == 0f) return stamina_regen;
 			float num = 0f;
 			foreach (Player.Food food in player.m_foods)
 			{
@@ -68,8 +70,7 @@ public static class Cooking
 			{
 				return stamina_regen;
 			}
-			float num2 = PerkConfig.CookingStaminaRegenFactor.Value * player.GetBonusSkillFactor(Skills.SkillType.Cooking, PerkConfig.CookingBonusesPastLevel100);
-			return stamina_regen + num * num2;
+			return stamina_regen + num * factor;
 		}
 	}
 

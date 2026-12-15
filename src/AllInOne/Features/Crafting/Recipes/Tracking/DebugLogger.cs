@@ -5,13 +5,13 @@ namespace AllInOne.RecipePins;
 
 internal static class DebugLogger
 {
-	private static readonly string Prefix = Loc.T("DebugLogger.Recipe_pins");
+	private static string Prefix => Loc.T("DebugLogger.Recipe_pins");
 
 	public static void Log(string message)
 	{
-		if (IsDebugEnabled())
+		if (AllInOnePlugin.Log.DebugEnabled)
 		{
-			AllInOnePlugin.Log.LogInfo(Prefix + message);
+			AllInOnePlugin.Log.LogDebug(Prefix + message);
 		}
 	}
 
@@ -30,20 +30,5 @@ internal static class DebugLogger
 		AllInOnePlugin.Log.LogError(Prefix + message + "\nException: " + ex.Message + "\nStackTrace: " + ex.StackTrace);
 	}
 
-	public static void Verbose(string message)
-	{
-		if (IsDebugEnabled())
-		{
-			AllInOnePlugin.Log.LogDebug(Prefix + message);
-		}
-	}
-
-	private static bool IsDebugEnabled()
-	{
-		if (PinModule.Instance != null && PinModule.EnableDebugLogging != null)
-		{
-			return PinModule.EnableDebugLogging.Value;
-		}
-		return false;
-	}
+	public static void Verbose(string message) => Log(message);
 }

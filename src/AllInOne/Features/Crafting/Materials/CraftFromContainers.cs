@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -421,7 +420,7 @@ internal static partial class CraftFromContainers
 				if (!prefab)
 				{
 					Dbgl("No prefab found for " + __instance.GetAmmoType());
-					ZLog.LogWarning("Turret '" + __instance.name + "' is trying to fire but has no ammo or default ammo!");
+					AllInOnePlugin.Log.LogWarning("Turret '" + __instance.name + "' is trying to fire but has no ammo or default ammo!");
 					return;
 				}
 				PullResources(user as Player, new Piece.Requirement[1]
@@ -469,7 +468,6 @@ internal static partial class CraftFromContainers
 
 	public static ConfigEntry<float> ghostConnectionRemovalDelay;
 
-
 	public static ConfigEntry<Color> flashColor;
 
 	public static ConfigEntry<Color> unFlashColor;
@@ -516,17 +514,15 @@ internal static partial class CraftFromContainers
 
 	public static ConfigEntry<bool> pullCooking;
 
-	public static ConfigEntry<bool> isDebug;
-
 	private static AllInOnePlugin context;
 
 	public static bool skip;
 
 	public static void Dbgl(string str = "", bool pref = true)
 	{
-		if (isDebug.Value)
+		if (AllInOnePlugin.Log.DebugEnabled)
 		{
-			AllInOnePlugin.Log.Log(LogLevel.Debug, (pref ? (typeof(CraftFromContainers).Namespace + " ") : "") + str);
+			AllInOnePlugin.Log.LogDebug((pref ? (typeof(CraftFromContainers).Namespace + " ") : "") + str);
 		}
 	}
 
@@ -534,7 +530,6 @@ internal static partial class CraftFromContainers
 	{
 		context = plugin;
 		modEnabled = AllInOnePlugin.CraftFromContainers;
-		isDebug = Settings.Bind("Containers - General", "IsDebug", true, Loc.T("CraftFromContainers.Debug_Output"), Loc.T("config.CraftFromContainers.IsDebug.help"));
 
 		resourceString = Settings.Bind("Containers - General", "ResourceCostString", "{0}/{1}", Loc.T("CraftFromContainers.Resource_Cost_String"), Loc.T("config.CraftFromContainers.ResourceCostString.help"));
 		flashColor = Settings.Bind("Containers - General", "FlashColor", Color.yellow, Loc.T("CraftFromContainers.Flash_Color"), Loc.T("config.CraftFromContainers.FlashColor.help"));

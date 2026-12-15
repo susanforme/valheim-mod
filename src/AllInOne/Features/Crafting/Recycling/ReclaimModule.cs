@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using AllInOne.Reclaim;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using UnityEngine;
 
 namespace AllInOne;
@@ -12,13 +11,13 @@ namespace AllInOne;
 internal static partial class ReclaimModule
 {
 	internal enum Toggle { On = 1, Off = 0 }
-	internal static ManualLogSource Log => AllInOnePlugin.Log;
+	internal static ModLog Log => AllInOnePlugin.Log;
 	internal static bool HasAuga, HasEpicLoot;
 	internal static ConfigEntry<Toggle> ApplyCraftedBy, discardInvEnabled, lockToAdmin, returnUnknownResources,
 		returnEnchantedResources, UnstackableItemsAlwaysReturnAtLeastOneResource, RequireExactCraftingStationForRecycling,
 		returnEnchantedResourcesReclaiming, PreventZeroResourceYields, AllowRecyclingUnknownRecipes, ContainerRecyclingEnabled,
 		NotifyOnSalvagingImpediments, EnableExperimentalCraftingTabUI, HideEquippedItemsInRecyclingTab, IgnoreItemsOnHotbar,
-		StationFilterEnabled, DebugAlwaysDumpAnalysisContext, DebugAllowSpammyLogs;
+		StationFilterEnabled;
 	internal static ConfigEntry<KeyboardShortcut> hotKey, TrashingKeybind, TrashingModifierKeybind1, UndoRecycleKeybind;
 	internal static ConfigEntry<float> returnResources, RecyclingRate, UndoRecycleGracePeriodSeconds, RecipeListScrollSpeedMultiplier;
 	internal static ConfigEntry<Color> BorderColorTrashedSlot;
@@ -39,7 +38,6 @@ internal static partial class ReclaimModule
 		const string inv = "Reclaim - 2 - Inventory Recycle";
 		const string station = "Reclaim - 3 - Reclaiming";
 		const string ui = "Reclaim - 4 - UI";
-		const string debug = "Reclaim - zDebug";
 		string bag = Loc.T("ReclaimModule.Inventory_recycling");
 		string marks = Loc.T("ReclaimModule.Recycling_markers_and_hints");
 		string craft = Loc.T("ReclaimModule.Station_recycling");
@@ -85,8 +83,6 @@ internal static partial class ReclaimModule
 			setting.SettingChanged += (_, _) => refreshPanel = true;
 		StationFilterListString.SettingChanged += (_, _) => RefreshFilter();
 		RefreshFilter();
-		DebugAlwaysDumpAnalysisContext = Settings.Module(debug, "DebugAlwaysDumpAnalysisContext", Toggle.Off, display, Loc.T("ReclaimModule.Debug_Always_Dump_Analysis_Context"), Loc.T("config.ReclaimModule.DebugAlwaysDumpAnalysisContext.help"), true);
-		DebugAllowSpammyLogs = Settings.Module(debug, "DebugAllowSpammyLogs", Toggle.Off, display, Loc.T("ReclaimModule.Debug_Allow_Spammy_Logs"), Loc.T("config.ReclaimModule.DebugAllowSpammyLogs.help"), true);
 		BindRules();
 	}
 }

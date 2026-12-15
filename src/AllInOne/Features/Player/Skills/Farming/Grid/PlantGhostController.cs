@@ -161,7 +161,7 @@ internal static class PlantGhostController
 					if (num2 < num - 0.0001f)
 					{
 						flag = false;
-						if (PerkConfig.EnableDebugMode.Value)
+						if (Logger.DebugEnabled)
 						{
 							Logger.LogDebug($"[Multiplant/grid] cell {i} rejected: {Mathf.Sqrt(num2):F2}m from cell {j}, " + $"needs {PlantGrid.HeldRequiredDistance:F2}m (spacing={PlantGrid.Spacing:F2})");
 						}

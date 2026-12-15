@@ -323,9 +323,11 @@ internal static class SailingAuthority
 		var prefab = ShipPrefab(ship);
 		var character = ZDOMan.instance.GetZDO(actor);
 		if (!prefab || character == null || !character.IsValid() || ShipPhysics.Anchored(ship) ||
-			IsAnchorPending(ship.m_uid) || Vehicles.VehicleAuthority.IsReserved(ship.m_uid) || !Oars.Matches(character.GetInt(ZDOVars.s_rightItem), ship.GetPrefab())) return false;
+			IsAnchorPending(ship.m_uid) || Vehicles.VehicleAuthority.IsReserved(ship.m_uid)) return false;
+		int prefabId = ship.GetPrefab();
+		if (!Oars.Matches(character.GetInt(ZDOVars.s_rightItem), prefabId)) return false;
 		var live = ZNetScene.instance.FindInstance(ship.m_uid)?.GetComponent<Ship>();
-		if (!Oars.TrySeatPose(live, prefab, index, out var chair, out var seatPosition)) return false;
+		if (!Oars.TrySeatPose(live, prefab, prefabId, index, out var chair, out var seatPosition)) return false;
 		side = seatPosition.x < 0 ? -1 : 1;
 		// Local attach point and the replicated vanilla chair pose are both cross-checked
 		// against the authoritative peer position and actual equipped item.

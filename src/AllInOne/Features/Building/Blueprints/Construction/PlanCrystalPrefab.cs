@@ -31,7 +31,7 @@ internal class PlanCrystalPrefab
 	{
 		try
 		{
-			Jotunn.Logger.LogDebug("Creating PlanCrystal item");
+			AllInOne.AllInOnePlugin.Log.LogDebug("Creating PlanCrystal item");
 			PlanCrystalItem = new CustomItem("PlanCrystal", "GreydwarfEye", new ItemConfig
 			{
 				Name = "$item_plan_crystal",
@@ -91,7 +91,7 @@ internal class PlanCrystalPrefab
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogWarning($"Error caught while creating the PlanCrytal item: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Error caught while creating the PlanCrytal item: {arg}");
 		}
 		finally
 		{

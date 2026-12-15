@@ -36,10 +36,6 @@ public sealed class ExtraSlots
 	private AllInOnePlugin host;
 	private ExtraSlots() { }
 
-	internal static ConfigEntry<bool> loggingEnabled;
-
-	internal static ConfigEntry<bool> loggingDebugEnabled;
-
 	public static ConfigEntry<bool> fixContainerPosition;
 
 	public static ConfigEntry<bool> hotbarPreventStackAll;
@@ -499,8 +495,6 @@ public sealed class ExtraSlots
 
 	public void ConfigInit()
 	{
-		loggingEnabled = AllInOne.Settings.Module("ExtraSlots - General", "Logging enabled", false, Loc.T("ExtraSlots.Extra_slots_General"), Loc.T("ExtraSlots.Logging_enabled"), Loc.T("config.LittleUISettings.Logging_enabled.help"), local: true);
-		loggingDebugEnabled = AllInOne.Settings.Module("ExtraSlots - General", "Logging debug enabled", false, Loc.T("ExtraSlots.Extra_slots_General"), Loc.T("ExtraSlots.Logging_debug_enabled"), Loc.T("config.ExtraSlots.Logging_debug_enabled.help"), local: true);
 		fixContainerPosition = AllInOne.Settings.Module("ExtraSlots - General", "Fix container position for extra rows", true, Loc.T("ExtraSlots.Extra_slots_General"), Loc.T("ExtraSlots.Fix_container_position_for_extra_rows"), Loc.T("config.ExtraSlots.Fix_container_position_for_extra_rows.help"), local: true);
 		hotbarPreventStackAll = AllInOne.Settings.Module("ExtraSlots - General", "Prevent Stack All of hotbar items", true, Loc.T("ExtraSlots.Extra_slots_General"), Loc.T("ExtraSlots.Prevent_Stack_All_of_hotbar_items"), Loc.T("config.ExtraSlots.Prevent_Stack_All_of_hotbar_items.help"));
 		preventAutoPickup = AllInOne.Settings.Module("ExtraSlots - General", "Prevent items auto pickup in extra slots", false, Loc.T("ExtraSlots.Extra_slots_General"), Loc.T("ExtraSlots.Prevent_items_auto_pickup_in_extra_slots"), Loc.T("config.ExtraSlots.Prevent_items_auto_pickup_in_extra_slots.help"));
@@ -721,7 +715,6 @@ public sealed class ExtraSlots
 		reducedInventoryPanelVisibility3 = AllInOne.Settings.Module("ExtraSlots - Mods compatibility - Reduced inventory size", "Panels to show with 3 rows", "Armor,Weight,Jewelcrafting Synergy,Trash", Loc.T("ExtraSlots.Extra_slots_Reduced_inventory_compatibility"), Loc.T("ExtraSlots.Panels_to_show_with_3_rows"), Loc.T("config.ExtraSlots.Panels_to_show_with_1_row.help"), local: true);
 		if (IsDedicated) return;
 
-		SlotSession.Watch(LogCurrentLogLevel, loggingEnabled, loggingDebugEnabled);
 		SlotSession.Watch(API.UpdateSlotActivation, regularEquipmentSlotsEnabled, foodSlotsEnabled, miscSlotsEnabled, ammoSlotsEnabled,
 			slotsProgressionEnabled, customSlotItemsCanUseRegularEquipmentSlots, ammoSlotsAvailableAfterDiscovery, utilitySlotAvailableAfterDiscovery,
 			foodSlotsAvailableAfterDiscovery, equipmentSlotsAvailableAfterDiscovery, ammoSlotsAllowThrowables);
@@ -812,23 +805,10 @@ public sealed class ExtraSlots
 			select kvp.Value as ConfigEntry<KeyboardShortcut>;
 	}
 
-	public static void LogDebug(object data)
-	{
-		if (loggingDebugEnabled.Value) AllInOnePlugin.Log?.LogInfo(data);
-	}
-
-	public static void LogInfo(object data)
-	{
-		if (loggingEnabled.Value) AllInOnePlugin.Log?.LogInfo(data);
-	}
-
+	public static void LogDebug(object data) => AllInOnePlugin.Log?.LogDebug(data);
+	public static void LogInfo(object data) => AllInOnePlugin.Log?.LogInfo(data);
 	public static void LogMessage(object data) => AllInOnePlugin.Log?.LogMessage(data);
 	public static void LogWarning(object data) => AllInOnePlugin.Log?.LogWarning(data);
-
-	public static void LogCurrentLogLevel()
-	{
-		LogInfo($"Logging: Info {loggingEnabled.Value}, Debug {loggingDebugEnabled.Value}");
-	}
 
 	private void LoadIcons()
 	{

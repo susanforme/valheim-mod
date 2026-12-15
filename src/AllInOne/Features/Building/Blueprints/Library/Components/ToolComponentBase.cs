@@ -44,7 +44,7 @@ internal class ToolComponentBase : MonoBehaviour
 		{
 			MarkerOffset = Vector3.zero;
 		}
-		Jotunn.Logger.LogDebug(base.gameObject.name + " started");
+		AllInOne.AllInOnePlugin.Log.LogDebug(base.gameObject.name + " started");
 	}
 
 	public virtual void OnStart()
@@ -55,12 +55,12 @@ internal class ToolComponentBase : MonoBehaviour
 	{
 		if (!ZNetScene.instance)
 		{
-			Jotunn.Logger.LogDebug("Skipping destroy because the game is exiting");
+			AllInOne.AllInOnePlugin.Log.LogDebug("Skipping destroy because the game is exiting");
 			return;
 		}
 		OnOnDestroy();
 		DisableSelectionProjector();
-		Jotunn.Logger.LogDebug(base.gameObject.name + " destroyed");
+		AllInOne.AllInOnePlugin.Log.LogDebug(base.gameObject.name + " destroyed");
 	}
 
 	public virtual void OnOnDestroy()

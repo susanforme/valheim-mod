@@ -79,7 +79,7 @@ public static class CustomSlotCreator
 			}
 			prefab.GetComponent<CustomSlotItem>().m_slotName = slotName;
 			prefab.GetComponent<ItemDrop>().m_itemData.m_shared.m_itemType = ItemDrop.ItemData.ItemType.None;
-			Debug.Log("[CustomSlotCreator] Created " + slotName + " slot for " + prefab.name + ".");
+			AllInOnePlugin.Log.LogInfo("[CustomSlotCreator] Created " + slotName + " slot for " + prefab.name + ".");
 		}
 	}
 }

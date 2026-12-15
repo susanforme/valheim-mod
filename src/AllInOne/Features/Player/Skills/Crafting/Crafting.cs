@@ -232,20 +232,13 @@ internal class Crafting
 
 	public static float CheckAndReduceDurabilityCost(float item_durability_drain)
 	{
-		if (PerkConfig.EnableDurabilityLossPrevention.Value && Player.m_localPlayer != null)
+		if (Settings.Ready && PerkConfig.EnableDurabilityLossPrevention.Value && Player.m_localPlayer != null)
 		{
-			float skillFactor = Player.m_localPlayer.GetSkillFactor(Skills.SkillType.Crafting);
-			float value = UnityEngine.Random.value;
-			float num = PerkConfig.ChanceForDurabilityLossPrevention.Value;
-			if (PerkConfig.ScaleDurabilitySaveBySkillLevel.Value)
-			{
-				num *= SkillCaps.BonusFactor(skillFactor, PerkConfig.CraftingBonusesPastLevel100);
-			}
-			if ((float)PerkConfig.DurabilitySaveLevel.Value <= Mathf.Round(skillFactor * 100f) && value < num)
-			{
-				Logger.LogDebug($"Skipping durability usage {value} < {num}");
-				return 0f;
-			}
+			float factor = Player.m_localPlayer.GetSkillFactor(Skills.SkillType.Crafting);
+			float chance = PerkConfig.ChanceForDurabilityLossPrevention.Value * RewardCurve.Durability(
+				factor, Mathf.Round(factor * 100f), PerkConfig.DurabilitySaveLevel.Value, PerkConfig.LinearRewards.Value,
+				PerkConfig.ScaleDurabilitySaveBySkillLevel.Value, PerkConfig.CraftingBonusesPastLevel100.Value);
+			if (chance > 0f && UnityEngine.Random.value < chance) return 0f;
 		}
 		return item_durability_drain;
 	}
@@ -258,21 +251,16 @@ internal class Crafting
 		}
 		int num = base_amount_crafted;
 		CraftingStation currentCraftingStation = Player.m_localPlayer.GetCurrentCraftingStation();
-		float bonusSkillFactor;
-		float skillLevel;
-		if (instance.m_craftRecipe.m_craftingStation != null && instance.m_craftRecipe.m_craftingStation.m_craftingSkill == Skills.SkillType.Cooking)
-		{
-			bonusSkillFactor = Player.m_localPlayer.GetBonusSkillFactor(Skills.SkillType.Cooking, PerkConfig.CookingBonusesPastLevel100);
-			skillLevel = Player.m_localPlayer.GetSkillLevel(Skills.SkillType.Cooking);
-		}
-		else
-		{
-			bonusSkillFactor = Player.m_localPlayer.GetBonusSkillFactor(Skills.SkillType.Crafting, PerkConfig.CraftingBonusesPastLevel100);
-			skillLevel = Player.m_localPlayer.GetSkillLevel(Skills.SkillType.Crafting);
-		}
+		var skill = instance.m_craftRecipe.m_craftingStation.m_craftingSkill;
+		bool cooking = skill == Skills.SkillType.Cooking;
+		if (!(cooking ? PerkConfig.EnableCookingBonusItems.Value : PerkConfig.EnableBonusItemCrafting.Value)) return num;
+		if (!PerkConfig.LinearRewards.Value && Player.m_localPlayer.GetSkillLevel(skill) <
+			(cooking ? PerkConfig.RequiredLevelForBonusCookingItems.Value : PerkConfig.CraftingBonusCraftsLevel.Value)) return num;
+		float bonusSkillFactor = Player.m_localPlayer.GetBonusSkillFactor(skill,
+			cooking ? PerkConfig.CookingBonusesPastLevel100 : PerkConfig.CraftingBonusesPastLevel100);
+		if (!(bonusSkillFactor > 0f)) return num;
 		if (currentCraftingStation != null && instance.m_craftRecipe.m_craftingStation != null && instance.m_craftUpgradeItem == null)
 		{
-			Logger.LogDebug($"Determining crafting recipe bonus amount with {instance.m_craftRecipe.m_craftingStation.m_craftingSkill} {skillLevel}");
 			var recipe = instance.m_craftRecipe;
 			bool safe = SkillServices.Settings?.CraftingExtraYieldEligibilityFix.Value == true;
 			int stack = recipe.m_item.m_itemData.m_shared.m_maxStackSize;
@@ -280,8 +268,7 @@ internal class Crafting
 			int runs = instance.m_multiCrafting ? instance.m_multiCraftAmount : 1;
 			for (int run = 0; run < runs; ++run)
 			{
-				int requested = GetCraftingItemBonusAmount(instance, base_amount_crafted, bonusSkillFactor, skillLevel,
-					recipe.m_craftingStation.m_craftingSkill);
+				int requested = GetCraftingItemBonusAmount(instance, base_amount_crafted, bonusSkillFactor, skill);
 				num += CraftRewardRules.Yield(recipe.m_amount, stack, requested, safe);
 			}
 		}
@@ -344,9 +331,10 @@ internal class Crafting
 			bool discounted = BlacksmithingCrafting.IsDiscountedCraft(instance, player);
 			var mastery = CraftRewards.Mastery(instance.m_craftRecipe, station, quality, discounted);
 			bool ordinary = PerkConfig.EnableCrafting.Value && PerkConfig.EnableMaterialReturns.Value &&
-				player.GetSkillLevel(Skills.SkillType.Crafting) >= PerkConfig.CraftingMaterialReturnsLevel.Value;
+				(PerkConfig.LinearRewards.Value || player.GetSkillLevel(Skills.SkillType.Crafting) >= PerkConfig.CraftingMaterialReturnsLevel.Value);
 			if (!ordinary && mastery == null) return;
 			float factor = ordinary ? player.GetBonusSkillFactor(Skills.SkillType.Crafting, PerkConfig.CraftingBonusesPastLevel100) : 0f;
+			if (factor <= 0f && mastery == null) return;
 			float masteryFactor = mastery == null ? 0 : SkillRuntime.PositiveFactor(player, Skills.SkillType.Crafting);
 			float chance = PerkConfig.ChanceForMaterialReturn.Value * factor;
 			int runs = instance.m_multiCrafting ? instance.m_multiCraftAmount : 1;
@@ -465,38 +453,29 @@ internal class Crafting
 		return num2;
 	}
 
-	private static int GetCraftingItemBonusAmount(InventoryGui instance, int base_amount_crafted, float skill_factor, float player_skill_level, Skills.SkillType craftingSkill)
+	private static int GetCraftingItemBonusAmount(InventoryGui instance, int base_amount_crafted, float skill_factor, Skills.SkillType craftingSkill)
 	{
 		int num = 0;
-		if (craftingSkill == Skills.SkillType.Cooking && (!PerkConfig.EnableCookingBonusItems.Value || (float)PerkConfig.RequiredLevelForBonusCookingItems.Value > player_skill_level))
-		{
-			Logger.LogDebug($"Cooking bonus not enabled ({PerkConfig.EnableCookingBonusItems.Value}) or skill level too low ({player_skill_level} < {PerkConfig.RequiredLevelForBonusCookingItems.Value})");
-			return num;
-		}
-		if (craftingSkill == Skills.SkillType.Crafting && (!PerkConfig.EnableBonusItemCrafting.Value || (float)PerkConfig.CraftingBonusCraftsLevel.Value > player_skill_level))
-		{
-			Logger.LogDebug($"Crafting bonus not enabled ({PerkConfig.EnableBonusItemCrafting.Value}) or skill level too low ({player_skill_level} < {PerkConfig.CraftingBonusCraftsLevel.Value})");
-			return num;
-		}
 		float num2 = ((craftingSkill != Skills.SkillType.Cooking) ? (PerkConfig.CraftingBonusChance.Value * skill_factor) : (PerkConfig.ChanceForCookingBonusItems.Value * skill_factor));
+		if (!(num2 > 0f)) return 0;
 		int num3 = 1;
 		if (craftingSkill != Skills.SkillType.Cooking && instance.m_craftRecipe.m_amount > 1 && PerkConfig.EnableCraftBonusAsFraction.Value)
 		{
 			num3 = Mathf.RoundToInt((float)instance.m_craftRecipe.m_amount * PerkConfig.CraftBonusFractionOfCraftNumber.Value);
-			Logger.LogDebug($"Bonus updated now {num3}, using fraction of result.");
+			if (Logger.DebugEnabled) Logger.LogDebug($"Bonus updated now {num3}, using fraction of result.");
 		}
 		int num4 = ((craftingSkill != Skills.SkillType.Cooking) ? PerkConfig.CraftingMaxBonus.Value : PerkConfig.CookingBonusItemMaxAmount.Value);
 		for (int i = 1; i <= num4; i++)
 		{
 			float num5 = UnityEngine.Random.Range(0f, 1f);
-			Logger.LogDebug($"Bonus crafting roll {i}: {num2} >= {num5}");
+			if (Logger.DebugEnabled) Logger.LogDebug($"Bonus crafting roll {i}: {num2} >= {num5}");
 			if (!(num2 >= num5))
 			{
 				break;
 			}
 			num += num3;
 		}
-		Logger.LogDebug($"Crafting {instance.m_craftRecipe.m_item.m_itemData.m_shared.m_name} with new total {base_amount_crafted} + (bonus) {num}.");
+		if (Logger.DebugEnabled) Logger.LogDebug($"Crafting {instance.m_craftRecipe.m_item.m_itemData.m_shared.m_name} with new total {base_amount_crafted} + (bonus) {num}.");
 		return num;
 	}
 }

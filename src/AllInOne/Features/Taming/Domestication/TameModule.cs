@@ -14,7 +14,7 @@ namespace AllInOne.Domestication;
 internal static class TameModule
 {
 	private const string General = "Tame - General", Recipes = "Tame - Recipes";
-	internal static ConfigEntry<bool> debugout, hatchlingEgg, useTamingTool, increaseHoverWidth, canHandFeed;
+	internal static ConfigEntry<bool> hatchlingEgg, useTamingTool, increaseHoverWidth, canHandFeed;
 	internal static ConfigEntry<int> increasedInteractDistance, maxTamingLevel;
 	internal static ConfigEntry<float> hatchingTime, followDistMulti, HoverWidthMultiplier, TamedFedMultiplier;
 	internal static ConfigEntry<string> TamingTool_Recipe, TamingTool_Station;
@@ -45,7 +45,6 @@ internal static class TameModule
 	internal static void Initialize()
 	{
 		string group = Loc.T("TameModule.Creature_taming");
-		debugout = Settings.Module(General, "Debug Output", false, group, Loc.T("CraftFromContainers.Debug_Output"), Loc.T("config.TameModule.Debug_Output.help"), local:true);
 		hatchlingEgg = Settings.Module(General, "Hatchling Egg", true, group, Loc.T("TameModule.Hatchling_Egg"), Loc.T("config.TameModule.Hatchling_Egg.help"));
 		hatchingTime = Settings.Module(General, "Hatching Time", 1800f, group, Loc.T("TameModule.Hatching_Time"), Loc.T("config.TameModule.Hatching_Time.help"), range:new AcceptableValueRange<float>(1, 864000));
 		useTamingTool = Settings.Module(General, "useTamingTool", true, group, Loc.T("TameModule.use_Taming_Tool"), Loc.T("config.TameModule.useTamingTool.help"));
@@ -219,7 +218,7 @@ internal static class DBG
 {
 	internal static void blogDebug(string message)
 	{
-		if (TameModule.debugout.Value) AllInOnePlugin.Log.LogDebug(message);
+		AllInOnePlugin.Log.LogDebug(message);
 	}
 	internal static void blogWarning(string message) => AllInOnePlugin.Log.LogWarning(Loc.T("TameModule.Creature_taming_2") + message);
 }

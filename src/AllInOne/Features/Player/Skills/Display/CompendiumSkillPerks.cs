@@ -17,7 +17,7 @@ internal static class CompendiumSkillPerks
 
 		private static void Postfix(TextsDialog __instance)
 		{
-			if (Player.m_localPlayer == null)
+			if (!Settings.Ready || Player.m_localPlayer == null)
 			{
 				return;
 			}
@@ -62,11 +62,18 @@ internal static class CompendiumSkillPerks
 			stringBuilder.Append("<color=orange>").Append(item).Append("</color>  ")
 				.Append(value)
 				.Append('\n');
-			foreach (SkillPerks.Perk item6 in item3.OrderBy((SkillPerks.Perk perk) => perk.Level?.Invoke() ?? 0f))
+			foreach (SkillPerks.Perk item6 in item3.OrderBy((SkillPerks.Perk perk) => perk.Linear ? 0f : perk.Level?.Invoke() ?? 0f))
 			{
 				string value2 = Loc.GameText(item6.Name);
 				string value3 = Loc.GameText(item6.Description);
-				if (item6.Reached(skillLevel, skillFactor))
+				if (item6.Linear)
+				{
+					float? fullLevel = item6.FullLevel?.Invoke();
+					value2 = fullLevel.HasValue
+						? Loc.T("skills.perk.fullAt", value2, Mathf.CeilToInt(fullLevel.Value))
+						: Loc.T("skills.perk.linear", value2);
+				}
+				if (item6.Linear || item6.Reached(skillLevel, skillFactor))
 				{
 					stringBuilder.Append("<color=yellow>").Append(value2).Append("</color>: ")
 						.Append(value3)

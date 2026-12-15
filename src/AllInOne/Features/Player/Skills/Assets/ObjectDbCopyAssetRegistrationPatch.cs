@@ -19,7 +19,7 @@ internal static class ObjectDbCopyAssetRegistrationPatch
 		}
 		catch (Exception ex)
 		{
-			Debug.LogError("[BalrondExtraSkills] ObjectDB.CopyOtherDB asset registration failed: " + ex);
+			AllInOnePlugin.Log.LogError("[BalrondExtraSkills] ObjectDB.CopyOtherDB asset registration failed: " + ex);
 		}
 	}
 }

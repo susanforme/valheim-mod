@@ -6,7 +6,7 @@ namespace AllInOne.Networking;
 
 internal static class NetworkSettings
 {
-	internal static ConfigEntry<bool> Enabled, Improvements, Report, Adaptive, Larger, Live, Actors, Steam, PublishPositions, SmoothMarkers;
+	internal static ConfigEntry<bool> Enabled, Improvements, Adaptive, Larger, Live, Actors, Steam, PublishPositions, SmoothMarkers;
 	internal static ConfigEntry<int> PeerCap, Batch, Floor, Ceiling, Buffer;
 	internal static ConfigEntry<float> Interval, Timeout, Broadcast, Teleport;
 	internal static bool Compatible = true, OwnScheduler = true;
@@ -19,7 +19,6 @@ internal static class NetworkSettings
 	{
 		Enabled = ExtensionSettings.Bind("Network", "1 - General", "Enabled", true);
 		Improvements = ExtensionSettings.Bind("Network", "1 - General", "Enable Networking Improvements", true);
-		Report = ExtensionSettings.Bind("Network", "1 - General", "Report Patch Conflicts", true, local: true);
 		Adaptive = ExtensionSettings.Bind("Network", "2 - ZDO Sending", "Adaptive ZDO Scheduler", true);
 		Interval = ExtensionSettings.Bind("Network", "2 - ZDO Sending", "Send Interval", 0.05f, new AcceptableValueRange<float>(0.01f, 0.2f));
 		PeerCap = ExtensionSettings.Bind("Network", "2 - ZDO Sending", "Max Peers Per Frame", 0, new AcceptableValueRange<int>(0, 128));
@@ -72,7 +71,7 @@ internal static class NetworkSettings
 				// ReturnToSender replaces the caller instead of patching the send method.
 				if (name == "Update" && owner != "redseiko.valheim.returntosender") continue;
 				if (name is "SendZDOToPeers2" or "Update") OwnScheduler = false;
-				if (Report.Value) AllInOnePlugin.Log.LogWarning(Loc.T("Network.overlap", name, owner));
+				AllInOnePlugin.Log.LogWarning(Loc.T("Network.overlap", name, owner));
 			}
 		}
 	}

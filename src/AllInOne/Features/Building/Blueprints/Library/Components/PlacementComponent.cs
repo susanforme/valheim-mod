@@ -108,7 +108,7 @@ internal class PlacementComponent : ToolComponentBase
 		}
 		catch (Exception ex)
 		{
-			Jotunn.Logger.LogWarning($"Exception caught while placing {piece.gameObject.name}: {ex}\n{ex.StackTrace}");
+			AllInOne.AllInOnePlugin.Log.LogWarning($"Exception caught while placing {piece.gameObject.name}: {ex}\n{ex.StackTrace}");
 		}
 	}
 
@@ -154,7 +154,7 @@ internal class PlacementComponent : ToolComponentBase
 			}
 			catch (Exception arg)
 			{
-				Jotunn.Logger.LogWarning($"Error while placing terrain mod line: {terrainModEntry.line}\n{arg}");
+				AllInOne.AllInOnePlugin.Log.LogWarning($"Error while placing terrain mod line: {terrainModEntry.line}\n{arg}");
 			}
 		}
 		uint num = 0u;
@@ -173,7 +173,7 @@ internal class PlacementComponent : ToolComponentBase
 				Quaternion rotation2 = transform.rotation * pieceEntry.GetRotation();
 				if (!PlanAuthority.Allows(ZNetScene.instance.GetPrefab(pieceEntry.name), PlanAuthority.Admin))
 				{
-					Jotunn.Logger.LogWarning($"{pieceEntry.name} is blacklisted, not placing @{vector2}");
+					AllInOne.AllInOnePlugin.Log.LogWarning($"{pieceEntry.name} is blacklisted, not placing @{vector2}");
 					continue;
 				}
 				string text = pieceEntry.name;
@@ -184,20 +184,20 @@ internal class PlacementComponent : ToolComponentBase
 				GameObject prefab = PrefabManager.Instance.GetPrefab(text);
 				if (!prefab)
 				{
-					Jotunn.Logger.LogWarning($"{text} not found, you are probably missing a dependency, not placing @{vector2}");
+					AllInOne.AllInOnePlugin.Log.LogWarning($"{text} not found, you are probably missing a dependency, not placing @{vector2}");
 					continue;
 				}
 				GameObject gameObject = UnityEngine.Object.Instantiate(prefab, vector2, rotation2);
 				if (!gameObject)
 				{
-					Jotunn.Logger.LogWarning("Invalid PieceEntry: " + pieceEntry.name);
+					AllInOne.AllInOnePlugin.Log.LogWarning("Invalid PieceEntry: " + pieceEntry.name);
 					continue;
 				}
 				OnPiecePlaced(gameObject);
 				ZNetView component = gameObject.GetComponent<ZNetView>();
 				if (!component)
 				{
-					Jotunn.Logger.LogWarning($"No ZNetView for {gameObject}!!??");
+					AllInOne.AllInOnePlugin.Log.LogWarning($"No ZNetView for {gameObject}!!??");
 				}
 				else
 				{
@@ -251,7 +251,7 @@ internal class PlacementComponent : ToolComponentBase
 					string[] array = pieceEntry.additionalInfo.Split(new char[1] { ':' });
 					if (array.Length < 2)
 					{
-						Jotunn.Logger.LogWarning($"ItemStand items not found, not adding items @{vector2}");
+						AllInOne.AllInOnePlugin.Log.LogWarning($"ItemStand items not found, not adding items @{vector2}");
 					}
 					else
 					{
@@ -281,7 +281,7 @@ internal class PlacementComponent : ToolComponentBase
 					string[] array2 = pieceEntry.additionalInfo.Split(new char[1] { ':' });
 					if (array2.Length < 2)
 					{
-						Jotunn.Logger.LogWarning($"ArmorStand items not found, not adding items @{vector2}");
+						AllInOne.AllInOnePlugin.Log.LogWarning($"ArmorStand items not found, not adding items @{vector2}");
 					}
 					else
 					{
@@ -314,7 +314,7 @@ internal class PlacementComponent : ToolComponentBase
 					}
 					catch (FormatException)
 					{
-						Jotunn.Logger.LogWarning($"Invalid container contents for {pieceEntry.name} @{vector2}, placing it empty");
+						AllInOne.AllInOnePlugin.Log.LogWarning($"Invalid container contents for {pieceEntry.name} @{vector2}, placing it empty");
 					}
 				}
 				ItemDrop component10 = gameObject.GetComponent<ItemDrop>();
@@ -364,7 +364,7 @@ internal class PlacementComponent : ToolComponentBase
 			}
 			catch (Exception arg2)
 			{
-				Jotunn.Logger.LogWarning($"Error while placing piece line: {pieceEntry.line}\n{arg2}");
+				AllInOne.AllInOnePlugin.Log.LogWarning($"Error while placing piece line: {pieceEntry.line}\n{arg2}");
 			}
 		}
 		if (list.Any())

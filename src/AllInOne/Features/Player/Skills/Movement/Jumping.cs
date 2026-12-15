@@ -8,6 +8,10 @@ namespace AllInOne.SkillFeatures;
 
 public static class Jumping
 {
+	private static float Progress(Character character, float legacyThreshold) =>
+		RewardCurve.Jump(character.GetSkillFactor(Skills.SkillType.Jump), PerkConfig.LinearRewards.Value,
+			PerkConfig.JumpFullRewardLevel.Value, legacyThreshold, PerkConfig.JumpBonusesPastLevel100.Value);
+
 	[HarmonyPatch(typeof(Character))]
 	public static class JumpForcePatch
 	{
@@ -29,17 +33,9 @@ public static class Jumping
 			{
 				return character.m_jumpForce;
 			}
-			float skillFactor = character.GetSkillFactor(Skills.SkillType.Jump);
-			float num = skillFactor * 100f;
-			if (PerkConfig.JumpHeightRequiredLevel.Value > num)
-			{
-				return character.m_jumpForce;
-			}
-			float num2 = PerkConfig.JumpHeightFactor.Value / 100f;
-			float num3 = 1f + (num2 - 1f) * SkillCaps.BonusFactor(skillFactor, PerkConfig.JumpBonusesPastLevel100);
-			float num4 = character.m_jumpForce * num3;
-			Logger.LogDebug(string.Format("Jump force modified: {0} -> {1} (skill: {2}, multiplier: {3})", new object[4] { character.m_jumpForce, num4, num, num3 }));
-			return num4;
+			float progress = Progress(character, PerkConfig.JumpHeightRequiredLevel.Value);
+			float multiplier = RewardCurve.JumpSpeedMultiplier(progress, PerkConfig.JumpHeightFactor.Value, PerkConfig.LinearRewards.Value);
+			return character.m_jumpForce * multiplier;
 		}
 	}
 
@@ -71,16 +67,8 @@ public static class Jumping
 			{
 				return falldmg;
 			}
-			float skillFactor = chara.GetSkillFactor(Skills.SkillType.Jump);
-			float num = skillFactor * 100f;
-			if (PerkConfig.FallDamageReductionRequiredLevel.Value > num)
-			{
-				return falldmg;
-			}
-			float num2 = 1f - Mathf.Clamp01(PerkConfig.FallDamageReductionFactor.Value * SkillCaps.BonusFactor(skillFactor, PerkConfig.JumpBonusesPastLevel100));
-			float num3 = falldmg * num2;
-			Logger.LogDebug($"Fall damage reduced: {falldmg} -> {num3} (reduction: {num2})");
-			return num3;
+			float progress = Progress(chara, PerkConfig.FallDamageReductionRequiredLevel.Value);
+			return falldmg * (1f - Mathf.Clamp01(PerkConfig.FallDamageReductionFactor.Value * progress));
 		}
 
 		private static float ModifyMinFallHeightForDamageBySkill(Character character)
@@ -89,13 +77,8 @@ public static class Jumping
 			{
 				return MinFallDamageHeight;
 			}
-			float skillFactor = character.GetSkillFactor(Skills.SkillType.Jump);
-			float num = skillFactor * 100f;
-			if (PerkConfig.FallDamageHeightRequiredLevel.Value > num)
-			{
-				return MinFallDamageHeight;
-			}
-			return MinFallDamageHeight + PerkConfig.FallDamageHeightBonus.Value * SkillCaps.BonusFactor(skillFactor, PerkConfig.JumpBonusesPastLevel100);
+			float progress = Progress(character, PerkConfig.FallDamageHeightRequiredLevel.Value);
+			return MinFallDamageHeight + PerkConfig.FallDamageHeightBonus.Value * progress;
 		}
 	}
 }

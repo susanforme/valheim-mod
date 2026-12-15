@@ -61,9 +61,20 @@ static class Bindings
                     throw new Exception("Dangling branch in " + method);
         }
 
-        // Reassess caching if walking ever repeats a hash within one update.
         static List<CodeInstruction> Apply(Type type, string name, params object[] args) =>
             ((IEnumerable<CodeInstruction>)type.GetMethod(name, Hidden).Invoke(null, args)).ToList();
+        {
+            var carryTarget = new DynamicMethod("capacity", typeof(float), [typeof(Player)], typeof(Bindings), true);
+            var (il, capacity) = Read(QueryHooks.Unique(typeof(Player), "GetMaxCarryWeight"), carryTarget);
+            Emit(il, Apply(typeof(AllInOne.CarryWeight), "Capacity", capacity));
+            AllInOne.CarryChecks.Run(carryTarget.CreateDelegate<Func<Player, float>>());
+            var (_, pickup) = Read(QueryHooks.Unique(typeof(Player), "AutoPickup"),
+                new DynamicMethod("pickup", typeof(void), Type.EmptyTypes));
+            var patched = Apply(typeof(AllInOne.CarryWeight), "Pickup", pickup);
+            if (patched.Count(op => op.operand is MethodInfo { Name: "PickupLimit" }) != 1)
+                throw new Exception("Auto-pickup weight check missing");
+        }
+        // Reassess caching if walking ever repeats a hash within one update.
         {
             const string method = "LoadChunks";
             var load = QueryHooks.Unique(typeof(ZDOMan), method);

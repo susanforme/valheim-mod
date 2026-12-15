@@ -6,7 +6,6 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using ExtraSnapsMadeEasy.Extensions;
 using ExtraSnapsMadeEasy.ExtraSnapPoints;
 using ExtraSnapsMadeEasy.Models;
@@ -22,62 +21,14 @@ namespace Logging
 {
 	internal static class Log
 	{
-		internal enum InfoLevel
-		{
-			Low,
-			Medium,
-			High
-		}
+		private static AllInOne.ModLog Source => AllInOne.AllInOnePlugin.Log;
 
-		private static ManualLogSource logSource;
-
-		internal static ConfigEntry<InfoLevel> Verbosity { get; set; }
-
-		internal static InfoLevel VerbosityLevel => Verbosity.Value;
-
-		internal static bool IsVerbosityLow => Verbosity.Value >= InfoLevel.Low;
-
-		internal static bool IsVerbosityMedium => Verbosity.Value >= InfoLevel.Medium;
-
-		internal static bool IsVerbosityHigh => Verbosity.Value >= InfoLevel.High;
-
-		internal static void Init(ManualLogSource logSource)
-		{
-			Log.logSource = logSource;
-		}
-
-		internal static void LogDebug(object data)
-		{
-			logSource.LogDebug(data);
-		}
-
-		internal static void LogError(object data)
-		{
-			logSource.LogError(data);
-		}
-
-		internal static void LogFatal(object data)
-		{
-			logSource.LogFatal(data);
-		}
-
-		internal static void LogMessage(object data)
-		{
-			logSource.LogMessage(data);
-		}
-
-		internal static void LogWarning(object data)
-		{
-			logSource.LogWarning(data);
-		}
-
-		internal static void LogInfo(object data, InfoLevel level = InfoLevel.Low)
-		{
-			if (Verbosity == null || VerbosityLevel >= level)
-			{
-				logSource.LogInfo(data);
-			}
-		}
+		internal static void LogDebug(object data) => Source.LogDebug(data);
+		internal static void LogError(object data) => Source.LogError(data);
+		internal static void LogFatal(object data) => Source.LogFatal(data);
+		internal static void LogMessage(object data) => Source.LogMessage(data);
+		internal static void LogWarning(object data) => Source.LogWarning(data);
+		internal static void LogInfo(object data) => Source.LogInfo(data);
 
 		internal static void LogGameObject(GameObject prefab, bool includeChildren = false)
 		{
@@ -226,7 +177,6 @@ namespace ExtraSnapsMadeEasy
 		internal void Initialize()
 		{
 			Instance = this;
-			Log.Init(AllInOne.AllInOnePlugin.Log);
 
 			SetUpConfigEntries();
 			// A dedicated server has no client prefab list during the configuration handshake.
@@ -237,7 +187,6 @@ namespace ExtraSnapsMadeEasy
 
 		private void SetUpConfigEntries()
 		{
-			Log.Verbosity = AllInOne.Settings.Bind("Snaps - 1 - Global", "Verbosity", Log.InfoLevel.Low, Loc.T("MorePrefabs.Verbosity"), Loc.T("config.SnapModule.Verbosity.help"));
 			VanillaManualSnapEnabled = AllInOne.Settings.Bind("Snaps - 1 - Global", "Vanilla Manual Snapping", false, Loc.T("SnapModule.Vanilla_Manual_Snapping"), Loc.T("config.SnapModule.Vanilla_Manual_Snapping.help"));
 			TogglePreciseSnap = AllInOne.Settings.Bind("Snaps - 2 - Manual Snapping", "Toggle Manual+ Snap Mode", KeyCode.CapsLock, Loc.T("SnapModule.Toggle_Manual_Snap_Mode"), Loc.T("config.SnapModule.Toggle_Manual_Snap_Mode.help"));
 			ToggleManualSnap = AllInOne.Settings.Bind("Snaps - 2 - Manual Snapping", "Toggle Manual Snap Mode", KeyCode.F3, Loc.T("SnapModule.Toggle_Manual_Snap_Mode_2"), Loc.T("SnapModule.This_key_will_enable_or_disable_manual"));
@@ -922,7 +871,7 @@ namespace ExtraSnapsMadeEasy.Patches
 			sourcePiece.GetSnapPoints(TempSourceSnapPoints);
 			if (TempSourceSnapPoints.Count == 0)
 			{
-				Log.LogInfo("No snap points on source piece!", Log.InfoLevel.High);
+				Log.LogDebug("No snap points on source piece!");
 				sourceSnap = null;
 				return false;
 			}
@@ -968,7 +917,7 @@ namespace ExtraSnapsMadeEasy.Patches
 			targetPiece.GetSnapPoints(TempTargetSnapPoints);
 			if (TempTargetSnapPoints.Count == 0)
 			{
-				Log.LogInfo("No snap points on target piece!", Log.InfoLevel.High);
+				Log.LogDebug("No snap points on target piece!");
 				targetSnap = null;
 				return false;
 			}
@@ -2401,7 +2350,7 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 
 		public void ClearAddedSnapPoints()
 		{
-			Log.LogInfo($"Clearing {AddedSnapPoints.Count} snap points", Log.InfoLevel.Medium);
+			Log.LogDebug($"Clearing {AddedSnapPoints.Count} snap points");
 			foreach (GameObject addedSnapPoint in AddedSnapPoints)
 			{
 				UnityEngine.Object.DestroyImmediate(addedSnapPoint);

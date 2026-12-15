@@ -483,7 +483,7 @@ namespace ServerSync
 				}
 				catch (Exception ex)
 				{
-					UnityEngine.Debug.LogWarning($"Config value of setting \"{__instance.Definition}\" could not be parsed and will be ignored. Reason: {ex.Message}; Value: {value}");
+					AllInOne.AllInOnePlugin.Log.LogWarning($"Config value of setting \"{__instance.Definition}\" could not be parsed and will be ignored. Reason: {ex.Message}; Value: {value}");
 				}
 				return false;
 			}
@@ -866,7 +866,7 @@ namespace ServerSync
 				{
 					if (Time.unscaledTime > timeout)
 					{
-						UnityEngine.Debug.Log($"Disconnecting {peer.m_uid} after 30 seconds config sending timeout");
+						AllInOne.AllInOnePlugin.Log.LogInfo($"Disconnecting {peer.m_uid} after 30 seconds config sending timeout");
 						peer.m_rpc.Invoke("Error", ZNet.ConnectionStatus.ErrorConnectFailed);
 						ZNet.instance.Disconnect(peer);
 						break;
@@ -1237,7 +1237,7 @@ namespace ServerSync
 				{
 					if (!ZNet.instance || ZNet.instance.HaveStopped || !rpc.IsConnected() ||
 						(!ZNet.instance.IsServer() && !global::ServerSync.ConfigSync.AcceptServer(rpc))) return;
-					UnityEngine.Debug.Log("Received " + versionCheck.DisplayName + " version " + text3 + " and minimum version " + text2 + " from the " + (ZNet.instance.IsServer() ? "client" : "server") + ".");
+					AllInOne.AllInOnePlugin.Log.LogInfo("Received " + versionCheck.DisplayName + " version " + text3 + " and minimum version " + text2 + " from the " + (ZNet.instance.IsServer() ? "client" : "server") + ".");
 					if (ZNet.instance.IsServer())
 					{
 						versionCheck.ValidatedClients.Update(rpc, versionCheck.CurrentVersion, versionCheck.MinimumRequiredVersion, text3, text2);
@@ -1277,7 +1277,7 @@ namespace ServerSync
 			VersionCheck[] array2 = array;
 			foreach (VersionCheck versionCheck in array2)
 			{
-				UnityEngine.Debug.LogWarning(versionCheck.Error(rpc));
+				AllInOne.AllInOnePlugin.Log.LogWarning(versionCheck.Error(rpc));
 			}
 			if (__instance.IsServer())
 			{
@@ -1314,7 +1314,7 @@ namespace ServerSync
 				versionCheck.Initialize();
 				if (versionCheck.ModRequired || __instance.IsServer())
 				{
-					UnityEngine.Debug.Log("Sending " + versionCheck.DisplayName + " version " + versionCheck.CurrentVersion + " and minimum version " + versionCheck.MinimumRequiredVersion + " to the " + (__instance.IsServer() ? "client" : "server") + ".");
+					AllInOne.AllInOnePlugin.Log.LogInfo("Sending " + versionCheck.DisplayName + " version " + versionCheck.CurrentVersion + " and minimum version " + versionCheck.MinimumRequiredVersion + " to the " + (__instance.IsServer() ? "client" : "server") + ".");
 					ZPackage zPackage = new ZPackage();
 					zPackage.Write(versionCheck.Name);
 					zPackage.Write(versionCheck.MinimumRequiredVersion);

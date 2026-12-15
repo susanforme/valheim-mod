@@ -162,6 +162,7 @@ Console.WriteLine("Peer session tests passed.");
 VehicleTests.Run();
 PortalTests.Run();
 DomainTests.Run();
+ShipyardTests.Run();
 PositionTests.Run();
 
 internal sealed class ZNet(bool server)

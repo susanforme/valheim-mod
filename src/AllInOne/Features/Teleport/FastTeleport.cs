@@ -3,7 +3,6 @@ using System;
 using AllInOne;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using QuickTeleport.Teleport;
 
 namespace QuickTeleport
@@ -11,8 +10,6 @@ namespace QuickTeleport
 	internal static class QuickTeleportPlugin
 	{
 		private static ConfigEntry<bool>? _enableQuickTeleport;
-
-		private static ConfigEntry<bool>? _enableTeleportDiagnostics;
 
 		private static ConfigEntry<bool>? _enableFasterPortals;
 
@@ -28,8 +25,8 @@ namespace QuickTeleport
 
 		private static ConfigEntry<ArrivalSafety>? _arrivalSafety;
 
-		private static ManualLogSource Log => AllInOnePlugin.Log;
-		internal static bool DiagnosticsEnabled => _enableTeleportDiagnostics?.Value ?? false;
+		private static ModLog Log => AllInOnePlugin.Log;
+		internal static bool DiagnosticsEnabled => Log.DebugEnabled;
 
 		internal static void Bind()
 		{
@@ -39,7 +36,6 @@ namespace QuickTeleport
 			string group = Loc.T("FastTeleport.QuickTeleport");
 			var seconds = new AcceptableValueRange<float>(0f, 2f);
 			_enableQuickTeleport = AllInOne.Settings.Module(general, "Enable Quick Teleport", true, group, Loc.T("FastTeleport.Enable_Quick_Teleport"), Loc.T("config.FastTeleport.Enable_Quick_Teleport.help"));
-			_enableTeleportDiagnostics = AllInOne.Settings.Module(general, "Enable Teleport Diagnostics", false, group, Loc.T("FastTeleport.Enable_Teleport_Diagnostics"), Loc.T("config.FastTeleport.Enable_Teleport_Diagnostics.help"), local: true);
 			_enableFasterPortals = AllInOne.Settings.Module(portals, "Enable Faster Portals", true, group, Loc.T("FastTeleport.Enable_Faster_Portals"), Loc.T("config.FastTeleport.Enable_Faster_Portals.help"));
 			_portalFadeTime = AllInOne.Settings.Module(portals, "Portal Fade Time", 0.2f, group, Loc.T("FastTeleport.Portal_Fade_Time"), Loc.T("config.FastTeleport.Portal_Fade_Time.help"), range: seconds);
 			_portalLoadSafetyDelay = AllInOne.Settings.Module(portals, "Portal Load Safety Delay", 0.5f, group, Loc.T("FastTeleport.Portal_Load_Safety_Delay"), Loc.T("config.FastTeleport.Portal_Load_Safety_Delay.help"), range: seconds);
@@ -76,7 +72,7 @@ namespace QuickTeleport
 				string text = (policy.Profile.IsPortal ? "portal" : "dungeon");
 				string text2 = (policy.UsedVanillaFallback ? ", native-window fallback" : string.Empty);
 				string text3 = ((policy.FirstReadyAt < 0f) ? string.Empty : $", first-ready={policy.FirstReadyAt:0.000}s, stable-from={policy.StableSince:0.000}s, membership-changes={policy.DestinationMembershipChanges}, revision-changes={policy.DestinationRevisionChanges}, readiness-losses={policy.ReadinessLosses}");
-				Log.LogInfo($"QuickTeleport {text} completed after {policy.Elapsed:0.000}s; safety={policy.Profile.ArrivalSafety}, delay={policy.Profile.LoadSafetyDelay:0.000}s{text3}{text2}.");
+				Log.LogDebug($"QuickTeleport {text} completed after {policy.Elapsed:0.000}s; safety={policy.Profile.ArrivalSafety}, delay={policy.Profile.LoadSafetyDelay:0.000}s{text3}{text2}.");
 			}
 		}
 
@@ -84,7 +80,7 @@ namespace QuickTeleport
 		{
 			if (DiagnosticsEnabled)
 			{
-				Log.LogInfo("QuickTeleport left a " + reason + " teleport to Valheim's normal timing.");
+				Log.LogDebug("QuickTeleport left a " + reason + " teleport to Valheim's normal timing.");
 			}
 		}
 

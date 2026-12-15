@@ -8,7 +8,7 @@ namespace AllInOne.Vehicles;
 
 internal static class VehicleModule
 {
-	private static ConfigEntry<bool> enabled, welcome, diagnostics;
+	private static ConfigEntry<bool> enabled, welcome;
 	private static ConfigEntry<KeyboardShortcut> shortcut;
 	internal static ConfigEntry<float> PortalTargetDetectionRadius, PortalSoundVolume,
 		PortalInteractionDistanceBonus, DungeonInteractionDistanceBonus;
@@ -28,7 +28,6 @@ internal static class VehicleModule
 		PortalSoundVolume = Settings.Module(section, "Sound Volume", 1f, group, Loc.T("VehicleModule.Portal_sound_volume"), Loc.T("config.VehicleModule.Sound_Volume.help"), true, new AcceptableValueRange<float>(0, 1));
 		shortcut = Settings.Module(section, "Open Configuration Hotkey", new KeyboardShortcut(KeyCode.UpArrow, KeyCode.LeftShift), group, Loc.T("VehicleModule.Open_Configuration_Hotkey"), Loc.T("config.VehicleModule.Open_Configuration_Hotkey.help"), true);
 		welcome = Settings.Module(section, "Show Welcome Message", true, group, Loc.T("VehicleModule.Show_Welcome_Message"), Loc.T("config.VehicleModule.Show_Welcome_Message.help"), true);
-		diagnostics = Settings.Module(section, "Diagnostics", false, group, Loc.T("VehicleModule.Diagnostics"), Loc.T("config.VehicleModule.Diagnostics.help"), true);
 		CartsModule.Bind();
 		BoatsModule.Bind();
 	}
@@ -67,7 +66,7 @@ internal static class VehicleModule
 		if (!pressed) return;
 		Settings.SelectTravel();
 		ConfigActions.ShowManager(true);
-		if (diagnostics.Value) AllInOnePlugin.Log.LogInfo(Loc.T("VehicleModule.Travel_shortcut_window_open", shortcut.Value, ConfigActions.ManagerOpen));
+		if (AllInOnePlugin.Log.DebugEnabled) AllInOnePlugin.Log.LogDebug(Loc.T("VehicleModule.Travel_shortcut_window_open", shortcut.Value, ConfigActions.ManagerOpen));
 		welcome.Value = false;
 	}
 

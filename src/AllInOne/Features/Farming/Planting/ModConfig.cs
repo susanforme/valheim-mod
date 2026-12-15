@@ -95,7 +95,6 @@ internal sealed class ModConfig
 	private readonly ConfigEntry<bool> enableScatter;
 	private readonly ConfigEntry<float> positionScatterRadius;
 	private readonly ConfigEntry<float> rotationScatterAngle;
-	private readonly ConfigEntry<bool> enableDebugMessages;
 	private readonly ConfigEntry<bool> globallyAlignGridDirections;
 	private readonly ConfigEntry<bool> minimizeGridSpacing;
 	private readonly ConfigEntry<GridSnappingStyle> gridSnappingStyle;
@@ -210,8 +209,6 @@ internal sealed class ModConfig
 	}
 
 	internal bool RandomizeRotation => randomizeRotation.Value;
-
-	internal bool EnableDebugMessages => enableDebugMessages.Value;
 
 	internal bool GloballyAlignGridDirections => globallyAlignGridDirections.Value;
 
@@ -336,8 +333,6 @@ internal sealed class ModConfig
 			Loc.T("config.Planting.PositionScatterRadius.help"));
 		rotationScatterAngle = Settings.Module("Planting - General", "RotationScatterAngle", 0f, Loc.T("InputPatches.Grid_planting"), Loc.T("Planting.Rotation_Scatter_Angle"),
 			Loc.T("config.Planting.RotationScatterAngle.help"));
-		enableDebugMessages = Settings.Module("Planting - General", "EnableDebugMessages", false, Loc.T("InputPatches.Grid_planting"), Loc.T("Planting.Enable_Debug_Messages"),
-			Loc.T("config.Planting.EnableDebugMessages.help"), local: true);
 		globallyAlignGridDirections = Settings.Module("Planting - Grid", "GloballyAlignGridDirections", true, Loc.T("Planting.Spacing_and_snapping"), Loc.T("Planting.Globally_Align_Grid_Directions"),
 			Loc.T("config.Planting.GloballyAlignGridDirections.help"));
 		minimizeGridSpacing = Settings.Module("Planting - Grid", "MinimizeGridSpacing", false, Loc.T("Planting.Spacing_and_snapping"), Loc.T("Planting.Minimize_Grid_Spacing"),

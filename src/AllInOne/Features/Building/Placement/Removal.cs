@@ -112,7 +112,7 @@ namespace BuildingPieces.Functions
 			{
 				if (piece.gameObject.TryGetComponent<Destructible>(out var component))
 				{
-					Log.LogInfo("Removing destructible piece", Log.InfoLevel.Medium);
+					Log.LogDebug("Removing destructible piece");
 					if (!CreateHitEffects(component) && !SfxManager.HasSfx(component.m_destroyedEffect))
 					{
 						SfxManager.CreateRemovalSfx(piece);
@@ -125,7 +125,7 @@ namespace BuildingPieces.Functions
 
 			private static bool CreateHitEffects(Destructible destructible)
 			{
-				Log.LogInfo("Creating hit effects", Log.InfoLevel.Medium);
+				Log.LogDebug("Creating hit effects");
 				EffectList.EffectData[] array = destructible.m_hitEffect?.m_effectPrefabs;
 				if (array != null && array.Length != 0)
 				{
@@ -146,7 +146,7 @@ namespace BuildingPieces.Functions
 			{
 				if (piece.gameObject.TryGetComponent<MineRock5>(out var component))
 				{
-					Log.LogInfo("Removing MineRock5 piece", Log.InfoLevel.Medium);
+					Log.LogDebug("Removing MineRock5 piece");
 					component.DestroyMineRock5Piece();
 					return true;
 				}
@@ -157,7 +157,7 @@ namespace BuildingPieces.Functions
 			{
 				if (piece.gameObject.TryGetComponent<MineRock>(out var component))
 				{
-					Log.LogInfo("Removing MineRock5 piece", Log.InfoLevel.Medium);
+					Log.LogDebug("Removing MineRock5 piece");
 					component.DestroyMineRockPiece();
 					return true;
 				}
@@ -202,7 +202,7 @@ namespace BuildingPieces.Functions
 				{
 					return piece.m_resources;
 				}
-				Log.LogInfo("Dropping resources for MVBP piece", Log.InfoLevel.Medium);
+				Log.LogDebug("Dropping resources for MVBP piece");
 				if (!piece.IsPlacedByPlayer() && PiecePrefabRegistry.TryGetVanillaPieceResources(piece.gameObject, out var defaultResources) && defaultResources != null)
 				{
 					return defaultResources;
@@ -255,7 +255,7 @@ namespace BuildingPieces.Functions
 						component.DropResources();
 						if (!__instance || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
 						{
-							Log.LogInfo("Piece nview was destroyed during DropResources()", Log.InfoLevel.Medium);
+							Log.LogDebug("Piece nview was destroyed during DropResources()");
 							return false;
 						}
 					}
@@ -332,7 +332,7 @@ namespace BuildingPieces.Functions
 			{
 				if ((bool)__instance && PiecePrefabRegistry.IsManaged(__instance) && __instance.TryGetComponent<Piece>(out var component) && component.IsPlacedByPlayer())
 				{
-					Log.LogInfo("Disabling OnDestroyed drops for player-built object", Log.InfoLevel.Medium);
+					Log.LogDebug("Disabling OnDestroyed drops for player-built object");
 					return false;
 				}
 				return true;

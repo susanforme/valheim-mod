@@ -100,7 +100,7 @@ internal static class PluginInitUtils
 				}
 				else
 				{
-					StaticMembers.Dbgl("Could not find prefab reference for " + deserializedExtraResource.prefabName + ", skipping entry.", logErrors || StaticMembers.config.EnableDebugMessages, LogLevel.Warning);
+					StaticMembers.Dbgl("Could not find prefab reference for " + deserializedExtraResource.prefabName + ", skipping entry.", logErrors, LogLevel.Warning);
 				}
 			}
 		}

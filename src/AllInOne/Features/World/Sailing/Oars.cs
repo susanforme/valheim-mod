@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using BepInEx.Bootstrap;
 using HarmonyLib;
 using Jotunn.Configs;
 using Jotunn.Entities;
@@ -26,11 +27,16 @@ internal static class Oars
 	private static int recipeCount = -1;
 	private static bool recipesAllowed;
 
-	internal static void Initialize() => PrefabManager.OnVanillaPrefabsAvailable += Register;
+	internal static void Initialize()
+	{
+		ShipyardHull.Initialize(Chainloader.PluginInfos.TryGetValue(ShipyardHull.PluginGuid, out var plugin) && plugin.Instance);
+		PrefabManager.OnVanillaPrefabsAvailable += Register;
+	}
 
 	internal static void Shutdown()
 	{
 		PrefabManager.OnVanillaPrefabsAvailable -= Register;
+		ShipyardHull.Initialize(false);
 		recipeDatabase = null;
 		recipeCount = -1;
 	}
@@ -154,7 +160,7 @@ internal static class Oars
 		newSeat.transform.localRotation = Quaternion.identity;
 	}
 
-	internal static bool TrySeatPose(Ship live, Ship prefab, int index, out Chair chair, out Vector3 position)
+	internal static bool TrySeatPose(Ship live, Ship prefab, int prefabId, int index, out Chair chair, out Vector3 position)
 	{
 		chair = null;
 		position = default;
@@ -181,6 +187,7 @@ internal static class Oars
 			if (index < 0 || index >= chairs.Length) return false;
 			chair = chairs[index];
 			if (!IsBench(chair) || chair.name == RaftSeat) return false;
+			if (ShipyardHull.Find(prefabId) is { } hull && !Allows(hull, chair)) return false;
 		}
 		position = root.transform.InverseTransformPoint(chair.m_attachPoint.position);
 		return true;
@@ -206,6 +213,7 @@ internal static class Oars
 	}
 
 	internal static bool IsOarPrefab(string name) => name == Standard || name == Long;
+	internal static bool IsStandard(int hash) => hash == StandardHash;
 
 	internal static bool IsOar(ItemDrop.ItemData item) => item?.m_dropPrefab && IsOarPrefab(item.m_dropPrefab.name);
 
@@ -215,6 +223,9 @@ internal static class Oars
 	internal static Chair[] Chairs(Ship ship) => ship.GetComponentsInChildren<Chair>(true);
 
 	internal static bool IsBench(Chair chair) => chair && chair.m_attachPoint && chair.m_name != "$ship_holdfast";
+
+	private static bool Allows(ShipyardHull hull, Chair chair) =>
+		hull.Allows(chair.m_inShip, chair.gameObject.activeSelf, chair.name, chair.m_attachAnimation);
 
 	internal static bool TryGetSeat(Player player, out Ship ship, out int seat)
 	{
@@ -229,12 +240,17 @@ internal static class Oars
 	{
 		ship = null;
 		chair = null;
-		if (!player || !player.IsAttachedToShip() || player.GetDoodadController() != null) return false;
+		if (!player) return false;
+		bool onShip = player.IsAttachedToShip();
+		if (!onShip && (!ShipyardHull.Enabled || !player.IsAttached())) return false;
+		if (player.GetDoodadController() != null) return false;
 		var point = player.GetAttachPoint();
 		chair = point ? point.GetComponentInParent<Chair>() : null;
 		if (!IsBench(chair)) return false;
 		ship = chair.GetComponentInParent<Ship>();
-		return ship && ship.m_nview && ship.m_nview.IsValid();
+		if (!ship || !ship.m_nview || !ship.m_nview.IsValid()) return false;
+		if (!ShipyardHull.Enabled || ShipyardHull.Find(ship.m_nview.GetZDO().GetPrefab()) is not { } hull) return onShip;
+		return point == chair.m_attachPoint && onShip == chair.m_inShip && Allows(hull, chair);
 	}
 
 	internal static bool HasMatchingOar(Player player, Ship ship)

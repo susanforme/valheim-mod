@@ -44,7 +44,7 @@ public static class PrefabCreator
 		GameObject itemPrefab = ObjectDB.instance.GetItemPrefab(itemId);
 		if (itemPrefab == null)
 		{
-			Debug.LogWarning("[PrefabCreator] Could not find item prefab (" + itemId + ")");
+			AllInOnePlugin.Log.LogWarning("[PrefabCreator] Could not find item prefab (" + itemId + ")");
 			return null;
 		}
 		Recipe recipe = ScriptableObject.CreateInstance<Recipe>();
@@ -57,9 +57,9 @@ public static class PrefabCreator
 		{
 			if (!CraftingStations.ContainsKey(recipeConfig.craftingStation))
 			{
-				Debug.LogWarning("[PrefabCreator] Could not find crafting station (" + itemId + "): " + recipeConfig.craftingStation);
+				AllInOnePlugin.Log.LogWarning("[PrefabCreator] Could not find crafting station (" + itemId + "): " + recipeConfig.craftingStation);
 				string text = string.Join(", ", CraftingStations.Keys);
-				Debug.Log("[PrefabCreator] Available Stations: " + text);
+				AllInOnePlugin.Log.LogInfo("[PrefabCreator] Available Stations: " + text);
 				return null;
 			}
 			else
@@ -71,9 +71,9 @@ public static class PrefabCreator
 		{
 			if (!CraftingStations.ContainsKey(recipeConfig.repairStation))
 			{
-				Debug.LogWarning("[PrefabCreator] Could not find repair station (" + itemId + "): " + recipeConfig.repairStation);
+				AllInOnePlugin.Log.LogWarning("[PrefabCreator] Could not find repair station (" + itemId + "): " + recipeConfig.repairStation);
 				string text2 = string.Join(", ", CraftingStations.Keys);
-				Debug.Log("[PrefabCreator] Available Stations: " + text2);
+				AllInOnePlugin.Log.LogInfo("[PrefabCreator] Available Stations: " + text2);
 			}
 			else
 			{
@@ -86,7 +86,7 @@ public static class PrefabCreator
 			GameObject itemPrefab2 = ObjectDB.instance.GetItemPrefab(resource.item);
 			if (itemPrefab2 == null)
 			{
-				Debug.LogError("[PrefabCreator] Could not find requirement item (" + itemId + "): " + resource.item);
+				AllInOnePlugin.Log.LogError("[PrefabCreator] Could not find requirement item (" + itemId + "): " + resource.item);
 				return null;
 			}
 			list.Add(new Piece.Requirement
@@ -104,7 +104,7 @@ public static class PrefabCreator
 		Recipe recipe = CreateRecipe(name, itemId, recipeConfig);
 		if (recipe == null)
 		{
-			Debug.LogError("[PrefabCreator] Failed to create recipe (" + name + ")");
+			AllInOnePlugin.Log.LogError("[PrefabCreator] Failed to create recipe (" + name + ")");
 			return null;
 		}
 		return AddNewRecipe(recipe);
@@ -114,7 +114,7 @@ public static class PrefabCreator
 	{
 		if (ObjectDB.instance.m_recipes.Exists(x => x && x.name == recipe.name)) return null;
 		ObjectDB.instance.m_recipes.Add(recipe);
-		Debug.Log("[PrefabCreator] Added recipe: " + recipe.name);
+		AllInOnePlugin.Log.LogInfo("[PrefabCreator] Added recipe: " + recipe.name);
 		return recipe;
 	}
 }

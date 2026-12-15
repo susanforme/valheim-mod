@@ -53,7 +53,7 @@ internal static partial class PlantGrid
 			PlantGhostController.BuildGrid(__instance.m_placementGhost);
 			if (PerkConfig.FarmingMultiPlantPersistOrientation.Value && __instance.m_placeRotation != __state)
 			{
-				if (PerkConfig.EnableDebugMode.Value)
+				if (Logger.DebugEnabled)
 				{
 					Logger.LogDebug($"[Multiplant/setup] restoring placeRot {__instance.m_placeRotation} -> {__state}");
 				}
@@ -94,7 +94,7 @@ internal static partial class PlantGrid
 			{
 				PlantGridState.SaveOrientation();
 				__instance.m_placeRotation = __state;
-				if (PerkConfig.EnableDebugMode.Value)
+				if (Logger.DebugEnabled)
 				{
 					Logger.LogDebug($"[Multiplant/place] persist=True randomInit={piece.m_randomInitBuildRotation} " + $"placeRot restored to {__state} baseYaw={PlantGridState.BaseRotation.eulerAngles.y:F0} " + $"savedRow={PlantGridState.HeadingOf(PlantGridState.SavedRowDirection):F0}");
 				}

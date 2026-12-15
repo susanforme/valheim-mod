@@ -26,7 +26,7 @@ internal static class DualMasteryCompat
 		}
 		catch (Exception ex)
 		{
-			if (SkillServices.Settings != null && SkillServices.Settings.LogCompatibility.Value && SkillServices.Log != null)
+			if (SkillServices.Log != null)
 			{
 				SkillServices.Log.LogWarning("[BES/DualMastery] Could not seed Dual Mastery skill for provider discovery: " + ex.GetBaseException().Message);
 			}

@@ -103,17 +103,10 @@ internal class WeaponSkill
 	{
 		public static float Apply(float duration, ItemDrop.ItemData item)
 		{
-			if (Player.m_localPlayer == null)
-			{
-				return duration;
-			}
-			float num = Player.m_localPlayer.GetSkillFactor(item.m_shared.m_skillType) * 100f;
-			float num2 = 1f + SkillCaps.BonusLevel(num, PerkConfig.WeaponSkillBonusesPastLevel100) / 100f * PerkConfig.WeaponSkillEquipSpeedFactor.Value;
-			if (num >= (float)PerkConfig.WeaponSkillEquipRequiredLevel.Value)
-			{
-				return duration / num2;
-			}
-			return duration;
+			if (!Settings.Ready || !PerkConfig.EnableWeaponSkill.Value || Player.m_localPlayer == null) return duration;
+			float factor = Player.m_localPlayer.GetSkillFactor(item.m_shared.m_skillType);
+			if (!PerkConfig.LinearRewards.Value && factor * 100f < PerkConfig.WeaponSkillEquipRequiredLevel.Value) return duration;
+			return duration / (1f + SkillCaps.BonusFactor(factor, PerkConfig.WeaponSkillBonusesPastLevel100) * PerkConfig.WeaponSkillEquipSpeedFactor.Value);
 		}
 	}
 

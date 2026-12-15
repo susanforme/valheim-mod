@@ -81,7 +81,7 @@ public class ShaderReplacment
 		}
 		catch (Exception ex)
 		{
-			Debug.LogWarning("[BalrondExtraSkills] Shader replacement failed for material '" + material.name + "': " + ex.Message);
+			AllInOnePlugin.Log.LogWarning("[BalrondExtraSkills] Shader replacement failed for material '" + material.name + "': " + ex.Message);
 		}
 	}
 

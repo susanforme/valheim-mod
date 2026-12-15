@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
 using System.Text;
-using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
@@ -153,7 +152,7 @@ internal static class SkillPersistence
 				value.m_accumulator = Mathf.Max(0f, accumulator);
 				if (SkillServices.Log != null)
 				{
-					ManualLogSource log = SkillServices.Log;
+					ModLog log = SkillServices.Log;
 					string[] obj2 = new string[5] { "[BES persistence] Recovered skill ", null, null, null, null };
 					int num = (int)key;
 					obj2[1] = num.ToString();
@@ -168,8 +167,7 @@ internal static class SkillPersistence
 
 	internal static void LogState(string phase, Player player)
 	{
-		ExtraSkillsConfig settings = SkillServices.Settings;
-		if (settings == null || !settings.LogCompatibility.Value || SkillServices.Log == null || player == null)
+		if (SkillServices.Log?.InfoEnabled != true || player == null)
 		{
 			return;
 		}

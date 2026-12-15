@@ -30,8 +30,8 @@ internal static class Settings
 
 	private static readonly HashSet<string> LocalKeys = new HashSet<string>(StringComparer.Ordinal)
 	{
-		"Verbosity", "IsDebug", "ResourceCostString", "FlashColor", "UnFlashColor", "PulledMessage",
-		"PreventModKey", "PullItemsKey", "FillAllModKey", "EnableDebugMode", "Verbose Logging", "Notification Type",
+		"ResourceCostString", "FlashColor", "UnFlashColor", "PulledMessage",
+		"PreventModKey", "PullItemsKey", "FillAllModKey", "Notification Type",
 		"ShowAllRequirements", "ShowSecretAchievements", "ShowHaveCount", "ShowUsedIn", "ShowChestSlots",
 		"ShowQuickSlotBar", "QuickSlotBarX", "QuickSlotBarY", "QuickSlotBarSize", "QuickSlotBarOpacity",
 		"QuickSlotBarHideInInventory", "HighlightRows", "QuickSlotTint", "EquipmentTint", "QualityColors",
@@ -60,7 +60,10 @@ internal static class Settings
 		Loc.Init(Dedicated);
 		File.SaveOnConfigSet = false;
 		registrations = new();
-		presets = ReadPresets(Path.ChangeExtension(file.ConfigFilePath, "defaults.cfg"));
+		presets = ReadPresets(Path.ChangeExtension(file.ConfigFilePath, "defaults.cfg"), out var warning);
+		AllInOnePlugin.Log.Level = Bind("0. Menu", "LogLevel", LogOutput.Warning, Loc.T("Settings.LogLevel"),
+			Loc.T("config.Settings.LogLevel.help"));
+		if (warning != null) AllInOnePlugin.Log.LogWarning(warning);
 		LegacyModuleConfig.Begin(file);
 		topicFilter = Bind("0. Menu", "TopicFilter", ConfigLabels.All, Loc.T("Settings.Topic_Filter"),
 			Loc.T("config.Settings.TopicFilter.help"),
@@ -70,8 +73,9 @@ internal static class Settings
 
 	// The pack ships only defaults. Never let an installer-generated value look like
 	// an explicit player setting and mask a value imported from an independent mod.
-	private static IDictionary<ConfigDefinition, string> ReadPresets(string path)
+	private static IDictionary<ConfigDefinition, string> ReadPresets(string path, out string warning)
 	{
+		warning = null;
 		if (!System.IO.File.Exists(path)) return null;
 		try
 		{
@@ -83,7 +87,7 @@ internal static class Settings
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("config.schema.preset", Path.GetFileName(path), error.Message));
+			warning = Loc.T("config.schema.preset", Path.GetFileName(path), error.Message);
 			return null;
 		}
 	}

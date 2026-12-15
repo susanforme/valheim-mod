@@ -44,7 +44,7 @@ internal static class Styler
 		}
 		ApplyRules(root, options, styleReport);
 		UILog.Debug($"styled '{root.name}': {styleReport}");
-		if (UILog.Verbose && styleReport.UnresolvedSprites.Count > 0)
+		if (AllInOnePlugin.Log.DebugEnabled && styleReport.UnresolvedSprites.Count > 0)
 		{
 			UILog.Debug("no game sprite named: " + string.Join(", ", styleReport.UnresolvedSprites.ToArray()));
 		}

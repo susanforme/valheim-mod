@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
@@ -69,7 +68,7 @@ namespace AllInOne
 
 		private static GroundType m_cachedGroundType;
 
-		public static ManualLogSource Logger;
+		internal static ModLog Logger;
 
 		private static ConfigEntry<bool> enabled;
 		private static bool Active => AllInOne.Settings.Ready && enabled.Value;

@@ -47,6 +47,10 @@ public static class AnimalWhisper
 		public int level;
 
 		public int bonus;
+
+		public float rate;
+
+		public bool fractional;
 	}
 
 	[HarmonyPatch(typeof(Beehive), "Awake")]
@@ -236,50 +240,39 @@ public static class AnimalWhisper
 		}
 	}
 
-	public static int HoneyHarvestBonus(int honey)
+	private static float HoneyBonusRate()
 	{
-		if (!Bees || Player.m_localPlayer == null || honey <= 0)
-		{
-			return 0;
-		}
-		if (Player.m_localPlayer.GetSkillLevel(AnimalHandling) < (float)PerkConfig.BetterBeesLevel.Value)
-		{
-			return 0;
-		}
-		return RollBonusAmount((float)honey * PerkConfig.BeeHoneyOutputIncreaseBySkill.Value * Player.m_localPlayer.GetBonusSkillFactor(AnimalHandling, PerkConfig.AnimalHandlingBonusesPastLevel100));
+		var player = Player.m_localPlayer;
+		if (!Bees || player == null || (!PerkConfig.LinearRewards.Value &&
+			player.GetSkillLevel(AnimalHandling) < PerkConfig.BetterBeesLevel.Value)) return 0f;
+		return PerkConfig.BeeHoneyOutputIncreaseBySkill.Value *
+			player.GetBonusSkillFactor(AnimalHandling, PerkConfig.AnimalHandlingBonusesPastLevel100);
 	}
 
 	internal static int ShownHoneyBonus(Beehive hive, int level)
 	{
-		if (!Bees) return 0;
-		if (hive_bonuses.TryGetValue(hive, out var value) && value.level == level)
-		{
-			return value.bonus;
-		}
-		int num = HoneyHarvestBonus(level);
-		if (ZenBeehive.HandlesExtraction)
-		{
-			num = Mathf.Clamp(num, 0, ZenBeehive.StackRoom(hive, level));
-		}
-		RememberShownHoneyBonus(hive, level, num);
-		return num;
+		if (!Bees || level <= 0) return 0;
+		float rate = HoneyBonusRate();
+		if (hive_bonuses.TryGetValue(hive, out var value) && value.level == level && value.rate == rate &&
+			value.fractional == PerkConfig.AnimalHandlingFractionalDropsAsChance.Value) return value.bonus;
+		int bonus = RollBonusAmount(level * rate);
+		if (ZenBeehive.HandlesExtraction) bonus = Mathf.Clamp(bonus, 0, ZenBeehive.StackRoom(hive, level));
+		RememberShownHoneyBonus(hive, level, bonus, rate);
+		return bonus;
 	}
 
-	internal static void RememberShownHoneyBonus(Beehive hive, int level, int bonus)
+	internal static void RememberShownHoneyBonus(Beehive hive, int level, int bonus, float? rate = null)
 	{
-		if (hive_bonuses.TryGetValue(hive, out var value))
+		if (!Bees) return;
+		if (!hive_bonuses.TryGetValue(hive, out var value))
 		{
-			value.level = level;
-			value.bonus = bonus;
+			value = new HiveBonus();
+			hive_bonuses.Add(hive, value);
 		}
-		else
-		{
-			hive_bonuses.Add(hive, new HiveBonus
-			{
-				level = level,
-				bonus = bonus
-			});
-		}
+		value.level = level;
+		value.bonus = bonus;
+		value.rate = rate ?? HoneyBonusRate();
+		value.fractional = PerkConfig.AnimalHandlingFractionalDropsAsChance.Value;
 	}
 
 	private static void HarvesterCollects(Beehive hive, int honey)

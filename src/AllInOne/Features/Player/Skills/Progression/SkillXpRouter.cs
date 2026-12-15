@@ -50,7 +50,7 @@ internal static class SkillXpRouter
 		var skills = player.GetSkills();
 		if (skills == null) return;
 		skills.RaiseSkill(type, amount);
-		if (SkillServices.Settings?.LogSkillXpEvents.Value == true)
-			SkillServices.Log?.LogInfo($"[XP] {type} base={amount:0.###} source={source}");
+		if (Logger.DebugEnabled)
+			Logger.LogDebug($"[XP] {type} base={amount:0.###} source={source}");
 	}
 }

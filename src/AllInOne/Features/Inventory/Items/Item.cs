@@ -1447,7 +1447,7 @@ internal class Item
 					}
 					else
 					{
-						Debug.LogWarning("Custom crafting station '" + ((itemConfig == null || list.Count > 0) ? station.custom : itemConfig.customTable.Value) + "' does not exist");
+						AllInOne.AllInOnePlugin.Log.LogWarning("Custom crafting station '" + ((itemConfig == null || list.Count > 0) ? station.custom : itemConfig.customTable.Value) + "' does not exist");
 					}
 				}
 				else

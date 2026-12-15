@@ -99,9 +99,11 @@ public static class AnimalBonusStar
 		if (!AllInOne.Settings.Ready || !Enabled || !creature || !creature.IsValid() || !creature.IsOwner() ||
 			!TryGetLevel(creature.gameObject, out int level, out var name) || !BelowCap(level)) return;
 		var player = Player.GetClosestPlayer(position, range);
-		if (!player || AnimalTaming.PublishedLevel(player) < PerkConfig.AnimalBonusStarRequiredLevel.Value) return;
+		if (!player) return;
+		int skillLevel = AnimalTaming.PublishedLevel(player);
+		if (skillLevel <= 0 || (!PerkConfig.LinearRewards.Value && skillLevel < PerkConfig.AnimalBonusStarRequiredLevel.Value)) return;
 		// The owner resolves a single roll on the transition. No incoming grant requests.
-		float chance = AnimalTaming.PublishedSkillFactor(player) * PerkConfig.AnimalBonusStarChance.Value;
+		float chance = SkillCaps.BonusFactor(skillLevel / 100f, PerkConfig.AnimalHandlingBonusesPastLevel100) * PerkConfig.AnimalBonusStarChance.Value;
 		if (!(UnityEngine.Random.value < chance)) return;
 		if (player == Player.m_localPlayer)
 			player.Message(MessageHud.MessageType.TopLeft, Loc.GameText("$animal_bonus_star").Replace("{0}", Loc.GameText(name)));

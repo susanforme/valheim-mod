@@ -17,7 +17,7 @@ internal static class Rules
 	internal static ConfigEntry<float> MaxDelay, Flicker, BossRange;
 	internal static ConfigEntry<float> Retention;
 
-	internal static ConfigEntry<bool> Diagnostics, SceneQueries, SpawnQueries, SupportGroups, TerrainJobs, SaveJobs;
+	internal static ConfigEntry<bool> SceneQueries, SpawnQueries, SupportGroups, TerrainJobs, SaveJobs;
 	internal static ConfigEntry<bool> NavigationTiles, SolidHeights, SupportPairs;
 	internal static ConfigEntry<bool> MeshBake, VertexColors, WorldLoading;
 	internal static ConfigEntry<bool> FieldReads, ActiveAreas, MistQueries, VegetationSamples;
@@ -36,8 +36,6 @@ internal static class Rules
 		const string memory = "Fixes - Server Memory";
 		ConfigEntry<bool> Fix(string key, string group = correctness, bool enabled = true, bool local = false) =>
 			ExtensionSettings.Bind("CommunityPatch", group, key, enabled, local: local);
-
-		Diagnostics = Fix("Performance diagnostics", performance, false, local: true);
 		DisplayBudget = ExtensionSettings.Bind("CommunityPatch", "Client config", "Display work budget", 2f, new AcceptableValueRange<float>(0.25f, 10f), local: true);
 		MeshBake = Fix("Async terrain collision baking", performance);
 		VertexColors = Fix("Parallel terrain vertex colors", performance);

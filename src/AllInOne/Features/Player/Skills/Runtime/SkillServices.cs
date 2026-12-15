@@ -1,4 +1,3 @@
-using BepInEx.Logging;
 using HarmonyLib;
 
 namespace AllInOne.SkillFeatures;
@@ -7,7 +6,7 @@ internal static class SkillServices
 {
 	internal static BepInEx.BaseUnityPlugin Instance;
 
-	internal static ManualLogSource Log;
+	internal static ModLog Log;
 
 	internal static Harmony HarmonyInstance;
 

@@ -35,8 +35,10 @@ internal static partial class RowingCrew
 		StopSounds();
 	}
 
-	private static (string Image, float Width, float Length, float Offset) Shape(Ship ship) =>
-		Utils.GetPrefabName(ship.gameObject) switch
+	private static (string Image, float Width, float Length, float Offset) Shape(Ship ship)
+	{
+		if (ShipyardHull.Enabled && ShipyardHull.Find(ship.m_nview.GetZDO().GetPrefab()) is { } hull) return hull.Shape;
+		return Utils.GetPrefabName(ship.gameObject) switch
 		{
 			"Raft" => ("ship_raft", 7.2f, 7.2f, 0f),
 			"Karve" => ("ship_karve", 3.9f, 12.61f, .035f),
@@ -46,6 +48,7 @@ internal static partial class RowingCrew
 				Mathf.Max(.5f, ship.m_floatCollider.size.z), ship.m_floatCollider.center.z),
 			_ => ("ship_longship", 6.7f, 24.4f, 0f)
 		};
+	}
 
 	internal static void Draw()
 	{

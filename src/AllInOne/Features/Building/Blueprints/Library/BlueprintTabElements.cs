@@ -31,7 +31,7 @@ internal class BlueprintTabElements
 		}
 		catch (Exception arg)
 		{
-			Jotunn.Logger.LogDebug($"Failed in BlueprintTabElements: {arg}");
+			AllInOne.AllInOnePlugin.Log.LogDebug($"Failed in BlueprintTabElements: {arg}");
 		}
 	}
 }
