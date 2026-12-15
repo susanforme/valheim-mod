@@ -31,7 +31,7 @@ internal static partial class StorageTransfers
 	private static List<Container> WarehouseBoxes(Player player)
 	{
 		var center = player.transform.position;
-		var area = WarehouseBase.At(center);
+		var area = BaseDetection.At(center);
 		if (!area.Inside) return new();
 		return ContainerScanner.Candidates(center, area.Reach)
 			.Where(box => LogisticsModule.Access(box, player) && CheckPieceConfigs(box) && !StoragePreferences.IsSkipped(box))

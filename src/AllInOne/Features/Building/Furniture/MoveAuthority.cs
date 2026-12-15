@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne.Furniture;
@@ -228,7 +227,8 @@ internal static class MoveAuthority
 			!Actor(lease, out var position) || !(Vector3.Distance(position, lease.To) <= MoveModule.Grip) ||
 			!(Vector3.Distance(lease.From, lease.To) <= MoveModule.Carry) ||
 			!(Vector3.Distance(position, lease.From) <= MoveModule.Carry) ||
-			!Source(lease, out var record, out var prefab) || !PlacementRules.CanChange(lease.To, lease.User) || !Station(prefab.GetComponent<Piece>(), lease)) return false;
+			!Source(lease, out var record, out var prefab) || !PlacementRules.CanChange(lease.To, lease.User) ||
+			!StationCoverage.CanPlace(prefab.GetComponent<Piece>(), lease.To, lease.Id)) return false;
 		// The sign bit records an identity rotation, which vanilla omits on the wire.
 		lease.Expected = (lease.Previous & long.MaxValue) + 1;
 		if (rotation.eulerAngles == Vector3.zero) lease.Expected |= long.MinValue;
@@ -266,74 +266,5 @@ internal static class MoveAuthority
 		ZDOMan.instance.ForceSendZDO(lease.Id);
 		SyncMovedPiece.Refresh(record);
 		return true;
-	}
-
-	private static readonly Action<ZDOMan, Vector2s, List<ZDO>, HashSet<ZoneSystem.SectorIndex>> Find =
-		AccessTools.MethodDelegate<Action<ZDOMan, Vector2s, List<ZDO>, HashSet<ZoneSystem.SectorIndex>>>(
-			AccessTools.Method(typeof(ZDOMan), "FindObjects", new[] { typeof(Vector2s), typeof(List<ZDO>), typeof(HashSet<ZoneSystem.SectorIndex>) }));
-
-	private static bool Station(Piece piece, Lease lease)
-	{
-		var target = lease.To;
-		var station = piece.m_craftingStation;
-		var extension = piece.GetComponent<StationExtension>();
-		bool hasBench = !station || ZoneSystem.instance.GetGlobalKey(GlobalKeys.NoWorkbench);
-		bool connected = !extension;
-		if (hasBench && connected) return true;
-		float range = hasBench ? 0f : AllInOnePlugin.StationRangeEnabled.Value ? AllInOnePlugin.StationBuildRange.Value : station.m_rangeBuild;
-		float bonus = hasBench ? 0f : station.m_extraRangePerLevel;
-		var sector = ZoneSystem.GetZone(target);
-		var seen = new HashSet<ZoneSystem.SectorIndex>();
-		var objects = new List<ZDO>();
-		// Include unloaded stations on dedicated servers. Don't consult the host's camera or build GUI.
-		float extent = Mathf.Max(range + bonus * 10f, extension ? extension.m_maxStationDistance : 0f);
-		int radius = Mathf.Max(1, Mathf.CeilToInt((extent + 10f) / 64f));
-		for (int x = -radius; x <= radius; ++x)
-			for (int y = -radius; y <= radius; ++y)
-				Find(ZDOMan.instance, new Vector2s(sector.x + x, sector.y + y), objects, seen);
-		var benches = new List<Vector3>();
-		var upgrades = new List<(StationExtension Type, Vector3 Position)>();
-		var types = new Dictionary<int, (CraftingStation Bench, StationExtension Upgrade)>();
-		foreach (var obj in objects)
-		{
-			if (obj.m_uid == lease.Id || obj.GetFloat(ZDOVars.s_health, 1f) <= 0) continue;
-			int hash = obj.GetPrefab();
-			if (!types.TryGetValue(hash, out var type))
-			{
-				var prefab = ZNetScene.instance.GetPrefab(hash);
-				type = prefab ? (prefab.GetComponent<CraftingStation>(), prefab.GetComponent<StationExtension>()) : default;
-				types.Add(hash, type);
-			}
-			if (type.Bench)
-			{
-				float distance = Vector3.Distance(obj.GetPosition(), target);
-				if (!connected && extension.m_craftingStation && type.Bench.m_name == extension.m_craftingStation.m_name &&
-					distance < extension.m_maxStationDistance) connected = true;
-				if (!hasBench && type.Bench.m_name == station.m_name)
-				{
-					if (distance < range) hasBench = true;
-					else if (bonus > 0f) benches.Add(obj.GetPosition());
-				}
-				if (connected && hasBench) return true;
-			}
-			if (!hasBench && bonus > 0f && type.Upgrade && type.Upgrade.m_craftingStation &&
-				type.Upgrade.m_craftingStation.m_name == station.m_name) upgrades.Add((type.Upgrade, obj.GetPosition()));
-		}
-		if (!connected) return false;
-		// Like StationExtension.FindExtensions, count non-stackable upgrades once by name.
-		var names = new HashSet<string>();
-		foreach (var bench in benches)
-		{
-			names.Clear();
-			float actual = range;
-			foreach (var upgrade in upgrades)
-			{
-				if (Vector3.Distance(bench, upgrade.Position) >= upgrade.Type.m_maxStationDistance) continue;
-				var part = upgrade.Type.GetComponent<Piece>();
-				if (part && (names.Add(part.m_name) || upgrade.Type.m_stack)) actual += bonus;
-			}
-			if (Vector3.Distance(bench, target) < actual) return true;
-		}
-		return false;
 	}
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using AllInOne.Logistics;
 using BepInEx.Configuration;
 using HarmonyLib;
 using UnityEngine;
@@ -197,7 +196,7 @@ internal static class BoatDismantle
 		if (!table || !table.m_canRemovePieces || !prefab || !table.m_pieces.Contains(prefab) ||
 			!prefab.TryGetComponent<Ship>(out var vessel) || !prefab.TryGetComponent<Piece>(out var piece) ||
 			!InReach(vessel, record, position, offset) || !WorldAccess.CanChange(record, user) ||
-			Location.IsInsideNoBuildLocation(record.GetPosition()) || !HasStation(piece, position))
+			Location.IsInsideNoBuildLocation(record.GetPosition()) || !StationCoverage.HasRequiredStation(piece.m_craftingStation, position))
 		{
 			Reply(requester, sequence, Result.Denied);
 			return;
@@ -262,39 +261,6 @@ internal static class BoatDismantle
 		var bounds = new Bounds(hull.center, hull.size);
 		bounds.Expand(new Vector3(5f, 12f, 7f));
 		return bounds.Contains(hit);
-	}
-
-	private static bool HasStation(Piece piece, Vector3 position)
-	{
-		var bench = piece.m_craftingStation;
-		if (!bench || ZoneSystem.instance.GetGlobalKey(GlobalKeys.NoWorkbench)) return true;
-		if (CraftingStation.HaveBuildStationInRange(bench.m_name, position)) return true;
-		float range = AllInOnePlugin.StationRangeEnabled.Value ? AllInOnePlugin.StationBuildRange.Value : bench.m_rangeBuild;
-		float max = range + bench.m_extraRangePerLevel * 10f;
-		var nearby = LogisticsWorld.Nearby(position, max + 10f);
-		foreach (var record in nearby)
-		{
-			if (record.GetFloat(ZDOVars.s_health, 1f) <= 0) continue;
-			var prefab = ZNetScene.instance.GetPrefab(record.GetPrefab());
-			if (!prefab || !prefab.TryGetComponent<CraftingStation>(out var station) || station.m_name != bench.m_name) continue;
-			var delta = record.GetPosition() - position;
-			delta.y = 0;
-			if (delta.sqrMagnitude < range * range) return true;
-			if (delta.sqrMagnitude >= max * max) continue;
-			var names = new HashSet<string>();
-			float actual = range;
-			foreach (var extension in nearby)
-			{
-				var go = ZNetScene.instance.GetPrefab(extension.GetPrefab());
-				if (!go || !go.TryGetComponent<StationExtension>(out var part) || !part.m_craftingStation ||
-					part.m_craftingStation.m_name != bench.m_name || extension.GetFloat(ZDOVars.s_health, 1f) <= 0 ||
-					Vector3.Distance(extension.GetPosition(), record.GetPosition()) >= part.m_maxStationDistance) continue;
-				if (go.TryGetComponent<Piece>(out var upgrade) && (names.Add(upgrade.m_name) || part.m_stack))
-					actual += bench.m_extraRangePerLevel;
-			}
-			if (delta.sqrMagnitude < actual * actual) return true;
-		}
-		return false;
 	}
 
 	private static Result Inspect(Ship ship)

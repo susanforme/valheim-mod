@@ -57,7 +57,7 @@ internal static class StoragePreferences
 	{
 		if (!Load()) return false;
 		var center = cargo ? cargo.transform.position : loaded.transform.position;
-		float radius = cargo ? LogisticsModule.CargoRange : WarehouseBase.At(center).Reach;
+		float radius = cargo ? LogisticsModule.CargoRange : BaseDetection.At(center).Reach;
 		// Include temporarily unloaded records too. A server can still see a
 		// valid box on the other side of a sector boundary.
 		var ids = Skipped.Where(id => ZDOMan.instance.GetZDO(id) is not ZDO zdo ||

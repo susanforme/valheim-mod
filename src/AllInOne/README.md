@@ -76,6 +76,12 @@
 
 新增功能时，把实现和相关 Harmony 补丁放在同一个功能目录。客户端通过 `PatchEach()` 扫描程序集，专服只注册 `ServerPatch()` 选定的网络及世界处理逻辑。如果多个补丁作用于同一方法且有先后要求，在 [PatchOrder.cs](Core/PatchOrder.cs) 中指定后注册的类型。默认顺序为 0，数字越大越晚注册。
 
+### 基地与制作站范围
+
+各模块统一用 [BaseDetection.At(origin)](Core/BaseDetection.cs) 查询基地。[返回结果](Core/BaseCoverage.cs) 的 `Inside` 表示起点在工作台建造范围内，`Contains(target)` 要求同一张工作台同时覆盖起点和目标。两者只计算水平距离，边界不计入。多张工作台可同时覆盖起点，不能靠相邻工作台继续向外延伸。`Reach` 仅用于筛选候选对象。
+
+客户端查询用于预览。服务端根据实际发送者的位置重新判断，另行校验守护石、容器权限和占用状态。拆船和家具移动按部件指定的制作站调用 [StationCoverage](Core/StationCoverage.cs)，家具移动还会检查高度和扩展件连接。
+
 ## 语言与翻译
 
 AllInOne 直接使用 Valheim 的语言设置。简体和繁体中文共用 [zh.json](Localization/Translations/zh.json)，其余语言使用 [en.json](Localization/Translations/en.json)。两个词库随 DLL 发布，不需要安装 ValheimCN。专服使用内置英文，不向客户端下发语言偏好。

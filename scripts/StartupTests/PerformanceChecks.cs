@@ -207,12 +207,15 @@ namespace AllInOne.Logistics
     {
         static int scans;
         static readonly List<ZDO> World = new();
-        static int Extent(float radius) => (int)Math.Ceiling(radius / 64);
         static bool HasContainer(int prefab) => prefab == 1;
-        static void Fill(Vector2s sector, int extent, List<ZDO> output, HashSet<ZoneSystem.SectorIndex> seen)
+        static class WorldSectors
         {
-            scans++;
-            output.AddRange(World);
+            internal static int Extent(float radius) => (int)Math.Ceiling(radius / 64);
+            internal static void Fill(Vector2s sector, int extent, List<ZDO> output, HashSet<ZoneSystem.SectorIndex> seen)
+            {
+                scans++;
+                output.AddRange(World);
+            }
         }
 
         internal static void CheckAreas()

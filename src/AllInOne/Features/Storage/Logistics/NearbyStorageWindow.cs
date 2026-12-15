@@ -199,7 +199,7 @@ internal static partial class NearbyStorageWindow
 		language = Loc.CurrentLanguage;
 		Seen.Clear();
 		var center = owner.transform.position;
-		var area = WarehouseBase.At(center);
+		var area = BaseDetection.At(center);
 		if (area.Inside != inBase || relabel) dirty = true;
 		inBase = area.Inside;
 		if (!inBase)

@@ -258,7 +258,7 @@ internal static class ChestAuthority
 				if (box.m_checkGuardStone && !WorldAccess.CanChange(target.Position, player)) failure = Failure.Access;
 				return false;
 			}
-			if (!Logistics.WarehouseBase.At(point).Contains(target.Position)) { failure = Failure.Range; return false; }
+			if (!BaseDetection.At(point).Contains(target.Position)) { failure = Failure.Range; return false; }
 			return !order.Nearby || WarehouseAreaAllowed(target, order);
 		}
 		float range = 6f + Mathf.Max(0, box.m_hoverOffset);

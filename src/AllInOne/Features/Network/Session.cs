@@ -110,6 +110,7 @@ internal static class Session
 		InventoryModule.ResetSession();
 		Display.DisplayModule.ResetSession();
 		WorldAccess.Clear();
+		BaseDetection.Reset();
 		SteamLimits.Reset();
 		DevcommandsCompat.Reset();
 		PublicPositions.Reset();

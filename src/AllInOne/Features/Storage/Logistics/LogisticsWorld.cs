@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using HarmonyLib;
 using UnityEngine;
 using Item = ItemDrop.ItemData;
 
@@ -10,14 +9,6 @@ namespace AllInOne.Logistics;
 // its Unity objects. Container positions and policies stay available there.
 internal static partial class LogisticsWorld
 {
-	private static class Objects
-	{
-		internal static readonly Action<ZDOMan, Vector2s, List<ZDO>, HashSet<ZoneSystem.SectorIndex>> Find =
-			AccessTools.MethodDelegate<Action<ZDOMan, Vector2s, List<ZDO>, HashSet<ZoneSystem.SectorIndex>>>(
-				AccessTools.Method(typeof(ZDOMan), "FindObjects",
-					new[] { typeof(Vector2s), typeof(List<ZDO>), typeof(HashSet<ZoneSystem.SectorIndex>) }));
-	}
-
 	internal sealed class Box
 	{
 		internal readonly ZDO Record;
@@ -93,26 +84,10 @@ internal static partial class LogisticsWorld
 		return new Box(record, root, prefab);
 	}
 
-	internal static List<ZDO> Nearby(Vector3 center, float radius)
-	{
-		var objects = new List<ZDO>();
-		Fill(ZoneSystem.GetZone(center), Extent(radius), objects, new HashSet<ZoneSystem.SectorIndex>());
-		return objects;
-	}
-
 	private static bool HasContainer(int hash)
 	{
 		var root = ZNetScene.instance.GetPrefab(hash);
 		return root && root.GetComponentInChildren<Container>(true) != null;
-	}
-
-	private static int Extent(float radius) => Mathf.Max(1, Mathf.CeilToInt(radius / 64f));
-
-	private static void Fill(Vector2s sector, int extent, List<ZDO> objects, HashSet<ZoneSystem.SectorIndex> seen)
-	{
-		for (int x = -extent; x <= extent; ++x)
-		for (int y = -extent; y <= extent; ++y)
-			Objects.Find(ZDOMan.instance, new Vector2s(sector.x + x, sector.y + y), objects, seen);
 	}
 
 	internal static Item GroundItem(ZDO record)

@@ -33,13 +33,16 @@ namespace UnityEngine
         public string name = "piece";
         public PrivateArea Ward;
         public Player Avatar;
+        public CraftingStation Bench;
+        public StationExtension Extension;
         public bool TryGetComponent<T>(out T value) where T:class =>
             (value = GetComponent<T>()) != null;
-        public T GetComponent<T>() where T:class => Ward as T ?? Avatar as T;
+        public T GetComponent<T>() where T:class => Ward as T ?? Avatar as T ?? Bench as T ?? Extension as T;
         public bool activeInHierarchy = true;
     }
     record struct Vector3(float x, float y, float z)
     {
+        public static float Distance(Vector3 a, Vector3 b) => MathF.Sqrt((a.x-b.x)*(a.x-b.x) + (a.y-b.y)*(a.y-b.y) + (a.z-b.z)*(a.z-b.z));
         public static Vector3 operator -(Vector3 a, Vector3 b) => new(a.x-b.x, a.y-b.y, a.z-b.z);
     }
     static class Mathf
@@ -52,12 +55,43 @@ static class Settings { public static bool Ready = true, Dedicated = true; }
 static class Extensions { public static int GetStableHashCode(this string s) => s.GetHashCode(); }
 record struct ZDOID(int Value) { public bool IsNone()=>Value==0; }
 record struct Vector2s(int x,int y);
-static class ZoneSystem
+enum GlobalKeys { NoWorkbench }
+class ZoneSystem : UnityEngine.Object
 {
+    public static ZoneSystem instance = new();
+    public bool FreeBuild;
+    public bool GetGlobalKey(GlobalKeys key) => FreeBuild;
     public record struct SectorIndex(int Index);
     public static Vector2s GetZone(Vector3 p) => new(0,0);
 }
-class Piece : UnityEngine.Object { public long GetCreator()=>42; }
+class Piece : UnityEngine.Object
+{
+    public long GetCreator()=>42;
+    public string m_name = "upgrade";
+    public CraftingStation m_craftingStation;
+    public StationExtension Extension;
+    public T GetComponent<T>() where T:class => Extension as T;
+}
+class StationExtension : UnityEngine.Object
+{
+    public CraftingStation m_craftingStation;
+    public float m_maxStationDistance = 5;
+    public bool m_stack;
+    public Piece Piece = new();
+    public T GetComponent<T>() where T:class => Piece as T;
+}
+class CraftingStation : UnityEngine.Object
+{
+    public static List<CraftingStation> m_allStations = new();
+    public string m_name = "bench";
+    public float m_rangeBuild = 20, m_extraRangePerLevel = 5, m_updateExtensionTimer;
+    public CraftingStation transform => this;
+    public Vector3 position;
+    public ZNetView m_nview = new();
+    public float GetStationBuildRange() => m_rangeBuild;
+    public static bool HaveBuildStationInRange(string name, Vector3 target) => false;
+}
+static class Time { public static int frameCount; }
 class PrivateArea : UnityEngine.Object
 {
     public static List<PrivateArea> m_allAreas = new();
@@ -97,6 +131,8 @@ class ZNet : UnityEngine.Object
 {
     public static ZNet instance = new();
     public bool HaveStopped = false;
+    public bool Server = true;
+    public bool IsServer() => Server;
     public ZNetPeer Peer = new();
     public static long GetUID()=>100;
     public ZNetPeer GetPeer(long uid) => uid==Peer.m_uid ? Peer : null;
@@ -108,7 +144,8 @@ class ZNetScene : UnityEngine.Object
     public static ZNetScene instance = new();
     public Dictionary<int,GameObject> m_namedPrefabs = new();
     public List<GameObject> m_prefabs = [new() { name="Player", Avatar=new Player() }];
-    public GameObject FindInstance(ZDOID id)=>null;
+    public Dictionary<ZDOID,GameObject> Live = new();
+    public GameObject FindInstance(ZDOID id)=>Live.GetValueOrDefault(id);
     public GameObject GetPrefab(int hash) => m_prefabs.Find(p=>p.name.GetStableHashCode()==hash);
 }
 static class ZDOVars { public const string s_health="health", s_playerID="id", s_creator="creator", s_enabled="enabled", s_permitted="permitted"; }
@@ -152,4 +189,10 @@ class Container : Behaviour { public ZNetView m_nview => View; }
 static class VehicleAccess { public static bool Busy(ZDOID id) => false; }
 namespace AllInOne.Logistics { static class LogisticsModule { public static bool Reserved(ZDO state) => false; } }
 static class Loc { public static string T(string key, Exception e) => e.Message; }
-static class AllInOnePlugin { public static class Log { public static void LogWarning(string msg)=>throw new Exception(msg); } }
+static class AllInOnePlugin
+{
+    public class Entry<T> { public T Value; }
+    public static Entry<bool> StationRangeEnabled = new();
+    public static Entry<float> StationBuildRange = new();
+    public static class Log { public static void LogWarning(string msg)=>throw new Exception(msg); }
+}

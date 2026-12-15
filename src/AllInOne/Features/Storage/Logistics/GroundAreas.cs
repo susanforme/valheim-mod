@@ -34,7 +34,7 @@ internal static partial class LogisticsWorld
 			int version = CommunityPatch.SectorChanges.Version;
 			if (revision != version || !CommunityPatch.SectorChanges.Ready) { Clear(); revision = version; }
 			var sector = ZoneSystem.GetZone(position);
-			int extent = Extent(radius);
+			int extent = WorldSectors.Extent(radius);
 			if (!areas.TryGetValue((sector, extent), out var area))
 			{
 				if (areas.Count < 8)
@@ -48,7 +48,7 @@ internal static partial class LogisticsWorld
 					area.Clear();
 				}
 				seen.Clear();
-				Fill(sector, extent, area.Records, seen);
+				WorldSectors.Fill(sector, extent, area.Records, seen);
 				PerformanceMetrics.Count(WorkKind.Ground, area.Records.Count);
 			}
 			else PerformanceMetrics.Count(WorkKind.Ground, 0, 1);

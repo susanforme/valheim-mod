@@ -50,7 +50,6 @@ internal static class LogisticsAuthority
 		foreach (var job in Jobs)
 			foreach (var lease in job.Leases) ClearStamp(lease.Zdo, job.Stamp);
 		StoragePreferences.Reset();
-		WarehouseBase.Reset();
 		Connections.Clear();
 		Reservations.Clear();
 		ClientLocks.Clear();
@@ -368,7 +367,7 @@ internal static class LogisticsAuthority
 			if (operation is Operation.SortAll or Operation.Tidy or Operation.Gather)
 			{
 				if (!WorldAccess.PlayerFor(sender, out _, out var position)) { Reply(rpc, -1); return; }
-				var area = WarehouseBase.At(position);
+				var area = BaseDetection.At(position);
 				var nearby = NearbyTargets(position, area.Reach, request.User, null, LogisticsModule.MaxWarehouse, skipped, area);
 				// Pin the selected destination and source even if they are farther
 				// away than the default cut-off. Each box must be leased only once.
@@ -417,7 +416,7 @@ internal static class LogisticsAuthority
 		else
 		{
 			if (!LogisticsModule.Enabled) return false;
-			area = WarehouseBase.At(position);
+			area = BaseDetection.At(position);
 			if (!area.Inside || job.Source != null && !area.Contains(job.Source.Position)) return false;
 		}
 		foreach (var target in job.Targets)
@@ -436,7 +435,7 @@ internal static class LogisticsAuthority
 	private static LogisticsWorld.Box[] NearbyTargets(Vector3 position, float radius, long user,
 		LogisticsWorld.Box source, int limit, HashSet<ZDOID> skipped, BaseCoverage area = null)
 	{
-		return LogisticsWorld.Nearby(position, radius).Where(zdo => zdo != source?.Record && !skipped.Contains(zdo.m_uid) &&
+		return WorldSectors.Nearby(position, radius).Where(zdo => zdo != source?.Record && !skipped.Contains(zdo.m_uid) &&
 			!Reserved(zdo) && (area != null || WorldAccess.Within(position, zdo.GetPosition(), radius + 6f)))
 			.Select(LogisticsWorld.FindBox).Where(box => box != null && box.Idle && CanLease(box.Record) &&
 				(!box.Cargo || ShipToCart(source, box)) && (area?.Contains(box.Position) ??

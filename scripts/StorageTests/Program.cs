@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AllInOne;
 using AllInOne.Logistics;
 using AllInOne.InventoryFeatures;
 

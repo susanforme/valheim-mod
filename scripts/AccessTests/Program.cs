@@ -79,5 +79,6 @@ ResourceTurn.Defer(station, Supply);
 ResourceTurn.Defer(station, Supply);
 ResourceTurn.Flush();
 Check(runs == 1, "dedup and next turn");
+BaseChecks.Run(Check);
 if (failures.Count != 0) throw new Exception(string.Join(", ", failures));
-Console.WriteLine("Actor identity, session, live ward registration and revalidation passed.");
+Console.WriteLine("Actor identity, session, live wards, base coverage and station requirements passed.");

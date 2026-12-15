@@ -127,6 +127,8 @@ public partial class AllInOnePlugin
 
 		StationRangeEnabled = Settings.Bind("20. Station Range", "StationRangeEnabled", false, Loc.T("Bindings.Custom_station_range"), Loc.T("config.Bindings.StationRangeEnabled.help"));
 		StationBuildRange = Settings.Bind("20. Station Range", "StationBuildRange", 50f, Loc.T("Bindings.Station_Build_Range"), Loc.T("config.Bindings.StationBuildRange.help"), new AcceptableValueRange<float>(10f, 100f));
+		StationRangeEnabled.SettingChanged += (_, _) => BaseDetection.RangeChanged();
+		StationBuildRange.SettingChanged += (_, _) => BaseDetection.RangeChanged();
 
 		NoRoofNeeded = Settings.Bind("25. Shelter", "NoRoofNeeded", false, Loc.T("Bindings.Stations_work_without_a_roof"), Loc.T("config.Bindings.NoRoofNeeded.help"));
 	}

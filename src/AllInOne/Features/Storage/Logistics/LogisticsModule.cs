@@ -61,7 +61,7 @@ internal static partial class LogisticsModule
 	}
 
 	internal static bool Access(Container box, Player player) => player && box &&
-		WarehouseBase.At(player.transform.position).Contains(box.transform.position) && Accessible(box, player);
+		BaseDetection.At(player.transform.position).Contains(box.transform.position) && Accessible(box, player);
 
 	private static bool Accessible(Container box, Player player)
 	{

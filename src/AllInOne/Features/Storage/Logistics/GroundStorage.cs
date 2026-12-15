@@ -187,7 +187,7 @@ internal static class GroundStorage
 		if (!Ready || !LogisticsModule.GroundEnabled || pauseSeconds.Value <= 0 ||
 			!WorldAccess.PlayerFor(sender, out var user, out var point)) return 0;
 		var ids = new HashSet<ZDOID>();
-		foreach (var record in LogisticsWorld.Nearby(point, pauseRange.Value))
+		foreach (var record in WorldSectors.Nearby(point, pauseRange.Value))
 		{
 			if (record.GetLong(ZDOVars.s_creator) != user ||
 				!WorldAccess.Within(point, record.GetPosition(), pauseRange.Value + 6)) continue;

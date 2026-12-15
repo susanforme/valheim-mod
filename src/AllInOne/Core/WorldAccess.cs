@@ -24,9 +24,6 @@ internal static class WorldAccess
 	// Some game builds expose these methods only in publicized reference assemblies.
 	private static class Access
 	{
-		internal static readonly Action<ZDOMan, Vector2s, List<ZDO>, HashSet<ZoneSystem.SectorIndex>> Find =
-			AccessTools.MethodDelegate<Action<ZDOMan, Vector2s, List<ZDO>, HashSet<ZoneSystem.SectorIndex>>>(
-				AccessTools.Method(typeof(ZDOMan), "FindObjects", new[] { typeof(Vector2s), typeof(List<ZDO>), typeof(HashSet<ZoneSystem.SectorIndex>) }));
 		internal static readonly AccessTools.FieldRef<ZNetPeer, long> PeerPlayer =
 			AccessTools.FieldRefAccess<ZNetPeer, long>("m_playerID");
 	}
@@ -136,15 +133,8 @@ internal static class WorldAccess
 
 	private static bool Check(Search search, Vector3 point, long playerId, float padding, List<Vector3> footprint)
 	{
-		var centre = ZoneSystem.GetZone(point);
-		var seen = search.Seen;
-		var objects = search.Objects;
-		int extent = Math.Max(1, Mathf.CeilToInt((radius + padding) / 64f));
-		for (int x = -extent; x <= extent; ++x)
-		for (int y = -extent; y <= extent; ++y)
-			Access.Find(ZDOMan.instance, new Vector2s(centre.x + x, centre.y + y), objects, seen);
-
-		foreach (var obj in objects)
+		WorldSectors.Fill(ZoneSystem.GetZone(point), WorldSectors.Extent(radius + padding), search.Objects, search.Seen);
+		foreach (var obj in search.Objects)
 		{
 			if (!Wards.TryGetValue(obj.GetPrefab(), out var ward) ||
 				!obj.GetBool(ZDOVars.s_enabled, ward.m_enabledByDefault)) continue;

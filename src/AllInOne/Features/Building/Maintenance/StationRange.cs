@@ -9,10 +9,7 @@ internal static class Patch_CraftingStation_GetExtensions
 	private static void Prefix(CraftingStation __instance, out float __state)
 	{
 		__state = __instance.m_rangeBuild;
-		if (Settings.Ready && AllInOnePlugin.StationRangeEnabled?.Value == true)
-		{
-			__instance.m_rangeBuild = AllInOnePlugin.StationBuildRange.Value;
-		}
+		if (StationCoverage.CustomRange is float range) __instance.m_rangeBuild = range;
 	}
 
 	// Only the calculated build radius is cached by the game. Do not overwrite
