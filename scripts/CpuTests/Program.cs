@@ -2,6 +2,20 @@ using System.Runtime.Loader;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
+// The private game binaries are optional and never replace the normal references.
+var localGame = Path.GetFullPath("../../../../../_game", AppContext.BaseDirectory);
+var localUtils = Path.Combine(localGame, "assembly_utils.dll");
+var localValheim = Path.Combine(localGame, "assembly_valheim.dll");
+if (File.Exists(localUtils) && File.Exists(localValheim))
+{
+    var runtime = new FixtureContext();
+    runtime.LoadFromAssemblyPath(localUtils);
+    runtime.LoadFromAssemblyPath(localValheim);
+    runtime.LoadFromAssemblyPath(typeof(Noise).Assembly.Location).GetType("GameZdoChecks")
+        .GetMethod("Run").Invoke(null, null);
+}
+else System.Console.WriteLine("ZDO: skipping optional _game assembly comparison (both DLLs required).");
+
 // Only the test process sees this in-memory replacement. Unity's native
 // PerlinNoise cannot be called from dotnet run. Feed both paths the same field.
 using var resolver = new DefaultAssemblyResolver();
