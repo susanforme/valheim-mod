@@ -72,6 +72,15 @@ internal static partial class StorageTransfers
 			Session.Busy || ChestTransfers.Busy) return;
 		var opened = explicitBox ?? InventoryGui.instance.m_currentContainer;
 		var scope = Scope(opened, onlyCurrent, use);
+		if (use == HandoffUse.Restock && !opened && NearbyStorageWindow.IsOpen)
+		{
+			if (!scope.Nearby || !LogisticsModule.Enabled) return;
+			int id = Session.Begin();
+			try { Restock(player, null, WarehouseBoxes(player), warehouse: true); }
+			finally { Session.End(id); }
+			if (!ChestTransfers.Busy && InventoryGui.instance) InventoryGui.instance.UpdateCraftingPanel();
+			return;
+		}
 		var candidates = new List<Container>();
 		List<Container> pending = null;
 		if (scope.Current && Available(opened, player, false)) candidates.Add(opened);

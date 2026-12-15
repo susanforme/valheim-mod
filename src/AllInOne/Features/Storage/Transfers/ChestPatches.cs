@@ -60,11 +60,12 @@ internal static class ChestPatches
 		if (!ChestModule.Enabled || !gui || gui.m_dragInventory != __instance || gui.m_dragItem == null ||
 			!gui.m_currentContainer || gui.m_currentContainer.GetInventory() != __instance) return;
 		var item = At(__instance, gui.m_dragItem.m_gridPos);
-		if (item == null || !Equal(Portion(item, gui.m_dragItem.m_stack), gui.m_dragItem))
+		int amount = DragAmount(item, gui.m_dragItem, gui.m_dragAmount);
+		if (amount == 0)
 			gui.SetupDragItem(null, null, 1);
 		else
 		{
-			gui.m_dragAmount = Math.Min(gui.m_dragAmount, item.m_stack);
+			gui.m_dragAmount = amount;
 			gui.m_dragItem = item;
 		}
 	}

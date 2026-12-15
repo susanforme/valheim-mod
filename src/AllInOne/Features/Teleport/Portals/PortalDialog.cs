@@ -7,6 +7,8 @@ namespace AllInOne.Portals;
 internal static class PortalDialog
 {
 	private const float Row = 36, Width = 768, Height = 288;
+	private const float Left = 196, FieldWidth = Width - Left - 28, TargetY = 116;
+	private const int PopupId = 22105;
 	private const string Field = "AllInOne.PortalList.Name";
 	private static Destination source;
 	private static List<Destination> choices;
@@ -14,7 +16,7 @@ internal static class PortalDialog
 	private static string name;
 	private static bool preferred, expanded, focus;
 	private static int selected, openedFrame;
-	private static float expires, height;
+	private static float expires, height, popupWidth;
 	private static Vector2 scroll;
 	private static Rect rect;
 
@@ -42,7 +44,7 @@ internal static class PortalDialog
 		focus = true;
 		scroll = Vector2.zero;
 		openedFrame = Time.frameCount;
-		height = Row * Mathf.Min(choices.Count + 1, 8);
+		height = Row;
 		rect = new Rect((UiScale.Width - Width) / 2, (UiScale.Height - Height) / 2, Width, Height);
 	}
 
@@ -71,9 +73,19 @@ internal static class PortalDialog
 			return;
 		}
 		if (ConfigActions.ManagerOpen) return;
-		if (ZInput.GetButtonDown("JoyButtonB") || UnityEngine.Input.GetKeyDown(KeyCode.Escape)) { Close(); return; }
+		if (ZInput.GetButtonDown("JoyButtonB") || UnityEngine.Input.GetKeyDown(KeyCode.Escape))
+		{
+			if (expanded) expanded = false;
+			else Close();
+			return;
+		}
 		if (ZInput.GetButtonDown("JoyButtonA") || UnityEngine.Input.GetKeyDown(KeyCode.Return) ||
-			UnityEngine.Input.GetKeyDown(KeyCode.KeypadEnter)) { Submit(); return; }
+			UnityEngine.Input.GetKeyDown(KeyCode.KeypadEnter))
+		{
+			if (expanded) expanded = false;
+			else Submit();
+			return;
+		}
 		if (ZInput.GetButtonDown("JoyButtonY")) { Ping(); return; }
 		if (ZInput.GetButtonDown("JoyLStick")) preferred = !preferred;
 		if (ZInput.GetButtonDown("JoyButtonX")) { expanded = !expanded; RevealSelection(); }
@@ -112,13 +124,32 @@ internal static class PortalDialog
 	internal static void Draw()
 	{
 		if (!IsOpen || ConfigActions.ManagerOpen) return;
-		rect.height = Height + (expanded ? height + 12 : 0);
+		var (x, y, scale) = WindowLayout.Fit(UiScale.Width, UiScale.Height, rect.x, rect.y, Width, Height);
+		if (scale <= 0) return;
+		var (top, visible) = WindowLayout.Dropdown(UiScale.Height / scale, y + TargetY, y + TargetY + Row, Row, choices.Count + 1);
+		if (height != visible) { height = visible; RevealSelection(); }
+		popupWidth = FieldWidth - (selected != 0 && PortalDomain.CanPing ? 122 : 0);
+		var popup = new Rect(x + Left, top, popupWidth, height);
+		if (expanded && Event.current.type == EventType.MouseDown && !popup.Contains(Event.current.mousePosition / scale))
+		{
+			expanded = false;
+			Event.current.Use();
+		}
 		rect = GameplayWindows.Window(22104, rect, Contents, PortalText.Current.Title);
+		if (!IsOpen || !expanded) return;
+		var matrix = GUI.matrix;
+		try
+		{
+			if (scale < 1) GUI.matrix = matrix * Matrix4x4.Scale(new Vector3(scale, scale, 1));
+			GUI.Window(PopupId, popup, Options, GUIContent.none, GameSkin.PortalRow);
+			GUI.BringWindowToFront(PopupId);
+		}
+		finally { GUI.matrix = matrix; }
 	}
 
 	private static void Contents(int id)
 	{
-		const float left = 196, width = Width - left - 28;
+		const float left = Left, width = FieldWidth;
 		var text = PortalText.Current;
 		bool pad = ZInput.IsGamepadActive();
 		GUI.Label(new Rect(28, 64, left - 32, Row), text.Name, GameSkin.Caption);
@@ -131,10 +162,10 @@ internal static class PortalDialog
 		}
 		GUI.Label(new Rect(28, 116, left - 32, Row), (pad ? "X ↑↓  " : "") + text.Target, GameSkin.Caption);
 		bool ping = selected != 0 && PortalDomain.CanPing;
-		float listWidth = width - (ping ? 122 : 0);
-		var target = new Rect(left, 116, listWidth, Row);
-		if (GUI.Button(target, GUIContent.none))
+		var target = new Rect(left, TargetY, popupWidth, Row);
+		if (GUI.Button(target, GUIContent.none, GameSkin.PortalRow))
 		{
+			GUI.FocusControl(null);
 			expanded = !expanded;
 			RevealSelection();
 		}
@@ -148,26 +179,7 @@ internal static class PortalDialog
 			return;
 		}
 
-		float y = 168;
-		if (expanded)
-		{
-			GUI.Label(new Rect(left, 156, width, height + 8), GUIContent.none, GameSkin.Inset);
-			scroll = GUI.BeginScrollView(new Rect(left + 4, 160, width - 8, height), scroll,
-				new Rect(0, 0, width - 26, Row * (choices.Count + 1)));
-			var (first, last) = WindowLayout.Visible(scroll.y, height, Row, choices.Count + 1);
-			for (int i = first; i < last; ++i)
-			{
-				var row = new Rect(0, i * Row, width - 26, Row);
-				if (GUI.Button(row, GUIContent.none, i == selected ? GameSkin.Selected : GameSkin.Row))
-				{
-					selected = i;
-					expanded = false;
-				}
-				DrawOption(row, i);
-			}
-			GUI.EndScrollView();
-			y += height + 12;
-		}
+		const float y = 168;
 		if (GUI.Button(new Rect(28, y, left + 32, Row), GUIContent.none, GameSkin.Row)) preferred = !preferred;
 		GUI.Label(new Rect(28, y, left - 32, Row), (pad ? "L3  " : "") + text.Default, GameSkin.Caption);
 		GameSkin.DrawCheck(new Rect(left, y + 4, 28, 28), preferred);
@@ -175,6 +187,25 @@ internal static class PortalDialog
 			(pad ? "B  " : "") + Localization.instance.Localize("$menu_cancel"))) Close();
 		else if (GUI.Button(new Rect(Width - 148, y + 52, 120, 42),
 			(pad ? "A  " : "") + Localization.instance.Localize("$menu_ok"))) Submit();
+	}
+
+	private static void Options(int id)
+	{
+		float width = popupWidth - (Row * (choices.Count + 1) > height ? 18 : 0);
+		scroll = GUI.BeginScrollView(new Rect(0, 0, popupWidth, height), scroll,
+			new Rect(0, 0, width, Row * (choices.Count + 1)));
+		var (first, last) = WindowLayout.Visible(scroll.y, height, Row, choices.Count + 1);
+		for (int i = first; i < last; ++i)
+		{
+			var row = new Rect(0, i * Row, width, Row);
+			if (GUI.Button(row, GUIContent.none, i == selected ? GameSkin.PortalSelected : GameSkin.PortalRow))
+			{
+				selected = i;
+				expanded = false;
+			}
+			DrawOption(row, i);
+		}
+		GUI.EndScrollView();
 	}
 
 	private static void DrawOption(Rect row, int index)

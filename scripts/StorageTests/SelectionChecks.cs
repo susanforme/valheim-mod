@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using AllInOne;
 using AllInOne.MultiUser;
 using AllInOne.Storage;
 using Prefab = UnityEngine.GameObject;
@@ -11,6 +12,65 @@ static class SelectionChecks
 {
 	internal static void Run(Action<bool, string> check)
 	{
+		var held = new Item { m_stack = 12 };
+		var refreshed = held.Clone();
+		check(ChestOrder.DragAmount(refreshed, held, 12) == 12, "Reload invalidated an unchanged drag.");
+		refreshed.m_stack = 5;
+		check(ChestOrder.DragAmount(refreshed, held, 12) == 5 && ChestOrder.DragAmount(refreshed, held, 2) == 2,
+			"Concurrent withdrawal lost the remaining stack or changed the split.");
+		refreshed.m_stack = 30;
+		check(ChestOrder.DragAmount(refreshed, held, 12) == 12, "Another deposit enlarged the drag.");
+		refreshed.m_variant++;
+		check(ChestOrder.DragAmount(refreshed, held, 2) == 0 && ChestOrder.DragAmount(null, held, 2) == 0,
+			"Drag followed a replacement or missing item.");
+		refreshed = held.Clone();
+		refreshed.m_customData = new() { ["other"] = "1" };
+		check(ChestOrder.DragAmount(refreshed, held, 1) == 0, "Drag followed different custom data.");
+		foreach (var reason in Enum.GetValues<NetworkProtocol.ChestFailure>())
+		{
+			var reply = new ZPackage();
+			ChestResult.Write(reply, false, reason);
+			check(ChestResult.Read(reply) == (false, reason), "Lost the rejection reason.");
+		}
+		var old = new ZPackage();
+		old.Write(false);
+		check(ChestResult.Read(old) == (false, NetworkProtocol.ChestFailure.Changed), "Legacy failure became a grant.");
+		var success = new ZPackage();
+		ChestResult.Write(success, true, default);
+		check(success.Size() == 1 && ChestResult.Read(success).Success, "Changed positive receipt format.");
+		Console.WriteLine("Shared drag revalidation and chest reply compatibility passed.");
+		var firstBox = new Container(2);
+		var otherBox = new Container();
+		var occupied = new Container();
+		var emptyBox = new Container();
+		Item dropped = new() { m_stack = 23 };
+		firstBox.GetInventory().m_inventory.Add(new Item { m_stack = 48 });
+		otherBox.GetInventory().m_inventory.Add(new Item { m_stack = 46 });
+		occupied.GetInventory().m_inventory.Add(new Item { m_stack = 7, m_variant = 1 });
+		var boxes = new[] { occupied, firstBox, otherBox };
+		var small = WarehouseDeposit.Plan(boxes, dropped, 5);
+		check(small.SequenceEqual(new[] { (firstBox, 2), (otherBox, 3) }),
+			"A split drop used an empty cell before a partial stack in another box.");
+		var full = WarehouseDeposit.Plan(boxes, dropped, 23);
+		check(full.SequenceEqual(new[] { (firstBox, 19), (otherBox, 4) }),
+			"Overflow must use the first available cell without a second receipt for that box.");
+		check(WarehouseDeposit.Plan([occupied, otherBox], dropped, 23).Single() == (otherBox, 4) &&
+			WarehouseDeposit.Plan([occupied], dropped, 23).Count == 0 &&
+			WarehouseDeposit.Plan([occupied, emptyBox], dropped, 23).Single() == (emptyBox, 23) &&
+			WarehouseDeposit.Plan(boxes, dropped, 24).Count == 0, "Full, unrelated or stale stacks were used.");
+		foreach (var part in full)
+		{
+			var transfer = new ChestOrder { Kind = ActionKind.Put, Warehouse = true, Slot = ChestOrder.Any,
+				Destination = ChestOrder.Any, PlayerSlot = new(1, 1), Amount = part.Amount,
+				Offer = ChestOrder.Portion(dropped, part.Amount) };
+			check(transfer.ValidWarehouse() && transfer.Apply(part.Box.GetInventory()) && transfer.ReturnItem == null,
+				"Planned deposit swapped or failed owner validation.");
+		}
+		check(firstBox.GetInventory().GetItemAt(0, 0).m_stack == 50 &&
+			firstBox.GetInventory().GetItemAt(1, 0).m_stack == 17 &&
+			otherBox.GetInventory().GetItemAt(0, 0).m_stack == 50 &&
+			occupied.GetInventory().GetItemAt(0, 0).m_stack == 7, "Deposit changed item totals.");
+		Console.WriteLine("Warehouse deposits, cross-box merges, overflow, partial capacity and no swaps passed.");
 		var target = new Inventory("bag", null, 3, 2);
 		target.m_inventory.Add(new Item { m_gridPos = new(1, 1), m_stack = 47 });
 		var slots = new DropSlots(target, new(2, 1), false, (pos, _) => pos.y == 0 || pos.x == 0);
@@ -25,9 +85,29 @@ static class SelectionChecks
 			"Rearranging a selection must not overwrite an occupant.");
 		check(rearrange.Reserve(incoming, out slot, out _) && slot == new Vector2i(0, 0),
 			"Drop did not wrap to the beginning of the grid.");
+		var chest = new Inventory("single", null, 1, 1);
+		var put = new ChestOrder { Kind = ActionKind.Put, Amount = 1, Offer = new Item { m_stack = 1 },
+			Warehouse = true, Slot = new(0, 0), Destination = new(0, 0), PlayerSlot = new(1, 1) };
+		check(put.ValidWarehouse() && put.Apply(chest) && !put.Apply(chest), "Single drop into an empty slot or stale drop failed.");
+		put.Slot = put.Destination = ChestOrder.Any;
+		check(put.ValidWarehouse() && put.Apply(chest) && chest.GetItemAt(0, 0).m_stack == 2,
+			"Dropping onto the target name did not merge into the full grid.");
+		var take = new ChestOrder { Kind = ActionKind.Take, Amount = 1, Expected = chest.GetItemAt(0, 0).Clone(),
+			Warehouse = true, Slot = new(0, 0), Destination = new(1, 1), PlayerSlot = new(1, 1) };
+		check(take.ValidWarehouse() && take.Apply(chest) && take.ReturnItem.m_stack == 1 &&
+			chest.GetItemAt(0, 0).m_stack == 1 && !take.Apply(chest), "Partial drag out changed the total.");
+		take.Nearby = true;
+		take.Expected = chest.GetItemAt(0, 0).Clone();
+		check(take.ValidWarehouse(), "Exact refill rejected.");
+		take.Offer = put.Offer;
+		check(!take.ValidWarehouse(), "Refill cannot swap a bag item.");
+		take.Offer = null;
+		take.PlayerSlot = take.Destination = ChestOrder.Any;
+		check(!take.ValidWarehouse(), "Refill requires an exact bag cell.");
+		Console.WriteLine("Single warehouse drops, full grid merge, split withdrawal and refill validation passed.");
 		var source = new Inventory("chest", null, 8, 4);
 		var parts = new List<ChestOrder>();
-		for (int i = 0; i < 24; i++)
+		for (int i = 0; i < 32; i++)
 		{
 			var position = new Vector2i(i % 8, i / 8);
 			var item = new Item { m_gridPos = position, m_stack = i + 1 };
@@ -43,19 +123,19 @@ static class SelectionChecks
 		var restored = ChestOrder.Read(packet);
 		var copy = ChestOrder.Copy(source);
 		check(restored.Apply(copy) && copy.m_inventory.Count == 0 &&
-			restored.Parts.Sum(part => part.ReturnItem.m_stack) == 300, "Round-trip lost stack contents.");
+			restored.Parts.Sum(part => part.ReturnItem.m_stack) == 528, "Round-trip lost stack contents.");
 		check(!restored.Apply(copy), "Duplicate withdrawal succeeded.");
 		copy = ChestOrder.Copy(source);
-		copy.m_inventory[23].m_stack--;
-		check(!restored.Apply(copy) && source.m_inventory.Sum(item => item.m_stack) == 300,
+		copy.m_inventory[31].m_stack--;
+		check(!restored.Apply(copy) && source.m_inventory.Sum(item => item.m_stack) == 528,
 			"Stale last slot was accepted or affected the live source.");
 		var last = parts.Last();
 		last.Slot = parts[0].Slot;
 		check(!order.ValidSelection(), "Repeated physical slot accepted.");
-		last.Slot = new(7, 2);
+		last.Slot = new(7, 3);
 		last.PlayerSlot = last.Destination = parts[0].PlayerSlot;
 		check(!order.ValidSelection(), "Overlapping bag reservations accepted.");
-		last.PlayerSlot = last.Destination = new(7, 3);
+		last.PlayerSlot = last.Destination = new(7, 4);
 		last.Offer = new Item { m_stack = 1 };
 		check(!order.ValidSelection(), "Swap disguised as a batch withdrawal.");
 		last.Offer = null;
@@ -69,7 +149,7 @@ static class SelectionChecks
 		order.Kind = ActionKind.Put;
 		copy = new Inventory("target", null, 8, 4);
 		check(order.ValidSelection() && order.Apply(copy) && !order.Apply(copy) &&
-			copy.m_inventory.Sum(item => item.m_stack) == 300, "Repeated deposit changed total.");
+			copy.m_inventory.Sum(item => item.m_stack) == 528, "Repeated deposit changed total.");
 		var first = parts[0];
 		first.Expected = copy.GetItemAt(0, 0).Clone();
 		first.Expected.m_variant++;
@@ -85,8 +165,10 @@ static class SelectionChecks
 // Stand-ins for the game types used by ChestOrder. This checks the order
 // format and snapshot operations, not Valheim networking or item serialization.
 readonly record struct Vector2i(int x, int y);
-class Container
+class Container(int width = 1)
 {
+	private readonly Inventory inventory = new("warehouse", null, width, 1);
+	public Inventory GetInventory() => inventory;
 	public string m_name => "chest";
 	public static implicit operator bool(Container c) => c != null;
 }
@@ -101,7 +183,12 @@ class Inventory(string name, object background, int width, int height)
 	public List<Item> GetAllItems() => m_inventory;
 	public Item GetItemAt(int x, int y) => m_inventory.Find(item => item.m_gridPos == new Vector2i(x, y));
 	public bool TopFirst(Item item) => true;
-	public Vector2i FindEmptySlot(bool top) => throw new Exception("Expected a precise destination.");
+	public Vector2i FindEmptySlot(bool top)
+	{
+		for (int i = 0; i < width * height; ++i)
+			if (GetItemAt(i % width, i / width) == null) return new(i % width, i / width);
+		return ChestOrder.Any;
+	}
 }
 namespace UnityEngine { class GameObject
 {

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using AllInOne.MultiUser;
 using AllInOne.MultiUser.Client;
 using AllInOne.Storage;
@@ -48,6 +49,7 @@ internal static partial class NearbyStorageWindow
 	{
 		if (IsOpen)
 		{
+			destination.enabled = false;
 			status.text = text;
 			noticeUntil = Time.unscaledTime + 3;
 			nextScan = 0;
@@ -65,6 +67,7 @@ internal static partial class NearbyStorageWindow
 	private static void Switch(bool split)
 	{
 		GridSelection.Clear();
+		showTools = false;
 		byBox = split;
 		page = 0;
 		dirty = true;
@@ -119,19 +122,31 @@ internal static partial class NearbyStorageWindow
 	private static bool Typing() => !IsOpen || !TextInput.instance ||
 		!(TextInput.instance.m_queuedSign is Prompt && TextInput.instance.m_panel.activeSelf);
 
-	private static void SortBag()
-	{
-		if (!Ready) return;
-		int moved = SortModule.SortInternal(owner.GetInventory(), UserConfig.GetPlayerConfig(owner.GetPlayerID()), protectBar: true);
-		Notify(moved < 0 ? Loc.T("logistics.window.rejected") : moved == 0 ?
-			Loc.T("logistics.window.sorted") : Loc.T("logistics.changed", moved));
-	}
-
 	private static void Gather()
 	{
-		if (!Ready || gui.m_dragInventory != dragSource || !picked.Current()) return;
+		if (!Ready || gui.m_dragInventory != dragSource || !RefreshPicked()) return;
 		Submit(LogisticsModule.RequestGather(target.Box, picked.Origin.Box, picked.Slot));
 		CancelDrag();
+	}
+
+	private static bool RefreshPicked()
+	{
+		var box = picked.Origin?.Box;
+		if (LogisticsModule.Access(box, owner))
+		{
+			var actual = ChestOrder.At(box.GetInventory(), picked.Slot);
+			// The cursor retains the original display copy, even if another user
+			// changes the order of the visible page while we are dragging.
+			int amount = ChestOrder.DragAmount(actual, gui.m_dragItem, gui.m_dragAmount);
+			if (amount > 0)
+			{
+				gui.m_dragAmount = amount;
+				return true;
+			}
+		}
+		CancelDrag();
+		Notify(Loc.T("logistics.window.changed"));
+		return false;
 	}
 
 	private static void FindSimilar(InventoryGrid _, Item item, Vector2i pos)
@@ -147,27 +162,113 @@ internal static partial class NearbyStorageWindow
 		picked = default;
 	}
 
+	// Vanilla only dispatches OnReleasedOn for touch. For mouse drags route
+	// the release through the same checked operations as click-to-place.
+	[HarmonyPostfix, HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.UpdateItemDrag))]
+	private static void ReleaseDrag(InventoryGui __instance)
+	{
+		if (__instance != gui || !IsOpen || !gui.m_dragGo || gui.m_dragItem == null ||
+			!ZInput.IsMouseActive() || ZInput.IsTouchActive() || !ZInput.GetMouseButtonUp(0) ||
+			!Application.isFocused || Menu.IsVisible() || Console.IsVisible() || GameplayWindows.AnyOpen ||
+			ConfigActions.ManagerOpen || Chat.instance && Chat.instance.HasFocus() || !Ready) return;
+		bool fromBox = gui.m_dragInventory == dragSource;
+		if (!fromBox && gui.m_dragInventory != owner.GetInventory()) return;
+		var hit = GridSelection.PointerTarget(gui, out var destinationGrid, out var pos);
+		if (destinationGrid == grid && ChestOrder.Valid(view, pos))
+		{
+			var cell = cells[pos.y * Columns + pos.x];
+			// Releasing on the stack just picked up keeps it on the cursor.
+			if (fromBox && cell.Origin == picked.Origin && cell.Slot == picked.Slot) return;
+			Click(grid, view.GetItemAt(pos.x, pos.y), pos, InventoryGrid.Modifier.Select);
+		}
+		else if (fromBox && destinationGrid == gui.m_playerGrid && ChestOrder.Valid(owner.GetInventory(), pos))
+			Select(gui, destinationGrid, null, pos, InventoryGrid.Modifier.Select);
+		else if (!fromBox && !showTools && hit == panel.gameObject &&
+			grid.m_gridRoot.rect.Contains(grid.m_gridRoot.InverseTransformPoint(ZInput.pointerPosition)))
+			StoreDrag();
+		else if (OverDestination(hit, out var box))
+			DropIntoBox(box);
+	}
+
+	private static IEnumerable<Container> DepositTargets(Item item, bool singleBox)
+	{
+		// The selected chest wins ties. Skip personal exclusions only during
+		// automatic placement. An explicit box drop remains a manual action.
+		for (int i = -1; i < (singleBox ? 0 : Nearby.Count); ++i)
+		{
+			var entry = i < 0 ? target : Nearby[i];
+			if (i >= 0 && entry == target) continue;
+			var box = entry.Box;
+			if (!LogisticsModule.Access(box, owner) || !box.m_nview.HasOwner() || !DrawerRules.Accepts(box, item)) continue;
+			if (!singleBox && (StoragePreferences.IsSkipped(box) || !GroundStorage.Allows(box.m_nview.GetZDO(), item))) continue;
+			if (!box.m_inUse && box.m_lastRevision != box.m_nview.GetZDO().DataRevision) box.Load();
+			yield return box;
+		}
+	}
+
+	private static void StoreDrag(bool explicitTarget = false)
+	{
+		var item = gui.m_dragItem;
+		var slot = item.m_gridPos;
+		int amount = gui.m_dragAmount;
+		var bag = owner.GetInventory();
+		if (gui.m_dragInventory != bag || !ReferenceEquals(ChestOrder.At(bag, slot), item) ||
+			amount < 1 || amount > item.m_stack)
+		{
+			CancelDrag();
+			Notify(Loc.T("logistics.window.changed"));
+			return;
+		}
+		if (item.m_shared.m_questItem || LogisticsModule.ProtectedSlot(owner, bag, slot, item))
+		{
+			CancelDrag();
+			Notify(Loc.T("logistics.window.protected"));
+			return;
+		}
+		// A split drag must never debit the remainder of the original stack.
+		var plan = WarehouseDeposit.Plan(DepositTargets(item, byBox || explicitTarget), item, amount);
+		CancelDrag();
+		if (plan.Count == 0) { Notify(Loc.T("logistics.window.noFit")); return; }
+		int sent = 0;
+		foreach (var part in plan)
+		{
+			if (!ReferenceEquals(ChestOrder.At(bag, slot), item) || item.m_stack < part.Amount) break;
+			if (LogisticsModule.RequestStore(part.Box, slot, part.Amount)) sent += part.Amount;
+		}
+		Submit(sent > 0);
+		if (sent > 0 && sent < amount) Notify(Loc.T("storage.selection.partial"));
+	}
+
+	private static void DropIntoBox(Container box)
+	{
+		if (gui.m_dragInventory != dragSource) { StoreDrag(explicitTarget: true); return; }
+		if (!RefreshPicked()) return;
+		if (picked.Origin.Box != box)
+			Submit(LogisticsModule.RequestMove(picked.Origin.Box, picked.Slot, box, gui.m_dragAmount));
+		CancelDrag();
+	}
+
 	private static void Click(InventoryGrid _, Item item, Vector2i pos, InventoryGrid.Modifier mod)
 	{
 		if (!Ready || !ChestOrder.Valid(view, pos)) return;
 		var cell = cells[pos.y * Columns + pos.x];
+		if (gui.m_dragItem != null && gui.m_dragInventory == owner.GetInventory())
+		{
+			StoreDrag();
+			return;
+		}
 		if (cell.Origin != null && !cell.Current()) { Notify(Loc.T("logistics.window.changed")); return; }
 		if (gui.m_dragItem != null)
 		{
-			bool fromBox = gui.m_dragInventory == dragSource;
-			if (!fromBox && gui.m_dragInventory != owner.GetInventory()) return;
-			if (fromBox && !picked.Current()) { CancelDrag(); Notify(Loc.T("logistics.window.changed")); return; }
-			var source = fromBox ? picked.Origin.Box : null;
-			var from = fromBox ? picked.Slot : gui.m_dragItem.m_gridPos;
-			if (!fromBox && !ReferenceEquals(ChestOrder.At(owner.GetInventory(), from), gui.m_dragItem)) return;
+			if (gui.m_dragInventory != dragSource) return;
 			if (cell.Origin == null)
 			{
-				if (byBox) return;
-				Submit(fromBox ? LogisticsModule.RequestMove(source, from, target.Box, gui.m_dragAmount) :
-					LogisticsModule.RequestStore(target.Box, from, gui.m_dragAmount));
+				if (!byBox) DropIntoBox(target.Box);
+				return;
 			}
-			else if (source != cell.Origin.Box || from != cell.Slot)
-				Submit(LogisticsModule.RequestDrop(source, from, cell.Origin.Box, cell.Slot, gui.m_dragAmount));
+			if (!RefreshPicked()) return;
+			if (picked.Origin.Box != cell.Origin.Box || picked.Slot != cell.Slot)
+				Submit(LogisticsModule.RequestDrop(picked.Origin.Box, picked.Slot, cell.Origin.Box, cell.Slot, gui.m_dragAmount));
 			CancelDrag();
 			return;
 		}
@@ -189,9 +290,12 @@ internal static partial class NearbyStorageWindow
 		if (grid == NearbyStorageWindow.grid) { Click(grid, item, pos, mod); return false; }
 		if (gui.m_dragInventory == dragSource)
 		{
-			if (Ready && grid == gui.m_playerGrid && picked.Current())
-				Submit(LogisticsModule.RequestDrop(picked.Origin.Box, picked.Slot, null, pos, gui.m_dragAmount));
-			else Notify(Loc.T("logistics.window.changed"));
+			if (!Ready || grid != gui.m_playerGrid) return false;
+			if (!RefreshPicked()) return false;
+			var bag = owner.GetInventory();
+			if (LogisticsModule.ProtectedSlot(owner, bag, pos, ChestOrder.At(bag, pos)))
+				Notify(Loc.T("logistics.window.protected"));
+			else Submit(LogisticsModule.RequestDrop(picked.Origin.Box, picked.Slot, null, pos, gui.m_dragAmount));
 			CancelDrag();
 			return false;
 		}
@@ -205,7 +309,11 @@ internal static partial class NearbyStorageWindow
 		if (mod != InventoryGrid.Modifier.Move) return true;
 		// With m_currentContainer == null vanilla Ctrl-click drops items on the ground.
 		if (Ready && item != null && ReferenceEquals(ChestOrder.At(owner.GetInventory(), pos), item))
-			Submit(LogisticsModule.RequestStore(target.Box, pos, item.m_stack));
+		{
+			if (item.m_shared.m_questItem || LogisticsModule.ProtectedSlot(owner, owner.GetInventory(), pos, item))
+				Notify(Loc.T("logistics.window.protected"));
+			else Submit(LogisticsModule.RequestStore(target.Box, pos, item.m_stack));
+		}
 		return false;
 	}
 

@@ -1605,6 +1605,8 @@ internal class UIManager
 
 	private Vector3 GetInventorySpot(RectTransform panelRect, RectTransform containerRect, float canvasScale)
 	{
+		var warehouse = Logistics.NearbyStorageWindow.VisiblePanel;
+		if (warehouse) containerRect = warehouse;
 		containerRect.GetWorldCorners(_containerCorners);
 		if (containerRect.gameObject.activeSelf)
 		{
@@ -1692,12 +1694,9 @@ internal class UIManager
 
 	private float ClearContainerSideButtons(RectTransform panelRect, float left, float top, float windowRight, float canvasScale)
 	{
-		Button button = ((InventoryGui.instance != null) ? InventoryGui.instance.m_takeAllButton : null);
-		if (button == null)
-		{
-			return left;
-		}
-		Transform parent = button.transform.parent;
+		Transform parent = Logistics.NearbyStorageWindow.VisibleActions;
+		if (!parent && InventoryGui.instance && InventoryGui.instance.m_takeAllButton)
+			parent = InventoryGui.instance.m_takeAllButton.transform.parent;
 		if (parent == null)
 		{
 			return left;

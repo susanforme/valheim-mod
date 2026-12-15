@@ -19,11 +19,14 @@ internal readonly struct SelectedStack(Container box, Vector2i slot, Item item, 
 		!Item.m_shared.m_questItem && !Item.m_equipped &&
 		(Box is not null || !LogisticsModule.ProtectedSlot(player, player.GetInventory(), Slot, Item));
 
+	private bool SameItem(Item current) => Box is null ? ReferenceEquals(Item, current) :
+		current?.m_equipped != true && ChestOrder.Equal(Item, current);
+
 	internal bool Matches(SelectedStack other) => ReferenceEquals(Box, other.Box) && Slot == other.Slot &&
-		ReferenceEquals(Item, other.Item) && Count == other.Count;
+		SameItem(other.Item) && Count == other.Count;
 
 	internal bool Current(Player player) => Allowed(player) && Item.m_stack == Count && Item.m_gridPos == Slot &&
-		(Box is null || Box) && ReferenceEquals(ChestOrder.At(Box is null ? player.GetInventory() : Box.GetInventory(), Slot), Item);
+		(Box is null || Box) && SameItem(ChestOrder.At(Box is null ? player.GetInventory() : Box.GetInventory(), Slot));
 }
 
 internal static partial class StorageTransfers

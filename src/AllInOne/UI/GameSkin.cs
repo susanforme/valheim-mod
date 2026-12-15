@@ -16,7 +16,7 @@ internal static class GameSkin
 	private static string language;
 	private static InventoryGui inventory;
 	private static Font unicode;
-	internal static GUIStyle Wood, Inset, Slot, Checkbox, Checkmark;
+	internal static GUIStyle Wood, Inset, Slot, Checkbox, Checkmark, PortalRow, PortalSelected;
 	internal static GUIStyle Title, Description, Row, Selected, Center, Warning, PortalName, Distance, Caption;
 	internal static Color Gold => new(1f, .68f, .24f);
 
@@ -123,6 +123,10 @@ internal static class GameSkin
 		Selected = new GUIStyle(Row);
 		Selected.normal.background = Solid(new Color(1f, .58f, .08f, .26f));
 		Selected.normal.textColor = Gold;
+		// XPortal uses opaque grey rows even when other gameplay windows are translucent.
+		PortalRow = Surface(null, new Color(.25f, .25f, .25f), 0);
+		PortalSelected = Surface(null, new Color(.3f, .3f, .3f), 0);
+		PortalRow.hover.background = PortalRow.active.background = PortalSelected.normal.background;
 		var track = Surface(Find("scrollbar_bkg"), new Color(.11f, .065f, .03f), 3);
 		var handle = Surface(Find("scrollbar_handle"), new Color(.87f, .58f, .25f), 4);
 		skin.verticalScrollbar = new GUIStyle(track) { fixedWidth = 14, padding = new RectOffset(2, 2, 2, 2) };

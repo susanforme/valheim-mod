@@ -8,6 +8,24 @@ namespace AllInOne.MultiUser;
 
 internal enum ActionKind : byte { Put, Take, Move, Eat, Drop, Trash }
 
+internal static class ChestResult
+{
+	internal static void Write(ZPackage packet, bool success, NetworkProtocol.ChestFailure failure)
+	{
+		packet.Write(success);
+		if (!success) packet.Write((byte)failure);
+	}
+
+	internal static (bool Success, NetworkProtocol.ChestFailure Failure) Read(ZPackage packet)
+	{
+		bool success = packet.ReadBool();
+		var reason = !success && packet.GetPos() < packet.Size()
+			? (NetworkProtocol.ChestFailure)packet.ReadByte() : NetworkProtocol.ChestFailure.Changed;
+		if (packet.GetPos() != packet.Size()) throw new InvalidDataException();
+		return (success, reason);
+	}
+}
+
 // Every request describes an exact change. Only Put and a full-stack swap carry
 // player goods. For withdrawals the owner must match the entire expected item.
 internal sealed class ChestOrder
@@ -86,6 +104,17 @@ internal sealed class ChestOrder
 	private static bool SameData(Item a, Item b) => a.m_customData.Count == b.m_customData.Count &&
 		a.m_customData.All(pair => b.m_customData.TryGetValue(pair.Key, out string value) && pair.Value == value);
 
+	// A shared chest refresh can replace every ItemData. Only rebind a cursor
+	// before submission, at its original address. Apply still checks the exact order.
+	internal static int DragAmount(Item current, Item held, int requested)
+	{
+		if (current == null || held == null || current.m_equipped || requested <= 0 ||
+			current.m_stack <= 0 || held.m_stack <= 0) return 0;
+		if (!Equal(current, held) && (current.m_stack == held.m_stack ||
+			!Equal(Portion(current, held.m_stack), held))) return 0;
+		return Math.Min(requested, Math.Min(current.m_stack, held.m_stack));
+	}
+
 	internal static bool Stackable(Item a, Item b) => a != null && b != null && a.m_shared.m_maxStackSize > 1 &&
 		a.m_dropPrefab == b.m_dropPrefab && a.IsSameType(b) && a.m_cheated == b.m_cheated &&
 		a.m_variant == b.m_variant && a.m_quality == b.m_quality && a.m_worldLevel == b.m_worldLevel &&
@@ -96,8 +125,10 @@ internal sealed class ChestOrder
 	// shared-chest operations or obtain a swap return for an automatic placement.
 	internal bool ValidWarehouse()
 	{
-		// Both flags designate an area deposit, never a swap or withdrawal.
-		if (Nearby && (Kind != ActionKind.Put || Slot != Any || PlayerSlot.y <= 0 || PlayerSlot.x < 0)) return false;
+		// Area actions never swap. A refill has an exact source and bag slot.
+		if (Nearby && (PlayerSlot.x < 0 || PlayerSlot.y < 0 ||
+			!(Kind == ActionKind.Put && Slot == Any && PlayerSlot.y > 0 ||
+			  Kind == ActionKind.Take && Slot.x >= 0 && Slot.y >= 0 && Offer == null))) return false;
 		if (Parts != null) return Warehouse && ValidSelection();
 		if (!Warehouse || Amount <= 0 || Amount > ushort.MaxValue ||
 			Expected?.m_shared.m_questItem == true || Other?.m_shared.m_questItem == true ||

@@ -17,18 +17,19 @@ internal static class ChestTransfers
 		internal Inventory Bag, Chest;
 		internal ChestOrder Order;
 		internal float QueryAt;
-		internal DepositBatch Deposit;
+		internal WarehouseBatch Batch;
 		internal Action<Item> OnDelivered;
 	}
 
 	// A single click may offer several stacks to the same chest. Project
 	// each once, including unsettled offers, instead of replaying the entire
 	// ticket history for each successive stack.
-	internal sealed class DepositBatch
+	internal sealed class WarehouseBatch
 	{
 		private readonly Dictionary<Inventory, Inventory> projected = new();
 		private readonly HashSet<Vector2i> moved = new();
-		private bool failed;
+		private NetworkProtocol.ChestFailure? failure;
+		internal Action Restocked;
 
 		internal Inventory Project(Inventory chest)
 		{
@@ -36,17 +37,19 @@ internal static class ChestTransfers
 			return copy;
 		}
 
-		internal void Confirm(Vector2i slot, bool success)
+		internal void Confirm(Vector2i slot, bool success, NetworkProtocol.ChestFailure reason)
 		{
 			if (success) moved.Add(slot);
-			else failed = true;
+			else failure ??= reason;
 		}
 
 		internal void Finish()
 		{
 			projected.Clear();
 			if (Busy) Logistics.NearbyStorageWindow.Notify(Loc.T("logistics.window.pending"));
-			else if (failed) Logistics.NearbyStorageWindow.Notify(Loc.T("ChestTransfers.Contents_or_permissions_changed_Action_canceled"));
+			else if (failure.HasValue) Logistics.NearbyStorageWindow.Notify(moved.Count > 0
+				? Loc.T("logistics.window.partialTransfer", moved.Count) : FailureText(failure.Value));
+			else if (Restocked != null) Restocked();
 			else StorageTransfers.ReportQuickStackResult(owner, moved.Count);
 		}
 	}
@@ -149,7 +152,7 @@ internal static class ChestTransfers
 	}
 
 	internal static bool Start(Container box, Inventory bag, ActionKind kind, Item item, int amount, Vector2i to,
-		bool swap = false, bool warehouse = false, DepositBatch deposit = null, Action<Item> onDelivered = null)
+		bool swap = false, bool warehouse = false, WarehouseBatch batch = null, Action<Item> onDelivered = null)
 	{
 		if ((!warehouse && !ChestModule.Enabled || warehouse && !Logistics.LogisticsModule.Enabled) ||
 			!ChestModule.Shareable(box) || !warehouse && box.m_nview.IsOwner() || !box.m_nview.HasOwner() ||
@@ -172,8 +175,9 @@ internal static class ChestTransfers
 			Kind = kind, Amount = amount, Slot = slot, Destination = to,
 			PlayerSlot = kind == ActionKind.Put ? item.m_gridPos : to,
 			Expected = At(chest, slot)?.Clone(),
-			Nearby = deposit != null || !warehouse && StorageTransfers.VisitingNearby, Warehouse = warehouse
+			Nearby = batch != null || !warehouse && StorageTransfers.VisitingNearby, Warehouse = warehouse
 		};
+		var deposit = kind == ActionKind.Put ? batch : null;
 		Item outgoing = null;
 		if (kind is ActionKind.Put or ActionKind.Take or ActionKind.Move)
 		{
@@ -197,7 +201,7 @@ internal static class ChestTransfers
 		}
 		if (warehouse && order.Offer != null && Logistics.LogisticsModule.ProtectedSlot(local, bag, order.PlayerSlot, outgoing)) return false;
 		if (!order.Apply(deposit?.Project(chest) ?? Copy(chest))) return false;
-		return Submit(local, zdo, chest, bag, order, outgoing, deposit, onDelivered) && (warehouse || order.Amount == amount);
+		return Submit(local, zdo, chest, bag, order, outgoing, batch, onDelivered) && (warehouse || order.Amount == amount);
 	}
 
 	internal static bool StartSelection(Container box, Inventory bag, ChestOrder[] parts, bool warehouse)
@@ -214,7 +218,7 @@ internal static class ChestTransfers
 	}
 
 	private static bool Submit(Player local, ZDO zdo, Inventory chest, Inventory bag, ChestOrder order, Item outgoing,
-		DepositBatch deposit, Action<Item> onDelivered = null)
+		WarehouseBatch batch, Action<Item> onDelivered = null)
 	{
 		string token = local.GetPlayerID().ToString("X16") + Guid.NewGuid().ToString("N");
 		var save = NetworkProtocol.CreatePacket();
@@ -258,18 +262,27 @@ internal static class ChestTransfers
 		local.m_customData.Add(prefix + token, save.GetBase64());
 		Pending.Add(token, new Transfer
 		{
-			Id = zdo.m_uid, Bag = bag, Chest = chest, Order = order, Deposit = deposit, OnDelivered = onDelivered,
+			Id = zdo.m_uid, Bag = bag, Chest = chest, Order = order, Batch = batch, OnDelivered = onDelivered,
 			QueryAt = Time.unscaledTime + 4
 		});
 		if (bag != null) reserveUntil = Time.unscaledTime + 4;
 		if (order.Parts != null && order.Kind == ActionKind.Put) bag.Changed();
 		if (ChestAuthority.Submit(zdo, token, order)) return true;
-		Resolve(zdo.m_uid, token, false);
-		Notice(Loc.T("ChestTransfers.Chest_connection_not_ready_Try_again_shortly"));
+		Resolve(zdo.m_uid, token, false, NetworkProtocol.ChestFailure.Connection);
 		return false;
 	}
 
-	internal static bool Resolve(ZDOID id, string token, bool success)
+	private static string FailureText(NetworkProtocol.ChestFailure reason) => reason switch
+	{
+		NetworkProtocol.ChestFailure.Access => Loc.T("logistics.window.denied"),
+		NetworkProtocol.ChestFailure.Busy => Loc.T("logistics.window.busy"),
+		NetworkProtocol.ChestFailure.Range => Loc.T("logistics.window.rangeChanged"),
+		NetworkProtocol.ChestFailure.Connection => Loc.T("ChestTransfers.Chest_connection_not_ready_Try_again_shortly"),
+		_ => Loc.T("ChestTransfers.Contents_or_permissions_changed_Action_canceled")
+	};
+
+	internal static bool Resolve(ZDOID id, string token, bool success,
+		NetworkProtocol.ChestFailure reason = NetworkProtocol.ChestFailure.Changed)
 	{
 		if (!owner || owner != Player.m_localPlayer || owner.IsDead() ||
 			!Pending.TryGetValue(token, out var pending) || pending.Id != id) return false;
@@ -282,9 +295,9 @@ internal static class ChestTransfers
 			foreach (var part in order.Parts) Deliver(pending, part, success);
 		}
 		else Deliver(pending, order, success);
-		pending.Deposit?.Confirm(order.PlayerSlot, success);
-		if (!Busy && !StorageTransfers.WaitingForOwner) pending.Deposit?.Finish();
-		if (!success) Notice(Loc.T("ChestTransfers.Contents_or_permissions_changed_Action_canceled"));
+		pending.Batch?.Confirm(order.PlayerSlot, success, reason);
+		if (!Busy && !StorageTransfers.WaitingForOwner) pending.Batch?.Finish();
+		if (!success && pending.Batch == null) Notice(FailureText(reason));
 		if (!Busy && InventoryGui.instance && !StorageTransfers.WaitingForOwner) InventoryGui.instance.UpdateCraftingPanel();
 		return true;
 	}

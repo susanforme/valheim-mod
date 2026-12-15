@@ -8,6 +8,15 @@ foreach (var (screenW, screenH) in new[] { (1920, 1080), (1280, 720), (800, 600)
         (y + height) * scale > screenH + .01)
         throw new Exception("Gameplay dialog outside the scaled viewport");
 }
+foreach (float screen in new[] { 288, 360, 720, 1080 })
+foreach (float y in new[] { 0, (screen - 288) / 2, screen - 288 })
+foreach (int count in new[] { 1, 3, 11, 8193 })
+{
+    var (top, height) = WindowLayout.Dropdown(screen, y + 116, y + 152, 36, count);
+    if (top < 0 || top + height > screen || height % 36 != 0 || height < 36 ||
+        height > Math.Min(11, count) * 36 || top < y + 152 && top + height > y + 116)
+        throw new Exception("Portal dropdown clipped or overlapping the target field");
+}
 if (WindowLayout.Visible(0, 288, 36, 0) != (0, 0) ||
     WindowLayout.Visible(0, 288, 36, 8193) != (0, 8) ||
     WindowLayout.Visible(18, 288, 36, 8193) != (0, 9) ||

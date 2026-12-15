@@ -136,7 +136,7 @@ jobs:
           $sevenZip = if ($sevenZipCommand) { $sevenZipCommand.Source } else { Join-Path $env:ProgramFiles '7-Zip\7z.exe' }
           if (!(Test-Path -LiteralPath $sevenZip -PathType Leaf)) { throw '未找到 7-Zip。' }
 
-          $measure = Join-Path $env:RUNNER_TEMP "$archiveName.measure"
+          $measure = Join-Path $env:RUNNER_TEMP "measure-$archiveName"
           Push-Location dist
           try {
             & $sevenZip a -y -bso1 -bsp0 -mx=5 -mmt=on -- $measure $setupName

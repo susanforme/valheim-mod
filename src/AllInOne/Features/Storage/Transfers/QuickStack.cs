@@ -28,6 +28,16 @@ internal static partial class StorageTransfers
 		else Run(player, HandoffUse.Stack, onlyQuickStackToCurrentContainer, currentContainerOverride);
 	}
 
+	private static List<Container> WarehouseBoxes(Player player)
+	{
+		var center = player.transform.position;
+		var area = WarehouseBase.At(center);
+		if (!area.Inside) return new();
+		return ContainerScanner.Candidates(center, area.Reach)
+			.Where(box => LogisticsModule.Access(box, player) && CheckPieceConfigs(box) && !StoragePreferences.IsSkipped(box))
+			.OrderBy(box => (box.transform.position - center).sqrMagnitude).ToList();
+	}
+
 	// Reuse the area permissions, filters and transfer tickets. The warehouse
 	// also accepts new kinds and non-stackables, unlike ordinary quick stack.
 	private static void Deposit(Player player)
@@ -35,16 +45,11 @@ internal static partial class StorageTransfers
 		if (!Active(player) || Session.Busy || ChestTransfers.Busy || LogisticsAuthority.AwaitingResult || !LogisticsModule.Enabled ||
 			InventoryGui.instance.m_dragItem != null || InventoryGui.instance.m_splitDialog.IsActive ||
 			!CompatibilitySupport.AllowAreaStackingRestocking()) return;
-		float range = Mathf.Min(Reach(HandoffUse.Stack), LogisticsModule.Range);
-		if (!(range > 0)) return;
+		if (!(Reach(HandoffUse.Stack) > 0)) return;
 		var bag = player.GetInventory();
 		var items = OrderedItems(player, bag, false);
-		var center = player.transform.position;
-		var boxes = ContainerScanner.Candidates(center, range)
-			.Where(box => box && WorldAccess.Within(center, box.transform.position, range) &&
-				CheckPieceConfigs(box) && LogisticsModule.Access(box, player) && !StoragePreferences.IsSkipped(box))
-			.OrderBy(box => (box.transform.position - center).sqrMagnitude).ToList();
-		var deposit = new ChestTransfers.DepositBatch();
+		var boxes = WarehouseBoxes(player);
+		var deposit = new ChestTransfers.WarehouseBatch();
 		int token = Session.Begin();
 		try
 		{
@@ -70,7 +75,7 @@ internal static partial class StorageTransfers
 						var inventory = box.GetInventory();
 						if (priority > 0 && inventory.m_inventory.Count >= inventory.GetWidth() * inventory.GetHeight()) continue;
 						if (!ChestTransfers.Start(box, bag, ActionKind.Put, item, item.m_stack, ChestOrder.Any,
-							warehouse: true, deposit: deposit)) continue;
+							warehouse: true, batch: deposit)) continue;
 						index.Record(item, family);
 						if (!bag.ContainsItem(item)) break;
 					}

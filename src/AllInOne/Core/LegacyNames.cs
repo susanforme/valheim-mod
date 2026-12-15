@@ -167,7 +167,7 @@ internal static class LegacyNames
 			case "StorageMaster":
 				return (section, key) switch
 				{
-					("Storage", "Range") => new("Logistics", "Warehouse range"),
+					("Storage", "Range") => new("Logistics", "Pause range"),
 					("Hotkeys", "Storage") => new("Logistics - Nearby Storage", "Open key"),
 					("QuickStack", "Range") => new("Stack - 2.1 - Quick Stacking", "QuickStackToNearbyRange"),
 					_ => null

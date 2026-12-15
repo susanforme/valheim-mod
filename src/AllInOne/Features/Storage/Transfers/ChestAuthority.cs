@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using AllInOne.Storage;
 using UnityEngine;
+using Failure = AllInOne.NetworkProtocol.ChestFailure;
 
 namespace AllInOne.MultiUser;
 
@@ -147,7 +148,8 @@ internal static class ChestAuthority
 						if (Committed(zdo, token) && zdo.IsOwner()) Forget(zdo, token);
 						break;
 					case Message.Reply:
-						Deliver(id, token, packet.ReadBool());
+						var result = ChestResult.Read(packet);
+						Deliver(id, token, result.Success, result.Failure);
 						break;
 				}
 				return;
@@ -193,11 +195,16 @@ internal static class ChestAuthority
 			var order = ReadOrder(packet);
 			// Even an exclusive chest routes a multi-drag through the server.
 			// With sharing off, only its actual owner may submit it.
-			if (ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected ||
-				!ChestModule.Enabled && !order.Warehouse && (order.Parts == null || zdo.GetOwner() != sender) ||
-				!Allowed(zdo, order, user, point))
+			if (ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected)
 			{
-				Reply(rpc, id, token, false);
+				Reply(rpc, id, token, false, Failure.Busy);
+				return;
+			}
+			var failure = Failure.Changed;
+			if (!ChestModule.Enabled && !order.Warehouse && (order.Parts == null || zdo.GetOwner() != sender) ||
+				!Allowed(zdo, order, user, point, out failure))
+			{
+				Reply(rpc, id, token, false, failure);
 				return;
 			}
 			if (zdo.IsOwner())
@@ -208,7 +215,7 @@ internal static class ChestAuthority
 			var owner = net.GetPeer(zdo.GetOwner())?.m_rpc;
 			if (owner == null || !Connections.ContainsKey(owner) || !owner.IsConnected() || owner == rpc && !order.Warehouse && order.Parts == null)
 			{
-				Reply(rpc, id, token, false);
+				Reply(rpc, id, token, false, Failure.Connection);
 				return;
 			}
 			ResourceTurn.Manual(zdo);
@@ -233,20 +240,26 @@ internal static class ChestAuthority
 		return order;
 	}
 
-	private static bool Allowed(ZDO zdo, ChestOrder order, long player, Vector3 point)
+	private static bool Allowed(ZDO zdo, ChestOrder order, long player, Vector3 point, out Failure failure)
 	{
+		failure = Failure.Changed;
 		var prefab = ZNetScene.instance.GetPrefab(zdo.GetPrefab());
 		var box = prefab ? prefab.GetComponentInChildren<Container>(true) : null;
-		if (!box || zdo.GetBool(SaveKeys.ChestIgnore) || prefab.GetComponent<Player>() ||
-			!ContainerAccess.Allows(box, zdo, player)) return false;
+		if (!box || zdo.GetBool(SaveKeys.ChestIgnore) || prefab.GetComponent<Player>()) return false;
+		if (!ContainerAccess.Allows(box, zdo, player)) { failure = Failure.Access; return false; }
 		if (order.Parts != null && (!order.ValidSelection() || !Logistics.LogisticsModule.StorageType(box))) return false;
 		if (order.Warehouse)
 		{
 			var target = Logistics.LogisticsWorld.FindBox(zdo);
-			return Logistics.LogisticsModule.Enabled && target != null && target.AllowsTransfer && target.CanAccess(player) &&
-				order.ValidWarehouse() && WorldAccess.Within(point, target.Position, Logistics.LogisticsModule.Range) &&
-				(!order.Nearby || AreaDepositAllowed(target, order) &&
-					WorldAccess.Within(point, target.Position, StorageSettings.QuickStackConfig.QuickStackToNearbyRange.Value));
+			if (!Logistics.LogisticsModule.Enabled || target == null || !order.ValidWarehouse()) return false;
+			if (!target.AllowsTransfer) { failure = Failure.Busy; return false; }
+			if (!target.CanAccess(player))
+			{
+				if (box.m_checkGuardStone && !WorldAccess.CanChange(target.Position, player)) failure = Failure.Access;
+				return false;
+			}
+			if (!Logistics.WarehouseBase.At(point).Contains(target.Position)) { failure = Failure.Range; return false; }
+			return !order.Nearby || WarehouseAreaAllowed(target, order);
 		}
 		float range = 6f + Mathf.Max(0, box.m_hoverOffset);
 		if (order.Nearby)
@@ -305,13 +318,18 @@ internal static class ChestAuthority
 		return true;
 	}
 
-	private static bool AreaDepositAllowed(Logistics.LogisticsWorld.Box box, ChestOrder order)
+	private static bool WarehouseAreaAllowed(Logistics.LogisticsWorld.Box box, ChestOrder order)
 	{
 		if (!CompatibilitySupport.AllowAreaStackingRestocking()) return false;
 		if (box.Prefab.GetComponent<Piece>() ? box.Record.GetLong(ZDOVars.s_creator) == 0 &&
 			!StorageSettings.QuickStackRestockConfig.AllowAreaStackingToPhysicalNonPlayerBuiltContainers.Value :
 			box.Prefab.m_name != "piece_chest_drawer" &&
 			!StorageSettings.QuickStackRestockConfig.AllowAreaStackingToNonPhysicalContainers.Value) return false;
+		if (order.Kind == ActionKind.Take)
+			return StorageSettings.RestockConfig.RestockFromNearbyRange.Value > 0 &&
+				order.Expected?.m_shared.m_maxStackSize > 1 && order.Expected.m_customData.Count == 0 &&
+				(!StorageSettings.RestockConfig.RestockOnlyAmmoAndConsumables.Value ||
+					order.Expected.m_shared.m_itemType is ItemDrop.ItemData.ItemType.Ammo or ItemDrop.ItemData.ItemType.Consumable);
 		return StorageSettings.QuickStackConfig.QuickStackToNearbyRange.Value > 0 &&
 			Logistics.GroundStorage.Allows(box.Record, order.Offer) &&
 			(!CompatibilitySupport.TryGetRestrictedContainer(box.Prefab.m_name, out var restricted) ||
@@ -324,7 +342,7 @@ internal static class ChestAuthority
 		if (receipts.Contains(token)) return true;
 		var target = Logistics.LogisticsWorld.FindBox(zdo);
 		if (!order.ValidWarehouse() || receipts.Length >= 48 * 512 || !Logistics.LogisticsModule.Enabled || target == null ||
-			!target.AllowsTransfer || !target.CanAccess(player) || order.Nearby && !AreaDepositAllowed(target, order) ||
+			!target.AllowsTransfer || !target.CanAccess(player) || order.Nearby && !WarehouseAreaAllowed(target, order) ||
 			!order.Accepts(target.Live)) return false;
 		var copy = Logistics.LogisticsWorld.ReadInventory(target, out var capacity, warehouse: true);
 		if (copy == null) return false;
@@ -364,18 +382,18 @@ internal static class ChestAuthority
 		Reply(route.Requester, route.Chest, token, success);
 	}
 
-	private static void Reply(ZRpc rpc, ZDOID chest, string token, bool success)
+	private static void Reply(ZRpc rpc, ZDOID chest, string token, bool success, Failure reason = Failure.Changed)
 	{
 		if (success) Undelivered[token] = chest;
-		if (rpc == null) { Deliver(chest, token, success); return; }
+		if (rpc == null) { Deliver(chest, token, success, reason); return; }
 		var packet = Packet(Message.Reply, chest, token);
-		packet.Write(success);
+		ChestResult.Write(packet, success, reason);
 		Send(rpc, packet);
 	}
 
-	private static void Deliver(ZDOID chest, string token, bool success)
+	private static void Deliver(ZDOID chest, string token, bool success, Failure reason)
 	{
-		if (!Settings.Dedicated && Client.ChestTransfers.Resolve(chest, token, success) && success)
+		if (!Settings.Dedicated && Client.ChestTransfers.Resolve(chest, token, success, reason) && success)
 			ToServer(Packet(Message.Acknowledge, chest, token));
 	}
 }

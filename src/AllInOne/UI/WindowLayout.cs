@@ -13,6 +13,17 @@ internal static class WindowLayout
 			Math.Max(0, Math.Min(y, screenHeight / scale - height)), scale);
 	}
 
+	// Dropdown geometry is independent of the dialog's size and drag position.
+	internal static (float Top, float Height) Dropdown(float screenHeight, float top, float bottom, float row, int count)
+	{
+		const float margin = 4;
+		float below = screenHeight - bottom - margin, above = top - margin;
+		float desired = Math.Min(11, count) * row;
+		bool up = below < desired && above > below;
+		float height = Math.Min(desired, Math.Max(row, (float)Math.Floor((up ? above : below) / row) * row));
+		return (up ? top - height - margin : bottom + margin, height);
+	}
+
 	// Last is exclusive. Include partial rows at both edges during wheel scrolling.
 	internal static (int First, int Last) Visible(float scroll, float height, float row, int count)
 	{

@@ -27,6 +27,17 @@ void Check(string language, string expected)
     using var reader = new StreamReader(Assembly.GetExecutingAssembly()
         .GetManifestResourceStream($"AllInOne.Localization.{expected}.json")!);
     var words = JObject.Parse(reader.ReadToEnd());
+    var storageTitle = Loc.T("logistics.window.titleCount", 18);
+    if (!storageTitle.Contains("18") || storageTitle != string.Format((string)words["logistics.window.titleCount"], 18) ||
+        Loc.T("logistics.window.outside") != (string)words["logistics.window.outside"])
+        throw new Exception($"{language} lost the workbench storage translation");
+    if (expected == "zh" && (Loc.T("logistics.window.tidy") != "跨箱整理" ||
+        Loc.T("logistics.window.sortAll") != "逐箱整理" || Loc.T("logistics.window.sort") != "整理此箱" ||
+        Loc.T("logistics.window.gather") != "集中到此箱" || Loc.T("logistics.window.quickStack") != "存储"))
+        throw new Exception($"{language} lost the warehouse action labels");
+    foreach (var key in new[] { "logistics.window.tidyHint", "logistics.window.sortAllHint", "logistics.window.gatherHint" })
+        if (Loc.T(key, 24) != string.Format((string)words[key], 24) || !Loc.T(key, 24).Contains("24"))
+            throw new Exception($"{language} lost the container limit in {key}");
     var rows = new StringBuilder();
     const string itemStyle = "<color=#ffffffff>{0}</color>", amountStyle = "<color=#ffa500ff>{0}</color>";
     game.Words.Remove("Charcoal paste");

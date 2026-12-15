@@ -14,7 +14,7 @@ internal static class GroundStorage
 	private const string Section = "Logistics";
 	private const string FileName = "Azumatt.AzuAutoStore.yml";
 	private static ConfigEntry<bool> fish;
-	private static ConfigEntry<float> interval, delay;
+	private static ConfigEntry<float> interval, delay, pauseRange;
 	private static ConfigEntry<int> pauseSeconds;
 	private static ConfigEntry<KeyboardShortcut> pauseKey;
 	private static CustomSyncedValue<string> snapshot;
@@ -42,6 +42,8 @@ internal static class GroundStorage
 			Loc.T("ground.interval.help"), range: new AcceptableValueRange<float>(.25f, 120f));
 		delay = Settings.Module(Section, "Collection delay", 2f, section, Loc.T("ground.delay"),
 			Loc.T("ground.delay.help"), range: new AcceptableValueRange<float>(0, 300));
+		pauseRange = Settings.Module(Section, "Pause range", 15f, section, Loc.T("ground.pauseRange"),
+			Loc.T("ground.pauseRange.help"), range: new AcceptableValueRange<float>(2, 40));
 		pauseSeconds = Settings.Module(Section, "Pause seconds", 10, section, Loc.T("ground.seconds"),
 			Loc.T("ground.seconds.help"), range: new AcceptableValueRange<int>(0, 600));
 		pauseKey = Settings.Module(Section, "Pause key", new KeyboardShortcut(KeyCode.Period, KeyCode.LeftShift),
@@ -185,12 +187,12 @@ internal static class GroundStorage
 		if (!Ready || !LogisticsModule.GroundEnabled || pauseSeconds.Value <= 0 ||
 			!WorldAccess.PlayerFor(sender, out var user, out var point)) return 0;
 		var ids = new HashSet<ZDOID>();
-		foreach (var record in LogisticsWorld.Nearby(point, LogisticsModule.Range))
+		foreach (var record in LogisticsWorld.Nearby(point, pauseRange.Value))
 		{
 			if (record.GetLong(ZDOVars.s_creator) != user ||
-				!WorldAccess.Within(point, record.GetPosition(), LogisticsModule.Range + 6)) continue;
+				!WorldAccess.Within(point, record.GetPosition(), pauseRange.Value + 6)) continue;
 			var box = LogisticsWorld.FindBox(record);
-			if (box != null && !box.Cargo && WorldAccess.Within(point, box.Position, LogisticsModule.Range) &&
+			if (box != null && !box.Cargo && WorldAccess.Within(point, box.Position, pauseRange.Value) &&
 				box.CanAccess(user)) ids.Add(record.m_uid);
 		}
 		float now = Time.unscaledTime;

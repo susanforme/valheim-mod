@@ -31,7 +31,7 @@ internal static class BuildingDomain
 		type.Namespace is "AllInOne.BuildMenu.Hammers" or "AllInOne.TerrainTools" or "BuildingPieces"
 		|| type.Namespace?.StartsWith("BuildingPieces.", StringComparison.Ordinal) == true
 		|| type == typeof(Patch_WearNTear_HaveSupport) || type == typeof(Furniture.SyncMovedPiece)
-		|| type == typeof(Patch_Location_IsInsideNoBuildLocation);
+		|| type == typeof(Patch_Location_IsInsideNoBuildLocation) || type == typeof(Patch_CraftingStation_GetExtensions);
 
 	internal static void Tick()
 	{

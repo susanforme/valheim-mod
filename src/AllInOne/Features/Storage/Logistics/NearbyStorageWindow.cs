@@ -41,7 +41,7 @@ internal static partial class NearbyStorageWindow
 		{
 			if (Origin == null || !LogisticsModule.Access(Origin.Box, owner)) return false;
 			var actual = ChestOrder.At(Origin.Box.GetInventory(), Slot);
-			return ReferenceEquals(actual, Item) && (actual?.m_stack ?? 0) == Count;
+			return (actual?.m_stack ?? 0) == Count && actual?.m_equipped != true && ChestOrder.Equal(actual, Item);
 		}
 	}
 
@@ -54,16 +54,19 @@ internal static partial class NearbyStorageWindow
 	private static Entry target;
 	private static StorageTotals totals;
 	private static string search = "", language;
-	private static bool byBox, dirty;
+	private static bool byBox, dirty, inBase;
 	private static int page, pages;
 	private static float nextScan;
-	internal static bool IsOpen => panel && panel.gameObject.activeSelf;
+	// An empty warehouse has a visible heading but must not intercept inventory actions.
+	internal static RectTransform VisiblePanel => frame && frame.gameObject.activeSelf ? frame : null;
+	internal static bool IsOpen => VisiblePanel && panel && panel.gameObject.activeSelf;
 
 	internal static void Initialize()
 	{
 		string group = Loc.T("logistics.window.title");
-		autoShow = Settings.Module(Section, "Auto show", false, group,
+		autoShow = Settings.Module(Section, "Auto show", true, group,
 			Loc.T("logistics.window.autoShow"), Loc.T("logistics.window.autoShow.help"), local: true);
+		autoShow.SettingChanged += (_, _) => manualVisibility = null;
 		openKey = Settings.Module(Section, "Open key", new KeyboardShortcut(KeyCode.F9, KeyCode.LeftShift),
 			group, Loc.T("logistics.window.openKey"), Loc.T("logistics.window.openKey.help"), local: true);
 		cargoKey = Settings.Module(Section, "Unload key", new KeyboardShortcut(KeyCode.F9, KeyCode.LeftAlt),
@@ -73,18 +76,20 @@ internal static partial class NearbyStorageWindow
 	internal static void Close()
 	{
 		manualVisibility = null;
+		inBase = false;
 		ClearPanel();
 	}
 
 	private static void ClearPanel()
 	{
+		ButtonRenderer.RestoreWarehouseButtons();
 		if (IsOpen) GridSelection.Clear();
 		if (gui && dragSource != null)
 		{
 			if (gui.m_dragInventory == dragSource) CancelDrag();
 			if (gui.m_splitInventory == dragSource) gui.OnSplitCancel();
 		}
-		if (panel) panel.gameObject.SetActive(false);
+		if (frame) frame.gameObject.SetActive(false);
 		hovered = null;
 		owner = null;
 		target = null;
@@ -98,7 +103,7 @@ internal static partial class NearbyStorageWindow
 		picked = default;
 		totals = null;
 		search = "";
-		byBox = dirty = false;
+		byBox = dirty = showTools = false;
 		page = pages = 0;
 		nextScan = noticeUntil = 0;
 	}
@@ -108,7 +113,7 @@ internal static partial class NearbyStorageWindow
 		var player = Player.m_localPlayer;
 		if (!Settings.Ready || !ZNet.instance || !player || player.IsDead() || player.IsTeleporting() || !InventoryGui.instance)
 		{
-			if (owner || IsOpen || manualVisibility.HasValue) Close();
+			if (owner || VisiblePanel || manualVisibility.HasValue) Close();
 			return;
 		}
 		if (owner && (owner != player || !LogisticsModule.Enabled || !InventoryGui.IsVisible())) Close();
@@ -120,7 +125,7 @@ internal static partial class NearbyStorageWindow
 			if (Ready && Input.GetKeyDown(KeyCode.F) && gui.m_dragItem == null) Search();
 			if (openKey.Value.IsDown())
 			{
-				manualVisibility = !WantsPanel;
+				manualVisibility = !VisiblePanel;
 				if (!WantsPanel) ClearPanel();
 			}
 			return;
@@ -143,7 +148,7 @@ internal static partial class NearbyStorageWindow
 	{
 		if (!__runOriginal || __instance.m_animator.GetBool("visible")) return;
 		GridSelection.Clear();
-		if (owner || IsOpen || manualVisibility.HasValue) Close();
+		if (owner || VisiblePanel || manualVisibility.HasValue) Close();
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.Show))]
@@ -152,10 +157,11 @@ internal static partial class NearbyStorageWindow
 	[HarmonyPrefix, HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.UpdateContainer))]
 	private static bool UpdateWarehouse(InventoryGui __instance, Player player)
 	{
-		if (__instance.m_currentContainer || !LogisticsModule.Enabled || !player || player != Player.m_localPlayer ||
+		if (__instance.m_currentContainer || !LogisticsModule.Enabled || !ZNet.instance || ZNet.instance.HaveStopped ||
+			!player || player != Player.m_localPlayer || player.IsDead() || player.IsTeleporting() ||
 			!__instance.m_animator.GetBool("visible") || !WantsPanel)
 		{
-			if (owner) Close();
+			if (owner || VisiblePanel) Close();
 			return true;
 		}
 		owner = player;
@@ -164,19 +170,23 @@ internal static partial class NearbyStorageWindow
 			nextScan = Time.unscaledTime + .6f;
 			Scan();
 		}
-		if (Nearby.Count == 0)
+		if (Nearby.Count == 0 && IsOpen)
 		{
-			if (IsOpen) { ClearPanel(); nextScan = Time.unscaledTime + .6f; }
+			ClearPanel();
+			owner = player;
+			nextScan = Time.unscaledTime + .6f;
+		}
+		if (!inBase && manualVisibility != true)
+		{
+			if (frame && frame.gameObject.activeSelf) frame.gameObject.SetActive(false);
 			return true;
 		}
-		if (!panel || gui != __instance) BuildPanel(__instance);
-		if (!IsOpen)
-		{
-			gui.m_container.gameObject.SetActive(false);
-			panel.gameObject.SetActive(true);
-			dirty = true;
-		}
+		if (!frame || gui != __instance) BuildFrame(__instance);
+		ShowFrame(Nearby.Count > 0);
+		if (!IsOpen) return true;
+		if (gui.m_container.gameObject.activeSelf) gui.m_container.gameObject.SetActive(false);
 		if (dirty) RefreshPage();
+		Fit();
 		UpdatePanel();
 		// The vanilla no-container branch clears a drag from any non-player inventory.
 		return false;
@@ -185,16 +195,21 @@ internal static partial class NearbyStorageWindow
 	private static void Scan()
 	{
 		bool relabel = language != Loc.CurrentLanguage;
-		if (depositRange != Mathf.Min(LogisticsModule.Range, StorageSettings.QuickStackConfig.QuickStackToNearbyRange.Value) ||
-			refillRange != StorageSettings.RestockConfig.RestockFromNearbyRange.Value) dirty = true;
 		language = Loc.CurrentLanguage;
 		Seen.Clear();
 		var center = owner.transform.position;
-		float range = LogisticsModule.Range;
-		foreach (var box in ContainerScanner.Candidates(center, range))
+		var area = WarehouseBase.At(center);
+		if (area.Inside != inBase || relabel) dirty = true;
+		inBase = area.Inside;
+		if (!inBase)
 		{
-			if (!box || (box.transform.position - center).sqrMagnitude > range * range ||
-				!LogisticsModule.Access(box, owner)) continue;
+			Nearby.Clear();
+			Cache.Clear();
+			return;
+		}
+		foreach (var box in ContainerScanner.Candidates(center, area.Reach))
+		{
+			if (!LogisticsModule.Access(box, owner)) continue;
 			Seen.Add(box);
 			var record = box.m_nview.GetZDO();
 			var inventory = box.GetInventory();
@@ -232,7 +247,7 @@ internal static partial class NearbyStorageWindow
 			Nearby.RemoveAll(static entry => !Seen.Contains(entry.Box));
 			dirty = true;
 		}
-		if (!dirty) return;
+		if (Nearby.Count == 0 || !dirty) return;
 		Nearby.Sort(static (a, b) => a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) :
 			a.Box.GetInstanceID().CompareTo(b.Box.GetInstanceID()));
 		if (target == null || !Seen.Contains(target.Box))

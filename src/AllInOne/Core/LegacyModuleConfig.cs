@@ -91,6 +91,29 @@ internal static class LegacyModuleConfig
 		Read("leka2.unbound", "Unbound");
 		ReadTameList(directory);
 
+		// Only the ground collection pause still uses the old distance setting.
+		var oldRange = Settings.Definition("Logistics", "Warehouse range");
+		var pauseRange = Settings.Definition("Logistics", "Pause range");
+		if (saved.TryGetValue(oldRange, out var meters))
+		{
+			if (!saved.ContainsKey(pauseRange)) saved[pauseRange] = meters;
+			saved.Remove(oldRange);
+		}
+
+		// BepInEx persisted the old false default even when the player never opened F1.
+		// Only reset complete, generated sections once. Keep partial user overrides.
+		const string storage = "Logistics - Nearby Storage";
+		var marker = new ConfigDefinition("AllInOne.Migrations", "NearbyStorageAutoShow");
+		if (!saved.ContainsKey(marker))
+		{
+			var show = Settings.Definition(storage, "Auto show");
+			if (saved.ContainsKey(Settings.Definition(storage, "Open key")) &&
+				saved.ContainsKey(Settings.Definition(storage, "Unload key")) &&
+				saved.TryGetValue(show, out var raw) && bool.TryParse(raw, out var active) && !active)
+				saved.Remove(show);
+			saved[marker] = "1";
+		}
+
 		// The old notification master and per-player toggle used to be ANDed.
 		// Fold an explicit local opt-out into the remaining toggle once, before binding.
 		const string notifications = "ImpactfulSkills - Notifications";

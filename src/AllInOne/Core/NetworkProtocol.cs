@@ -108,4 +108,6 @@ internal static class NetworkProtocol
 	internal const byte SelectionTag = 0xff;
 	internal const int SelectionLimit = 256;
 	internal const string ChestTransfer = "AllInOne.Chest.Transfer";
+	// Optional byte after a negative reply. Escrow and successful replies are unchanged.
+	internal enum ChestFailure : byte { Changed = 0, Busy = 1, Access = 2, Range = 3, Connection = 4 }
 }

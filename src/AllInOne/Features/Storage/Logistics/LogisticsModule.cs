@@ -13,7 +13,7 @@ internal static partial class LogisticsModule
 	private const string Section = "Logistics";
 	internal const int MaxWarehouse = 24;
 	private static ConfigEntry<bool> warehouse, cargo, autoStore, existingOnly;
-	private static ConfigEntry<float> range, cargoRange, groundRange;
+	private static ConfigEntry<float> cargoRange, groundRange;
 	private static ConfigEntry<string> groundItems;
 	private static string groundText;
 	private static string[] groundFilter = Array.Empty<string>();
@@ -21,7 +21,6 @@ internal static partial class LogisticsModule
 	internal static bool Enabled => Settings.Ready && warehouse?.Value == true;
 	internal static bool CargoEnabled => Settings.Ready && cargo?.Value == true;
 	internal static bool GroundEnabled => Settings.Ready && autoStore?.Value == true;
-	internal static float Range => range.Value;
 	internal static float CargoRange => cargoRange.Value;
 	internal static float GroundRange => groundRange.Value;
 	internal static bool GroundExistingOnly => existingOnly.Value;
@@ -30,8 +29,6 @@ internal static partial class LogisticsModule
 	{
 		var group = Loc.T("logistics.group");
 		warehouse = Settings.Module(Section, "Warehouse", true, group, Loc.T("logistics.warehouse"), Loc.T("logistics.warehouse.help"));
-		range = Settings.Module(Section, "Warehouse range", 15f, group, Loc.T("logistics.range"),
-			Loc.T("logistics.range.help"), range: new AcceptableValueRange<float>(2, 40));
 		cargo = Settings.Module(Section, "Cargo unloading", true, group, Loc.T("logistics.cargo"), Loc.T("logistics.cargo.help"));
 		cargoRange = Settings.Module(Section, "Cargo range", 10f, group, Loc.T("logistics.cargo_range"),
 			Loc.T("logistics.cargo_range.help"), range: new AcceptableValueRange<float>(2, 30));
@@ -63,12 +60,13 @@ internal static partial class LogisticsModule
 		return CargoSource(box) || box.GetComponentInParent<Piece>() || box.m_name == "piece_chest_drawer";
 	}
 
-	internal static bool Access(Container box, Player player) => Access(box, player, Range);
+	internal static bool Access(Container box, Player player) => player && box &&
+		WarehouseBase.At(player.transform.position).Contains(box.transform.position) && Accessible(box, player);
 
-	private static bool Access(Container box, Player player, float reach)
+	private static bool Accessible(Container box, Player player)
 	{
 		return player && player == Player.m_localPlayer && !player.IsDead() && !player.IsTeleporting() &&
-			IsStorage(box) && WorldAccess.Within(player.transform.position, box.transform.position, reach) &&
+			IsStorage(box) &&
 			AllowsTransfer(box.m_nview.GetZDO(), box) &&
 			ContainerScanner.CanAccess(box, player.GetPlayerID()) &&
 			(!box.m_checkGuardStone || PrivateArea.CheckAccess(box.transform.position, 0, flash: false));
@@ -85,6 +83,7 @@ internal static partial class LogisticsModule
 
 	internal static bool Idle(Container box)
 	{
+		if (!box || !box.m_nview || !box.m_nview.IsValid()) return false;
 		var zdo = box.m_nview.GetZDO();
 		return !box.m_inUse && zdo.GetInt(ZDOVars.s_inUse) != 1 && !(box.m_wagon && box.m_wagon.IsAttached()) &&
 			string.IsNullOrEmpty(zdo.GetString(SaveKeys.ChestReceipts));
@@ -181,7 +180,8 @@ internal static partial class LogisticsModule
 		LogisticsAuthority.Request(LogisticsAuthority.Operation.Tidy, null, null, default, 0);
 
 	internal static bool CanUnload(Container box, Player player) => CargoEnabled && CargoSource(box) &&
-		Access(box, player, InteractionRange(box)) && Idle(box) && box.m_nview.GetZDO().GetLong(ZDOVars.s_user) == 0;
+		Accessible(box, player) && WorldAccess.Within(player.transform.position, box.transform.position, InteractionRange(box)) &&
+		Idle(box) && box.m_nview.GetZDO().GetLong(ZDOVars.s_user) == 0;
 
 	internal static bool RequestUnload(Container source) => CanUnload(source, Player.m_localPlayer) &&
 		LogisticsAuthority.Request(LogisticsAuthority.Operation.Unload, source, null, default, 0);

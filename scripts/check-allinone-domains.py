@@ -74,9 +74,13 @@ assert re.search(r'if \(preview\)\s*\{[^}]*AddChestContent\(', hover)
 assert re.search(r'chestContentEnabled.SettingChanged [^}]+ResetHoverCache\(\)', display)
 # Opening the nearby storage panel is independent of looking at a chest.
 warehouse = (root / 'Features/Storage/Logistics/NearbyStorageWindow.cs').read_text()
-assert re.search(r'autoShow = Settings.Module\(Section, "Auto show", false,[^;]*local: true', warehouse)
+assert re.search(r'autoShow = Settings.Module\(Section, "Auto show", true,[^;]*local: true', warehouse)
 update = warehouse[warehouse.index('private static bool UpdateWarehouse'):]
 assert update.index('!LogisticsModule.Enabled') < update.index('!WantsPanel') < update.index('Scan();')
+# The vanilla InventoryGrid caches 4 x 4 even when no elements have been built.
+panel = (root / 'Features/Storage/Logistics/NearbyStorageWindow.Panel.cs').read_text()
+assert panel.index('AddComponent<InventoryGrid>()') < panel.index('grid.m_width = grid.m_height = 0;') < panel.index('grid.UpdateInventory(')
+assert 'ButtonRenderer.DockWarehouseButtons(' in panel and 'ButtonRenderer.RestoreWarehouseButtons()' in warehouse
 for call in ['InventoryModule.Tick()', 'StorageDomain.Tick()', 'TamingDomain.Tick()',
              'PortalDomain.Tick()', 'MapDomain.Tick()', 'CraftingModule.Tick()', 'BuildingDomain.Tick()',
              'Display.DisplayModule.Tick()', 'ResourceTurn.Flush()', 'PeerSession.Tick()']:

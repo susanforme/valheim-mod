@@ -91,7 +91,18 @@ QuickStackRange = 39
 TamedFedMultiplier = 15
 """);
 Source("Anonymous.AllInOne", "[1. Death]\nKeepFood = false");
-Source("fresh", "[Death]\nKeepFood = false\n[Skills.Notifications]\nEnableUnlockMessages = false\n[Skills.ClientConfig]\nShowUnlockMessages = true");
+Source("fresh", """
+[Death]
+KeepFood = false
+[Skills.Notifications]
+EnableUnlockMessages = false
+[Skills.ClientConfig]
+ShowUnlockMessages = true
+[Storage.Logistics.NearbyStorage]
+AutoShow = false
+OpenKey = F9 + LeftShift
+UnloadKey = F9 + LeftAlt
+""");
 var file = dir.Open();
 var radius = new AcceptableValueRange<float>(1, 50);
 T Import<T>(string section, string key, T preset, AcceptableValueBase range = null)
@@ -101,6 +112,9 @@ T Import<T>(string section, string key, T preset, AcceptableValueBase range = nu
     return file.Bind(dest, preset, new ConfigDescription("", range)).Value;
 }
 LegacyModuleConfig.Begin(file);
+const string warehouse = "Logistics - Nearby Storage";
+Equal(true, Import(warehouse, "Auto show", true), "upgrade old warehouse default");
+file[Settings.Definition(warehouse, "Auto show")].BoxedValue = false;
 Equal(false, Import("ImpactfulSkills - Client config", "ShowUnlockMessages", true), "old local notification opt-out");
 file[Settings.Definition("ImpactfulSkills - Client config", "ShowUnlockMessages")].BoxedValue = true;
 Equal(12.5f, Import("4. Craft from Containers", "CraftRange", 25f), "renamed range");
@@ -133,7 +147,7 @@ Equal(0f, Import("19. Building", "AreaRepairRadius", 15f), "disabled area repair
 Equal("BelowCompass", Import("Sailing - Ships", "HudPosition", ""), "HUD anchor");
 Equal(true, Import("Sailing - Ships", "TailwindRequiresRudder", false), "rudder requirement");
 Equal(false, Import("Sailing - Ships", "Boat dismantling", true), "dismantling");
-Equal(18f, Import("Logistics", "Warehouse range", 15f), "storage range");
+Equal(18f, Import("Logistics", "Pause range", 15f), "ground collection pause range");
 Equal(true, Import("Logistics", "Ground collection", false), "ground storage");
 Equal(17, Import("Logistics", "Pause seconds", 10), "pickup pause");
 Equal(3f, Import("Logistics", "Unload highlight duration", 5f), "legacy misspelling");
@@ -187,9 +201,16 @@ File.WriteAllLines(newFile, saved.Where(line =>
 }));
 file = dir.Open();
 LegacyModuleConfig.Begin(file);
+Equal(false, Import(warehouse, "Auto show", true), "keep later warehouse opt-out across restarts");
 Equal(true, Import("ImpactfulSkills - Client config", "ShowUnlockMessages", false), "notification migration only runs once");
 Equal(25f, Import("4. Craft from Containers", "CraftRange", 25f), "deleted key not resurrected");
 Equal(4f, Import("Automation - 10- Kiln", "Radius", 2f, radius), "save and reread");
+LegacyModuleConfig.End();
+Source("fresh", "[Storage.Logistics.NearbyStorage]\nAutoShow = false\n[Storage.Logistics]\nWarehouseRange = 27");
+file = dir.Open();
+LegacyModuleConfig.Begin(file);
+Equal(false, Import(warehouse, "Auto show", true), "partial local opt-out");
+Equal(27f, Import("Logistics", "Pause range", 15f), "migrate previous AllInOne ground pause distance");
 LegacyModuleConfig.End();
 Source("fresh", "");
 Source("muindor.DeathTweaks", "[General]\nEnabled = false");
@@ -197,6 +218,7 @@ Source("org.bepinex.plugins.network", "broken");
 File.WriteAllText(Path.Combine(Path.GetDirectoryName(dir.PathOf("fresh"))!, "LetMeTameYou_Conflict.yml"), "Wolf:\n  size: 0");
 file = dir.Open();
 LegacyModuleConfig.Begin(file);
+Equal(true, Import(warehouse, "Auto show", true), "fresh warehouse default");
 Equal("{}", Import("Tame - General", "Creature Overrides", "{}"), "conflicting lists cannot be partly imported");
 Equal(true, AllInOnePlugin.Log.Warnings.Any(x => x.Contains("LetMeTameYou_*.yml")), "conflicting lists reported");
 Equal(true, AllInOnePlugin.Log.Warnings.Any(x => x.Contains("org.bepinex.plugins.network.cfg")), "corrupt config reported");

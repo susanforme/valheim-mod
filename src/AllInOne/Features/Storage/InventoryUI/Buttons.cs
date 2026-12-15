@@ -1,6 +1,8 @@
 // Adapted from Goldenrevolver’s Quick Stack Store Sort Trash Restock 1.4.16 (Copyright © Goldenrevolver 2022).
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using AllInOne.Logistics;
 using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
@@ -323,6 +325,51 @@ internal class ButtonRenderer
 
 	internal static Button restockFromContainerButton;
 
+	// Keep the actual mini buttons, including their visibility preferences,
+	// controller hints, custom labels and listeners. Restore before vanilla layout.
+	private static readonly Dictionary<Button, (Transform Parent, Vector2 Position, Vector2 Size, bool Enabled)> docked = new();
+
+	internal static void DockWarehouseButtons(RectTransform rail, bool ready)
+	{
+		int index = 0;
+		void Dock(Button button)
+		{
+			if (!button || !button.gameObject.activeSelf) return;
+			var rect = (RectTransform)button.transform;
+			if (!docked.TryGetValue(button, out var original))
+			{
+				original = (rect.parent, rect.anchoredPosition, rect.sizeDelta, button.interactable);
+				docked.Add(button, original);
+				rect.SetParent(rail, false);
+				rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rail.rect.width);
+				rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, StorageLayout.ActionHeight);
+				if (button == quickStackAreaButton) UpdateDepositCaption();
+			}
+			float center = StorageLayout.ActionTop(index++) + StorageLayout.ActionHeight / 2;
+			rect.localPosition = new Vector3(rail.rect.width / 2, -center) - (Vector3)rect.rect.center;
+			button.interactable = ready && original.Enabled;
+		}
+		Dock(sortInventoryButton);
+		Dock(restockAreaButton);
+		Dock(quickStackAreaButton);
+	}
+
+	internal static void RestoreWarehouseButtons()
+	{
+		bool restoreCaption = quickStackAreaButton && docked.ContainsKey(quickStackAreaButton);
+		foreach (var pair in docked)
+		{
+			if (!pair.Key || !pair.Value.Parent) continue;
+			var rect = (RectTransform)pair.Key.transform;
+			rect.SetParent(pair.Value.Parent, false);
+			rect.sizeDelta = pair.Value.Size;
+			rect.anchoredPosition = pair.Value.Position;
+			pair.Key.interactable = pair.Value.Enabled;
+		}
+		docked.Clear();
+		if (restoreCaption) UpdateDepositCaption();
+	}
+
 	private const float shrinkFactor = 0.9f;
 
 	private const int vPadding = 8;
@@ -396,6 +443,7 @@ internal class ButtonRenderer
 
 	private static void RepositionMiniButton(InventoryGui instance, Transform button, Transform anchor, int existingMiniButtons, CompatibilitySupport.RandyStatus randyStatus, bool hasSpawnedCurrencyPocketUI)
 	{
+		RestoreWarehouseButtons();
 		float num = ((CompatibilitySupport.HasPlugin("Azumatt.CurrencyPocket") && !hasSpawnedCurrencyPocketUI) ? 45f : 0f);
 		if (existingMiniButtons == -1)
 		{
@@ -455,6 +503,7 @@ internal class ButtonRenderer
 				takeAllButton.transform.localPosition = origButtonPosition;
 			}
 		}
+		RestoreWarehouseButtons();
 		Button[] array = new Button[8] { storeAllButton, quickStackToContainerButton, sortContainerButton, restockFromContainerButton, sortInventoryButton, quickStackAreaButton, restockAreaButton, favoritingTogglingButton };
 		Button[] array2 = array;
 		foreach (Button button in array2)
@@ -470,6 +519,17 @@ internal class ButtonRenderer
 			UnityEngine.Object.Destroy(TrashModule.trashRoot.gameObject);
 		}
 		if (InventoryGui.instance) InventoryGui.instance.StartCoroutine(WaitAFrameToUpdateUIElements(InventoryGui.instance, includeTrashButton));
+	}
+
+	private static void UpdateDepositCaption()
+	{
+		if (!quickStackAreaButton) return;
+		var label = quickStackAreaButton.GetComponentInChildren<TextMeshProUGUI>(true);
+		if (!label) return;
+		var custom = LocalizationConfig.QuickStackLabelCharacter;
+		label.text = docked.ContainsKey(quickStackAreaButton) && string.IsNullOrWhiteSpace(custom?.Value)
+			? Loc.T("logistics.window.quickStack")
+			: LocalizationConfig.GetRelevantTranslation(custom, "QuickStackLabelCharacter");
 	}
 
 	private static void UpdateButtonTextTranslation(Button button, ConfigEntry<string> overrideConfig, string configName)
@@ -502,7 +562,7 @@ internal class ButtonRenderer
 		UpdateButtonTextTranslation(quickStackToContainerButton, LocalizationConfig.QuickStackLabel, "QuickStackLabel");
 		UpdateButtonTextTranslation(restockFromContainerButton, LocalizationConfig.RestockLabel, "RestockLabel");
 		UpdateButtonTextTranslation(sortInventoryButton, LocalizationConfig.SortLabelCharacter, "SortLabelCharacter");
-		UpdateButtonTextTranslation(quickStackAreaButton, LocalizationConfig.QuickStackLabelCharacter, "QuickStackLabelCharacter");
+		UpdateDepositCaption();
 		UpdateButtonTextTranslation(restockAreaButton, LocalizationConfig.RestockLabelCharacter, "RestockLabelCharacter");
 		if (sortContainerButton != null)
 		{

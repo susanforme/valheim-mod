@@ -8,6 +8,19 @@ static void Require(bool ok, string message)
 	if (!ok) throw new InvalidOperationException(message);
 }
 
+var coverage = new BaseCoverage(new(0, 0, 0));
+coverage.Add(new(20, 0, 0), 20);
+coverage.Add(new(0, 0, 0), float.PositiveInfinity);
+Require(!coverage.Inside && !coverage.Contains(new(0, 0, 0)), "Workbench boundary must be strict.");
+coverage.Add(new(19, 0, 0), 20);
+coverage.Add(new(50, 0, 0), 20);
+Require(coverage.Contains(new(38, 80, 0)) && !coverage.Contains(new(39, 0, 0)) &&
+    !coverage.Contains(new(50, 0, 0)), "Workbench range must be horizontal and must not chain.");
+coverage.Add(new(-25, 0, 0), 30);
+Require(coverage.Contains(new(-54, -80, 0)) && coverage.Reach == 60 &&
+    !coverage.Contains(new(0, 0, 29)), "Multiple or upgraded workbench range changed.");
+Console.WriteLine("Same-workbench coverage, strict boundary, vertical floors and upgrades passed.");
+
 var stone = new StorageTotals();
 Require(!stone.Visible, "A container-name match alone has no item total.");
 stone.Add("石头", 0, "石头", "Stone", 50);
@@ -113,8 +126,42 @@ foreach (var (width, height) in new[] { (5, 6), (8, 12), (10, 12), (1, 1), (19, 
 	Require(seen.Count == width * height, "Pagination made part of the chest unreachable.");
 }
 var woodPages = new StoragePage(5, 6);
-Require(woodPages.Slot(0, 5) == (-1, -1) && woodPages.Slot(1, 0) == (0, 3),
+Require(StoragePage.Columns == 8 && StoragePage.Rows == 4 && StoragePage.Size == 32 && woodPages.Count == 2 &&
+	woodPages.Slot(0, 5) == (-1, -1) && woodPages.Slot(0, 8) == (0, 1) &&
+	woodPages.Slot(1, 0) == (0, 4) && woodPages.Slot(1, 12) == (4, 5),
 	"Padding on a short chest row must not accept a drop into another row.");
+var wide = new StoragePage(10, 5);
+Require(wide.Slot(0, 31) == (7, 3) && wide.Slot(1, 0) == (8, 0) && wide.Slot(3, 1) == (9, 4),
+	"Last column of a wide container was lost.");
+var layout = new StorageLayout(47, 537, 500);
+var compact = new StorageLayout(47, 537, 300);
+var fallback = new StorageLayout(0, 0, 500);
+Require(StorageLayout.ActionsLeft > StorageLayout.Width && layout.Height == 372 &&
+	compact.Height == 300 && compact.Row == 52, "Outside action buttons or compact height changed.");
+Require(layout.ActionsScale == 1 && compact.ActionsScale > 0 && compact.ActionsScale < 1,
+	"Only short panels should scale the action column.");
+foreach (var panel in new[] { layout, compact, new StorageLayout(47, 537, 204) })
+{
+	float previousEnd = 0;
+	for (int button = 0; button < 6; ++button)
+	{
+		float top = StorageLayout.ActionMargin + StorageLayout.ActionTop(button) * panel.ActionsScale;
+		float end = top + StorageLayout.ActionHeight * panel.ActionsScale;
+		Require(top > previousEnd && end <= panel.Height - StorageLayout.ActionMargin + .001f,
+			"Warehouse controls overlap or extend below the panel.");
+		previousEnd = end;
+	}
+}
+Require(StorageLayout.ActionTop(3) - StorageLayout.ActionTop(2) > StorageLayout.ActionTop(1),
+	"Inventory and view buttons need a visible group break.");
+for (int i = 0; i < StoragePage.Columns; ++i)
+{
+	float center = 47 + i * 70;
+	Require(layout.X(i) == center && compact.X(i) == center && fallback.X(i) == center,
+		"Warehouse columns moved after a height change or first draw.");
+	Require(new StorageLayout(48, 531, 400).X(i) == 48 + i * 69, "Native column pitch was ignored.");
+}
+Console.WriteLine("8 x 4 alignment, six outside actions, compact height and partial pages passed.");
 var meat = StorageGroups.Family("RawMeat");
 Require(meat != null && meat == StorageGroups.Family("DeerMeat") && meat == StorageGroups.Family("CookedWolfMeat") &&
 	meat != StorageGroups.Family("MeatPlatter") && meat != StorageGroups.Family("WolfPelt") &&
@@ -178,3 +225,5 @@ area.Clear();
 Require(area.Selected.Count == 0, "Window state leaked.");
 Console.WriteLine("Selection rectangles, additive and subtractive clicks, holes and unchanged cells passed.");
 SelectionChecks.Run(Require);
+
+namespace UnityEngine { readonly record struct Vector3(float x, float y, float z); }

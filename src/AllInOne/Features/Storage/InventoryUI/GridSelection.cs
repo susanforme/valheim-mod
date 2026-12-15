@@ -16,6 +16,7 @@ internal static class GridSelection
 {
 	private enum Mode { Idle, Selecting, Dragging }
 	private static Mode mode;
+	internal static bool Dragging => mode == Mode.Dragging;
 	private static readonly SelectionArea Area = new();
 	private static readonly Dictionary<int, SelectedStack> Items = new();
 	private static readonly Dictionary<int, Image> Marks = new();
@@ -238,7 +239,7 @@ internal static class GridSelection
 			return;
 		}
 		try { Release(gui); }
-		finally { Clear(); Hits.Clear(); }
+		finally { Clear(); }
 	}
 
 	private static InventoryGrid GridAt(InventoryGui gui, InventoryElement element)
@@ -255,21 +256,38 @@ internal static class GridSelection
 		return element.GetComponentInParent<InventoryGrid>();
 	}
 
+	internal static GameObject PointerTarget(InventoryGui gui, out InventoryGrid grid, out Vector2i slot)
+	{
+		grid = null;
+		slot = ChestOrder.Any;
+		var events = EventSystem.current;
+		if (!events) return null;
+		// Respect scroll masks and windows over the grid. Only ignore the drag icon itself.
+		events.RaycastAll(new PointerEventData(events) { position = ZInput.pointerPosition }, Hits);
+		GameObject hit = null;
+		foreach (var result in Hits)
+		{
+			if (gui.m_dragGo && result.gameObject.transform.IsChildOf(gui.m_dragGo.transform)) continue;
+			hit = result.gameObject;
+			break;
+		}
+		Hits.Clear();
+		if (!hit) return null;
+		var element = hit.GetComponentInParent<InventoryElement>();
+		if (element)
+		{
+			grid = GridAt(gui, element);
+			slot = element.Position;
+		}
+		return hit;
+	}
+
 	private static void Release(InventoryGui gui)
 	{
-		// A single UI raycast respects masks, clipped rows and overlapping windows.
-		var events = EventSystem.current;
-		if (!events) return;
-		events.RaycastAll(new PointerEventData(events) { position = ZInput.pointerPosition }, Hits);
-		if (Hits.Count == 0) return;
-		var hit = Hits[0].gameObject;
-		var element = hit.GetComponentInParent<InventoryElement>();
-		var grid = element ? GridAt(gui, element) : null;
+		var hit = PointerTarget(gui, out var grid, out var slot);
 		Container box;
-		var slot = ChestOrder.Any;
-		if (element && Supported(gui, grid))
+		if (Supported(gui, grid))
 		{
-			slot = element.Position;
 			if (grid == source && Area.Selected.Contains(slot.y * source.m_width + slot.x)) return;
 			if (NearbyStorageWindow.IsStorageGrid(grid))
 			{

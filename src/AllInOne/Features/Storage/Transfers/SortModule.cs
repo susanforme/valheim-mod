@@ -139,42 +139,34 @@ public static class SortModule
 
 	private static List<Vector2i> GetAllowedSlots(Inventory inventory, bool includeHotbar, UserConfig playerConfig)
 	{
-		List<Vector2i> list = new List<Vector2i>();
-		int i;
-		int num;
-		if (StorageSettings.GeneralConfig.UseTopDownLogicForEverything.Value)
-		{
-			i = ((!includeHotbar) ? 1 : 0);
-			num = inventory.GetHeight();
-		}
-		else
-		{
-			i = -inventory.GetHeight() + 1;
-			num = (includeHotbar ? 1 : 0);
-		}
-		HashSet<Vector2i> hashSet = new HashSet<Vector2i>();
+		int width = inventory.GetWidth(), height = inventory.GetHeight();
+		int firstRow = includeHotbar ? 0 : 1;
+		// Keep sorted bag items visible below the hotbar, even when pickups fill from the bottom.
+		bool bottomUp = playerConfig == null && !StorageSettings.GeneralConfig.UseTopDownLogicForEverything.Value;
+		var slots = new List<Vector2i>();
+		var reserved = new HashSet<Vector2i>();
 		if (playerConfig != null)
 		{
 			foreach (ItemDrop.ItemData item in inventory.m_inventory)
 			{
 				if (item.m_equipped || item.m_shared.m_questItem || playerConfig.IsItemNameOrSlotFavorited(item))
 				{
-					hashSet.Add(item.m_gridPos);
+					reserved.Add(item.m_gridPos);
 				}
 			}
 		}
-		for (; i < num; i++)
+		for (int y = bottomUp ? height - 1 : firstRow; y >= firstRow && y < height; y += bottomUp ? -1 : 1)
 		{
-			for (int j = 0; j < inventory.GetWidth(); j++)
+			for (int x = 0; x < width; x++)
 			{
-				Vector2i vector2i = new Vector2i(j, Math.Abs(i));
-				if (playerConfig == null || (!hashSet.Contains(vector2i) && (!StorageSettings.SortConfig.SortLeavesEmptyFavoritedSlotsEmpty.Value || !playerConfig.IsSlotFavorited(vector2i)) && !CompatibilitySupport.IsEquipOrQuickSlot(inventory.GetHeight(), inventory.GetWidth(), vector2i)))
-				{
-					list.Add(vector2i);
-				}
+				var slot = new Vector2i(x, y);
+				if (playerConfig != null && (reserved.Contains(slot) ||
+					StorageSettings.SortConfig.SortLeavesEmptyFavoritedSlotsEmpty.Value && playerConfig.IsSlotFavorited(slot) ||
+					CompatibilitySupport.IsEquipOrQuickSlot(height, width, slot))) continue;
+				slots.Add(slot);
 			}
 		}
-		return list;
+		return slots;
 	}
 
 	internal static void MergeStacks(List<ItemDrop.ItemData> toMerge, Inventory inventory)

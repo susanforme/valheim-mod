@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using AllInOne.Logistics;
 using AllInOne.MultiUser;
+using AllInOne.MultiUser.Client;
 using System.Linq;
 using UnityEngine;
 using AllInOne;
@@ -53,7 +54,7 @@ internal static partial class StorageTransfers
 	internal static void DoRestock(Player player, bool RestockOnlyFromCurrentContainerOverride = false) =>
 		Run(player, HandoffUse.Restock, RestockOnlyFromCurrentContainerOverride);
 
-	private static void Restock(Player player, Container opened, List<Container> boxes)
+	private static void Restock(Player player, Container opened, List<Container> boxes, bool warehouse = false)
 	{
 		UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
 		bool includeHotbar = StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value != StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && StorageSettings.RestockConfig.RestockIncludesHotkeyBar.Value;
@@ -69,12 +70,30 @@ internal static partial class StorageTransfers
 		}
 		list.Sort((RestockData a, RestockData b) => -1 * Helper.CompareSlotOrder(a.itemData.m_gridPos, b.itemData.m_gridPos));
 		var partial = new HashSet<Vector2i>();
-		int moved = Visit(player, opened, boxes, HandoffUse.Restock, box =>
+		int moved = 0;
+		if (warehouse)
+		{
+			var batch = new ChestTransfers.WarehouseBatch();
+			foreach (var box in boxes)
+			{
+				if (list.Count == 0) break;
+				if (!LogisticsModule.Access(box, player) || !box.m_nview.HasOwner()) continue;
+				if (!box.m_inUse) box.Load();
+				moved += RestockFromThisContainer(list, player.GetInventory(), box, partial, batch);
+			}
+			// The plan can still be rejected by the owner. Report a refill only
+			// after every receipt has been resolved, including on a local host.
+			int filled = partial.Count;
+			batch.Restocked = () => ReportRestockResult(player, moved, filled, count);
+			batch.Finish();
+			return;
+		}
+		moved = Visit(player, opened, boxes, HandoffUse.Restock, box =>
 			RestockFromThisContainer(list, player.GetInventory(), box, partial), () => list.Count == 0);
 		ReportRestockResult(player, moved, partial.Count, count);
 	}
 
-	private static int RestockFromThisContainer(List<RestockData> targets, Inventory bag, Container box, HashSet<Vector2i> filled)
+	private static int RestockFromThisContainer(List<RestockData> targets, Inventory bag, Container box, HashSet<Vector2i> filled, ChestTransfers.WarehouseBatch batch = null)
 	{
 		var inventory = box.m_inventory;
 		int completed = 0;
@@ -91,7 +110,12 @@ internal static partial class StorageTransfers
 				if (plan.Amount > 0)
 				{
 					var position = target.itemData.m_gridPos;
-					if (!bag.MoveItemToThis(inventory, source, plan.Amount, position.x, position.y)) continue;
+					if (batch != null)
+					{
+						if (!ChestTransfers.Start(box, bag, ActionKind.Take, source, plan.Amount, position,
+							warehouse: true, batch: batch)) continue;
+					}
+					else if (!bag.MoveItemToThis(inventory, source, plan.Amount, position.x, position.y)) continue;
 					ResourceTurn.Manual(box);
 					target.potentialCurrentStackSize = plan.Projected;
 					targets[index] = target;

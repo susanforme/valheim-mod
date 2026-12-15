@@ -57,11 +57,11 @@ internal static class StoragePreferences
 	{
 		if (!Load()) return false;
 		var center = cargo ? cargo.transform.position : loaded.transform.position;
-		float radius = cargo ? LogisticsModule.CargoRange : LogisticsModule.Range;
+		float radius = cargo ? LogisticsModule.CargoRange : WarehouseBase.At(center).Reach;
 		// Include temporarily unloaded records too. A server can still see a
 		// valid box on the other side of a sector boundary.
 		var ids = Skipped.Where(id => ZDOMan.instance.GetZDO(id) is not ZDO zdo ||
-			WorldAccess.Within(center, zdo.GetPosition(), radius + 8f)).Take(MaxSent + 1).ToArray();
+			Utils.DistanceXZ(center, zdo.GetPosition()) <= radius + 8f).Take(MaxSent + 1).ToArray();
 		if (ids.Length > MaxSent) return false;
 		packet.Write(ids.Length);
 		foreach (var id in ids) packet.Write(id);
