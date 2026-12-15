@@ -1,10 +1,15 @@
 {
-  "version": "1.0.44",
+  "version": "1.0.45",
   "configs": {
     "BepInEx.cfg": {
       "Logging.Console": {
         "Enabled": true,
         "PreventClose": true
+      },
+      "Logging.Disk": {
+        "Enabled": true,
+        "WriteUnityLog": true,
+        "LogLevels": "Fatal, Error, Warning, Message, Info, Debug"
       }
     },
     "Azumatt.HearthBelow.cfg": {
@@ -14,7 +19,7 @@
     },
     "Anonymous.AllInOne.defaults.cfg": {
       "Display.Menu": {
-        "LogLevel": "Info"
+        "LogLevel": "Debug"
       },
       "Death": {
         "KeepInventory": true,
@@ -872,7 +877,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "48.0.35",
+      "version": "48.0.36",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true

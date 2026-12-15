@@ -14,7 +14,14 @@ Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer
 var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
 Require(defaults.GetProperty("Sailing").GetProperty("BoatSpeed").GetInt32() == 125, "Expected 1.25x ship speed.");
 Require(defaults.GetProperty("Sailing.Ships").GetProperty("MaxRowSpeedRatio").GetSingle() == 0, "Full sail must still allow extra crew thrust.");
-Require(defaults.GetProperty("Display.Menu").GetProperty("LogLevel").GetString() == "Info", "Expected AllInOne information logs on a fresh install.");
+Require(defaults.GetProperty("Display.Menu").GetProperty("LogLevel").GetString() == "Debug", "Expected AllInOne diagnostics on a fresh install.");
+var loader = configs.GetProperty("BepInEx.cfg");
+var disk = loader.GetProperty("Logging.Disk");
+Require(disk.GetProperty("Enabled").GetBoolean() && disk.GetProperty("WriteUnityLog").GetBoolean(),
+	"Keep Unity spawn messages in the log alongside AllInOne timings.");
+Require(disk.GetProperty("LogLevels").GetString() == "Fatal, Error, Warning, Message, Info, Debug",
+	"Include debug timings without losing existing log levels.");
+Require(!loader.GetProperty("Logging.Console").TryGetProperty("LogLevels", out _), "Keep the default console filter.");
 Require(!defaults.GetProperty("Crafting.Encyclopedia").GetProperty("Enabled").GetBoolean(), "The item encyclopedia must be opt-in.");
 Require(defaults.GetProperty("Gathering.Angling.Minigame").GetProperty("Enabled").GetString() == "On", "Hooked should be enabled on a fresh install.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");

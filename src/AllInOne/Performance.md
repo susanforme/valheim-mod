@@ -1,8 +1,8 @@
-# AllInOne 48.0.35 性能设置与验证记录
+# AllInOne 48.0.36 性能设置与验证记录
 
 ## 安装与回退
 
-单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.0.35。
+单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.0.36。
 
 - `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`
 - `BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll`
@@ -36,9 +36,9 @@
 
 48.0.34 支持 CLLC 5.0.7 的等级处理，以及沉浸式商人 1.6.9 的区域生成限制。遇到地牢房间等补丁修改区域查询时，每次都执行完整查询，只复用同一份结果内的重复计数。遇到未识别的生成前置补丁、方法改写、生物计数补丁或区域变更跟踪失效时，沿用原有查询。联机由房主或专服控制「复用生物生成查询」。
 
-**在掉帧的电脑上开启诊断**。调试输出只影响本机，补丁不会改写日志配置。
+**在掉帧的电脑上开启诊断**。整合包 v1.0.45 全新安装时已开启 AllInOne 调试和 BepInEx 文件调试日志，可直接从第 3 步开始。控制台级别不变。升级时已有配置优先，请先核对前两步。文件日志的 `Debug` 也会收录其他模组的调试消息。
 
-1. 退出游戏，在 `BepInEx/config/BepInEx.cfg` 的 `[Logging.Disk]` 下确认 `Enabled = true`，在现有 `LogLevels` 末尾加上 `, Debug`。可保持控制台原有级别。若也要在控制台显示，给 `[Logging.Console]` 的 `LogLevels` 加上 `Debug` 并启用该控制台。
+1. 退出游戏，在 `BepInEx/config/BepInEx.cfg` 的 `[Logging.Disk]` 下确认 `Enabled = true`，确认 `WriteUnityLog = true` 且 `LogLevels` 包含 `Debug`。可保持控制台原有级别。若也要在控制台显示，给 `[Logging.Console]` 的 `LogLevels` 加上 `Debug` 并启用该控制台。
 2. 重启游戏，在 F1 → AllInOne → 00 分类导航 → 日志级别选择「调试」。也可在启动前将 `BepInEx/config/Anonymous.AllInOne.cfg` 的 `[Display.Menu]` 下的 `LogLevel` 设为 `Debug`。
 3. 进入世界后等至少 30 秒，在 `BepInEx/LogOutput.log` 搜索「生物生成诊断」或 `Spawn diagnostics`。首次有生成检查的汇总会显示缓存模式、补丁状态、方法和 Harmony 来源。模式变化后会再次报告。排查完恢复两处原有级别。
 

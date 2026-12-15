@@ -2,7 +2,7 @@
 
 <a id="index"></a>
 
-适用版本 **48.0.35**。共 **3,028 项**，其中常规配置 2,994 项，另有 34 项取决于联动模组和资源。按配置节与键名去重，按 F1 中文分类排列。
+适用版本 **48.0.36**。共 **3,028 项**，其中常规配置 2,994 项，另有 34 项取决于联动模组和资源。按配置节与键名去重，按 F1 中文分类排列。
 
 在游戏里打开 **F1 → ConfigurationManager → AllInOne**，用「00 分类导航」筛选，或直接搜索中文名。编辑文件时，在 `BepInEx/config/Anonymous.AllInOne.cfg` 中查找表格上方的 `[配置节]`，再查第一列的键名。
 
@@ -44,7 +44,7 @@
 
 | 配置名称 | 配置节与键 | 插件默认 | 整合包预设 |
 | --- | --- | --- | --- |
-| [日志级别](#g00-01) | `[Display.Menu]` `LogLevel` | 警告 `Warning` | 信息 `Info` |
+| [日志级别](#g00-01) | `[Display.Menu]` `LogLevel` | 警告 `Warning` | 调试 `Debug` |
 | [回收拖曳物品](#g03-51) | `[Crafting.Reclaim.InventoryRecycle]` `DiscardHotkey` | `Delete` | `Backspace + LeftAlt` |
 | [体力消耗](#g05-04) | `[Stamina]` `StaminaCost` | `100` | `50` |
 | [耐力恢复速度（%）](#g05-04) | `[Stamina]` `StaminaRegenPercent` | `100` | `200` |

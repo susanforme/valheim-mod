@@ -46,6 +46,8 @@ internal static class ShipSenseHud
 	private static GUIContent measure;
 	private static string language;
 	private static GameObject hiddenControls;
+	private static Transform hiddenPaddle;
+	private static Vector3 paddleScale;
 
 	internal static void Initialize()
 	{
@@ -72,6 +74,19 @@ internal static class ShipSenseHud
 		lastSample = warnAt = velocity = change = 0f;
 		reversing = false;
 		RestoreControls();
+		HidePaddle(null);
+	}
+
+	// Vanilla toggles the paddle every frame. Hide only its artwork, leaving
+	// the sail and steering indicators under their normal controls.
+	private static void HidePaddle(Transform paddle)
+	{
+		if (hiddenPaddle == paddle) return;
+		if (hiddenPaddle) hiddenPaddle.localScale = paddleScale;
+		hiddenPaddle = paddle;
+		if (!paddle) return;
+		paddleScale = paddle.localScale;
+		paddle.localScale = Vector3.zero;
 	}
 
 	private static void RestoreControls()
@@ -142,6 +157,8 @@ internal static class ShipSenseHud
 	internal static void Tick(Player player)
 	{
 		var active = instruments.Value ? FindShip(player) : null;
+		var paddle = active && Hud.instance ? Hud.instance.m_rudder : null;
+		HidePaddle(paddle ? paddle.transform : null);
 		if (!active) { ship = null; return; }
 		float now = Time.unscaledTime;
 		Vector3 point = active.transform.position;
@@ -257,15 +274,16 @@ internal static class ShipSenseHud
 		// Keep the detailed health format on the rudder tooltip. The bar already shows the fraction.
 		string hull = hp ? Loc.T("sailing.hud.hull") : "";
 		string points = hp ? Loc.T("sailing.hud.points", Mathf.CeilToInt(current), Mathf.CeilToInt(max)) : "";
-		float padding = 7 * s, gap = 6 * s, line = 15 * s;
+		float paddingX = 11 * s, paddingY = 7 * s, gap = 6 * s, line = 15 * s;
+		float barGap = 3 * s, barHeight = 3 * s;
 		float speedWidth = Width(speedText);
 		float content = Mathf.Max(Mathf.Min(Width(name), 96 * s) + speedWidth, Width(hull) + Width(points));
-		float width = Mathf.Max(116 * s, content + gap + 2 * padding);
-		float height = 8 * s + (header ? line : 0) + (hp ? line : 0) + (hp && bar.Value ? 4 * s : 0);
-		var area = Bounds(width, height);
+		float inner = Mathf.Max(102 * s, content + gap);
+		float height = 2 * paddingY + (header ? line : 0) + (hp ? line : 0) + (hp && bar.Value ? barGap + barHeight : 0);
+		var area = Bounds(inner + 2 * paddingX, height);
 		var old = GUI.color;
 		GameplayWindows.Panel(area, .85f);
-		float x = area.x + padding, y = area.y + 4 * s, inner = width - 2 * padding;
+		float x = area.x + paddingX, y = area.y + paddingY;
 		if (header)
 		{
 			GUI.color = GameSkin.Gold;
@@ -284,7 +302,7 @@ internal static class ShipSenseHud
 			GUI.Label(row, points, value);
 			if (bar.Value)
 			{
-				var track = new Rect(x, y + line + s, inner, 3 * s);
+				var track = new Rect(x, y + line + barGap, inner, barHeight);
 				GUI.color = new Color(0, 0, 0, .55f);
 				GUI.DrawTexture(track, Texture2D.whiteTexture);
 				GUI.color = low || ratio < .3f ? new Color(1f, .24f, .2f, low ? .75f + .25f * Mathf.Sin(Time.unscaledTime * 6) : 1) :

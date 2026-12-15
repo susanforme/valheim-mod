@@ -4,6 +4,8 @@
 
 [中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
+**48.0.36** 整合包 v1.0.45 调整航行仪表留白和耐久条间距，显示仪表时隐藏原版船桨图标。全新安装默认将[生物生成诊断](Performance.md#生物生成诊断)写入 `BepInEx/LogOutput.log`，控制台级别不变。升级时已有配置优先。
+
 **48.0.35** 整合包 v1.0.44 将所有船只的仪表精简为两行，风向罗盘缩小 15%，移除船员面板和常驻的顺风、划船档位提示。航速默认显示 km/h，完整旧配置中的「节」会切换一次，之后可在 F1 调整。房主、专服和所有客户端请一起更新主插件与预加载器并重启。
 
 **48.0.34** [生物生成查询兼容与掉帧排查](Performance.md#生物生成诊断)。兼容 CLLC 5.0.7 的等级处理，保留沉浸式商人的生成限制和地牢房间查询。新增分阶段计时，仅在本机开启调试日志后输出。各端一起更新主插件与预加载器并重启。
@@ -66,7 +68,7 @@
 
 本版同时修复自动喂食和增强建造菜单的补丁加载失败，兼容独立安装的 Server Devcommands 1.120.0。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.0.35”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
+如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.0.36”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
 
 本版改用游戏材质显示船桨，并在木筏生成时添加座位。整合包还将 [More World Locations](https://thunderstore.io/c/valheim/p/warpalicious/More_World_Locations_AIO/changelog/) 更新到 5.2.7，修复港口资源和地下遗迹谜题。各端请一并更新该插件的 DLL、资源清单和 Bundles 目录。
 
