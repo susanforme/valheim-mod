@@ -140,11 +140,14 @@ internal static partial class LogisticsWorld
 		if (width < 1 || height < 1 || width > 128 || height > 128) return null;
 		capacity = new Vector2i(width, height);
 
-		// Never reload an open chest from a replica or take ownership from its user.
-		// The owner applies each order to a fresh snapshot of the live inventory.
-		if (warehouse && box.Live is Container live && live && live.m_inUse)
-			return box.Record.IsOwner() ? MultiUser.ChestOrder.Copy(live.GetInventory()) : null;
-		return ReadSnapshot(box.Record, box.Prefab.m_name, width, height);
+		var live = warehouse ? box.Live : null;
+		if (live && (!box.Record.IsOwner() || live.m_loading)) return null;
+		if (live && live.m_inUse) return MultiUser.ChestOrder.Copy(live.GetInventory());
+
+		var snapshot = ReadSnapshot(box.Record, box.Prefab.m_name, width, height);
+		if (snapshot == null || !live || live.m_lastRevision != box.Record.DataRevision) return snapshot;
+		MultiUser.ChestOrder.RestoreLiveValues(snapshot, live.GetInventory());
+		return snapshot;
 	}
 
 	// A pulled cart is not idle for unloading but its server-side cargo must

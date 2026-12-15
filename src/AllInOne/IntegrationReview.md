@@ -57,7 +57,7 @@
 | 独立插件与本地核查版本 | 已接入的核心功能 | 已知差异与限制 |
 | --- | --- | --- |
 | ShipSense 1.0.0 | [仪表与乘客罗盘](Features/World/Sailing/ShipSenseHud.cs)支持四种航速单位、趋势、倒航、位置、缩放与耐久警示。[顺风](Features/World/Sailing/ShipSenseWind.cs)由掌舵人按 Ctrl + F9 切换。 | 默认自然风，按船保存。乘客航速按位置变化估算，低耐久阈值默认 30%。 |
-| VikingOarsmen 3.4.0 | [船员图](Features/World/Sailing/CrewHud.cs)、[音效](Features/World/Sailing/CrewSound.cs)、[服务端确认](Features/World/Sailing/SailingAuthority.cs)和[递减推力与转向](Features/World/Sailing/ShipPhysics.cs)均已接入。 | 递减与转向倍率默认为 0。面板、声音相位和高延迟下船主移交时的体力结算待实测。 |
+| VikingOarsmen 3.4.0 | [划桨动画](Features/World/Sailing/RowVisuals.cs)、[音效](Features/World/Sailing/CrewSound.cs)、[服务端确认](Features/World/Sailing/SailingAuthority.cs)和[递减推力与转向](Features/World/Sailing/ShipPhysics.cs)均已接入。 | 递减与转向倍率默认为 0。动画、声音相位和高延迟下船主移交时的体力结算待实测。 |
 | BoatAnchor 1.3.3 | [抛锚和保存](Features/World/Sailing/ShipPhysics.cs)兼容旧 BoatAnchored。[工具锤拆船](Features/World/Sailing/BoatDismantle.cs)由服务端授权，所有者复查船员、货物和占用后拆除。 | 针对有 Ship、Piece、WearNTear 的玩家建造船只。材料遵循原生返还规则。 |
 | StorageMaster 1.2.0 | [统一与分箱视图](Features/Storage/Logistics/NearbyStorageWindow.cs)保持真实堆。[指定格拖放](Features/Storage/Logistics/NearbyStorageWindow.Input.cs)、[个人跳过与共享箱名](Features/Storage/Logistics/StoragePreferences.cs)、存取和整理共用仓库权限。 | 批量整理及归集最多 24 个空闲固定箱。单次批量请求最多传 512 个跳过 ID，超限拒绝执行。未覆盖拾取后自动整理、背包参与归集和独立设置弹窗。 |
 | AzuAutoStore 3.1.4 | [服务器热同步与暂停](Features/Storage/Logistics/GroundStorage.cs)、[YAML 分箱](Features/Storage/Logistics/GroundRules.cs)、[鱼类筛选](Features/Storage/Logistics/LogisticsWorld.cs)已接入。 | 地面收取与水中吸鱼默认关闭。未开启吸鱼且专服没有水体模拟时跳过该鱼。未移植独立查找命令与存入特效。 |

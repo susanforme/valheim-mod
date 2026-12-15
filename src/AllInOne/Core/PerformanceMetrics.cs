@@ -5,7 +5,7 @@ using UnityEngine;
 namespace AllInOne;
 
 // Main thread only. Keep formatting and logging outside the measured hot paths.
-internal enum WorkKind { Containers, Materials, Ground, Buildings, Terrain, Scene, Spawn, Network, Grid, Save, Navigation, Solid, Support, Zones, Locations }
+internal enum WorkKind { Containers, Materials, Ground, Buildings, Terrain, Scene, Spawn, Network, Grid, Save, Navigation, Solid, Support, Zones, Locations, SpawnCycle, SpawnPoint, SpawnCount, SpawnCreate }
 
 internal static class PerformanceMetrics
 {
@@ -67,6 +67,7 @@ internal static class PerformanceMetrics
 	internal static void Reset()
 	{
 		Array.Clear(Samples, 0, Samples.Length);
+		CommunityPatch.SpawnQueries.ResetDiagnostics();
 		enabled = false;
 		next = 0;
 	}
@@ -82,6 +83,7 @@ internal static class PerformanceMetrics
 		if (!enabled) { enabled = true; next = now + 30; }
 		if (now < next) return;
 		next = now + 30;
+		if (Samples[(int)WorkKind.SpawnCycle].Calls > 0) CommunityPatch.SpawnQueries.Report();
 		double ms = 1000d / Stopwatch.Frequency;
 		for (int i = 0; i < Samples.Length; ++i)
 		{

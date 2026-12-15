@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.32";
+	public const string PluginVersion = "48.0.35";
 
 	internal static ModLog Log;
 
@@ -544,6 +544,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	// Only world and network handlers run on a headless server. Keep all UI and input hooks client-side.
 	private static bool ServerPatch(Type type) =>
+		type == typeof(PlayerProgress.CheatFlagPatches.ItemLoad) ||
 		type == typeof(CarryWeight) || SkillFeatures.SkillModule.ServerPatch(type) || Production.IsServerPatch(type)
 		|| TamingDomain.IsServerPatch(type) || StorageDomain.IsServerPatch(type) || InventoryModule.ServerPatch(type)
 		|| BuildingDomain.IsServerPatch(type) || FarmingModule.ServerPatch(type) || Combat.ArcheryModule.ServerPatch(type)

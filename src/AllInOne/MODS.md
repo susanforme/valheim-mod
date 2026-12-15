@@ -1,6 +1,6 @@
 # AllInOne 内置 MOD 清单
 
-适用于 **AllInOne 48.0.32**。项目以 **leka2002 的 Unbound v41** 为基础，另整合了 **58 个独立 MOD** 的全部或部分功能。下表保留原包名称和核对版本，便于搜索及排查重复安装。
+适用于 **AllInOne 48.0.35**。项目以 **leka2002 的 Unbound v41** 为基础，另整合了 **58 个独立 MOD** 的全部或部分功能。下表保留原包名称和核对版本，便于搜索及排查重复安装。
 
 原包版本仅供溯源。具体移植范围、默认开关和差异见[模块迁移表](Modules.md)与[功能复核记录](IntegrationReview.md)。
 
@@ -9,7 +9,7 @@
 | MOD 名称 | 原作者或团队 | 参考版本 | 内置功能 |
 | --- | --- | --- | --- |
 | `ShipSense` | DFG | 1.0.0 | 船体耐久、航速、乘客罗盘与顺风 |
-| `VikingOarsmen` | fabenejr | 3.4.0 | 多人划桨、船员俯视图与划桨音效 |
+| `VikingOarsmen` | fabenejr | 3.4.0 | 多人划桨、划桨动画与音效 |
 | `BoatAnchor` | KalellModding | 1.3.3 | 船锚、锚定状态保存与工具锤拆船 |
 | `LongshipUpgrades` | shudnal | 1.0.24 | 长船升级、船舱、外观与制图桌 |
 | `ZenDistributor` | ZenDragon | 1.3.0 | 船舱和板车卸货、目标高亮与板车助力 |

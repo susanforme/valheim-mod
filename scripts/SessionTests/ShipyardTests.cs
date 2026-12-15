@@ -28,8 +28,8 @@ internal static class ShipyardTests
 			holk.Allows(true, false, "sit_box (4)", "attach_chair") || !holk.Allows(true, true, "sit_box (7)", "attach_sitship") ||
 			!snekke.Allows(true, true, "sit_box_back2", "attach_sitship"))
 			throw new Exception("Wrong Shipyard chair or animation.");
-		if (knarr.HighSides || snekke.HighSides || !holk.HighSides || snekke.Shape.Length != 15.75f || knarr.Shape.Width != 4.4f)
-			throw new Exception("Wrong Shipyard oar pose or hull dimensions.");
+		if (knarr.HighSides || snekke.HighSides || !holk.HighSides)
+			throw new Exception("Wrong Shipyard oar pose.");
 		ShipyardHull.Initialize(false);
 		if (ShipyardHull.Enabled || Hull("Holk") != null) throw new Exception("Shipyard state retained after shutdown.");
 		Console.WriteLine("Optional Shipyard hull and rowing seat checks passed.");

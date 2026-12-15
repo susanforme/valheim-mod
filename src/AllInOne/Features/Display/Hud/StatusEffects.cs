@@ -204,7 +204,9 @@ internal static class CustomStatusEffectsList
 
 	private static float GetSailingIndicatorWindIndicatorScale()
 	{
-		return DisplayModule.UseNomapLayout() ? DisplayModule.sailingIndicatorWindIndicatorScaleNomap.Value : DisplayModule.sailingIndicatorWindIndicatorScale.Value;
+		// Apply the compact base size once, including for existing map and no-map preferences.
+		float scale = DisplayModule.UseNomapLayout() ? DisplayModule.sailingIndicatorWindIndicatorScaleNomap.Value : DisplayModule.sailingIndicatorWindIndicatorScale.Value;
+		return .85f * scale;
 	}
 
 	private static Vector2 GetSailingIndicatorPowerIconPosition()

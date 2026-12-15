@@ -95,14 +95,34 @@ internal sealed class ChestOrder
 	}
 
 	internal static bool Equal(Item a, Item b) => a == b || a != null && b != null &&
+		a.m_cheated == b.m_cheated && SameSavedStack(a, b);
+
+	private static bool SameSavedStack(Item a, Item b) =>
 		a.m_dropPrefab == b.m_dropPrefab && a.m_quality == b.m_quality && a.m_variant == b.m_variant &&
-		a.m_worldLevel == b.m_worldLevel && a.m_stack == b.m_stack && a.m_cheated == b.m_cheated &&
+		a.m_worldLevel == b.m_worldLevel && a.m_stack == b.m_stack &&
 		a.m_crafterID == b.m_crafterID && (a.m_crafterID == 0 || a.m_crafterName == b.m_crafterName) &&
 		Math.Abs(a.m_durability - b.m_durability) < 0.011f && a.m_pickedUp == b.m_pickedUp &&
 		SameData(a, b);
 
 	private static bool SameData(Item a, Item b) => a.m_customData.Count == b.m_customData.Count &&
 		a.m_customData.All(pair => b.m_customData.TryGetValue(pair.Key, out string value) && pair.Value == value);
+
+	// Only for a validated snapshot of the owner's current revision. Loading a
+	// second time can clear a newly deposited flag or truncate durability.
+	internal static void RestoreLiveValues(Inventory snapshot, Inventory live)
+	{
+		for (int i = 0; i < snapshot.m_inventory.Count; ++i)
+		{
+			var saved = snapshot.m_inventory[i];
+			var current = i < live.m_inventory.Count ? live.m_inventory[i] : null;
+			if (current == null || current.m_gridPos != saved.m_gridPos) current = At(live, saved.m_gridPos);
+			if (current == null || current.m_equipped != saved.m_equipped ||
+				current.m_cheated == saved.m_cheated && current.m_durability == saved.m_durability) continue;
+			if (!SameSavedStack(saved, current)) continue;
+			saved.m_cheated = current.m_cheated;
+			saved.m_durability = current.m_durability;
+		}
+	}
 
 	// A shared chest refresh can replace every ItemData. Only rebind a cursor
 	// before submission, at its original address. Apply still checks the exact order.
@@ -265,10 +285,23 @@ internal sealed class ChestOrder
 		packet.Write(item.m_durability);
 	}
 
+	// Transfer and escrow packets describe an exact item, not a world load.
+	// A load-time change to either side can turn a merge into a swap.
+	[ThreadStatic] private static ZPackage transferPacket;
+	internal static bool ReadingTransfer(ZPackage packet) => packet != null && packet == transferPacket;
+
+	private static (int, Item) ReadPayload(ZPackage packet)
+	{
+		var previous = transferPacket;
+		transferPacket = packet;
+		try { return Item.Load(packet, (Version.Item)InventoryFeatures.InventorySerialization.CurrentVersion); }
+		finally { transferPacket = previous; }
+	}
+
 	internal static Item ReadItem(ZPackage packet)
 	{
 		if (!packet.ReadBool()) return null;
-		var (hash, item) = Item.Load(packet, Version.Item.ChunksNCheats);
+		var (hash, item) = ReadPayload(packet);
 		item.m_durability = packet.ReadSingle();
 		var prefab = ObjectDB.instance.GetItemPrefab(hash);
 		if (!prefab || !prefab.TryGetComponent(out ItemDrop drop) || item.m_stack < 1 || item.m_quality < 1 ||

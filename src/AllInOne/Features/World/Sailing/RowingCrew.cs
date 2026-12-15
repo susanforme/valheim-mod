@@ -1,14 +1,13 @@
 // Crew physics and controls adapted from VikingOarsmen, Paulo Fabene (MIT).
 using System;
 using BepInEx.Configuration;
-using UnityEngine;
 
 namespace AllInOne.Sailing;
 
 internal static partial class RowingCrew
 {
 	private static ConfigEntry<float> slow, half, full, gear2, gear3, reverse, strokeSpeed, volume;
-	private static ConfigEntry<bool> hint, hud, splash, sound;
+	private static ConfigEntry<bool> hint, splash, sound;
 	internal static ConfigEntry<float> Power, Limit, Ramp, Falloff, Steering;
 	internal static bool ShowHint => hint.Value;
 	internal static bool Splash => splash.Value;
@@ -33,7 +32,6 @@ internal static partial class RowingCrew
 		half = Number("StaminaDrainIntervalHalf", 1.4f, .5f, 5, Loc.T("rowing.half"), Loc.T("rowing.interval.help"));
 		full = Number("StaminaDrainIntervalFull", 1f, .5f, 5, Loc.T("rowing.full"), Loc.T("rowing.interval.help"));
 		hint = Display("ShowOarHint", Loc.T("rowing.hint"), Loc.T("rowing.hint.help"));
-		hud = Display("ShowCrewHud", Loc.T("rowing.hud"), Loc.T("rowing.hud.help"));
 		splash = Display("Splash", Loc.T("rowing.splash"), Loc.T("rowing.splash.help"));
 		sound = Display("RowingSound", Loc.T("rowing.sound"), Loc.T("rowing.sound.help"));
 		volume = Number("RowingSoundVolume", 1, 0, 1, Loc.T("rowing.volume"), Loc.T("rowing.volume.help"), true);
@@ -44,7 +42,7 @@ internal static partial class RowingCrew
 	internal static float Weight(int gear) => gear switch { 3 => gear3.Value, 2 => gear2.Value, 1 => 1, -1 => reverse.Value, _ => 0 };
 
 	// All clients sample the same world clock. Packet arrival starts/stops participation,
-	// never the cycle itself. Animation, splashes, panel and sounds share that cycle.
+	// never the cycle itself. Animation, splashes and sounds share that cycle.
 	internal static double Cycle(int gear) => ZNet.instance.GetTimeSeconds() * strokeSpeed.Value / Interval(gear);
 	internal static float Phase(int gear)
 	{

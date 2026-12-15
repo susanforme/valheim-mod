@@ -36,8 +36,10 @@ internal static class LegacyModuleConfig
 				Path.GetFileName(file.ConfigFilePath), "ConfigFile.OrphanedEntries"));
 			return;
 		}
-		// BepInEx writes unbound keys back to disk. Only retire the old module
-		// logging entries, leaving other preferences and the new local level intact.
+		// BepInEx writes unbound keys back to disk. Retire obsolete HUD and logging entries.
+		const string ships = "Sailing - Ships";
+		saved.Remove(Settings.Definition(ships, "ShowCrewHud"));
+		saved.Remove(Settings.Definition(ships, "ShowTailwindBadge"));
 		saved.Remove(new ConfigDefinition("Crafting.Containers.General", "IsDebug"));
 		saved.Remove(new ConfigDefinition("Storage.Stack.Debugging", "ShowDebugLogs"));
 		saved.Remove(new ConfigDefinition("Storage.Stack.Debugging", "DebugSeverity"));
@@ -159,6 +161,18 @@ internal static class LegacyModuleConfig
 				saved.TryGetValue(show, out var raw) && bool.TryParse(raw, out var active) && !active)
 				saved.Remove(show);
 			saved[marker] = "1";
+		}
+
+		// Adopt km/h once for generated ship settings. Preserve partial overrides and later choices.
+		var speedMarker = new ConfigDefinition("AllInOne.Migrations", "ShipSpeedUnitKmh");
+		if (!saved.ContainsKey(speedMarker))
+		{
+			var unit = Settings.Definition(ships, "SpeedUnit");
+			if (saved.ContainsKey(Settings.Definition(ships, "ShipHud")) &&
+				saved.ContainsKey(Settings.Definition(ships, "ShowSpeed")) &&
+				saved.TryGetValue(unit, out var speedUnit) && speedUnit == "Knots")
+				saved[unit] = "KilometersPerHour";
+			saved[speedMarker] = "1";
 		}
 
 		// The old notification master and per-player toggle used to be ANDed.

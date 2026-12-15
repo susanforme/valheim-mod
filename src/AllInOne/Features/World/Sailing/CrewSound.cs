@@ -18,7 +18,7 @@ internal static partial class RowingCrew
 	private static readonly Dictionary<ZDOID, Chorus> Sounds = new();
 	private static readonly List<ZDOID> Silent = new();
 
-	private static void StopSounds()
+	internal static void Reset()
 	{
 		foreach (var track in Sounds.Values)
 			if (track.Source) UnityEngine.Object.Destroy(track.Source.gameObject);

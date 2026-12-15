@@ -236,7 +236,7 @@ internal static class LegacyNames
 					("1 - General", "ShowCompassForPassengers") or
 					("2 - Speedometer", "ShowSpeed" or "SpeedUnit" or "ShowTrendIndicator") or
 					("3 - Health", "ShowHealth" or "HealthFormat" or "ShowHealthBar" or "LowHealthWarning" or "LowHealthThreshold") or
-					("4 - Tailwind", "BoostWindForce" or "MinWindIntensity" or "TailwindHotkey" or "ShowTailwindBadge") => new("Sailing - Ships", key),
+					("4 - Tailwind", "BoostWindForce" or "MinWindIntensity" or "TailwindHotkey") => new("Sailing - Ships", key),
 					("4 - Tailwind", "AlwaysTailwind") => new("Sailing - Ships", "AllowTailwind"),
 					("4 - Tailwind", "RequireRudder") => new("Sailing - Ships", "TailwindRequiresRudder"),
 					("5 - UI", "Anchor") => new("Sailing - Ships", "HudPosition"),

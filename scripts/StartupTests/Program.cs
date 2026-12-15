@@ -29,10 +29,20 @@ void Check(string language, string expected)
     var words = JObject.Parse(reader.ReadToEnd());
     foreach (var key in new[] { "sailing.config.speed", "sailing.config.speed.help", "config.Bindings.BoatSpeed.help" })
         if (Loc.T(key) != (string)words[key]) throw new Exception($"{language} lost the sailing setting {key}");
+    if (Loc.T("sailing.hud.hull") != (string)words["sailing.hud.hull"] ||
+        Loc.T("sailing.hud.points", 289, 300) != "289 / 300")
+        throw new Exception($"{language} lost the compact ship durability row");
+    if (Loc.T("sailing.kmh", 2.5f / 1.9438445f * 3.6f) != $"{4.63f:0.0} km/h")
+        throw new Exception($"{language} lost the compact ship speed unit");
     foreach (var metric in Enum.GetNames<WorkKind>())
     {
         string key = "CommunityPatch.perf." + metric;
         if (words[key] == null || Loc.T(key) != (string)words[key]) throw new Exception("Missing metric " + key);
+    }
+    foreach (var mode in new[] { "full", "countOnly", "fallback", "disabled" })
+    {
+        var key = "CommunityPatch.spawn." + mode;
+        if (words[key] == null || Loc.T(key) != (string)words[key]) throw new Exception("Missing spawn mode " + key);
     }
     var storageTitle = Loc.T("logistics.window.titleCount", 18);
     if (!storageTitle.Contains("18") || storageTitle != string.Format((string)words["logistics.window.titleCount"], 18) ||
@@ -130,8 +140,9 @@ namespace AllInOne
     class LogSink
     {
         public bool DebugEnabled { get; set; }
-        public int DebugCount { get; private set; }
-        public void LogDebug(string message) => DebugCount++;
+        public readonly List<string> Debug = new();
+        public int DebugCount => Debug.Count;
+        public void LogDebug(string message) => Debug.Add(message);
         public void LogInfo(string message) {}
         public Action<string> OnWarning = message => throw new Exception(message);
         public void LogWarning(string message) => OnWarning(message);

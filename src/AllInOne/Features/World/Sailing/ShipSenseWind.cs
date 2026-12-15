@@ -60,15 +60,6 @@ internal static class ShipSenseWind
 		expires = Time.unscaledTime + 3;
 	}
 
-	internal static string Status(Ship ship)
-	{
-		string state = Active(ship) ? Loc.T("sailing.windOn") :
-			ship.m_nview && ship.m_nview.IsValid() && ship.m_nview.GetZDO().GetBool(SaveKeys.ShipWindOn)
-				? Loc.T("sailing.windIdle") : Loc.T("sailing.windOff");
-		return key.Value.MainKey != KeyCode.None && Player.m_localPlayer && Player.m_localPlayer.GetControlledShip() == ship
-			? Loc.T("sailing.windHint", state, key.Value) : state;
-	}
-
 	private static bool Active(Ship ship) => Allowed && ship && ship.m_nview && ship.m_nview.IsValid() &&
 		ship.m_nview.GetZDO().GetBool(SaveKeys.ShipWindOn) && ship.HasPlayerOnboard() &&
 		(!requireRudder.Value || ship.m_shipControlls && ship.HaveControllingPlayer());

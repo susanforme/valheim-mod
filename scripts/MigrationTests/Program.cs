@@ -118,6 +118,12 @@ ShowUnlockMessages = true
 AutoShow = false
 OpenKey = F9 + LeftShift
 UnloadKey = F9 + LeftAlt
+[Sailing.Ships]
+ShipHud = true
+ShowSpeed = true
+SpeedUnit = Knots
+ShowCrewHud = true
+ShowTailwindBadge = true
 """);
 var file = dir.Open();
 var logKey = Settings.Definition("0. Menu", "LogLevel");
@@ -194,6 +200,8 @@ Equal("", Import("Stack - 9 - Localization", "QuickStackLabelCharacter", ""), "o
 Equal("Backspace + LeftAlt", Import("Reclaim - 2 - Inventory Recycle", "DiscardHotkey(s)", KeyboardShortcut.Empty).ToString(), "shortcut");
 Equal(0f, Import("19. Building", "AreaRepairRadius", 15f), "disabled area repair");
 Equal("BelowCompass", Import("Sailing - Ships", "HudPosition", ""), "HUD anchor");
+Equal("KilometersPerHour", Import("Sailing - Ships", "SpeedUnit", ""), "upgrade generated ship speed unit");
+file[Settings.Definition("Sailing - Ships", "SpeedUnit")].BoxedValue = "Knots";
 Equal(true, Import("Sailing - Ships", "TailwindRequiresRudder", false), "rudder requirement");
 Equal(false, Import("Sailing - Ships", "Boat dismantling", true), "dismantling");
 Equal(18f, Import("Logistics", "Pause range", 15f), "ground collection pause range");
@@ -242,6 +250,7 @@ var newFile = dir.PathOf("fresh");
 var saved = File.ReadAllLines(newFile);
 Equal(false, saved.Any(x => x.Contains("private-test-value")), "no orphans");
 Equal(false, saved.Any(x => x.Contains("EnableUnlockMessages")), "retired notification toggle removed");
+Equal(false, saved.Any(x => x.StartsWith("ShowCrewHud =") || x.StartsWith("ShowTailwindBadge =")), "retired ship HUD toggles removed");
 Equal(1, saved.Count(x => x.StartsWith("LogLevel =")), "one local log level");
 Equal(true, saved.Contains("LogLevel = Off"), "local logging opt-out preserved");
 Equal(false, saved.Any(x => x.StartsWith("LoggingEnabled =") || x.StartsWith("Diagnostics =") ||
@@ -256,6 +265,7 @@ File.WriteAllLines(newFile, saved.Where(line =>
 file = dir.Open();
 LegacyModuleConfig.Begin(file);
 Equal(false, Import(warehouse, "Auto show", true), "keep later warehouse opt-out across restarts");
+Equal("Knots", Import("Sailing - Ships", "SpeedUnit", ""), "keep later ship speed choice across restarts");
 Equal(true, Import("ImpactfulSkills - Client config", "ShowUnlockMessages", false), "notification migration only runs once");
 Equal(25f, Import("4. Craft from Containers", "CraftRange", 25f), "deleted key not resurrected");
 Equal(4f, Import("Automation - 10- Kiln", "Radius", 2f, radius), "save and reread");
@@ -274,6 +284,11 @@ Equal(false, Import(weight, "CustomCarryWeightEnabled", true), "new weight key w
 Equal(true, Import(weight, "UnlimitedCarryWeight", false), "preserve explicit unlimited choice");
 Equal(false, Import(warehouse, "Auto show", true), "partial local opt-out");
 Equal(27f, Import("Logistics", "Pause range", 15f), "migrate previous AllInOne ground pause distance");
+LegacyModuleConfig.End();
+Source("fresh", "[Sailing.Ships]\nShipHud = true\nShowSpeed = true\nSpeedUnit = MetersPerSecond");
+file = dir.Open();
+LegacyModuleConfig.Begin(file);
+Equal("MetersPerSecond", Import("Sailing - Ships", "SpeedUnit", ""), "keep custom ship speed unit");
 LegacyModuleConfig.End();
 Source("fresh", "");
 Source("muindor.DeathTweaks", "[General]\nEnabled = false");

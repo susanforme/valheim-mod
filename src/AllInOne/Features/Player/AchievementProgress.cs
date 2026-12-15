@@ -655,11 +655,11 @@ internal static class CheatFlagPatches
 		typeof(ItemDrop.ItemData),
 		typeof(Version.Item)
 	})]
-	private static class ItemLoad
+	internal static class ItemLoad
 	{
-		private static void Postfix(ItemDrop.ItemData itemData)
+		private static void Postfix(ZPackage __0, ItemDrop.ItemData itemData)
 		{
-			if (!ValConfig.Active) return;
+			if (MultiUser.ChestOrder.ReadingTransfer(__0) || !ValConfig.Active) return;
 			if (ValConfig.ClearItemCheatFlagOnLoad.Value)
 			{
 				itemData.m_cheated = false;

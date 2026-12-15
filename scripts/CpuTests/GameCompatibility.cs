@@ -65,7 +65,30 @@ static class GameCompatibility
         }
         System.Console.WriteLine($"Compatibility: {references} references, {patches} Harmony bindings in {names.Count} assemblies.");
         var assembly = AssemblyLoadContext.GetLoadContext(typeof(GameCompatibility).Assembly).LoadFromAssemblyPath(path);
+        CheckChestItems(assembly);
         CheckRewrites(assembly);
+    }
+
+    static void CheckChestItems(Assembly plugin)
+    {
+        const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
+        var order = plugin.GetType("AllInOne.MultiUser.ChestOrder", true);
+        var read = order.GetMethod("ReadPayload", hidden);
+        var reading = order.GetMethod("ReadingTransfer", hidden);
+        foreach (bool marked in new[] { false, true })
+        {
+            var item = new ItemDrop.ItemData { m_stack = 11, m_cheated = marked, m_pickedUp = true };
+            item.m_customData.Add("test", "warehouse");
+            var packet = new ZPackage();
+            item.Save(packet);
+            packet.SetPos(0);
+            var (_, restored) = ((int, ItemDrop.ItemData))read.Invoke(null, [packet]);
+            if (restored.m_cheated != marked || !restored.m_pickedUp || restored.m_stack != 11 ||
+                restored.m_customData["test"] != "warehouse" || packet.GetPos() != packet.Size() ||
+                (bool)reading.Invoke(null, [packet]))
+                throw new Exception("Chest transfer did not preserve the installed game's item format.");
+        }
+        System.Console.WriteLine("Compatibility: chest payloads preserved both flags with the installed game serializer.");
     }
 
     static void CheckRewrites(Assembly plugin)

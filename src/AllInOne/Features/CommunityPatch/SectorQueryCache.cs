@@ -55,7 +55,7 @@ internal sealed class SectorQueryCache
 internal static class SectorChanges
 {
 	internal static int Version;
-	internal static bool Ready;
+	internal static bool Tracking, Ready;
 
 	private static readonly string[] Membership = { "AddToSector", "InitialAddToSector", "RemoveFromSector", "HandleDestroyedZDO", "AddIfPortal" };
 
@@ -72,9 +72,10 @@ internal static class SectorChanges
 
 	internal static void Check()
 	{
-		Ready = QueryHooks.Compatible(typeof(ZDOMan), "FindSectorObjects", "FindObjects", "FindDistantObjects");
-		foreach (var method in Targets()) Ready &= Hooked(method, typeof(SectorChanges));
-		foreach (var method in DistantChanges.Targets()) Ready &= Hooked(method, typeof(DistantChanges));
+		Tracking = true;
+		foreach (var method in Targets()) Tracking &= Hooked(method, typeof(SectorChanges));
+		foreach (var method in DistantChanges.Targets()) Tracking &= Hooked(method, typeof(DistantChanges));
+		Ready = Tracking && QueryHooks.Compatible(typeof(ZDOMan), "FindSectorObjects", "FindObjects", "FindDistantObjects");
 	}
 
 	private static bool Hooked(System.Reflection.MethodBase method, System.Type type)

@@ -10,25 +10,19 @@ internal sealed class ShipyardHull
 	private static Dictionary<int, ShipyardHull> hulls;
 	internal static bool Enabled => hulls != null;
 
-	internal readonly (string Image, float Width, float Length, float Offset) Shape;
 	private enum Model { Knarr, Snekke, Holk }
 	private readonly Model model;
 	internal bool HighSides => model == Model.Holk;
 
-	private ShipyardHull(Model model, string image, float width, float length)
-	{
-		this.model = model;
-		Shape = (image, width, length, 0);
-	}
+	private ShipyardHull(Model model) => this.model = model;
 
 	internal static void Initialize(bool installed)
 	{
-		// Float collider dimensions in ship space, including the child transform scale.
 		hulls = installed ? new Dictionary<int, ShipyardHull>
 		{
-			["Knarr".GetStableHashCode()] = new(Model.Knarr, "ship_karve", 4.4f, 9f),
-			["Snekke".GetStableHashCode()] = new(Model.Snekke, "ship_longship", 4.4f, 15.75f),
-			["Holk".GetStableHashCode()] = new(Model.Holk, "ship_drakkar", 10f, 24f)
+			["Knarr".GetStableHashCode()] = new(Model.Knarr),
+			["Snekke".GetStableHashCode()] = new(Model.Snekke),
+			["Holk".GetStableHashCode()] = new(Model.Holk)
 		} : null;
 	}
 

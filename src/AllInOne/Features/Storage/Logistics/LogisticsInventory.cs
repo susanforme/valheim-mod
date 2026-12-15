@@ -142,7 +142,7 @@ internal static class LogisticsInventory
 			if (!drop.IsOwner()) return -1;
 			ground.m_stack -= moved;
 			var packet = new ZPackage();
-			packet.Write((byte)Version.Item.ChunksNCheats);
+			packet.Write(checked((byte)InventoryFeatures.InventorySerialization.CurrentVersion));
 			ground.Save(packet);
 			remainder = packet.GetArray();
 		}

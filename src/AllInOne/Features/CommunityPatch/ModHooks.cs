@@ -11,7 +11,12 @@ namespace AllInOne.CommunityPatch;
 
 internal static class ModHooks
 {
-	private const string Levels = "org.bepinex.plugins.creaturelevelcontrol";
+	internal const string Levels = "org.bepinex.plugins.creaturelevelcontrol";
+	internal const string Trader = "p0kahontazz.immersivetrader";
+
+	internal static bool Matches(string guid, string version, Assembly assembly) =>
+		Chainloader.PluginInfos.TryGetValue(guid, out var info) && info.Instance &&
+		info.Instance.GetType().Assembly == assembly && info.Metadata.Version.ToString() == version;
 	private static readonly Dictionary<string, string> Buttons = new(StringComparer.Ordinal);
 	private static readonly Dictionary<string, string> Sections = new(StringComparer.Ordinal);
 	private static CultureInfo culture;

@@ -105,6 +105,42 @@ static class SelectionChecks
 		take.PlayerSlot = take.Destination = ChestOrder.Any;
 		check(!take.ValidWarehouse(), "Refill requires an exact bag cell.");
 		Console.WriteLine("Single warehouse drops, full grid merge, split withdrawal and refill validation passed.");
+		foreach (bool marked in new[] { false, true })
+		{
+			var box = new Inventory("warehouse", null, 2, 1);
+			var stack = new Item { m_gridPos = new(1, 0), m_stack = 9, m_cheated = marked };
+			box.m_inventory.Add(stack);
+			var drag = new ChestOrder { Kind = ActionKind.Take, Amount = 4, Expected = stack.Clone(),
+				Warehouse = true, Slot = stack.m_gridPos, Destination = new(2, 1), PlayerSlot = new(2, 1) };
+			for (int hop = 0; hop < 2; ++hop)
+			{
+				var request = new ZPackage();
+				drag.Write(request);
+				drag = ChestOrder.Read(request);
+				check(drag.ValidWarehouse() && ChestOrder.Equal(stack, drag.Expected),
+					"Warehouse withdrawal changed the item flag in transit.");
+			}
+			var snapshot = ChestOrder.Copy(box);
+			var saved = snapshot.m_inventory[0];
+			saved.m_cheated = false;
+			saved.m_durability -= 0.009f;
+			ChestOrder.RestoreLiveValues(snapshot, box);
+			check(saved.m_cheated == marked && saved.m_durability == stack.m_durability &&
+				drag.Apply(snapshot) && saved.m_stack == 5 && stack.m_stack == 9, "Reload changed the owner's stack.");
+			saved.m_cheated = !marked;
+			ChestOrder.RestoreLiveValues(snapshot, box);
+			check(saved.m_cheated != marked, "Owner values leaked to a different stack.");
+			stack.m_cheated = !marked;
+			check(!drag.Apply(box) && stack.m_stack == 9, "Withdrawal accepted a replacement with a different flag.");
+			stack.m_cheated = marked;
+			check(drag.Apply(box) && stack.m_stack == 5 && drag.ReturnItem.m_stack == 4 &&
+				drag.ReturnItem.m_cheated == marked && !drag.Apply(box), "Withdrawal lost the flag or applied twice.");
+		}
+		Console.WriteLine("Warehouse withdrawal preserved item flags across server and owner reads.");
+		var truncated = new ZPackage();
+		truncated.Write(true);
+		try { ChestOrder.ReadItem(truncated); throw new Exception("Incomplete item accepted."); }
+		catch (EndOfStreamException) { check(!ChestOrder.ReadingTransfer(truncated), "Transfer scope leaked."); }
 		var source = new Inventory("chest", null, 8, 4);
 		var parts = new List<ChestOrder>();
 		for (int i = 0; i < 32; i++)
@@ -201,7 +237,11 @@ class ObjectDB
 	public static ObjectDB instance = new();
 	public Prefab GetItemPrefab(int id) => Prefab.Instance;
 }
-static class Version { public enum Item { ChunksNCheats } }
+static class Version { public enum Item { ChunksNCheats = 109, NewCheats = 110 } }
+namespace AllInOne.InventoryFeatures
+{
+	static class InventorySerialization { internal static int CurrentVersion => (int)Version.Item.NewCheats; }
+}
 class ItemDrop
 {
 	public readonly Item m_itemData = new();
@@ -220,7 +260,7 @@ class ItemDrop
 		public int m_worldLevel => 0;
 		public long m_crafterID => 0;
 		public string m_crafterName => "";
-		public bool m_equipped; public bool m_cheated => false;
+		public bool m_equipped, m_cheated;
 		public bool m_pickedUp => true;
 		public float m_durability = 1;
 		public Dictionary<string, string> m_customData = new();
@@ -228,8 +268,15 @@ class ItemDrop
 		public Vector2i m_gridPos;
 		public Item Clone() => (Item)MemberwiseClone();
 		public bool IsSameType(Item item) => item.m_dropPrefab == m_dropPrefab;
-		public void Save(ZPackage p) => p.Write(m_stack);
-		public static (int, Item) Load(ZPackage p, Version.Item version) => (1, new() { m_stack = p.ReadInt() });
+		public void Save(ZPackage p) { p.Write(m_stack); p.Write(m_cheated); }
+		public static (int, Item) Load(ZPackage p, Version.Item version)
+		{
+			// Valheim 1.0.32 consumes the flag byte for 109 but only restores it for 110.
+			var item = new Item { m_stack = p.ReadInt() };
+			item.m_cheated = p.ReadBool() && version >= Version.Item.NewCheats;
+			if (!ChestOrder.ReadingTransfer(p)) item.m_cheated = false;
+			return (1, item);
+		}
 	}
 }
 class ZPackage

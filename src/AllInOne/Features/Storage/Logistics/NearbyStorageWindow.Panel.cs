@@ -65,7 +65,8 @@ internal static partial class NearbyStorageWindow
 		image.pixelsPerUnitMultiplier = source.pixelsPerUnitMultiplier;
 	}
 
-	private static Button ActionButton(float x, float y, float w, Action click, string symbol = null, RectTransform parent = null, float height = 34)
+	private static Button ActionButton(float x, float y, float w, Action click, string symbol = null,
+		RectTransform parent = null, float height = 34, TMP_Text sideCaption = null)
 	{
 		var rect = Rect(parent ? parent : panel, "Action", x, y, w, height);
 		var template = gui.m_takeAllButton;
@@ -82,6 +83,20 @@ internal static partial class NearbyStorageWindow
 		{
 			if (Active && !gui.m_splitDialog.IsActive && !TextInput.IsVisible()) click();
 		});
+		if (sideCaption)
+		{
+			// Match the mini buttons' text bounds and scale as well as their font size.
+			var copy = UnityEngine.Object.Instantiate(sideCaption, rect, false);
+			copy.raycastTarget = false;
+			copy.text = "";
+			if (!copy.enableAutoSizing)
+			{
+				copy.fontSizeMax = copy.fontSize;
+				copy.fontSizeMin = Mathf.Min(12, copy.fontSize);
+				copy.enableAutoSizing = true;
+			}
+			return button;
+		}
 		var label = Label(rect, 4, 1, w - 8, height - 2, 18);
 		var caption = template.GetComponentInChildren<TMP_Text>(true);
 		if (caption)
@@ -154,8 +169,10 @@ internal static partial class NearbyStorageWindow
 		// The upper three positions belong to the existing inventory buttons.
 		rail = Rect(panel, "InventoryActions", StorageLayout.ActionsLeft, StorageLayout.ActionMargin,
 			StorageLayout.ActionWidth, StorageLayout.ActionsHeight);
+		var mini = ButtonRenderer.sortInventoryButton ? ButtonRenderer.sortInventoryButton : gui.m_takeAllButton;
+		var sideCaption = mini.transform.Find("Text")?.GetComponent<TMP_Text>();
 		Button SideButton(int index, Action click) => ActionButton(0, StorageLayout.ActionTop(index),
-			StorageLayout.ActionWidth, click, parent: rail, height: StorageLayout.ActionHeight);
+			StorageLayout.ActionWidth, click, parent: rail, height: StorageLayout.ActionHeight, sideCaption: sideCaption);
 		boxButton = SideButton(3, () => Switch(!byBox));
 		searchButton = SideButton(4, Search);
 		moreButton = SideButton(5, () =>

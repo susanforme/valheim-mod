@@ -16,7 +16,8 @@ internal static partial class NearbyStorageWindow
 	private static ConfigEntry<KeyboardShortcut> openKey, cargoKey;
 	private static ConfigEntry<bool> autoShow;
 	private static bool? manualVisibility;
-	private static bool WantsPanel => manualVisibility ?? autoShow.Value;
+	// Crafting stations also open the inventory without a container. Only an explicit toggle should show storage there.
+	private static bool WantsPanel(Player player) => manualVisibility ?? (autoShow.Value && !player.GetCurrentCraftingStation());
 
 	private sealed class Entry(Container box)
 	{
@@ -126,7 +127,7 @@ internal static partial class NearbyStorageWindow
 			if (openKey.Value.IsDown())
 			{
 				manualVisibility = !VisiblePanel;
-				if (!WantsPanel) ClearPanel();
+				if (!WantsPanel(player)) ClearPanel();
 			}
 			return;
 		}
@@ -159,7 +160,7 @@ internal static partial class NearbyStorageWindow
 	{
 		if (__instance.m_currentContainer || !LogisticsModule.Enabled || !ZNet.instance || ZNet.instance.HaveStopped ||
 			!player || player != Player.m_localPlayer || player.IsDead() || player.IsTeleporting() ||
-			!__instance.m_animator.GetBool("visible") || !WantsPanel)
+			!__instance.m_animator.GetBool("visible") || !WantsPanel(player))
 		{
 			if (owner || VisiblePanel) Close();
 			return true;

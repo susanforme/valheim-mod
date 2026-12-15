@@ -42,7 +42,8 @@ namespace AllInOne.CommunityPatch
             }
             Time.unscaledTime += 31;
             PerformanceMetrics.Poll();
-            Assert(log.DebugCount - previous == Enum.GetValues<WorkKind>().Length, "one debug report per task");
+            Assert(log.DebugCount - previous == Enum.GetValues<WorkKind>().Length + 1 &&
+                log.Debug[previous].Contains(Loc.T("CommunityPatch.spawn.fallback")), "one status and one report per task");
             log.DebugEnabled = false;
             PerformanceMetrics.Poll();
             Assert(!PerformanceMetrics.Enabled, "leaving debug stops timing work");
@@ -83,6 +84,18 @@ namespace AllInOne.CommunityPatch
             input.Add(new(OpCodes.Call, count));
             var output = (IEnumerable<CodeInstruction>)rewrite.Invoke(null, [input])!;
             Assert(output.All(op => ((MethodInfo)op.operand).DeclaringType == typeof(SpawnQueries)), "spawn call signatures");
+            bool Known(string target, string owner, Type type, string kind) =>
+                (bool)typeof(SpawnQueries).GetMethod("Known", Private)!.Invoke(null,
+                    [target, owner, type.GetMethod(kind), kind])!;
+            var cllc = typeof(CreatureLevelControl.CreatureLevelControl.PatchSpawnLevelSpawnSystem);
+            var trader = typeof(HypnoCode.Sea.SeaLabPatches.NoCreatures);
+            Assert(Known("Spawn", ModHooks.Levels, cllc, "Prefix") && Known("Spawn", ModHooks.Levels, cllc, "Transpiler") &&
+                !Known("GetNrOfZDOInstances", ModHooks.Levels, cllc, "Prefix") && !Known("Spawn", "other", cllc, "Prefix") &&
+                Known("UpdateSpawnList", ModHooks.Trader, trader, "Prefix") && !Known("Spawn", ModHooks.Trader, trader, "Prefix"),
+                "compatibility must be restricted to reviewed hooks");
+            ModHooks.Version = "5.0.8";
+            Assert(!Known("Spawn", ModHooks.Levels, cllc, "Prefix"), "unknown CLLC version");
+            SectorChanges.Ready = true;
             typeof(SpawnQueries).GetField("compatible", Private)!.SetValue(null, true);
             void SpawnCall(string method, params object[] args) =>
                 typeof(SpawnQueries).GetMethod(method, Private)!.Invoke(null, args);
@@ -93,18 +106,62 @@ namespace AllInOne.CommunityPatch
             }
             int Count(bool events) => (int)typeof(SpawnQueries).GetMethod("Count", Private)!
                 .Invoke(null, [new GameObject(), near, events])!;
-            SpawnCall("Enter", false);
+            SpawnCall("Enter", -1L);
             int before = source.Reads;
             Scan();
             Scan();
             Assert(source.Reads == before + 1 && Count(false) == 2 && Count(false) == 2 &&
                 Count(true) == 1 && SpawnSystem.Counts == 2, "event and ordinary spawn counts");
-            SpawnCall("BeforeSpawn");
+            SpawnCall("BeforeSpawn", 0L);
             Scan();
             Assert(source.Reads == before + 2, "spawn invalidation");
-            SpawnCall("Leave", true);
+            SpawnCall("AfterSpawn", 0L, new SpawnSystem.SpawnData());
+            int calls = SpawnSystem.Counts;
+            Count(false); Count(false);
+            Assert(SpawnSystem.Counts == calls + 2, "postfix must discard nested queries");
+            SpawnCall("Leave", -1L);
             Scan();
             Assert(source.Reads == before + 3, "outside spawning scope");
+            SectorChanges.Ready = false;
+            SpawnCall("Enter", -1L);
+            Scan();
+            calls = SpawnSystem.Counts;
+            Assert(Count(false) == 2 && Count(false) == 2 && SpawnSystem.Counts == calls + 1, "count-only reuse");
+            source.Near.Add(new());
+            Scan();
+            Assert(source.Reads == before + 5 && Count(false) == 3, "external sector hook must run on every list");
+            SectorChanges.Changed();
+            calls = SpawnSystem.Counts;
+            Count(false); Count(false);
+            Assert(SpawnSystem.Counts == calls + 2, "sector invalidation in count-only mode");
+            Rules.SpawnQueries.Value = false;
+            Scan();
+            calls = SpawnSystem.Counts;
+            Count(false); Count(false);
+            Assert(SpawnSystem.Counts == calls + 2, "disabled by server");
+            Rules.SpawnQueries.Value = true;
+            SpawnCall("Leave", -1L);
+            previous = log.DebugCount;
+            SpawnQueries.Report();
+            Assert(log.DebugCount == previous, "unexpected spawn diagnostics outside debug mode");
+            log.DebugEnabled = true;
+            PerformanceMetrics.Poll();
+            object[] state = [0L];
+            SpawnCall("Enter", state);
+            var start = state[0];
+            SpawnCall("BeforeSpawn", state);
+            SpawnCall("AfterSpawn", state[0], new SpawnSystem.SpawnData());
+            SpawnCall("Leave", start);
+            Assert(log.DebugCount == previous, "logging inside spawn");
+            Time.unscaledTime += 31;
+            PerformanceMetrics.Poll();
+            Assert(log.Debug[previous].Contains(Loc.T("CommunityPatch.spawn.countOnly")) &&
+                log.Debug[previous + 1].Contains("creature"), "missing mode or slowest spawn");
+            previous = log.DebugCount;
+            SpawnQueries.Report();
+            Assert(log.DebugCount == previous, "duplicate diagnostics");
+            log.DebugEnabled = false;
+            PerformanceMetrics.Poll();
 
             typeof(SupportGroups).GetField("compatible", Private)!.SetValue(null, true);
             var tile = new Heightmap();
@@ -177,6 +234,7 @@ namespace AllInOne.CommunityPatch
     }
     static class SpawnSystem
     {
+        public class SpawnData { public GameObject m_prefab = new(); }
         public static int Counts;
         public static int GetStableHashCode(this string name) => name.GetHashCode();
         public static int GetNrOfZDOInstances(GameObject prefab, List<ZDO> objects, bool events)
@@ -184,6 +242,13 @@ namespace AllInOne.CommunityPatch
             Counts++;
             return events ? 1 : objects.Count;
         }
+    }
+    static class ModHooks
+    {
+        public const string Levels = "org.bepinex.plugins.creaturelevelcontrol", Trader = "p0kahontazz.immersivetrader";
+        public static string Version = "5.0.7";
+        public static bool Matches(string guid, string version, Assembly assembly) =>
+            assembly == typeof(ModHooks).Assembly && version == (guid == Levels ? Version : "1.6.9");
     }
     class Heightmap
     {
@@ -200,6 +265,14 @@ namespace AllInOne.CommunityPatch
     }
 }
 namespace AllInOne { static class Settings { public static bool Ready => true; } }
+namespace CreatureLevelControl
+{
+    class CreatureLevelControl
+    {
+        public class PatchSpawnLevelSpawnSystem { public static void Prefix() {} public static void Transpiler() {} }
+    }
+}
+namespace HypnoCode.Sea { class SeaLabPatches { public class NoCreatures { public static void Prefix() {} } } }
 namespace AllInOne.CommunityPatch.Client
 {
     static class BuildingBatch { public static string Trace = ""; public static void Tick(long until) => Trace += "B"; }

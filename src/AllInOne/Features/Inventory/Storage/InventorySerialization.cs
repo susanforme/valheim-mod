@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using HarmonyLib;
 
 namespace AllInOne.InventoryFeatures;
 
@@ -53,7 +52,9 @@ internal static class InventorySerialization
 
 	private static Version.Item ReadCurrentItemDataVersion()
 	{
-		FieldInfo fieldInfo = AccessTools.Field(typeof(Version), "c_ItemDataVersion");
+		// A direct const reference would embed the build-time game's version.
+		FieldInfo fieldInfo = typeof(Version).GetField("c_ItemDataVersion",
+			BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 		if (fieldInfo == null)
 		{
 			throw new MissingFieldException(typeof(Version).FullName, "c_ItemDataVersion");

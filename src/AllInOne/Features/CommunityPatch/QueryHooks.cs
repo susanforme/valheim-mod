@@ -27,7 +27,7 @@ internal static class QueryHooks
 		catch (Exception) { /* Diagnostic failures must not interrupt world entry. */ }
 	}
 
-	private static string Describe(Type type, string name)
+	internal static string Describe(Type type, string name)
 	{
 		var details = new List<string>();
 		try

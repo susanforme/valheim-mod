@@ -33,7 +33,7 @@ internal static class ShipSenseHud
 		[AllInOne.LocalizedDescription("sailing.position.custom")] Custom
 	}
 
-	private static ConfigEntry<bool> instruments, passenger, compass, speed, trend, health, bar, warnings, badge;
+	private static ConfigEntry<bool> instruments, passenger, compass, speed, trend, health, bar, warnings;
 	private static ConfigEntry<float> threshold, offsetX, offsetY, scale;
 	private static ConfigEntry<SpeedUnit> unit;
 	private static ConfigEntry<HealthFormat> format;
@@ -42,7 +42,8 @@ internal static class ShipSenseHud
 	private static Vector3 previous;
 	private static float lastSample, velocity, change, warnAt;
 	private static bool reversing;
-	private static GUIStyle label;
+	private static GUIStyle label, value;
+	private static GUIContent measure;
 	private static string language;
 	private static GameObject hiddenControls;
 
@@ -52,14 +53,13 @@ internal static class ShipSenseHud
 		passenger = Bind("PassengerHud", true, Loc.T("sailing.config.passenger"), Loc.T("sailing.config.passenger.help"), local: true);
 		compass = Bind("ShowCompassForPassengers", true, Loc.T("sailing.config.compass"), Loc.T("sailing.config.compass.help"), local: true);
 		speed = Bind("ShowSpeed", true, Loc.T("sailing.config.showSpeed"), Loc.T("sailing.config.showSpeed.help"), local: true);
-		unit = Bind("SpeedUnit", SpeedUnit.Knots, Loc.T("sailing.config.unit"), Loc.T("sailing.config.unit.help"), local: true);
+		unit = Bind("SpeedUnit", SpeedUnit.KilometersPerHour, Loc.T("sailing.config.unit"), Loc.T("sailing.config.unit.help"), local: true);
 		trend = Bind("ShowTrendIndicator", true, Loc.T("sailing.config.trend"), Loc.T("sailing.config.trend.help"), local: true);
 		health = Bind("ShowHealth", true, Loc.T("sailing.config.health"), Loc.T("sailing.config.health.help"), local: true);
 		format = Bind("HealthFormat", HealthFormat.Both, Loc.T("sailing.config.format"), Loc.T("sailing.config.format.help"), local: true);
 		bar = Bind("ShowHealthBar", true, Loc.T("sailing.config.bar"), Loc.T("sailing.config.bar.help"), local: true);
 		warnings = Bind("LowHealthWarning", true, Loc.T("sailing.config.warning"), Loc.T("sailing.config.warning.help"), local: true);
 		threshold = Bind("LowHealthThreshold", .3f, Loc.T("sailing.config.threshold"), Loc.T("sailing.config.threshold.help"), local: true, range: new AcceptableValueRange<float>(0, 1));
-		badge = Bind("ShowTailwindBadge", true, Loc.T("sailing.config.badge"), Loc.T("sailing.config.badge.help"), local: true);
 		position = Bind("HudPosition", HudPosition.BelowCompass, Loc.T("sailing.config.position"), Loc.T("sailing.config.position.help"), local: true);
 		offsetX = Bind("HudOffsetX", 0f, Loc.T("sailing.config.offsetX"), Loc.T("sailing.config.offsetX.help"), local: true);
 		offsetY = Bind("HudOffsetY", 0f, Loc.T("sailing.config.offsetY"), Loc.T("sailing.config.offsetY.help"), local: true);
@@ -189,7 +189,7 @@ internal static class ShipSenseHud
 		if (reversing) text = Loc.T("sailing.reverse", text);
 		if (!trend.Value) return text;
 		return change > .05f ? Loc.T("sailing.accelerating", text) :
-			change < -.05f ? Loc.T("sailing.decelerating", text) : Loc.T("sailing.cruising", text);
+			change < -.05f ? Loc.T("sailing.decelerating", text) : text;
 	}
 
 	private static Rect Bounds(float width, float height)
@@ -220,61 +220,79 @@ internal static class ShipSenseHud
 			Mathf.Clamp(y + offsetY.Value, 0, Mathf.Max(0, UiScale.Height - height)), width, height);
 	}
 
-	internal static void Draw(Ship rowShip, int gear)
+	private static float Width(string text)
+	{
+		if (string.IsNullOrEmpty(text)) return 0;
+		measure ??= new GUIContent();
+		measure.text = text;
+		return Mathf.Ceil(label.CalcSize(measure).x);
+	}
+
+	internal static void Draw()
 	{
 		if (!ship || !instruments.Value || !Hud.instance || !Hud.instance.IsVisible() ||
 			Event.current.type != EventType.Repaint || GameplayWindows.AnyOpen || InventoryGui.IsVisible() || Menu.IsVisible()) return;
+
+		float current = 0, max = 0;
+		bool hp = health.Value && TryHealth(ship, out current, out max);
+		if (!hp && !speed.Value) return;
 		GameplayWindows.EnsureStyles();
 		if (label == null || language != Loc.CurrentLanguage)
 		{
 			language = Loc.CurrentLanguage;
-			label = new GUIStyle(GameplayWindows.LabelStyle) { alignment = TextAnchor.MiddleCenter };
+			label = new GUIStyle(GameplayWindows.LabelStyle)
+			{
+				alignment = TextAnchor.MiddleLeft, wordWrap = false, clipping = TextClipping.Clip
+			};
 			label.normal.textColor = Color.white;
+			value = new GUIStyle(label) { alignment = TextAnchor.MiddleRight };
 		}
-		float current = 0, max = 0;
-		bool hp = health.Value && TryHealth(ship, out current, out max);
-		bool wind = badge.Value && ShipSenseWind.Allowed;
-		int count = RowVisuals.Count(ship);
-		int lines = (hp ? 1 : 0) + (speed.Value ? 1 : 0) + (wind ? 1 : 0) + (rowShip == ship || count > 0 ? 1 : 0);
-		if (lines == 0) return;
-		bool title = ship.TryGetComponent(out Piece piece) && !string.IsNullOrWhiteSpace(piece.m_name);
-		if (title) lines++;
+
 		float s = scale.Value;
-		label.fontSize = Mathf.RoundToInt(13 * s);
-		float line = 21 * s;
-		var area = Bounds(264 * s, lines * line + (hp && bar.Value ? 6 : 0) * s + 24 * s);
+		label.fontSize = value.fontSize = Mathf.RoundToInt(11 * s);
+		string name = ship.TryGetComponent(out Piece piece) && !string.IsNullOrWhiteSpace(piece.m_name)
+			? Loc.GameText(piece.m_name) : "";
+		string speedText = speed.Value ? Speed() : "";
+		bool header = name.Length > 0 || speed.Value;
+		// Keep the detailed health format on the rudder tooltip. The bar already shows the fraction.
+		string hull = hp ? Loc.T("sailing.hud.hull") : "";
+		string points = hp ? Loc.T("sailing.hud.points", Mathf.CeilToInt(current), Mathf.CeilToInt(max)) : "";
+		float padding = 7 * s, gap = 6 * s, line = 15 * s;
+		float speedWidth = Width(speedText);
+		float content = Mathf.Max(Mathf.Min(Width(name), 96 * s) + speedWidth, Width(hull) + Width(points));
+		float width = Mathf.Max(116 * s, content + gap + 2 * padding);
+		float height = 8 * s + (header ? line : 0) + (hp ? line : 0) + (hp && bar.Value ? 4 * s : 0);
+		var area = Bounds(width, height);
 		var old = GUI.color;
-		GameplayWindows.Panel(area, .91f);
-		float y = area.y + 12 * s;
-		void Write(string text)
+		GameplayWindows.Panel(area, .85f);
+		float x = area.x + padding, y = area.y + 4 * s, inner = width - 2 * padding;
+		if (header)
 		{
-			GUI.Label(new Rect(area.x, y, area.width, line), text, label);
+			GUI.color = GameSkin.Gold;
+			GUI.Label(new Rect(x, y, inner - speedWidth - gap, line), name, label);
+			GUI.color = Color.white;
+			GUI.Label(new Rect(x, y, inner, line), speedText, value);
 			y += line;
-		}
-		if (title)
-		{
-			GUI.color = new Color(1f, .83f, .45f);
-			Write(Loc.GameText(piece.m_name));
-			GUI.color = old;
 		}
 		if (hp)
 		{
 			float ratio = current / max;
 			bool low = warnings.Value && ratio <= threshold.Value;
-			if (low) GUI.color = new Color(1f, .45f, .32f);
-			Write(Hull(current, max));
+			GUI.color = low ? new Color(1f, .45f, .32f) : Color.white;
+			var row = new Rect(x, y, inner, line);
+			GUI.Label(row, hull, label);
+			GUI.Label(row, points, value);
 			if (bar.Value)
 			{
+				var track = new Rect(x, y + line + s, inner, 3 * s);
+				GUI.color = new Color(0, 0, 0, .55f);
+				GUI.DrawTexture(track, Texture2D.whiteTexture);
 				GUI.color = low || ratio < .3f ? new Color(1f, .24f, .2f, low ? .75f + .25f * Mathf.Sin(Time.unscaledTime * 6) : 1) :
 					ratio <= .6f ? new Color(1f, .72f, .2f) : new Color(.34f, .8f, .55f);
-				GUI.DrawTexture(new Rect(area.x + 10 * s, y, (area.width - 20 * s) * ratio, 4 * s), Texture2D.whiteTexture);
-				y += 6 * s;
+				track.width *= ratio;
+				GUI.DrawTexture(track, Texture2D.whiteTexture);
 			}
-			GUI.color = old;
 		}
-		if (speed.Value) Write(Speed());
-		if (wind) Write(ShipSenseWind.Status(ship));
-		if (rowShip == ship) Write(Loc.T("sailing.gear", gear));
-		else if (count > 0) Write(Loc.T("sailing.crew", count));
+		GUI.color = old;
 	}
 }

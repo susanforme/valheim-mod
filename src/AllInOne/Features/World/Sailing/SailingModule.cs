@@ -16,7 +16,6 @@ internal static class SailingModule
 	private static float nextStroke;
 	private static int gear, pendingGearChange, anchorFrame = -1;
 	private static bool forwardHeld, backwardHeld;
-	internal static int SelectedGear => gear;
 
 	internal static void Initialize()
 	{
@@ -168,11 +167,7 @@ internal static class SailingModule
 		}
 	}
 
-	internal static void Draw()
-	{
-		RowingCrew.Draw();
-		ShipSenseHud.Draw(rowShip, gear);
-	}
+	internal static void Draw() => ShipSenseHud.Draw();
 }
 
 [HarmonyPatch(typeof(ShipControlls), nameof(ShipControlls.Interact))]

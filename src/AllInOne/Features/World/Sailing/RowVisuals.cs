@@ -186,17 +186,4 @@ internal static class RowVisuals
 		}
 		Expired.Clear();
 	}
-
-	internal static int Gear(Player player, ZDOID ship) => player.m_nview && player.m_nview.IsValid() &&
-		Rows.TryGetValue(player.GetZDOID(), out var row) && row.Ship == ship ? row.Gear : 0;
-
-	internal static int Count(Ship ship)
-	{
-		if (!ship.m_nview || !ship.m_nview.IsValid()) return 0;
-		var id = ship.m_nview.GetZDO().m_uid;
-		int count = 0;
-		foreach (var row in Rows.Values)
-			if (row.Ship == id) count++;
-		return count;
-	}
 }
