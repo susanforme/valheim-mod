@@ -11,6 +11,20 @@ internal static class PanelLayout
 	internal const int CraftingHeader = 100;
 	internal const int AugaHeader = 20;
 
+	// Reserve room for the translated title at the craft tab's font size. On a
+	// crowded strip leave each neighbour at least half its proportional width.
+	internal static (float Start, float Ratio, float Gap, float BookRatio) CraftingTabs(
+		float left, float right, float start, float width, int count, float book, float title)
+	{
+		float extra = book > 0 ? Math.Max(0, title - book) : 0;
+		var (x, ratio, gap) = Tabs(left, right, start, width + extra, count);
+		if (book <= 0 || ratio <= 0) return (x, ratio, gap, ratio);
+		float others = width - book;
+		float space = (width + extra) * ratio;
+		float reserved = Math.Min(Math.Max(title, book * ratio), space - others * ratio * .5f);
+		return (x, others > 0 ? (space - reserved) / others : ratio, gap, reserved / book);
+	}
+
 	internal static (float Start, float Ratio, float Gap) Tabs(float left, float right, float start, float width, int count)
 	{
 		if (count <= 0 || width <= 0 || right <= left) return default;

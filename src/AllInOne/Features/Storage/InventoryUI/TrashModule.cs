@@ -5,9 +5,8 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
-using AllInOne;
+using AllInOne.InventoryFeatures.Storage;
 
 namespace AllInOne.Storage;
 
@@ -21,7 +20,7 @@ internal class TrashModule
 		[HarmonyPriority(300)]
 		[HarmonyPatch("Show")]
 		[HarmonyPostfix]
-		private static void Show_Postfix(InventoryGui __instance)
+		private static void AllInOne_Show(InventoryGui __instance)
 		{
 			hasOpenedInventoryOnce = true;
 			UpdateTrashCanUI(__instance);
@@ -39,77 +38,19 @@ internal class TrashModule
 			}
 		}
 
-		[HarmonyPatch("Hide")]
-		[HarmonyPostfix]
-		private static void Hide_Postfix()
-		{
-			OnChoice();
-		}
+		[HarmonyPatch("Hide"), HarmonyPostfix]
+		private static void AllInOne_Hide() => TrashDialog.Cancel();
 
-		[HarmonyPatch("UpdateItemDrag")]
-		[HarmonyPostfix]
-		private static void UpdateItemDrag_Postfix(InventoryGui __instance, ItemDrop.ItemData ___m_dragItem, Inventory ___m_dragInventory, int ___m_dragAmount)
+		[HarmonyPatch("Update"), HarmonyPrefix]
+		private static bool AllInOne_TrashDialogInput() => TrashDialog.HandleInput();
+
+		[HarmonyPatch("UpdateItemDrag"), HarmonyPostfix]
+		private static void AllInOne_ReleaseOnTrash(InventoryGui __instance)
 		{
-			if (!AllInOne.Settings.Ready || dialog != null || clickState == ClickState.None)
-			{
-				return;
-			}
-			if (___m_dragItem == null)
-			{
-				if (clickState == ClickState.ClickedQuickTrash)
-				{
-					DoQuickTrash();
-				}
-				clickState = ClickState.None;
-				return;
-			}
-			if (___m_dragInventory == null || !___m_dragInventory.ContainsItem(___m_dragItem))
-			{
-				clickState = ClickState.None;
-				return;
-			}
-			Player localPlayer = Player.m_localPlayer;
-			UserConfig playerConfig = UserConfig.GetPlayerConfig(localPlayer.GetPlayerID());
-			if (clickState == ClickState.ClickedTrashFlagging)
-			{
-				if (!playerConfig.ToggleItemNameTrashFlagging(InventoryGui.instance.m_dragItem.m_shared))
-				{
-					localPlayer.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashflagfavoriteditemwarning"), 0, (Sprite)null, false);
-				}
-				clickState = ClickState.None;
-			}
-			else
-			{
-				if (clickState != ClickState.ClickedTrash)
-				{
-					return;
-				}
-				if (localPlayer.GetInventory() == ___m_dragInventory && ___m_dragItem.m_gridPos.y == 0 && (StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value == StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar || !StorageSettings.TrashConfig.TrashingCanAffectHotkeyBar.Value))
-				{
-					localPlayer.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashhotkeybaritemwarning"), 0, (Sprite)null, false);
-					clickState = ClickState.None;
-					return;
-				}
-				if ((localPlayer.GetInventory() == ___m_dragInventory && playerConfig.IsSlotFavorited(___m_dragItem.m_gridPos)) || playerConfig.IsItemNameFavorited(___m_dragItem.m_shared))
-				{
-					localPlayer.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashfavoriteditemwarning"), 0, (Sprite)null, false);
-					clickState = ClickState.None;
-					return;
-				}
-				StorageSettings.ShowConfirmDialogOption value = StorageSettings.TrashConfig.ShowConfirmDialogForNormalItem.Value;
-				if (value == StorageSettings.ShowConfirmDialogOption.Always || (value == StorageSettings.ShowConfirmDialogOption.WhenNotTrashFlagged && !playerConfig.IsItemNameConsideredTrashFlagged(___m_dragItem.m_shared)))
-				{
-					ShowConfirmDialog(___m_dragItem, ___m_dragAmount, delegate
-					{
-						TrashItem(__instance, ___m_dragInventory, ___m_dragItem, ___m_dragAmount);
-					});
-				}
-				else
-				{
-					TrashItem(__instance, ___m_dragInventory, ___m_dragItem, ___m_dragAmount);
-				}
-				clickState = ClickState.None;
-			}
+			if (!trashButton || !trashButton.isActiveAndEnabled || !__instance.m_dragGo || __instance.m_dragItem == null ||
+				!ZInput.IsMouseActive() || ZInput.IsTouchActive() || !ZInput.GetMouseButtonUp(0) || TrashDialog.BlocksInput) return;
+			var hit = GridSelection.PointerTarget(__instance, out _, out _);
+			if (hit && hit.transform.IsChildOf(trashRoot)) TrashOrTrashFlagItem();
 		}
 	}
 
@@ -140,10 +81,6 @@ internal class TrashModule
 
 	public class TrashButton : MonoBehaviour
 	{
-		protected RectTransform rectTransform;
-
-		protected GameObject buttonGo;
-
 		protected void Awake()
 		{
 			if (InventoryGui.instance == null)
@@ -167,217 +104,205 @@ internal class TrashModule
 				Helper.LogO("If you are using Better UI Reforged, this happens the moment you edit the config to reenable the trash can UI while already ingame. A simple log out to main menu and log back in will fix this, don't worry about it. If not, please report this on the mod page or on github.");
 				return;
 			}
-			transform2.GetComponent<TextMeshProUGUI>().text = Loc.T("token.quickstackstore_trashlabel");
-			transform2.GetComponent<TextMeshProUGUI>().color = StorageSettings.TrashConfig.TrashLabelColor.Value;
-			transform2.GetComponent<RectTransform>().sizeDelta -= new Vector2(9f, 0f);
+			var caption = transform2.GetComponent<TextMeshProUGUI>();
+			caption.text = Loc.T("token.quickstackstore_trashlabel");
+			caption.color = StorageSettings.TrashConfig.TrashLabelColor.Value;
+			caption.enableAutoSizing = true;
+			caption.fontSizeMax = caption.fontSize;
+			caption.fontSizeMin = 12;
 			transform3.GetComponent<Image>().sprite = trashSprite;
-			base.transform.gameObject.name = "Trash";
-			buttonGo = new GameObject("ButtonCanvas");
-			rectTransform = buttonGo.AddComponent<RectTransform>();
-			rectTransform.transform.SetParent(base.transform.transform, worldPositionStays: true);
-			rectTransform.anchoredPosition = Vector2.zero;
-			rectTransform.sizeDelta = new Vector2(70f, 74f);
-			Button button = buttonGo.AddComponent<Button>();
-			button.onClick.AddListener(delegate
-			{
-				TrashOrTrashFlagItem();
-			});
+			base.gameObject.name = "Trash";
+			// Keep the icon and caption inside one hit area at every inventory scale.
+			var target = new GameObject("ButtonCanvas", typeof(RectTransform));
+			target.layer = base.gameObject.layer;
+			var rect = (RectTransform)target.transform;
+			rect.SetParent(base.transform, false);
+			rect.anchorMin = Vector2.zero;
+			rect.anchorMax = Vector2.one;
+			rect.anchoredPosition = Vector2.zero;
+			var bounds = GetComponent<RectTransform>().rect;
+			rect.sizeDelta = new Vector2(Mathf.Max(0f, 78f - bounds.width), Mathf.Max(0f, 76f - bounds.height));
+			var image = target.AddComponent<Image>();
+			image.color = Color.clear;
+			image.raycastTarget = true;
+			var button = target.AddComponent<Button>();
+			button.targetGraphic = image;
+			button.navigation = new Navigation { mode = Navigation.Mode.None };
+			button.onClick.AddListener(TrashOrTrashFlagItem);
 			ControllerButtonHintHelper.AddControllerTooltipToTrashCan(button, transform3);
-			Image image = buttonGo.AddComponent<Image>();
-			image.color = new Color(0f, 0f, 0f, 0f);
 			Transform transform4 = transform.Find("selected_frame");
 			GameObject gameObject = UnityEngine.Object.Instantiate(transform4.GetChild(0).gameObject, base.transform);
 			gameObject.GetComponent<Image>().sprite = bgSprite;
+			gameObject.GetComponent<Image>().raycastTarget = false;
 			gameObject.transform.SetAsFirstSibling();
 			gameObject.GetComponent<RectTransform>().sizeDelta = new Vector2(-8f, 22f);
 			gameObject.GetComponent<RectTransform>().anchoredPosition = new Vector2(6f, 7.5f);
-			base.gameObject.AddComponent<TrashFrameHandler>().frame = gameObject;
+			target.AddComponent<TrashFrameHandler>().frame = gameObject;
 		}
 	}
 
-	private enum ClickState
-	{
-		None,
-		ClickedTrash,
-		ClickedTrashFlagging,
-		ClickedQuickTrash
-	}
-
-	private static ClickState clickState;
+	private static int handledFrame = -1;
 
 	public static Sprite trashSprite;
 
 	public static Sprite bgSprite;
 
-	public static GameObject dialog;
-
 	public static Transform trashRoot;
 
 	public static TrashButton trashButton;
 
-	private static void DoQuickTrash()
-	{
-		if (StorageSettings.TrashConfig.ShowConfirmDialogForQuickTrash.Value)
-		{
-			ShowBaseConfirmDialog(null, Loc.T("token.quickstackstore_quicktrashconfirmation"), string.Empty, QuickTrash);
-		}
-		else
-		{
-			QuickTrash();
-		}
-	}
+	// Both modules default to Delete. A trash request must not also recycle the stack.
+	internal static bool ClaimsDiscardKey() => TrashDialog.BlocksInput || handledFrame == Time.frameCount ||
+		StorageSettings.GeneralConfig.OverrideKeybindBehavior.Value != StorageSettings.OverrideKeybindBehavior.DisableAllNewHotkeys &&
+		!CompatibilitySupport.DisallowAllTrashCanFeatures() && StorageSettings.TrashConfig.TrashKeybind.Value.IsKeyDown();
 
-	private static void QuickTrash()
-	{
-		Player localPlayer = Player.m_localPlayer;
-		if (!AllInOne.Settings.Ready || !localPlayer || !StorageSettings.TrashConfig.EnableQuickTrash.Value || !InventoryGui.IsVisible()) return;
-		UserConfig playerConfig = UserConfig.GetPlayerConfig(localPlayer.GetPlayerID());
-		int num = 0;
-		List<ItemDrop.ItemData> inventory = localPlayer.GetInventory().m_inventory;
-		for (int num2 = inventory.Count - 1; num2 >= 0; num2--)
-		{
-			ItemDrop.ItemData itemData = inventory[num2];
-			if ((itemData.m_gridPos.y != 0 || (StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value != StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && StorageSettings.TrashConfig.TrashingCanAffectHotkeyBar.Value)) && !playerConfig.IsSlotFavorited(itemData.m_gridPos) && playerConfig.IsItemNameConsideredTrashFlagged(itemData.m_shared))
-			{
-				num++;
-				localPlayer.RemoveEquipAction(itemData);
-				localPlayer.UnequipItem(itemData, triggerEquipEffects: false);
-				localPlayer.GetInventory().RemoveItem(itemData);
-			}
-		}
-		InventoryGui.instance.SetupDragItem((ItemDrop.ItemData)null, (Inventory)null, 0);
-		InventoryGui.instance.UpdateCraftingPanel(false);
-		Helper.Log($"Quick trashed {num} item/s from player inventory");
-		localPlayer.GetInventory().Changed(false, false);
-	}
+	private static bool CanUse(InventoryGui gui, Player player) =>
+		Settings.Ready && gui && player && !player.IsDead() && !player.IsTeleporting() && InventoryGui.IsVisible() &&
+		Application.isFocused && !gui.m_splitDialog.IsActive && !TrashDialog.BlocksInput && !GameplayWindows.AnyOpen &&
+		!Menu.IsVisible() && !Console.IsVisible() && !CompatibilitySupport.DisallowAllTrashCanFeatures() &&
+		!GridSelection.Dragging && !MultiUser.Client.ChestTransfers.Busy && !StorageTransfers.WaitingForOwner &&
+		handledFrame != Time.frameCount;
 
-	private static void TrashItem(InventoryGui __instance, Inventory ___m_dragInventory, ItemDrop.ItemData ___m_dragItem, int ___m_dragAmount)
+	private static bool ProtectedBar(ItemDrop.ItemData item) => item.m_gridPos.y == 0 &&
+		(StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value == StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar ||
+		 !StorageSettings.TrashConfig.TrashingCanAffectHotkeyBar.Value);
+
+	public static void TrashOrTrashFlagItem()
 	{
-		Player player = Player.m_localPlayer;
-		if (!AllInOne.Settings.Ready || !player || !InventoryGui.IsVisible() ||
-			!___m_dragInventory.ContainsItem(___m_dragItem) || ___m_dragAmount <= 0 || ___m_dragAmount > ___m_dragItem.m_stack) return;
+		var gui = InventoryGui.instance;
+		var player = Player.m_localPlayer;
+		if (!CanUse(gui, player)) return;
+		var item = gui.m_dragItem;
+		if (!gui.m_dragGo || item == null) return;
+		var source = gui.m_dragInventory;
+		int amount = gui.m_dragAmount;
+		if (source == null || !source.ContainsItem(item) || amount <= 0 || amount > item.m_stack) return;
+		// Button.onClick and the mouse release patch may both run in the same frame.
+		handledFrame = Time.frameCount;
 		var config = UserConfig.GetPlayerConfig(player.GetPlayerID());
-		if (config.IsItemNameFavorited(___m_dragItem.m_shared)) return;
-		if (___m_dragInventory == player.GetInventory())
+		if (FavoritingMode.IsInFavoritingMode())
 		{
-			if (config.IsSlotFavorited(___m_dragItem.m_gridPos)) return;
-			if (___m_dragItem.m_gridPos.y == 0 && (StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value ==
-				StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar || !StorageSettings.TrashConfig.TrashingCanAffectHotkeyBar.Value)) return;
-		}
-		else if (!StorageTransfers.CanAccess(__instance.m_currentContainer, player) ||
-			__instance.m_currentContainer.m_inventory != ___m_dragInventory) return;
-		if (AllInOne.MultiUser.ChestModule.Remote(___m_dragInventory, out var shared))
-		{
-			if (!AllInOne.MultiUser.Client.ChestTransfers.Start(shared, null, AllInOne.MultiUser.ActionKind.Trash,
-				___m_dragItem, ___m_dragAmount, AllInOne.MultiUser.ChestOrder.Any)) return;
-		}
-		else if (___m_dragAmount == ___m_dragItem.m_stack)
-		{
-			Player.m_localPlayer.RemoveEquipAction(___m_dragItem);
-			Player.m_localPlayer.UnequipItem(___m_dragItem, triggerEquipEffects: false);
-			___m_dragInventory.RemoveItem(___m_dragItem);
-		}
-		else
-		{
-			___m_dragInventory.RemoveItem(___m_dragItem, ___m_dragAmount);
-		}
-		__instance.SetupDragItem((ItemDrop.ItemData)null, (Inventory)null, 0);
-		__instance.UpdateCraftingPanel(false);
-	}
-
-	private static void ShowConfirmDialog(ItemDrop.ItemData item, int itemAmount, UnityAction onConfirm)
-	{
-		ShowBaseConfirmDialog(item.GetIcon(), Localization.instance.Localize(item.m_shared.m_name), $"{itemAmount}/{item.m_shared.m_maxStackSize}", onConfirm);
-	}
-
-	private static void ShowBaseConfirmDialog(Sprite potentialIcon, string name, string amountText, UnityAction onConfirm)
-	{
-		if (!(InventoryGui.instance == null) && !(dialog != null))
-		{
-			dialog = UnityEngine.Object.Instantiate(InventoryGui.instance.m_splitDialog.gameObject, InventoryGui.instance.transform);
-			Button component = dialog.transform.Find("win_bkg/Button_ok").GetComponent<Button>();
-			component.onClick.RemoveAllListeners();
-			component.onClick.AddListener(OnChoice);
-			component.onClick.AddListener(onConfirm);
-			component.GetComponentInChildren<TextMeshProUGUI>().text = Loc.T("token.quickstackstore_trashconfirmationokaybutton");
-			component.GetComponentInChildren<TextMeshProUGUI>().color = new Color(1f, 0.2f, 0.1f);
-			Button component2 = dialog.transform.Find("win_bkg/Button_cancel").GetComponent<Button>();
-			component2.onClick.RemoveAllListeners();
-			component2.onClick.AddListener(OnChoice);
-			dialog.transform.Find("win_bkg/Slider").gameObject.SetActive(value: false);
-			TextMeshProUGUI component3 = dialog.transform.Find("win_bkg/Text").GetComponent<TextMeshProUGUI>();
-			component3.text = name;
-			Image component4 = dialog.transform.Find("win_bkg/Icon_bkg/Icon").GetComponent<Image>();
-			if ((bool)potentialIcon)
-			{
-				component4.sprite = potentialIcon;
-			}
-			else
-			{
-				component4.sprite = trashSprite;
-			}
-			TextMeshProUGUI component5 = dialog.transform.Find("win_bkg/amount").GetComponent<TextMeshProUGUI>();
-			dialog.gameObject.SetActive(value: true);
-			component5.text = amountText;
-		}
-	}
-
-	private static void OnChoice()
-	{
-		clickState = ClickState.None;
-		if (dialog != null)
-		{
-			UnityEngine.Object.Destroy(dialog);
-			dialog = null;
-		}
-	}
-
-	public static void TrashOrTrashFlagItem(bool usedFromHotkey = false)
-	{
-		if (!AllInOne.Settings.Ready || CompatibilitySupport.DisallowAllTrashCanFeatures())
-		{
+			if (!config.ToggleItemNameTrashFlagging(item.m_shared))
+				player.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashflagfavoriteditemwarning"));
 			return;
 		}
-		Helper.Log("Trash Item called!");
-		if (clickState != ClickState.None || InventoryGui.instance == null)
+		bool inBag = source == player.GetInventory();
+		if (inBag && ProtectedBar(item))
 		{
+			player.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashhotkeybaritemwarning"));
 			return;
 		}
-		if (InventoryGui.instance.m_dragGo != null)
+		if ((inBag && config.IsSlotFavorited(item.m_gridPos)) || config.IsItemNameFavorited(item.m_shared))
 		{
-			if (FavoritingMode.IsInFavoritingMode())
-			{
-				clickState = ClickState.ClickedTrashFlagging;
-			}
-			else
-			{
-				clickState = ClickState.ClickedTrash;
-			}
+			player.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashfavoriteditemwarning"));
+			return;
 		}
-		else if (!usedFromHotkey && StorageSettings.TrashConfig.EnableQuickTrash.Value && !FavoritingMode.IsInFavoritingMode())
+		var mode = StorageSettings.TrashConfig.ShowConfirmDialogForNormalItem.Value;
+		if (mode == StorageSettings.ShowConfirmDialogOption.Always ||
+			mode == StorageSettings.ShowConfirmDialogOption.WhenNotTrashFlagged && !config.IsItemNameConsideredTrashFlagged(item.m_shared))
 		{
-			clickState = ClickState.ClickedQuickTrash;
+			var slot = item.m_gridPos;
+			int stack = item.m_stack;
+			// End the visual drag without removing anything. Cancel leaves the original stack untouched.
+			gui.SetupDragItem(null, null, 0);
+			gui.IsSplitDropping = false;
+			TrashDialog.Show(item.GetIcon(), Loc.T("storage.trash.confirm", Loc.GameText(item.m_shared.m_name), amount), () =>
+			{
+				if (gui && gui == InventoryGui.instance && gui.m_dragItem == null && slot == item.m_gridPos && stack == item.m_stack)
+					TrashItem(gui, source, item, amount);
+			});
 		}
+		else TrashItem(gui, source, item, amount);
 	}
 
 	public static void AttemptQuickTrash()
 	{
-		if (AllInOne.Settings.Ready && !CompatibilitySupport.DisallowAllTrashCanFeatures())
+		var gui = InventoryGui.instance;
+		var player = Player.m_localPlayer;
+		if (!CanUse(gui, player) || gui.m_dragGo || gui.m_dragItem != null || !StorageSettings.TrashConfig.EnableQuickTrash.Value ||
+			FavoritingMode.IsInFavoritingMode()) return;
+		handledFrame = Time.frameCount;
+		var bag = player.GetInventory();
+		var config = UserConfig.GetPlayerConfig(player.GetPlayerID());
+		bool Eligible(ItemDrop.ItemData item) => !ProtectedBar(item) && !config.IsItemNameOrSlotFavorited(item) &&
+			config.IsItemNameConsideredTrashFlagged(item.m_shared);
+		var targets = new List<(ItemDrop.ItemData Item, Vector2i Slot, int Count)>();
+		foreach (var item in bag.m_inventory)
+			if (Eligible(item)) targets.Add((item, item.m_gridPos, item.m_stack));
+		if (targets.Count == 0) return;
+
+		void Commit()
 		{
-			Helper.Log("Quick Trash Item called!");
-			if (clickState == ClickState.None && !(InventoryGui.instance == null) && !(InventoryGui.instance.m_dragGo != null) && StorageSettings.TrashConfig.EnableQuickTrash.Value && !FavoritingMode.IsInFavoritingMode())
+			if (!Settings.Ready || !player || player != Player.m_localPlayer || bag != player.GetInventory() ||
+				!StorageSettings.TrashConfig.EnableQuickTrash.Value || !gui || gui.m_dragItem != null) return;
+			foreach (var (item, slot, count) in targets)
 			{
-				clickState = ClickState.ClickedQuickTrash;
+				if (!bag.ContainsItem(item) || item.m_gridPos != slot || item.m_stack != count || !Eligible(item)) continue;
+				player.RemoveEquipAction(item);
+				player.UnequipItem(item, triggerEquipEffects: false);
+				bag.RemoveItem(item);
+			}
+			gui.UpdateCraftingPanel(false);
+		}
+		if (StorageSettings.TrashConfig.ShowConfirmDialogForQuickTrash.Value)
+			TrashDialog.Show(trashSprite, Loc.T("token.quickstackstore_quicktrashconfirmation", targets.Count), Commit);
+		else Commit();
+	}
+
+	private static void TrashItem(InventoryGui gui, Inventory source, ItemDrop.ItemData item, int amount)
+	{
+		var player = Player.m_localPlayer;
+		if (!Settings.Ready || !player || !InventoryGui.IsVisible() || !source.ContainsItem(item) ||
+			amount <= 0 || amount > item.m_stack || MultiUser.Client.ChestTransfers.Busy || StorageTransfers.WaitingForOwner) return;
+		var config = UserConfig.GetPlayerConfig(player.GetPlayerID());
+		if (config.IsItemNameFavorited(item.m_shared)) return;
+		bool inBag = source == player.GetInventory();
+		if (inBag)
+		{
+			if (config.IsSlotFavorited(item.m_gridPos) || ProtectedBar(item)) return;
+		}
+		else
+		{
+			var box = gui.m_currentContainer;
+			if (!StorageTransfers.CanAccess(box, player) || box.m_inventory != source || box.m_loading) return;
+			if (!box.IsBackpackProxy() && !box.m_nview.IsOwner())
+			{
+				if (!MultiUser.ChestModule.Remote(source, out var shared) || shared != box ||
+					!MultiUser.Client.ChestTransfers.Start(shared, null, MultiUser.ActionKind.Trash, item, amount,
+						MultiUser.ChestOrder.Any)) return;
+				FinishDrag(gui);
+				return;
 			}
 		}
+		if (amount == item.m_stack)
+		{
+			if (inBag)
+			{
+				player.RemoveEquipAction(item);
+				player.UnequipItem(item, triggerEquipEffects: false);
+			}
+			source.RemoveItem(item);
+		}
+		else source.RemoveItem(item, amount);
+		FinishDrag(gui);
+	}
+
+	private static void FinishDrag(InventoryGui gui)
+	{
+		if (gui.m_dragItem != null) gui.SetupDragItem(null, null, 0);
+		gui.IsSplitDropping = false;
+		gui.UpdateCraftingPanel(false);
 	}
 }
+
 public class TrashFrameHandler : MonoBehaviour
 {
 	internal GameObject frame;
 
 	protected void Update()
 	{
-		frame.SetActive(ZInput.IsGamepadActive() && InventoryGui.instance.m_activeGroup == 1);
+		bool gamepad = ZInput.IsGamepadActive();
+		frame.SetActive(!TrashDialog.Open && InventoryGui.instance.m_dragGo && (gamepad ? InventoryGui.instance.m_activeGroup == 1 :
+			((RectTransform)transform).rect.Contains(transform.InverseTransformPoint(ZInput.pointerPosition))));
 	}
 }

@@ -15,9 +15,11 @@ namespace AllInOne.Reclaim;
 [HarmonyPatch(typeof(InventoryGui), "UpdateItemDrag")]
 internal static class UpdateItemDragPatch
 {
-	private static void Postfix(InventoryGui __instance, ItemDrop.ItemData ___m_dragItem, Inventory ___m_dragInventory, int ___m_dragAmount)
+	[HarmonyPostfix]
+	private static void AllInOne_RecycleDrag(InventoryGui __instance, ItemDrop.ItemData ___m_dragItem, Inventory ___m_dragInventory, int ___m_dragAmount)
 	{
-		if (ReclaimModule.InventoryActive && ReclaimModule.hotKey.Value.IsDown() && ___m_dragItem != null && ___m_dragInventory.ContainsItem(___m_dragItem))
+		if (ReclaimModule.InventoryActive && ReclaimModule.hotKey.Value.IsDown() && !Storage.TrashModule.ClaimsDiscardKey() &&
+			___m_dragItem != null && ___m_dragInventory != null && ___m_dragInventory.ContainsItem(___m_dragItem))
 		{
 			if (MultiUser.ChestModule.Remote(___m_dragInventory, out _))
 			{

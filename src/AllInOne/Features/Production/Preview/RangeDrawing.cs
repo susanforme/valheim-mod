@@ -5,7 +5,7 @@ using Object = UnityEngine.Object;
 
 namespace AllInOne;
 
-// All visible arcs share one mesh. Only short chest guides move with the cursor.
+// Batch all arcs and chest links into one mesh, even in a large warehouse.
 internal sealed class RangeDrawing
 {
 	private readonly GameObject root;
@@ -14,14 +14,13 @@ internal sealed class RangeDrawing
 	private readonly List<Vector3> points = new();
 	private readonly List<Color32> colors = new();
 	private readonly List<int> indices = new();
-	private readonly List<LineRenderer> guides = new();
 	private readonly int floorMask = LayerMask.GetMask("terrain", "piece");
-	private int nextSample, guideCount;
+	private int nextSample, floorVertices;
 	private const float Lift = .04f;
 
-	internal RangeDrawing(Shader shader)
+	internal RangeDrawing(Shader shader, string name = "AllInOne.AutomationRanges")
 	{
-		root = new GameObject("AllInOne.AutomationRanges");
+		root = new GameObject(name);
 		material = new Material(shader);
 		mesh = new Mesh { indexFormat = IndexFormat.UInt32 };
 		mesh.MarkDynamic();
@@ -42,12 +41,13 @@ internal sealed class RangeDrawing
 		points.Clear();
 		colors.Clear();
 		indices.Clear();
-		nextSample = 0;
+		nextSample = floorVertices = 0;
 	}
 
-	internal void Arc(RangeCircle circle, float height, float from, float to, Color color)
+	internal void Arc(RangeCircle circle, float from, float to, Color color, bool outlet)
 	{
-		// Paired strokes with a short break, like the workbench placement marker.
+		// Keep the workbench-style short gaps, doubling the gap for kiln outlets.
+		int stroke = outlet ? 2 : 3;
 		int full = Mathf.Clamp(Mathf.CeilToInt(circle.Radius * 5), 12, 96) * 4;
 		int steps = Mathf.Max(1, Mathf.CeilToInt(full * (to - from) / RangeCircle.Turn));
 		var clear = new Color(color.r, color.g, color.b, 0);
@@ -55,7 +55,7 @@ internal sealed class RangeDrawing
 		{
 			float angle = Mathf.Lerp(from, to, (float)i / steps);
 			var normal = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle));
-			var p = new Vector3(circle.X, height + Lift, circle.Z) + normal * circle.Radius;
+			var p = new Vector3(circle.X, circle.Floor + Lift, circle.Z) + normal * circle.Radius;
 			int n = points.Count;
 			points.Add(p + normal * .018f);
 			points.Add(p - normal * .014f);
@@ -63,7 +63,7 @@ internal sealed class RangeDrawing
 			colors.Add(color);
 			colors.Add(color);
 			colors.Add(clear);
-			if (i == 0 || i % 4 == 0) continue;
+			if (i == 0 || (i - 1) % 4 >= stroke) continue;
 			for (int edge = n; edge <= n + 1; ++edge)
 			{
 				indices.Add(edge - 3);
@@ -74,6 +74,7 @@ internal sealed class RangeDrawing
 				indices.Add(edge + 1);
 			}
 		}
+		floorVertices = points.Count;
 	}
 
 	internal void Commit()
@@ -88,7 +89,7 @@ internal sealed class RangeDrawing
 	// visual Y coordinate, keeping the horizontal slice and distance tests intact.
 	internal void FitFloor()
 	{
-		int stop = Mathf.Min(points.Count, nextSample + 3 * 48);
+		int stop = Mathf.Min(floorVertices, nextSample + 3 * 48);
 		bool changed = false;
 		for (; nextSample < stop; nextSample += 3)
 		{
@@ -109,28 +110,41 @@ internal sealed class RangeDrawing
 
 	internal void Guide(Vector3 chest, Vector3 station, Color color)
 	{
-		if (guideCount == guides.Count)
+		// Two crossed strips stay visible from above and from the side. Keep the
+		// arch above the chest lid and out of the floor sampling pass.
+		var delta = station - chest;
+		var side = new Vector3(-delta.z, 0, delta.x);
+		side = side.sqrMagnitude < .0001f ? Vector3.right : side.normalized;
+		var across = Vector3.Cross(side, delta).normalized;
+		const float halfWidth = .024f;
+		for (int i = 0; i <= 4; ++i)
 		{
-			var obj = new GameObject("ChestGuide");
-			obj.transform.SetParent(root.transform, false);
-			var line = obj.AddComponent<LineRenderer>();
-			Setup(line);
-			line.useWorldSpace = true;
-			line.positionCount = 2;
-			line.widthMultiplier = .022f;
-			guides.Add(line);
+			float t = i * .25f;
+			var p = chest + delta * t;
+			p.y += .8f + 2.4f * t * (1 - t);
+			int n = points.Count;
+			points.Add(p - side * halfWidth);
+			points.Add(p + side * halfWidth);
+			points.Add(p - across * halfWidth);
+			points.Add(p + across * halfWidth);
+			for (int j = 0; j < 4; ++j) colors.Add(color);
+			if (i == 0) continue;
+			for (int edge = n; edge <= n + 2; edge += 2)
+			{
+				indices.Add(edge - 4);
+				indices.Add(edge - 3);
+				indices.Add(edge);
+				indices.Add(edge);
+				indices.Add(edge - 3);
+				indices.Add(edge + 1);
+			}
 		}
-		var guide = guides[guideCount++];
-		guide.enabled = true;
-		guide.startColor = guide.endColor = color;
-		guide.SetPosition(0, chest + Vector3.up * .12f);
-		guide.SetPosition(1, station + Vector3.up * .12f);
 	}
 
-	internal void EndGuides()
+	internal void ShowAt(Vector3 center)
 	{
-		for (int i = guideCount; i < guides.Count; ++i) guides[i].enabled = false;
-		guideCount = 0;
+		root.transform.position = center;
+		if (!root.activeSelf) root.SetActive(true);
 	}
 
 	internal void Hide() => root.SetActive(false);

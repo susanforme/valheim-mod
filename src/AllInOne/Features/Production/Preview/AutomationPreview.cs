@@ -8,44 +8,64 @@ internal static class AutomationPreview
 	private readonly struct Source
 	{
 		internal readonly Piece Piece;
-		internal readonly Component Station;
+		private readonly Color tint;
 		internal readonly Vector3 Origin;
 		internal readonly float Radius;
+		internal readonly RangeCircle Circle;
 		internal readonly bool Outlet;
 		internal readonly string Kind;
 
-		internal Source(Piece piece, Component station, Vector3 origin, float radius, bool outlet)
+		internal Source(Piece piece, Component station, float radius, Transform outlet = null)
 		{
 			Piece = piece;
-			Station = station;
-			Origin = origin;
+			var pivot = station.transform.position;
+			Origin = outlet ? outlet.position : pivot;
 			Radius = radius;
 			Outlet = outlet;
+			Circle = new RangeCircle(Origin.x, Origin.z, radius, pivot.y, Origin.y - pivot.y);
 			Kind = station is Smelter s ? s.m_name : station is CookingStation c ? c.m_name : piece.m_name;
+			tint = StationColor(station, Kind);
 		}
+
+		private static Color32 StationColor(Component station, string kind) => station switch
+		{
+			Fermenter => new(0x9B, 0xBC, 0x83, 255),
+			Beehive => new(0xF0, 0xD8, 0x95, 255),
+			SapCollector => new(0x70, 0xC5, 0xA5, 255),
+			CookingStation => new(0xDF, 0xA0, 0x82, 255),
+			Fireplace => new(0xDE, 0xD6, 0xBF, 255),
+			_ => kind switch
+			{
+				"$piece_charcoalkiln" => new(0xE8, 0x9B, 0x52, 255),
+				"$piece_smelter" => new(0xE8, 0xCC, 0x72, 255),
+				"$piece_blastfurnace" => new(0xD9, 0x78, 0x68, 255),
+				"$piece_windmill" => new(0x8C, 0xBE, 0xD6, 255),
+				"$piece_spinningwheel" => new(0x82, 0x98, 0xCE, 255),
+				"$piece_eitrrefinery" => new(0xBB, 0x91, 0xDC, 255),
+				_ => new(0xFA, 0xC9, 0x75, 255)
+			}
+		};
+
+		internal bool Reaches(Vector3 point) => (Origin - point).sqrMagnitude <= Radius * Radius;
 
 		internal Color Tint(float alpha)
 		{
-			// Muted straw, copper, sage and blue-grey. The outlet is a lighter secondary edge.
-			if (Outlet) return new Color(1f, .83f, .56f, alpha * .72f);
-			if (Station is Fermenter or SapCollector) return new Color(.69f, .83f, .57f, alpha);
-			if (Kind is "$piece_spinningwheel" or "$piece_windmill") return new Color(.64f, .81f, .84f, alpha);
-			if (Station is Fireplace or CookingStation) return new Color(.97f, .62f, .41f, alpha);
-			return new Color(.98f, .79f, .46f, alpha);
+			var color = tint;
+			color.a = alpha;
+			return color;
 		}
 	}
 
 	private static readonly List<Piece> Pieces = new();
 	private static Dictionary<Piece, Component> known = new(), found = new();
 	private static List<Source> sources = new(), pending = new();
-	private static readonly List<RangeCircle> Circles = new();
+	private static List<(Piece Piece, Vector3 Position)> chests = new(), pendingChests = new();
 	private static readonly List<(float From, float To)> Hidden = new(), Visible = new();
 	private static RangeDrawing drawing;
-	private static bool manual, active;
-	private static GameObject lastGhost, lastHover;
-	private static Transform ghostChest, hoverChest;
+	private static bool visible, active;
+	private static GameObject lastHover;
 	private static Piece hovered, focus;
-	private static float nextScan, nextDraw, slice;
+	private static float nextScan, nextDraw;
 
 	internal static void Tick()
 	{
@@ -53,26 +73,15 @@ internal static class AutomationPreview
 		if (!AllInOnePlugin.ShowAutomationRanges.Value || !PeerSession.Current || !Settings.Ready ||
 			!player || player.IsDead() || player.IsTeleporting())
 		{
-			manual = false;
+			visible = false;
 			Hide();
 			return;
 		}
 		if (Input.GetKeyDown(KeyCode.F9) && !Modified() && player.TakeInput() &&
 			!GameplayWindows.AnyOpen && !ConfigActions.ManagerOpen && !Hud.IsPieceSelectionVisible())
-			manual = !manual;
+			visible = !visible;
 
-		var ghost = player.InPlaceMode() ? player.m_placementGhost : null;
-		if (!ReferenceEquals(ghost, lastGhost))
-		{
-			lastGhost = ghost;
-			ghostChest = null;
-			// Placement ghosts can have their gameplay scripts stripped. Inspect the
-			// selected prefab and use the live ghost transform for the proposed pivot.
-			if (ghost && player.GetSelectedPiece() is { } piece && ChestSizes.IsChest(piece.GetComponent<Container>()))
-				ghostChest = ghost.transform;
-		}
-		bool placing = ghostChest && ghost.activeInHierarchy && !Hud.IsPieceSelectionVisible();
-		if (!manual && !placing)
+		if (!visible)
 		{
 			Hide();
 			return;
@@ -83,34 +92,32 @@ internal static class AutomationPreview
 			if (!shader) return;
 			drawing = new RangeDrawing(shader);
 		}
-		var hover = placing ? null : player.GetHoverObject();
+		var hover = player.GetHoverObject();
 		if (!ReferenceEquals(lastHover, hover))
 		{
 			lastHover = hover;
 			hovered = hover ? hover.GetComponentInParent<Piece>() : null;
-			hoverChest = hovered && ChestSizes.IsChest(hovered.GetComponent<Container>()) ? hovered.transform : null;
 		}
-		Transform chest = placing ? ghostChest : hoverChest;
-		var point = chest ? chest.position : player.transform.position;
+		var aimed = hovered ? hovered : player.GetHoveringPiece();
 		float now = Time.unscaledTime;
 		bool dirty = !active;
 		if (dirty || now >= nextScan)
 		{
 			nextScan = now + .65f;
-			dirty |= Scan(player.transform.position);
+			var centre = player.transform.position;
+			if (!player.IsOnGround() && !player.IsSwimming() && player.GetLastGroundCollider())
+				centre.y = player.m_lastGroundPoint.y;
+			dirty |= Scan(centre);
 		}
-		Piece target = hovered && known.TryGetValue(hovered, out var station) && station ? hovered : null;
-		if (dirty || now >= nextDraw && (focus != target || Mathf.Abs(slice - point.y) > .02f))
+		Piece target = aimed && known.TryGetValue(aimed, out var component) && component ? aimed : null;
+		if (dirty || now >= nextDraw && focus != target)
 		{
 			active = true;
 			nextDraw = now + .1f;
 			focus = target;
-			slice = point.y;
 			Rebuild();
 		}
 		drawing.FitFloor();
-		if (chest) Guides(point);
-		drawing.EndGuides();
 	}
 
 	private static bool Modified() => Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl) ||
@@ -125,20 +132,35 @@ internal static class AutomationPreview
 		foreach (var piece in Pieces)
 		{
 			if (!piece) continue;
-			if (!known.TryGetValue(piece, out var station)) station = PreviewRules.Station(piece);
+			if (!known.TryGetValue(piece, out var station))
+			{
+				station = PreviewRules.Station(piece);
+				if (!station && piece.TryGetComponent(out Container box) && ChestSizes.IsChest(box))
+					station = box;
+			}
 			found[piece] = station;
 			if (!station || !station.gameObject.activeInHierarchy || !station.TryGetComponent(out ZNetView view) ||
-				!view.IsValid() || StationState.Paused(view.GetZDO()) || station.GetComponentInParent<PlanBuild.Plans.PlanPiece>()) continue;
+				!view.IsValid() || station.GetComponentInParent<PlanBuild.Plans.PlanPiece>()) continue;
+			if (station is Container)
+			{
+				pendingChests.Add((piece, station.transform.position));
+				continue;
+			}
+			if (StationState.Paused(view.GetZDO())) continue;
 			float radius = PreviewRules.Radius(station, out var outlet);
 			if (!(radius > 0)) continue;
-			pending.Add(new Source(piece, station, station.transform.position, radius, false));
-			if (outlet) pending.Add(new Source(piece, station, outlet.position, radius, true));
+			pending.Add(new Source(piece, station, radius));
+			if (outlet) pending.Add(new Source(piece, station, radius, outlet));
 		}
 		Pieces.Clear();
 		(known, found) = (found, known);
 		found.Clear();
 		(sources, pending) = (pending, sources);
-		bool changed = pending.Count != sources.Count;
+		(chests, pendingChests) = (pendingChests, chests);
+		bool changed = pending.Count != sources.Count || pendingChests.Count != chests.Count;
+		for (int i = 0; !changed && i < chests.Count; ++i)
+			changed = chests[i] != pendingChests[i];
+		pendingChests.Clear();
 		for (int i = 0; !changed && i < sources.Count; ++i)
 		{
 			var a = sources[i];
@@ -152,13 +174,14 @@ internal static class AutomationPreview
 	private static void Rebuild()
 	{
 		drawing.Begin();
-		Circles.Clear();
-		foreach (var s in sources)
-			Circles.Add(new RangeCircle(s.Origin.x, s.Origin.z, s.Radius, slice - s.Origin.y));
+		bool stationFocus = false;
+		if (focus)
+			foreach (var s in sources)
+				if (s.Piece == focus && s.Circle.Radius >= .1f) { stationFocus = true; break; }
 		for (int i = 0; i < sources.Count; ++i)
 		{
 			var s = sources[i];
-			var circle = Circles[i];
+			var circle = s.Circle;
 			if (!s.Piece || circle.Radius < .1f) continue;
 			bool selected = s.Piece == focus;
 			Hidden.Clear();
@@ -168,29 +191,30 @@ internal static class AutomationPreview
 				var other = sources[j];
 				// Keep the kiln intake visible even when its outlet reaches further.
 				if (i == j || s.Kind != other.Kind || !s.Outlet && other.Outlet ||
-					selected && other.Piece != focus || Circles[j].Radius < .1f) continue;
-				if (circle.CoveredBy(Circles[j], j < i, Hidden)) { covered = true; break; }
+					selected && other.Piece != focus || other.Circle.Radius < .1f) continue;
+				if (circle.CoveredBy(other.Circle, j < i, Hidden)) { covered = true; break; }
 			}
 			if (covered) continue;
 			RangeCircle.Visible(Hidden, Visible);
-			var color = s.Tint(selected ? .42f : focus ? .11f : .22f);
+			var color = s.Tint(selected ? .60f : stationFocus ? .08f : .22f);
 			foreach (var arc in Visible)
-				drawing.Arc(circle, slice, arc.From, arc.To, color);
+				drawing.Arc(circle, arc.From, arc.To, color, s.Outlet);
+		}
+		bool chestFocus = focus && known.TryGetValue(focus, out var component) && component is Container;
+		foreach (var chest in chests)
+		{
+			for (int i = 0; i < sources.Count; ++i)
+			{
+				var s = sources[i];
+				if (!s.Piece || !s.Reaches(chest.Position)) continue;
+				// The kiln origin and outlet form one search area per chest.
+				if (s.Outlet && sources[i - 1].Reaches(chest.Position)) continue;
+				bool selected = focus == s.Piece || focus == chest.Piece;
+				float alpha = selected ? .85f : stationFocus || chestFocus ? .10f : .46f;
+				drawing.Guide(chest.Position, s.Origin, s.Tint(alpha));
+			}
 		}
 		drawing.Commit();
-	}
-
-	private static void Guides(Vector3 chest)
-	{
-		int count = 0;
-		for (int i = 0; i < sources.Count && count < 6; ++i)
-		{
-			var s = sources[i];
-			if (!s.Piece || (s.Origin - chest).sqrMagnitude > s.Radius * s.Radius) continue;
-			if (s.Outlet && (sources[i - 1].Origin - chest).sqrMagnitude <= s.Radius * s.Radius) continue;
-			drawing.Guide(chest, s.Origin, s.Tint(.28f));
-			count++;
-		}
 	}
 
 	private static void Hide()
@@ -200,17 +224,15 @@ internal static class AutomationPreview
 		drawing.Hide();
 		known.Clear();
 		sources.Clear();
+		chests.Clear();
 		lastHover = null;
 		focus = hovered = null;
-		hoverChest = null;
 	}
 
 	internal static void Reset()
 	{
 		Hide();
-		manual = false;
-		lastGhost = null;
-		ghostChest = null;
+		visible = false;
 		drawing?.Destroy();
 		drawing = null;
 	}

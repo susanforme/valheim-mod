@@ -8,6 +8,31 @@ namespace AllInOne.InventoryFeatures;
 
 using Item = ItemDrop.ItemData;
 
+internal static class ManualPickup
+{
+	private static Inventory pending;
+
+	// Scope the slot preference to the game's AddItem call, including delayed
+	// pickups after ownership transfer. Let vanilla stack and other bags route first.
+	internal static bool AddItem(Inventory inventory, Item item)
+	{
+		var previous = pending;
+		pending = Settings.Ready && inventory == Player.m_localPlayer?.GetInventory() &&
+			AutomaticPickup.Current.Item != item ? inventory : null;
+		try { return inventory.AddItem(item); }
+		finally { pending = previous; }
+	}
+
+	internal static bool TryFindSlot(Inventory inventory, out Vector2i cell)
+	{
+		cell = default;
+		if (pending == null || inventory != pending) return false;
+		pending = null;
+		cell = AutomaticPickup.FindSlot(inventory);
+		return true;
+	}
+}
+
 internal static class AutomaticPickup
 {
 	internal static bool Allowed(Player player, Item item)

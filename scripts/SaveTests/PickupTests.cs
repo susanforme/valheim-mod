@@ -4,12 +4,50 @@ using Item = ExtraSlots.ItemDrop.ItemData;
 
 static class PickupTests
 {
+    static void CheckManualPickup(Inventory inventory)
+    {
+        var drop = new Item();
+        var bag = new Inventory();
+        var expected = new Vector2i(0, 1);
+        inventory.OnAddItem = item =>
+        {
+            if (item != drop || ManualPickup.TryFindSlot(bag, out _) ||
+                !ManualPickup.TryFindSlot(inventory, out var cell) || cell != expected ||
+                ManualPickup.TryFindSlot(inventory, out _))
+                throw new Exception("Manual pickup should select one player cell, never a bag cell");
+            return cell.x >= 0;
+        };
+        foreach (var cell in new[] { new Vector2i(0, 1), new(0, 3), new(1, 3), new(0, 0), new(1, 0) })
+        {
+            expected = cell;
+            if (!ManualPickup.AddItem(inventory, drop)) throw new Exception("Missing manual pickup cell");
+            inventory.m_inventory.Add(new Item { m_gridPos = cell });
+        }
+        expected = new(-1, -1);
+        if (ManualPickup.AddItem(inventory, drop)) throw new Exception("Manual pickup used a locked or reserved cell");
+        inventory.m_inventory.Clear();
+        inventory.OnAddItem = _ => true; // Merged entirely into an existing stack.
+        if (!ManualPickup.AddItem(inventory, drop) || ManualPickup.TryFindSlot(inventory, out _))
+            throw new Exception("Stack merge leaked pickup preference");
+        inventory.OnAddItem = _ => throw new OperationCanceledException();
+        try { ManualPickup.AddItem(inventory, drop); }
+        catch (OperationCanceledException) { }
+        if (ManualPickup.TryFindSlot(inventory, out _)) throw new Exception("Interrupted pickup affected subsequent transfers");
+        inventory.OnAddItem = item => !ManualPickup.TryFindSlot(inventory, out _);
+        AutomaticPickup.Current = (drop, null, new Vector2i(1, 3), 1);
+        if (!ManualPickup.AddItem(inventory, drop)) throw new Exception("Manual placement overrode automatic pickup");
+        AutomaticPickup.Current = default;
+        inventory.OnAddItem = null;
+        Console.WriteLine("Manual pickup order, stack merge, bag routing and interruption cleanup passed.");
+    }
+
     internal static void Run()
     {
         var player = Player.m_localPlayer;
         var inventory = player.GetInventory();
         var items = inventory.m_inventory;
         items.Clear();
+        CheckManualPickup(inventory);
         if (AutomaticPickup.FindSlot(inventory) != new Vector2i(0, 1))
             throw new Exception("Auto-pickup should start below the hotbar");
         items.Add(new Item { m_gridPos = new(0, 1) });
@@ -110,6 +148,8 @@ namespace ExtraSlots
     readonly record struct Vector2i(int x, int y);
     partial class Inventory
     {
+        public Func<Item, bool> OnAddItem;
+        public bool AddItem(Item item) => OnAddItem(item);
         public List<Item> GetAllItems() => m_inventory;
         public int GetWidth() => 2;
         public bool HaveEmptySlot() => true;

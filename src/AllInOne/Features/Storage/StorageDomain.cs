@@ -23,6 +23,7 @@ internal static class StorageDomain
 	internal static void InitializeClient()
 	{
 		Loc.Changed += ButtonRenderer.RefreshLabels;
+		Loc.Changed += TrashDialog.Cancel;
 		CompatibilitySupport.InitializeSlots();
 		const string prefix = "QuickStackStore.Resources.";
 		BorderRenderer.border = Helper.LoadSprite(prefix + "border.png", new Rect(0, 0, 1024, 1024));
@@ -59,14 +60,15 @@ internal static class StorageDomain
 		ContainerScanner.Reset();
 		ChestModule.ResetSession();
 		LogisticsAuthority.Reset();
-		if (!Settings.Dedicated) { GridSelection.Clear(); NearbyStorageWindow.Close(); }
+		if (!Settings.Dedicated) { TrashDialog.Cancel(); GridSelection.Clear(); NearbyStorageWindow.Close(); }
 	}
 
 	internal static void Shutdown()
 	{
 		FoodBarrelRules.Shutdown();
-		if (!Settings.Dedicated) { GridSelection.Clear(); NearbyStorageWindow.Close(); }
+		if (!Settings.Dedicated) { TrashDialog.Cancel(); GridSelection.Clear(); NearbyStorageWindow.Close(); }
 		Loc.Changed -= ButtonRenderer.RefreshLabels;
+		Loc.Changed -= TrashDialog.Cancel;
 		GroundStorage.Reset();
 		Signs.SignModule.Shutdown();
 	}

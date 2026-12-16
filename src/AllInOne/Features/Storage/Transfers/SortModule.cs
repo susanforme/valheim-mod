@@ -141,8 +141,6 @@ public static class SortModule
 	{
 		int width = inventory.GetWidth(), height = inventory.GetHeight();
 		int firstRow = includeHotbar ? 0 : 1;
-		// Keep sorted bag items visible below the hotbar, even when pickups fill from the bottom.
-		bool bottomUp = playerConfig == null && !StorageSettings.GeneralConfig.UseTopDownLogicForEverything.Value;
 		var slots = new List<Vector2i>();
 		var reserved = new HashSet<Vector2i>();
 		if (playerConfig != null)
@@ -155,7 +153,8 @@ public static class SortModule
 				}
 			}
 		}
-		for (int y = bottomUp ? height - 1 : firstRow; y >= firstRow && y < height; y += bottomUp ? -1 : 1)
+		// Sorting always starts at the top, independently of pickup and deposit order.
+		for (int y = firstRow; y < height; y++)
 		{
 			for (int x = 0; x < width; x++)
 			{

@@ -29,9 +29,9 @@ void Check(string language, string expected)
     using var reader = new StreamReader(Assembly.GetExecutingAssembly()
         .GetManifestResourceStream($"AllInOne.Localization.{expected}.json")!);
     var words = JObject.Parse(reader.ReadToEnd());
-    foreach (var key in new[] { "production.ranges.name", "production.ranges.help" })
+    foreach (var key in new[] { "production.ranges.name", "production.ranges.help", "config.Bindings.AreaRepairRadius.help" })
         if (words[key] == null || Loc.T(key) != (string)words[key])
-            throw new Exception($"{language} lost the automation range setting {key}");
+            throw new Exception($"{language} lost the range setting {key}");
     foreach (var key in new[] { "sailing.config.speed", "sailing.config.speed.help", "config.Bindings.BoatSpeed.help" })
         if (Loc.T(key) != (string)words[key]) throw new Exception($"{language} lost the sailing setting {key}");
     if (Loc.T("sailing.hud.hull") != (string)words["sailing.hud.hull"] ||
@@ -72,6 +72,11 @@ void Check(string language, string expected)
     foreach (var key in new[] { "logistics.window.tidyHint", "logistics.window.sortAllHint", "logistics.window.gatherHint" })
         if (Loc.T(key, 24) != string.Format((string)words[key], 24) || !Loc.T(key, 24).Contains("24"))
             throw new Exception($"{language} lost the container limit in {key}");
+    if (Loc.T("cancel") == Loc.T("token.quickstackstore_trashconfirmationokaybutton") ||
+        Loc.T("token.quickstackstore_trashlabel") == Loc.T("token.quickstackstore_trashconfirmationokaybutton") ||
+        Loc.T("storage.trash.confirm", "Wood", 7) != string.Format((string)words["storage.trash.confirm"], "Wood", 7) ||
+        !Loc.T("token.quickstackstore_quicktrashconfirmation", 12).Contains("12"))
+        throw new Exception($"{language} lost the trash confirmation action or quantity.");
     var rows = new StringBuilder();
     const string itemStyle = "<color=#ffffffff>{0}</color>", amountStyle = "<color=#ffa500ff>{0}</color>";
     game.Words.Remove("Charcoal paste");

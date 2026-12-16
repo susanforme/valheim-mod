@@ -86,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.8";
+	public const string PluginVersion = "48.1.9";
 
 	internal static ModLog Log;
 
@@ -119,6 +119,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	internal static ConfigEntry<bool> UnrestrictedPortals;
 
 	internal static ConfigEntry<bool> ShowProductionTime;
+
+	internal static ConfigEntry<float> BeehiveVolume;
 
 	internal static ConfigEntry<KeyboardShortcut> StationToggleKey;
 
@@ -658,6 +660,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		else ResourceTurn.Reset();
 		if (Settings.Dedicated) return;
 		AutomationPreview.Tick();
+		AreaRepairPreview.Tick();
+		Production.BeeSound.Tick();
 		if (!Settings.Ready) return;
 		CommunityPatch.Client.DisplayWork.Tick();
 		InventoryModule.LateTick();

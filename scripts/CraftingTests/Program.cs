@@ -73,6 +73,15 @@ foreach (float firstX in new[] { -550f, -270f, 75f })
 }
 Console.WriteLine("Crafting tab bounds passed for narrow, resized and crowded panels.");
 
+foreach (float title in new[] { 64f, 118f, 64f })
+foreach (float panel in new[] { 590f, 396f, 260f })
+{
+    var (x, ratio, gap, bookRatio) = PanelLayout.CraftingTabs(0, panel, 0, 400, 4, 100, title);
+    Require(ratio > 0 && bookRatio > 0 && x + 300 * ratio + 100 * bookRatio + gap * 3 <= panel + .01f,
+        "Matching the crafting font pushed a tab outside the panel.");
+    Require(100 * bookRatio >= title - .01f, "Encyclopedia label lost space after a language or width change.");
+}
+
 Require(!CraftProgress.OwnsQueue(true, false, true, false), "Display controls own their recipe queue.");
 Require(!CraftProgress.OwnsQueue(true, false, false, true), "Native multi-craft cannot also run the custom queue.");
 Require(CraftProgress.OwnsQueue(false, true, true, false), "Upgrade queue remains available when display handles regular crafts.");

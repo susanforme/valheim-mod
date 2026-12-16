@@ -15,11 +15,12 @@ internal sealed class CraftingTabRow
 		internal readonly RectTransform Rect;
 		private readonly float offset, size;
 		private readonly TMP_Text title;
-		private readonly bool autoSize;
+		private readonly bool autoSize, matchCraft;
 		private readonly float fontSize, minSize, maxSize;
 
-		internal Tab(Button button)
+		internal Tab(Button button, bool matchCraft = false)
 		{
+			this.matchCraft = matchCraft;
 			Button = button;
 			Rect = (RectTransform)button.transform;
 			offset = Rect.anchoredPosition.x;
@@ -33,6 +34,7 @@ internal sealed class CraftingTabRow
 		}
 
 		internal float Width => (Rect.rect.width - Rect.sizeDelta.x + size) * Rect.localScale.x;
+		internal float TitleWidth => title ? (title.preferredWidth + 8) * Rect.localScale.x : 0;
 		internal float Left => Rect.localPosition.x - Rect.anchoredPosition.x + offset - Width * Rect.pivot.x;
 
 		internal void Place(float left, float ratio)
@@ -48,7 +50,7 @@ internal sealed class CraftingTabRow
 
 		private void FitTitle(bool compact)
 		{
-			if (!title || autoSize || title.enableAutoSizing == compact) return;
+			if (matchCraft || !title || autoSize || title.enableAutoSizing == compact) return;
 			title.fontSizeMin = compact ? Mathf.Min(10, fontSize) : minSize;
 			title.fontSizeMax = compact ? fontSize : maxSize;
 			title.enableAutoSizing = compact;
@@ -101,7 +103,7 @@ internal sealed class CraftingTabRow
 			button.onClick.AddListener(MainVneiHandler.Instance.SetTabInactive);
 		}
 		tabs.Sort((a, b) => a.Left.CompareTo(b.Left));
-		tabs.Add(new Tab(encyclopedia));
+		tabs.Add(new Tab(encyclopedia, matchCraft: true));
 	}
 
 	internal void Fit(InventoryGui gui, Button encyclopedia)
@@ -125,13 +127,16 @@ internal sealed class CraftingTabRow
 			width += tab.Width;
 			count++;
 		}
-		var (x, ratio, gap) = PanelLayout.Tabs(left, right, tabs[0].Left, width, count);
+		var book = tabs[tabs.Count - 1];
+		var (x, ratio, gap, bookRatio) = PanelLayout.CraftingTabs(left, right, tabs[0].Left, width, count,
+			encyclopedia.gameObject.activeSelf ? book.Width : 0, book.TitleWidth);
 		if (ratio <= 0) return;
 		foreach (var tab in tabs)
 		{
 			if (!tab.Button.gameObject.activeSelf || tab.Width <= 0) continue;
-			tab.Place(x, ratio);
-			x += tab.Width * ratio + gap;
+			float scale = tab == book ? bookRatio : ratio;
+			tab.Place(x, scale);
+			x += tab.Width * scale + gap;
 		}
 	}
 }

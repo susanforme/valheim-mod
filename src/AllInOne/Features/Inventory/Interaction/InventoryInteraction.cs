@@ -198,13 +198,24 @@ public static class InventoryInteraction
 		}
 	}
 
+	[HarmonyPatch(typeof(Humanoid), nameof(Humanoid.Pickup))]
+	private static class Humanoid_Pickup
+	{
+		[HarmonyTranspiler]
+		private static IEnumerable<CodeInstruction> AllInOne_Pickup(IEnumerable<CodeInstruction> instructions) =>
+			instructions.MethodReplacer(
+				typeof(Inventory).GetMethod(nameof(Inventory.AddItem), new[] { typeof(ItemDrop.ItemData) }),
+				typeof(ManualPickup).GetMethod(nameof(ManualPickup.AddItem), BindingFlags.NonPublic | BindingFlags.Static));
+	}
+
 	[HarmonyPatch(typeof(Inventory), "FindEmptySlot")]
 	private static class Inventory_FindEmptySlot_FindAppropriateSlot
 	{
-		[HarmonyPriority(800)]
-		private static bool Prefix(Inventory __instance, out int? __state, ref Vector2i __result)
+		[HarmonyPrefix, HarmonyPriority(800)]
+		private static bool AllInOne_FindEmptySlot(Inventory __instance, out int? __state, ref Vector2i __result, bool __runOriginal)
 		{
 			__state = null;
+			if (!__runOriginal) return true;
 			if (!__instance.m_temoraryInventory && __instance == Slots.PlayerInventory)
 			{
 				if (Player_AutoPickup_PreventAutoPickupInExtraSlots.Active && AutomaticPickup.Current.Item != null)
@@ -216,12 +227,18 @@ public static class InventoryInteraction
 				}
 				__state = __instance.m_height;
 				__instance.m_height = Slots.InventoryHeightPlayer;
+				if (ManualPickup.TryFindSlot(__instance, out var cell))
+				{
+					// Keep the postfix's extra-slot fallback when the grid is full.
+					__result = cell;
+					return false;
+				}
 			}
 			return true;
 		}
 
-		[HarmonyPriority(800)]
-		private static void Postfix(Inventory __instance, ref int? __state, ref Vector2i __result)
+		[HarmonyPostfix, HarmonyPriority(800)]
+		private static void AllInOne_ApplySlotFallback(Inventory __instance, ref int? __state, ref Vector2i __result)
 		{
 			if (__state.HasValue)
 			{
@@ -253,7 +270,7 @@ public static class InventoryInteraction
 
 		[HarmonyFinalizer]
 		[HarmonyPriority(800)]
-		private static void Finalizer(Inventory __instance, ref int? __state)
+		private static void AllInOne_RestoreSlotHeight(Inventory __instance, ref int? __state)
 		{
 			if (__state.HasValue)
 			{

@@ -63,7 +63,7 @@ public static class KeybindChecker
 	{
 		[HarmonyPatch("Update")]
 		[HarmonyPostfix]
-		public static void Postfix_Patch(Player __instance)
+		public static void AllInOne_StorageKeys(Player __instance)
 		{
 			if (AllInOne.Settings.Ready && Player.m_localPlayer == __instance && !IgnoreKeyPresses())
 			{
@@ -112,7 +112,7 @@ public static class KeybindChecker
 					}
 					if (StorageSettings.TrashConfig.TrashKeybind.Value.IsKeyDown())
 					{
-						TrashModule.TrashOrTrashFlagItem(usedFromHotkey: true);
+						TrashModule.TrashOrTrashFlagItem();
 						return;
 					}
 				}
@@ -179,7 +179,7 @@ public static class KeybindChecker
 
 	internal const string joyTrash = "DPadRight";
 
-	public static bool IgnoreKeyPresses() => GameplayWindows.AnyOpen || InputBlocked();
+	public static bool IgnoreKeyPresses() => TrashDialog.BlocksInput || GameplayWindows.AnyOpen || InputBlocked();
 
 	internal static bool InputBlocked()
 	{

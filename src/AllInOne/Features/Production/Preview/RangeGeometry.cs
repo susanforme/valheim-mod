@@ -3,24 +3,25 @@ using System.Collections.Generic;
 
 namespace AllInOne;
 
-// Intersect a production search sphere with the height of the proposed chest.
-// Keep this separate from the small visual lift used to avoid depth fighting.
+// The station sets the display plane, including for its offset kiln outlet.
 internal readonly struct RangeCircle
 {
 	internal const float Turn = (float)(2 * Math.PI);
-	internal readonly float X, Z, Radius;
+	internal readonly float X, Z, Radius, Floor;
 
-	internal RangeCircle(float x, float z, float radius, float dy)
+	internal RangeCircle(float x, float z, float radius, float floor, float outletOffset = 0)
 	{
 		X = x;
 		Z = z;
-		Radius = radius > 0 && Math.Abs(dy) < radius ? (float)Math.Sqrt(radius * radius - dy * dy) : 0;
+		Floor = floor;
+		Radius = outletOffset == 0 ? radius : (float)Math.Sqrt(Math.Max(0, radius * radius - outletOffset * outletOffset));
 	}
 
 	// Append the angular interval hidden inside another disc. Split intervals that
-	// cross angle zero. Equal discs keep only the first copy, including on stacked floors.
+	// cross angle zero. Never merge stacked stations across storeys.
 	internal bool CoveredBy(RangeCircle other, bool earlier, List<(float From, float To)> spans)
 	{
+		if (Math.Abs(Floor - other.Floor) > .1f) return false;
 		float dx = other.X - X, dz = other.Z - Z;
 		float distance = (float)Math.Sqrt(dx * dx + dz * dz);
 		if (distance == 0 && Radius == other.Radius) return earlier;

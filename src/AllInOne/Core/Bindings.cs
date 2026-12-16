@@ -13,6 +13,8 @@ public partial class AllInOnePlugin
 		StationToggleKey = Settings.Bind("36. Production", "StationToggleKey", new KeyboardShortcut(KeyCode.U),
 			Loc.T("production.toggle.name"), Loc.T("production.toggle.help"));
 		Production.BindDevices();
+		BeehiveVolume = Settings.Bind("Automation - 03- Beehive", "BeehiveVolume", 0.35f,
+			Loc.T("production.beehive.volume.name"), Loc.T("production.beehive.volume.help"), new AcceptableValueRange<float>(0f, 1f));
 		ProductionSpeed = Settings.Bind("36. Production", "ProductionSpeed", 1f, Loc.T("Bindings.Production_Speed"), Loc.T("config.Bindings.ProductionSpeed.help"), new AcceptableValueRange<float>(1f, 10f));
 		ProductionCapacity = Settings.Bind("36. Production", "ProductionCapacity", 1f, Loc.T("Bindings.Production_Capacity"), Loc.T("config.Bindings.ProductionCapacity.help"), new AcceptableValueRange<float>(1f, 10f));
 		AutoDeposit = Settings.Bind("36. Production", "AutoDeposit", false, Loc.T("Bindings.Put_products_into_chests"), Loc.T("config.Bindings.AutoDeposit.help"));

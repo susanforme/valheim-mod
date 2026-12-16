@@ -145,6 +145,8 @@ internal static class Session
 		if (!Settings.Dedicated)
 		{
 			AutomationPreview.Reset();
+			AreaRepairPreview.Reset();
+			Production.BeeSound.Reset();
 			Movement.Reset();
 			GuardianPower.Reset();
 			UpgradeSafety.Reset();

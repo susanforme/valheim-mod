@@ -7,10 +7,15 @@ static void Check(bool condition, string problem)
 }
 
 var kilnCircle = new RangeCircle(0, 0, 2, 0);
-Check(Math.Abs(new RangeCircle(0, 0, 2, -1).Radius - Math.Sqrt(3)) < 1e-5, "Incorrect chest-height section.");
-Check(new RangeCircle(0, 0, 2, 2.01f).Radius == 0, "A different storey must not get an outline.");
+var upstairs = new RangeCircle(0, 0, 2, 12);
+Check(upstairs.Floor == 12 && upstairs.Radius == kilnCircle.Radius, "Station elevation changed the radius.");
+Check(Math.Abs(new RangeCircle(0, 0, 2, 12, 1).Radius - Math.Sqrt(3)) < 1e-5, "Incorrect kiln outlet section.");
+Check(new RangeCircle(0, 0, 2, 12, 2.01f).Radius == 0, "Outlet cannot reach its station floor.");
 var hidden = new List<(float From, float To)>();
 var arcs = new List<(float From, float To)>();
+Check(!upstairs.CoveredBy(kilnCircle, true, hidden) &&
+    !upstairs.CoveredBy(new RangeCircle(1, 0, 2, 10), false, hidden) && hidden.Count == 0,
+    "Stations on separate floors must not hide or clip each other.");
 Check(!kilnCircle.CoveredBy(kilnCircle, false, hidden) && kilnCircle.CoveredBy(kilnCircle, true, hidden),
     "Overlapping identical stations must retain one outline.");
 Check(kilnCircle.CoveredBy(new RangeCircle(1, 0, 4, 0), false, hidden), "Nested ring was not suppressed.");
