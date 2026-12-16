@@ -130,7 +130,9 @@ internal static partial class LogisticsWorld
 		capacity = default;
 		if ((warehouse ? !box.AllowsTransfer : !box.Idle) || ObjectDB.instance == null) return null;
 		int width = box.Prefab.m_width;
-		int height = ChestSizes.ConfiguredHeight(box.Prefab);
+		int height = box.Prefab.m_height;
+		MultiUser.FoodBarrelRules.ApplySize(box.PrefabName, ref width, ref height);
+		height = ChestSizes.ConfiguredHeight(box.Prefab, height);
 		if (box.Cargo)
 		{
 			width = Math.Max(width, box.Record.GetInt("Container.m_width"));

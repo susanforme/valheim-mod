@@ -1,8 +1,8 @@
-# AllInOne 48.1.7 性能设置与验证记录
+# AllInOne 48.1.8 性能设置与验证记录
 
 ## 安装与回退
 
-单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.1.7。
+单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.1.8。
 
 - `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`
 - `BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll`
@@ -68,6 +68,8 @@
 | 原地转向 | `UpdateCamera` 和五个以 Camera 结尾的补丁计时。另查 `AllInOneUpdate`、`ClientTick`、`AllInOneLateUpdate` 和 `PerformanceLog`。这些主线程数据无法直接测量 Unity 渲染线程或 GPU。 |
 
 ## 地形采样与网格兼容性
+
+48.1.8 识别四季更替 1.11.0 通过 `TargetMethods()` 注册的 `Heightmap_Geometry_SnowCover.Postfix(Heightmap)`。碰撞烘焙完成并交付网格后，四季照常刷新近景积雪。检查同时核对插件归属、版本、程序集、方法签名和执行阶段。遇到未知补丁仍沿用原有处理，日志会指出被拒绝的具体方法。进入世界后，查看“场景补丁检测”中的“顶点颜色兼容”和“碰撞烘焙兼容”。兼容标记只说明检查结果，不能据此判断实际帧率。
 
 48.1.7 修复了 HarmonyX 把顶点计算函数 `Prepare` 当作补丁注册条件的问题。此前它在进入世界前返回 False，导致颜色计算和碰撞烘焙两处补丁都未安装。AI 感知允许 Server Devcommands 1.120 的隐身、飞行权限后处理，仍在听觉或视觉范围内的目标继续使用完整判定。遇到未知改写时，日志列出实际冲突的方法和补丁归属。
 

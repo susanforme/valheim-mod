@@ -143,9 +143,10 @@ public static class AnimalTaming
 	[HarmonyPatch(typeof(Tameable), "UseItem")]
 	public static class HandFeed
 	{
-		private static void Postfix(Tameable __instance, Humanoid user, ItemDrop.ItemData item, ref bool __result)
+		[HarmonyPostfix]
+		private static void AllInOne_HandFeed(Tameable __instance, Humanoid user, ItemDrop.ItemData item, ref bool __result, bool __runOriginal)
 		{
-			if (__result || !HandFeedingEnabled || item == null || user == null || user != Player.m_localPlayer)
+			if (!__runOriginal || __result || !HandFeedingEnabled || item == null || user == null || user != Player.m_localPlayer)
 			{
 				return;
 			}

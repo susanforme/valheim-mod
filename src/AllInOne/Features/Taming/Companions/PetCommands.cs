@@ -6,9 +6,11 @@ namespace AllInOne;
 [HarmonyPatch(typeof(Tameable), "Interact")]
 internal static class Patch_Tameable_Interact_Command
 {
-	private static void Prefix(Tameable __instance, Humanoid user, bool hold, bool alt, out bool __state)
+	[HarmonyPrefix, HarmonyPriority(Priority.Low)]
+	private static void AllInOne_EnableCommand(Tameable __instance, Humanoid user, bool hold, bool alt, out bool __state, bool __runOriginal)
 	{
 		__state = false;
+		if (!__runOriginal) return;
 		if (Settings.Ready && AllInOnePlugin.CommandAllTamed != null && AllInOnePlugin.CommandAllTamed.Value && !(hold || alt) && !__instance.m_commandable && !(user == null) && !(user != Player.m_localPlayer) && !(__instance.m_unsummonDistance > 0f) && !(__instance.m_unsummonOnOwnerLogoutSeconds > 0f) && !(__instance.GetComponent<MonsterAI>() == null) && __instance.IsTamed())
 		{
 			__instance.m_commandable = true;
@@ -16,7 +18,8 @@ internal static class Patch_Tameable_Interact_Command
 		}
 	}
 
-	private static void Finalizer(Tameable __instance, bool __state)
+	[HarmonyFinalizer]
+	private static void AllInOne_RestoreCommand(Tameable __instance, bool __state)
 	{
 		if (__state)
 		{

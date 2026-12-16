@@ -15,6 +15,20 @@ Check(CraftRewardRules.Refund(20, 0, 2, true) == 0, "Discounted gear never recei
 Check(CraftRewardRules.Refund(20, 1, 2, false) == 2, "Keep the stronger refund.");
 Check(CraftRewardRules.Refund(1, 12, 3, false) == 1, "Refund cannot exceed the cost.");
 Check(CraftRewardRules.Refund(0, 1, 2, false) == 0, "No-cost crafts cannot trigger a refund.");
+var payment = new CraftPayment<int>();
+var recipe = new[] { 10, 4 };
+var luckyCraft = new[] { 0, recipe[1] };
+foreach (bool containers in new[] { false, true })
+{
+    payment.Record(luckyCraft, !containers, containers);
+    var paid = payment.Take();
+    Check(CraftRewardRules.Refund(paid[0], 5, 2, false) == 0 && paid[1] == 4 && recipe[0] == 10,
+        "LuckyCraft exempts only the free ingredient without changing the recipe.");
+    Check(payment.Take() == null, "The same payment cannot grant another refund.");
+}
+payment.Record(recipe, true, false);
+payment.Record(luckyCraft, false, false);
+Check(payment.Take() == null, "A cancelled or failed payment cannot reuse an earlier debit.");
 var streak = new CookingStreak();
 float batch = streak.Earn(2, 1, 10, 4, 4, .1f, 1);
 streak.Reset();

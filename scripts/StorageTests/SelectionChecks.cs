@@ -85,6 +85,43 @@ static class SelectionChecks
 			otherBox.GetInventory().GetItemAt(0, 0).m_stack == 50 &&
 			occupied.GetInventory().GetItemAt(0, 0).m_stack == 7, "Deposit changed item totals.");
 		Console.WriteLine("Warehouse deposits, cross-box merges, overflow, partial capacity and no swaps passed.");
+		const string seedBag = "$OH_Seedbag";
+		var seeds = new Item { m_stack = 1, m_dropPrefab = new Prefab { name = "CarrotSeeds" } };
+		var stone = new Item { m_stack = 1, m_dropPrefab = new Prefab { name = "Stone" } };
+		var barrel = new Inventory(seedBag, null, 1, 1);
+		check(ChestOrder.Capacity(barrel, stone, ChestOrder.Any) > 0, "Absent food barrel plugin restricted a chest.");
+		FoodBarrelRules.Shutdown();
+		var plugin = new BepInEx.Bootstrap.Chainloader.Plugin();
+		BepInEx.Bootstrap.Chainloader.PluginInfos["gravebear.odinsfoodbarrels"] = plugin;
+		FoodBarrelRules.Initialize();
+		int columns = 1, rows = 1;
+		FoodBarrelRules.ApplySize("OH_Meat_Freezer", ref columns, ref rows);
+		check(columns == 5 && rows == 10, "Warehouse used prefab dimensions for a resized food barrel.");
+		OdinsFoodBarrels.ContainerSizeMan.Rows.Value = 3;
+		FoodBarrelRules.ApplySize("OH_Meat_Freezer", ref columns, ref rows);
+		check(rows == 3, "Warehouse retained stale food barrel dimensions.");
+		check(ChestOrder.Capacity(barrel, stone, ChestOrder.Any) == 0 &&
+			ChestOrder.Insert(barrel, seeds, new(0, 0)), "Food barrel allowlist not applied to deposits.");
+		var swap = new ChestOrder { Kind = ActionKind.Put, Slot = new(0, 0), Offer = stone, Expected = seeds, Amount = 1 };
+		check(!swap.AllowsOffers(seedBag) && !swap.Apply(barrel) && barrel.GetItemAt(0, 0).m_dropPrefab == seeds.m_dropPrefab,
+			"An incompatible swap replaced the contents of a food barrel.");
+		var multi = new ChestOrder { Kind = ActionKind.Put, Parts = [new() { Offer = seeds }, swap] };
+		check(!multi.AllowsOffers(seedBag) && multi.AllowsOffers("chest"), "Batch barrel restrictions leaked or skipped an item.");
+		var ordinary = new Container();
+		var plan = WarehouseDeposit.Plan([new Container { m_name = seedBag }, ordinary], stone, 1);
+		check(plan.Count == 1 && plan[0].Box == ordinary, "Warehouse selected a restricted barrel ahead of a valid chest.");
+		plugin.Config.Seeds.Value = " Stone, ,Stone ";
+		check(OdinsFoodBarrels.RestrictContainers.Allowed.SetEquals(["Stone"]),
+			"Server configuration did not update the native food barrel allowlist.");
+		check(swap.AllowsOffers(seedBag) && swap.Apply(barrel), "Snapshot retained an outdated barrel list.");
+		plugin.Config.Seeds.Value = "CarrotSeeds";
+		var withdraw = new ChestOrder { Kind = ActionKind.Take, Slot = new(0, 0), Expected = stone, Amount = 1 };
+		check(!swap.AllowsOffers(seedBag) && withdraw.AllowsOffers(seedBag) && withdraw.Apply(barrel) &&
+			barrel.m_inventory.Count == 0, "Restored rules prevented withdrawal of old stock.");
+		FoodBarrelRules.Shutdown();
+		plugin.Config.Seeds.Value = "Stone";
+		check(OdinsFoodBarrels.RestrictContainers.Allowed.SetEquals(["CarrotSeeds"]), "Stale barrel event handler.");
+		Console.WriteLine("Food barrel allowlist sync, batch, swap, old stock and inventory selection checks passed.");
 		var target = new Inventory("bag", null, 3, 2);
 		target.m_inventory.Add(new Item { m_gridPos = new(1, 1), m_stack = 47 });
 		var slots = new DropSlots(target, new(2, 1), false, (pos, _) => pos.y == 0 || pos.x == 0);
@@ -261,7 +298,7 @@ class Container(int width = 1)
 	public ZNetView m_nview;
 	private readonly Inventory inventory = new("warehouse", null, width, 1);
 	public Inventory GetInventory() => inventory;
-	public string m_name => "chest";
+	public string m_name = "chest";
 	public static implicit operator bool(Container c) => c != null;
 }
 static class DrawerRules { public static bool Accepts(Container box, Item item) => true; }
@@ -284,10 +321,60 @@ class Inventory(string name, object background, int width, int height)
 }
 namespace UnityEngine { class GameObject
 {
+	public string name = "item";
 	public static readonly Prefab Instance = new();
 	public static implicit operator bool(Prefab p) => p != null;
 	public bool TryGetComponent(out ItemDrop drop) { drop = new(); return true; }
 } }
+namespace BepInEx.Bootstrap
+{
+	static class Chainloader
+	{
+		internal class Plugin
+		{
+			internal Plugin Instance => this;
+			internal readonly Configuration.ConfigFile Config = new();
+		}
+		internal static readonly Dictionary<string, Plugin> PluginInfos = new();
+	}
+}
+namespace BepInEx.Configuration
+{
+	class ConfigEntry<T>
+	{
+		private T value;
+		public T Value { get => value; set { this.value = value; SettingChanged?.Invoke(this, EventArgs.Empty); } }
+		public event EventHandler SettingChanged;
+	}
+	class ConfigFile
+	{
+		internal readonly ConfigEntry<string> Seeds = new() { Value = "CarrotSeeds,TurnipSeeds" };
+		internal bool TryGetEntry(string section, string key, out ConfigEntry<string> entry)
+		{
+			entry = Seeds;
+			return section == "OdinsSeedBag" && key == "Allowed Items";
+		}
+	}
+}
+namespace OdinsFoodBarrels
+{
+	using BepInEx.Configuration;
+	static class ContainerSizeMan
+	{
+		internal static readonly ConfigEntry<int> Rows = new() { Value = 10 };
+		private static readonly Dictionary<string, (ConfigEntry<int>, ConfigEntry<int>)> _sizedContainers =
+			new() { ["OH_Meat_Freezer"] = (new() { Value = 5 }, Rows) };
+	}
+	static class RestrictContainers
+	{
+		internal static HashSet<string> Allowed = ["CarrotSeeds", "TurnipSeeds"];
+		public static bool IsRestrictedContainer(string name, out HashSet<string> allowed)
+		{
+			allowed = Allowed;
+			return name == "$OH_Seedbag";
+		}
+	}
+}
 class ObjectDB
 {
 	public static ObjectDB instance = new();

@@ -36,6 +36,7 @@ internal static class StorageDomain
 
 	internal static void Tick()
 	{
+		FoodBarrelRules.Initialize();
 		ChestModule.Tick();
 		GroundStorage.Tick();
 		LogisticsAuthority.Tick();
@@ -63,6 +64,7 @@ internal static class StorageDomain
 
 	internal static void Shutdown()
 	{
+		FoodBarrelRules.Shutdown();
 		if (!Settings.Dedicated) { GridSelection.Clear(); NearbyStorageWindow.Close(); }
 		Loc.Changed -= ButtonRenderer.RefreshLabels;
 		GroundStorage.Reset();

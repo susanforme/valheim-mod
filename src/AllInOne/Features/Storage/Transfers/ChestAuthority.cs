@@ -263,6 +263,7 @@ internal static class ChestAuthority
 		if (!ContainerAccess.Allows(box, zdo, player)) { failure = Failure.Access; return false; }
 		if (order.Parts != null && (!order.ValidSelection() || !Logistics.LogisticsModule.StorageType(box)))
 			return Reject(zdo, order, "selection");
+		if (!order.AllowsOffers(box.m_name)) return Reject(zdo, order, "container.rules");
 		if (order.Warehouse)
 		{
 			var target = Logistics.LogisticsWorld.FindBox(zdo);

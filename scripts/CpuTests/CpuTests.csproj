@@ -8,6 +8,7 @@
   <ItemGroup>
     <PackageReference Include="Mono.Cecil" Version="0.10.4" PrivateAssets="all" />
     <PackageReference Include="Pfhoenix.Valheim.ModProjectReferences" Version="1.0.26" GeneratePathProperty="true" ExcludeAssets="all" NoWarn="NU1701" />
+    <None Include="$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/bepinex.dll" Link="BepInEx.dll" CopyToOutputDirectory="PreserveNewest" />
     <Reference Include="assembly_valheim;assembly_utils;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.ParticleSystemModule;UnityEngine.AIModule;0Harmony;Splatform">
       <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
     </Reference>

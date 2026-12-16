@@ -118,7 +118,7 @@ internal class Crafting
 	{
 		[HarmonyTranspiler]
 		[HarmonyPatch("DoCrafting")]
-		public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+		public static IEnumerable<CodeInstruction> AllInOne_InsertCraftingRefund(IEnumerable<CodeInstruction> instructions)
 		{
 			return InsertCraftingRefund(instructions, "DoCrafting");
 		}
@@ -218,6 +218,8 @@ internal class Crafting
 
 	private static readonly MethodInfo ConsumeResourcesMethod = AccessTools.Method(typeof(Player), "ConsumeResources");
 
+	[ThreadStatic] internal static CraftPayment<Piece.Requirement> Payment;
+
 	private static int PendingCraftQuality = 0;
 
 	private static string PendingCraftPrefab = null;
@@ -226,6 +228,7 @@ internal class Crafting
 
 	internal static void ResetSession()
 	{
+		Payment = default;
 		PendingCraftQuality = AppliedCraftQuality = 0;
 		PendingCraftPrefab = null;
 	}
@@ -319,6 +322,8 @@ internal class Crafting
 
 	private static void DetermineCraftingRefund(InventoryGui instance)
 	{
+		var requirements = Payment.Take();
+		if (requirements == null) return;
 		try
 		{
 			var player = Player.m_localPlayer;
@@ -339,7 +344,7 @@ internal class Crafting
 			float chance = PerkConfig.ChanceForMaterialReturn.Value * factor;
 			int runs = instance.m_multiCrafting ? instance.m_multiCraftAmount : 1;
 			var dictionary = new Dictionary<ItemDrop, int>();
-			foreach (var requirement in instance.m_craftRecipe.m_resources)
+			foreach (var requirement in requirements)
 			{
 				if (requirement == null || !requirement.m_resItem) continue;
 				bool bulk = mastery == requirement;

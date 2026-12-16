@@ -2,7 +2,9 @@
 
 基于 [leka2002 的 Unbound v41](https://www.nexusmods.com/valheim/mods/3702) 整理。项目使用 .NET Framework 4.8，主插件与移植模块编译到同一个 `AllInOne.dll`。
 
-[中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
+[中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json) · [整合包兼容检查](Compatibility.md)
+
+**48.1.8** 地形碰撞烘焙兼容四季更替 1.11.0 的积雪更新。清雪、灵兽和鞍包交互不再重复处理。修复骑乘拾取范围叠加、幸运制作免耗材料返还、食材桶存入限制与远端容量不一致的问题。房主、加入者和专服请一起更新主插件和预加载器并重启。
 
 **48.1.7** 修复地形顶点颜色和碰撞烘焙补丁未注册的问题。生物感知预筛兼容 Server Devcommands 1.120，场景日志增加各项兼容状态。联机请一起更新主插件和预加载器并重启。
 

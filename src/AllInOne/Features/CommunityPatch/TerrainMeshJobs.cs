@@ -33,6 +33,12 @@ internal static class TerrainMeshJobs
 		if (type == null) return false;
 		return (target, owner, type.FullName, method.Name) switch
 		{
+			// Seasons finds this target via TargetMethods. It invalidates snow
+			// after Assign has joined the bake and published the original mesh.
+			("RebuildCollisionMesh", "shudnal.Seasons", "Seasons.Heightmap_Geometry_SnowCover", "Postfix")
+				=> ModHooks.Matches(owner, "1.11.0", type.Assembly) && method.IsStatic &&
+					method.ReturnType == typeof(void) && method.GetParameters() is { Length: 1 } args &&
+					args[0].ParameterType == typeof(Heightmap),
 			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_TerrainColor", "Prefix" or "Finalizer") or
 			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_UpdateProtectedHmap", "Postfix")
 				=> ModHooks.Matches(owner, "1.11.0", type.Assembly),
@@ -43,17 +49,25 @@ internal static class TerrainMeshJobs
 		};
 	}
 
-	private static bool Wrappers(MethodInfo method)
+	private static string RejectedHook(MethodInfo method) =>
+		method == null ? "MethodCount!=1" : RejectedHook(method.Name, Harmony.GetPatchInfo(method));
+
+	internal static string RejectedHook(string target, Patches info)
 	{
-		if (method == null) return false;
-		var info = Harmony.GetPatchInfo(method);
-		if (info == null) return true;
-		foreach (var patch in info.Transpilers)
-			if (patch.owner != AllInOnePlugin.PluginGuid) return false;
-		foreach (var group in new[] { info.Prefixes, info.Postfixes, info.Finalizers })
-			foreach (var patch in group)
-				if (patch.owner != AllInOnePlugin.PluginGuid && !KnownWrapper(method.Name, patch.owner, patch.PatchMethod)) return false;
-		return info.ILManipulators.Count == 0;
+		if (info == null) return null;
+		foreach (var (stage, group) in new[] {
+			(HarmonyPatchType.Prefix, info.Prefixes), (HarmonyPatchType.Postfix, info.Postfixes),
+			(HarmonyPatchType.Finalizer, info.Finalizers), (HarmonyPatchType.Transpiler, info.Transpilers),
+			(HarmonyPatchType.ILManipulator, info.ILManipulators) })
+		foreach (var patch in group)
+		{
+			if (patch.owner == AllInOnePlugin.PluginGuid && stage != HarmonyPatchType.ILManipulator) continue;
+			var hook = patch.PatchMethod;
+			if (stage is HarmonyPatchType.Prefix or HarmonyPatchType.Postfix or HarmonyPatchType.Finalizer &&
+				hook?.Name == stage.ToString() && KnownWrapper(target, patch.owner, hook)) continue;
+			return $"{stage} {patch.owner} {hook?.DeclaringType?.FullName}.{hook?.Name}";
+		}
+		return null;
 	}
 
 	internal static bool SeasonColors(Patches info, bool interpolated, out VertexGrid.EdgeColor callback)
@@ -93,7 +107,7 @@ internal static class TerrainMeshJobs
 		// alone also implicates unrelated mods when only a helper has changed.
 		string rejected = null;
 		if (!colorHook) rejected = nameof(AllInOne_Render);
-		else if (!Wrappers(render)) rejected = nameof(Wrappers);
+		else if (RejectedHook(render) is { } renderHook) rejected = renderHook;
 		else if (blend?.GetMethodBody()?.GetILAsByteArray().Length != 157 ||
 			!SeasonColors(Harmony.GetPatchInfo(blend), true, out edge)) rejected = "GetBiomeColor(float,float)";
 		else if (sector?.GetMethodBody()?.GetILAsByteArray().Length != 83 ||
@@ -104,10 +118,13 @@ internal static class TerrainMeshJobs
 			new[] { typeof(float), typeof(float), typeof(float) }, null))) rejected = "DUtils.SmoothStep";
 		colors = rejected == null;
 		serialDistant = colors && (!QueryHooks.Exclusive(biome) || !BiomeMap.CompatibleSamplers(render));
-		bake = colors && bakeHook && Wrappers(QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh")) &&
-			Wrappers(QueryHooks.Unique(typeof(Heightmap), "Regenerate"));
 		if (!colors) QueryHooks.Warn(typeof(Heightmap), "RebuildRenderMesh", rejected);
-		else if (!bake) QueryHooks.Warn(typeof(Heightmap), "RebuildCollisionMesh");
+		else if (!bakeHook) QueryHooks.Warn(typeof(Heightmap), "RebuildCollisionMesh", nameof(AllInOne_Collision));
+		else if (RejectedHook(QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh")) is { } collision)
+			QueryHooks.Warn(typeof(Heightmap), "RebuildCollisionMesh", collision);
+		else if (RejectedHook(QueryHooks.Unique(typeof(Heightmap), "Regenerate")) is { } regenerate)
+			QueryHooks.Warn(typeof(Heightmap), "Regenerate", regenerate);
+		else bake = true;
 	}
 
 	// The worker never owns a Unity object. Always join, even if preparing colors

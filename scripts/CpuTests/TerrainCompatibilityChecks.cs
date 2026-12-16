@@ -51,6 +51,20 @@ static class TerrainCompatibilityChecks
     {
         const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
         const string seasons = "shudnal.Seasons";
+        const string collision = "RebuildCollisionMesh";
+        var snow = Hook(typeof(Seasons.Heightmap_Geometry_SnowCover), "Postfix", seasons);
+        var bake = Hook(typeof(TerrainMeshJobs), "AllInOne_Collision", AllInOnePlugin.PluginGuid);
+        var combined = new Patches([], [snow], [bake], [], []);
+        Require(TerrainMeshJobs.RejectedHook(collision, combined) == null &&
+            TerrainMeshJobs.RejectedHook(collision, new Patches([], [], [bake], [], [])) == null,
+            "Snow invalidation runs after the mesh handoff and must not block baking");
+        var unknown = Hook(typeof(Seasons.Heightmap_GetBiomeColor_TerrainColor), "Postfix", seasons);
+        Require(TerrainMeshJobs.RejectedHook("Regenerate", combined) != null &&
+            TerrainMeshJobs.RejectedHook(collision, new Patches([snow], [], [bake], [], [])) != null &&
+            TerrainMeshJobs.RejectedHook(collision, new Patches([], [], [snow, bake], [], [])) != null &&
+            TerrainMeshJobs.RejectedHook(collision, new Patches([], [snow, unknown], [bake], [], []))
+                ?.Contains("Seasons.Heightmap_GetBiomeColor_TerrainColor.Postfix") == true,
+            "A different target, stage or extra hook should preserve the original collision code and name the offender");
         var color = typeof(Seasons.Heightmap_GetBiomeColor_TerrainColor);
         var edge = Hook(typeof(Seasons.Heightmap_GetBiomeColor_BiomesEdgeFix), "Postfix", seasons);
         Require(TerrainMeshJobs.SeasonColors(new Patches([], [], [], [], []), true, out var empty) && empty == null,
@@ -112,6 +126,10 @@ namespace HypnoCode.Sea
 
 namespace Seasons
 {
+    static class Heightmap_Geometry_SnowCover
+    {
+        static void Postfix(Heightmap __instance) {}
+    }
     static class Heightmap_GetBiomeColor_TerrainColor
     {
         static void Prefix() {}

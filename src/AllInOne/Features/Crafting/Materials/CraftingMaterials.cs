@@ -319,15 +319,26 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(Player), nameof(Player.ConsumeResources))]
 	private static class ConsumeResourcesPatch
 	{
+		[HarmonyPrefix]
 		[HarmonyPriority(Priority.Last)]
-		private static bool Prefix(Player __instance, Piece.Requirement[] requirements, int qualityLevel, int itemQuality, int multiplier, bool __runOriginal)
+		private static bool AllInOne_ConsumeResources(Player __instance, Piece.Requirement[] requirements, int qualityLevel, int itemQuality, int multiplier, bool __runOriginal, out bool __state)
 		{
+			__state = false;
 			if (!__runOriginal || !UsesContainers(__instance)) return true;
 			using var context = CraftingContext.Enter();
 			var plan = requirements == pendingRequirements ? pending : requirements == placementRequirements ? placement : null;
 			bool ready = plan != null || Prepare(__instance, requirements, qualityLevel, itemQuality, multiplier, out plan);
-			if (!ready || !plan.Commit()) __instance.Message(MessageHud.MessageType.Center, "$msg_missingrequirement");
+			__state = ready && plan.Commit();
+			if (!__state) __instance.Message(MessageHud.MessageType.Center, "$msg_missingrequirement");
 			return false;
+		}
+
+		[HarmonyPostfix]
+		private static void AllInOne_RecordCraftPayment(Player __instance, Piece.Requirement[] requirements, int qualityLevel,
+			bool __runOriginal, bool __state)
+		{
+			if (__instance == Player.m_localPlayer && qualityLevel > 0)
+				SkillFeatures.Crafting.Payment.Record(requirements, __runOriginal, __state);
 		}
 	}
 }

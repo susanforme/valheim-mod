@@ -7,8 +7,11 @@ namespace AllInOne;
 [HarmonyPatch(typeof(Player), "Repair")]
 internal static class Patch_Player_Repair_Area
 {
-	private static bool Prefix(Player __instance, ItemDrop.ItemData toolItem)
+	[HarmonyPrefix, HarmonyPriority(Priority.Low)]
+	private static bool AllInOne_RepairArea(Player __instance, ItemDrop.ItemData toolItem, bool __runOriginal)
 	{
+		// Seasons routes the hoe's snow-clearing action through a repair piece.
+		if (!__runOriginal) return false;
 		float radius = AllInOnePlugin.AreaRepairRadius.Value;
 		if (!Settings.Ready || radius <= 0f || __instance != Player.m_localPlayer ||
 			!__instance.InRepairMode() || toolItem == null) return true;

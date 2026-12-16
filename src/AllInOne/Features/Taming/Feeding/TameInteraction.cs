@@ -52,8 +52,11 @@ internal static class TameInteraction
 		else if (pending.Approved) Commit();
 	}
 
-	private static bool Prefix(Tameable __instance, Humanoid user, ItemDrop.ItemData item, ref bool __result)
+	[HarmonyPrefix, HarmonyPriority(Priority.Low)]
+	private static bool AllInOne_UseTamingItem(Tameable __instance, Humanoid user, ItemDrop.ItemData item, ref bool __result, bool __runOriginal)
 	{
+		// Epic Loot rejects item use on spirit animals before we can reserve food.
+		if (!__runOriginal) return false;
 		if (!TameModule.Active || Settings.Dedicated || !user || user != Player.m_localPlayer ||
 			!__instance.m_nview || !__instance.m_nview.IsValid() || !item?.m_dropPrefab) return true;
 		string id = item.m_dropPrefab.name;

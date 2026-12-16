@@ -6,9 +6,24 @@ using UnityEngine;
 
 namespace AllInOne;
 
+[HarmonyPatch(typeof(Player), "AutoPickup")]
 internal static class LootTweaksPickup
 {
 	private const float Vanilla = 2f;
+	private const string Horse = "Raelaziel.OdinHorse", Loot = "randyknapp.mods.epicloot";
+
+	// Both mods temporarily change the radius. HarmonyX orders finalizers like
+	// prefixes, so Epic Loot can restore a mounted radius after OdinHorse exits.
+	// Keep both bonuses for this call, never for the next physics tick.
+	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyBefore(Horse, Loot)]
+	private static void AllInOne_CaptureReach(Player __instance, out float? __state) =>
+		__state = __instance.m_autoPickupRange;
+
+	[HarmonyFinalizer, HarmonyPriority(Priority.Last), HarmonyAfter(Horse, Loot)]
+	private static void AllInOne_RestoreReach(Player __instance, float? __state)
+	{
+		if (__state.HasValue) __instance.m_autoPickupRange = __state.Value;
+	}
 
 	private static Player _player;
 

@@ -81,6 +81,14 @@ internal sealed class ChestOrder
 		return true;
 	}
 
+	internal bool AllowsOffers(string containerName)
+	{
+		if (Parts == null) return FoodBarrelRules.Allows(containerName, Offer);
+		foreach (var part in Parts)
+			if (!FoodBarrelRules.Allows(containerName, part.Offer)) return false;
+		return true;
+	}
+
 	internal bool Accepts(Container box)
 	{
 		if (Parts == null) return DrawerRules.Accepts(box, Offer);
@@ -196,6 +204,7 @@ internal sealed class ChestOrder
 
 	internal static int Capacity(Inventory inventory, Item item, Vector2i slot)
 	{
+		if (!FoodBarrelRules.Allows(inventory.GetName(), item)) return 0;
 		int max = item.m_shared.m_maxStackSize;
 		if (slot == Any)
 		{
@@ -264,6 +273,7 @@ internal sealed class ChestOrder
 			Offer != null && (Kind != ActionKind.Take || Amount != source.m_stack)) return false;
 		if (Offer != null)
 		{
+			if (!FoodBarrelRules.Allows(copy.GetName(), Offer)) return false;
 			var incoming = Offer.Clone();
 			incoming.m_gridPos = Slot;
 			copy.m_inventory[copy.m_inventory.IndexOf(source)] = incoming;

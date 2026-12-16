@@ -2,6 +2,23 @@ using System;
 
 namespace AllInOne.SkillFeatures;
 
+// The refund hook immediately follows ConsumeResources. A mod may replace the
+// requirements array there without changing the recipe (Epic Loot LuckyCraft).
+internal struct CraftPayment<T>
+{
+	private T[] paid;
+
+	internal void Record(T[] requirements, bool vanilla, bool containers) =>
+		paid = vanilla || containers ? requirements : null;
+
+	internal T[] Take()
+	{
+		var result = paid;
+		paid = null;
+		return result;
+	}
+}
+
 internal static class CraftRewardRules
 {
 	internal static float CookTime(float duration, float factor, float speed, float grace, bool burn)

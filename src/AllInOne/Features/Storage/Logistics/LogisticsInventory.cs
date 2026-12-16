@@ -288,7 +288,8 @@ internal static class LogisticsInventory
 	// and must not prevent filling the last partial stack in a full chest.
 	internal static bool StackCompatible(Item a, Item b) => ChestOrder.Stackable(a, b);
 
-	private static bool Accepts(Update box, Item item) => DrawerRules.Accepts(box.Box.Live, item) &&
+	private static bool Accepts(Update box, Item item) =>
+		FoodBarrelRules.Allows(box.Box.Prefab.m_name, item) && DrawerRules.Accepts(box.Box.Live, item) &&
 		(box.Box.Prefab.m_name != "piece_chest_drawer" ||
 			box.Copy.GetAllItems().All(candidate => candidate.m_dropPrefab == item.m_dropPrefab));
 

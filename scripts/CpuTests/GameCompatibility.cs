@@ -67,7 +67,67 @@ static class GameCompatibility
         var assembly = AssemblyLoadContext.GetLoadContext(typeof(GameCompatibility).Assembly).LoadFromAssemblyPath(path);
         CheckStations(assembly);
         CheckChestItems(assembly);
+        CheckPickupReach(assembly);
+        CheckHandledInteractions(assembly);
         CheckRewrites(assembly);
+    }
+
+    // HarmonyX continues calling prefixes after Seasons, Epic Loot or OdinHorse
+    // has handled the action. The other mod may deliberately return false.
+    static void CheckHandledInteractions(Assembly plugin)
+    {
+        foreach (var (type, hook) in new[] {
+            ("AllInOne.Patch_Player_Repair_Area", "AllInOne_RepairArea"),
+            ("AllInOne.Domestication.TameInteraction", "AllInOne_UseTamingItem"),
+            ("AllInOne.SkillFeatures.AnimalTaming+HandFeed", "AllInOne_HandFeed"),
+            ("AllInOne.Patch_Tameable_Interact_Command", "AllInOne_EnableCommand") })
+        {
+            var method = plugin.GetType(type, true).GetMethod(hook, BindingFlags.NonPublic | BindingFlags.Static);
+            if (hook == "AllInOne_HandFeed" ? !method.IsDefined(typeof(HarmonyPostfix)) :
+                !method.IsDefined(typeof(HarmonyPrefix)) || method.GetCustomAttribute<HarmonyPriority>()?.info.priority != Priority.Low)
+                throw new Exception($"Wrong patch order for {hook}");
+            var parameters = method.GetParameters();
+            if (!parameters.Any(p => p.Name == "__runOriginal")) throw new Exception($"Missing action guard on {hook}");
+            foreach (bool result in new[] { false, true })
+            {
+                object[] values = parameters.Select(p => p.Name switch
+                {
+                    "__runOriginal" => (object)false, "__result" or "__state" => result, _ => null
+                }).ToArray();
+                if (method.Invoke(null, values) is true || parameters.Any(p =>
+                    p.Name == "__state" && (bool)values[p.Position] ||
+                    p.Name == "__result" && (bool)values[p.Position] != result))
+                    throw new Exception($"Already handled action overwritten by {hook}");
+            }
+        }
+    }
+
+    static void CheckPickupReach(Assembly plugin)
+    {
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var type = plugin.GetType("AllInOne.LootTweaksPickup", true);
+        var capture = type.GetMethod("AllInOne_CaptureReach", flags);
+        var restore = type.GetMethod("AllInOne_RestoreReach", flags);
+        string[] owners = ["Raelaziel.OdinHorse", "randyknapp.mods.epicloot"];
+        if (!owners.All(capture.GetCustomAttribute<HarmonyBefore>().info.before.Contains) ||
+            !owners.All(restore.GetCustomAttribute<HarmonyAfter>().info.after.Contains))
+            throw new Exception("Pickup reach must wrap both temporary modifiers");
+        var player = (Player)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Player));
+        player.m_autoPickupRange = 4f;
+        for (int i = 0; i < 10; i++)
+        {
+            object[] args = [player, null];
+            capture.Invoke(null, args);
+            float horse = player.m_autoPickupRange;
+            player.m_autoPickupRange += 1.5f;
+            float loot = player.m_autoPickupRange;
+            player.m_autoPickupRange *= 1.5f;
+            if (player.m_autoPickupRange != 8.25f) throw new Exception("Mounted pickup range drifted");
+            player.m_autoPickupRange = horse;
+            player.m_autoPickupRange = loot;
+            restore.Invoke(null, args);
+            if (player.m_autoPickupRange != 4f) throw new Exception("Mounted pickup radius leaked");
+        }
     }
 
     static void CheckStations(Assembly plugin)

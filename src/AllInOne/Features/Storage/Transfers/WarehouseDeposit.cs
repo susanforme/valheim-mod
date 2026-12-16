@@ -18,6 +18,7 @@ internal static class WarehouseDeposit
 		int freeIndex = -1;
 		foreach (var box in boxes)
 		{
+			if (!FoodBarrelRules.Allows(box.m_name, item)) continue;
 			var inventory = box.GetInventory();
 			int before = remaining;
 			foreach (var other in inventory.GetAllItems())
