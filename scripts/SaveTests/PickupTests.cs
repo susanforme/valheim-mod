@@ -1,4 +1,5 @@
 using AllInOne;
+using AllInOne.InventoryFeatures.Storage;
 using Item = ExtraSlots.ItemDrop.ItemData;
 
 static class PickupTests
@@ -27,20 +28,32 @@ static class PickupTests
         if (AutomaticPickup.FindSlot(inventory) != new Vector2i(0, 0))
             throw new Exception("Only use the hotbar when regular cells are occupied");
 
-        var gear = new Item { m_shared = new() { m_itemType = Item.ItemType.Helmet, m_name = "helm" } };
-        var ammo = new Item { m_shared = new() { m_itemType = Item.ItemType.Ammo } };
-        if (AutomaticPickup.Allowed(player, gear) || !AutomaticPickup.Allowed(player, ammo))
-            throw new Exception("Unowned equipment must remain on ground, ammunition must stay eligible");
-        items.Add(new Item { m_shared = gear.m_shared });
-        if (!AutomaticPickup.Allowed(player, gear)) throw new Exception("Matching equipment is eligible");
-        items[^1].m_dropPrefab = new object();
-        gear.m_dropPrefab = new object();
-        if (AutomaticPickup.Allowed(player, gear)) throw new Exception("A shared name cannot override prefab identity");
-
         items.Clear();
+        var bag = new Inventory();
+        foreach (var type in new[] { Item.ItemType.Material, Item.ItemType.Consumable, Item.ItemType.Ammo, Item.ItemType.Helmet })
+        {
+            var ground = new Item { m_shared = new() { m_itemType = type }, m_dropPrefab = new object() };
+            var owned = new Item { m_shared = ground.m_shared, m_dropPrefab = ground.m_dropPrefab };
+            bool eligible = type != Item.ItemType.Helmet;
+            if (AutomaticPickup.Allowed(player, ground)) throw new Exception($"Unowned {type} must stay on ground");
+            items.Add(owned);
+            if (AutomaticPickup.Allowed(player, ground) != eligible) throw new Exception($"Inventory match for {type}");
+            items.Clear();
+            bag.m_inventory.Add(owned);
+            BackpackAccess.Equipped = bag;
+            if (AutomaticPickup.Allowed(player, ground) != eligible) throw new Exception($"Equipped bag match for {type}");
+            owned.m_stack = 0;
+            if (AutomaticPickup.Allowed(player, ground)) throw new Exception("An empty stack cannot qualify");
+            owned.m_stack = 1;
+            owned.m_dropPrefab = new object();
+            if (AutomaticPickup.Allowed(player, ground)) throw new Exception("A shared name cannot override prefab identity");
+            BackpackAccess.Equipped = null;
+            bag.m_inventory.Clear();
+        }
+
         var drop = new Item { m_stack = 4 };
         items.Add(new Item { m_stack = 8, Quick = true });
-        if (!AutomaticPickup.CanAdd(inventory, drop, -1) || AutomaticPickup.Weight(drop, -1) != 3 || items[0].m_stack != 8 || drop.m_stack != 4)
+        if (!AutomaticPickup.Allowed(player, drop) || !AutomaticPickup.CanAdd(inventory, drop, -1) || AutomaticPickup.Weight(drop, -1) != 3 || items[0].m_stack != 8 || drop.m_stack != 4)
             throw new Exception("Two discounted units plus two regular units without mutating the drop");
         items[0].m_quality++;
         if (!AutomaticPickup.CanAdd(inventory, drop, -1) || AutomaticPickup.Weight(drop, -1) != 4) throw new Exception("No discount from incompatible stacks");
@@ -63,7 +76,7 @@ static class PickupTests
         InventoryInteraction.Player_AutoPickup_PreventAutoPickupInExtraSlots.preventAddItem = false;
         if (!AutomaticPickup.CanAdd(inventory, drop, -1) || AutomaticPickup.Weight(drop, -1) != 2)
             throw new Exception("Quick slot discount for new stacks");
-        Console.WriteLine("Automatic pickup order, equipment filter and projected stack weight passed.");
+        Console.WriteLine("Automatic pickup order, carried item filter, gear exclusion and projected stack weight passed.");
     }
 }
 
@@ -78,7 +91,11 @@ namespace AllInOne
 }
 namespace AllInOne.InventoryFeatures.Storage
 {
-    static class BackpackAccess { public static bool TryInventory(Player p, bool on, out Inventory inv) { inv = null; return false; } }
+    static class BackpackAccess
+    {
+        internal static Inventory Equipped;
+        public static bool TryInventory(Player p, bool on, out Inventory inv) { inv = Equipped; return on && inv != null; }
+    }
     static class StoreToBackpack
     {
         public static bool ShouldStoreToBackpack(Player p, Item item, out Inventory inv)
@@ -103,12 +120,12 @@ namespace ExtraSlots
     {
         public partial class ItemData
         {
-            public enum ItemType { Material, Ammo, Helmet }
+            public enum ItemType { Material, Consumable, Ammo, Helmet }
             public class SharedData { public ItemType m_itemType; public string m_name = "resource"; public int m_maxStackSize = 10; }
             public SharedData m_shared = new();
             public int m_worldLevel = 0, m_quality = 1;
             public object m_dropPrefab = null;
-            public bool IsEquipable() => m_shared.m_itemType != ItemType.Material;
+            public bool IsEquipable() => m_shared.m_itemType is ItemType.Ammo or ItemType.Helmet;
             public float GetWeight(int stack = -1) => stack < 0 ? m_stack : stack;
         }
     }

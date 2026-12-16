@@ -13,20 +13,20 @@ internal static class AutomaticPickup
 	internal static bool Allowed(Player player, Item item)
 	{
 		if (!Settings.Ready || player == null || player != Player.m_localPlayer || item?.m_shared == null) return false;
-		// Ammo is equipable in Valheim, but is a consumable just like food.
-		if (!item.IsEquipable() || item.m_shared.m_itemType == Item.ItemType.Ammo) return true;
-		return HasSameEquipment(player.GetInventory(), item) ||
-			BackpackAccess.TryInventory(player, true, out var bag) && HasSameEquipment(bag, item);
+		// Valheim marks ammunition as equipable. Replenish it like other consumables.
+		if (item.IsEquipable() && item.m_shared.m_itemType != Item.ItemType.Ammo) return false;
+		return HasSameItem(player.GetInventory(), item) ||
+			BackpackAccess.TryInventory(player, true, out var bag) && HasSameItem(bag, item);
 	}
 
-	private static bool HasSameEquipment(Inventory inventory, Item item)
+	private static bool HasSameItem(Inventory inventory, Item item)
 	{
 		foreach (var owned in inventory.GetAllItems())
 		{
 			if (owned?.m_shared == null || owned.m_stack <= 0 || owned.m_shared.m_itemType != item.m_shared.m_itemType) continue;
 			if (owned.m_dropPrefab != null && item.m_dropPrefab != null
 				? owned.m_dropPrefab == item.m_dropPrefab
-				: owned.m_shared.m_name == item.m_shared.m_name) return true;
+				: !string.IsNullOrEmpty(item.m_shared.m_name) && owned.m_shared.m_name == item.m_shared.m_name) return true;
 		}
 		return false;
 	}
