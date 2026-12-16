@@ -1,7 +1,6 @@
 // Device-specific processing adapted from LazyVikings. See Modules.md.
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -46,8 +45,7 @@ public class FermenterPatch
 
 	private static bool DepositToContainers(Fermenter __instance, ref Fermenter.ItemConversion itemConversion)
 	{
-		if (!AllInOne.Settings.StationRules || DeviceRules._enableFermenter.Value == Toggle.Off ||
-			!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() ||
+		if (!__instance || !DeviceSupply.CanRun(__instance.m_nview) || DeviceRules._enableFermenter.Value == Toggle.Off ||
 			DeviceRules._fermenterAutomation.Value == Automation.Fuel) return false;
 		float radius = DeviceRules._fermenterRadius.Value;
 		bool flag = DeviceRules._fermenterIgnorePrivateAreaCheck.Value == Toggle.On;
@@ -71,35 +69,22 @@ public class FermenterPatch
 		return false;
 	}
 
-	private static void Tap(Fermenter __instance)
-	{
-		if (!AllInOne.Settings.StationRules || DeviceRules._enableFermenter.Value == Toggle.Off ||
-			!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
-		if (DeviceRules._fermenterAutomation.Value == Automation.Deposit || DeviceRules._fermenterAutomation.Value == Automation.Both)
-		{
-			__instance.m_nview.InvokeRPC("RPC_Tap");
-		}
-	}
-
 	internal static void Supply(Fermenter __instance)
 	{
-		if ((int)__instance.GetStatus() == 3)
+		if (!__instance || !DeviceSupply.CanRun(__instance.m_nview) || DeviceRules._enableFermenter.Value == Toggle.Off) return;
+		var mode = DeviceRules._fermenterAutomation.Value;
+		var status = __instance.GetStatus();
+		if (status == Fermenter.Status.Ready)
 		{
-			Tap(__instance);
+			if (mode is Automation.Deposit or Automation.Both) __instance.m_nview.InvokeRPC("RPC_Tap");
 			return;
 		}
-		if (!AllInOne.Settings.StationRules || DeviceRules._enableFermenter.Value == Toggle.Off ||
-			!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
-		if (DeviceRules._fermenterAutomation.Value == Automation.Deposit || __instance.GetStatus() != Fermenter.Status.Empty ||
-			!__instance.m_hasRoof || __instance.m_exposed)
-		{
-			return;
-		}
-		Stopwatch gameObjectStopwatch = DeviceSupply.GetGameObjectStopwatch(__instance.gameObject);
-		if (gameObjectStopwatch.IsRunning && gameObjectStopwatch.ElapsedMilliseconds <= 1000)
-		{
-			return;
-		}
+		if (mode == Automation.Deposit || status != Fermenter.Status.Empty || !__instance.m_hasRoof || __instance.m_exposed) return;
+		DeviceSupply.SupplyWhenDue(__instance, Scan);
+	}
+
+	private static void Scan(Fermenter __instance)
+	{
 		float radius = DeviceRules._fermenterRadius.Value;
 		bool flag = DeviceRules._fermenterIgnorePrivateAreaCheck.Value == Toggle.On;
 		var sources = DeviceSupply.GetNearbyContainers(__instance.gameObject, radius, !flag);
@@ -110,10 +95,8 @@ public class FermenterPatch
 				if (conversion == null || !conversion.m_from || !sources.TryTake(box,
 					conversion.m_from.m_itemData.m_shared.m_name, DeviceSupply.Reserve, out var cheated)) continue;
 				__instance.m_nview.InvokeRPC("RPC_AddItem", conversion.m_from.gameObject.name.GetStableHashCode(), cheated);
-				gameObjectStopwatch.Restart();
 				return;
 			}
 		}
-		gameObjectStopwatch.Restart();
 	}
 }

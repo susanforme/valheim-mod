@@ -1,3 +1,4 @@
+using AllInOne.Terrain.Caves.Voxels;
 using System;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
@@ -8,6 +9,12 @@ namespace AllInOne.CommunityPatch;
 [HarmonyPatch(typeof(TerrainComp), "Update")]
 internal static class DeferredTerrain
 {
+	private static void Postfix(TerrainComp __instance)
+	{
+		if (__instance.m_initialized && __instance.m_hmap)
+			VoxelWorld.PollComp(__instance);
+	}
+
 	private sealed class Retry { internal float After; }
 	private static readonly ConditionalWeakTable<TerrainComp, Retry> Waiting = new();
 

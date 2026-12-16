@@ -7,7 +7,7 @@ namespace HarmonyLib
     static partial class AccessTools { public static MethodInfo Method(Type type, string name, Type[] signature = null) => null; }
 }
 
-namespace UnityEngine { class Component : Object {} }
+namespace UnityEngine { class Component : Object { public GameObject gameObject = new(); } }
 class Station : Component
 {
     public ZNetView m_nview = new();

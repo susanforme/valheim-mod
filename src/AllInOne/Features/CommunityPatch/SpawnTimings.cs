@@ -120,7 +120,7 @@ internal static class SpawnTimings
 	private static void HumanoidEnd(Humanoid __instance, SpawnTimer __state)
 	{
 		__state.Dispose();
-		if (__state.Start > 0 && __instance) waiting.GetOrCreateValue(__instance).Frame = Time.frameCount;
+		if (__state.Start > 0 && PerformanceMetrics.Enabled && __instance) waiting.GetOrCreateValue(__instance).Frame = Time.frameCount;
 	}
 
 	// GiveDefaultItems runs from Start, which can follow Spawn on a later

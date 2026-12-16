@@ -12,11 +12,8 @@ internal static class BoatsModule
 	internal static KeyboardShortcut TeleportBoatHotkey => config.Shortcut.Value;
 	internal static bool IsHotkeyConfigured => TeleportBoatHotkey.MainKey != KeyCode.None;
 	internal static ModLog Log => AllInOnePlugin.Log;
-	internal static bool DiagnosticsEnabled => Log.DebugEnabled;
-	internal static void LogDiagnostic(string message) { if (DiagnosticsEnabled) Log.LogDebug(message); }
 	internal static void Reset() => config?.Reset();
 	internal static void Tick() => config.Tick();
-	internal static void LogBoatDestination(string message) { Log.LogDebug(message); }
 
 	internal static void Bind()
 	{

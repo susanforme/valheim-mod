@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using AllInOne;
 using UnityEngine;
 
@@ -12,10 +11,11 @@ internal static class TransportAuthority
 {
 	private const int MaxBatch = 128;
 	private static ZRoutedRpc router;
-	private static readonly Dictionary<ZDOID, (long User, float Until)> Reservations = new();
+	private static readonly PendingRequests<ZDOID, (long User, float Until)> Reservations = new(
+		static (_, lease, now) => lease.Until < now);
 	private static readonly Dictionary<int, HashSet<ZDOID>> Requests = new();
 	private static readonly HashSet<ZDOID> Granted = new();
-	private static int serial;
+	private static readonly RequestSequence Departures = new();
 	private static float deadline, nextSweep;
 	private static Player waiting;
 
@@ -31,7 +31,7 @@ internal static class TransportAuthority
 		if (router != ZRoutedRpc.instance)
 		{
 			Reset();
-			Reservations.Clear();
+			Reservations.Entries.Clear();
 			router = ZRoutedRpc.instance;
 			if (router != null)
 			{
@@ -39,11 +39,10 @@ internal static class TransportAuthority
 				router.Register<ZPackage>(NetworkProtocol.TransportReply, ReceiveReply);
 			}
 		}
-		if (Reservations.Count != 0 && Time.unscaledTime >= nextSweep)
+		if (Reservations.Entries.Count != 0 && Time.unscaledTime >= nextSweep)
 		{
 			nextSweep = Time.unscaledTime + 5;
-			foreach (var id in Reservations.Where(r => r.Value.Until < Time.unscaledTime).Select(r => r.Key).ToList())
-				Reservations.Remove(id);
+			Reservations.Sweep(Time.unscaledTime);
 		}
 		if (waiting != null && (Requests.Count == 0 || Time.unscaledTime > deadline))
 		{
@@ -80,7 +79,8 @@ internal static class TransportAuthority
 		{
 			int count = Math.Min(MaxBatch, list.Count - start);
 			var packet = NetworkProtocol.CreatePacket();
-			packet.Write(++serial);
+			if (!Departures.TryIssue(out int serial)) return;
+			packet.Write(serial);
 			packet.Write((int)kind);
 			packet.Write(source?.Source ?? ZDOID.None);
 			packet.Write(mount);
@@ -118,8 +118,8 @@ internal static class TransportAuthority
 
 	private static bool Reserve(ZDOID id, long sender)
 	{
-		if (Reservations.TryGetValue(id, out var prior) && prior.User != sender && Time.unscaledTime < prior.Until) return false;
-		Reservations[id] = (sender, Time.unscaledTime + 15f);
+		if (Reservations.Entries.TryGetValue(id, out var prior) && prior.User != sender && Time.unscaledTime < prior.Until) return false;
+		Reservations.Entries[id] = (sender, Time.unscaledTime + 15f);
 		return true;
 	}
 
@@ -150,9 +150,8 @@ internal static class TransportAuthority
 	{
 		if (ZNet.instance == null || !ZNet.instance.IsServer() || !TransportModule.IsEnabled ||
 			ZDOMan.instance == null || ZNetScene.instance == null || packet == null || packet.Size() > 2048) return;
-		var peer = ZNet.instance.GetPeer(sender);
-		if (peer == null || !peer.IsReady()) return;
-		var player = ZDOMan.instance.GetZDO(peer.m_characterID);
+		var peer = PeerSession.GetClient(sender);
+		if (!WorldAccess.RemotePlayer(peer, out _, out _, out var player)) return;
 		try
 		{
 			if (!NetworkProtocol.TryReadHeader(packet)) return;
@@ -182,7 +181,7 @@ internal static class TransportAuthority
 			foreach (var id in allowed) reply.Write(id);
 			router.InvokeRoutedRPC(sender, NetworkProtocol.TransportReply, reply);
 		}
-		catch (Exception error) { TransportModule.LogDiagnostic("Rejected creature request: " + error.Message); }
+		catch (Exception error) { TransportModule.Diagnostics?.Write("Rejected creature request: " + error.Message); }
 	}
 
 	private static bool Check(ZDO player, ZDOID id, TransportTransitionKind kind, PortalContext context, bool mount, bool enemy)
@@ -233,6 +232,6 @@ internal static class TransportAuthority
 			Requests.Remove(token);
 			foreach (var id in approved) Grant(id);
 		}
-		catch (Exception error) { TransportModule.LogDiagnostic("Invalid creature approval: " + error.Message); }
+		catch (Exception error) { TransportModule.Diagnostics?.Write("Invalid creature approval: " + error.Message); }
 	}
 }

@@ -1,12 +1,6 @@
 // Adapted for AllInOne from blacks7ar-LazyVikings. See Modules.md for provenance.
-using System;
-using System.Diagnostics;
-using System.Runtime.CompilerServices;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
-
-
-
 using UnityEngine;
 
 namespace AllInOne.Stations
@@ -224,10 +218,8 @@ namespace AllInOne.Stations
 		Fuel,
 		Both
 	}
-	internal static class DeviceSupply
+	internal static partial class DeviceSupply
 	{
-		private static readonly ConditionalWeakTable<GameObject, Stopwatch> Stopwatches = new();
-
 		public static bool CheckOdinSteelWorksMod()
 		{
 			if (!Chainloader.PluginInfos.ContainsKey("org.bepinex.plugins.odinssteelworks"))
@@ -245,9 +237,6 @@ namespace AllInOne.Stations
 
 		internal static bool TakeFuel(AllInOne.ProductionContainers sources, ItemDrop fuel)
 			=> sources.TryTakeFuel(fuel, Reserve);
-
-		public static Stopwatch GetGameObjectStopwatch(GameObject gameObject) =>
-			Stopwatches.GetValue(gameObject, _ => new Stopwatch());
 	}
 	public enum Toggle
 	{

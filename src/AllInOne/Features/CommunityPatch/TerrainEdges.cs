@@ -178,9 +178,9 @@ internal static class TerrainEdges
 		z = i < w ? 0 : i < 2 * w ? i - w : i < 3 * w ? w : 4 * w - i;
 	}
 
-	internal static void Tick(long deadline)
+	internal static void Tick(long deadline, bool guarantee)
 	{
-		if (Work.Count == 0 || !FrameBudget.Available(deadline)) return;
+		if (Work.Count == 0 || !guarantee && !FrameBudget.Available(deadline)) return;
 		using var sample = PerformanceMetrics.Measure(WorkKind.Terrain);
 		for (int i = 0; i < 4 && Work.Count > 0; i++)
 		{
@@ -201,7 +201,7 @@ internal static class TerrainEdges
 				if (!reported) AllInOnePlugin.Log.LogWarning(Loc.T("CommunityPatch.edges.fallback", e.Message));
 				reported = true;
 			}
-			PerformanceMetrics.Count(WorkKind.Terrain, 1, pending: Work.Count);
+			if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Terrain, 1, pending: Work.Count);
 			if (!FrameBudget.Available(deadline)) break;
 		}
 	}

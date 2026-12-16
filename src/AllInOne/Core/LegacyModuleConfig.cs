@@ -75,6 +75,8 @@ internal static class LegacyModuleConfig
 		saved.Remove(new ConfigDefinition("Achievements.General", "EnableDebugMode"));
 
 		var directory = Path.GetDirectoryName(file.ConfigFilePath);
+		Read("Azumatt.HearthBelow", "HearthBelow");
+		Read("local.valheim.drypits", "DryPits");
 		Read("org.bepinex.plugins.network", "Network");
 		// The performance plugin takes precedence for the shared pathfinding option.
 		Read("valheimmods.ValPerfPatcher", "CommunityPatch");
@@ -263,8 +265,8 @@ internal static class LegacyModuleConfig
 				raw = Loc.TranslateChoice(raw, choices.AcceptableValues);
 			object value = TomlTypeConverter.ConvertToValue(raw, typeof(T));
 			if (value == null || range != null && !range.IsValid(value) ||
-				value is float f && (float.IsNaN(f) || float.IsInfinity(f)) ||
-				value is double d && (double.IsNaN(d) || double.IsInfinity(d)) ||
+				value is float f && !WorldRange.Finite(f) ||
+				value is double d && !WorldRange.Finite(d) ||
 				typeof(T).IsEnum && !typeof(T).IsDefined(typeof(FlagsAttribute), false) && !Enum.IsDefined(typeof(T), value) ||
 				value is KeyboardShortcut shortcut && shortcut.MainKey == KeyCode.None &&
 				raw.Length != 0 && !raw.Equals("None", StringComparison.OrdinalIgnoreCase))

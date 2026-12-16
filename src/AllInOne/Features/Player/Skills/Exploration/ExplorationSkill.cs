@@ -143,7 +143,7 @@ public sealed class ExplorationSkill : BaseSkill
 			return 64f;
 		}
 		float pixelSize = minimap.m_pixelSize;
-		return (pixelSize > 0f && !float.IsNaN(pixelSize) && !float.IsInfinity(pixelSize)) ? pixelSize : 64f;
+		return WorldRange.Positive(pixelSize) ? pixelSize : 64f;
 	}
 
 	private static float GetExploreRadiusFor(Player player, Minimap minimap, float callerRadius)
@@ -171,7 +171,7 @@ public sealed class ExplorationSkill : BaseSkill
 
 	private static void Award(Player player, float rawXp)
 	{
-		if (IsUsableLocalPlayer(player) && !(rawXp <= 0f) && !float.IsNaN(rawXp) && !float.IsInfinity(rawXp))
+		if (IsUsableLocalPlayer(player) && WorldRange.Positive(rawXp))
 		{
 			SkillXpRouter.Raise(player, Instance.SkillType, rawXp, "Exploration");
 		}

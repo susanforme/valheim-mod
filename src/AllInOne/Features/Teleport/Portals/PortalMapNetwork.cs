@@ -234,8 +234,8 @@ internal static class PortalMapNetwork
 		var net = ZNet.instance;
 		if (!net.IsServer() || !PortalMap.Enabled || !Connections.TryGetValue(rpc, out var state) ||
 			Time.unscaledTime < state.NextRequest || !NetworkProtocol.TryReadHeader(packet) || packet.Size() > 256) return;
-		var peer = net.GetPeer(rpc);
-		if (peer == null || !peer.IsReady() || peer.m_uid == ZNet.GetUID()) return;
+		var peer = PeerSession.GetClient(rpc);
+		if (peer == null) return;
 		try
 		{
 			string session = packet.ReadString();

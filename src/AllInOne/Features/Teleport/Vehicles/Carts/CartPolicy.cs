@@ -350,12 +350,12 @@ public static class CartServerPolicyValidator
 		{
 			CartPulledByCreaturesConfig cartPulledByCreaturesConfig = (carts.PulledByCreatures = new CartPulledByCreaturesConfig());
 		}
-		if (float.IsNaN(policy.Carts.SearchRadius) || policy.Carts.SearchRadius <= 0f || policy.Carts.SearchRadius > 100f)
+		if (!WorldRange.Positive(policy.Carts.SearchRadius) || policy.Carts.SearchRadius > 100f)
 		{
 			throw new InvalidDataException("Carts.SearchRadius must be between 0 and 100.");
 		}
-		if (float.IsNaN(policy.Placement.ForwardOffset) || float.IsNaN(policy.Placement.ReattachRadius) ||
-			policy.Placement.ForwardOffset <= 0f || policy.Placement.ForwardOffset > 20f || policy.Placement.ReattachRadius <= 0f || policy.Placement.ReattachRadius > 100f)
+		if (!WorldRange.Positive(policy.Placement.ForwardOffset) || policy.Placement.ForwardOffset > 20f ||
+			!WorldRange.Positive(policy.Placement.ReattachRadius) || policy.Placement.ReattachRadius > 100f)
 		{
 			throw new InvalidDataException("Placement.ForwardOffset must be between 0 and 20 and Placement.ReattachRadius must be between 0 and 100.");
 		}

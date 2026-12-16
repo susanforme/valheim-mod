@@ -26,6 +26,17 @@ internal sealed class ModLog(ManualLogSource source)
 	internal bool DebugEnabled => Level?.Value == LogOutput.Debug;
 	internal bool InfoEnabled => Level?.Value >= LogOutput.Info;
 
+	// Use Debug?.Write(...) so C# skips the entire argument expression, including
+	// calls to Unity and localization. A nullable struct needs no delegate or closure.
+	internal readonly struct DebugWriter(ModLog owner, string? prefix)
+	{
+		internal void Write(string message) => owner.LogDebug(prefix == null ? message : prefix + message);
+	}
+
+	internal DebugWriter? Debug => DebugWhen(true);
+	internal DebugWriter? DebugWhen(bool enabled, string? prefix = null) =>
+		enabled && DebugEnabled ? new DebugWriter(this, prefix) : null;
+
 	internal void Log(LogLevel level, object data)
 	{
 		var required = level switch

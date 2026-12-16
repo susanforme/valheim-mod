@@ -32,6 +32,7 @@ internal sealed class LocationIndex<T, TPosition>(Func<T, TPosition> position,
 
 	internal T Find(List<T> locations, Vector2s zone, int now, out int reads)
 	{
+		bool measure = PerformanceMetrics.Enabled;
 		reads = 0;
 		if (locations != source || frame != now || length != locations.Count)
 		{
@@ -44,13 +45,13 @@ internal sealed class LocationIndex<T, TPosition>(Func<T, TPosition> position,
 		foreach (var entry in mobile)
 		{
 			if (entry.Slot >= limit) break;
-			++reads;
+			if (measure) ++reads;
 			if (zoneOf(entry.Position) == zone) return locations[entry.Slot];
 		}
 		if (limit < scanned)
 		{
 			// Even a static marker may be moved by a world editor.
-			++reads;
+			if (measure) ++reads;
 			if (zoneOf(position(locations[limit])) == zone) return locations[limit];
 			Clear();
 			return Find(locations, zone, now, out reads);
@@ -61,7 +62,7 @@ internal sealed class LocationIndex<T, TPosition>(Func<T, TPosition> position,
 			var current = locations[index];
 			var handle = position(current);
 			var key = zoneOf(handle);
-			++reads;
+			if (measure) ++reads;
 			if (!stationary(handle)) mobile.Add((index, handle));
 			else if (!first.ContainsKey(key)) first.Add(key, index);
 			++scanned;

@@ -33,14 +33,16 @@ internal static partial class CraftFromContainers
 			if (snapshot == null)
 			{
 				bool reserve = ResourceRules.CraftLeaveOne;
+				bool measure = PerformanceMetrics.Enabled;
 				int checkedItems = 0;
 				Shared.Clear();
 				foreach (var box in GetNearbyContainers(player.transform.position))
 				{
 					Shared.BeginBox();
-					foreach (var item in box.GetInventory().GetAllItems())
+					var items = box.GetInventory().GetAllItems();
+					if (measure) checkedItems += items.Count;
+					foreach (var item in items)
 					{
-						++checkedItems;
 						if (item?.m_shared != null && item.m_worldLevel >= Game.m_worldLevel)
 							Shared.Add(item.m_shared.m_name, item.m_stack, reserve);
 					}

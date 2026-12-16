@@ -32,9 +32,9 @@ internal static class SkillGain
 			CaptureVanillaRate();
 		}
 		float value = AllInOnePlugin.SkillGainRate.Value;
-		if (float.IsNaN(value) || float.IsInfinity(value)) return;
+		if (!WorldRange.Finite(value)) return;
 		float num = _vanillaRate * Mathf.Clamp(value, .1f, 20f);
-		if (float.IsNaN(num) || float.IsInfinity(num)) return;
+		if (!WorldRange.Finite(num)) return;
 		_appliedRate = num;
 		if (!Mathf.Approximately(Game.m_skillGainRate, num))
 		{

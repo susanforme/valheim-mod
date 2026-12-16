@@ -1,11 +1,5 @@
 // Device-specific processing adapted from LazyVikings. See Modules.md.
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
-using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne.Stations;
@@ -14,17 +8,12 @@ internal static class FireplacePatch
 {
 	internal static void Supply(Fireplace __instance)
 	{
-		if (!AllInOne.Settings.StationRules) return;
-		if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner() || DeviceRules._enableFireplace.Value == Toggle.Off)
-		{
-			return;
-		}
-		Stopwatch gameObjectStopwatch = DeviceSupply.GetGameObjectStopwatch(__instance.gameObject);
-		if (gameObjectStopwatch.IsRunning && gameObjectStopwatch.ElapsedMilliseconds < 1000)
-		{
-			return;
-		}
-		gameObjectStopwatch.Restart();
+		if (!__instance || !DeviceSupply.CanRun(__instance.m_nview) || DeviceRules._enableFireplace.Value == Toggle.Off) return;
+		DeviceSupply.SupplyWhenDue(__instance, Scan);
+	}
+
+	private static void Scan(Fireplace __instance)
+	{
 		float value = DeviceRules._fireplaceRadius.Value;
 		bool flag = DeviceRules._fireplaceIgnorePrivateCheck.Value == Toggle.On;
 		float num = __instance.m_nview.GetZDO().GetFloat(ZDOVars.s_fuel);

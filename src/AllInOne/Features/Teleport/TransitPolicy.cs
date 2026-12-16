@@ -71,14 +71,14 @@ namespace QuickTeleport.Teleport
 		public static DestinationState FromObjects(IList<ZDO> objects)
 		{
 			int num = 0;
+			bool measure = QuickTeleportPlugin.DiagnosticsEnabled;
 			int num2 = 0;
 			for (int i = 0; i < objects.Count; i++)
 			{
 				ZDO zDO = objects[i];
 				int hashCode = zDO.m_uid.GetHashCode();
-				int hashCode2 = zDO.DataRevision.GetHashCode();
 				num ^= RotateLeft(hashCode, hashCode & 0xF);
-				num2 += (hashCode2 * 397) ^ hashCode;
+				if (measure) num2 += (zDO.DataRevision.GetHashCode() * 397) ^ hashCode;
 			}
 			return new DestinationState(objects.Count, num, num2);
 		}
@@ -282,14 +282,14 @@ namespace QuickTeleport.Teleport
 				_readyObserved = true;
 				_readySince = Elapsed;
 				_stableSince = Elapsed;
-				if (FirstReadyAt < 0f)
+				if (QuickTeleportPlugin.DiagnosticsEnabled && FirstReadyAt < 0f)
 				{
 					FirstReadyAt = Elapsed;
 				}
 			}
 			if (Profile.IsPortal && Elapsed >= 8f)
 			{
-				UsedVanillaFallback = true;
+				if (QuickTeleportPlugin.DiagnosticsEnabled) UsedVanillaFallback = true;
 				return true;
 			}
 			if (Profile.ArrivalSafety == ArrivalSafety.FullWorld)
@@ -309,10 +309,10 @@ namespace QuickTeleport.Teleport
 					DestinationState value = destinationState.Value;
 					if (!_lastDestinationState.HasSameMembership(value))
 					{
-						DestinationMembershipChanges++;
+						if (QuickTeleportPlugin.DiagnosticsEnabled) DestinationMembershipChanges++;
 						_stableSince = Elapsed;
 					}
-					if (!_lastDestinationState.HasSameRevisions(value))
+					if (QuickTeleportPlugin.DiagnosticsEnabled && !_lastDestinationState.HasSameRevisions(value))
 					{
 						DestinationRevisionChanges++;
 					}
@@ -325,7 +325,7 @@ namespace QuickTeleport.Teleport
 
 		public void ResetReadiness()
 		{
-			if (_readyObserved)
+			if (_readyObserved && QuickTeleportPlugin.DiagnosticsEnabled)
 			{
 				ReadinessLosses++;
 			}

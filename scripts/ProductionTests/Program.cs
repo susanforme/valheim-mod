@@ -224,6 +224,7 @@ Settings.Ready = false;
 Schedule(true);
 Check(commonRuns == 1 && deviceRuns == 2, "Only one authorized strategy may run for a station tick.");
 Console.WriteLine("Shared and per-device production scheduling checks passed.");
+AllInOne.Stations.DeviceCooldownChecks.Run();
 
 var meals = new AllInOne.Domestication.FeedingSchedule<int>();
 Check(meals.Reserve(12, 100, automatic: true, 30), "First feeding reservation failed.");

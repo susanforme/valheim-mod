@@ -130,7 +130,7 @@ internal static class PortalDirectory
 				PortalMapNetwork.ReplyDirectory(sender, rejected);
 			}
 		}
-		catch (Exception error) { AllInOnePlugin.Log.LogDebug("Portal request rejected: " + error.Message); }
+		catch (Exception error) { AllInOnePlugin.Log.Debug?.Write("Portal request rejected: " + error.Message); }
 	}
 
 	private static bool Handle(long sender, long player, Vector3 position, string author, Request action,

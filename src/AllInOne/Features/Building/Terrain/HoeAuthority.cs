@@ -70,7 +70,7 @@ internal static partial class HoeAuthority
 	private static bool Allowed(long sender, Operation op, Vector3 point, float radius, int hash, long river, ZDOID target)
 	{
 		if (!net || !net.IsServer() || !LandscapeTools.Enabled || !ZNetScene.instance || ZDOMan.instance == null ||
-			!(radius >= 0 && radius <= 256f) || !WorldAccess.PlayerFor(sender, out var player, out var origin))
+			!(radius >= 0 && radius <= 256f) || !WorldAccess.ResolvePlayer(sender, out var player, out var origin, out var actor))
 			return false;
 		float reach = PlacementRules.Reach(9f);
 		if (op is Operation.Reset or Operation.Forestry or Operation.Pieces or Operation.ResetCommand) reach = 4f;
@@ -78,8 +78,7 @@ internal static partial class HoeAuthority
 		{
 			if (sender != ZNet.GetUID())
 			{
-				var actor = ZDOMan.instance.GetZDO(net.GetPeer(sender).m_characterID);
-				if (actor == null || actor.GetInt(ZDOVars.s_rightItem) != "DirtyHoe".GetStableHashCode()) return false;
+				if (actor.GetInt(ZDOVars.s_rightItem) != "DirtyHoe".GetStableHashCode()) return false;
 			}
 			if (op is Operation.Undo or Operation.PlantUndo) reach = Mathf.Max(reach, 128f + radius);
 		}
@@ -133,9 +132,9 @@ internal static partial class HoeAuthority
 	{
 		if (!net || !net.IsServer() || !peers.TryGetValue(rpc, out var state) || packet == null ||
 			packet.Size() < 52 || packet.Size() > 64 + MaxRows * 16 || !NetworkProtocol.TryReadHeader(packet)) return;
-		var peer = net.GetPeer(rpc);
+		var peer = PeerSession.GetClient(rpc);
 		int id = packet.ReadInt();
-		if (peer == null || !peer.IsReady() || id <= state.Last) return;
+		if (peer == null || id <= state.Last) return;
 		state.Last = id;
 		var op = (Operation)packet.ReadInt();
 		var point = packet.ReadVector3();

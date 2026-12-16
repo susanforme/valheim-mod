@@ -7,6 +7,7 @@ internal static class DomainTests
 {
 	internal static void Run()
 	{
+		CompressionTests.Run();
 		Settings.Dedicated = true;
 		ZNet.instance = new ZNet(true);
 		var client = new ZNetPeer();

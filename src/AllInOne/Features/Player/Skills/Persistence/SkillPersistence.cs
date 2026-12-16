@@ -226,9 +226,9 @@ internal static class SkillPersistence
 
 	private static void WriteState(IDictionary data, Skills.SkillType type, float level, float accumulator)
 	{
-		if (data != null && !float.IsNaN(level) && !float.IsInfinity(level))
+		if (data != null && WorldRange.Finite(level))
 		{
-			if (float.IsNaN(accumulator) || float.IsInfinity(accumulator))
+			if (!WorldRange.Finite(accumulator))
 			{
 				accumulator = 0f;
 			}
@@ -267,11 +267,11 @@ internal static class SkillPersistence
 		{
 			return false;
 		}
-		if (float.IsNaN(result) || float.IsInfinity(result))
+		if (!WorldRange.Finite(result))
 		{
 			return false;
 		}
-		if (float.IsNaN(result2) || float.IsInfinity(result2))
+		if (!WorldRange.Finite(result2))
 		{
 			result2 = 0f;
 		}

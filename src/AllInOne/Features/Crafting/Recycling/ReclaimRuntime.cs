@@ -228,13 +228,12 @@ internal static partial class ReclaimModule
 		var id = packet.ReadInt();
 		if (isServer)
 		{
-			var peer = network.GetPeer(rpc);
-			if (peer == null || !peer.IsReady() || peer.m_characterID.IsNone()) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null || peer.m_characterID.IsNone()) return;
 			if (id <= state.Serial) return;
 			state.Serial = id;
-			var host = rpc.GetSocket().GetHostName();
 			var allowed = rulesValid && discardInvEnabled.Value.IsOn() &&
-				(lockToAdmin.Value.IsOff() || network.IsAdmin(host));
+				(lockToAdmin.Value.IsOff() || PeerSession.IsAdmin(peer));
 			var reply = NetworkProtocol.CreatePacket();
 			reply.Write(id);
 			reply.Write(allowed);

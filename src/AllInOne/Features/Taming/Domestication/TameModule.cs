@@ -162,7 +162,7 @@ internal static class TameModule
 				ObjectDB.instance.UpdateRegisters();
 				ready = true;
 				refreshRecipe = false;
-				DBG.blogDebug(Loc.T("TameModule.Loaded_taming_rules", Rules.Count));
+				AllInOnePlugin.Log.Debug?.Write(Loc.T("TameModule.Loaded_taming_rules", Rules.Count));
 			}
 			catch (Exception e)
 			{
@@ -216,9 +216,5 @@ internal static class TameModule
 
 internal static class DBG
 {
-	internal static void blogDebug(string message)
-	{
-		AllInOnePlugin.Log.LogDebug(message);
-	}
 	internal static void blogWarning(string message) => AllInOnePlugin.Log.LogWarning(Loc.T("TameModule.Creature_taming_2") + message);
 }

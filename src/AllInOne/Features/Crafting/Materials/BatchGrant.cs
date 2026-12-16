@@ -78,8 +78,8 @@ internal static class BatchGrant
 		if (!network || !network.IsServer() || !allowed.Value || !Settings.Ready ||
 			!Connections.TryGetValue(rpc, out var connection) || packet == null ||
 			packet.Size() != 24 || !NetworkProtocol.TryReadHeader(packet)) return;
-		var peer = network.GetPeer(rpc);
-		if (peer == null || !peer.IsReady() || !network.IsAdmin(rpc.GetSocket().GetHostName())) return;
+		var peer = PeerSession.GetClient(rpc);
+		if (peer == null || !PeerSession.IsAdmin(peer)) return;
 		int id = packet.ReadInt();
 		if (id <= connection.LastSerial || Time.unscaledTime - connection.LastTime < 0.1f) return;
 		connection.LastSerial = id;

@@ -1,5 +1,6 @@
 // Adapted from OdinPlus TeleportCreatures 0.4.0. See Modules.md.
 using System;
+using AllInOne;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -54,7 +55,8 @@ internal readonly struct CreatureClearanceShape(float radius, float halfSegment,
 	public static bool TryCreate(float localRadius, float localHeight, float scaleX, float scaleY, float scaleZ, out CreatureClearanceShape shape)
 	{
 		shape = default(CreatureClearanceShape);
-		if (!IsFinite(localRadius) || !IsFinite(localHeight) || !IsFinite(scaleX) || !IsFinite(scaleY) || !IsFinite(scaleZ) || localRadius <= 0f || localHeight <= 0f || scaleX <= 0f || scaleY <= 0f || scaleZ <= 0f)
+		if (!WorldRange.Positive(localRadius) || !WorldRange.Positive(localHeight) ||
+			!WorldRange.Positive(scaleX) || !WorldRange.Positive(scaleY) || !WorldRange.Positive(scaleZ))
 		{
 			return false;
 		}
@@ -66,7 +68,7 @@ internal readonly struct CreatureClearanceShape(float radius, float halfSegment,
 		}
 		float num3 = localRadius * num;
 		float num4 = Math.Max(0f, localHeight * 0.5f - localRadius) * num;
-		if (!IsFinite(num3) || !IsFinite(num4))
+		if (!WorldRange.Finite(num3, num4))
 		{
 			return false;
 		}
@@ -77,15 +79,6 @@ internal readonly struct CreatureClearanceShape(float radius, float halfSegment,
 	public float RootYForFloor(float floorHeight, float groundClearance, float endpointAOffsetY, float endpointBOffsetY)
 	{
 		return floorHeight + groundClearance - (Math.Min(endpointAOffsetY, endpointBOffsetY) - Radius);
-	}
-
-	private static bool IsFinite(float value)
-	{
-		if (!float.IsNaN(value))
-		{
-			return !float.IsInfinity(value);
-		}
-		return false;
 	}
 }
 

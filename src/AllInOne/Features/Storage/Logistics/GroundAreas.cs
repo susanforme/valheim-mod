@@ -49,7 +49,7 @@ internal static partial class LogisticsWorld
 				}
 				seen.Clear();
 				WorldSectors.Fill(sector, extent, area.Records, seen);
-				PerformanceMetrics.Count(WorkKind.Ground, area.Records.Count);
+				if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Ground, area.Records.Count);
 			}
 			else PerformanceMetrics.Count(WorkKind.Ground, 0, 1);
 			if (!storageOnly) return area.Records;

@@ -1,11 +1,5 @@
 // Device-specific processing adapted from LazyVikings. See Modules.md.
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
-using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne.Stations;
@@ -14,17 +8,12 @@ internal static class CookingStationPatch
 {
 	internal static void Supply(CookingStation __instance)
 	{
-		if (!AllInOne.Settings.StationRules) return;
-		if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
-		{
-			return;
-		}
-		Stopwatch gameObjectStopwatch = DeviceSupply.GetGameObjectStopwatch(__instance.gameObject);
-		if (gameObjectStopwatch.IsRunning && gameObjectStopwatch.ElapsedMilliseconds < 1000)
-		{
-			return;
-		}
-		gameObjectStopwatch.Restart();
+		if (!__instance || !DeviceSupply.CanRun(__instance.m_nview)) return;
+		DeviceSupply.SupplyWhenDue(__instance, Scan);
+	}
+
+	private static void Scan(CookingStation __instance)
+	{
 		float value = 0f;
 		bool flag = false;
 		bool flag2 = false;

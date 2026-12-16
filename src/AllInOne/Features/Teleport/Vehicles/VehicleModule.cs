@@ -15,6 +15,7 @@ internal static class VehicleModule
 	private static ZNet session;
 	private static bool active, greeted, logged;
 	internal static bool IsEnabled => Settings.Ready && enabled.Value;
+	internal static ModLog.DebugWriter? Diagnostics => AllInOnePlugin.Log.DebugWhen(PerformanceMetrics.Enabled);
 
 	internal static void Bind()
 	{
@@ -66,7 +67,7 @@ internal static class VehicleModule
 		if (!pressed) return;
 		Settings.SelectTravel();
 		ConfigActions.ShowManager(true);
-		if (AllInOnePlugin.Log.DebugEnabled) AllInOnePlugin.Log.LogDebug(Loc.T("VehicleModule.Travel_shortcut_window_open", shortcut.Value, ConfigActions.ManagerOpen));
+		AllInOnePlugin.Log.Debug?.Write(Loc.T("VehicleModule.Travel_shortcut_window_open", shortcut.Value, ConfigActions.ManagerOpen));
 		welcome.Value = false;
 	}
 

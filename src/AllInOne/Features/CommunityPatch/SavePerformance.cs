@@ -92,7 +92,7 @@ internal static class ChunkSnapshot
 		try
 		{
 			using var sample = PerformanceMetrics.Measure(WorkKind.Save);
-			PerformanceMetrics.Count(WorkKind.Save, ids.Count);
+			if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Save, ids.Count);
 			CloneBatch(ids);
 			return true;
 		}

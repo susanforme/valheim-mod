@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Water>../../src/AllInOne/Features/World/Terrain/Water</Water>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/AllInOne/Core/BoundedCompression.cs" />
+    <Compile Include="$(Water)/FloodPage.cs;$(Water)/FloodGrid.cs;$(Water)/Flow.cs;$(Water)/ZoneState.cs" />
+    <Compile Include="$(Water)/../Caves/Voxels/OpenSurface.cs" />
+  </ItemGroup>
+</Project>

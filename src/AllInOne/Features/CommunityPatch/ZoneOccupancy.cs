@@ -36,9 +36,10 @@ internal sealed class OccupiedZones<TKey, TView>(Func<TView, Vector2s?> locate)
 			cursor = objects.GetEnumerator();
 		}
 		if (seen.Contains(zone)) return true;
+		bool measure = PerformanceMetrics.Enabled;
 		while (cursor.MoveNext())
 		{
-			++Inspected;
+			if (measure) ++Inspected;
 			var key = locate(cursor.Current.Value);
 			if (!key.HasValue || last.HasValue && last.Value == key.Value) continue;
 			last = key;
@@ -99,6 +100,7 @@ internal static class ZoneOccupancy
 		if (!compatible || depth != 1 || !Rules.ZoneOccupancy.Active())
 			return scene.HaveInstanceInSector(zone);
 		using var sample = PerformanceMetrics.Measure(WorkKind.Zones);
+		if (!PerformanceMetrics.Enabled) return Index.Contains(scene.m_instances, zone);
 		int previous = Index.Inspected;
 		bool found = Index.Contains(scene.m_instances, zone);
 		int inspected = Index.Inspected - previous;

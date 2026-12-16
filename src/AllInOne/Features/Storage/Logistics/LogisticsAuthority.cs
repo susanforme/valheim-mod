@@ -10,12 +10,20 @@ namespace AllInOne.Logistics;
 internal static class LogisticsAuthority
 {
 	internal enum Operation : byte { Move, Sort, SortAll, Unload, Ground, Prepare, Result, Gather, Tidy, Rename, MoveSelection }
-	private static readonly PeerChannel<int> Connections = new(NetworkProtocol.Logistics, Receive);
+	private static readonly PeerChannel<RequestSequence> Connections = new(NetworkProtocol.Logistics, Receive);
 	private static readonly Dictionary<ZDOID, Job> Reservations = new();
-	private static readonly Dictionary<ZDOID, (long Stamp, float Until)> ClientLocks = new();
+	private static readonly PendingRequests<ZDOID, (long Stamp, float Until)> ClientLocks = new(
+		static (id, lease, now) =>
+		{
+			var zdo = ZDOMan.instance.GetZDO(id);
+			if (zdo != null && zdo.IsValid() && zdo.GetLong(SaveKeys.LogisticsLease) == lease.Stamp && lease.Until > now) return false;
+			ClearStamp(zdo, lease.Stamp);
+			return true;
+		});
 	private static readonly List<Job> Jobs = new();
 	private static ZNet session;
-	private static int sequence, groundIndex;
+	private static readonly RequestSequence Requests = new();
+	private static int groundIndex;
 	private static float nextPoll, nextGround, nextRequest, nextNotice, waitingUntil;
 	internal static bool AwaitingResult => Time.unscaledTime < waitingUntil;
 	internal static bool CoolingDown => Time.unscaledTime < nextRequest;
@@ -42,7 +50,7 @@ internal static class LogisticsAuthority
 
 	internal static void Reset()
 	{
-		foreach (var entry in ClientLocks)
+		foreach (var entry in ClientLocks.Entries)
 		{
 			var zdo = ZDOMan.instance?.GetZDO(entry.Key);
 			ClearStamp(zdo, entry.Value.Stamp);
@@ -52,11 +60,12 @@ internal static class LogisticsAuthority
 		StoragePreferences.Reset();
 		Connections.Clear();
 		Reservations.Clear();
-		ClientLocks.Clear();
+		ClientLocks.Entries.Clear();
 		Jobs.Clear();
 		ground = null;
 		session = null;
-		sequence = groundIndex = 0;
+		Requests.Reset();
+		groundIndex = 0;
 		nextPoll = nextGround = nextRequest = nextNotice = waitingUntil = 0;
 		lastStamp = 0;
 	}
@@ -71,14 +80,14 @@ internal static class LogisticsAuthority
 	{
 		if (zdo == null) return false;
 		return Sailing.BoatDismantle.Pending(zdo.m_uid) || Reservations.ContainsKey(zdo.m_uid) ||
-			ClientLocks.TryGetValue(zdo.m_uid, out var lease) && lease.Until > Time.unscaledTime &&
+			ClientLocks.Entries.TryGetValue(zdo.m_uid, out var lease) && lease.Until > Time.unscaledTime &&
 			zdo.GetLong(SaveKeys.LogisticsLease) == lease.Stamp;
 	}
 
 	internal static bool ReservedDropNear(Vector3 position)
 	{
-		if (Reservations.Count == 0 && ClientLocks.Count == 0) return false;
-		foreach (var id in Reservations.Keys.Concat(ClientLocks.Keys))
+		if (Reservations.Count == 0 && ClientLocks.Entries.Count == 0) return false;
+		foreach (var id in Reservations.Keys.Concat(ClientLocks.Entries.Keys))
 		{
 			var record = ZDOMan.instance?.GetZDO(id);
 			if (record != null && record.GetByteArray(ZDOVars.s_itemData) != null &&
@@ -101,14 +110,7 @@ internal static class LogisticsAuthority
 		{
 			nextPoll = now + .25f;
 			Connections.Activate();
-			foreach (var id in ClientLocks.Keys.ToArray())
-			{
-				var zdo = ZDOMan.instance.GetZDO(id);
-				var lease = ClientLocks[id];
-				if (zdo != null && zdo.IsValid() && zdo.GetLong(SaveKeys.LogisticsLease) == lease.Stamp && lease.Until > now) continue;
-				ClearStamp(zdo, lease.Stamp);
-				ClientLocks.Remove(id);
-			}
+			ClientLocks.Sweep(now);
 		}
 		if (!net.IsServer()) return;
 		for (int i = Jobs.Count - 1; i >= 0; --i)
@@ -225,7 +227,8 @@ internal static class LogisticsAuthority
 		if (!net || ZDOMan.instance == null || AwaitingResult || CoolingDown || operation is not (Operation.SortAll or Operation.Tidy) &&
 			(!LogisticsModule.IsStorage(source) || Reserved(source.m_nview.GetZDO()))) return false;
 		var packet = Packet(operation);
-		packet.Write(++sequence);
+		if (!Requests.TryIssue(out int requestId)) return false;
+		packet.Write(requestId);
 		packet.Write(source ? source.m_nview.GetZDO().m_uid : ZDOID.None);
 		if (operation == Operation.MoveSelection)
 		{
@@ -325,11 +328,10 @@ internal static class LogisticsAuthority
 			}
 			if (operation is not (Operation.Move or Operation.Sort or Operation.SortAll or Operation.Unload or
 				Operation.Gather or Operation.Tidy or Operation.Rename or Operation.MoveSelection)) return;
-			var peer = rpc != null ? net.GetPeer(rpc) : null;
-			if (rpc != null && (peer == null || !peer.IsReady())) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (rpc != null && peer == null) return;
 			int id = packet.ReadInt();
-			if (id < 1 || rpc != null && id <= Connections[rpc]) return;
-			if (rpc != null) Connections[rpc] = id;
+			if (id < 1 || rpc != null && !Connections[rpc].TryAccept(id)) return;
 			long sender = rpc == null ? ZNet.GetUID() : peer.m_uid;
 			if (Jobs.Any(job => job.Sender == sender && sender != 0)) { Reply(rpc, -1); return; }
 			var sourceId = packet.ReadZDOID();
@@ -500,7 +502,7 @@ internal static class LogisticsAuthority
 		if (box != null ? !box.Idle : !LogisticsModule.GroundEnabled || LogisticsWorld.GroundItem(zdo) == null) return;
 		if (ground && !ResourceTurn.CanAutomate(zdo)) return;
 		if (!ground) ResourceTurn.Manual(zdo);
-		ClientLocks[id] = (stamp, Time.unscaledTime + 6);
+		ClientLocks.Entries[id] = (stamp, Time.unscaledTime + 6);
 		// Yield ownership in the same replicated update as the stamp. After
 		// this point the former owner cannot emit newer native position or
 		// inventory revisions over the server's incoming transaction.
@@ -579,7 +581,7 @@ internal static class LogisticsAuthority
 		try { CollectGround(scan); }
 		finally
 		{
-			PerformanceMetrics.Count(WorkKind.Ground, 0, pending: Jobs.Count);
+			if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Ground, 0, pending: Jobs.Count);
 			scan.Areas.Clear();
 			scan.Records.Clear();
 			scan.Drops.Clear();

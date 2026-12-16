@@ -45,7 +45,7 @@ internal sealed class GatherWork
 		if (uncapped && hit.GetAttacker() is Player actor)
 		{
 			float level = actor.GetSkillFactor(skill) * 100f;
-			if (level > 100f && !float.IsInfinity(level)) return level;
+			if (level > 100f && WorldRange.Finite(level)) return level;
 		}
 		return SkillHitUtil.GetPlayerSkillLevel(hit, skill);
 	}

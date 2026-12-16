@@ -2,44 +2,17 @@ using System.Diagnostics;
 
 namespace AllInOne.CommunityPatch;
 
-// PlaceLocations can call SpawnProxyLocation synchronously. Account for the
-// outermost call once, including its still-running part at the delay check.
-internal struct GenerationBudget
-{
-	private int frame, depth;
-	private long started, spent;
-
-	internal void Begin(int now, long ticks)
-	{
-		if (frame != now)
-		{
-			frame = now;
-			depth = 0;
-			spent = 0;
-		}
-		if (depth++ == 0) started = ticks;
-	}
-
-	internal void End(int now, long ticks)
-	{
-		if (frame == now && depth > 0 && --depth == 0) spent += ticks - started;
-	}
-
-	internal bool Exhausted(int now, long ticks, int milliseconds) =>
-		milliseconds > 0 && frame == now &&
-		spent + (depth > 0 ? ticks - started : 0) >= milliseconds * Stopwatch.Frequency / 1000;
-}
-
 // Sorting large backlogs can itself take several milliseconds. Start at the
 // first eligible object so a long scan does not throttle every pass to one.
 internal struct CreationBudget(int milliseconds, int count = 0)
 {
-	private readonly long duration = milliseconds * Stopwatch.Frequency / 1000;
+	private readonly long duration = FrameBudget.Ticks(milliseconds);
 	private readonly int maximum = count;
 	private long deadline;
 	internal bool Protected;
 	internal bool Active => duration > 0 || maximum > 0;
 
+	internal bool Started => deadline != 0;
 	internal bool Waiting => duration > 0 && deadline == 0;
 	internal void Start(long ticks)
 	{

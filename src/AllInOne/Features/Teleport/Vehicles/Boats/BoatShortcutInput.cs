@@ -167,12 +167,12 @@ internal static class BoatShortcutInput
 		if (!BoatTransport.BoatIsTeleportable(boat, portal.m_allowAllItems))
 		{
 			BoatTransport.RejectAttempt(player, boat, BoatTransitionKind.Portal, portal.transform.position, "hotkey-blocked-cargo");
-			BoatsModule.LogDiagnostic(BoatTransportDiagnostics.Event(player, BoatTransitionKind.Portal, "hotkey-blocked-cargo", boat));
+			VehicleModule.Diagnostics?.Write(BoatTransportDiagnostics.Event(player, BoatTransitionKind.Portal, "hotkey-blocked-cargo", boat));
 		}
 		else if (!BoatsModule.Policy.IsTransitionEnabled(BoatTransitionKind.Portal))
 		{
 			BoatTransport.RejectAttempt(player, boat, BoatTransitionKind.Portal, portal.transform.position, "hotkey-skipped-policy");
-			BoatsModule.LogDiagnostic(BoatTransportDiagnostics.Event(player, BoatTransitionKind.Portal, "hotkey-skipped-policy", boat));
+			VehicleModule.Diagnostics?.Write(BoatTransportDiagnostics.Event(player, BoatTransitionKind.Portal, "hotkey-skipped-policy", boat));
 		}
 		else if (BoatTransport.IsWorldTeleportBlocked())
 		{
@@ -218,7 +218,7 @@ internal static class BoatShortcutInput
 		if (!BoatsModule.Policy.IsTransitionEnabled(BoatTransitionKind.Dungeon))
 		{
 			BoatTransport.RejectAttempt(player, boat, BoatTransitionKind.Dungeon, dungeon.m_targetPoint.transform.position, "hotkey-skipped-policy");
-			BoatsModule.LogDiagnostic(BoatTransportDiagnostics.Event(player, BoatTransitionKind.Dungeon, "hotkey-skipped-policy", boat));
+			VehicleModule.Diagnostics?.Write(BoatTransportDiagnostics.Event(player, BoatTransitionKind.Dungeon, "hotkey-skipped-policy", boat));
 		}
 		else if (BoatTransport.IsWorldTeleportBlocked())
 		{

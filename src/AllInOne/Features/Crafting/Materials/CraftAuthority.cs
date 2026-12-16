@@ -181,9 +181,9 @@ internal static partial class CraftFromContainers
 		if (!session || !session.IsServer() || !Channel.TryGetValue(rpc, out var state) ||
 			packet == null || packet.Size() < 24 || packet.Size() > 24 + 32 * MaxDebits ||
 			!NetworkProtocol.TryReadHeader(packet)) return;
-		var peer = session.GetPeer(rpc);
+		var peer = PeerSession.GetClient(rpc);
 		int id = packet.ReadInt();
-		if (peer == null || !peer.IsReady() || id <= state.LastSerial) return;
+		if (peer == null || id <= state.LastSerial) return;
 		state.LastSerial = id;
 		bool accepted = false;
 		int product = packet.ReadInt(), level = packet.ReadInt();

@@ -10,7 +10,6 @@ namespace LongshipUpgrades;
 // ship. Materials and the upgrade change together on that owner, after the grant.
 internal static class ShipAuthority
 {
-	private sealed class Peer { internal int Last; }
 	private sealed class Pending
 	{
 		internal LongshipPartController Part;
@@ -19,31 +18,27 @@ internal static class ShipAuthority
 		internal bool Granted;
 	}
 
-	private static readonly PeerChannel<Peer> Connections = new(NetworkProtocol.ShipChange, Receive);
-	private static readonly Dictionary<ZDOID, (int Key, int Before, float Until)> Busy = new();
-	private static readonly List<ZDOID> Expired = new();
-	private static int serial;
+	private static readonly PeerChannel<RequestSequence> Connections = new(NetworkProtocol.ShipChange, Receive);
+	private static readonly PendingRequests<ZDOID, (int Key, int Before, float Until)> Busy = new(
+		static (id, lease, now) =>
+		{
+			var ship = ZDOMan.instance?.GetZDO(id);
+			return ship == null || now >= lease.Until || ship.GetInt(lease.Key) != lease.Before;
+		});
+	private static readonly RequestSequence Changes = new();
 	private static Pending pending;
 
 	internal static void Reset()
 	{
 		Connections.Clear();
 		pending = null;
-		Busy.Clear();
-		Expired.Clear();
+		Busy.Entries.Clear();
 	}
 
 	internal static void Poll(float now)
 	{
 		Connections.Activate();
-		foreach (var pair in Busy)
-		{
-			var ship = ZDOMan.instance?.GetZDO(pair.Key);
-			if (ship == null || now >= pair.Value.Until || ship.GetInt(pair.Value.Key) != pair.Value.Before)
-				Expired.Add(pair.Key);
-		}
-		foreach (var id in Expired) Busy.Remove(id);
-		Expired.Clear();
+		Busy.Sweep(now);
 	}
 
 	internal static void Complete(float now)
@@ -79,7 +74,8 @@ internal static class ShipAuthority
 		var ship = part.m_nview.GetZDO();
 		int key = part.NextKey(ship);
 		if (key == 0 || !Allowed(ship, key)) return false;
-		pending = new Pending { Part = part, Serial = ++serial, Key = key, Expected = ship.GetInt(key), Deadline = Time.unscaledTime + 3 };
+		if (!Changes.TryIssue(out int serial)) return false;
+		pending = new Pending { Part = part, Serial = serial, Key = key, Expected = ship.GetInt(key), Deadline = Time.unscaledTime + 3 };
 		if (net.IsServer())
 		{
 			if (!Reserve(ZNet.GetUID(), ship.m_uid, key, pending.Expected)) { Reject(); return false; }
@@ -102,8 +98,6 @@ internal static class ShipAuthority
 		var net = ZNet.instance;
 		if (!net || !AllInOne.Settings.Ready || packet == null || packet.Size() > 64 ||
 			!Connections.TryGetValue(rpc, out var state) || !NetworkProtocol.TryReadHeader(packet)) return;
-		var peer = net.GetPeer(rpc);
-		if (peer == null || !peer.IsReady()) return;
 		try
 		{
 			int token = packet.ReadInt();
@@ -111,15 +105,17 @@ internal static class ShipAuthority
 			if (!net.IsServer())
 			{
 				if (net.GetServerPeer()?.m_rpc != rpc || pending?.Serial != token || packet.Size() - packet.GetPos() != 1) return;
-				state.Last = token;
+				if (!state.TryAccept(token)) return;
 				if (packet.ReadBool()) pending.Granted = true;
 				else Reject();
 				return;
 			}
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null) return;
 			var id = packet.ReadZDOID();
 			int key = packet.ReadInt(), expected = packet.ReadInt();
 			if (packet.GetPos() != packet.Size()) return;
-			state.Last = token;
+			if (!state.TryAccept(token)) return;
 			var reply = NetworkProtocol.CreatePacket();
 			reply.Write(token);
 			reply.Write(Reserve(peer.m_uid, id, key, expected));
@@ -129,7 +125,7 @@ internal static class ShipAuthority
 	}
 
 	internal static bool IsReserved(ZDOID id) =>
-		Busy.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime ||
+		Busy.Entries.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime ||
 		pending is { Granted: true } && pending.Part && pending.Part.m_nview &&
 			pending.Part.m_nview.IsValid() && pending.Part.m_nview.GetZDO().m_uid == id;
 
@@ -142,7 +138,7 @@ internal static class ShipAuthority
 			ship.GetInt(key) != expected || !Allowed(ship, key) || Vector3.Distance(position, ship.GetPosition()) > 16 ||
 			(LongshipUpgrades.onlyCreatorUpgrades.Value && ship.GetLong(ZDOVars.s_creator) != user) ||
 			!WorldAccess.CanChange(ship, user)) return false;
-		Busy[id] = (key, expected, Time.unscaledTime + 5);
+		Busy.Entries[id] = (key, expected, Time.unscaledTime + 5);
 		if (ship.GetOwner() != sender) ship.SetOwner(sender);
 		if (sender != ZNet.GetUID()) ZDOMan.instance.ForceSendZDO(sender, id);
 		return true;

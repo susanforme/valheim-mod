@@ -1089,7 +1089,7 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 			{
 				return;
 			}
-			Stopwatch stopwatch = Stopwatch.StartNew();
+			using var trace = AllInOne.FrameTrace.Measure(AllInOne.Phase.SnapPoints);
 			foreach (GameObject item in FindPrefabPieces())
 			{
 				try
@@ -1102,8 +1102,6 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 					Log.LogWarning($"Failed to add snappoints to {item}: {arg}");
 				}
 			}
-			stopwatch.Stop();
-			Log.LogInfo($"Adding snap points complete. Time: {stopwatch.ElapsedMilliseconds} ms.");
 		}
 
 		internal static List<GameObject> FindPrefabPieces()

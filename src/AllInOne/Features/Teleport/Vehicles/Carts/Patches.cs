@@ -52,7 +52,7 @@ internal static class CartDeparture
 		CartTransitionKind cartTransitionKind = CartTransport.ClassifyCurrentTransition(player);
 		if (!CartsModule.Policy.IsTransitionEnabled(cartTransitionKind, CartsModule.BasementsInstalled))
 		{
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, cartTransitionKind, "skipped-policy", null, true));
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, cartTransitionKind, "skipped-policy", null, true));
 			return true;
 		}
 		bool flag = false;
@@ -261,7 +261,7 @@ internal static class VagonStaleHitchPatch
 			if (!(nview == null) && nview.IsValid() && CartHitchDecision.ShouldClearStaleFlag(nview.IsOwner(), hasJoint: false, CartTransport.SavedHitchFlag(__instance)))
 			{
 				__instance.Detach();
-				CartsModule.LogDiagnostic($"Cleared a saved hitch without a joint: cartId={nview.GetZDO().m_uid}");
+				VehicleModule.Diagnostics?.Write($"Cleared a saved hitch without a joint: cartId={nview.GetZDO().m_uid}");
 			}
 		}
 	}

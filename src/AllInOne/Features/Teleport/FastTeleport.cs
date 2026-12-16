@@ -26,7 +26,7 @@ namespace QuickTeleport
 		private static ConfigEntry<ArrivalSafety>? _arrivalSafety;
 
 		private static ModLog Log => AllInOnePlugin.Log;
-		internal static bool DiagnosticsEnabled => Log.DebugEnabled;
+		internal static bool DiagnosticsEnabled => PerformanceMetrics.Enabled;
 
 		internal static void Bind()
 		{
@@ -66,22 +66,19 @@ namespace QuickTeleport
 
 		internal static void LogCompletion(TeleportSession session)
 		{
-			if (DiagnosticsEnabled)
+			if (Log.DebugWhen(DiagnosticsEnabled) is { } debug)
 			{
 				TeleportPolicy policy = session.Policy;
 				string text = (policy.Profile.IsPortal ? "portal" : "dungeon");
 				string text2 = (policy.UsedVanillaFallback ? ", native-window fallback" : string.Empty);
 				string text3 = ((policy.FirstReadyAt < 0f) ? string.Empty : $", first-ready={policy.FirstReadyAt:0.000}s, stable-from={policy.StableSince:0.000}s, membership-changes={policy.DestinationMembershipChanges}, revision-changes={policy.DestinationRevisionChanges}, readiness-losses={policy.ReadinessLosses}");
-				Log.LogDebug($"QuickTeleport {text} completed after {policy.Elapsed:0.000}s; safety={policy.Profile.ArrivalSafety}, delay={policy.Profile.LoadSafetyDelay:0.000}s{text3}{text2}.");
+				debug.Write($"QuickTeleport {text} completed after {policy.Elapsed:0.000}s; safety={policy.Profile.ArrivalSafety}, delay={policy.Profile.LoadSafetyDelay:0.000}s{text3}{text2}.");
 			}
 		}
 
 		internal static void LogExcludedTeleport(string reason)
 		{
-			if (DiagnosticsEnabled)
-			{
-				Log.LogDebug("QuickTeleport left a " + reason + " teleport to Valheim's normal timing.");
-			}
+			Log.DebugWhen(DiagnosticsEnabled)?.Write("QuickTeleport left a " + reason + " teleport to Valheim's normal timing.");
 		}
 
 		internal static void LogPatchError(string operation, Exception exception)

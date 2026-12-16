@@ -13,6 +13,8 @@ void Equal<T>(T expected, T actual, string name)
     cases++;
 }
 void Source(string name, string data) => File.WriteAllText(dir.PathOf(name), data);
+Source("Azumatt.HearthBelow", "[1 - General]\nLock Configuration = Off\n[2 - Digging]\nMax Cave Depth = 96\n[4 - Dig Controls]\nDig Preview = On");
+Source("local.valheim.drypits", "[General]\nEnabled = false\n[Water]\nFillSpeedMultiplier = 2.5\n[Debug]\nVerboseLog = true");
 Source("aedenthorn.CraftFromContainers", "[General]\nContainerRange = 12.5\nEnabled = false\nLeaveOne = true\nUnexpected = private-test-value");
 Source("blacks7ar.LazyVikings", "[10- Kiln]\nRadius = 4\nEnable = Off\n[02- General]\nLeave One = Off\n[12- Smelter]\nRadius = 55");
 Source("muindor.DeathTweaks", "[Toggles]\nKeepAllItems = false\nKeepFoodLevels = true\n[Skills]\nReduceSkills = false");
@@ -163,6 +165,13 @@ T Import<T>(string section, string key, T preset, AcceptableValueBase range = nu
     return file.Bind(dest, preset, new ConfigDescription("", range)).Value;
 }
 LegacyModuleConfig.Begin(file);
+Equal("World.HearthBelow.DigControls", Settings.Definition("HearthBelow - 4 - Dig Controls", "Dig Preview").Section, "dig preview preset path");
+Equal(Switch.On, Import("HearthBelow - 4 - Dig Controls", "Dig Preview", Switch.Off), "dig preview overrides pack");
+Equal(96f, Import("HearthBelow - 2 - Digging", "Max Cave Depth", 128f), "preserve previously dug depth");
+Equal(Switch.On, Import("HearthBelow - 1 - General", "Lock Configuration", Switch.On), "do not import standalone unlock");
+Equal(false, Import("DryPits - General", "Enabled", true), "water enabled");
+Equal(2.5f, Import("DryPits - Water", "FillSpeedMultiplier", 1f), "water speed");
+Equal(true, Import("DryPits - Debug", "VerboseLog", false), "water local logging opt-in");
 const string weight = "3. Weight";
 Equal(false, Import(weight, "CustomCarryWeightEnabled", true), "Unbound weight opt-out");
 Equal(825f, Import(weight, "MaxCarryWeight", 600f), "Unbound custom limit");

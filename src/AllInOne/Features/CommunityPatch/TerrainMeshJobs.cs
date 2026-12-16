@@ -25,7 +25,7 @@ internal static class TerrainMeshJobs
 
 	// These outer hooks still execute in Harmony's original order. Only the
 	// numeric loop inside RebuildRenderMesh and the collider handoff change.
-	internal static bool KnownWrapper(string target, string owner, MethodInfo method)
+	private static bool KnownWrapper(string target, string owner, MethodInfo method)
 	{
 		var type = method?.DeclaringType;
 		if (type == null) return false;
@@ -33,12 +33,8 @@ internal static class TerrainMeshJobs
 		{
 			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_TerrainColor", "Prefix" or "Finalizer") => "1.11.0",
 			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_UpdateProtectedHmap", "Postfix") => "1.11.0",
-			("RebuildRenderMesh", "Azumatt.HearthBelow", "HearthBelow.Patches.Heightmap_RebuildRenderMesh_LodPatch", "Postfix") => "0.7.1",
 			("RebuildRenderMesh", ModHooks.Trader, "ImmersiveTrader.Components.MokraGroundColours", "Postfix") => "1.6.9",
-			("Regenerate", "Azumatt.HearthBelow", "HearthBelow.Patches.Heightmap_Regenerate_Patch", "Postfix") => "0.7.1",
-			("RebuildCollisionMesh", "Azumatt.HearthBelow", "HearthBelow.Patches.Heightmap_RebuildCollisionMesh_Patch", "Postfix") => "0.7.1",
 			("RebuildCollisionMesh", ModHooks.Trader, "HypnoCode.ItIsle.LevPatches+Cut", "Postfix") => "1.6.9",
-			("RebuildCollisionMesh", "local.valheim.drypits", "DryPits.TerrainRebuilt", "Postfix") => "0.3.0",
 			_ => null
 		};
 		return version != null && ModHooks.Matches(owner, version, type.Assembly);

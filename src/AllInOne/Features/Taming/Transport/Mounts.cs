@@ -105,7 +105,7 @@ internal static class MountTransport
 		}
 		_lastForwardedTrigger = instanceID;
 		_lastForwardedTime = Time.time;
-		TransportModule.LogDiagnostic($"Mount {character.m_nview.GetPrefabName()} touched a {transportTransitionKind} trigger; entering it as its rider.");
+		TransportModule.Diagnostics?.Write($"Mount {character.m_nview.GetPrefabName()} touched a {transportTransitionKind} trigger; entering it as its rider.");
 		return localPlayer.m_collider;
 	}
 
@@ -177,7 +177,7 @@ internal static class MountTransport
 		if (pendingCreature == null)
 		{
 			ReleaseRider(player, kind.ToString());
-			TransportModule.LogDiagnostic(CreatureTeleportDiagnostics.FormatMount("Denied", kind, prefabName, zDOID.ToString(), AllyTransport.FormatPosition(position), "-", detail));
+			TransportModule.Diagnostics?.Write(CreatureTeleportDiagnostics.FormatMount("Denied", kind, prefabName, zDOID.ToString(), AllyTransport.FormatPosition(position), "-", detail));
 		}
 		else
 		{
@@ -397,7 +397,7 @@ internal static class MountTransport
 			{
 				ReleaseRider(player, "mount was not placed");
 			}
-			TransportModule.LogDiagnostic(CreatureTeleportDiagnostics.FormatMount(num ? "Remounted" : (skipped ? "Skipped" : "Fallback"), active.Kind, active.PrefabName, active.Id.ToString(), AllyTransport.FormatPosition(active.Source), active.Destination.HasValue ? AllyTransport.FormatPosition(active.Destination.Value) : "-", detail));
+			TransportModule.Diagnostics?.Write(CreatureTeleportDiagnostics.FormatMount(num ? "Remounted" : (skipped ? "Skipped" : "Fallback"), active.Kind, active.PrefabName, active.Id.ToString(), AllyTransport.FormatPosition(active.Source), active.Destination.HasValue ? AllyTransport.FormatPosition(active.Destination.Value) : "-", detail));
 			if (showMessage && !(MessageHud.instance == null) && Localization.instance != null)
 			{
 				string text = (skipped ? "$tc_mount_left_behind_message" : "$tc_mount_waiting_message");

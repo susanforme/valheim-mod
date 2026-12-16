@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -589,7 +588,7 @@ public class LongshipUpgrades
 	{
 		internal readonly List<KeyValuePair<ZDOID, byte[]>> InjectedMaps = new List<KeyValuePair<ZDOID, byte[]>>();
 
-		internal readonly Stopwatch Timer = Stopwatch.StartNew();
+		internal readonly AllInOne.FrameTrace.Scope Save = AllInOne.FrameTrace.Measure(AllInOne.Phase.ShipMapSave);
 
 		internal bool CleanupCompleted;
 	}
@@ -1449,8 +1448,7 @@ public class LongshipUpgrades
 
 	private static void InjectShipMapDataForSave(ShipMapSaveState state)
 	{
-		LogInfo($"Ship map save preparation started: {s_shipMapStore.Count} cached map(s).");
-		long num = 0L;
+		using var trace = AllInOne.FrameTrace.Measure(AllInOne.Phase.ShipMapInject);
 		foreach (ZDOID item in s_shipMapStore.Keys.ToList())
 		{
 			ZDO zDO = ZDOMan.instance?.GetZDO(item);
@@ -1458,10 +1456,8 @@ public class LongshipUpgrades
 			{
 				state.InjectedMaps.Add(new KeyValuePair<ZDOID, byte[]>(item, value.Data));
 				SetShipMapDataInRuntime(item, value.Data);
-				num += value.Data.LongLength;
 			}
 		}
-		LogInfo($"Ship map save injection ready: {state.InjectedMaps.Count} map(s), {num} payload bytes, {state.Timer.Elapsed.TotalMilliseconds:F2} ms. Entering world snapshot preparation.");
 	}
 
 	private static void RemoveShipMapSaveInjection(ShipMapSaveState state)
@@ -1479,7 +1475,6 @@ public class LongshipUpgrades
 			}
 			DetachZdoFields(ZDOExtraData.s_ints, injectedMap.Key);
 		}
-		state.Timer.Stop();
-		LogInfo($"Ship map save injection cleared: {state.InjectedMaps.Count} map(s); total PrepareSave scope {state.Timer.Elapsed.TotalMilliseconds:F2} ms (including game and other patches).");
+		state.Save.Dispose();
 	}
 }

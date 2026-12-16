@@ -136,8 +136,8 @@ internal static class SailingAuthority
 			}
 			if (!NetworkProtocol.TryReadHeader(packet)) return;
 			var op = (Message)packet.ReadByte();
-			var peer = rpc == null ? null : net.GetPeer(rpc);
-			if (rpc != null && (peer == null || !peer.IsReady())) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (rpc != null && peer == null) return;
 			long sender = rpc == null ? ZNet.GetUID() : peer.m_uid;
 			if (!WorldAccess.PlayerFor(sender, out long player, out var position)) return;
 			var actor = rpc == null ? Player.m_localPlayer.GetZDOID() : peer.m_characterID;

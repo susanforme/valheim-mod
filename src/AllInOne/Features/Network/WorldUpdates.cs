@@ -122,7 +122,7 @@ internal static class WorldUpdates
 	private static void BeginSort(List<ZDO> __0, out (bool Previous, PerformanceMetrics.Scope Sample) __state)
 	{
 		__state = (bias, PerformanceMetrics.Measure(WorkKind.Network));
-		PerformanceMetrics.Count(WorkKind.Network, __0?.Count ?? 0);
+		if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Network, __0?.Count ?? 0);
 		bias = NetworkSettings.Enhanced && NetworkSettings.Actors.Value;
 		if (bias) CheckPrefabs();
 	}

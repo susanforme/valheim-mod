@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using HarmonyLib;
 using Jotunn;
 using UnityEngine;
@@ -11,11 +10,13 @@ internal static class Radius_Patches
 	[HarmonyPatch(typeof(TerrainOp.Settings), "Serialize")]
 	private static class Serialize_Patch
 	{
-		private static void Postfix(ZPackage pkg, UnityEngine.Object prefab)
+		private static void Postfix(TerrainOp.Settings __instance, ZPackage pkg, UnityEngine.Object prefab)
 		{
 			try
 			{
-				if (LandscapeTools.Enabled && pkg != null)
+				if (pkg == null) return;
+				TerrainSettingsWire.WriteFlags(__instance, pkg);
+				if (LandscapeTools.Enabled)
 				{
 					var op = AsTerrainOp(prefab);
 					if (!TerrainOP_Registry_Patches.IsOurs(op)) return;
@@ -38,7 +39,9 @@ internal static class Radius_Patches
 		{
 			try
 			{
-				if (__result == null || pkg == null || pkg.Size() - pkg.GetPos() != 9)
+				if (__result == null || pkg == null) return;
+				TerrainSettingsWire.ReadFlags(ref __result, pkg);
+				if (pkg.Size() - pkg.GetPos() != 9)
 				{
 					return;
 				}
@@ -69,7 +72,6 @@ internal static class Radius_Patches
 
 	internal const int Magic = NetworkProtocol.HoeRadiusMagic;
 
-	private static readonly MethodInfo _clone = typeof(object).GetMethod("MemberwiseClone", BindingFlags.Instance | BindingFlags.NonPublic);
 
 	private static bool _warned;
 
@@ -133,7 +135,7 @@ internal static class Radius_Patches
 
 	internal static TerrainOp.Settings WithDelta(TerrainOp.Settings src, float delta)
 	{
-		TerrainOp.Settings settings = (TerrainOp.Settings)_clone.Invoke(src, null);
+		TerrainOp.Settings settings = TerrainSettingsWire.Copy(src);
 		if (settings.m_level)
 		{
 			settings.m_levelRadius = Math.Max(settings.m_levelRadius + delta, 0f);

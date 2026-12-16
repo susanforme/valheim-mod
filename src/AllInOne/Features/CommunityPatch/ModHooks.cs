@@ -24,7 +24,6 @@ internal static class ModHooks
 	private static FieldInfo text;
 	private static float nextText, nextClock;
 	private static ZNetPeer peer;
-	private static Func<bool> idle;
 
 	internal static void Reset()
 	{
@@ -76,17 +75,6 @@ internal static class ModHooks
 				Hook(AccessTools.Inner(sector, "PatchMinimapSectorUpdate"), "Postfix", Type.EmptyTypes, nameof(Sector));
 		});
 		AttachPlugin(Levels, assembly => SpawnTimings.Attach(harmony, assembly));
-		AttachPlugin("Azumatt.HearthBelow", assembly =>
-		{
-			if (!Settings.Dedicated) DigPreview.Attach(harmony, assembly);
-			var world = assembly.GetType("HearthBelow.VoxelMagic.VoxelWorld");
-			var zone = assembly.GetType("HearthBelow.VoxelMagic.VoxelZone");
-			var distant = assembly.GetType("HearthBelow.VoxelMagic.DistantLod");
-			if (world == null || zone == null || distant == null) return;
-			idle = (Func<bool>)AccessTools.Method(typeof(ModHooks), nameof(ZoneCheck)).MakeGenericMethod(zone)
-				.Invoke(null, new object[] { world, distant });
-			if (idle != null) Hook(world, "PumpAllZones", Type.EmptyTypes, nameof(Pump));
-		});
 	}
 
 	// Cache strings only. The original permission check runs on every call.
@@ -154,28 +142,5 @@ internal static class ModHooks
 		label = current;
 		nextText = now + Performance.Refresh.Value;
 		return true;
-	}
-
-	private static bool Pump(bool __runOriginal) => !__runOriginal || !Performance.Hearth.Active() || !idle();
-
-	// Resolve optional types once. No field reflection or boxed enumerators in the zone loop.
-	private static Func<bool> ZoneCheck<T>(Type world, Type distant) where T : class
-	{
-		var readZones = AccessTools.StaticFieldRefAccess<Dictionary<Heightmap, T>>(AccessTools.DeclaredField(world, "Zones"));
-		var dirty = AccessTools.FieldRefAccess<T, HashSet<Vector3Int>>("_dirty");
-		var pending = AccessTools.FieldRefAccess<T, bool>("_swapPending");
-		var tick = AccessTools.MethodDelegate<Action>(AccessTools.Method(distant, "Tick", Type.EmptyTypes));
-		var sync = AccessTools.MethodDelegate<Action>(AccessTools.Method(world, "SyncOverworldVisibility", Type.EmptyTypes));
-		if (readZones == null || dirty == null || pending == null || tick == null || sync == null) return null;
-		return () =>
-		{
-			var zones = readZones();
-			if (zones == null || zones.Count == 0) return false;
-			foreach (var zone in zones.Values)
-				if (zone != null && (pending(zone) || dirty(zone)?.Count > 0)) return false;
-			tick();
-			sync();
-			return true;
-		};
 	}
 }

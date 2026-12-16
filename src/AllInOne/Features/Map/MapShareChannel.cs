@@ -73,18 +73,6 @@ internal static class MapShareChannel
 	}
 
 	// Bound output by the local map dimensions, not the remote compressed stream.
-	internal static byte[] Decode(byte[] compressed, int size)
-	{
-		using var data = new MemoryStream(compressed);
-		using var decoder = new DeflateStream(data, CompressionMode.Decompress);
-		var bytes = new byte[size];
-		int offset = 0;
-		while (offset < size)
-		{
-			int read = decoder.Read(bytes, offset, size - offset);
-			if (read == 0) return null;
-			offset += read;
-		}
-		return decoder.ReadByte() == -1 ? bytes : null;
-	}
+	internal static byte[] Decode(byte[] compressed, int size) =>
+		BoundedCompression.Deflate(compressed, size, MaxPacket);
 }

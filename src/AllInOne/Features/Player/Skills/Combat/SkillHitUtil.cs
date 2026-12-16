@@ -11,7 +11,7 @@ internal static class SkillHitUtil
 			return 0f;
 		}
 		float skillLevel = hit.m_skillLevel;
-		if (hit.m_skill == expectedSkill && !float.IsNaN(skillLevel) && !float.IsInfinity(skillLevel) && !Mathf.Approximately(skillLevel, 0f))
+		if (hit.m_skill == expectedSkill && WorldRange.Finite(skillLevel) && !Mathf.Approximately(skillLevel, 0f))
 		{
 			return Mathf.Clamp(skillLevel, -100f, 100f);
 		}

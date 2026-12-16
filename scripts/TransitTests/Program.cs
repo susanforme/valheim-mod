@@ -1,4 +1,6 @@
 using AllInOne;
+using AllInOne.Vehicles.Boats;
+using QuickTeleport.Teleport;
 using static Recorder;
 using TeleportCreatures;
 using AllInOne.Vehicles.Carts;
@@ -78,3 +80,40 @@ Check(!Patch_TeleportWorld_PortalMap.Prefix(new TeleportWorld(), player, false) 
 Check(!Patch_TeleportWorld_PortalMap.Prefix(new TeleportWorld(), player, true) && PortalMap.Opened == 1);
 Console.WriteLine($"{count} departure checks passed.");
 CreatureAuthorityTests.Run();
+PendingRequestTests.Run();
+
+foreach (bool debug in new[] { false, true })
+{
+	QuickTeleport.QuickTeleportPlugin.DiagnosticsEnabled = debug;
+	var policy = new TeleportPolicy(new TeleportProfile(true, .2f, .5f, ArrivalSafety.FullWorld));
+	var entry = new ZDO();
+	DestinationState Scan() => DestinationStateFactory.FromObjects(new[] { entry });
+	policy.MarkPlayerMoved();
+	Check(!policy.CanComplete(true, Scan()));
+	policy.Advance(.3f, true);
+	entry.Revision++;
+	Check(!policy.CanComplete(true, Scan()));
+	entry.m_uid = new(2);
+	Check(!policy.CanComplete(true, Scan()));
+	policy.Advance(.3f, true);
+	Check(!policy.CanComplete(true, Scan()));
+	policy.Advance(.2f, true);
+	Check(policy.CanComplete(true, Scan()));
+	Check(entry.Reads == (debug ? 5 : 0));
+	Check(policy.DestinationMembershipChanges == (debug ? 1 : 0));
+	Check(debug ? policy.DestinationRevisionChanges > 0 : policy.DestinationRevisionChanges == 0);
+}
+Console.WriteLine("Arrival stability preserved with diagnostics on and off.");
+
+Check(BoatPlacementSearch.IsSupportedFootprint(0, 32));
+Check(!BoatPlacementSearch.IsSupportedFootprint(32.1f, 1));
+Check(!BoatPlacementSnapshot.TryCreate(2, 4, 0, 0, null, "", out _));
+foreach (float invalid in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
+{
+	Check(!BoatPlacementSearch.IsSupportedFootprint(invalid, 2));
+	Check(!BoatPlacementSearch.SideCandidates(0, 0, invalid, 1, 2).Any());
+	Check(!BoatPlacementSnapshot.TryCreate(2, 4, 1, invalid, null, "", out _));
+	Check(BoatPlacementSnapshot.TryCreate(2, 4, 1, 0, null, "", out var boat, invalid) &&
+		boat.SourceWaterlineOffset == null);
+}
+Console.WriteLine("Boat bounds and optional waterline checks passed.");

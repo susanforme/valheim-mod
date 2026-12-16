@@ -1,6 +1,4 @@
 using System;
-using System.Reflection;
-using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne.TerrainTools;
@@ -12,7 +10,6 @@ internal readonly struct Brush(Tool tool, Vector3 point, float radiusDelta, floa
 	internal readonly Tool Tool = tool;
 	internal readonly Vector3 Point = point;
 	private readonly float size = radiusDelta, hardness = edge, height = lift;
-	private static readonly MethodInfo Copy = AccessTools.Method(typeof(object), "MemberwiseClone");
 	private TerrainOp.Settings Source => Tool.Operation.m_settings;
 	internal float Range => Tool.Square ? 1f : Radius(Source.GetRadius());
 	private float Radius(float value) => Mathf.Clamp(value + size, .5f, TerrainModule.MaxRadius.Value);
@@ -31,7 +28,7 @@ internal readonly struct Brush(Tool tool, Vector3 point, float radiusDelta, floa
 
 	internal TerrainOp.Settings Make()
 	{
-		var s = (TerrainOp.Settings)Copy.Invoke(Source, null);
+		var s = TerrainSettingsWire.Copy(Source);
 		if (s.m_level) s.m_levelRadius = Tool.Square ? 1 : Radius(s.m_levelRadius);
 		if (s.m_raise) s.m_raiseRadius = Tool.Square ? 1 : Radius(s.m_raiseRadius);
 		if (s.m_smooth) s.m_smoothRadius = Tool.Square ? 1 : Radius(s.m_smoothRadius);

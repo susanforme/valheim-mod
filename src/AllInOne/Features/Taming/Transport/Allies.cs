@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Diagnostics;
 using UnityEngine;
 using AllInOne;
 
@@ -23,7 +22,9 @@ internal static class AllyTransport
 
 		public Vector3 RequestedDestination { get; }
 
-		public CreatureTransportMetrics? Metrics { get; }
+		private readonly int metricsSession = PerformanceMetrics.Session;
+		private readonly CreatureTransportMetrics? metrics;
+		public CreatureTransportMetrics? Metrics => metricsSession == PerformanceMetrics.Session ? metrics : null;
 
 		public double CaptureElapsedMilliseconds { get; }
 
@@ -34,7 +35,7 @@ internal static class AllyTransport
 			PortalContext = portalContext;
 			PlayerSourcePosition = playerSourcePosition;
 			RequestedDestination = requestedDestination;
-			Metrics = metrics;
+			this.metrics = metrics;
 			CaptureElapsedMilliseconds = captureElapsedMilliseconds;
 		}
 	}
@@ -284,7 +285,7 @@ internal static class AllyTransport
 		}
 		if (transitionKind == TransportTransitionKind.Portal && (portalContext == null || !portalContext.IsUsable))
 		{
-			TransportModule.LogDiagnostic("Skipped creature portal transport because the source portal context was unavailable.");
+			TransportModule.Diagnostics?.Write("Skipped creature portal transport because the source portal context was unavailable.");
 			ClearPendingTransport(player.GetZDOID());
 			return;
 		}
@@ -297,8 +298,8 @@ internal static class AllyTransport
 			ClearPendingTransport(zDOID);
 			return;
 		}
-		long timestamp = Stopwatch.GetTimestamp();
-		CreatureTransportMetrics creatureTransportMetrics = (TransportModule.DiagnosticsEnabled ? new CreatureTransportMetrics() : null);
+		using var capture = FrameTrace.Measure(Phase.TransportCapture);
+		var creatureTransportMetrics = capture.Timer.Active ? new CreatureTransportMetrics() : null;
 		_ = policy.ServerPolicy;
 		List<PendingCreature> list = new List<PendingCreature>();
 		int num = 0;
@@ -329,35 +330,26 @@ internal static class AllyTransport
 			bool flag5 = flag3 && policy.IsAllowed(prefabName, isTamed: true, isFollowingPlayer, hasCustomName, portalContext);
 			if (!flag5 && !flag4)
 			{
-				if (flag && flag3)
+				if (creatureTransportMetrics != null)
 				{
-					num5++;
-				}
-				else if (flag2 && !flag3)
-				{
-					num6++;
+					if (flag && flag3) num5++;
+					else if (flag2 && !flag3) num6++;
 				}
 				continue;
 			}
-			if (flag4)
+			if (creatureTransportMetrics != null)
 			{
-				num2++;
-			}
-			else
-			{
-				num++;
+				if (flag4) num2++;
+				else num++;
 			}
 			float num7 = (flag4 ? policy.GetEnemySearchRadius() : policy.GetAllySearchRadius());
 			float num8 = (flag4 ? policy.GetEnemySearchHeightRadius() : policy.GetAllySearchHeightRadius());
 			if (HorizontalDistance(allCharacter.transform.position, player.transform.position) > num7 || Mathf.Abs(allCharacter.transform.position.y - player.transform.position.y) > num8)
 			{
-				if (flag4)
+				if (creatureTransportMetrics != null)
 				{
-					num4++;
-				}
-				else
-				{
-					num3++;
+					if (flag4) num4++;
+					else num3++;
 				}
 				continue;
 			}
@@ -368,7 +360,7 @@ internal static class AllyTransport
 			}
 			list.Add(new PendingCreature(allCharacter.GetZDOID(), prefabName, GetCustomName(tameable), allCharacter.transform.position, allCharacter, allCharacter.GetRadius(), allCharacter.GetHeight(), tameable, originalUnsummonDistance, flag4, CaptureClearanceCapsule(allCharacter)));
 		}
-		TransportModule.LogSkipped(CreatureTeleportDiagnostics.FormatFiltered(transitionKind, player.GetPlayerName(), num, num2, num3, num4, transitionDisabledAllies, transitionDisabledEnemies, num5, num6));
+		if (creatureTransportMetrics != null) TransportModule.Skipped?.Write(CreatureTeleportDiagnostics.FormatFiltered(transitionKind, player.GetPlayerName(), num, num2, num3, num4, transitionDisabledAllies, transitionDisabledEnemies, num5, num6));
 		if (list.Count == 0)
 		{
 			ClearPendingTransport(zDOID);
@@ -379,8 +371,8 @@ internal static class AllyTransport
 			RestoreUnsummonDistances(value);
 		}
 		TransportAuthority.Request(list, transitionKind, portalContext, mount: false);
-		PendingByPlayer[zDOID] = new PendingTransport(list, transitionKind, portalContext, player.transform.position, player.m_teleportTargetPos, creatureTransportMetrics, GetElapsedMilliseconds(timestamp));
-		TransportModule.LogDiagnostic(CreatureTeleportDiagnostics.FormatCapture(transitionKind, player.GetPlayerName(), FormatPosition(player.transform.position), FormatPosition(player.m_teleportTargetPos), CountCreatures(list, isEnemy: false), CountCreatures(list, isEnemy: true)) + FormatPortalRule(policy, portalContext));
+		PendingByPlayer[zDOID] = new PendingTransport(list, transitionKind, portalContext, player.transform.position, player.m_teleportTargetPos, creatureTransportMetrics, creatureTransportMetrics == null ? 0 : capture.Timer.ElapsedMilliseconds);
+		if (creatureTransportMetrics != null) TransportModule.Diagnostics?.Write(CreatureTeleportDiagnostics.FormatCapture(transitionKind, player.GetPlayerName(), FormatPosition(player.transform.position), FormatPosition(player.m_teleportTargetPos), CountCreatures(list, isEnemy: false), CountCreatures(list, isEnemy: true)) + FormatPortalRule(policy, portalContext));
 	}
 
 	public static void CompleteAfterNativeArrival(Player player)
@@ -394,10 +386,11 @@ internal static class AllyTransport
 		if (!TransportModule.IsEnabled || !player.IsOwner())
 		{
 			RestoreUnsummonDistances(value);
-			TransportModule.LogDiagnostic("Discarded pending creature transport because the local player is no longer the owner.");
+			TransportModule.Diagnostics?.Write("Discarded pending creature transport because the local player is no longer the owner.");
 			return;
 		}
-		long timestamp = Stopwatch.GetTimestamp();
+		using var arrival = FrameTrace.Measure(Phase.TransportArrival);
+		var metrics = value.Metrics;
 		EffectiveCreaturePolicy policy = TransportModule.Policy;
 		CreatureConfig serverPolicy = policy.ServerPolicy;
 		List<Vector3> list = new List<Vector3>(MountTransport.ReservedPlacements);
@@ -439,7 +432,7 @@ internal static class AllyTransport
 				RestoreUnsummonDistance(creature);
 				continue;
 			}
-			if (!TryFindSafePlacement(player, creature, serverPolicy, value.TransitionKind, list, num + skippedAllies + skippedEnemies, value.Metrics, out Vector3 placement, out string failureReason))
+			if (!TryFindSafePlacement(player, creature, serverPolicy, value.TransitionKind, list, num + skippedAllies + skippedEnemies, metrics, out Vector3 placement, out string failureReason))
 			{
 				RecordSkipped(creature, ref skippedAllies, ref skippedEnemies);
 				LogSkipped(value, creature, failureReason);
@@ -473,23 +466,23 @@ internal static class AllyTransport
 			LogMovement(value, creature, placement, method);
 			RestoreUnsummonDistance(creature);
 		}
-		TransportModule.LogDiagnostic(CreatureTeleportDiagnostics.FormatCompletion(value.TransitionKind, player.GetPlayerName(), FormatPosition(value.PlayerSourcePosition), FormatPosition(player.transform.position), num2, num3, skippedAllies, skippedEnemies));
+		if (metrics != null) TransportModule.Diagnostics?.Write(CreatureTeleportDiagnostics.FormatCompletion(value.TransitionKind, player.GetPlayerName(), FormatPosition(value.PlayerSourcePosition), FormatPosition(player.transform.position), num2, num3, skippedAllies, skippedEnemies));
 		if (value.TransitionKind == TransportTransitionKind.Portal)
 		{
 			PortalAllyDisplay.ShowCompletionMessage(num2);
 			PortalAllyDisplay.ShowEnemyCompletionMessage(num3);
 		}
-		if (value.Metrics != null)
+		if (metrics != null && arrival.Timer.Active)
 		{
-			TransportModule.LogDiagnostic(string.Format("TransportProfile: transition={0} scanned={1} eligible={2} candidates={3} clearanceChecks={4} captureMs={5:0.00} arrivalMs={6:0.00}", new object[7]
+			TransportModule.Diagnostics?.Write(string.Format("TransportProfile: transition={0} scanned={1} eligible={2} candidates={3} clearanceChecks={4} captureMs={5:0.00} arrivalMs={6:0.00}", new object[7]
 			{
 				value.TransitionKind,
-				value.Metrics.CharactersScanned,
+				metrics.CharactersScanned,
 				value.Creatures.Count,
-				value.Metrics.CandidatesEvaluated,
-				value.Metrics.ClearanceChecks,
+				metrics.CandidatesEvaluated,
+				metrics.ClearanceChecks,
 				value.CaptureElapsedMilliseconds,
-				GetElapsedMilliseconds(timestamp)
+				arrival.Timer.ElapsedMilliseconds
 			}));
 		}
 	}
@@ -645,12 +638,12 @@ internal static class AllyTransport
 
 	private static void LogMovement(PendingTransport pending, PendingCreature creature, Vector3 destination, string method)
 	{
-		TransportModule.LogDiagnostic(CreatureTeleportDiagnostics.FormatMovement(creature.IsEnemy, pending.TransitionKind, creature.PrefabName, creature.CustomName, creature.Id.ToString(), FormatPosition(creature.SourcePosition), FormatPosition(destination), method));
+		TransportModule.Diagnostics?.Write(CreatureTeleportDiagnostics.FormatMovement(creature.IsEnemy, pending.TransitionKind, creature.PrefabName, creature.CustomName, creature.Id.ToString(), FormatPosition(creature.SourcePosition), FormatPosition(destination), method));
 	}
 
 	private static void LogSkipped(TransportTransitionKind transitionKind, Character creature, string prefabName, Tameable? tameable, bool isEnemy, string reason)
 	{
-		TransportModule.LogSkipped(CreatureTeleportDiagnostics.FormatSkip(isEnemy, transitionKind, prefabName, GetCustomName(tameable), creature.GetZDOID().ToString(), FormatPosition(creature.transform.position), reason));
+		TransportModule.Skipped?.Write(CreatureTeleportDiagnostics.FormatSkip(isEnemy, transitionKind, prefabName, GetCustomName(tameable), creature.GetZDOID().ToString(), FormatPosition(creature.transform.position), reason));
 	}
 
 	private static int CountCreatures(IReadOnlyList<PendingCreature> creatures, bool isEnemy)
@@ -680,7 +673,7 @@ internal static class AllyTransport
 
 	private static void LogSkipped(PendingTransport pending, PendingCreature creature, string reason)
 	{
-		TransportModule.LogSkipped(CreatureTeleportDiagnostics.FormatSkip(creature.IsEnemy, pending.TransitionKind, creature.PrefabName, creature.CustomName, creature.Id.ToString(), FormatPosition(creature.SourcePosition), reason));
+		TransportModule.Skipped?.Write(CreatureTeleportDiagnostics.FormatSkip(creature.IsEnemy, pending.TransitionKind, creature.PrefabName, creature.CustomName, creature.Id.ToString(), FormatPosition(creature.SourcePosition), reason));
 	}
 
 	internal static string GetCustomName(Tameable? tameable)
@@ -724,19 +717,19 @@ internal static class AllyTransport
 		int num3 = Mathf.Max(1, Mathf.FloorToInt((num - creaturePlacementConfig.DistanceFromPlayer + 0.001f) / num2) + 1);
 		int num4 = Mathf.Max(12, num3 * 7);
 		CreaturePlacementProbe creaturePlacementProbe = default(CreaturePlacementProbe);
-		bool flag = TransportModule.DiagnosticsEnabled;
+		bool captureEvidence = metrics != null && TransportModule.Diagnostics.HasValue;
 		for (int i = 0; i < num4; i++)
 		{
 			metrics?.RecordCandidateEvaluated();
 			Vector3 vector = CreateCandidate(player.transform.position, player.transform.rotation, creaturePlacementConfig, num2, animalIndex, i);
 			if (HorizontalDistance(vector, player.transform.position) > num)
 			{
-				creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.SearchRadius, vector.x, vector.y, vector.z);
+				if (captureEvidence) creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.SearchRadius, vector.x, vector.y, vector.z);
 				continue;
 			}
 			if (!TryGetGround(vector, transitionKind, creaturePlacementConfig.MaximumHeightDifference, out var groundPosition, out var solidHeight, out var failureReason2))
 			{
-				creaturePlacementProbe.RecordFailure(failureReason2, vector.x, vector.y, vector.z, (failureReason2 == CreaturePlacementFailure.HeightDifference && !float.IsNaN(solidHeight)) ? new float?(solidHeight) : ((float?)null));
+				if (captureEvidence) creaturePlacementProbe.RecordFailure(failureReason2, vector.x, vector.y, vector.z, (failureReason2 == CreaturePlacementFailure.HeightDifference && !float.IsNaN(solidHeight)) ? new float?(solidHeight) : ((float?)null));
 				continue;
 			}
 			Vector3 groundPosition2 = groundPosition;
@@ -750,17 +743,17 @@ internal static class AllyTransport
 			}
 			if (transitionKind == TransportTransitionKind.DungeonExit && creaturePlacementConfig.Dungeons.RequireNaturalGroundOnExit && !CreaturePlacementPolicy.IsNaturalGround(ZoneSystem.instance.GetGroundHeight(vector), solidHeight, 0.5f))
 			{
-				creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.NaturalGround, vector.x, vector.y, vector.z, solidHeight);
+				if (captureEvidence) creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.NaturalGround, vector.x, vector.y, vector.z, solidHeight);
 				continue;
 			}
-			if ((transitionKind != TransportTransitionKind.Basement || creaturePlacementConfig.Basements.RequireClearance) && !HasCreatureClearance(creature, groundPosition, player.transform.rotation, metrics, flag, out Collider firstBlocker, out float capsuleRadius, out float capsuleHeight))
+			if ((transitionKind != TransportTransitionKind.Basement || creaturePlacementConfig.Basements.RequireClearance) && !HasCreatureClearance(creature, groundPosition, player.transform.rotation, metrics, captureEvidence, out Collider firstBlocker, out float capsuleRadius, out float capsuleHeight))
 			{
-				creaturePlacementProbe.RecordClearanceFailure(vector.x, vector.y, vector.z, solidHeight, capsuleRadius, capsuleHeight, firstBlocker);
+				if (captureEvidence) creaturePlacementProbe.RecordClearanceFailure(vector.x, vector.y, vector.z, solidHeight, capsuleRadius, capsuleHeight, firstBlocker);
 				continue;
 			}
 			if (!MatchesWaterPolicy(groundPosition2, creaturePlacementConfig.Water))
 			{
-				creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.WaterPolicy, vector.x, vector.y, vector.z, solidHeight);
+				if (captureEvidence) creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.WaterPolicy, vector.x, vector.y, vector.z, solidHeight);
 				continue;
 			}
 			bool flag2 = false;
@@ -774,7 +767,7 @@ internal static class AllyTransport
 			}
 			if (flag2)
 			{
-				creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.Spacing, vector.x, vector.y, vector.z, solidHeight);
+				if (captureEvidence) creaturePlacementProbe.RecordFailure(CreaturePlacementFailure.Spacing, vector.x, vector.y, vector.z, solidHeight);
 				continue;
 			}
 			placement = groundPosition;
@@ -782,7 +775,7 @@ internal static class AllyTransport
 			return true;
 		}
 		placement = default(Vector3);
-		if (flag)
+		if (captureEvidence)
 		{
 			string text = creaturePlacementProbe.FormatSummary();
 			if (creaturePlacementProbe.FirstClearanceBlocker is Collider collider && collider != null)
@@ -992,29 +985,11 @@ internal static class AllyTransport
 		Vector3 vector5 = quaternion * vector4;
 		Vector3 vector6 = vector3 - vector5;
 		Vector3 vector7 = vector3 + vector5;
-		if (!IsFinite(vector6) || !IsFinite(vector7))
+		if (!WorldRange.Finite(vector6.x, vector6.y, vector6.z) || !WorldRange.Finite(vector7.x, vector7.y, vector7.z))
 		{
 			return null;
 		}
 		return new CreatureClearanceCapsule(shape, vector6, vector7);
-	}
-
-	private static bool IsFinite(Vector3 value)
-	{
-		if (IsFinite(value.x) && IsFinite(value.y))
-		{
-			return IsFinite(value.z);
-		}
-		return false;
-	}
-
-	private static bool IsFinite(float value)
-	{
-		if (!float.IsNaN(value))
-		{
-			return !float.IsInfinity(value);
-		}
-		return false;
 	}
 
 	private static string FormatClearanceBlocker(Collider blocker)
@@ -1071,11 +1046,6 @@ internal static class AllyTransport
 		first.y = 0f;
 		second.y = 0f;
 		return (first - second).sqrMagnitude;
-	}
-
-	private static double GetElapsedMilliseconds(long startTimestamp)
-	{
-		return (double)(Stopwatch.GetTimestamp() - startTimestamp) * 1000.0 / (double)Stopwatch.Frequency;
 	}
 
 	private static string FormatPortalRule(EffectiveCreaturePolicy policy, PortalContext? context)

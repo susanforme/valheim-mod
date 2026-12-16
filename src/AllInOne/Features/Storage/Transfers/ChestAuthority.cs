@@ -160,8 +160,8 @@ internal static class ChestAuthority
 					Finish(token, Committed(zdo, token));
 				return;
 			}
-			var peer = rpc != null ? net.GetPeer(rpc) : null;
-			if (rpc != null && (peer == null || !peer.IsReady())) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (rpc != null && peer == null) return;
 			long sender = rpc == null ? ZNet.GetUID() : peer.m_uid;
 			if (!WorldAccess.PlayerFor(sender, out var user, out var point) ||
 				!token.StartsWith(user.ToString("X16"), StringComparison.Ordinal)) return;

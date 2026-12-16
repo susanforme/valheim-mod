@@ -7,6 +7,17 @@ static void Check(bool ok, string message)
     if (!ok) throw new Exception(message);
 }
 
+foreach (float invalid in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
+{
+    Check(!WorldRange.Finite(invalid) && !WorldRange.Finite((double)invalid) && !WorldRange.Positive(invalid),
+        "invalid scalar passed range checks");
+    Check(!WorldRange.Finite(invalid, 0, 0) && !WorldRange.Finite(0, invalid, 0) && !WorldRange.Finite(0, 0, invalid),
+        "invalid component passed range checks");
+}
+Check(WorldRange.Finite(-float.MaxValue, float.MaxValue) && WorldRange.Finite(float.MaxValue, float.MaxValue, 0) &&
+      WorldRange.Finite(double.MaxValue), "validate components independently without overflow or narrowing");
+Check(WorldRange.Positive(float.Epsilon) && !WorldRange.Positive(0) && !WorldRange.Positive(-1),
+    "positive range excludes zero and negative values");
 Check(WorldRange.Near(3, 4, 0, 5), "boundary must be inclusive");
 Check(!WorldRange.Near(3, 4, 0, 4.99f) && !WorldRange.Near(0, 0, 0, -1), "outside or invalid radius");
 Check(!WorldRange.Near(float.NaN, 0, 0, 100) && !WorldRange.Near(1, 0, 0, float.PositiveInfinity),

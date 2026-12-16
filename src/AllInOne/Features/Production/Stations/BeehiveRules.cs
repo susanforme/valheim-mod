@@ -1,11 +1,4 @@
 // Device-specific processing adapted from LazyVikings. See Modules.md.
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
-using System.Reflection.Emit;
-using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne.Stations;
@@ -14,8 +7,7 @@ internal static class BeehivePatch
 {
 	internal static void Collect(Beehive __instance)
 	{
-		if (!AllInOne.Settings.StationRules || DeviceRules._enableBeehive.Value == Toggle.Off ||
-			!__instance.m_nview || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner()) return;
+		if (!__instance || !DeviceSupply.CanRun(__instance.m_nview) || DeviceRules._enableBeehive.Value == Toggle.Off) return;
 		int level = __instance.GetHoneyLevel();
 		if (level <= 0) return;
 		var boxes = DeviceSupply.GetNearbyContainers(__instance.gameObject, DeviceRules._beehiveRadius.Value);

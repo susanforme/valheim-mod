@@ -103,6 +103,7 @@ internal static class Session
 		nextCheck = 0;
 		Early.Clear();
 		PeerSession.Reset();
+		TerrainDomain.ResetSession();
 		PlanBuild.PlanAuthority.Clear();
 		ResourceTurn.Reset();
 		Sailing.ShipSession.Reset();

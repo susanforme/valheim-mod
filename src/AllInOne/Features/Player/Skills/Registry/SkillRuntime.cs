@@ -114,6 +114,6 @@ internal static class SkillRuntime
 
 	internal static float SafeFinite(float value, float fallback = 0f)
 	{
-		return (float.IsNaN(value) || float.IsInfinity(value)) ? fallback : value;
+		return WorldRange.Finite(value) ? value : fallback;
 	}
 }

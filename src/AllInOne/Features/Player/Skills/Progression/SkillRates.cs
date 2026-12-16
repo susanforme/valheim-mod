@@ -44,7 +44,7 @@ internal static class SkillRates
 		{
 			return 1f;
 		}
-		return float.IsNaN(value.Value) || float.IsInfinity(value.Value) ? 0f : Mathf.Clamp(value.Value, 0f, 10f);
+		return WorldRange.Finite(value.Value) ? Mathf.Clamp(value.Value, 0f, 10f) : 0f;
 	}
 }
 
@@ -59,7 +59,7 @@ internal static class Patch_Skill_Raise_Rate
 		}
 		float num = SkillRates.Rate(__instance.m_info.m_skill);
 		factor *= num;
-		if (num <= 0f || float.IsNaN(factor) || float.IsInfinity(factor))
+		if (num <= 0f || !WorldRange.Finite(factor))
 		{
 			__result = false;
 			return false;

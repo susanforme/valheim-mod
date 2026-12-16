@@ -14,6 +14,7 @@ Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer
 var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
 Require(defaults.GetProperty("Sailing").GetProperty("BoatSpeed").GetInt32() == 125, "Expected 1.25x ship speed.");
 Require(defaults.GetProperty("Sailing.Ships").GetProperty("MaxRowSpeedRatio").GetSingle() == 0, "Full sail must still allow extra crew thrust.");
+Require(defaults.GetProperty("World.HearthBelow.DigControls").GetProperty("DigPreview").GetString() == "Off", "Preserve disabled preview on clean installs.");
 Require(defaults.GetProperty("Display.Menu").GetProperty("LogLevel").GetString() == "Debug", "Expected AllInOne diagnostics on a fresh install.");
 var loader = configs.GetProperty("BepInEx.cfg");
 var disk = loader.GetProperty("Logging.Disk");
@@ -49,6 +50,7 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("34. Sailing", "BoatSpeed", "Sailing", "BoatSpeed"),
 	("Sailing - Ships", "MaxRowSpeedRatio", "Sailing.Ships", "MaxRowSpeedRatio"),
 	("0. Menu", "LogLevel", "Display.Menu", "LogLevel"),
+	("HearthBelow - 4 - Dig Controls", "Dig Preview", "World.HearthBelow.DigControls", "DigPreview"),
 	("Resources", "RangeMeters", "Resources", "RangeMeters"),
 	("Resources", "LeaveOne", "Resources", "LeaveOne"),
 	("Hooked - 2 - Minigame", "Enabled", "Gathering.Angling.Minigame", "Enabled"),

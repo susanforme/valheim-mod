@@ -3,6 +3,22 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
+namespace AllInOne
+{
+    // Linked production sources resolve this clock only in the offline test assembly.
+    static class Stopwatch
+    {
+        internal static int Reads;
+        internal static long? Now;
+        internal static long Frequency => System.Diagnostics.Stopwatch.Frequency;
+        internal static long GetTimestamp()
+        {
+            Reads++;
+            return Now ?? System.Diagnostics.Stopwatch.GetTimestamp();
+        }
+    }
+}
+
 namespace AllInOne.CommunityPatch
 {
     // In-memory fixtures for the production caches, not a running Valheim scene.
@@ -60,7 +76,7 @@ namespace AllInOne.CommunityPatch
         static void BudgetChecks()
         {
             long ms = System.Diagnostics.Stopwatch.Frequency / 1000;
-            var budget = new GenerationBudget();
+            var budget = new FrameBudget();
             budget.Begin(5, ms);
             Assert(!budget.Exhausted(5, 4 * ms, 4) && budget.Exhausted(5, 5 * ms, 4),
                 "full placement must count before its proxy starts");
@@ -81,6 +97,44 @@ namespace AllInOne.CommunityPatch
             batch = new CreationBudget(0);
             batch.Start(50 * ms);
             Assert(!batch.Waiting && batch.Limit(10, 60 * ms) == 10, "disabled creation budget");
+        }
+
+        static void SharedBudgetChecks()
+        {
+            long ms = FrameBudget.Ticks(1);
+            Time.frameCount = 30;
+            Client.DisplayWork.Reset();
+            Stopwatch.Now = 10 * ms;
+            using (var outer = FrameBudget.Enter())
+            {
+                Stopwatch.Now += ms;
+                using (var nested = FrameBudget.Enter())
+                {
+                    Assert(nested.Deadline(3) == 13 * ms, "nested deadline ignores in-flight work");
+                    Stopwatch.Now += ms;
+                }
+                Stopwatch.Now += ms;
+            }
+            Stopwatch.Now += 100 * ms;
+            using (var later = FrameBudget.Enter())
+            {
+                Assert(later.Deadline(4) == Stopwatch.Now + ms, "gap or nested work charged twice");
+                Assert(later.Deadline(2) == Stopwatch.Now, "earlier work must reduce optional rendering");
+            }
+            long expired = Stopwatch.Now.Value;
+            Assert(Client.DisplayWork.AllowLod(expired, true), "distant initial progress");
+            Assert(!Client.DisplayWork.AllowLod(expired, false), "distant overrun");
+            for (int i = 1; i <= 4; ++i)
+            {
+                ++Time.frameCount;
+                using var slice = FrameBudget.Enter();
+                Assert(slice.Deadline(2) == Stopwatch.Now + 2 * ms, "new frame inherited old cost");
+                Assert(Client.DisplayWork.AllowLod(expired, true) == (i == 4), "distant starvation protection");
+            }
+            FrameBudget.Shared = default;
+            Client.DisplayWork.Reset();
+            Stopwatch.Now = null;
+            Time.frameCount = 0;
         }
 
         static void MovementChecks()
@@ -124,7 +178,12 @@ namespace AllInOne.CommunityPatch
             PerformanceMetrics.Poll();
             var cycle = new FrameTrace.SpawnTimer(Phase.UpdateSpawning);
             var scan = new FrameTrace.SpawnTimer(Phase.SpawnSectors);
+            int reads = Stopwatch.Reads;
             scan.Finish(out _, 407, true);
+            Assert(Stopwatch.Reads == reads + 1, "spawn summary re-read the clock");
+            reads = Stopwatch.Reads;
+            using (FrameTrace.Measure(Phase.FindSectorObjects)) { }
+            Assert(Stopwatch.Reads == reads + 2, "scene query must read one timestamp pair");
             var outer = new FrameTrace.SpawnTimer(Phase.Spawn);
             Assert(FrameTrace.InSpawn, "missing spawn scope");
             var nested = new FrameTrace.SpawnTimer(Phase.Spawn);
@@ -206,10 +265,58 @@ namespace AllInOne.CommunityPatch
             PerformanceMetrics.Poll();
         }
 
+        static void DisabledChecks()
+        {
+            var log = AllInOnePlugin.Log;
+            log.DebugEnabled = true;
+            PerformanceMetrics.Poll();
+            var pending = PerformanceMetrics.Start();
+            var sample = PerformanceMetrics.Measure(WorkKind.Grid);
+            var mesh = FrameTrace.Measure(Phase.CaveChunk);
+            Assert(pending.Active && pending.Start > 0, "debug clock not wired");
+            log.DebugEnabled = false;
+            PerformanceMetrics.Stop();
+            int reads = Stopwatch.Reads;
+            Assert(!pending.Active && pending.ElapsedTicks == 0, "disabled during mesh swap");
+            PerformanceMetrics.Poll();
+            int messages = log.DebugCount;
+            foreach (var phase in Enum.GetValues<Phase>())
+            {
+                using var trace = FrameTrace.Measure(phase);
+                Assert(!trace.Timer.Active && FrameTrace.Begin() == 0, "disabled phase " + phase);
+                FrameTrace.Peak(phase, "ignored");
+                FrameTrace.Backlog(phase, 1);
+            }
+            foreach (var kind in Enum.GetValues<WorkKind>())
+            {
+                using var scope = PerformanceMetrics.Measure(kind);
+                PerformanceMetrics.Count(kind, 1);
+                PerformanceMetrics.Merge(kind, 1, 1, 1, 1);
+            }
+            new FrameTrace.SpawnTimer(Phase.Spawn).Dispose();
+            FrameTrace.DeferTile();
+            FrameTrace.Terrain(1, 2, 3, "ignored", 4);
+            PerformanceMetrics.Poll();
+            Assert(Stopwatch.Reads == reads && log.DebugCount == messages, "disabled metrics read clock or wrote log");
+            FrameBudget.Available(long.MaxValue);
+            Assert(Stopwatch.Reads == reads + 1, "budget clock disabled");
+            log.DebugEnabled = true;
+            PerformanceMetrics.Poll();
+            reads = Stopwatch.Reads;
+            sample.Dispose();
+            mesh.Dispose();
+            Assert(!pending.Active && pending.ElapsedTicks == 0 && Stopwatch.Reads == reads,
+                "re-enabled collection charged work from previous session");
+            log.DebugEnabled = false;
+            PerformanceMetrics.Poll();
+        }
+
         public static void Run()
         {
             PerformanceMetrics.Reset();
+            DisabledChecks();
             BudgetChecks();
+            SharedBudgetChecks();
             MovementChecks();
             SpawnTraceChecks();
             TraceChecks();
@@ -305,10 +412,12 @@ namespace AllInOne.CommunityPatch
                 .Invoke(null, [new GameObject(), near, events])!;
             SpawnCall("Enter", default(FrameTrace.SpawnTimer));
             int before = source.Reads;
+            int offReads = Stopwatch.Reads;
             Scan();
             Scan();
             Assert(source.Reads == before + 1 && Count(false) == 2 && Count(false) == 2 &&
                 Count(true) == 1 && SpawnSystem.Counts == 2, "event and ordinary spawn counts");
+            Assert(Stopwatch.Reads == offReads, "disabled scan and count must not touch the diagnostic clock");
             SpawnCall("BeforeSpawn", default(FrameTrace.SpawnTimer));
             Scan();
             Assert(source.Reads == before + 2, "spawn invalidation");
@@ -357,6 +466,14 @@ namespace AllInOne.CommunityPatch
             object[] state = [default(FrameTrace.SpawnTimer)];
             SpawnCall("Enter", state);
             var start = state[0];
+            int timedReads = Stopwatch.Reads;
+            Scan();
+            Count(false);
+            Assert(Stopwatch.Reads == timedReads + 4, "spawn scan and count each need one timestamp pair");
+            timedReads = Stopwatch.Reads;
+            typeof(SceneQueries).GetMethod("Find", Private)!.Invoke(null,
+                [source, new Vector2s(2), new SimulationDistance(3), new List<ZDO>(), new List<ZDO>()]);
+            Assert(Stopwatch.Reads == timedReads + 2, "scene summary and detail double timed the same query");
             SpawnCall("BeforeSpawn", state);
             SpawnCall("AfterSpawn", state[0], new SpawnSystem.SpawnData());
             SpawnCall("Leave", start);
@@ -412,10 +529,16 @@ namespace AllInOne.CommunityPatch
             SupportGroups.Remove(tile, second.ClearCachedSupport);
 
             Time.frameCount = 2;
-            Client.FrameBudget.Tick();
+            Client.DisplayWork.Tick();
             Time.frameCount++;
-            Client.FrameBudget.Tick();
+            Client.DisplayWork.Tick();
             Assert(Client.BuildingBatch.Trace == "TBBT", "display scheduling fairness");
+            for (int i = 0; i < 8; ++i)
+            {
+                Time.frameCount++;
+                Client.DisplayWork.Tick();
+            }
+            Assert(Client.BuildingBatch.Guaranteed == "TBTB", "minimum display work under contention");
             Console.WriteLine("Sector epochs, spawn passes, support callbacks and display scheduling passed.");
         }
     }
@@ -505,8 +628,23 @@ namespace Seasons
 }
 namespace AllInOne.CommunityPatch.Client
 {
-    static class BuildingBatch { public static string Trace = ""; public static void Tick(long until) => Trace += "B"; }
-    static class TerrainEdges { public static void Tick(long until) => BuildingBatch.Trace += "T"; }
+    static class BuildingBatch
+    {
+        public static string Trace = "", Guaranteed = "";
+        public static void Tick(long until, bool guarantee)
+        {
+            Trace += "B";
+            if (guarantee) Guaranteed += "B";
+        }
+    }
+    static class TerrainEdges
+    {
+        public static void Tick(long until, bool guarantee)
+        {
+            BuildingBatch.Trace += "T";
+            if (guarantee) BuildingBatch.Guaranteed += "T";
+        }
+    }
 }
 
 namespace AllInOne.Logistics

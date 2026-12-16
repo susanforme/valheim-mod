@@ -61,8 +61,13 @@ internal static class Settings
 		File.SaveOnConfigSet = false;
 		registrations = new();
 		presets = ReadPresets(Path.ChangeExtension(file.ConfigFilePath, "defaults.cfg"), out var warning);
-		AllInOnePlugin.Log.Level = Bind("0. Menu", "LogLevel", LogOutput.Warning, Loc.T("Settings.LogLevel"),
+		var logLevel = Bind("0. Menu", "LogLevel", LogOutput.Warning, Loc.T("Settings.LogLevel"),
 			Loc.T("config.Settings.LogLevel.help"));
+		AllInOnePlugin.Log.Level = logLevel;
+		logLevel.SettingChanged += (_, _) =>
+		{
+			if (!AllInOnePlugin.Log.DebugEnabled) PerformanceMetrics.Stop();
+		};
 		if (warning != null) AllInOnePlugin.Log.LogWarning(warning);
 		LegacyModuleConfig.Begin(file);
 		topicFilter = Bind("0. Menu", "TopicFilter", ConfigLabels.All, Loc.T("Settings.Topic_Filter"),

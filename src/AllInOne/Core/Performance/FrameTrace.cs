@@ -1,0 +1,278 @@
+using System;
+using System.Diagnostics;
+using System.Text;
+using UnityEngine;
+
+namespace AllInOne;
+
+internal enum Phase
+{
+	SpawnZone, PlaceLocations, SpawnLocation, SpawnProxyLocation, LocationInstantiate, PlaceVegetation,
+	CreateDestroyObjects, FindSectorObjects, CreateObjects, CreateObjectsSorted, CreateDistantObjects, NearObject, DistantObject, RemoveObjects,
+	CaveRestore, CaveDecode, CaveReplay, CaveNeighbors, CaveMesh, CaveChunk, CaveSurface, CaveClip, WaterFlow,
+	SnapPoints, RecipeCache, RecipeFilter, ShipMapInject, ShipMapSave, TransportCapture, TransportArrival,
+	Regenerate, RebuildCollisionMesh, RebuildRenderMesh, CompassDraw, CompassScale, CompassTitles,
+	CompassIcons, CompassFocus, CompassGlyphs,
+	UpdateSpawning, WorldSpawnRules, GetPlayersInZone, UpdateSpawnList, SpawnAttract, SpawnSectors,
+	SpawnCount, FindBaseSpawnPoint, IsSpawnPointGood, HaveInstanceInRange, SpawnLog, Spawn,
+	SpawnInstantiate, SpawnCharacterAwake, SpawnHumanoidAwake, SpawnBaseAIAwake, SpawnEquipItem,
+	SpawnSetLevel, SpawnHumanoidStart, SpawnStartEquip, CllcAwake, CllcLevel, CllcPostfix, UpdateCamera, DisplayCamera, BuildCamera, BlueprintCamera, ArcheryCamera,
+	DiveCamera, AllInOneUpdate, ClientTick, AllInOneLateUpdate, PerformanceLog
+}
+
+// Main thread only. Unity reports the interval for frame N at the start of N+1.
+// Other components can already have started recording N+1 before the plugin polls.
+internal static class FrameTrace
+{
+	private struct Sample
+	{
+		internal int Calls, X, Y, Pending, Collections, Inspected, Hits;
+		internal long Total, Peak, Start;
+		internal bool HasZone;
+		internal int? Origin;
+		internal string Mode, Prefab;
+	}
+
+	// Values are inclusive. Several creatures can be created by one list in one frame.
+	private struct Creature
+	{
+		internal string Prefab;
+		internal int Instances, Collections;
+		internal long Start, Total, Instantiate, Awake, Equip, Level, Postfix, Effects;
+	}
+
+	private struct Tile
+	{
+		internal int Id, X, Y, Calls;
+		internal long Ticks;
+		internal string Source;
+	}
+
+	private sealed class Frame
+	{
+		internal int Index = -1;
+		internal int TileCount, Deferred, CreatureCount, Current = -1;
+		internal readonly Creature[] Creatures = new Creature[8];
+		internal readonly Tile[] Tiles = new Tile[24];
+		internal readonly Sample[] Samples = new Sample[Enum.GetValues(typeof(Phase)).Length];
+
+		internal void Clear(int index)
+		{
+			Array.Clear(Samples, 0, Samples.Length);
+			Array.Clear(Creatures, 0, Math.Min(CreatureCount, Creatures.Length));
+			Index = index;
+			TileCount = Deferred = CreatureCount = 0;
+			Current = -1;
+		}
+	}
+
+	private static readonly Frame[] Frames = { new(), new() };
+	internal static void Reset()
+	{
+		foreach (var frame in Frames) frame.Clear(-1);
+	}
+
+	internal readonly struct Scope(Phase phase) : IDisposable
+	{
+		internal readonly PerformanceMetrics.Timer Timer = PerformanceMetrics.Start();
+		public void Dispose()
+		{
+			if (Timer.Active) Record(phase, Timer.Start);
+		}
+	}
+
+	internal static Scope Measure(Phase phase) => PerformanceMetrics.Enabled ? new Scope(phase) : default;
+	internal static long Begin() => PerformanceMetrics.Enabled ? Stopwatch.GetTimestamp() : 0;
+
+	private static Frame CurrentFrame()
+	{
+		int index = Time.frameCount;
+		var frame = Frames[index & 1];
+		if (frame.Index != index) frame.Clear(index);
+		return frame;
+	}
+
+	// Capture collection counts only within spawn-related work. A change
+	// indicates overlap, not the duration or the cause of a collection.
+	internal readonly struct SpawnTimer : IDisposable
+	{
+		private readonly Phase phase;
+		private readonly int collections, previous, session;
+		internal readonly long Start;
+
+		internal SpawnTimer(Phase phase)
+		{
+			this.phase = phase;
+			previous = -1;
+			collections = 0;
+			Start = -1;
+			session = PerformanceMetrics.Session;
+			if (session == 0) return;
+			if (phase == Phase.Spawn)
+			{
+				var frame = CurrentFrame();
+				previous = frame.Current;
+				int slot = frame.CreatureCount++;
+				frame.Current = slot;
+				if (slot < frame.Creatures.Length) frame.Creatures[slot] = default;
+			}
+			collections = GC.CollectionCount(0);
+			Start = Stopwatch.GetTimestamp();
+		}
+
+		internal bool Finish(out long ticks, int inspected = 0, bool hit = false, string prefab = null)
+		{
+			ticks = 0;
+			if (Start <= 0 || session != PerformanceMetrics.Session) return false;
+			ticks = Stopwatch.GetTimestamp() - Start;
+			int delta = GC.CollectionCount(0) - collections;
+			bool peak = Record(phase, Start, ticks);
+			// GC, frame detail and the 30-second totals share a single timestamp pair.
+			switch (phase)
+			{
+				case Phase.UpdateSpawning: PerformanceMetrics.Record(WorkKind.SpawnCycle, ticks); break;
+				case Phase.Spawn: PerformanceMetrics.Record(WorkKind.SpawnCreate, ticks); break;
+				case Phase.IsSpawnPointGood: PerformanceMetrics.Record(WorkKind.SpawnPoint, ticks); break;
+				case Phase.SpawnSectors: PerformanceMetrics.Record(WorkKind.Spawn, ticks, inspected, hit); break;
+				case Phase.SpawnCount: PerformanceMetrics.Record(WorkKind.SpawnCount, ticks, inspected, hit); break;
+			}
+			var frame = CurrentFrame();
+			ref var sample = ref frame.Samples[(int)phase];
+			sample.Collections += delta;
+			sample.Inspected += inspected;
+			if (hit) sample.Hits++;
+			int slot = frame.Current;
+			if (phase == Phase.Spawn) frame.Current = previous;
+			if ((uint)slot < (uint)frame.Creatures.Length)
+			{
+				ref var c = ref frame.Creatures[slot];
+				switch (phase)
+				{
+					case Phase.Spawn:
+						c.Start = Start;
+						c.Total = ticks;
+						c.Prefab = prefab;
+						c.Collections = delta;
+						break;
+					case Phase.SpawnInstantiate: c.Instantiate += ticks; c.Instances++; break;
+					case Phase.SpawnCharacterAwake: c.Awake += ticks; break;
+					case Phase.SpawnEquipItem: c.Equip += ticks; break;
+					case Phase.CllcLevel: c.Level += ticks; break;
+					case Phase.CllcPostfix: c.Postfix += ticks; break;
+					case Phase.CllcAwake: c.Effects += ticks; break;
+				}
+			}
+			return peak;
+		}
+
+		public void Dispose() => Finish(out _);
+	}
+
+	internal static bool InSpawn => PerformanceMetrics.Enabled && CurrentFrame().Current >= 0;
+
+	// Only the slowest call needs metadata. Avoid reading Unity names for every object.
+	internal static bool Record(Phase phase, long start, long elapsed = -1)
+	{
+		if (start <= 0 || !PerformanceMetrics.Enabled) return false;
+		if (elapsed < 0) elapsed = Stopwatch.GetTimestamp() - start;
+		if (phase == Phase.FindSectorObjects) PerformanceMetrics.Record(WorkKind.Scene, elapsed);
+		var frame = CurrentFrame();
+		ref var s = ref frame.Samples[(int)phase];
+		s.Calls++;
+		s.Total += elapsed;
+		if (s.Calls > 1 && elapsed <= s.Peak) return false;
+		s.Start = start;
+		s.Peak = elapsed;
+		s.HasZone = false;
+		s.Origin = null;
+		s.Prefab = s.Mode = null;
+		return true;
+	}
+
+	internal static void Peak(Phase phase, string prefab, int? x = null, int y = 0, string mode = null, int? origin = null)
+	{
+		if (!PerformanceMetrics.Enabled) return;
+		ref var s = ref Frames[Time.frameCount & 1].Samples[(int)phase];
+		s.Prefab = prefab;
+		s.Mode = mode;
+		s.Origin = origin;
+		s.HasZone = x.HasValue;
+		s.X = x.GetValueOrDefault();
+		s.Y = y;
+	}
+
+	internal static void Backlog(Phase phase, int pending)
+	{
+		if (PerformanceMetrics.Enabled) Frames[Time.frameCount & 1].Samples[(int)phase].Pending = pending;
+	}
+
+	internal static void DeferTile()
+	{
+		if (PerformanceMetrics.Enabled) CurrentFrame().Deferred++;
+	}
+
+	// Group repeated requests by tile and caller without retaining any Unity objects.
+	internal static void Terrain(int id, int x, int y, string source, long ticks)
+	{
+		if (!PerformanceMetrics.Enabled) return;
+		var frame = Frames[Time.frameCount & 1];
+		for (int i = 0; i < frame.TileCount; ++i)
+		{
+			ref var tile = ref frame.Tiles[i];
+			if (tile.Id != id || tile.Source != source || tile.X != x || tile.Y != y) continue;
+			tile.Calls++;
+			tile.Ticks += ticks;
+			return;
+		}
+		if (frame.TileCount < frame.Tiles.Length)
+			frame.Tiles[frame.TileCount++] = new Tile { Id = id, X = x, Y = y, Source = source, Calls = 1, Ticks = ticks };
+	}
+
+	internal static void Poll()
+	{
+		int index = Time.frameCount - 1;
+		var frame = Frames[index & 1];
+		if (index < 0 || frame.Index != index) return;
+		frame.Index = -1;
+		double duration = Time.unscaledDeltaTime * 1000d;
+		bool report = frame.CreatureCount > 0 || frame.Samples[(int)Phase.SpawnHumanoidStart].Calls > 0 ||
+			!Settings.Dedicated && duration >= 25;
+		foreach (var sample in frame.Samples)
+			if (sample.Total >= Stopwatch.Frequency * 4 / 1000) report = true;
+		if (!report || !AllInOnePlugin.Log.DebugEnabled) return;
+
+		var details = new StringBuilder();
+		double ms = 1000d / Stopwatch.Frequency;
+		for (int i = 0; i < frame.Samples.Length; ++i)
+		{
+			ref var s = ref frame.Samples[i];
+			if (s.Calls == 0) continue;
+			details.Append(Loc.T("CommunityPatch.perf.phase", (Phase)i, s.Calls, s.Total * ms, s.Peak * ms, s.Start));
+			if ((Phase)i is Phase.SpawnSectors or Phase.SpawnCount)
+				details.Append(Loc.T("CommunityPatch.spawn.cacheFrame", s.Inspected, s.Hits));
+			if (s.Collections > 0) details.Append(Loc.T("CommunityPatch.spawn.gc", s.Collections));
+			if ((Phase)i is Phase.CreateObjectsSorted or Phase.CreateDistantObjects)
+				details.Append(Loc.T("CommunityPatch.perf.pending", s.Pending));
+			if (s.Origin.HasValue) details.Append(Loc.T("CommunityPatch.spawn.origin", s.Origin.Value));
+			if (s.HasZone) details.Append(Loc.T("CommunityPatch.perf.zone", s.X, s.Y));
+			if (s.Mode != null) details.Append(' ').Append(s.Mode);
+			if (s.Prefab != null) details.Append(' ').Append(s.Prefab);
+		}
+		for (int i = 0; i < frame.TileCount; ++i)
+		{
+			ref var tile = ref frame.Tiles[i];
+			details.Append(Loc.T("CommunityPatch.perf.tile", tile.Id, tile.X, tile.Y, tile.Source, tile.Calls, tile.Ticks * ms));
+		}
+		for (int i = 0; i < Math.Min(frame.CreatureCount, frame.Creatures.Length); ++i)
+		{
+			ref var c = ref frame.Creatures[i];
+			details.Append(Loc.T("CommunityPatch.spawn.creature", c.Prefab, c.Start, c.Total * ms, c.Instances,
+				c.Instantiate * ms, c.Awake * ms, c.Equip * ms, c.Effects * ms, c.Level * ms, c.Postfix * ms));
+			if (c.Collections > 0) details.Append(Loc.T("CommunityPatch.spawn.gc", c.Collections));
+		}
+		if (frame.CreatureCount > frame.Creatures.Length)
+			details.Append(Loc.T("CommunityPatch.spawn.omitted", frame.CreatureCount - frame.Creatures.Length));
+		if (frame.Deferred > 0) details.Append(Loc.T("CommunityPatch.perf.deferredTiles", frame.Deferred));
+		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.frame", index, duration, Stopwatch.Frequency, details, DateTime.Now, Stopwatch.GetTimestamp()));
+	}
+}

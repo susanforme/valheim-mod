@@ -6,7 +6,7 @@ internal static class RewardCurve
 	// level-scaled part by this ramp again would make it quadratic.
 	internal static float Fixed(float level, float target, bool linear)
 	{
-		if (float.IsInfinity(level)) return 0f;
+		if (!WorldRange.Finite(level)) return 0f;
 		if (level >= target) return 1f;
 		if (!linear || !(level > 0f) || !(target > 0f)) return 0f;
 		return level / target;
@@ -34,7 +34,7 @@ internal static class RewardCurve
 
 	internal static float Scaled(float factor, bool past100)
 	{
-		if (!(factor > 0f) || float.IsInfinity(factor)) return 0f;
+		if (!WorldRange.Positive(factor)) return 0f;
 		return past100 || factor < 1f ? factor : 1f;
 	}
 }

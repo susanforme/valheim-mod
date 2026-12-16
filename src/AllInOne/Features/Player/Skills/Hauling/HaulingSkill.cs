@@ -107,7 +107,7 @@ public sealed class HaulingSkill : BaseSkill
 		{
 			s_suppressOwnCarryBonus = true;
 			float maxCarryWeight = player.GetMaxCarryWeight();
-			if (maxCarryWeight > 0f && !float.IsNaN(maxCarryWeight) && !float.IsInfinity(maxCarryWeight))
+			if (WorldRange.Positive(maxCarryWeight))
 			{
 				return maxCarryWeight;
 			}

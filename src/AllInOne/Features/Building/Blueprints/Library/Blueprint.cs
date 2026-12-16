@@ -225,29 +225,20 @@ internal class Blueprint
 		if (string.IsNullOrWhiteSpace(id) || id.Length > 240 || id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
 			id.Contains("/") || id.Contains("\\") || id.Contains(":") || id == "." || id == "..")
 			throw new InvalidDataException(Loc.T("Blueprint.Invalid_blueprint_filename"));
+		int start = pkg.GetPos();
+		int bytes = pkg.ReadInt();
+		if (bytes <= 0 || bytes > BlueprintData.MaxCompressed || bytes != pkg.Size() - pkg.GetPos())
+			throw new InvalidDataException(Loc.T("PlanAuthority.Invalid_blueprint_request"));
+		pkg.SetPos(start);
 		return FromBlob(id, pkg.ReadByteArray());
 	}
 
 	public static Blueprint FromBlob(string id, byte[] payload)
 	{
-		List<string> list = new List<string>();
-		using MemoryStream input = new MemoryStream(global::Utils.Decompress(payload));
-		Blueprint blueprint;
-		using (BinaryReader binaryReader = new BinaryReader(input))
-		{
-			int num = binaryReader.ReadInt32();
-			for (int i = 0; i < num; i++)
-			{
-				list.Add(binaryReader.ReadString());
-			}
-			blueprint = FromArray(id, list.ToArray(), Format.Blueprint);
-			int num2 = binaryReader.ReadInt32();
-			if (num2 > 0 && !AllInOne.Settings.Dedicated)
-			{
-				byte[] data = binaryReader.ReadBytes(num2);
-				blueprint.Thumbnail = AssetUtils.LoadImage(data);
-			}
-		}
+		if (!BlueprintData.TryRead(payload, !AllInOne.Settings.Dedicated, out var lines, out var thumbnail))
+			throw new InvalidDataException(Loc.T("PlanAuthority.Invalid_blueprint_request"));
+		var blueprint = FromArray(id, lines, Format.Blueprint);
+		if (thumbnail != null) blueprint.Thumbnail = AssetUtils.LoadImage(thumbnail);
 		return blueprint;
 	}
 

@@ -688,7 +688,7 @@ internal static class SkillsReworkedCompat
 			return false;
 		}
 		level = Convert.ToSingle(obj2);
-		return !float.IsNaN(level) && !float.IsInfinity(level);
+		return WorldRange.Finite(level);
 	}
 
 	private static bool TryQueryMappedAttribute(Skills.SkillType type, out bool mapped, out object attribute)
@@ -917,7 +917,7 @@ internal static class SkillsReworkedCompat
 		try
 		{
 			level = skills.GetSkillLevel(type);
-			return !float.IsNaN(level) && !float.IsInfinity(level);
+			return WorldRange.Finite(level);
 		}
 		catch
 		{
@@ -949,7 +949,7 @@ internal static class SkillsReworkedCompat
 			return false;
 		}
 		level = Convert.ToSingle(obj3);
-		return !float.IsNaN(level) && !float.IsInfinity(level);
+		return WorldRange.Finite(level);
 	}
 
 	internal static bool TryGetCharacterProgress(out float level, out float progress)
@@ -975,7 +975,7 @@ internal static class SkillsReworkedCompat
 				if (obj != null)
 				{
 					level = Convert.ToSingle(obj);
-					flag = !float.IsNaN(level) && !float.IsInfinity(level);
+					flag = WorldRange.Finite(level);
 				}
 			}
 			Skills skills = player.GetSkills();
@@ -987,7 +987,7 @@ internal static class SkillsReworkedCompat
 			if (!flag && skill != null)
 			{
 				level = skill.m_level;
-				flag = !float.IsNaN(level) && !float.IsInfinity(level);
+				flag = WorldRange.Finite(level);
 			}
 			if (s_getCurrentLevelFraction != null)
 			{
@@ -995,7 +995,7 @@ internal static class SkillsReworkedCompat
 				if (obj2 != null)
 				{
 					float num = Convert.ToSingle(obj2);
-					if (!float.IsNaN(num) && !float.IsInfinity(num))
+					if (WorldRange.Finite(num))
 					{
 						progress = Mathf.Clamp01(num);
 					}

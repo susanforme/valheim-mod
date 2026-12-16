@@ -113,8 +113,8 @@ internal static class InteractionAuthority
 		var net = ZNet.instance;
 		if (!net || !net.IsServer() || packet == null || packet.Size() > 512 ||
 			!Sequences.TryGetValue(rpc, out var connection)) return;
-		var peer = net.GetPeer(rpc);
-		if (peer == null || !peer.IsReady()) return;
+		var peer = PeerSession.GetClient(rpc);
+		if (peer == null) return;
 		try
 		{
 			if (!NetworkProtocol.TryReadHeader(packet)) return;

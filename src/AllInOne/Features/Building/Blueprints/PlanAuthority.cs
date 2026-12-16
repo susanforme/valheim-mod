@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using WorldAccess = AllInOne.WorldAccess;
 using HarmonyLib;
@@ -10,6 +9,7 @@ using PlanBuild.Blueprints;
 using PlanBuild.Plans;
 using UnityEngine;
 using NetworkProtocol = AllInOne.NetworkProtocol;
+using PeerSession = AllInOne.PeerSession;
 using Rules = AllInOne.Settings;
 
 namespace PlanBuild;
@@ -25,10 +25,10 @@ internal enum PlanAction
 // before touching an inventory. No resource counts or creator IDs come from the wire.
 internal static class PlanAuthority
 {
-	private sealed class Sequence { internal int Last; }
-	private static readonly ConditionalWeakTable<ZRpc, Sequence> Sequences = new();
-	private static readonly Dictionary<ZDOID, (long Owner, float Until)> Leases = new();
-	private static int serial;
+	private static readonly ConditionalWeakTable<ZRpc, AllInOne.RequestSequence> Sequences = new();
+	private static readonly AllInOne.PendingRequests<ZDOID, (long Owner, float Until)> Leases = new(
+		static (_, lease, now) => lease.Until <= now);
+	private static readonly AllInOne.RequestSequence Requests = new();
 	private static int waiting;
 	private static float deadline;
 	private static Action commit;
@@ -50,7 +50,7 @@ internal static class PlanAuthority
 	{
 		waiting = 0;
 		commit = null;
-		Leases.Clear();
+		Leases.Entries.Clear();
 		if (!Rules.Dedicated) AllInOne.BlueprintTool.Reset();
 	}
 
@@ -88,7 +88,8 @@ internal static class PlanAuthority
 		var rpc = ZNet.instance.GetServerPeer()?.m_rpc;
 		if (rpc == null) return;
 		var packet = NetworkProtocol.CreatePacket();
-		packet.Write(++serial);
+		if (!Requests.TryIssue(out int serial)) return;
+		packet.Write(serial);
 		packet.Write((int)action);
 		packet.Write(point);
 		packet.Write(radius);
@@ -135,12 +136,11 @@ internal static class PlanAuthority
 		if (!Ready || !ZNet.instance.IsServer() || packet == null || packet.Size() > 65536) return;
 		try
 		{
-			var peer = ZNet.instance.GetPeer(rpc);
-			if (peer == null || !peer.IsReady() || !NetworkProtocol.TryReadHeader(packet)) return;
-			var seq = Sequences.GetValue(rpc, _ => new Sequence());
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null || !NetworkProtocol.TryReadHeader(packet)) return;
+			var seq = Sequences.GetOrCreateValue(rpc);
 			int token = packet.ReadInt();
-			if (token <= seq.Last) return;
-			seq.Last = token;
+			if (!seq.TryAccept(token)) return;
 			var action = (PlanAction)packet.ReadInt();
 			var point = packet.ReadVector3();
 			float radius = packet.ReadSingle();
@@ -158,7 +158,7 @@ internal static class PlanAuthority
 			var pieces = count == 0 ? null : new HashSet<int>();
 			for (int i = 0; i < count; i++) pieces.Add(packet.ReadInt());
 			bool ok = packet.GetPos() == packet.Size() && Allowed(peer.m_uid, action, point, radius, id, source,
-				prefab, ZNet.instance.IsAdmin(rpc.GetSocket().GetHostName()), pieces, extents);
+				prefab, PeerSession.IsAdmin(peer), pieces, extents);
 			if (action == PlanAction.Automation) return;
 			var result = NetworkProtocol.CreatePacket();
 			result.Write(token);
@@ -260,10 +260,9 @@ internal static class PlanAuthority
 	private static bool Assign(ZDO zdo, long sender)
 	{
 		float now = Time.unscaledTime;
-		if (Leases.TryGetValue(zdo.m_uid, out var lease) && lease.Owner != sender && lease.Until > now) return false;
-		if (Leases.Count > 128)
-			foreach (var expired in Leases.Where(x => x.Value.Until <= now).Select(x => x.Key).ToArray()) Leases.Remove(expired);
-		Leases[zdo.m_uid] = (sender, now + 2f);
+		if (Leases.Entries.TryGetValue(zdo.m_uid, out var lease) && lease.Owner != sender && lease.Until > now) return false;
+		if (Leases.Entries.Count > 128) Leases.Sweep(now);
+		Leases.Entries[zdo.m_uid] = (sender, now + 2f);
 		if (zdo.GetOwner() != sender) zdo.SetOwner(sender);
 		ZDOMan.instance.ForceSendZDO(zdo.m_uid);
 		return true;

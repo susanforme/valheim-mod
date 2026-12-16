@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using AllInOne.Vehicles.Boats;
 using AllInOne.Vehicles.Carts;
 using UnityEngine;
@@ -13,7 +12,6 @@ internal enum VehicleKind { Cart, MountCart, AllyCart, Boat }
 // Only the approved owner can run the local physics and landing checks after loading.
 internal static class VehicleAuthority
 {
-	private sealed class Connection { internal int Last; }
 	private sealed class Ticket
 	{
 		internal int Token;
@@ -21,10 +19,12 @@ internal static class VehicleAuthority
 		internal bool Confirmed;
 	}
 
-	private static readonly PeerChannel<Connection> Connections = new(NetworkProtocol.VehicleTransfer, Receive);
-	private static readonly Dictionary<ZDOID, Ticket> Tickets = new();
-	private static readonly Dictionary<ZDOID, (long Owner, int Token, float Until)> Busy = new();
-	private static int serial;
+	private static readonly PeerChannel<RequestSequence> Connections = new(NetworkProtocol.VehicleTransfer, Receive);
+	private static readonly PendingRequests<ZDOID, Ticket> Tickets = new(
+		static (_, ticket, now) => ticket.Until < now, ReleaseTicket);
+	private static readonly PendingRequests<ZDOID, (long Owner, int Token, float Until)> Busy = new(
+		static (_, lease, now) => lease.Until < now);
+	private static readonly RequestSequence Transfers = new();
 	private static float pollAt;
 	private static ZDOID source, recent;
 	private static float observedAt;
@@ -44,8 +44,8 @@ internal static class VehicleAuthority
 	{
 		source = recent = ZDOID.None;
 		Connections.Clear();
-		Tickets.Clear();
-		Busy.Clear();
+		Tickets.Entries.Clear();
+		Busy.Entries.Clear();
 		pollAt = 0;
 	}
 
@@ -55,10 +55,8 @@ internal static class VehicleAuthority
 		if (!net || Time.unscaledTime < pollAt) return;
 		pollAt = Time.unscaledTime + 0.5f;
 		Connections.Activate();
-		if (Busy.Count > 0)
-			foreach (var pair in Busy.Where(p => p.Value.Until < Time.unscaledTime).ToList()) Busy.Remove(pair.Key);
-		if (Tickets.Count > 0)
-			foreach (var pair in Tickets.Where(p => p.Value.Until < Time.unscaledTime).ToList()) Release(pair.Key);
+		Busy.Sweep(Time.unscaledTime);
+		Tickets.Sweep(Time.unscaledTime);
 	}
 
 	internal static bool CargoAllowed(Inventory cargo, bool allowAllItems)
@@ -85,11 +83,14 @@ internal static class VehicleAuthority
 		Release(id);
 		var net = ZNet.instance;
 		if (!net || !Settings.Ready) return;
-		var ticket = new Ticket { Token = ++serial, Until = Time.unscaledTime + 12 };
+		if (!Transfers.TryIssue(out int token)) return;
+		var ticket = new Ticket { Token = token, Until = Time.unscaledTime + 12 };
 		if (net.IsServer())
 		{
 			var player = Player.m_localPlayer;
-			if (!player || !player.m_nview || !player.m_nview.IsValid() || !Reserve(ZNet.GetUID(), player.m_nview.GetZDO(), id, kind, transition, Source, puller, ticket.Token)) return;
+			if (!player || !player.m_nview || !player.m_nview.IsValid() ||
+				!WorldAccess.PlayerFor(ZNet.GetUID(), out long user, out _) ||
+				!Reserve(ZNet.GetUID(), user, player.m_nview.GetZDO(), id, kind, transition, Source, puller, ticket.Token)) return;
 			ticket.Confirmed = true;
 			ticket.Until = Time.unscaledTime + 125;
 		}
@@ -106,12 +107,12 @@ internal static class VehicleAuthority
 			packet.Write(puller);
 			rpc.Invoke(NetworkProtocol.VehicleTransfer, packet);
 		}
-		Tickets.Add(id, ticket);
+		Tickets.Entries.Add(id, ticket);
 	}
 
 	internal static bool Ready(ZDOID id, out bool denied)
 	{
-		denied = !Tickets.TryGetValue(id, out var ticket) || ticket.Until < Time.unscaledTime;
+		denied = !Tickets.Entries.TryGetValue(id, out var ticket) || ticket.Until < Time.unscaledTime;
 		if (denied || !ticket.Confirmed) return false;
 		var zdo = ZDOMan.instance?.GetZDO(id);
 		return zdo != null && zdo.IsValid() && zdo.IsOwner();
@@ -119,8 +120,11 @@ internal static class VehicleAuthority
 
 	internal static void Release(ZDOID id)
 	{
-		if (!Tickets.TryGetValue(id, out var ticket)) return;
-		Tickets.Remove(id);
+		if (Tickets.TryTake(id, out var ticket)) ReleaseTicket(id, ticket);
+	}
+
+	private static void ReleaseTicket(ZDOID id, Ticket ticket)
+	{
 		var net = ZNet.instance;
 		if (!net) return;
 		if (net.IsServer()) Free(id, ZNet.GetUID(), ticket.Token);
@@ -134,13 +138,13 @@ internal static class VehicleAuthority
 	}
 
 	internal static bool IsReserved(ZDOID id) =>
-		Busy.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime ||
-		Tickets.TryGetValue(id, out var ticket) && ticket.Confirmed && ticket.Until > Time.unscaledTime;
+		Busy.Entries.TryGetValue(id, out var lease) && lease.Until > Time.unscaledTime ||
+		Tickets.Entries.TryGetValue(id, out var ticket) && ticket.Confirmed && ticket.Until > Time.unscaledTime;
 
 	private static void Free(ZDOID id, long sender, int token)
 	{
-		if (Busy.TryGetValue(id, out var lease) && lease.Owner == sender && lease.Token == token)
-			Busy.Remove(id);
+		if (Busy.Entries.TryGetValue(id, out var lease) && lease.Owner == sender && lease.Token == token)
+			Busy.Entries.Remove(id);
 	}
 
 	private static void Receive(ZRpc rpc, ZPackage packet)
@@ -155,7 +159,7 @@ internal static class VehicleAuthority
 			var id = packet.ReadZDOID();
 			if (!net.IsServer())
 			{
-				if (net.GetServerPeer()?.m_rpc != rpc || !Tickets.TryGetValue(id, out var ticket) ||
+				if (net.GetServerPeer()?.m_rpc != rpc || !Tickets.Entries.TryGetValue(id, out var ticket) ||
 					ticket.Token != token || ticket.Confirmed || ticket.Until < Time.unscaledTime) return;
 				if (packet.ReadBool())
 				{
@@ -164,37 +168,36 @@ internal static class VehicleAuthority
 				}
 				else
 				{
-					Tickets.Remove(id);
+					Tickets.Entries.Remove(id);
 					if (MessageHud.instance) MessageHud.instance.ShowMessage(MessageHud.MessageType.Center,
 						Loc.T("VehicleAuthority.Server_disallowed_vehicle_travel_Vehicle_stayed_behind"));
 				}
 				return;
 			}
-			var peer = net.GetPeer(rpc);
-			if (peer == null || !peer.IsReady()) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null) return;
 			if (token < 0)
 			{
 				Free(id, peer.m_uid, -token);
 				return;
 			}
-			if (token <= connection.Last || peer.m_characterID.IsNone()) return;
-			connection.Last = token;
+			if (peer.m_characterID.IsNone() || !connection.TryAccept(token)) return;
 			var kind = (VehicleKind)packet.ReadInt();
 			var transition = (CartTransitionKind)packet.ReadInt();
 			var source = packet.ReadZDOID();
 			var puller = packet.ReadZDOID();
 			if (packet.GetPos() != packet.Size()) return;
-			var player = ZDOMan.instance.GetZDO(peer.m_characterID);
 			var response = NetworkProtocol.CreatePacket();
 			response.Write(token);
 			response.Write(id);
-			response.Write(Reserve(peer.m_uid, player, id, kind, transition, source, puller, token));
+			response.Write(WorldAccess.RemotePlayer(peer, out var user, out _, out var player) &&
+				Reserve(peer.m_uid, user, player, id, kind, transition, source, puller, token));
 			rpc.Invoke(NetworkProtocol.VehicleTransfer, response);
 		}
 		catch (Exception ex) { AllInOnePlugin.Log.LogWarning(Loc.T("VehicleAuthority.Invalid_vehicle_travel_request") + ex.Message); }
 	}
 
-	private static bool Reserve(long sender, ZDO player, ZDOID id, VehicleKind kind, CartTransitionKind transition,
+	private static bool Reserve(long sender, long user, ZDO player, ZDOID id, VehicleKind kind, CartTransitionKind transition,
 		ZDOID source, ZDOID puller, int token)
 	{
 		if (player == null || !player.IsValid() || player.GetOwner() != sender || player.GetFloat(ZDOVars.s_health, 1f) <= 0 ||
@@ -210,8 +213,7 @@ internal static class VehicleAuthority
 		var live = ZNetScene.instance.FindInstance(id);
 		var obj = live ? live : ZNetScene.instance.GetPrefab(record.GetPrefab());
 		if (!obj) return false;
-		if (!WorldAccess.PlayerFor(sender, out long user, out _) ||
-			!WorldAccess.CanChange(record, user)) return false;
+		if (!WorldAccess.CanChange(record, user)) return false;
 		if (boat)
 		{
 			var ship = obj.GetComponent<Ship>();
@@ -254,7 +256,7 @@ internal static class VehicleAuthority
 			else if (boat || !TransportModule.DirectTravelAllowed) return false;
 			if (box && !CargoAllowed(Logistics.LogisticsWorld.ReadCargo(record, box), allowAll)) return false;
 		}
-		Busy[id] = (sender, token, Time.unscaledTime + 126);
+		Busy.Entries[id] = (sender, token, Time.unscaledTime + 126);
 		if (record.GetOwner() != sender) record.SetOwner(sender);
 		if (sender != ZNet.GetUID()) ZDOMan.instance.ForceSendZDO(sender, id);
 		return true;

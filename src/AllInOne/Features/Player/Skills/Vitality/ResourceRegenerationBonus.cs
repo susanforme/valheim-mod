@@ -116,7 +116,7 @@ internal static class ResourceRegenerationBonus
 		float skillEffectMultiplier = SkillRegistry.GetSkillEffectMultiplier(type);
 		float num2 = Mathf.Max(0f, percentAt100);
 		float num3 = 1f + num * skillEffectMultiplier * (num2 / 100f);
-		if (float.IsNaN(num3) || float.IsInfinity(num3))
+		if (!WorldRange.Finite(num3))
 		{
 			return 1f;
 		}

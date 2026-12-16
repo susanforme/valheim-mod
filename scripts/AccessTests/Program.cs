@@ -10,7 +10,14 @@ var peer = ZNet.instance.Peer;
 var character = ZDOMan.instance.Character;
 bool Resolve() => WorldAccess.PlayerFor(9, out _, out _, out _);
 Check(WorldAccess.PlayerFor(9, out var id, out _, out var author) && id == 42 && author == "2", "valid actor");
+Check(WorldAccess.RemotePlayer(peer, out var remoteId, out var origin, out var resolved) &&
+    remoteId == id && resolved == character && origin.x == character.Position.x, "same validated actor and character");
+Check(!WorldAccess.RemotePlayer(new ZNetPeer(), out _, out _, out _), "different connection reused actor UID");
+ZNet.instance.Server = false;
+Check(!WorldAccess.RemotePlayer(peer, out _, out _, out _), "client cannot authorize remote actors");
+ZNet.instance.Server = true;
 peer.m_playerID = 51;
+Check(!WorldAccess.RemotePlayer(peer, out _, out _, out var denied) && denied == null, "invalid actor leaked character");
 Check(!Resolve(), "peer ID differs from character identity");
 peer.m_playerID = 42;
 character.Id = 0;
@@ -44,6 +51,9 @@ Check(!WorldAccess.PlayerFor(100, out _, out _, out _), "dedicated server treate
 Settings.Dedicated = false;
 Player.m_localPlayer = new();
 Check(WorldAccess.PlayerFor(100, out _, out _, out _), "local host");
+Check(WorldAccess.ResolvePlayer(100, out _, out _, out var hostRecord) && hostRecord == null,
+    "local host must use local inventory");
+Check(!WorldAccess.RemotePlayer(new ZNetPeer { m_uid = 100 }, out _, out _, out _), "remote actor claimed host UID");
 Player.m_localPlayer.Id = 0;
 Check(!WorldAccess.PlayerFor(100, out _, out _, out _), "missing host identity");
 Settings.Dedicated = true;

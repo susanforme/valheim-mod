@@ -27,13 +27,13 @@ internal static class CreatureDeparture
 			if (shouldCountEnemiesForPortalBlock && DirectTeleportDecision.ShouldBlockPortal(player == Player.m_localPlayer, isBasement, capture.IsValid, TransportModule.IsEnabled, policy.ServerPolicy.Enemies.Enabled, policy.ServerPolicy.Enemies.Mode, num))
 			{
 				PortalEnemyDisplay.ShowVikingsDontRunAlert(player, num);
-				TransportModule.LogDiagnostic("Blocked direct portal transition because an eligible enemy is nearby (Enemies.Mode: VikingsDontRun).");
+				TransportModule.Diagnostics?.Write("Blocked direct portal transition because an eligible enemy is nearby (Enemies.Mode: VikingsDontRun).");
 				return false;
 			}
 		}
 		catch (Exception ex)
 		{
-			TransportModule.LogDiagnostic("Could not safely evaluate Enemies.Mode on the direct portal path; allowing the vanilla transition: " + ex.Message);
+			TransportModule.Diagnostics?.Write("Could not safely evaluate Enemies.Mode on the direct portal path; allowing the vanilla transition: " + ex.Message);
 		}
 		return true;
 	}
@@ -67,7 +67,7 @@ internal static class CreatureDeparture
 				if (PortalContextReader.TryRead(TeleportWorldCreaturePatch.Source, out var context))
 					AllyTransport.CaptureEligibleAllies(player, kind, context);
 				else
-					TransportModule.LogDiagnostic("Skipped creature portal transport because the source portal prefab or tag could not be read safely.");
+					TransportModule.Diagnostics?.Write("Skipped creature portal transport because the source portal prefab or tag could not be read safely.");
 				return;
 			}
 			if (!capture.IsValid) return;
@@ -135,7 +135,7 @@ internal static class DungeonDoorMountTriggerPatch
 		}
 		catch (Exception ex)
 		{
-			TransportModule.LogDiagnostic("Could not forward a mount's dungeon door touch: " + ex.Message);
+			TransportModule.Diagnostics?.Write("Could not forward a mount's dungeon door touch: " + ex.Message);
 		}
 	}
 }
@@ -320,14 +320,14 @@ internal static class TeleportWorldCreaturePatch
 				if (policy.ShouldBlockPortalForNearbyEnemies(num))
 				{
 					PortalEnemyDisplay.ShowVikingsDontRunAlert(player, num);
-					TransportModule.LogDiagnostic("Blocked portal transition because an eligible enemy is nearby (Enemies.Mode: VikingsDontRun).");
+					TransportModule.Diagnostics?.Write("Blocked portal transition because an eligible enemy is nearby (Enemies.Mode: VikingsDontRun).");
 					return false;
 				}
 			}
 		}
 		catch (Exception ex)
 		{
-			TransportModule.LogDiagnostic("Could not safely evaluate Enemies.Mode; allowing the vanilla portal transition: " + ex.Message);
+			TransportModule.Diagnostics?.Write("Could not safely evaluate Enemies.Mode; allowing the vanilla portal transition: " + ex.Message);
 		}
 		__state = true;
 		Source = __instance;
@@ -360,7 +360,7 @@ internal static class TeleportWorldTriggerMountPatch
 		}
 		catch (Exception ex)
 		{
-			TransportModule.LogDiagnostic("Could not forward a mount's portal touch: " + ex.Message);
+			TransportModule.Diagnostics?.Write("Could not forward a mount's portal touch: " + ex.Message);
 		}
 	}
 }
@@ -409,7 +409,7 @@ internal static class PortalContextReader
 		}
 		catch (Exception ex)
 		{
-			TransportModule.LogDiagnostic("Could not read source portal context: " + ex.Message);
+			TransportModule.Diagnostics?.Write("Could not read source portal context: " + ex.Message);
 			return false;
 		}
 	}

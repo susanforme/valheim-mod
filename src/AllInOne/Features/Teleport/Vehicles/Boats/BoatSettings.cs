@@ -107,15 +107,15 @@ public static class BoatServerPolicyValidator
 		{
 			throw new InvalidDataException("Boats, Boats.Teleport, Boats.Teleport.Portals, Boats.Teleport.Dungeons, and Placement sections are required.");
 		}
-		if (float.IsNaN(policy.Boats.SearchRadius) || float.IsInfinity(policy.Boats.SearchRadius) || policy.Boats.SearchRadius <= 0f || policy.Boats.SearchRadius > 500f)
+		if (!WorldRange.Positive(policy.Boats.SearchRadius) || policy.Boats.SearchRadius > 500f)
 		{
 			throw new InvalidDataException("Boats.SearchRadius must be between 0 and 500.");
 		}
-		if (float.IsNaN(policy.Placement.ForwardOffset) || float.IsInfinity(policy.Placement.ForwardOffset) || policy.Placement.ForwardOffset <= 0f || policy.Placement.ForwardOffset > 100f)
+		if (!WorldRange.Positive(policy.Placement.ForwardOffset) || policy.Placement.ForwardOffset > 100f)
 		{
 			throw new InvalidDataException("Placement.ForwardOffset must be between 0 and 100.");
 		}
-		if (float.IsNaN(policy.Placement.Radius) || float.IsInfinity(policy.Placement.Radius) || policy.Placement.Radius <= 0f || policy.Placement.Radius > 100f)
+		if (!WorldRange.Positive(policy.Placement.Radius) || policy.Placement.Radius > 100f)
 		{
 			throw new InvalidDataException("Placement.Radius must be greater than 0 and at most 100.");
 		}

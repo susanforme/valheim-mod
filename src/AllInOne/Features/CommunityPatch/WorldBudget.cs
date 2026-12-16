@@ -10,13 +10,14 @@ internal static class WorldBudget
 {
 	private static int decision, skipped, cooldown, immediate, placing;
 	private static bool defer;
-	private static GenerationBudget locations;
+	private static FrameBudget locations;
 	private static float lastSweep, nextPrune;
 
 	internal static void Reset()
 	{
 		decision = -1;
-		locations = default;
+		locations = FrameBudget.Shared = default;
+		Client.DisplayWork.Reset();
 		skipped = cooldown = immediate = placing = 0;
 		lastSweep = float.NegativeInfinity;
 		nextPrune = 0;
@@ -33,7 +34,7 @@ internal static class WorldBudget
 		{
 			decision = Time.frameCount;
 			defer = skipped < 10 && (cooldown > 0 || Time.unscaledDeltaTime * 1000f > Rules.Zones.Value ||
-				locations.Exhausted(decision, Stopwatch.GetTimestamp(), Rules.Locations.Value));
+				Rules.Locations.Value > 0 && locations.Exhausted(decision, Stopwatch.GetTimestamp(), Rules.Locations.Value));
 			skipped = defer ? skipped + 1 : 0;
 			if (cooldown > 0) --cooldown;
 		}
@@ -45,7 +46,7 @@ internal static class WorldBudget
 	[HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "CreateGhostZones")]
 	private static void Cost(long __state)
 	{
-		if (__state != 0 && Stopwatch.GetTimestamp() - __state > Rules.Zones.Value * Stopwatch.Frequency / 1000)
+		if (__state != 0 && Stopwatch.GetTimestamp() - __state > FrameBudget.Ticks(Rules.Zones.Value))
 			cooldown = Rules.Cooldown.Value;
 	}
 
@@ -62,13 +63,27 @@ internal static class WorldBudget
 		if (__state && immediate > 0) --immediate;
 	}
 
+	private static void BeginLocation()
+	{
+		long ticks = Stopwatch.GetTimestamp();
+		locations.Begin(Time.frameCount, ticks);
+		FrameBudget.Shared.Begin(Time.frameCount, ticks);
+	}
+
+	private static void EndLocation()
+	{
+		long ticks = Stopwatch.GetTimestamp();
+		locations.End(Time.frameCount, ticks);
+		FrameBudget.Shared.End(Time.frameCount, ticks);
+	}
+
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
 	private static void BeginPlacement(ZoneSystem.SpawnMode mode, out bool __state)
 	{
 		__state = Settings.Ready && Rules.Locations.Value > 0;
 		if (!__state) return;
 		if (mode == ZoneSystem.SpawnMode.Full) ++placing;
-		locations.Begin(Time.frameCount, Stopwatch.GetTimestamp());
+		BeginLocation();
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
@@ -76,20 +91,20 @@ internal static class WorldBudget
 	{
 		if (!__state) return;
 		if (mode == ZoneSystem.SpawnMode.Full && placing > 0) --placing;
-		locations.End(Time.frameCount, Stopwatch.GetTimestamp());
+		EndLocation();
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
 	private static void Begin(out bool __state)
 	{
 		__state = Settings.Ready && Rules.Locations.Value > 0;
-		if (__state) locations.Begin(Time.frameCount, Stopwatch.GetTimestamp());
+		if (__state) BeginLocation();
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
 	private static void End(bool __state)
 	{
-		if (__state) locations.End(Time.frameCount, Stopwatch.GetTimestamp());
+		if (__state) EndLocation();
 	}
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "ShouldDelayProxyLocationSpawning")]
@@ -99,7 +114,7 @@ internal static class WorldBudget
 		// retries on Update. Never interrupt the authoritative object loop or
 		// delay explicit SetLocation calls made outside a full world placement.
 		if (__result || !Settings.Ready || (immediate > 0 && placing == 0) ||
-			!locations.Exhausted(Time.frameCount, Stopwatch.GetTimestamp(), Rules.Locations.Value)) return;
+			Rules.Locations.Value <= 0 || !locations.Exhausted(Time.frameCount, Stopwatch.GetTimestamp(), Rules.Locations.Value)) return;
 		if (!Settings.Dedicated && (!Player.m_localPlayer || Player.m_localPlayer.IsTeleporting())) return;
 		if (__instance.GetLocation(hash) != null) __result = true;
 	}

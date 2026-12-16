@@ -73,18 +73,15 @@ internal static class EncyclopediaGrant
 		var network = ZNet.instance;
 		if (!Allowed || !network.IsServer() || !Connections.TryGetValue(rpc, out var connection) ||
 			intent == null || intent.Size() != 18 || !NetworkProtocol.TryReadHeader(intent)) return;
-		var peer = network.GetPeer(rpc);
-		if (peer == null || !peer.IsReady() || peer.m_characterID.IsNone() ||
-			(!FreeWorld && !network.IsAdmin(rpc.GetSocket().GetHostName()))) return;
-		var character = ZDOMan.instance.GetZDO(peer.m_characterID);
-		if (character == null || !character.IsValid() || character.GetOwner() != peer.m_uid ||
-			character.GetFloat(ZDOVars.s_health, 1f) <= 0) return;
+		var peer = PeerSession.GetClient(rpc);
+		if ((!FreeWorld && !PeerSession.IsAdmin(peer)) ||
+			!WorldAccess.RemotePlayer(peer, out _, out var position, out var character)) return;
 		int id = intent.ReadInt();
 		if (id <= connection.LastSerial) return;
 		connection.LastSerial = id;
 		var grants = Time.unscaledTime - connection.LastTime < 0.1f ? null :
 			Resolve(intent.ReadInt(), intent.ReadInt(), intent.ReadBool(), intent.ReadBool(),
-				character.GetPosition(), character.GetRotation() * Vector3.forward);
+				position, character.GetRotation() * Vector3.forward);
 		connection.LastTime = Time.unscaledTime;
 		var reply = NetworkProtocol.CreatePacket();
 		reply.Write(id);

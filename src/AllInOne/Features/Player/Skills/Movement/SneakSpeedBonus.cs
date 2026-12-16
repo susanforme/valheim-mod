@@ -45,7 +45,7 @@ internal static class SneakSpeedBonus
 			float factor = player.GetBonusSkillFactor(Skills.SkillType.Sneak, PerkConfig.SneakBonusesPastLevel100);
 			bonus = Mathf.Max(bonus, PerkConfig.SneakSpeedFactor.Value * (factor * 100f));
 		}
-		if (bonus == 0f || float.IsNaN(bonus) || float.IsInfinity(bonus)) return;
+		if (bonus == 0f || !WorldRange.Finite(bonus)) return;
 		actor = player;
 		baseline = speed;
 		player.m_crouchSpeed = applied = speed + bonus;

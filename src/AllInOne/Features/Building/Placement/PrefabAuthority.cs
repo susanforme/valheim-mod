@@ -1,7 +1,6 @@
 using Jotunn.Configs;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using AllInOne;
 using HarmonyLib;
 using Jotunn.Managers;
@@ -19,16 +18,17 @@ namespace BuildingPieces;
 [HarmonyPatch]
 internal static class PrefabAuthority
 {
-	private static readonly PeerChannel<int> Connections = new(NetworkProtocol.PrefabIntent, PlaceRequest, NetworkProtocol.PrefabPermit, Permit,
+	private static readonly PeerChannel<RequestSequence> Connections = new(NetworkProtocol.PrefabIntent, PlaceRequest, NetworkProtocol.PrefabPermit, Permit,
 		NetworkProtocol.PrefabRemoval, RemoveRequest, NetworkProtocol.PrefabOwner, RemoveAtOwner);
-	private static readonly Dictionary<ZDOID, float> Removing = new();
+	private static readonly PendingRequests<ZDOID, float> Removing = new(static (_, until, now) => until < now);
 	private static readonly AccessTools.FieldRef<Player, GameObject> Ghost =
 		AccessTools.FieldRefAccess<Player, GameObject>("m_placementGhost");
 	private static readonly AccessTools.FieldRef<Player, bool> Free =
 		AccessTools.FieldRefAccess<Player, bool>("m_noPlacementCost");
 	private static readonly Func<Player, Piece, bool> Place = AccessTools.MethodDelegate<Func<Player, Piece, bool>>(
 		AccessTools.Method(typeof(Player), "TryPlacePiece", new[] { typeof(Piece) }));
-	private static int sequence, pending;
+	private static readonly RequestSequence Requests = new();
+	private static int pending;
 	private static float nextPoll, expires;
 	private static Piece selected, approved;
 	private static Vector3 target;
@@ -40,7 +40,7 @@ internal static class PrefabAuthority
 	internal static void Reset()
 	{
 		Connections.Clear();
-		Removing.Clear();
+		Removing.Entries.Clear();
 		pending = 0;
 		selected = approved = null;
 		nextPoll = 0;
@@ -57,7 +57,7 @@ internal static class PrefabAuthority
 			Notice(Loc.T("PrefabAuthority.Build_request_timed_out_Check_the_server"));
 		}
 		if (lastAdmin != LocalAdmin) { lastAdmin = LocalAdmin; PieceCatalog.Dirty = true; }
-		foreach (var id in Removing.Where(kv => kv.Value < Time.unscaledTime).Select(kv => kv.Key).ToArray()) Removing.Remove(id);
+		Removing.Sweep(Time.unscaledTime);
 		Connections.Activate();
 	}
 
@@ -72,23 +72,19 @@ internal static class PrefabAuthority
 	private static bool Begin(ZRpc rpc, ZPackage packet, out int nonce)
 	{
 		nonce = 0;
-		if (!ZNet.instance || !ZNet.instance.IsServer() || !Connections.TryGetValue(rpc, out int last) ||
+		if (!ZNet.instance || !ZNet.instance.IsServer() || !Connections.TryGetValue(rpc, out var sequence) ||
 			!NetworkProtocol.TryReadHeader(packet) || packet.Size() < 8) return false;
 		nonce = packet.ReadInt();
-		if (nonce <= last) return false;
-		Connections[rpc] = nonce;
-		return true;
+		return sequence.TryAccept(nonce);
 	}
 
 	private static bool Allowed(ZRpc rpc, int hash, Vector3 point, ZDO removed = null)
 	{
 		if (!PieceCatalog.Ready || !ZNet.instance || !ZNet.instance.IsServer() || !ZNetScene.instance || !ObjectDB.instance) return false;
-		var net = ZNet.instance;
-		var peer = rpc == null ? null : net.GetPeer(rpc);
-		if (rpc != null && (peer == null || peer.m_rpc != rpc || peer.m_uid == ZNet.GetUID())) return false;
-		long sender = peer?.m_uid ?? ZNet.GetUID();
-		if (!WorldAccess.PlayerFor(sender, out var player, out var position)) return false;
-		bool admin = rpc == null || net.IsAdmin(rpc.GetSocket().GetHostName());
+		var peer = PeerSession.GetClient(rpc);
+		if (rpc != null && peer == null) return false;
+		if (!WorldAccess.ResolvePlayer(peer?.m_uid ?? ZNet.GetUID(), out var player, out var position, out var character)) return false;
+		bool admin = rpc == null || PeerSession.IsAdmin(peer);
 		var prefab = ZNetScene.instance.GetPrefab(hash);
 		if (!prefab) return false;
 		bool seasonal = PieceCatalog.IsSeasonal(prefab);
@@ -98,8 +94,6 @@ internal static class PrefabAuthority
 			if (removed != null || !PieceCatalog.SeasonalPiecePatchesEnabled) return false;
 		}
 		else if (config == null || !config.IsBound || !PieceCatalog.Enabled(config, admin)) return false;
-		var character = peer == null ? null : ZDOMan.instance.GetZDO(peer.m_characterID);
-		if (peer != null && (character == null || character.GetOwner() != sender)) return false;
 		var tool = peer == null ? Player.m_localPlayer.GetRightItem()?.m_shared.m_buildPieces :
 			ObjectDB.instance.GetItemPrefab(character.GetInt(ZDOVars.s_rightItem))?.GetComponent<ItemDrop>()?.m_itemData?.m_shared.m_buildPieces;
 		if (!tool || !tool.m_pieces.Contains(prefab)) return false;
@@ -124,7 +118,7 @@ internal static class PrefabAuthority
 		if (ZNet.instance.IsServer()) return Allowed(null, hash, point);
 		var server = ZNet.instance.GetServerPeer()?.m_rpc;
 		if (pending != 0 || server == null || !Connections.ContainsKey(server)) return false;
-		pending = ++sequence;
+		if (!Requests.TryIssue(out pending)) return false;
 		selected = piece;
 		target = point;
 		expires = Time.unscaledTime + 3;
@@ -193,7 +187,8 @@ internal static class PrefabAuthority
 		var server = ZNet.instance.GetServerPeer()?.m_rpc;
 		if (server == null || !Connections.ContainsKey(server)) return false;
 		var packet = NetworkProtocol.CreatePacket();
-		packet.Write(++sequence);
+		if (!Requests.TryIssue(out int nonce)) return false;
+		packet.Write(nonce);
 		packet.Write(id);
 		server.Invoke(NetworkProtocol.PrefabRemoval, packet);
 		return true;
@@ -208,9 +203,9 @@ internal static class PrefabAuthority
 	private static bool Dispatch(ZRpc rpc, ZDOID id)
 	{
 		var zdo = ZDOMan.instance?.GetZDO(id);
-		if (zdo == null || !zdo.IsValid() || Removing.ContainsKey(id) ||
+		if (zdo == null || !zdo.IsValid() || Removing.Entries.ContainsKey(id) ||
 			!Allowed(rpc, zdo.GetPrefab(), zdo.GetPosition(), zdo)) return false;
-		Removing[id] = Time.unscaledTime + 3;
+		Removing.Entries[id] = Time.unscaledTime + 3;
 		if (zdo.IsOwner()) return Remove(id);
 		var owner = ZNet.instance.GetPeer(zdo.GetOwner())?.m_rpc;
 		if (owner == null || !Connections.ContainsKey(owner)) return false;

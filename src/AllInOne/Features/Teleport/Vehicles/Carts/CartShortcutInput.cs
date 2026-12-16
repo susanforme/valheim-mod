@@ -124,9 +124,9 @@ internal static class CartShortcutInput
 		KeyboardShortcut teleportCartHotkey = CartsModule.TeleportCartHotkey;
 		if (teleportCartHotkey.MainKey == KeyCode.None)
 		{
-			if (!_reportedUnbound && CartsModule.DiagnosticsEnabled)
+			if (!_reportedUnbound && VehicleModule.Diagnostics is { } report)
 			{
-				CartsModule.LogDiagnostic("hotkey-binding main=None modifiers=none outcome=hotkey-unbound");
+				report.Write("hotkey-binding main=None modifiers=none outcome=hotkey-unbound");
 				_reportedUnbound = true;
 			}
 		}
@@ -167,7 +167,7 @@ internal static class CartShortcutInput
 		{
 			reason = "press-gate-closed";
 		}
-		if (flag && CartsModule.DiagnosticsEnabled && (usableHoverTarget ?? CartTransport.TryGetHotkeyTransition(player, out var _)))
+		if (flag && VehicleModule.Diagnostics is { } debug && (usableHoverTarget ?? CartTransport.TryGetHotkeyTransition(player, out var _)))
 		{
 			bool allHeld;
 			string arg = FormatModifierState(teleportCartHotkey, out allHeld);
@@ -187,7 +187,7 @@ internal static class CartShortcutInput
 			{
 				reason = "shortcut-not-matched";
 			}
-			CartsModule.LogDiagnostic($"hotkey-press main={teleportCartHotkey.MainKey}:down modifiers={arg} outcome={reason}");
+			debug.Write($"hotkey-press main={teleportCartHotkey.MainKey}:down modifiers={arg} outcome={reason}");
 		}
 		ExecuteArmed(player);
 	}
@@ -232,7 +232,7 @@ internal static class CartShortcutInput
 		if (!CartTransport.CartIsTeleportable(cart, allowAllItems))
 		{
 			ShowCenterMessage(Loc.T("CartShortcutInput.Cannot_teleport_with_cart_its_cargo_contains"));
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, CartTransitionKind.Portal, "hotkey-blocked-cargo", cart, false));
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, CartTransitionKind.Portal, "hotkey-blocked-cargo", cart, false));
 			return;
 		}
 		if (CartTransport.IsWorldTeleportBlocked())
@@ -272,7 +272,7 @@ internal static class CartShortcutInput
 		{
 			CartsModule.Log.LogWarning(CartTransportDiagnostics.Event(player, CartTransitionKind.Portal, "hotkey-blocked-placement", cart, false) + " reason=" + failureReason);
 			ShowCenterMessage(Loc.T("CartShortcutInput.Cannot_teleport_with_the_cart_the_destination"));
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, CartTransitionKind.Portal, "hotkey-blocked-placement", cart, false));
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, CartTransitionKind.Portal, "hotkey-blocked-placement", cart, false));
 		}
 		else if (!CartTransport.IsCurrentShortcutTarget(player, cart, portal, null, CartTransitionKind.Portal))
 		{
@@ -354,11 +354,11 @@ internal static class CartShortcutInput
 		{
 			CartTransport.ClearDungeonTransition();
 			CartTransport.ClearExplicitTargetCart();
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, CartTransitionKind.Dungeon, "hotkey-interaction-rejected", cart, false));
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, CartTransitionKind.Dungeon, "hotkey-interaction-rejected", cart, false));
 		}
 		else
 		{
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, CartTransitionKind.Dungeon, "hotkey-interaction-started", cart, false));
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, CartTransitionKind.Dungeon, "hotkey-interaction-started", cart, false));
 		}
 	}
 
@@ -635,10 +635,7 @@ internal static class CartShortcutInput
 
 	private static void LogHotkeyOutcome(Player player, CartTransitionKind transition, string outcome, Vagon cart)
 	{
-		if (CartsModule.DiagnosticsEnabled)
-		{
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, transition, "hotkey-" + outcome, cart, false));
-		}
+		VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, transition, "hotkey-" + outcome, cart, false));
 	}
 
 	private static void Arm(int frame, ShortcutContext context)

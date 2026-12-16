@@ -49,8 +49,8 @@ internal static class PantryAuthority
 				if (packet.GetPos() == packet.Size()) PantryModule.Reply(animal, token, approved);
 				return;
 			}
-			var peer = net.GetPeer(rpc);
-			if (peer == null || !peer.IsReady() || token <= connection.Last) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null || token <= connection.Last) return;
 			var chest = packet.ReadZDOID();
 			int food = packet.ReadInt();
 			if (packet.GetPos() != packet.Size()) return;

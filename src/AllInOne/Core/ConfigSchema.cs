@@ -82,6 +82,7 @@ internal static class ConfigSchema
 			"42. Mining" => "Gathering.Mining",
 			"AdventureBackpacks" => "Inventory.Backpacks",
 			"Automation" => "Production",
+			"DryPits" or "HearthBelow" => "World." + root,
 			"BatchCraft" => "Crafting.Batch",
 			"BetterArchery" => "Combat.Bows",
 			"BuildMenu" => "Building.Menu",

@@ -32,8 +32,8 @@ internal static class ContainerScanner
 	internal static List<Container> Candidates(Vector3 center, float range)
 	{
 		using var sample = PerformanceMetrics.Measure(WorkKind.Containers);
-		var boxes = Index.Candidates(center.x, center.z, range, Time.frameCount);
-		PerformanceMetrics.Count(WorkKind.Containers, boxes.Count, Index.CacheHit ? 1 : 0);
+		var boxes = Index.Candidates(center.x, center.z, range, Time.frameCount, PerformanceMetrics.Enabled);
+		if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Containers, boxes.Count, Index.CacheHit ? 1 : 0);
 		return boxes;
 	}
 

@@ -1,7 +1,6 @@
 // Device-specific processing adapted from LazyVikings. See Modules.md.
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -93,7 +92,7 @@ public class SmelterPatch
 			return false;
 		}
 		Smelter smelter = __instance;
-		if (!smelter.m_nview || !smelter.m_nview.IsValid() || !smelter.m_nview.IsOwner())
+		if (!DeviceSupply.Owns(smelter.m_nview))
 		{
 			return true;
 		}
@@ -162,19 +161,15 @@ public class SmelterPatch
 
 	internal static void Supply(Smelter __instance)
 	{
-		if (__instance && __instance.m_nview && __instance.m_nview.IsValid() && __instance.m_nview.IsOwner())
-			SmelterHold.Flush(__instance, __instance.m_nview.GetZDO());
-		if (!AllInOne.Settings.StationRules) return;
-		if (__instance == null || __instance.m_nview == null || !__instance.m_nview.IsValid() || !__instance.m_nview.IsOwner())
-		{
-			return;
-		}
-		Stopwatch gameObjectStopwatch = DeviceSupply.GetGameObjectStopwatch(__instance.gameObject);
-		if (gameObjectStopwatch.IsRunning && gameObjectStopwatch.ElapsedMilliseconds < 1000)
-		{
-			return;
-		}
-		gameObjectStopwatch.Restart();
+		if (!__instance || !DeviceSupply.Owns(__instance.m_nview)) return;
+		// Held output must be released before checking the supply cooldown.
+		SmelterHold.Flush(__instance, __instance.m_nview.GetZDO());
+		if (!__instance || !DeviceSupply.CanRun(__instance.m_nview)) return;
+		DeviceSupply.SupplyWhenDue(__instance, Scan);
+	}
+
+	private static void Scan(Smelter __instance)
+	{
 		float val = 0f;
 		bool flag = false;
 		bool flag2 = false;

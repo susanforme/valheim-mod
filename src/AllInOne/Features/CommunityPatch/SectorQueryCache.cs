@@ -194,7 +194,6 @@ internal static class SceneQueries
 	private static void Find(ZDOMan source, Vector2s zone, SimulationDistance distance, List<ZDO> near, List<ZDO> far)
 	{
 		using var frameTrace = FrameTrace.Measure(Phase.FindSectorObjects);
-		using var sample = PerformanceMetrics.Measure(WorkKind.Scene);
 		bool hit = false;
 		if (!compatible || !Rules.SceneQueries.Active() || near.Count != 0 || far == null || far.Count != 0)
 		{
@@ -202,6 +201,6 @@ internal static class SceneQueries
 			source.FindSectorObjects(zone, distance, near, far);
 		}
 		else hit = Cache.Read(source, zone, distance, near, far);
-		PerformanceMetrics.Count(WorkKind.Scene, near.Count + (far?.Count ?? 0), hit ? 1 : 0);
+		if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Scene, near.Count + (far?.Count ?? 0), hit ? 1 : 0);
 	}
 }

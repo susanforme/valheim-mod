@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using NetworkProtocol = AllInOne.NetworkProtocol;
+using PeerSession = AllInOne.PeerSession;
 using HarmonyLib;
 using Jotunn;
 using Jotunn.Entities;
@@ -61,7 +62,7 @@ internal static class BlueprintSync
 		if (__instance.IsServer()) peer.m_rpc.Register<ZPackage>(NetworkProtocol.PlanProof, (rpc, pkg) =>
 		{
 			if (!Shared || pkg == null || pkg.Size() != 40 || !NetworkProtocol.TryReadHeader(pkg) ||
-				ZNet.instance.GetPeer(rpc)?.IsReady() != true) return;
+				PeerSession.GetClient(rpc) == null) return;
 			var digest = pkg.ReadByteArray();
 			if (digest.Length == 32) Proofs[rpc] = digest;
 		});
@@ -83,7 +84,7 @@ internal static class BlueprintSync
 	private static bool Verified(ZNetPeer peer, CustomRPC method, ref ZPackage packet, out int request)
 	{
 		request = 0;
-		if (peer == null || !peer.IsReady() || packet == null || !Proofs.TryGetValue(peer.m_rpc, out var proof)) return false;
+		if (peer == null || packet == null || !Proofs.TryGetValue(peer.m_rpc, out var proof)) return false;
 		Proofs.Remove(peer.m_rpc);
 		using var hash = SHA256.Create();
 		if (!hash.ComputeHash(packet.GetArray()).SequenceEqual(proof) || !NetworkProtocol.TryReadHeader(packet) ||
@@ -184,7 +185,7 @@ internal static class BlueprintSync
 
 	private static IEnumerator GetListRPC_OnServerReceive(long sender, ZPackage pkg)
 	{
-		if (Shared && ZNet.instance.GetPeer(sender)?.IsReady() == true && pkg?.Size() == 8 && NetworkProtocol.TryReadHeader(pkg))
+		if (Shared && PeerSession.GetClient(sender) != null && pkg?.Size() == 8 && NetworkProtocol.TryReadHeader(pkg))
 		{
 			Logger.LogDebug($"Sending blueprint data to peer #{sender}");
 			GetLocalBlueprints();
@@ -353,7 +354,7 @@ internal static class BlueprintSync
 		{
 			yield break;
 		}
-		ZNetPeer zNetPeer = ZNet.instance.GetPeer(sender);
+		ZNetPeer zNetPeer = PeerSession.GetClient(sender);
 		if (!Verified(zNetPeer, PushBlueprintRPC, ref pkg, out int request)) yield break;
 		Logger.LogDebug($"Received blueprint from peer #{sender}");
 		bool data = true;
@@ -362,7 +363,7 @@ internal static class BlueprintSync
 		try
 		{
 			Blueprint blueprint = Blueprint.FromZPackage(pkg);
-			if ((BlueprintManager.LocalBlueprints.ContainsKey(blueprint.ID) || File.Exists(blueprint.FileLocation)) && !ZNet.instance.IsAdmin(zNetPeer.m_rpc.GetSocket().GetHostName()))
+			if ((BlueprintManager.LocalBlueprints.ContainsKey(blueprint.ID) || File.Exists(blueprint.FileLocation)) && !PeerSession.IsAdmin(zNetPeer))
 			{
 				throw new Exception("$msg_bpmarket_admin_restricted");
 			}
@@ -486,7 +487,7 @@ internal static class BlueprintSync
 		{
 			yield break;
 		}
-		ZNetPeer zNetPeer = ZNet.instance.GetPeer(sender);
+		ZNetPeer zNetPeer = PeerSession.GetClient(sender);
 		if (!Verified(zNetPeer, RemoveServerBlueprintRPC, ref pkg, out int request)) yield break;
 		Logger.LogDebug($"Received blueprint removal request from peer #{sender}");
 		bool data = true;
@@ -495,7 +496,7 @@ internal static class BlueprintSync
 		try
 		{
 			string text = pkg.ReadString();
-			if (BlueprintManager.LocalBlueprints.ContainsKey(text) && !ZNet.instance.IsAdmin(zNetPeer.m_rpc.GetSocket().GetHostName()))
+			if (BlueprintManager.LocalBlueprints.ContainsKey(text) && !PeerSession.IsAdmin(zNetPeer))
 			{
 				throw new Exception("$msg_bpmarket_admin_restricted");
 			}

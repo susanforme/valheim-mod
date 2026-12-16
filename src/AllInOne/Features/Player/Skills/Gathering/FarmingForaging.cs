@@ -210,7 +210,7 @@ internal static class FarmingForaging
 
 	private static string FormatDuration(double seconds)
 	{
-		if (double.IsNaN(seconds) || double.IsInfinity(seconds))
+		if (!WorldRange.Finite(seconds))
 		{
 			return "?";
 		}

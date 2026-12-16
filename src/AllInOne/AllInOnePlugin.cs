@@ -27,7 +27,8 @@ namespace AllInOne;
 [BepInDependency("ZenDragon.ZenUI", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("Azumatt.AzuAntiArthriticCrafting", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("shudnal.Seasons", BepInDependency.DependencyFlags.SoftDependency)]
-[BepInDependency("Azumatt.HearthBelow", BepInDependency.DependencyFlags.SoftDependency)]
+[BepInIncompatibility("Azumatt.HearthBelow")]
+[BepInIncompatibility("local.valheim.drypits")]
 [BepInDependency("org.bepinex.plugins.creaturelevelcontrol", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("server_devcommands", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInIncompatibility("leka2.unbound")]
@@ -85,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.41";
+	public const string PluginVersion = "48.1.0";
 
 	internal static ModLog Log;
 
@@ -519,6 +520,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		Combat.ArcheryModule.Initialize();
 		Angling.FishingModule.Initialize();
 		SkillFeatures.SkillModule.Initialize(this, _harmony);
+		TerrainDomain.Initialize();
 		Settings.FinishRegistration();
 		FarmingModule.Initialize();
 		Diving.DiveSettings.Initialize();
@@ -550,6 +552,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		|| BuildingDomain.IsServerPatch(type) || FarmingModule.ServerPatch(type) || Combat.ArcheryModule.ServerPatch(type)
 		|| type.Namespace is "AllInOne.Portals" or "AllInOne.Display.Network" or "AllInOne.Angling"
 			or "AllInOne.CommunityPatch" or "AllInOne.Networking" or "LongshipUpgrades"
+		|| TerrainDomain.IsServerPatch(type)
 		|| type == typeof(WorldSpawns) || type == typeof(ClearWorldSpawns)
 		|| type == typeof(Sailing.BoatDismantle) || type == typeof(Sailing.ShipSenseWind)
 		|| type == typeof(Sailing.ShipPhysics) || type == typeof(Patch_Ship_CustomFixedUpdate_Speed)
@@ -602,6 +605,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		Vehicles.VehicleModule.Tick();
 		FarmingModule.Tick();
 		Networking.Session.Tick();
+		TerrainDomain.Tick();
 		if (Settings.Dedicated)
 		{
 			CommunityPatch.WorldBudget.Poll();
@@ -647,7 +651,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		}
 		else ResourceTurn.Reset();
 		if (Settings.Dedicated || !Settings.Ready) return;
-		CommunityPatch.Client.FrameBudget.Tick();
+		CommunityPatch.Client.DisplayWork.Tick();
 		InventoryModule.LateTick();
 		AllInOne.CraftFromContainers.LateUpdate();
 	}

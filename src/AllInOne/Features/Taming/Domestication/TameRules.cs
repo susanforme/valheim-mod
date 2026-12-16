@@ -87,7 +87,7 @@ internal sealed partial class TameRules
 		if (parts.Length != 2 || !egg.EndsWith(")")) throw new InvalidDataException(Loc.T("TameRules.Invalid_egg_format") + egg);
 		var options = parts[1].Split(':');
 		static bool Positive(string input) => float.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture,
-			out float value) && value > 0 && !float.IsInfinity(value);
+			out float value) && WorldRange.Positive(value);
 		if (options.Length > 3 || !Positive(options[0]) || (options.Length == 3 && !Positive(options[2])))
 			throw new InvalidDataException(Loc.T("TameRules.Invalid_hatch_time_or_egg_size") + egg);
 	}
@@ -99,7 +99,7 @@ internal sealed partial class TameRules
 			var prop = typeof(TameRules).GetProperty(field.Key, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
 			if (prop == null || prop.Name == nameof(PrefabName)) throw new InvalidDataException(Loc.T("TameRules.Unknown_taming_parameter") + field.Key);
 			var value = Convert.ChangeType(field.Value?.Trim() ?? "", prop.PropertyType, CultureInfo.InvariantCulture);
-			if (value is float n && (float.IsNaN(n) || float.IsInfinity(n) || n < 0))
+			if (value is float n && (!WorldRange.Finite(n) || n < 0))
 				throw new InvalidDataException(field.Key + Loc.T("TameRules.Invalid_value"));
 			prop.SetValue(this, value);
 		}

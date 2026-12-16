@@ -6,7 +6,7 @@ internal static class CraftRewardRules
 {
 	internal static float CookTime(float duration, float factor, float speed, float grace, bool burn)
 	{
-		if (float.IsNaN(factor) || float.IsInfinity(factor)) factor = 0;
+		if (!WorldRange.Finite(factor)) factor = 0;
 		factor = Math.Max(-1f, Math.Min(factor, 1f));
 		float done = duration * (1 - Math.Max(-.5f, Math.Min(.5f, factor * speed)));
 		return burn ? done + duration * (1 + Math.Max(-.9f, Math.Min(2f, factor * grace))) : done;

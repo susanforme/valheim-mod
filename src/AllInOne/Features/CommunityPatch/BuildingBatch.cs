@@ -381,11 +381,11 @@ internal static class BuildingBatch
 		}
 	}
 
-	internal static void Tick(long deadline)
+	internal static void Tick(long deadline, bool guarantee)
 	{
 		if (failed) return;
 		using var sample = PerformanceMetrics.Measure(WorkKind.Buildings);
-		PerformanceMetrics.Count(WorkKind.Buildings, 0, pending: Work.Count + adopt);
+		if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Buildings, 0, pending: Work.Count + adopt);
 		try
 		{
 			if (!Rules.Batch.Value || !ZNetScene.instance)
@@ -399,8 +399,9 @@ internal static class BuildingBatch
 				adopt = WearNTear.GetAllInstances().Count;
 			}
 			// On a live toggle, spread adoption of an already loaded base across frames.
-			if (adopt > 0 && FrameBudget.Available(deadline))
+			if (adopt > 0 && (guarantee || FrameBudget.Available(deadline)))
 			{
+				guarantee = false;
 				var all = WearNTear.GetAllInstances();
 				adopt = Math.Min(adopt, all.Count);
 				for (int i = 0; i < 96 && adopt > 0; ++i)
@@ -422,7 +423,7 @@ internal static class BuildingBatch
 					!part.Filter || part.Filter.sharedMesh != part.Source || r.sharedMaterial != part.Material ||
 					r.localToWorldMatrix != part.Matrix) Refresh(cell);
 			}
-			if (!FrameBudget.Available(deadline)) return;
+			if (!guarantee && !FrameBudget.Available(deadline)) return;
 			int n = Math.Min(Work.Count, 24);
 			for (int i = 0; i < n; i++)
 			{
@@ -430,7 +431,7 @@ internal static class BuildingBatch
 				if (cell.Pieces.Count == 0) continue;
 				if (cell.After > Time.unscaledTime) { Work.Enqueue(cell); continue; }
 				cell.Queued = false;
-				PerformanceMetrics.Count(WorkKind.Buildings, cell.Pieces.Count, pending: Work.Count);
+				if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Buildings, cell.Pieces.Count, pending: Work.Count);
 				Build(cell);
 				break;
 			}

@@ -68,11 +68,11 @@ internal static class BoatPlacementSearch
 
 	public static IEnumerable<BoatPlacementPoint> SideCandidates(float x, float z, float forwardYawDegrees, float firstDistance, float maximumDistance, float spacing = 2f)
 	{
-		if (!IsFinite(firstDistance) || !IsFinite(maximumDistance) || firstDistance < 0f || maximumDistance < firstDistance || !IsFinite(forwardYawDegrees))
+		if (!WorldRange.Finite(firstDistance, maximumDistance, forwardYawDegrees) || firstDistance < 0f || maximumDistance < firstDistance)
 		{
 			yield break;
 		}
-		float searchStep = ((IsFinite(spacing) && spacing > 0f) ? spacing : 2f);
+		float searchStep = WorldRange.Positive(spacing) ? spacing : Step;
 		int rings = (int)Math.Ceiling((maximumDistance - firstDistance) / searchStep);
 		for (int ring = 0; ring <= rings; ring++)
 		{
@@ -113,18 +113,13 @@ internal static class BoatPlacementSearch
 		return configuredForwardOffset + num;
 	}
 
-	public static bool IsSupportedFootprint(float halfWidth, float halfLength)
-	{
-		if (!float.IsNaN(halfWidth) && !float.IsInfinity(halfWidth) && !float.IsNaN(halfLength) && !float.IsInfinity(halfLength) && halfWidth >= 0f && halfLength >= 0f && halfWidth <= 32f)
-		{
-			return halfLength <= 32f;
-		}
-		return false;
-	}
+	public static bool IsSupportedFootprint(float halfWidth, float halfLength) =>
+		WorldRange.Finite(halfWidth, halfLength) && halfWidth >= 0f && halfLength >= 0f &&
+		halfWidth <= MaximumFootprintHalfExtent && halfLength <= MaximumFootprintHalfExtent;
 
 	public static float GetHullClearanceBottomRelativeToWaterline(float hullCenterRelativeToWaterline, float hullHalfHeight)
 	{
-		if (!IsFinite(hullCenterRelativeToWaterline) || !IsFinite(hullHalfHeight) || hullHalfHeight < 0f)
+		if (!WorldRange.Finite(hullCenterRelativeToWaterline, hullHalfHeight) || hullHalfHeight < 0f)
 		{
 			return -1.5f;
 		}
@@ -133,13 +128,13 @@ internal static class BoatPlacementSearch
 
 	public static float GetLandingRootHeight(float destinationSurface, float? sourceWaterlineOffset)
 	{
-		float num = ((sourceWaterlineOffset.HasValue && IsFinite(sourceWaterlineOffset.Value) && sourceWaterlineOffset.Value <= 0f) ? sourceWaterlineOffset.Value : 0f);
+		float num = ((sourceWaterlineOffset.HasValue && WorldRange.Finite(sourceWaterlineOffset.Value) && sourceWaterlineOffset.Value <= 0f) ? sourceWaterlineOffset.Value : 0f);
 		return destinationSurface + num;
 	}
 
 	public static float? GetSourceWaterlineOffset(float sourceRootY, float sourceSurfaceY, float hullCenterY, float hullHalfHeight)
 	{
-		if (!IsFinite(sourceRootY) || !IsFinite(sourceSurfaceY) || !IsFinite(hullCenterY) || !IsFinite(hullHalfHeight) || hullHalfHeight < 0f)
+		if (!WorldRange.Finite(sourceRootY, sourceSurfaceY) || !WorldRange.Finite(hullCenterY, hullHalfHeight) || hullHalfHeight < 0f)
 		{
 			return null;
 		}
@@ -150,7 +145,7 @@ internal static class BoatPlacementSearch
 			return null;
 		}
 		float num3 = sourceRootY - sourceSurfaceY;
-		if (!IsFinite(num3) || !(num3 <= 0f))
+		if (!WorldRange.Finite(num3) || !(num3 <= 0f))
 		{
 			return null;
 		}
@@ -159,7 +154,10 @@ internal static class BoatPlacementSearch
 
 	public static bool FootprintsOverlapOrTooClose(float firstX, float firstZ, float firstHalfWidth, float firstHalfLength, float firstYawDegrees, float secondX, float secondZ, float secondHalfWidth, float secondHalfLength, float secondYawDegrees, float safetyGap = 0.25f)
 	{
-		if (!IsFinite(firstX) || !IsFinite(firstZ) || !IsFinite(firstYawDegrees) || !IsFinite(secondX) || !IsFinite(secondZ) || !IsFinite(secondYawDegrees) || !IsSupportedFootprint(firstHalfWidth, firstHalfLength) || !IsSupportedFootprint(secondHalfWidth, secondHalfLength) || firstHalfWidth <= 0f || firstHalfLength <= 0f || secondHalfWidth <= 0f || secondHalfLength <= 0f || !IsFinite(safetyGap) || safetyGap < 0f)
+		if (!WorldRange.Finite(firstX, firstZ, firstYawDegrees) || !WorldRange.Finite(secondX, secondZ, secondYawDegrees) ||
+			!IsSupportedFootprint(firstHalfWidth, firstHalfLength) || !IsSupportedFootprint(secondHalfWidth, secondHalfLength) ||
+			firstHalfWidth <= 0f || firstHalfLength <= 0f || secondHalfWidth <= 0f || secondHalfLength <= 0f ||
+			!WorldRange.Finite(safetyGap) || safetyGap < 0f)
 		{
 			return true;
 		}
@@ -192,7 +190,7 @@ internal static class BoatPlacementSearch
 		for (int i = 0; i < readOnlyList.Count; i++)
 		{
 			BoatPlacementPoint boatPlacementPoint = readOnlyList[i];
-			if (IsFinite(boatPlacementPoint.X) && IsFinite(boatPlacementPoint.Z))
+			if (WorldRange.Finite(boatPlacementPoint.X, boatPlacementPoint.Z))
 			{
 				double num = Math.Atan2(boatPlacementPoint.X, boatPlacementPoint.Z) * 180.0 / Math.PI;
 				float num2 = NormalizeYaw((float)(Math.Atan2(playerX - center.X, playerZ - center.Z) * 180.0 / Math.PI - num));
@@ -247,7 +245,7 @@ internal static class BoatPlacementSearch
 		for (int i = 0; i < localLadderOffsets.Count; i++)
 		{
 			BoatPlacementPoint boatPlacementPoint = localLadderOffsets[i];
-			if (IsFinite(boatPlacementPoint.X) && IsFinite(boatPlacementPoint.Z))
+			if (WorldRange.Finite(boatPlacementPoint.X, boatPlacementPoint.Z))
 			{
 				double num5 = (double)center.X + num2 * (double)boatPlacementPoint.X + num3 * (double)boatPlacementPoint.Z;
 				double num6 = (double)center.Z - num3 * (double)boatPlacementPoint.X + num2 * (double)boatPlacementPoint.Z;
@@ -277,15 +275,6 @@ internal static class BoatPlacementSearch
 		yaws.Add(yaw);
 	}
 
-	private static bool IsFinite(float value)
-	{
-		if (!float.IsNaN(value))
-		{
-			return !float.IsInfinity(value);
-		}
-		return false;
-	}
-
 	private static bool IsSeparated(double deltaX, double deltaZ, double firstHalfWidth, double firstHalfLength, double firstXAxisX, double firstXAxisZ, double firstZAxisX, double firstZAxisZ, double secondHalfWidth, double secondHalfLength, double secondXAxisX, double secondXAxisZ, double secondZAxisX, double secondZAxisZ, double axisX, double axisZ, double safetyGap)
 	{
 		double num = Math.Abs(deltaX * axisX + deltaZ * axisZ);
@@ -296,7 +285,7 @@ internal static class BoatPlacementSearch
 
 	public static float GetPlayerProjectedHalfExtent(float halfExtentX, float halfExtentZ, float forwardYawDegrees)
 	{
-		if (float.IsNaN(halfExtentX) || float.IsInfinity(halfExtentX) || float.IsNaN(halfExtentZ) || float.IsInfinity(halfExtentZ))
+		if (!WorldRange.Finite(halfExtentX, halfExtentZ))
 		{
 			return 0.5f;
 		}
@@ -451,7 +440,7 @@ internal sealed class BoatPlacementSnapshot
 	public static bool TryCreate(float halfWidth, float halfLength, float halfHeight, float hullCenterY, IEnumerable<BoatPlacementPoint>? localBoardingAnchors, string boardingAnchorSource, out BoatPlacementSnapshot snapshot, float? sourceWaterlineOffset = null)
 	{
 		snapshot = null;
-		if (!BoatPlacementSearch.IsSupportedFootprint(halfWidth, halfLength) || !IsFinite(halfHeight) || halfHeight <= 0f || halfHeight > 32f || !IsFinite(hullCenterY))
+		if (!BoatPlacementSearch.IsSupportedFootprint(halfWidth, halfLength) || !WorldRange.Positive(halfHeight) || halfHeight > 32f || !WorldRange.Finite(hullCenterY))
 		{
 			return false;
 		}
@@ -460,20 +449,11 @@ internal sealed class BoatPlacementSnapshot
 		{
 			list.AddRange(localBoardingAnchors);
 		}
-		if (sourceWaterlineOffset.HasValue && (!IsFinite(sourceWaterlineOffset.Value) || sourceWaterlineOffset.Value > 0f))
+		if (sourceWaterlineOffset.HasValue && (!WorldRange.Finite(sourceWaterlineOffset.Value) || sourceWaterlineOffset.Value > 0f))
 		{
 			sourceWaterlineOffset = null;
 		}
 		snapshot = new BoatPlacementSnapshot(halfWidth, halfLength, halfHeight, hullCenterY, list.AsReadOnly(), boardingAnchorSource ?? string.Empty, sourceWaterlineOffset);
 		return true;
-	}
-
-	private static bool IsFinite(float value)
-	{
-		if (!float.IsNaN(value))
-		{
-			return !float.IsInfinity(value);
-		}
-		return false;
 	}
 }

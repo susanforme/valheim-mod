@@ -74,7 +74,7 @@ internal static class LegacyTransportConfig
 			try
 			{
 				object value = TomlTypeConverter.ConvertToValue(raw, typeof(T));
-				if (value is float number && (float.IsNaN(number) || float.IsInfinity(number)))
+				if (value is float number && (!WorldRange.Finite(number)))
 					throw new FormatException(Loc.T("LegacyTransportConfig.Value_must_be_finite"));
 				if (value is KeyboardShortcut shortcut)
 				{

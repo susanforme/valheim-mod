@@ -79,6 +79,21 @@ class ZNetPeer
 	public bool IsReady() => true;
 	public ZDOID m_characterID => new(1);
 }
+// The actor and connection checks are covered by AccessTests and SessionTests.
+static class PeerSession
+{
+	public static ZNetPeer GetClient(long sender) => ZNet.instance.GetPeer(sender);
+}
+static class WorldAccess
+{
+	public static bool RemotePlayer(ZNetPeer peer, out long id, out Vector3 position, out ZDO player)
+	{
+		id = 1;
+		position = default;
+		player = ZDOMan.instance.GetZDO(peer.m_characterID);
+		return peer.IsReady();
+	}
+}
 class ZDOMan
 {
 	public static readonly ZDOMan instance = new();
@@ -86,6 +101,9 @@ class ZDOMan
 }
 class ZDO
 {
+	public ZDOID m_uid = new(1);
+	public int Revision, Reads;
+	public int DataRevision { get { Reads++; return Revision; } }
 	public bool IsValid() => true;
 	public long GetOwner() => 1;
 	public int GetPrefab() => 1;
@@ -144,7 +162,7 @@ static class TransportModule
 	public static bool BasementsInstalled => false;
 	public static bool Allowed;
 	public static readonly Rules ServerLimits = new();
-	public static void LogDiagnostic(string s) { }
+	public static TextWriter Diagnostics => null;
 }
 class Rules
 {

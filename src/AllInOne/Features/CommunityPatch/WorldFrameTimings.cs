@@ -96,14 +96,16 @@ namespace AllInOne.CommunityPatch
 
 		private static void StartList(Phase phase, out (Phase Previous, long Start) state)
 		{
+			if (!PerformanceMetrics.Enabled) { state = default; return; }
 			state = (objectPhase, FrameTrace.Begin());
 			objectPhase = phase;
 		}
 
 		private static void EndList(Phase phase, List<ZDO> objects, (Phase Previous, long Start) state)
 		{
+			if (state.Start == 0) return;
 			objectPhase = state.Previous;
-			if (state.Start == 0 || !PerformanceMetrics.Enabled || objects == null) return;
+			if (!PerformanceMetrics.Enabled || objects == null) return;
 			FrameTrace.Record(phase, state.Start);
 			int pending = 0;
 			foreach (var data in objects) if (data != null && !data.Created) pending++;

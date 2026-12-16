@@ -1,7 +1,6 @@
 // Adapted from shudnal My Little UI 1.2.35. See Modules.md.
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using GUIFramework;
@@ -65,13 +64,8 @@ public static class CraftFilter
 		{
 			if (IsCraftingFilterEnabled && applyFilter)
 			{
-				Stopwatch stopwatch = Stopwatch.StartNew();
-				available.Do(CacheRecipe);
-				DisplayModule.LogInfo($"Recipe cache: verified {recipeCache.Count} in {(double)stopwatch.ElapsedTicks / (double)Stopwatch.Frequency * 1000.0:F2} ms");
-				stopwatch.Restart();
-				int num = available.RemoveAll((Recipe recipe) => !FitsFilterString(recipe));
-				DisplayModule.LogInfo($"Recipe filter: removed {num} in {(double)stopwatch.ElapsedTicks / (double)Stopwatch.Frequency * 1000.0:F2} ms");
-				stopwatch.Stop();
+				using (FrameTrace.Measure(Phase.RecipeCache)) available.Do(CacheRecipe);
+				using (FrameTrace.Measure(Phase.RecipeFilter)) available.RemoveAll(recipe => !FitsFilterString(recipe));
 			}
 		}
 	}

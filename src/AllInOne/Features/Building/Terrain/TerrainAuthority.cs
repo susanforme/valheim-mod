@@ -31,8 +31,7 @@ internal static class TerrainAuthority
 		internal int Request;
 	}
 
-	private static readonly Dictionary<int, Route> Routes = new();
-	private static readonly List<int> Expired = new();
+	private static readonly PendingRequests<int, Route> Routes = new(FinishRoute);
 	private static readonly PeerChannel<Permit> Connections = new(NetworkProtocol.TerrainIntent, Request, NetworkProtocol.TerrainPermit, Reply,
 		NetworkProtocol.TerrainApply, Commit, NetworkProtocol.TerrainApply, Owner);
 	private static readonly HashSet<ZDOID> Tiles = new();
@@ -41,17 +40,17 @@ internal static class TerrainAuthority
 	private static readonly Func<Player, Piece, bool> Place = AccessTools.MethodDelegate<Func<Player, Piece, bool>>(
 		AccessTools.Method(typeof(Player), "TryPlacePiece", new[] { typeof(Piece) }));
 	private static Permit waiting, running;
-	private static int nonce, dispatch, received;
+	private static readonly RequestSequence Intents = new(), Dispatches = new(), Received = new();
 	private static float nextPoll;
 
 	internal static void Reset()
 	{
 		Connections.Clear();
-		Routes.Clear();
+		Routes.Entries.Clear();
 		Tiles.Clear();
 		waiting = running = null;
 		nextPoll = 0;
-		received = 0;
+		Received.Reset();
 	}
 
 	internal static void Poll(ZNet net)
@@ -64,21 +63,17 @@ internal static class TerrainAuthority
 			Notice(Loc.T("TerrainAuthority.Terrain_request_timed_out_Check_your_connection"));
 		}
 		Connections.Activate();
-		if (net.IsServer() && Routes.Count > 0)
+		if (net.IsServer()) Routes.Sweep(Time.unscaledTime);
+	}
+
+	private static bool FinishRoute(int _, Route route, float now)
+	{
+		if (route.Expires < now || !route.Action.Valid())
 		{
-			Expired.Clear();
-			foreach (var pair in Routes)
-			{
-				var route = pair.Value;
-				if (route.Expires < Time.unscaledTime || !route.Action.Valid())
-				{
-					Expired.Add(pair.Key);
-					AllInOnePlugin.Log.LogWarning(Loc.T("TerrainAuthority.Area_owner_did_not_confirm_Retries_stopped"));
-				}
-				else if (!route.Sent && Send(route)) Expired.Add(pair.Key);
-			}
-			foreach (int id in Expired) Routes.Remove(id);
+			AllInOnePlugin.Log.LogWarning(Loc.T("TerrainAuthority.Area_owner_did_not_confirm_Retries_stopped"));
+			return true;
 		}
+		return !route.Sent && Send(route);
 	}
 
 	private static void Notice(string text)
@@ -92,12 +87,10 @@ internal static class TerrainAuthority
 	private static bool Allowed(long sender, Brush brush)
 	{
 		if (!ZNet.instance || !ZNet.instance.IsServer() || !ZNetScene.instance || ZDOMan.instance == null ||
-			!brush.Valid() || !WorldAccess.PlayerFor(sender, out var id, out var position)) return false;
+			!brush.Valid() || !WorldAccess.ResolvePlayer(sender, out var id, out var position, out var character)) return false;
 		if (sender != ZNet.GetUID())
 		{
-			var character = ZDOMan.instance.GetZDO(ZNet.instance.GetPeer(sender).m_characterID);
-			if (character == null || character.GetOwner() != sender ||
-				character.GetInt(ZDOVars.s_rightItem) != brush.Tool.Item.GetStableHashCode()) return false;
+			if (character.GetInt(ZDOVars.s_rightItem) != brush.Tool.Item.GetStableHashCode()) return false;
 		}
 		float reach = PlacementRules.Reach(7f);
 		return (position - brush.Point).sqrMagnitude <= reach * reach &&
@@ -138,7 +131,8 @@ internal static class TerrainAuthority
 			Notice(Loc.T("TerrainAuthority.Waiting_for_terrain_settings"));
 			return false;
 		}
-		waiting = new Permit { Action = brush, Id = ++nonce, Expires = Time.unscaledTime + 3 };
+		if (!Intents.TryIssue(out int nonce)) return false;
+		waiting = new Permit { Action = brush, Id = nonce, Expires = Time.unscaledTime + 3 };
 		var packet = NetworkProtocol.CreatePacket();
 		packet.Write(waiting.Id);
 		brush.Write(packet);
@@ -161,9 +155,9 @@ internal static class TerrainAuthority
 	private static void Request(ZRpc rpc, ZPackage packet)
 	{
 		if (!ZNet.instance || !ZNet.instance.IsServer() || !Connections.TryGetValue(rpc, out var state) || !Header(packet, 36)) return;
-		var peer = ZNet.instance.GetPeer(rpc);
+		var peer = PeerSession.GetClient(rpc);
 		int id = packet.ReadInt();
-		if (peer == null || !peer.IsReady() || id <= state.Id) return;
+		if (peer == null || id <= state.Id) return;
 		state.Id = id;
 		state.Expires = 0;
 		var brush = Brush.Read(packet);
@@ -263,15 +257,15 @@ internal static class TerrainAuthority
 		if (Header(packet, 9))
 		{
 			int serial = packet.ReadInt();
-			if (!Routes.TryGetValue(serial, out var route) || !route.Sent || route.Owner != rpc) return;
-			if (packet.ReadBool()) Routes.Remove(serial);
+			if (!Routes.Entries.TryGetValue(serial, out var route) || !route.Sent || route.Owner != rpc) return;
+			if (packet.ReadBool()) Routes.Entries.Remove(serial);
 			else route.Sent = false;
 			return;
 		}
 		if (state.Expires <= Time.unscaledTime || packet == null || packet.Size() < 12 || packet.Size() > 120 ||
 			!NetworkProtocol.TryReadHeader(packet) || packet.ReadInt() != state.Id) return;
 		state.Expires = 0; // consume before dispatch, including on malformed or stale submissions
-		var peer = ZNet.instance.GetPeer(rpc);
+		var peer = PeerSession.GetClient(rpc);
 		int count = packet.ReadInt();
 		if (count < 1 || count > 9 || packet.Size() != 12 + count * 12 || peer == null ||
 			state.Character != peer.m_characterID || !Allowed(peer.m_uid, state.Action)) return;
@@ -282,8 +276,9 @@ internal static class TerrainAuthority
 
 	private static void Dispatch(ZDOID id, Brush brush)
 	{
-		var route = new Route { Request = ++dispatch, Tile = id, Action = brush, Expires = Time.unscaledTime + 4f };
-		if (!Send(route)) Routes.Add(route.Request, route);
+		if (!Dispatches.TryIssue(out int request)) return;
+		var route = new Route { Request = request, Tile = id, Action = brush, Expires = Time.unscaledTime + 4f };
+		if (!Send(route)) Routes.Entries.Add(route.Request, route);
 	}
 
 	private static bool Send(Route route)
@@ -297,11 +292,12 @@ internal static class TerrainAuthority
 		if (zdo.IsOwner()) return TerrainWriter.Apply(route.Tile, route.Action);
 		var rpc = ZNet.instance.GetPeer(zdo.GetOwner())?.m_rpc;
 		if (rpc == null || !Connections.ContainsKey(rpc) || rpc == route.Owner) return false;
+		if (!Dispatches.TryIssue(out int serial)) return false;
 		route.Owner = rpc;
 		route.Sent = true;
 		var packet = NetworkProtocol.CreatePacket();
 		packet.Write(route.Request);
-		packet.Write(++dispatch);
+		packet.Write(serial);
 		packet.Write(route.Tile);
 		route.Action.Write(packet);
 		rpc.Invoke(NetworkProtocol.TerrainApply, packet);
@@ -313,8 +309,7 @@ internal static class TerrainAuthority
 		if (!FromServer(rpc) || !Header(packet, 52)) return;
 		int request = packet.ReadInt();
 		int serial = packet.ReadInt();
-		if (serial <= received) return;
-		received = serial;
+		if (!Received.TryAccept(serial)) return;
 		var id = packet.ReadZDOID();
 		var brush = Brush.Read(packet);
 		bool applied = brush.Valid() && TerrainWriter.Apply(id, brush);

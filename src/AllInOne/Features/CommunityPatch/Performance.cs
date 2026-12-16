@@ -6,7 +6,7 @@ namespace AllInOne.CommunityPatch;
 internal static class Performance
 {
 	internal static ConfigEntry<bool> Distance, Links, Static, Slide, Breed, Floating, Animation, Preserve,
-		Gamepad, Sector, Clock, Hearth, Bundles, Translations, Sections, WorldSave, MapSave, Vegetation, Dig, Fish, Sea, Players, Circles, ItemData;
+		Gamepad, Sector, Clock, Bundles, Translations, Sections, WorldSave, MapSave, Vegetation, Fish, Sea, Players, Circles, ItemData;
 	internal static ConfigEntry<float> Interval, Step, Refresh;
 
 	internal static void Initialize()
@@ -30,7 +30,6 @@ internal static class Performance
 		WorldSave = Fix("Base game: world save without the full copy");
 		MapSave = Fix("Base game: character save without the map freeze", true);
 		Vegetation = Fix("Vegetation: no stacked copies in new areas");
-		Dig = Fix("HearthBelow: reuse dig preview fit", true);
 		Preserve = Fix("World: keep data of missing mods");
 		Sections = Fix("Server Devcommands: reuse permission section name");
 		Gamepad = Fix("Jotunn: reuse gamepad button names", true);
@@ -38,7 +37,6 @@ internal static class Performance
 		Refresh = ExtensionSettings.Bind("CommunityPatch", "Creature Level & Loot Control", "Minimap level refresh seconds",
 			0.25f, new AcceptableValueRange<float>(0, 2), local: true);
 		Clock = Fix("Creature Level & Loot Control: ask the server for the time less often");
-		Hearth = Fix("HearthBelow: skip idle zone sorting");
 		Bundles = Fix("Mod asset bundles: keep a fast-loading copy", true);
 		Translations = Fix("Base game: read the translation table once", true);
 	}

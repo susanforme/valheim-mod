@@ -13,6 +13,9 @@ internal static class LegacyNames
 		string raw = entries[from];
 		switch (module, from.Section, from.Key)
 		{
+			// AllInOne controls the lock for the entire session. Never import a standalone unlock.
+			case ("HearthBelow", "1 - General", "Lock Configuration"):
+				yield break;
 			case ("DeathTweaks", "General", "Enabled") when bool.TryParse(raw, out var enabled) && !enabled:
 				foreach (var key in new[] { "KeepInventory", "KeepFood", "KeepSkills" })
 					yield return (new("1. Death", key), "false");

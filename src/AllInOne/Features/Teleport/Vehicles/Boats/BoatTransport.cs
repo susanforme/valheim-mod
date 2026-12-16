@@ -164,7 +164,9 @@ internal static class BoatTransport
 
 		public int PlacementTries { get; set; }
 
-		public BoatPlacementProbe PlacementProbe { get; set; } = new BoatPlacementProbe();
+		internal readonly int MetricsSession = PerformanceMetrics.Session;
+		internal bool Measuring => MetricsSession != 0 && MetricsSession == PerformanceMetrics.Session;
+		public BoatPlacementProbe PlacementProbe { get; set; }
 
 		public int BoardingAnchorCount { get; set; }
 
@@ -417,7 +419,7 @@ internal static class BoatTransport
 
 	public static void RejectAttempt(Player player, Ship boat, BoatTransitionKind transitionKind, Vector3 sourceInteractionPosition, string reason)
 	{
-		BoatsModule.LogDiagnostic(BoatTransportDiagnostics.Rejection($"boat-{System.Threading.Interlocked.Increment(ref _attemptSequence)}", transitionKind, player, boat, sourceInteractionPosition, reason));
+		VehicleModule.Diagnostics?.Write(BoatTransportDiagnostics.Rejection($"boat-{System.Threading.Interlocked.Increment(ref _attemptSequence)}", transitionKind, player, boat, sourceInteractionPosition, reason));
 	}
 
 	public static void ClearUncompletedAttempt(string attemptId)
@@ -544,7 +546,7 @@ internal static class BoatTransport
 				continue;
 			}
 			float waterSurface = instance2.GetWaterSurface(position, Time.time);
-			if (float.IsNaN(waterSurface) || float.IsInfinity(waterSurface))
+			if (!WorldRange.Finite(waterSurface))
 			{
 				rejection = WaterRejection.InvalidSurface;
 				continue;
@@ -582,7 +584,7 @@ internal static class BoatTransport
 		{
 			pendingTransport.NativeTarget = nativeTarget;
 			pendingTransport.NativeRotation = nativeRotation;
-			pendingTransport.NativeResultAt = Time.time;
+			if (pendingTransport.Measuring) pendingTransport.NativeResultAt = Time.time;
 			pendingTransport.Lifecycle.RecordNativeResult(nativeSucceeded, Time.time);
 			if (nativeSucceeded)
 			{
@@ -635,7 +637,7 @@ internal static class BoatTransport
 	{
 		float y = player.transform.eulerAngles.y;
 		pending.Arrival = player.transform.position;
-		pending.ArrivalAt = Time.time;
+		if (pending.Measuring) pending.ArrivalAt = Time.time;
 		LogVisibilityCheckpoint(pending, "native-arrival", player);
 		Ship ship = ResolveBoat(pending);
 		BoatPlacementSnapshot boatPlacementSnapshot = pending.PlacementSnapshot ?? ((ship != null) ? CapturePlacementSnapshot(ship) : null);
@@ -676,7 +678,7 @@ internal static class BoatTransport
 		if (pending.Completion.ShouldMoveBoat && zDO != null && zDO.IsOwner() && !Sailing.ShipPhysics.Anchored(zDO))
 		{
 			pending.MovedTo = MoveBoat(ship, zDO, landing, landingRotation);
-			pending.BoatWriteAt = Time.time;
+			if (pending.Measuring) pending.BoatWriteAt = Time.time;
 			LogVisibilityCheckpoint(pending, "boat-write", player);
 			pending.WrittenZdo = zDO.GetPosition();
 			pending.WrittenTransform = ((ship != null) ? new Vector3?(ship.transform.position) : ((Vector3?)null));
@@ -711,7 +713,7 @@ internal static class BoatTransport
 	private static bool TryFindWaterLanding(BoatPlacementSnapshot placementSnapshot, Ship liveBoat, Player player, Vector3 arrival, float yaw, float forwardOffset, float radius, out Vector3 landing, out Quaternion landingRotation, out string placementOutcome, out bool foundCenterWater, out int placementTries, out int boardingAnchorCount, out string boardingAnchorSource, out BoatPlacementProbe placementProbe)
 	{
 		placementTries = 0;
-		placementProbe = new BoatPlacementProbe();
+		placementProbe = VehicleModule.Diagnostics.HasValue ? new BoatPlacementProbe() : null;
 		boardingAnchorCount = 0;
 		boardingAnchorSource = "none";
 		if (placementSnapshot == null)
@@ -815,7 +817,7 @@ internal static class BoatTransport
 							break;
 						}
 						placementTries++;
-						if (item5.Item2)
+						if (placementProbe != null && item5.Item2)
 						{
 							placementProbe.WideFanTries++;
 						}
@@ -889,7 +891,7 @@ internal static class BoatTransport
 	private static void AddBoardingAnchor(Ship ship, Transform anchor, List<BoatPlacementPoint> anchors)
 	{
 		Vector3 vector = ship.transform.InverseTransformPoint(anchor.position);
-		if (float.IsNaN(vector.x) || float.IsInfinity(vector.x) || float.IsNaN(vector.z) || float.IsInfinity(vector.z) || vector.x * vector.x + vector.z * vector.z < 0.0625f)
+		if (!WorldRange.Finite(vector.x, vector.z) || vector.x * vector.x + vector.z * vector.z < 0.0625f)
 		{
 			return;
 		}
@@ -909,7 +911,7 @@ internal static class BoatTransport
 	{
 		if (!TryGetWaterSurfaceHeight(new Vector3(point.X, arrival.y, point.Z), 3f, out waterSurface, out var rejection))
 		{
-			placementProbe.RecordWaterRejection(rejection);
+			placementProbe?.RecordWaterRejection(rejection);
 			return false;
 		}
 		foundCenterWater = true;
@@ -918,8 +920,11 @@ internal static class BoatTransport
 			if (BoatPlacementSearch.FootprintsOverlapOrTooClose(point.X, point.Z, halfWidth, halfLength, candidateYaw, otherBoatFootprint.Center.X, otherBoatFootprint.Center.Z, otherBoatFootprint.HalfWidth, otherBoatFootprint.HalfLength, otherBoatFootprint.Yaw))
 			{
 				foundBoatObstacle = true;
-				placementProbe.BoatFootprint++;
-				placementProbe.RecordFirstBlocker("boat-footprint", PrefabName(otherBoatFootprint.Boat), otherBoatFootprint.Boat.transform.position, point, waterSurface, candidateYaw);
+				if (placementProbe != null)
+				{
+					placementProbe.BoatFootprint++;
+					placementProbe.RecordFirstBlocker("boat-footprint", PrefabName(otherBoatFootprint.Boat), otherBoatFootprint.Boat.transform.position, point, waterSurface, candidateYaw);
+				}
 				return false;
 			}
 		}
@@ -951,14 +956,20 @@ internal static class BoatTransport
 				if (componentInParent != null)
 				{
 					foundBoatObstacle = true;
-					placementProbe.BoatCollider++;
-					placementProbe.RecordFirstBlocker("boat-collider", PrefabName(componentInParent), componentInParent.transform.position, point, waterSurface, yaw);
+					if (placementProbe != null)
+					{
+						placementProbe.BoatCollider++;
+						placementProbe.RecordFirstBlocker("boat-collider", PrefabName(componentInParent), componentInParent.transform.position, point, waterSurface, yaw);
+					}
 					return false;
 				}
 				if (!collider.isTrigger && !(collider.GetComponent<WaterVolume>() != null))
 				{
-					placementProbe.Solid++;
-					placementProbe.RecordFirstBlocker("solid", collider.name, collider.bounds.center, point, waterSurface, yaw);
+					if (placementProbe != null)
+					{
+						placementProbe.Solid++;
+						placementProbe.RecordFirstBlocker("solid", collider.name, collider.bounds.center, point, waterSurface, yaw);
+					}
 					return false;
 				}
 			}
@@ -1022,7 +1033,7 @@ internal static class BoatTransport
 		halfHeight = Mathf.Max(0.25f, (num4 - num3) / 2f);
 		centerY = (num3 + num4) / 2f;
 		halfLength = Mathf.Max(0.75f, Mathf.Max(Mathf.Abs(num5), Mathf.Abs(num6)));
-		if (BoatPlacementSearch.IsSupportedFootprint(halfWidth, halfLength) && !float.IsNaN(halfHeight) && !float.IsInfinity(halfHeight))
+		if (BoatPlacementSearch.IsSupportedFootprint(halfWidth, halfLength) && WorldRange.Finite(halfHeight))
 		{
 			return halfHeight <= 32f;
 		}
@@ -1122,6 +1133,8 @@ internal static class BoatTransport
 
 	private static void LogVisibilityCheckpoint(PendingBoatTransport pending, string phase, Player player, Ship ship = null, ZDO record = null)
 	{
+		// The follow-up visibility check controls the arrival message even without diagnostics.
+		if (!pending.Measuring && phase != "follow-up-observation") return;
 		if (ship == null)
 		{
 			ship = ResolveBoat(pending);
@@ -1130,16 +1143,17 @@ internal static class BoatTransport
 		{
 			record = ((!(ship == null)) ? ship.m_nview?.GetZDO() : ZDOMan.instance?.GetZDO(pending.BoatId));
 		}
-		pending.ObservationCount++;
-		bool flag = pending.BoatWriteAt.HasValue && pending.MovedTo.HasValue && ship != null && Vector3.Distance(ship.transform.position, pending.MovedTo.Value) <= 1.5f;
-		bool flag2 = pending.BoatWriteAt.HasValue && pending.MovedTo.HasValue && record != null && Vector3.Distance(record.GetPosition(), pending.MovedTo.Value) <= 1.5f;
-		pending.LastDestinationInstanceVisible = flag;
-		pending.LastDestinationZdoAtTarget = flag2;
+		bool flag = pending.MovedTo.HasValue && ship != null && Vector3.Distance(ship.transform.position, pending.MovedTo.Value) <= 1.5f;
+		bool flag2 = pending.MovedTo.HasValue && record != null && Vector3.Distance(record.GetPosition(), pending.MovedTo.Value) <= 1.5f;
 		if (phase == "follow-up-observation")
 		{
 			pending.DestinationInstanceVisibleAtFollowup = flag;
 			pending.DestinationZdoAtTargetAtFollowup = flag2;
 		}
+		if (!pending.Measuring) return;
+		pending.ObservationCount++;
+		pending.LastDestinationInstanceVisible = flag;
+		pending.LastDestinationZdoAtTarget = flag2;
 		if (!pending.FirstDestinationInstanceVisibleAt.HasValue && flag)
 		{
 			pending.FirstDestinationInstanceVisibleAt = Time.time;
@@ -1148,7 +1162,7 @@ internal static class BoatTransport
 		{
 			pending.FirstDestinationZdoAtTargetAt = Time.time;
 		}
-		BoatsModule.LogDiagnostic(BoatTransportDiagnostics.Checkpoint(pending, phase, player, ship, record));
+		VehicleModule.Diagnostics?.Write(BoatTransportDiagnostics.Checkpoint(pending, phase, player, ship, record));
 	}
 
 	private static void FinishPending(string outcome, Player player)
@@ -1158,11 +1172,15 @@ internal static class BoatTransport
 		{
 			VehicleAuthority.Release(pendingTransport.BoatId);
 			_pendingTransport = null;
-			BoatsModule.LogDiagnostic(BoatTransportDiagnostics.Summary(pendingTransport, outcome, player));
+			if (pendingTransport.Measuring)
+			{
+				pendingTransport.PlacementProbe ??= new BoatPlacementProbe();
+				VehicleModule.Diagnostics?.Write(BoatTransportDiagnostics.Summary(pendingTransport, outcome, player));
+			}
 			if (pendingTransport.WriteVerified && pendingTransport.MovedTo.HasValue && (pendingTransport.DestinationInstanceVisibleAtFollowup == true || pendingTransport.DestinationZdoAtTargetAtFollowup == true))
 			{
 				ShowMovedMessage(player);
-				BoatsModule.LogBoatDestination(BoatTransportDiagnostics.BoatDestination(pendingTransport));
+				if (pendingTransport.Measuring) VehicleModule.Diagnostics?.Write(BoatTransportDiagnostics.BoatDestination(pendingTransport));
 			}
 			else if (pendingTransport.LeaveBehindReason.HasValue && pendingTransport.Arrival.HasValue && pendingTransport.Lifecycle.NativeSucceeded)
 			{

@@ -32,6 +32,18 @@ def references(path, text):
     # Skip concatenated keys here. Check common module wrappers below.
     yield from re.findall(r'(?:Loc\.(?:T|Comment)|LocalizedDescription)\("([^"]+)"\s*[,)]', text)
     yield from re.findall(r'const string Draft\w+ = "(TransportAdmin\.[^"]+)"', text)
+    if "World" in path.parts and "Terrain" in path.parts:
+        for module, group, key in re.findall(r'ExtensionSettings\.Bind\("(DryPits|HearthBelow)", "([^"]+)", "([^"]+)"', text):
+            yield f"{module}.{group}.group"
+            yield f"{module}.{group}.{key}.name"
+            yield f"{module}.{group}.{key}.help"
+        if path.name == "CaveSettings.cs":
+            for key in re.findall(r'ExtensionSettings\.Bind\("CommunityPatch", "Fixes", "([^"]+)"', text):
+                yield f"CommunityPatch.Fixes.{key}.name"
+                yield f"CommunityPatch.Fixes.{key}.help"
+        if path.name == "TerrainReport.cs":
+            for method in re.findall(r'\(typeof\(\w+\), "(\w+)"\)', text):
+                yield f"cave.report.{method}"
     if "Network" in path.parts:
         for section, key in re.findall(r'ExtensionSettings\.Bind\("Network",\s*"([^"]+)",\s*"([^"]+)"', text):
             yield f"Network.{section}.group"
@@ -53,7 +65,7 @@ def references(path, text):
             yield f"CommunityPatch.{section}.group"
             yield f"CommunityPatch.{section}.{key}.name"
             yield f"CommunityPatch.{section}.{key}.help"
-    for token in re.findall(r'\$((?:lu_|hooked_|vapok_mod_|mod_betterarchery_|tag_bes_|aio_|vnei_|aaa_|exsl_|allinone_reclaim_|pe[A-Z])\w+)\b', text):
+    for token in re.findall(r'\$((?:hearthbelow_|lu_|hooked_|vapok_mod_|mod_betterarchery_|tag_bes_|aio_|vnei_|aaa_|exsl_|allinone_reclaim_|pe[A-Z])\w+)\b', text):
         yield "token." + token
     if "Skills" in path.parts and "Player" in path.parts:
         for skill in re.findall(r': base\((?:\d+|SkillPairs\.\w+), "(\w+)",', text):

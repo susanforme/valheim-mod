@@ -51,8 +51,7 @@ internal static class SkillPairs
 		_ => amount
 	};
 
-	internal static bool Valid(float level, float progress) => !float.IsNaN(level) && !float.IsInfinity(level) &&
-		progress >= 0 && !float.IsInfinity(progress);
+	internal static bool Valid(float level, float progress) => WorldRange.Finite(level, progress) && progress >= 0;
 
 	internal static bool PreferSource(float level, float progress, float currentLevel, float currentProgress)
 	{

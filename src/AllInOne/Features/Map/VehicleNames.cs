@@ -65,8 +65,8 @@ internal sealed class VehicleNames : TextReceiver
 			{
 				if (rpc != null)
 				{
-					var peer = net.GetPeer(rpc);
-					if (peer == null || !peer.IsReady() || !Links.TryGetValue(rpc, out var link) || seq <= link.Last || Time.unscaledTime < link.Next) return;
+					var peer = PeerSession.GetClient(rpc);
+					if (peer == null || !Links.TryGetValue(rpc, out var link) || seq <= link.Last || Time.unscaledTime < link.Next) return;
 					link.Last = seq;
 					link.Next = Time.unscaledTime + .25f;
 					sender = peer.m_uid;

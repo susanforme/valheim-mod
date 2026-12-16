@@ -182,7 +182,7 @@ internal static class BoatWaterSurfaceDecision
 {
 	public static bool IsUsable(float surface, float ground, float referenceHeight, float maxVerticalDistance, float waterClearance, bool colliderContainsWaterPoint)
 	{
-		if (colliderContainsWaterPoint && !float.IsNaN(surface) && !float.IsInfinity(surface) && surface > ground + waterClearance)
+		if (colliderContainsWaterPoint && WorldRange.Finite(surface) && surface > ground + waterClearance)
 		{
 			return Math.Abs(surface - referenceHeight) <= maxVerticalDistance;
 		}

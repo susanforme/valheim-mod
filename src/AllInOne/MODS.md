@@ -1,6 +1,6 @@
 # AllInOne 内置 MOD 清单
 
-适用于 **AllInOne 48.0.41**。项目以 **leka2002 的 Unbound v41** 为基础，另整合了 **58 个独立 MOD** 的全部或部分功能。下表保留原包名称和核对版本，便于搜索及排查重复安装。
+适用于 **AllInOne 48.1.0**。项目以 **leka2002 的 Unbound v41** 为基础，另整合了 **60 个独立 MOD** 的全部或部分功能。下表保留原包名称和核对版本，便于搜索及排查重复安装。
 
 原包版本仅供溯源。具体移植范围、默认开关和差异见[模块迁移表](Modules.md)与[功能复核记录](IntegrationReview.md)。
 
@@ -47,7 +47,7 @@
 | `Recycle_N_Reclaim` | Azumatt | 1.4.5 | 背包、容器和工作台回收 |
 | `VNEI` | MSchmoecker | 0.17.6 | 物品配方图鉴与材料用途查询 |
 
-## 建造、蓝图与地形（10）
+## 建造、蓝图与地形（12）
 
 | MOD 名称 | 原作者或团队 | 参考版本 | 内置功能 |
 | --- | --- | --- | --- |
@@ -61,6 +61,8 @@
 | `AzuAreaRepair` | Azumatt | 1.1.8 | 范围维修 |
 | `MyDirtyHoe` | MagicMike | 2.4.7 | 地形锄头、道路、水塘与撤销 |
 | `AdvancedTerrainModifiers` | Searica | 1.6.2 | 高级地形编辑与铲子工具 |
+| [HearthBelow](https://valheim.hexium.gg/mods/Azumatt/HearthBelow) | Azumatt | 0.7.1 | 洞穴挖掘、预览、支撑、地下环境与地形恢复 |
+| `DryPits` | Chistix | 1.0.0（程序集 0.3.0） | 封闭坑、通海沟渠、局部水面与水位存档 |
 
 ## 种植、驯养与世界生成（5）
 

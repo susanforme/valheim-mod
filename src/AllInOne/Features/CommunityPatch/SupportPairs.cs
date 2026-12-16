@@ -31,6 +31,7 @@ internal static class SupportPairs
 		if (points.Count < 2) return current;
 		using var sample = PerformanceMetrics.Measure(WorkKind.Support);
 		float result = Best(points, WearNTear.s_tempSupportPointValues, center, current, out int angles);
+		if (!PerformanceMetrics.Enabled) return result;
 		int pairs = points.Count * (points.Count - 1) / 2;
 		PerformanceMetrics.Count(WorkKind.Support, pairs, pairs - angles);
 		return result;
@@ -40,6 +41,7 @@ internal static class SupportPairs
 	// the game's comparison, arithmetic and pair order, including equal values.
 	internal static float Best(List<Vector3> points, List<float> values, Vector3 center, float best, out int angles)
 	{
+		bool measure = PerformanceMetrics.Enabled;
 		angles = 0;
 		int n = points.Count;
 		float highest = float.NegativeInfinity;
@@ -64,7 +66,7 @@ internal static class SupportPairs
 				// An acute/right angle can't reach 100 degrees. Leave the
 				// actual boundary to Unity, including zero-length vectors.
 				if (Vector3.Dot(a, b) >= 0f) continue;
-				++angles;
+				if (measure) ++angles;
 				if (Vector3.Angle(a, b) >= 100f) best = candidate;
 			}
 		}

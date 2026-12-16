@@ -92,6 +92,6 @@ internal static class Patch_Player_UpdateTeleport_Diagnostics
 {
 	private static void Prefix(Player __instance)
 	{
-		TeleportDiagnostics.Check(__instance);
+		if (PerformanceMetrics.Enabled) TeleportDiagnostics.Check(__instance);
 	}
 }

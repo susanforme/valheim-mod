@@ -172,8 +172,8 @@ internal static class GroundStorage
 			if (rpc == net.GetServerPeer()?.m_rpc) ShowResult(value);
 			return;
 		}
-		var peer = net.GetPeer(rpc);
-		if (peer == null || !peer.IsReady() || value <= state.Id || Time.unscaledTime < state.Cooldown) return;
+		var peer = PeerSession.GetClient(rpc);
+		if (peer == null || value <= state.Id || Time.unscaledTime < state.Cooldown) return;
 		Peers[rpc] = (value, Time.unscaledTime + .75f);
 		var reply = NetworkProtocol.CreatePacket();
 		reply.Write(Toggle(peer.m_uid));

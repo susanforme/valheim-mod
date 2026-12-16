@@ -8,19 +8,11 @@ namespace AllInOne;
 
 internal static class PlantRemovalPolicy
 {
-	private static bool Finite(float n)
-	{
-		if (!float.IsNaN(n))
-		{
-			return !float.IsInfinity(n);
-		}
-		return false;
-	}
 
 	internal static bool InReach(Vector3 position, Vector3 eye, float reach)
 	{
 		float sqrMagnitude = (position - eye).sqrMagnitude;
-		if (Finite(sqrMagnitude) && Finite(reach) && reach > 0f)
+		if (WorldRange.Finite(sqrMagnitude) && WorldRange.Positive(reach))
 		{
 			return (double)sqrMagnitude < (double)reach * (double)reach;
 		}
@@ -30,7 +22,7 @@ internal static class PlantRemovalPolicy
 	internal static float Score(Vector3 position, Vector3 aim, Vector3 eye, float reach, bool terrain, bool picked)
 	{
 		float sqrMagnitude = (position - aim).sqrMagnitude;
-		if (!(terrain || picked) || !Finite(sqrMagnitude) || !(sqrMagnitude <= 1f) || !InReach(position, eye, reach))
+		if (!(terrain || picked) || !WorldRange.Finite(sqrMagnitude) || !(sqrMagnitude <= 1f) || !InReach(position, eye, reach))
 		{
 			return float.PositiveInfinity;
 		}
@@ -39,7 +31,7 @@ internal static class PlantRemovalPolicy
 
 	internal static bool RemovalPending(float now, float pressed)
 	{
-		if (Finite(now) && Finite(pressed) && now >= pressed)
+		if (WorldRange.Finite(now, pressed) && now >= pressed)
 		{
 			return now - pressed < 0.2f;
 		}

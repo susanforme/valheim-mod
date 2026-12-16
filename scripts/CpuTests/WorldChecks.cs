@@ -14,6 +14,16 @@ static class WorldChecks
 
     internal static void Run()
     {
+        PerformanceMetrics.Session = 0;
+        var marker = new Marker(new Vector3(0, 0, 0), true);
+        var occupied = new OccupiedZones<int, Marker>(m => ZoneSystem.GetZone(m.Point));
+        var locations = new LocationIndex<Marker, Marker>(m => m, m => ZoneSystem.GetZone(m.Point), m => m.Fixed);
+        var zone = ZoneSystem.GetZone(marker.Point);
+        Assert(occupied.Contains(new() { [1] = marker }, zone) && occupied.Inspected == 0, "disabled occupancy counter");
+        Assert(locations.Find(new() { marker }, zone, 1, out int reads) == marker && reads == 0, "disabled location counter");
+        Assert(SupportPairs.Best(new() { new(-1, 0, 0), new(1, 0, 0) }, new() { 2, 2 }, new(), 0, out int angles) == 2 &&
+            angles == 0, "disabled support counter");
+        PerformanceMetrics.Session = 1;
         Expiry();
         Locations();
         Writes();

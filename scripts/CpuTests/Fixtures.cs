@@ -37,7 +37,9 @@ enum WorkKind { Save, Grid, Navigation, Solid, Support, Zones, Locations }
 static class PerformanceMetrics
 {
     internal static long Tiles, Points;
-    internal static bool Enabled => true;
+    internal static int Session = 1;
+    internal static bool Enabled => Session != 0;
+    internal static (bool Active, int Session, long ElapsedTicks) Start() => (Enabled, Session, 1);
     internal static IDisposable Measure(WorkKind kind) => null;
     internal static void Count(WorkKind kind, int count, int hits = 0) {}
     internal static void Merge(WorkKind kind, long calls, long total, long peak, long points) { Tiles += calls; Points += points; }

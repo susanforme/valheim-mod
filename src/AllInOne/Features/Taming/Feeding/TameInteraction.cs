@@ -152,8 +152,8 @@ internal static class TameInteraction
 			!connections.TryGetValue(rpc,out int last)) return;
 		try
 		{
-			var peer = ZNet.instance.GetPeer(rpc);
-			if (peer == null || !peer.IsReady() || !NetworkProtocol.TryReadHeader(packet)) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null || !NetworkProtocol.TryReadHeader(packet)) return;
 			int token = packet.ReadInt();
 			if (token <= last) return;
 			connections[rpc] = token;

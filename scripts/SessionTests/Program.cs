@@ -27,6 +27,28 @@ var first = new ZNetPeer();
 var late = new ZNetPeer { Ready = false };
 server.Peers.Add(first);
 server.Peers.Add(late);
+// Raw Blueprint handlers can run before the first channel scan. Authority must
+// follow the current transport, even in the interval between scans.
+Require(PeerSession.GetClient(first.m_rpc) == first && PeerSession.GetClient(first.m_uid) == first,
+	"Server rejected a ready connection before registration scan.");
+Require(PeerSession.GetClient(late.m_rpc) == null && !PeerSession.IsAdmin(null), "Missing or unready client authorized.");
+Require(!PeerSession.IsAdmin(first), "Non-admin granted privileges.");
+first.m_rpc.Host = "admin";
+Require(PeerSession.IsAdmin(first), "New admin status was not observed.");
+first.m_rpc.Connected = false;
+Require(PeerSession.GetClient(first.m_uid) == null && !PeerSession.IsAdmin(first), "Disconnected admin retained permission.");
+first.m_rpc.Connected = true;
+first.m_uid = ZNet.GetUID();
+Require(PeerSession.GetClient(first.m_rpc) == null && !PeerSession.IsAdmin(first), "Remote connection presented the host UID.");
+first.m_uid = 2;
+Settings.Ready = false;
+Require(PeerSession.GetClient(first.m_rpc) == null && !PeerSession.IsAdmin(first), "Rules not ready.");
+Settings.Ready = true;
+server.Peers.Remove(first);
+Require(!PeerSession.IsAdmin(first), "Former connection kept administrative rights.");
+server.Peers.Insert(0, first);
+first.m_rpc.Host = "user";
+Require(!PeerSession.IsAdmin(first), "Admin revocation was cached.");
 int received = 0;
 var inventory = new PeerChannel<int>("inventory", Receive);
 var machine = new PeerChannel<int>("machine", Receive);
@@ -112,6 +134,7 @@ terrain.Activate();
 Require(inventory.ContainsKey(host.m_rpc) && !inventory.ContainsKey(other.m_rpc) && !inventory.ContainsKey(rejoined.m_rpc), "Client accepted non-server RPCs or stale peers.");
 Require(host.m_rpc.Has("reply") && host.m_rpc.Has("owner") && !host.m_rpc.Has("request"),
 	"Client installed the wrong set of handlers.");
+Require(PeerSession.GetClient(host.m_rpc) == null && !PeerSession.IsAdmin(host), "Client executed server authority checks.");
 var replacement = new ZNetPeer { m_server = true };
 client.Peers.Insert(0, replacement);
 host.m_rpc.Send("reply");
@@ -180,6 +203,8 @@ internal sealed class ZNet(bool server)
 	internal bool IsServer() => server;
 	internal ZNetPeer GetServerPeer() => Peers.Find(p => p.m_server);
 	internal ZNetPeer GetPeer(ZRpc rpc) { LinearLookups++; return Peers.Find(p => p.m_rpc == rpc); }
+	internal ZNetPeer GetPeer(long id) => Peers.Find(p => p.m_uid == id);
+	internal bool IsAdmin(string host) => host == "admin";
 	internal static long GetUID() => 1;
 	internal List<ZNetPeer> GetPeers() { ++Scans; return Peers; }
 	public static implicit operator bool(ZNet net) => net != null;
@@ -200,6 +225,9 @@ internal sealed class ZRpc
 	internal bool Connected = true;
 	internal int RegisterCount;
 	internal string FailNext;
+	internal string Host = "user";
+	internal ZRpc GetSocket() => this;
+	internal string GetHostName() => Host;
 	internal bool IsConnected() => Connected;
 	internal bool Has(string name) => handlers.ContainsKey(name);
 	internal void Register<T>(string name, Action<ZRpc, T> handler)

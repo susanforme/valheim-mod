@@ -30,7 +30,7 @@ internal static class SolidHeights
 	{
 		if (sorted.Count != 0) return sorted[rank];
 		using var sample = PerformanceMetrics.Measure(WorkKind.Solid);
-		PerformanceMetrics.Count(WorkKind.Solid, count, rank == count - 1 ? 1 : 0);
+		if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Solid, count, rank == count - 1 ? 1 : 0);
 		return Select(zone.rayHits, count, rank, sorted);
 	}
 

@@ -20,7 +20,8 @@ internal static class TransportModule
 
 	private static TransportAdmin<CreatureConfig> admin;
 	internal static ModLog Log => AllInOnePlugin.Log;
-	internal static bool DiagnosticsEnabled => Log.DebugEnabled;
+	internal static ModLog.DebugWriter? Diagnostics => Log.DebugWhen(PerformanceMetrics.Enabled, "TeleportCreatures: ");
+	internal static ModLog.DebugWriter? Skipped => Log.DebugWhen(PerformanceMetrics.Enabled, "TeleportCreatures: skipped animal: ");
 	internal static AllyTransportMessageMode AllyTransportMessageMode => AllyTransportDisplayPolicy.ParseMessageMode(allyDisplay.Value);
 	internal static AllyTransportMessageMode EnemyTransportMessageMode => AllyTransportDisplayPolicy.ParseMessageMode(enemyDisplay.Value);
 	internal static KeyboardShortcut PreviousAlliesModeHotkey => previous.Value;
@@ -120,15 +121,5 @@ internal static class TransportModule
 	{
 		mode.Value = direction > 0 ? AllyModeCycle.Next(mode.Value) : AllyModeCycle.Previous(mode.Value);
 		AllyModeSwitchDisplay.Show(mode.Value, direction);
-	}
-
-	internal static void LogDiagnostic(string message)
-	{
-		if (DiagnosticsEnabled) Log.LogDebug("TeleportCreatures: " + message);
-	}
-
-	internal static void LogSkipped(string message)
-	{
-		if (DiagnosticsEnabled) Log.LogDebug("TeleportCreatures: skipped animal: " + message);
 	}
 }

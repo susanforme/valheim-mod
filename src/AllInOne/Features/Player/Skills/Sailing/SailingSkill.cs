@@ -365,7 +365,7 @@ public sealed class SailingSkill : BaseSkill
 		try
 		{
 			value = (float)field.GetValue(owner);
-			return !float.IsNaN(value) && !float.IsInfinity(value);
+			return WorldRange.Finite(value);
 		}
 		catch
 		{

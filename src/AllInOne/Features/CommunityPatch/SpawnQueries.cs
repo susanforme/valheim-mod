@@ -104,11 +104,7 @@ internal static class SpawnQueries
 		if (__state.Start == 0) return;
 		--depth;
 		Clear();
-		if (__state.Start > 0)
-		{
-			__state.Finish(out long elapsed);
-			PerformanceMetrics.Merge(WorkKind.SpawnCycle, 1, elapsed, elapsed, 0);
-		}
+		__state.Dispose();
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(SpawnSystem), "Spawn")]
@@ -126,7 +122,6 @@ internal static class SpawnQueries
 		if (__state.Start <= 0 || !PerformanceMetrics.Enabled) return;
 		string prefab = __0 != null && __0.m_prefab ? __0.m_prefab.name : null;
 		if (__state.Finish(out long elapsed, prefab: prefab)) FrameTrace.Peak(Phase.Spawn, prefab);
-		PerformanceMetrics.Merge(WorkKind.SpawnCreate, 1, elapsed, elapsed, 0);
 		if (elapsed <= peak || prefab == null) return;
 		peak = elapsed;
 		peakPrefab = prefab;
@@ -140,9 +135,8 @@ internal static class SpawnQueries
 	private static void AfterPoint(SpawnTimer __state, SpawnSystem.SpawnData __0)
 	{
 		if (__state.Start <= 0) return;
-		if (__state.Finish(out long elapsed) && __0 != null && __0.m_prefab)
+		if (__state.Finish(out _) && __0 != null && __0.m_prefab)
 			FrameTrace.Peak(Phase.IsSpawnPointGood, __0.m_prefab.name);
-		PerformanceMetrics.Merge(WorkKind.SpawnPoint, 1, elapsed, elapsed, 0);
 	}
 
 	[HarmonyTranspiler, HarmonyPatch(typeof(SpawnSystem), "UpdateSpawnList")]
@@ -157,7 +151,6 @@ internal static class SpawnQueries
 
 	private static void Find(ZDOMan source, Vector2s zone, SimulationDistance distance, List<ZDO> near, List<ZDO> far)
 	{
-		using var sample = PerformanceMetrics.Measure(WorkKind.Spawn);
 		var trace = new SpawnTimer(Phase.SpawnSectors);
 		bool reuse = depth == 1 && compatible && Rules.SpawnQueries.Active() && near.Count == 0 && far == null;
 		bool hit = false;
@@ -174,13 +167,12 @@ internal static class SpawnQueries
 			version = SectorChanges.Version;
 			current = near;
 		}
-		PerformanceMetrics.Count(WorkKind.Spawn, near.Count, hit ? 1 : 0);
+		if (!PerformanceMetrics.Enabled) return;
 		if (trace.Finish(out _, near.Count, hit)) FrameTrace.Peak(Phase.SpawnSectors, null, zone.x, zone.y);
 	}
 
 	private static int Count(GameObject prefab, List<ZDO> objects, bool onlyEvents)
 	{
-		using var sample = PerformanceMetrics.Measure(WorkKind.SpawnCount);
 		var trace = new SpawnTimer(Phase.SpawnCount);
 		bool hit = false;
 		int count;
@@ -192,8 +184,8 @@ internal static class SpawnQueries
 			hit = Counts.TryGetValue(key, out count);
 			if (!hit) Counts.Add(key, count = SpawnSystem.GetNrOfZDOInstances(prefab, objects, onlyEvents));
 		}
+		if (!PerformanceMetrics.Enabled) return count;
 		int inspected = hit ? 0 : objects.Count;
-		PerformanceMetrics.Count(WorkKind.SpawnCount, inspected, hit ? 1 : 0);
 		if (trace.Finish(out _, inspected, hit) && prefab) FrameTrace.Peak(Phase.SpawnCount, prefab.name);
 		return count;
 	}

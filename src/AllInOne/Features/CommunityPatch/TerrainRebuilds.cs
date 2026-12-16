@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using AllInOne.Terrain.Caves.Voxels;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using UnityEngine;
@@ -74,7 +74,7 @@ internal static class TerrainRebuilds
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("Regenerate")]
-	private static void Start(Heightmap __instance, out (long Start, string Request) __state)
+	private static void Start(Heightmap __instance, out (PerformanceMetrics.Timer Timer, string Request) __state)
 	{
 		string request = null;
 		if (tiles.TryGetValue(__instance, out var tile))
@@ -83,15 +83,16 @@ internal static class TerrainRebuilds
 			request = tile.Request;
 			tile.Request = null;
 		}
-		__state = (FrameTrace.Begin(), request);
+		__state = (PerformanceMetrics.Start(), request);
 	}
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch("Regenerate")]
-	private static void End(Heightmap __instance, (long Start, string Request) __state)
+	private static void End(Heightmap __instance, (PerformanceMetrics.Timer Timer, string Request) __state, bool __runOriginal)
 	{
-		if (__state.Start == 0 || !PerformanceMetrics.Enabled || !__instance) return;
-		long ticks = Stopwatch.GetTimestamp() - __state.Start;
-		FrameTrace.Record(Phase.Regenerate, __state.Start, ticks);
+		if (__runOriginal) VoxelWorld.OnHeightmapRegenerated(__instance);
+		if (!__state.Timer.Active || !__instance) return;
+		long ticks = __state.Timer.ElapsedTicks;
+		FrameTrace.Record(Phase.Regenerate, __state.Timer.Start, ticks);
 		var zone = ZoneSystem.GetZone(__instance.transform.position);
 		FrameTrace.Terrain(__instance.GetInstanceID(), zone.x, zone.y,
 			__instance.IsDistantLod ? "TerrainLod" : __state.Request ?? "Regenerate", ticks);
@@ -101,11 +102,19 @@ internal static class TerrainRebuilds
 	private static void BeginCollision(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.RebuildCollisionMesh);
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch("RebuildCollisionMesh")]
-	private static void EndCollision(FrameTrace.Scope __state) => __state.Dispose();
+	private static void EndCollision(Heightmap __instance, FrameTrace.Scope __state, bool __runOriginal)
+	{
+		if (__runOriginal) TerrainDomain.CollisionRebuilt(__instance);
+		__state.Dispose();
+	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("RebuildRenderMesh")]
 	private static void BeginRender(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.RebuildRenderMesh);
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch("RebuildRenderMesh")]
-	private static void EndRender(FrameTrace.Scope __state) => __state.Dispose();
+	private static void EndRender(Heightmap __instance, FrameTrace.Scope __state, bool __runOriginal)
+	{
+		if (__runOriginal) TerrainDomain.RenderRebuilt(__instance);
+		__state.Dispose();
+	}
 }

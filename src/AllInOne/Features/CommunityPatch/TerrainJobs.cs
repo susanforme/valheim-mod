@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Diagnostics;
 using HarmonyLib;
 using UnityEngine;
 using Biome = Heightmap.Biome;
@@ -18,7 +17,7 @@ internal static class TerrainJobs
 		internal readonly WorldGenerator Source = source;
 		internal readonly TraderTerrain Islands = islands;
 		internal volatile bool Failed;
-		internal volatile bool Measure;
+		internal int MetricsSession = PerformanceMetrics.Session;
 		internal long Calls, Total, Peak, Points;
 		// CpuWork grants exclusive use. Each tile gets its own List copy and mask.
 		internal float[] NearHeights, FarHeights;
@@ -60,11 +59,13 @@ internal static class TerrainJobs
 		}
 		else
 		{
-			if (!session.Measure && !PerformanceMetrics.Enabled) return;
-			session.Measure = PerformanceMetrics.Enabled;
+			int token = PerformanceMetrics.Session;
+			if (token == 0 && session.MetricsSession == 0) return;
 			lock (session)
 			{
-				PerformanceMetrics.Merge(WorkKind.Grid, session.Calls, session.Total, session.Peak, session.Points);
+				if (token != 0 && session.MetricsSession == token)
+					PerformanceMetrics.Merge(WorkKind.Grid, session.Calls, session.Total, session.Peak, session.Points);
+				session.MetricsSession = token;
 				session.Calls = session.Total = session.Peak = session.Points = 0;
 			}
 		}
@@ -77,7 +78,7 @@ internal static class TerrainJobs
 			data.m_width < 32 || data.m_width > 256 || !CpuWork.TryEnter()) return false;
 		try
 		{
-			long start = session.Measure ? Stopwatch.GetTimestamp() : 0;
+			var timer = PerformanceMetrics.Start();
 			var source = session.Source;
 			var map = source.m_world.m_biomeData;
 			if (map != null && !map.IsReady) return false;
@@ -92,11 +93,12 @@ internal static class TerrainJobs
 				islands != null && !islands.Unchanged()) return false;
 			data.m_baseHeights = new List<float>(grid.Heights);
 			data.m_baseMask = grid.Masks;
-			if (start != 0)
+			if (timer.Active)
 			{
-				long ticks = Stopwatch.GetTimestamp() - start;
+				long ticks = timer.ElapsedTicks;
 				lock (session)
 				{
+					if (!timer.Active || timer.Session != session.MetricsSession) return true;
 					session.Calls++;
 					session.Total += ticks;
 					session.Peak = Math.Max(session.Peak, ticks);

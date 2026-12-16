@@ -875,7 +875,7 @@ internal static class CartTransport
 		}
 		else if (_pendingDetachedHotkey && _pendingCartId.HasValue && CartArrivalDecision.ShouldExpireDetachedHotkeyAreaWait(isDetachedHotkey: true, Time.time - _pendingStartedAt, 30f))
 		{
-			CartsModule.LogDiagnostic($"cart-transition outcome=arrival-area-timeout transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} " + $"cartId={_pendingCartId.Value} " + $"waited={30f:0}s");
+			VehicleModule.Diagnostics?.Write($"cart-transition outcome=arrival-area-timeout transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} " + $"cartId={_pendingCartId.Value} " + $"waited={30f:0}s");
 			ClearPendingTransport();
 		}
 	}
@@ -891,7 +891,7 @@ internal static class CartTransport
 			{
 				Vector3 position = player.transform.position;
 				player.transform.position = position + player.transform.forward * num;
-				CartsModule.LogDiagnostic($"cart-transition outcome=mount-cart-rider-pushed transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} " + $"distance={num:0.##} nativeArrival={CartTransportDiagnostics.Format(position)}");
+				VehicleModule.Diagnostics?.Write($"cart-transition outcome=mount-cart-rider-pushed transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} " + $"distance={num:0.##} nativeArrival={CartTransportDiagnostics.Format(position)}");
 			}
 		}
 	}
@@ -921,8 +921,8 @@ internal static class CartTransport
 		Vagon vagon = gameObject?.GetComponent<Vagon>();
 		if (CartArrivalDecision.ShouldPlaceOwnedUnloadedDetachedHotkeyCart(_pendingDetachedHotkey, _pendingCartPlaced, vagon != null, zDO != null, zDO?.IsOwner() ?? false, _pendingCartSourceOwnershipCaptured, _pendingDetachedLocalBounds.HasValue) && zDO != null)
 		{
-			bool flag = CartsModule.DiagnosticsEnabled && !_pendingDetachedLandingUnavailableLogged;
-			if (TryFindUnloadedDetachedLanding(player, policy, flag, out var position, out var rotation, out var diagnostics))
+			bool captureEvidence = !_pendingDetachedLandingUnavailableLogged && VehicleModule.Diagnostics.HasValue;
+			if (TryFindUnloadedDetachedLanding(player, policy, captureEvidence, out var position, out var rotation, out var diagnostics))
 			{
 				zDO.SetPosition(position);
 				zDO.SetRotation(rotation);
@@ -932,7 +932,7 @@ internal static class CartTransport
 					_pendingRecordMovedAt = Time.time;
 					_pendingRecordLandingPosition = position;
 					_pendingRecordLandingRotation = rotation;
-					CartsModule.LogDiagnostic(string.Format("cart-transition outcome=record-placed transition={0} {1} cartId={2} attached=False attempt={3} ", new object[4]
+					VehicleModule.Diagnostics?.Write(string.Format("cart-transition outcome=record-placed transition={0} {1} cartId={2} attached=False attempt={3} ", new object[4]
 					{
 						_pendingCartTransition,
 						CartTransportDiagnostics.Player(player),
@@ -940,18 +940,15 @@ internal static class CartTransport
 						_pendingCartAttempts
 					}) + "position=" + CartTransportDiagnostics.Format(position) + " nativeTarget=" + CartTransportDiagnostics.Format(_pendingCartTarget) + " liveConfirmed=False");
 				}
-				else if (!_pendingRecordWriteUnconfirmedLogged)
+				else if (!_pendingRecordWriteUnconfirmedLogged && VehicleModule.Diagnostics.HasValue)
 				{
-					CartsModule.LogDiagnostic($"cart-transition outcome=record-write-unconfirmed transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + $"attempt={_pendingCartAttempts} requestedPosition={CartTransportDiagnostics.Format(position)} actualPosition={CartTransportDiagnostics.Format(zDO.GetPosition())}");
+					VehicleModule.Diagnostics?.Write($"cart-transition outcome=record-write-unconfirmed transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + $"attempt={_pendingCartAttempts} requestedPosition={CartTransportDiagnostics.Format(position)} actualPosition={CartTransportDiagnostics.Format(zDO.GetPosition())}");
 					_pendingRecordWriteUnconfirmedLogged = true;
 				}
 			}
-			else if (!_pendingDetachedLandingUnavailableLogged)
+			else if (captureEvidence)
 			{
-				if (flag)
-				{
-					CartsModule.LogDiagnostic($"cart-transition outcome=record-placement-wait transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + $"attempt={_pendingCartAttempts} reason=no-safe-floor-clearance-or-cart-space liveConfirmed=False " + "search=" + diagnostics.Summary());
-				}
+				VehicleModule.Diagnostics?.Write($"cart-transition outcome=record-placement-wait transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + $"attempt={_pendingCartAttempts} reason=no-safe-floor-clearance-or-cart-space liveConfirmed=False " + "search=" + diagnostics.Summary());
 				_pendingDetachedLandingUnavailableLogged = true;
 			}
 		}
@@ -961,7 +958,7 @@ internal static class CartTransport
 			if (CartArrivalDecision.ShouldMarkPlaced(CartArrivalAction.PlaceAttachedAndRetry, cartPlacementResult.Success))
 			{
 				_pendingCartPlaced = true;
-				CartsModule.LogDiagnostic(string.Format("cart-transition outcome=arrival-target transition={0} {1} cartId={2} attached=True attempt={3} position={4} ", new object[5]
+				VehicleModule.Diagnostics?.Write(string.Format("cart-transition outcome=arrival-target transition={0} {1} cartId={2} attached=True attempt={3} position={4} ", new object[5]
 				{
 					_pendingCartTransition,
 					CartTransportDiagnostics.Player(player),
@@ -972,7 +969,7 @@ internal static class CartTransport
 			}
 			else if (_pendingCartAttempts >= 30)
 			{
-				CartsModule.LogDiagnostic(string.Format("cart-transition outcome=placement-timeout transition={0} {1} cartId={2} attached=True attempt={3} position={4} ownership=False", new object[5]
+				VehicleModule.Diagnostics?.Write(string.Format("cart-transition outcome=placement-timeout transition={0} {1} cartId={2} attached=True attempt={3} position={4} ownership=False", new object[5]
 				{
 					_pendingCartTransition,
 					CartTransportDiagnostics.Player(player),
@@ -993,9 +990,9 @@ internal static class CartTransport
 		CartArrivalAction cartArrivalAction = CartArrivalDecision.Plan(pendingCartAttached, _pendingCartAttempts, _pendingCartPlaced, vagon != null, verifiedAttached: false, 30);
 		if (vagon == null)
 		{
-			if (!_pendingCartUnavailableLogged)
+			if (!_pendingCartUnavailableLogged && VehicleModule.Diagnostics.HasValue)
 			{
-				CartsModule.LogDiagnostic($"cart-transition outcome=waiting-for-cart transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + string.Format("zdoFound={0} zdoLocallyOwned={1} ", zDO != null, (zDO == null) ? "unknown" : zDO.IsOwner().ToString().ToLowerInvariant()) + "sourceOwnershipHeldAfterClaim=" + _pendingCartSourceOwnershipCaptured.ToString().ToLowerInvariant() + " " + string.Format("znetSceneFound={0} liveInstanceFound={1} vagonFound={2} liveAtRequestedLanding={3} ", new object[4]
+				VehicleModule.Diagnostics?.Write($"cart-transition outcome=waiting-for-cart transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + string.Format("zdoFound={0} zdoLocallyOwned={1} ", zDO != null, (zDO == null) ? "unknown" : zDO.IsOwner().ToString().ToLowerInvariant()) + "sourceOwnershipHeldAfterClaim=" + _pendingCartSourceOwnershipCaptured.ToString().ToLowerInvariant() + " " + string.Format("znetSceneFound={0} liveInstanceFound={1} vagonFound={2} liveAtRequestedLanding={3} ", new object[4]
 				{
 					instance != null,
 					gameObject != null,
@@ -1006,28 +1003,31 @@ internal static class CartTransport
 			}
 			if ((_pendingDetachedHotkey && _pendingCartPlaced && Time.time - _pendingRecordMovedAt >= 30f) || ((!_pendingDetachedHotkey || !_pendingCartPlaced) && cartArrivalAction == CartArrivalAction.Timeout))
 			{
-				bool flag3 = _pendingDetachedHotkey && _pendingCartPlaced && zDO != null && Vector3.Distance(zDO.GetPosition(), _pendingRecordLandingPosition) <= 0.05f && Quaternion.Angle(zDO.GetRotation(), _pendingRecordLandingRotation) <= 1f;
-				string text = ((!_pendingDetachedHotkey || !_pendingCartPlaced) ? (_pendingRecordWriteUnconfirmedLogged ? "record-write-timeout" : (_pendingDetachedLandingUnavailableLogged ? "record-placement-timeout" : (_pendingCartPlaced ? "reattach-timeout" : "cart-not-loaded"))) : (flag3 ? "record-moved-unconfirmed" : "record-move-lost"));
-				CartsModule.LogDiagnostic(string.Format("cart-transition outcome={0} transition={1} {2} cartId={3} ", new object[4]
+				if (VehicleModule.Diagnostics is { } timeoutLog)
 				{
-					text,
-					_pendingCartTransition,
-					CartTransportDiagnostics.Player(player),
-					value
-				}) + string.Format("zdoFound={0} zdoLocallyOwned={1} ", zDO != null, (zDO == null) ? "unknown" : zDO.IsOwner().ToString().ToLowerInvariant()) + "sourceOwnershipHeldAfterClaim=" + _pendingCartSourceOwnershipCaptured.ToString().ToLowerInvariant() + " " + string.Format("znetSceneFound={0} liveInstanceFound={1} vagonFound={2} liveAtRequestedLanding={3} ", new object[4]
-				{
-					instance != null,
-					gameObject != null,
-					vagon2 != null,
-					flag2
-				}) + string.Format("recordPoseMatches={0} recordPosition={1} ", flag3, (zDO == null) ? "unknown" : CartTransportDiagnostics.Format(zDO.GetPosition())) + "requestedPosition=" + CartTransportDiagnostics.Format(_pendingRecordLandingPosition) + " " + string.Format("recordRotation={0} requestedRotation={1} ", (zDO == null) ? "unknown" : zDO.GetRotation().eulerAngles.ToString(), _pendingRecordLandingRotation.eulerAngles) + $"attempts={_pendingCartAttempts} waited={Time.time - _pendingStartedAt:0.##}s " + "finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position) + " nativeTarget=" + CartTransportDiagnostics.Format(_pendingCartTarget));
+					bool flag3 = _pendingDetachedHotkey && _pendingCartPlaced && zDO != null && Vector3.Distance(zDO.GetPosition(), _pendingRecordLandingPosition) <= 0.05f && Quaternion.Angle(zDO.GetRotation(), _pendingRecordLandingRotation) <= 1f;
+					string text = ((!_pendingDetachedHotkey || !_pendingCartPlaced) ? (_pendingRecordWriteUnconfirmedLogged ? "record-write-timeout" : (_pendingDetachedLandingUnavailableLogged ? "record-placement-timeout" : (_pendingCartPlaced ? "reattach-timeout" : "cart-not-loaded"))) : (flag3 ? "record-moved-unconfirmed" : "record-move-lost"));
+					timeoutLog.Write(string.Format("cart-transition outcome={0} transition={1} {2} cartId={3} ", new object[4]
+					{
+						text,
+						_pendingCartTransition,
+						CartTransportDiagnostics.Player(player),
+						value
+					}) + string.Format("zdoFound={0} zdoLocallyOwned={1} ", zDO != null, (zDO == null) ? "unknown" : zDO.IsOwner().ToString().ToLowerInvariant()) + "sourceOwnershipHeldAfterClaim=" + _pendingCartSourceOwnershipCaptured.ToString().ToLowerInvariant() + " " + string.Format("znetSceneFound={0} liveInstanceFound={1} vagonFound={2} liveAtRequestedLanding={3} ", new object[4]
+					{
+						instance != null,
+						gameObject != null,
+						vagon2 != null,
+						flag2
+					}) + string.Format("recordPoseMatches={0} recordPosition={1} ", flag3, (zDO == null) ? "unknown" : CartTransportDiagnostics.Format(zDO.GetPosition())) + "requestedPosition=" + CartTransportDiagnostics.Format(_pendingRecordLandingPosition) + " " + string.Format("recordRotation={0} requestedRotation={1} ", (zDO == null) ? "unknown" : zDO.GetRotation().eulerAngles.ToString(), _pendingRecordLandingRotation.eulerAngles) + $"attempts={_pendingCartAttempts} waited={Time.time - _pendingStartedAt:0.##}s " + "finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position) + " nativeTarget=" + CartTransportDiagnostics.Format(_pendingCartTarget));
+				}
 				ClearPendingTransport();
 			}
 			return;
 		}
 		if (_pendingDetachedHotkey && _pendingCartPlaced)
 		{
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, _pendingCartTransition, "record-loaded", vagon, false, _pendingCartAttempts, vagon.transform.position) + " liveConfirmed=True");
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, _pendingCartTransition, "record-loaded", vagon, false, _pendingCartAttempts, vagon.transform.position) + " liveConfirmed=True");
 			ClearPendingTransport();
 			return;
 		}
@@ -1048,7 +1048,7 @@ internal static class CartTransport
 				position2 = cartPlacementResult3.Position;
 				_pendingCartPlaced = CartArrivalDecision.ShouldMarkPlaced(cartArrivalAction2, cartPlacementResult3.Success);
 			}
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, _pendingCartTransition, "arrival-target", vagon, pendingCartAttached, _pendingCartAttempts, position2) + " nativeTarget=" + CartTransportDiagnostics.Format(_pendingCartTarget) + " finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position) + " " + string.Format("rotation={0} finalRotation={1} offset={2:0.##} placed={3}", new object[4]
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, _pendingCartTransition, "arrival-target", vagon, pendingCartAttached, _pendingCartAttempts, position2) + " nativeTarget=" + CartTransportDiagnostics.Format(_pendingCartTarget) + " finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position) + " " + string.Format("rotation={0} finalRotation={1} offset={2:0.##} placed={3}", new object[4]
 			{
 				_pendingCartRotation.eulerAngles,
 				player.transform.rotation.eulerAngles,
@@ -1059,14 +1059,14 @@ internal static class CartTransport
 			{
 				if (_pendingCartAttempts >= 30)
 				{
-					CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, _pendingCartTransition, "placement-timeout", vagon, pendingCartAttached, _pendingCartAttempts, position2) + " ownership=False finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position));
+					VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, _pendingCartTransition, "placement-timeout", vagon, pendingCartAttached, _pendingCartAttempts, position2) + " ownership=False finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position));
 					ClearPendingTransport();
 				}
 				return;
 			}
 			if (!pendingCartAttached)
 			{
-				CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, _pendingCartTransition, "placed", vagon, false, _pendingCartAttempts, position2));
+				VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, _pendingCartTransition, "placed", vagon, false, _pendingCartAttempts, position2));
 				ClearPendingTransport();
 				return;
 			}
@@ -1084,11 +1084,11 @@ internal static class CartTransport
 		switch (CartArrivalDecision.FinishAttachedRetry(flag4, _pendingCartAttempts, 30))
 		{
 		case CartArrivalAction.CompleteAttached:
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, _pendingCartTransition, "reattached", vagon, true, _pendingCartAttempts, vagon.transform.position) + " verifiedAttached=True finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position));
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, _pendingCartTransition, "reattached", vagon, true, _pendingCartAttempts, vagon.transform.position) + " verifiedAttached=True finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position));
 			ClearPendingTransport();
 			break;
 		case CartArrivalAction.Timeout:
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, _pendingCartTransition, "reattach-timeout", vagon, true, _pendingCartAttempts, vagon.transform.position) + " verifiedAttached=False finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position));
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, _pendingCartTransition, "reattach-timeout", vagon, true, _pendingCartAttempts, vagon.transform.position) + " verifiedAttached=False finalPlayer=" + CartTransportDiagnostics.Format(player.transform.position));
 			ClearPendingTransport();
 			break;
 		}
@@ -1124,10 +1124,10 @@ internal static class CartTransport
 		switch (MountCartArrivalDecision.Plan(flag3, num, 10f, vagon != null, zDO?.IsOwner() ?? false, _pendingCartPlaced, _pendingMountRehitchFailures))
 		{
 		case MountCartArrivalAction.Wait:
-			if (!_pendingMountWaitLogged)
+			if (!_pendingMountWaitLogged && VehicleModule.Diagnostics.HasValue)
 			{
 				_pendingMountWaitLogged = true;
-				CartsModule.LogDiagnostic($"cart-transition outcome=mount-cart-waiting transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + string.Format("pullerId={0} pullerLoaded={1} pullerValid={2} cartLoaded={3}", new object[4]
+				VehicleModule.Diagnostics?.Write($"cart-transition outcome=mount-cart-waiting transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + string.Format("pullerId={0} pullerLoaded={1} pullerValid={2} cartLoaded={3}", new object[4]
 				{
 					mount.PullerId,
 					flag,
@@ -1143,7 +1143,7 @@ internal static class CartTransport
 			{
 				vagon.Detach();
 			}
-			CartsModule.LogDiagnostic(string.Format("cart-transition outcome={0} transition={1} {2} cartId={3} ", new object[4]
+			VehicleModule.Diagnostics?.Write(string.Format("cart-transition outcome={0} transition={1} {2} cartId={3} ", new object[4]
 			{
 				text,
 				_pendingCartTransition,
@@ -1165,7 +1165,7 @@ internal static class CartTransport
 			zDO.SetPosition(position3);
 			zDO.SetRotation(MountCartRotation(character.transform.rotation, mount));
 			_pendingCartPlaced = true;
-			CartsModule.LogDiagnostic($"cart-transition outcome=mount-cart-record-placed transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + "position=" + CartTransportDiagnostics.Format(position3) + " liveConfirmed=False");
+			VehicleModule.Diagnostics?.Write($"cart-transition outcome=mount-cart-record-placed transition={_pendingCartTransition} {CartTransportDiagnostics.Player(player)} cartId={value} " + "position=" + CartTransportDiagnostics.Format(position3) + " liveConfirmed=False");
 			return;
 		}
 		}
@@ -1194,7 +1194,7 @@ internal static class CartTransport
 		}
 		if (vagon2.IsAttached(character2))
 		{
-			CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, _pendingCartTransition, "reattached-to-mount", vagon2, true, _pendingCartAttempts, vagon2.transform.position) + " " + $"pullerId={mount.PullerId} verifiedAttached=True");
+			VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, _pendingCartTransition, "reattached-to-mount", vagon2, true, _pendingCartAttempts, vagon2.transform.position) + " " + $"pullerId={mount.PullerId} verifiedAttached=True");
 			ClearPendingTransport();
 		}
 		else

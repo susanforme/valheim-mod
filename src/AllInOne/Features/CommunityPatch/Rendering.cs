@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using UnityEngine;
@@ -41,12 +40,13 @@ internal static class DistantTerrain
 	{
 		int left = Rules.Lod.Value;
 		if (!Settings.Ready) return true;
-		long deadline = Stopwatch.GetTimestamp() + (long)(Rules.DisplayBudget.Value * Stopwatch.Frequency / 1000d);
+		using var slice = FrameBudget.Enter();
+		long deadline = DisplayWork.Deadline(slice);
 		bool started = false;
 		foreach (var tile in __instance.m_heightmaps)
 		{
 			if (tile.m_state == TerrainLod.HeightmapState.Done) continue;
-			if (left-- == 0 || started && !FrameBudget.Available(deadline)) return false;
+			if (left-- == 0 || !DisplayWork.AllowLod(deadline, !started)) return false;
 			started = true;
 			__instance.RebuildHeightmap(tile);
 		}

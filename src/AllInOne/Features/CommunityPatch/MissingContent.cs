@@ -50,13 +50,22 @@ internal static class SceneCreation
 	}
 
 	[HarmonyFinalizer, HarmonyPatch("CreateObjects")]
-	private static void FinishBatch(CreationBudget __state) => batch = __state;
+	private static void FinishBatch(CreationBudget __state)
+	{
+		if (batch.Started) FrameBudget.Shared.End(Time.frameCount, Stopwatch.GetTimestamp());
+		batch = __state;
+	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("CreateObject")]
 	private static void StartObject(ZDO zdo)
 	{
 		if (!batch.Active) return;
-		if (batch.Waiting) batch.Start(Stopwatch.GetTimestamp());
+		if (batch.Waiting)
+		{
+			long start = Stopwatch.GetTimestamp();
+			batch.Start(start);
+			FrameBudget.Shared.Begin(Time.frameCount, start);
+		}
 		// Preserve the game's type/distance ordering. Finish the critical run
 		// even when expensive, without raising the original count ceiling.
 		batch.Protected = zdo != null && (zdo.Type == ZDO.ObjectType.Prioritized || zdo.m_tempSortValue <= 16f * 16f);

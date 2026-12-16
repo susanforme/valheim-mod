@@ -13,7 +13,6 @@ class ObjectDB
 partial class Smelter
 {
     public string m_name = "";
-    public GameObject gameObject = new();
     public GameObject transform => gameObject;
     public GameObject m_outputPoint = new() { position = new Vector3(2) };
     public Effects m_produceEffects = new();
@@ -38,7 +37,7 @@ namespace AllInOne
     {
         enum Toggle { On, Off }
         enum Automation { Deposit, Both, Fuel }
-        static class DeviceSupply { public static int Reserve = 1; }
+        static partial class DeviceSupply { public static int Reserve = 1; }
         static class DeviceRules
         {
             public static bool _hasOdinSteelWorks;

@@ -94,8 +94,8 @@ internal static class SignAuthority
 	{
 		var net = ZNet.instance;
 		if (!net || !net.IsServer() || packet == null || packet.Size() > 64 || !Links.TryGetValue(rpc, out var link)) return;
-		var peer = net.GetPeer(rpc);
-		if (peer == null || !peer.IsReady() || peer.m_characterID.IsNone()) return;
+		var peer = PeerSession.GetClient(rpc);
+		if (peer == null || peer.m_characterID.IsNone()) return;
 		try
 		{
 			if (!NetworkProtocol.TryReadHeader(packet)) return;

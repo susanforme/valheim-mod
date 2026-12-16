@@ -140,9 +140,9 @@ internal static class MoveAuthority
 			}
 
 			// Direct, connection-bound RPC. The packet cannot choose the sending player.
-			var peer = rpc == null ? null : net.GetPeer(rpc);
+			var peer = PeerSession.GetClient(rpc);
 			PeerState state = Host;
-			if (rpc != null && (peer == null || !peer.IsReady() || peer.m_uid == ZNet.GetUID() ||
+			if (rpc != null && (peer == null ||
 				!Peers.TryGetValue(rpc, out state))) return;
 			if (rpc == null && (Settings.Dedicated || !Player.m_localPlayer)) return;
 			var sender = peer?.m_uid ?? ZNet.GetUID();

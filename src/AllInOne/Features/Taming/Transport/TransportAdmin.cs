@@ -157,11 +157,11 @@ internal sealed class TransportAdmin<T> where T : class, new()
 					Notice(resultKey); // Earlier hosts returned a fully formatted message.
 				return;
 			}
-			var peer = net.GetPeer(rpc);
-			if (peer == null || !peer.IsReady() || peer.m_characterID.IsNone() || token <= state.Seen) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null || peer.m_characterID.IsNone() || token <= state.Seen) return;
 			state.Seen = token;
 			string result;
-			if (!net.IsAdmin(rpc.GetSocket().GetHostName())) result = NetworkProtocol.DraftDenied;
+			if (!PeerSession.IsAdmin(peer)) result = NetworkProtocol.DraftDenied;
 			else if (!document.CanCommit || packet.ReadString() != Revision()) result = NetworkProtocol.DraftOutdated;
 			else
 			{

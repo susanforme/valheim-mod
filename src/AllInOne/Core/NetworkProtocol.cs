@@ -110,4 +110,11 @@ internal static class NetworkProtocol
 	internal const string ChestTransfer = "AllInOne.Chest.Transfer";
 	// Optional byte after a negative reply. Escrow and successful replies are unchanged.
 	internal enum ChestFailure : byte { Changed = 0, Busy = 1, Access = 2, Range = 3, Connection = 4 }
+
+	// HearthBelow
+	internal const int CaveFlags = 1212306515;
+	internal const string CaveIntent = "AllInOne.Cave.Intent";
+	internal const string CavePermit = "AllInOne.Cave.Permit";
+	internal const string CaveCommit = "AllInOne.Cave.Commit";
+	internal const string CaveApply = "AllInOne.Cave.Apply";
 }

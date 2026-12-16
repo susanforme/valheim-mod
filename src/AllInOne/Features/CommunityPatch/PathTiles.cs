@@ -46,7 +46,7 @@ internal static class PathTiles
 		bool stale = nav.m_cachedTileID == first &&
 			(!nav.m_tiles.TryGetValue(first, out var entry) || !ReferenceEquals(entry, nav.m_cachedTile));
 		FullBlock(nav, first, time);
-		if (!stale && first == last) return 9;
+		if (!stale && first == last) return PerformanceMetrics.Enabled ? 9 : 0;
 		if (stale || last.z != first.z || unchecked((uint)(last.x - first.x + 2)) > 4 ||
 			unchecked((uint)(last.y - first.y + 2)) > 4)
 		{
@@ -54,9 +54,10 @@ internal static class PathTiles
 			return 0;
 		}
 
+		bool measure = PerformanceMetrics.Enabled;
 		int skipped = 0;
-		if (Inside(first, last)) ++skipped;
-		else nav.GetNavTile(last).m_pokeTime = time;
+		if (!Inside(first, last)) nav.GetNavTile(last).m_pokeTime = time;
+		else if (measure) ++skipped;
 		for (int y = -1; y <= 1; ++y)
 		for (int x = -1; x <= 1; ++x)
 		{
@@ -65,7 +66,7 @@ internal static class PathTiles
 			if (Inside(first, key))
 			{
 				if (x == 1 && y == 1) nav.GetNavTile(key);
-				skipped++;
+				if (measure) skipped++;
 			}
 			else nav.GetNavTile(key).m_pokeTime = time;
 		}

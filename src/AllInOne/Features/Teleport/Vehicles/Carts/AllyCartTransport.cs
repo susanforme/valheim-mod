@@ -123,7 +123,7 @@ internal static class AllyCartTransport
 			{
 				if (flag && flag2 && !AllyCartCargoDecision.MayTravel(flag, flag2, nativeAllowAllItems, CartTransport.CartIsTeleportable(item, allowAllItems: false), CartTransport.CartIsTeleportable(item, allowAllItems: true)))
 				{
-					CartsModule.LogDiagnostic(CartTransportDiagnostics.Event(player, transition, "ally-cart-cargo-not-teleportable", item, true));
+					VehicleModule.Diagnostics?.Write(CartTransportDiagnostics.Event(player, transition, "ally-cart-cargo-not-teleportable", item, true));
 					continue;
 				}
 				Transform transform = item2.transform;
@@ -149,12 +149,12 @@ internal static class AllyCartTransport
 			if (!TeleportCreatures.TeleportCreaturesApi.IsCreatureInTransport(item.Capture.PullerId))
 			{
 				VehicleAuthority.Release(item.CartId);
-				Log(player, "ally-cart-left-hitched", item, "reason=ally-not-in-transport");
+				VehicleModule.Diagnostics?.Write(Describe(player, "ally-cart-left-hitched", item, "reason=ally-not-in-transport"));
 				continue;
 			}
 			item.WaitStartedAt = Time.time;
 			Pending.Add(item);
-			Log(player, "deferred-ally-cart", item, string.Empty);
+			VehicleModule.Diagnostics?.Write(Describe(player, "deferred-ally-cart", item, string.Empty));
 		}
 	}
 
@@ -202,10 +202,10 @@ internal static class AllyCartTransport
 		switch (MountCartArrivalDecision.Plan(flag3, num, 15f, vagon != null, zDO?.IsOwner() ?? false, entry.RecordPlaced, entry.Failures))
 		{
 		case MountCartArrivalAction.Wait:
-			if (!entry.WaitLogged)
+			if (!entry.WaitLogged && VehicleModule.Diagnostics is { } debug)
 			{
 				entry.WaitLogged = true;
-				Log(player, "ally-cart-waiting", entry, $"pullerLoaded={flag} pullerValid={flag2} cartLoaded={vagon != null}");
+				debug.Write(Describe(player, "ally-cart-waiting", entry, $"pullerLoaded={flag} pullerValid={flag2} cartLoaded={vagon != null}"));
 			}
 			return false;
 		case MountCartArrivalAction.GiveUp:
@@ -215,7 +215,7 @@ internal static class AllyCartTransport
 			{
 				vagon.Detach();
 			}
-			Log(player, outcome, entry, string.Format("pullerLoaded={0} pullerDistance={1:0.#} cartLoaded={2} waited={3:0.#}s recordMoved={4} rehitchFailures={5}", new object[6]
+			VehicleModule.Diagnostics?.Write(Describe(player, outcome, entry, string.Format("pullerLoaded={0} pullerDistance={1:0.#} cartLoaded={2} waited={3:0.#}s recordMoved={4} rehitchFailures={5}", new object[6]
 			{
 				flag,
 				num2,
@@ -223,7 +223,7 @@ internal static class AllyCartTransport
 				num,
 				entry.RecordPlaced,
 				entry.Failures
-			}));
+			})));
 			return true;
 		}
 		case MountCartArrivalAction.PlaceRecord:
@@ -237,7 +237,7 @@ internal static class AllyCartTransport
 			zDO.SetPosition(position2);
 			zDO.SetRotation(CartTransport.MountCartRotation(character.transform.rotation, capture));
 			entry.RecordPlaced = true;
-			Log(player, "ally-cart-record-placed", entry, "position=" + CartTransportDiagnostics.Format(position2) + " liveConfirmed=False");
+			VehicleModule.Diagnostics?.Write(Describe(player, "ally-cart-record-placed", entry, "position=" + CartTransportDiagnostics.Format(position2) + " liveConfirmed=False"));
 			return false;
 		}
 		default:
@@ -267,7 +267,7 @@ internal static class AllyCartTransport
 			}
 			if (vagon2.IsAttached(character2))
 			{
-				Log(player, "reattached-to-ally", entry, "position=" + CartTransportDiagnostics.Format(vagon2.transform.position) + " verifiedAttached=True");
+				VehicleModule.Diagnostics?.Write(Describe(player, "reattached-to-ally", entry, "position=" + CartTransportDiagnostics.Format(vagon2.transform.position) + " verifiedAttached=True"));
 				return true;
 			}
 			entry.Failures++;
@@ -308,15 +308,9 @@ internal static class AllyCartTransport
 		return true;
 	}
 
-	private static void Log(Player player, string outcome, Entry entry, string extra)
+	private static string Describe(Player player, string outcome, Entry entry, string extra)
 	{
-		CartsModule.LogDiagnostic(string.Format("cart-transition outcome={0} transition={1} {2} cartId={3} pullerId={4}", new object[5]
-		{
-			outcome,
-			entry.Transition,
-			CartTransportDiagnostics.Player(player),
-			entry.CartId,
-			entry.Capture.PullerId
-		}) + (string.IsNullOrEmpty(extra) ? string.Empty : (" " + extra)));
+		string message = $"cart-transition outcome={outcome} transition={entry.Transition} {CartTransportDiagnostics.Player(player)} cartId={entry.CartId} pullerId={entry.Capture.PullerId}";
+		return string.IsNullOrEmpty(extra) ? message : message + " " + extra;
 	}
 }

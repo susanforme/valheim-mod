@@ -201,10 +201,10 @@ internal sealed class ContainerIndex<T>(Func<T, (float X, float Z)> position, Pr
 
 	// Borrow for one synchronous traversal. Callers recheck exact 3D distance
 	// against the live transform. Moving ships/carts refresh on the next frame.
-	internal List<T> Candidates(float x, float z, float radius, int frame)
+	internal List<T> Candidates(float x, float z, float radius, int frame, bool measure = false)
 	{
 		Advance(frame);
-		CacheHit = false;
+		if (measure) CacheHit = false;
 		if (all.Count == 0 || !(radius > 0f) || radius > 4096f) return All;
 
 		int column = (int)Math.Floor(x / Cell), row = (int)Math.Floor(z / Cell);
@@ -212,11 +212,11 @@ internal sealed class ContainerIndex<T>(Func<T, (float X, float Z)> position, Pr
 		// If the query just included every loaded container, briefly skip
 		// rebuilding that area. Returning all is safe even when objects move.
 		if (dense.Extent == extent && dense.Column == column && dense.Row == row &&
-			unchecked((uint)(frame - dense.Frame)) < 32) { CacheHit = true; return All; }
+			unchecked((uint)(frame - dense.Frame)) < 32) { if (measure) CacheHit = true; return All; }
 		for (int i = count - 1; i >= first; i--)
 		{
 			var cached = areas[i];
-			if (column == cached.Column && row == cached.Row && extent == cached.Extent) { CacheHit = true; return cached.Boxes; }
+			if (column == cached.Column && row == cached.Row && extent == cached.Extent) { if (measure) CacheHit = true; return cached.Boxes; }
 		}
 		// No lossy result cap. A scattered workload falls back to the original scan.
 		if (count == MaxAreas) return All;

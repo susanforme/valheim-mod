@@ -48,7 +48,7 @@ public static class SharedKnowledge
 			if (highest <= current || highest <= current + PerkConfig.SharedKnowledgeCap.Value) return;
 			float updated = factor + PerkConfig.SharedKnowledgeSkillBonusRate.Value *
 				Mathf.Lerp(0f, highest, highestFactor) / 100f;
-			if (!float.IsNaN(updated) && !float.IsInfinity(updated)) factor = updated;
+			if (WorldRange.Finite(updated)) factor = updated;
 		}
 	}
 

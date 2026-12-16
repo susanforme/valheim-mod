@@ -148,7 +148,8 @@ internal static class SkillCatchUpSystem
 
 	internal static float BonusMultiplier(float current, float historicalPeak, float perLostLevel, float maximumBonus)
 	{
-		if (float.IsNaN(current) || float.IsInfinity(current) || current < 0f || float.IsNaN(historicalPeak) || float.IsInfinity(historicalPeak) || float.IsNaN(perLostLevel) || float.IsInfinity(perLostLevel) || float.IsNaN(maximumBonus) || float.IsInfinity(maximumBonus) || perLostLevel <= 0f || maximumBonus <= 0f)
+		if (!WorldRange.Finite(current, historicalPeak) || current < 0f ||
+			!WorldRange.Positive(perLostLevel) || !WorldRange.Positive(maximumBonus))
 		{
 			return 1f;
 		}
@@ -193,7 +194,7 @@ internal static class SkillCatchUpSystem
 		{
 			return false;
 		}
-		return !float.IsNaN(peak) && !float.IsInfinity(peak) && peak >= 0f && peak <= 100f;
+		return WorldRange.Finite(peak) && peak >= 0f && peak <= 100f;
 	}
 
 	private static bool Eligible(Skills.SkillType type)
@@ -220,7 +221,7 @@ internal static class SkillCatchUpSystem
 			return float.NaN;
 		}
 		float level = skill.m_level;
-		if (float.IsNaN(level) || float.IsInfinity(level) || level < 0f)
+		if (!WorldRange.Finite(level) || level < 0f)
 		{
 			return float.NaN;
 		}
@@ -237,7 +238,7 @@ internal static class SkillCatchUpSystem
 		{
 			return float.NaN;
 		}
-		if (float.IsNaN(levelPercentage) || float.IsInfinity(levelPercentage))
+		if (!WorldRange.Finite(levelPercentage))
 		{
 			return float.NaN;
 		}

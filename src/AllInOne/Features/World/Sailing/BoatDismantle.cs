@@ -148,8 +148,8 @@ internal static class BoatDismantle
 				rpc.Invoke(NetworkProtocol.BoatDismantle, receipt);
 				return;
 			}
-			var peer = net.GetPeer(rpc);
-			if (peer == null || peer.m_rpc != rpc || !peer.IsReady()) return;
+			var peer = PeerSession.GetClient(rpc);
+			if (peer == null) return;
 			if (op == Op.Request && sequence > state.Last)
 			{
 				var id = packet.ReadZDOID();

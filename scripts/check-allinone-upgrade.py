@@ -11,6 +11,8 @@ AIO = ROOT / "src" / "AllInOne"
 PACK_DEFAULTS = "Anonymous.AllInOne.defaults.cfg"
 USER_CONFIG = "Anonymous.AllInOne.cfg"
 LEGACY = {
+    "Azumatt-HearthBelow": "Azumatt.HearthBelow",
+    "Chistix-DryPits": "local.valheim.drypits",
     "Smoothbrain-Network": "org.bepinex.plugins.network",
     "BarryWhite-ValPerfPatcher": "valheimmods.ValPerfPatcher",
     "MidnightMods-ValheimCommunityPatch": "MidnightsFX.ValheimCommunityPatch",
@@ -41,7 +43,7 @@ def require(condition, problem):
 
 
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def check_profile():
@@ -63,6 +65,11 @@ def check_profile():
         require(f'BepInIncompatibility("{guid}")' in plugin, f"Conflict missing for {name}")
         if name in LEGACY and name != "ASharpPen-Spawn_That":
             require(f'Read("{guid}",' in legacy, f"Missing importer for {name}")
+    migrated = {guid.casefold() for guid in (*LEGACY.values(), *LEGACY_MANUAL.values())}
+    dictionaries = ROOT / "src" / "ValheimCN" / "assets" / "config" / "ValheimCN"
+    for path in dictionaries.glob("*.zh-cn.json"):
+        target = read(path).get("meta", {}).get("targetGuid", "")
+        require(target.casefold() not in migrated, f"Migrated dictionary still in ValheimCN: {path.name}")
     for name in ("AllInOne", "ValheimCN"):
         version = mods["Anonymous-" + name]["version"]
         manifest = read(ROOT / "src" / name / "package" / "manifest.json")

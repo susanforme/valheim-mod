@@ -45,7 +45,8 @@ class ZDO : UnityEngine.Object
     public void Set(int key, long value) {}
     public long Creator = 42;
     public long GetLong(int key) => Creator;
-    public bool IsValid() => true;
+    public bool Valid = true;
+    public bool IsValid() => Valid;
 }
 class ZNetView : ZDO
 {
@@ -145,7 +146,12 @@ class Inventory
 }
 namespace AllInOne
 {
-    static partial class Settings { public static bool Ready = true, Dedicated = true, StationRules; }
+    static partial class Settings
+    {
+        public static bool Ready = true, Dedicated = true;
+        private static bool perStation;
+        public static bool StationRules { get => Ready && perStation; set => perStation = value; }
+    }
     static class ResourceTurn { public static void Defer<T>(T target, Action<T> action) => action(target); public static void ManualStation(UnityEngine.Component station) {} public static void Manual(Container box) => box.Busy = true; public static bool CanAutomate(ZDO zdo) => true; public static bool CanAutomate(Container box) => !box.Busy; }
     static class ContainerScanner
     {

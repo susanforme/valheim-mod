@@ -46,6 +46,7 @@ internal static partial class Production
 	{
 		OpenSince.Clear();
 		LastChest.Clear();
+		Stations.DeviceSupply.ResetCooldowns();
 		// StopAll can run before scene destruction. Restore still-live instances so
 		// another world never records a multiplied rate as its original value.
 		foreach (var pair in Smelters)

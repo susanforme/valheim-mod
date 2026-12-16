@@ -103,3 +103,11 @@ namespace QuickTeleport.Patches
 		internal static void Start(Player player, bool distant) => Calls.Add("timer accept");
 	}
 }
+
+namespace QuickTeleport
+{
+	static class QuickTeleportPlugin
+	{
+		internal static bool DiagnosticsEnabled;
+	}
+}

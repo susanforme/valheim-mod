@@ -134,7 +134,8 @@ namespace ServerSync
 	internal class ConfigurationManagerAttributes
 	{
 		internal string Topic;
-		public bool Browsable => AllInOne.Settings.Visible(Topic);
+		internal bool Hidden;
+		public bool Browsable => !Hidden && AllInOne.Settings.Visible(Topic);
 		public string Category;
 		public string DispName;
 		public int Order;

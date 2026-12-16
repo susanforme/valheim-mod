@@ -1,5 +1,6 @@
 // Expose the complete TeleportCreatures 0.4.0 policy in ConfigurationManager.
 using System;
+using AllInOne;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -46,7 +47,7 @@ internal static class TransportSettings
 		Mounts(player, x => x.Mounts);
 	}
 
-	private static float Positive(float v) => v > 0 && !float.IsInfinity(v) ? v : throw new InvalidDataException(Loc.T("TransportSettings.Enter_a_finite_positive_number"));
+	private static float Positive(float v) => WorldRange.Positive(v) ? v : throw new InvalidDataException(Loc.T("TransportSettings.Enter_a_finite_positive_number"));
 
 	private static void Mounts<T>(TransportDocument<T> doc, Func<T, MountFilterConfig> get) where T : class, new()
 	{
