@@ -89,6 +89,24 @@ foreach (string invalid in new[] { "", "A: {range: NaN}", "A: {range: -1}", "A: 
 }
 Console.WriteLine("Ground rules passed snapshot, radius, override, reset and invalid-input checks.");
 
+long spawned = TimeSpan.FromDays(100).Ticks;
+foreach (var (seconds, player, wait) in new (float, bool, double)[]
+{
+	(5, false, 5), (5, true, 50), (2, true, 20), (0.25f, true, 2.5),
+	(300, true, 3000), (0, true, 0), (0, false, 0)
+})
+{
+	long due = spawned + TimeSpan.FromSeconds(wait).Ticks;
+	Require(!GroundRules.DelayElapsed(spawned, due - 1, seconds, player) &&
+		GroundRules.DelayElapsed(spawned, due, seconds, player), $"Incorrect collection boundary at {wait}s.");
+}
+long later = spawned + TimeSpan.FromSeconds(25).Ticks;
+Require(!GroundRules.DelayElapsed(0, later, 0, true), "Missing spawn time must block collection.");
+Require(!GroundRules.DelayElapsed(spawned, later, 5, true) && GroundRules.DelayElapsed(spawned, later, 2, true),
+	"An existing throw must follow the current server delay.");
+Require(!GroundRules.DelayElapsed(later, later, 5, true), "Throwing the item again must start a new delay.");
+Console.WriteLine("Ground collection passed normal and player drop delays, live changes and rethrows.");
+
 // Hotkeys, the nearby warehouse and an open chest must agree on a single scope.
 var both = new TransferScope(open: true, onlyCurrent: false, allowNearby: true, range: 8);
 Require(both.Current && both.Nearby && both.InRange(64f) && !both.InRange(65f), "Area boundary must agree with the server.");

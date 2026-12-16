@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using AllInOne.Logistics;
-using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -295,7 +294,7 @@ internal class ButtonRenderer
 				bool active = randyStatus != CompatibilitySupport.RandyStatus.EnabledWithQuickSlots && !StorageSettings.QuickStackConfig.HideBaseGamePlaceStacksButton.Value;
 				component2.gameObject.SetActive(active);
 			}
-			OnButtonTextTranslationSettingChanged(includeTrashButton: false);
+			RefreshLabels();
 		}
 	}
 
@@ -405,12 +404,12 @@ internal class ButtonRenderer
 	{
 		return sortingCriteria switch
 		{
-			StorageSettings.SortCriteriaEnum.InternalName => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.SortByInternalNameLabel, "SortByInternalNameLabel"),
-			StorageSettings.SortCriteriaEnum.TranslatedName => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.SortByTranslatedNameLabel, "SortByTranslatedNameLabel"),
-			StorageSettings.SortCriteriaEnum.Value => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.SortByValueLabel, "SortByValueLabel"),
-			StorageSettings.SortCriteriaEnum.Weight => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.SortByWeightLabel, "SortByWeightLabel"),
-			StorageSettings.SortCriteriaEnum.Type => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.SortByTypeLabel, "SortByTypeLabel"),
-			_ => "invalid",
+			StorageSettings.SortCriteriaEnum.InternalName => Loc.T("token.quickstackstore_sortbyinternalnamelabel"),
+			StorageSettings.SortCriteriaEnum.TranslatedName => Loc.T("token.quickstackstore_sortbytranslatednamelabel"),
+			StorageSettings.SortCriteriaEnum.Value => Loc.T("token.quickstackstore_sortbyvaluelabel"),
+			StorageSettings.SortCriteriaEnum.Weight => Loc.T("token.quickstackstore_sortbyweightlabel"),
+			StorageSettings.SortCriteriaEnum.Type => Loc.T("token.quickstackstore_sortbytypelabel"),
+			_ => string.Empty,
 		};
 	}
 
@@ -521,69 +520,37 @@ internal class ButtonRenderer
 		if (InventoryGui.instance) InventoryGui.instance.StartCoroutine(WaitAFrameToUpdateUIElements(InventoryGui.instance, includeTrashButton));
 	}
 
+	private static void SetLabel(Component button, string text)
+	{
+		if (button && button.GetComponentInChildren<TextMeshProUGUI>(true) is { } label)
+			label.text = text;
+	}
+
 	private static void UpdateDepositCaption()
 	{
 		if (!quickStackAreaButton) return;
-		var label = quickStackAreaButton.GetComponentInChildren<TextMeshProUGUI>(true);
-		if (!label) return;
-		var custom = LocalizationConfig.QuickStackLabelCharacter;
-		label.text = docked.ContainsKey(quickStackAreaButton) && string.IsNullOrWhiteSpace(custom?.Value)
+		SetLabel(quickStackAreaButton, docked.ContainsKey(quickStackAreaButton)
 			? Loc.T("logistics.window.quickStack")
-			: LocalizationConfig.GetRelevantTranslation(custom, "QuickStackLabelCharacter");
+			: Loc.T("token.quickstackstore_quickstacklabelcharacter"));
 	}
 
-	private static void UpdateButtonTextTranslation(Button button, ConfigEntry<string> overrideConfig, string configName)
+	internal static void RefreshLabels()
 	{
-		if (button != null)
-		{
-			TextMeshProUGUI componentInChildren = button.GetComponentInChildren<TextMeshProUGUI>();
-			if (componentInChildren != null)
-			{
-				componentInChildren.text = LocalizationConfig.GetRelevantTranslation(overrideConfig, configName);
-			}
-		}
-	}
-
-	internal static void OnButtonTextTranslationSettingChanged(bool includeTrashButton = true)
-	{
-		if (InventoryGui.instance != null)
-		{
-			Button takeAllButton = InventoryGui.instance.m_takeAllButton;
-			if (takeAllButton != null)
-			{
-				TextMeshProUGUI componentInChildren = takeAllButton.GetComponentInChildren<TextMeshProUGUI>();
-				if (componentInChildren != null)
-				{
-					componentInChildren.text = ((!string.IsNullOrWhiteSpace(LocalizationConfig.TakeAllLabel.Value)) ? LocalizationConfig.TakeAllLabel.Value : Localization.instance.Translate("inventory_takeall"));
-				}
-			}
-		}
-		UpdateButtonTextTranslation(storeAllButton, LocalizationConfig.StoreAllLabel, "StoreAllLabel");
-		UpdateButtonTextTranslation(quickStackToContainerButton, LocalizationConfig.QuickStackLabel, "QuickStackLabel");
-		UpdateButtonTextTranslation(restockFromContainerButton, LocalizationConfig.RestockLabel, "RestockLabel");
-		UpdateButtonTextTranslation(sortInventoryButton, LocalizationConfig.SortLabelCharacter, "SortLabelCharacter");
+		if (!InventoryGui.instance) return;
+		SetLabel(InventoryGui.instance.m_takeAllButton, Localization.instance.Translate("inventory_takeall"));
+		SetLabel(storeAllButton, Loc.T("token.quickstackstore_storealllabel"));
+		SetLabel(quickStackToContainerButton, Loc.T("token.quickstackstore_quickstacklabel"));
+		SetLabel(restockFromContainerButton, Loc.T("token.quickstackstore_restocklabel"));
+		SetLabel(sortInventoryButton, Loc.T("token.quickstackstore_sortlabelcharacter"));
 		UpdateDepositCaption();
-		UpdateButtonTextTranslation(restockAreaButton, LocalizationConfig.RestockLabelCharacter, "RestockLabelCharacter");
-		if (sortContainerButton != null)
+		SetLabel(restockAreaButton, Loc.T("token.quickstackstore_restocklabelcharacter"));
+		SetLabel(TrashModule.trashButton, Loc.T("token.quickstackstore_trashlabel"));
+		if (sortContainerButton)
 		{
-			TextMeshProUGUI componentInChildren2 = sortContainerButton.GetComponentInChildren<TextMeshProUGUI>();
-			if (componentInChildren2 != null)
-			{
-				string text = LocalizationConfig.GetRelevantTranslation(LocalizationConfig.SortLabel, "SortLabel");
-				if (StorageSettings.SortConfig.DisplaySortCriteriaInLabel.Value)
-				{
-					text = text + " (" + SortCriteriaToShortHumanReadableString(StorageSettings.SortConfig.SortCriteria.Value) + ")";
-				}
-				componentInChildren2.text = text;
-			}
-		}
-		if (includeTrashButton && TrashModule.trashButton != null)
-		{
-			TextMeshProUGUI componentInChildren3 = TrashModule.trashButton.GetComponentInChildren<TextMeshProUGUI>();
-			if (componentInChildren3 != null)
-			{
-				componentInChildren3.text = LocalizationConfig.GetRelevantTranslation(LocalizationConfig.TrashLabel, "TrashLabel");
-			}
+			string text = Loc.T("token.quickstackstore_sortlabel");
+			if (StorageSettings.SortConfig.DisplaySortCriteriaInLabel.Value)
+				text += " (" + SortCriteriaToShortHumanReadableString(StorageSettings.SortConfig.SortCriteria.Value) + ")";
+			SetLabel(sortContainerButton, text);
 		}
 	}
 }

@@ -69,8 +69,6 @@ public sealed class Plugin
 
 	public static ConfigEntry<bool> showRecentItems;
 
-	public static ConfigEntry<string> tabName;
-
 	public static ConfigEntry<bool> cheating;
 
 	public static ConfigEntry<bool> cheatCreatures;
@@ -158,8 +156,6 @@ public sealed class Plugin
 			Loc.T("config.Plugin.Hide_GUI_At_Start.help"), local: true);
 		transparency = AllInOne.Settings.Module(section, "Background Transparency", 0, group, Loc.T("Plugin.Background_Transparency"),
 			Loc.T("config.Plugin.Background_Transparency.help"), local: true, range: new AcceptableValueRange<int>(0, 100));
-		tabName = AllInOne.Settings.Module(section, "Tab Name", Loc.T("Plugin.VNEI"), group, Loc.T("Plugin.TabName"),
-			Loc.T("config.Plugin.Tab_Name.help"), local: true);
 		cheating = AllInOne.Settings.Module(section, "Enable Cheating", false, group, Loc.T("Plugin.Enable_cheats"),
 			Loc.T("config.Plugin.Enable_Cheating.help"));
 		cheatCreatures = AllInOne.Settings.Module(section, "Enable Spawning Creatures", false, group, Loc.T("Plugin.Enable_Spawning_Creatures"),

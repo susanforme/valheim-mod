@@ -4,6 +4,10 @@
 
 [中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
+**48.1.3** 按 F9 显示或收起附近生产设备的淡色范围圈。用工具锤放箱子时自动预览，切换建材后恢复原来的显示状态。可在 F1 → 生产自动化 → 倍率与显示中关闭「显示自动化范围」。
+
+玩家主动丢下的物品等待 10 倍时间才会自动入箱，期间可以手动拾取。房主、加入者与专服需一起更新并重启，确保能识别玩家丢下的物品。
+
 **48.1.2** 默认开启地面物品自动入箱，设备出料优先存入已有同类物品的箱子。容器制作、共享生产和动物自动喂食默认保留每种物品的最后一份。已有配置继续生效。详见[配置说明](Modules.md)。
 
 **48.1.1** [动态帧预算](Performance.md#同帧任务调度) 覆盖跨区加载、场景对象和显示任务。联机时请一并更新房主、加入者或专服的插件与预加载器。
@@ -84,7 +88,7 @@
 
 本版同时修复自动喂食和增强建造菜单的补丁加载失败，兼容独立安装的 Server Devcommands 1.120.0。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.1.2”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
+如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.1.3”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
 
 本版改用游戏材质显示船桨，并在木筏生成时添加座位。整合包还将 [More World Locations](https://thunderstore.io/c/valheim/p/warpalicious/More_World_Locations_AIO/changelog/) 更新到 5.2.7，修复港口资源和地下遗迹谜题。各端请一并更新该插件的 DLL、资源清单和 Bundles 目录。
 
@@ -128,7 +132,7 @@
 
 AllInOne 直接使用 Valheim 的语言设置。简体和繁体中文共用 [zh.json](Localization/Translations/zh.json)，其余语言使用 [en.json](Localization/Translations/en.json)。两个词库随 DLL 发布，不需要安装 ValheimCN。专服使用内置英文，不向客户端下发语言偏好。
 
-游戏切换语言后，[Loc.T](Localization/Loc.cs) 和注册给游戏的词条随之更新。F1 的配置分类、说明及部分在初始化时创建的界面需要重启游戏才能全部刷新。自定义文本设置优先于默认译文，清空后跟随游戏语言。
+游戏切换语言后，[Loc.T](Localization/Loc.cs) 和注册给游戏的词条随之更新。F1 的配置分类、说明及部分在初始化时创建的界面需要重启游戏才能全部刷新。收纳、取材和回收提示、图鉴标签、道路与群系名称、背包效果名称、世界标记和模糊时间用词随游戏语言显示。升级后首次启动会从主配置中移除这些旧文案，不会将自定义值转存到语言文件。显示开关、快捷槽文字、格式和符号设置保留。
 
 需要自定义个别词条时，在下表对应的语言文件中只写要覆盖的键值，保留原来的 `{0}`、`$1` 等占位符。可使用「重载游戏翻译」快捷键刷新。原有 `English.cfg`、`Chinese.cfg` 和独立 MOD 的语言包不再读取。升级前请备份自定义文本，按新词库的键迁移。
 

@@ -58,7 +58,7 @@ internal static class ConfigLabels
 			"36. Production" => key switch
 			{
 				"PerStationAutomation" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),
-				"ProductionSpeed" or "ProductionCapacity" or "InfiniteFireFuel" or "ShowProductionTime" => (Production, Loc.T("ConfigLabels.Rates_and_display")),
+				"ProductionSpeed" or "ProductionCapacity" or "InfiniteFireFuel" or "ShowProductionTime" or "ShowAutomationRanges" => (Production, Loc.T("ConfigLabels.Rates_and_display")),
 				_ => (Production, Loc.T("ConfigLabels.Shared_rules"))
 			},
 			"Automation - 02- General" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),
@@ -122,8 +122,6 @@ internal static class ConfigLabels
 			"Paths - StaminaModifiers" => (Movement, Loc.T("ConfigLabels.Surface_stamina")),
 			"Paths - SpeedModifiers_Biomes" => (Movement, Loc.T("ConfigLabels.Biome_speed")),
 			"Paths - StaminaModifiers_Biomes" => (Movement, Loc.T("ConfigLabels.Biome_stamina")),
-			"Paths - Strings" when key.StartsWith("Biome_") => (Movement, Loc.T("SurfaceMovement.Biome")),
-			"Paths - Strings" => (Movement, Loc.T("ConfigLabels.Surface_names")),
 
 			"23. Map" when key.StartsWith("AutoPin") => (Travel, Loc.T("ConfigLabels.Automatic_pins")),
 			"23. Map" or "38. Map Sharing" => (Travel, Loc.T("ConfigLabels.Exploration_landmarks_and_sharing")),

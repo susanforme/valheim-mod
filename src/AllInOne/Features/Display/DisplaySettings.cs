@@ -26,7 +26,6 @@ public partial class DisplayModule
 	public static ConfigEntry<float> clockFontSize;
 	public static ConfigEntry<Color> clockFontColor;
 	public static ConfigEntry<ClockTimeType> clockTimeType;
-	public static ConfigEntry<string> clockFuzzy;
 	public static ConfigEntry<string> clockFormatGameAndRealTime;
 	public static ConfigEntry<bool> forecastEnabled;
 	public static ConfigEntry<bool> forecastShowBackground;
@@ -215,7 +214,6 @@ public partial class DisplayModule
 	public static ConfigEntry<Color> inworldWhisperColor;
 	public static ConfigEntry<Color> inworldShoutColor;
 	public static ConfigEntry<Color> inworldPingColor;
-	public static ConfigEntry<string> inworldPingText;
 	public static ConfigEntry<bool> inworldAddDarken;
 	public static ConfigEntry<float> inworldDarkenIntensity;
 
@@ -239,7 +237,6 @@ public partial class DisplayModule
 		clockFontSize = AioSettings.Module("LittleUI - Info - Clock", "Font size", 0f, Loc.T("LittleUISettings.Little_UI_Clock"), Loc.T("LittleUISettings.Font_size"), Loc.T("config.LittleUISettings.Font_size.help"), local: true);
 		clockFontColor = AioSettings.Module("LittleUI - Info - Clock", "Font color", Color.clear, Loc.T("LittleUISettings.Little_UI_Clock"), Loc.T("LittleUISettings.Font_color"), Loc.T("config.LittleUISettings.Font_size.help"), local: true);
 		clockTimeType = AioSettings.Module("LittleUI - Info - Clock", "Time type", ClockTimeType.GameTime, Loc.T("LittleUISettings.Little_UI_Clock"), Loc.T("LittleUISettings.Time_type"), Loc.T("config.LittleUISettings.Time_type.help"), local: true);
-		clockFuzzy = AioSettings.Module("LittleUI - Info - Clock", "Time fuzzy words", Loc.T("LittleUISettings.Midnight_Early_Morning_Before_Dawn_Dawn_Morning"), Loc.T("LittleUISettings.Little_UI_Clock"), Loc.T("LittleUISettings.Time_fuzzy_words"), Loc.T("config.LittleUISettings.Time_fuzzy_words.help"), local: true);
 		clockFormatGameAndRealTime = AioSettings.Module("LittleUI - Info - Clock", "Time format game and real time", "{0} ({1})", Loc.T("LittleUISettings.Little_UI_Clock"), Loc.T("LittleUISettings.Time_format_game_and_real_time"), Loc.T("config.LittleUISettings.Time_format_game_and_real_time.help"), local: true);
 		forecastEnabled = AioSettings.Module("LittleUI - Info - Forecast", "Enabled", true, Loc.T("LittleUISettings.Little_UI_Forecast"), Loc.T("LittleUISettings.Enable"), Loc.T("LittleUISettings.Enable_next_change_of_weather"), local: true);
 		forecastShowBackground = AioSettings.Module("LittleUI - Info - Forecast", "Weather background enabled", false, Loc.T("LittleUISettings.Little_UI_Forecast"), Loc.T("LittleUISettings.Weather_background_enabled"), Loc.T("config.LittleUISettings.Weather_background_enabled.help"), local: true);
@@ -428,7 +425,6 @@ public partial class DisplayModule
 		inworldWhisperColor = AioSettings.Module("LittleUI - Chat - Inworld text", "Whisper font color", new Color(1f, 1f, 1f, 0.75f), Loc.T("LittleUISettings.Little_UI_World_chat"), Loc.T("LittleUISettings.Whisper_font_color"), Loc.T("config.LittleUISettings.Weight_font_color.help"), local: true);
 		inworldShoutColor = AioSettings.Module("LittleUI - Chat - Inworld text", "Shout font color", Color.yellow, Loc.T("LittleUISettings.Little_UI_World_chat"), Loc.T("LittleUISettings.Shout_font_color"), Loc.T("config.LittleUISettings.Weight_font_color.help"), local: true);
 		inworldPingColor = AioSettings.Module("LittleUI - Chat - Inworld text", "Ping font color", new Color(0.6f, 0.7f, 1f, 1f), Loc.T("LittleUISettings.Little_UI_World_chat"), Loc.T("LittleUISettings.Ping_font_color"), Loc.T("config.LittleUISettings.Weight_font_color.help"), local: true);
-		inworldPingText = AioSettings.Module("LittleUI - Chat - Inworld text", "Ping text", Loc.T("LittleUISettings.PING"), Loc.T("LittleUISettings.Little_UI_World_chat"), Loc.T("LittleUISettings.Ping_text"), Loc.T("config.LittleUISettings.Ping_text.help"), local: true);
 		inworldAddDarken = AioSettings.Module("LittleUI - Chat - Inworld text", "Add a darker backking", true, Loc.T("LittleUISettings.Little_UI_World_chat"), Loc.T("LittleUISettings.Add_a_darker_backking"), Loc.T("config.LittleUISettings.Add_a_darker_backking.help"), local: true);
 		inworldDarkenIntensity = AioSettings.Module("LittleUI - Chat - Inworld text", "Darker backking intensity", 0.8f, Loc.T("LittleUISettings.Little_UI_World_chat"), Loc.T("LittleUISettings.Darker_backking_intensity"), Loc.T("config.LittleUISettings.Darker_backking_intensity.help"), local: true);
 		if (AioSettings.Dedicated) return;
@@ -501,10 +497,6 @@ public partial class DisplayModule
 		clockTimeType.SettingChanged += delegate
 		{
 			InfoBlocks.UpdateClock();
-		};
-		clockFuzzy.SettingChanged += delegate
-		{
-			InfoBlocks.FuzzyWordsOnChange();
 		};
 		clockFormatGameAndRealTime.SettingChanged += delegate
 		{

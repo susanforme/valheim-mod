@@ -10,8 +10,8 @@ internal static class Patch_Fireplace_UpdateFireplace_AutoFuel
 
 	private static void Postfix(Fireplace __instance, bool __runOriginal)
 	{
-		if (__runOriginal) Production.Schedule(__instance, Production.AutoFuel,
-			Supply, Stations.FireplacePatch.Supply);
+		if (!__runOriginal || __instance.m_infiniteFuel) return;
+		Production.Schedule(__instance, Production.AutoFuel, Supply, Stations.FireplacePatch.Supply);
 	}
 
 	private static void Supply(Fireplace __instance)

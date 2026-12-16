@@ -474,8 +474,6 @@ internal static partial class CraftFromContainers
 
 	public static ConfigEntry<string> resourceString;
 
-	public static ConfigEntry<string> pulledMessage;
-
 	public static ConfigEntry<string> fuelDisallowTypes;
 
 	public static ConfigEntry<string> oreDisallowTypes;
@@ -534,7 +532,6 @@ internal static partial class CraftFromContainers
 		resourceString = Settings.Bind("Containers - General", "ResourceCostString", "{0}/{1}", Loc.T("CraftFromContainers.Resource_Cost_String"), Loc.T("config.CraftFromContainers.ResourceCostString.help"));
 		flashColor = Settings.Bind("Containers - General", "FlashColor", Color.yellow, Loc.T("CraftFromContainers.Flash_Color"), Loc.T("config.CraftFromContainers.FlashColor.help"));
 		unFlashColor = Settings.Bind("Containers - General", "UnFlashColor", Color.white, Loc.T("CraftFromContainers.Un_Flash_Color"), Loc.T("config.CraftFromContainers.UnFlashColor.help"));
-		pulledMessage = Settings.Bind("Containers - General", "PulledMessage", Loc.T("CraftFromContainers.Pulled_items_to_inventory"), Loc.T("CraftFromContainers.Pulled_Message"), Loc.T("config.CraftFromContainers.PulledMessage.help"));
 		fuelDisallowTypes = Settings.Bind("Containers - General", "FuelDisallowTypes", "RoundLog,FineWood", Loc.T("CraftFromContainers.Fuel_Disallow_Types"), Loc.T("config.CraftFromContainers.FuelDisallowTypes.help"));
 		oreDisallowTypes = Settings.Bind("Containers - General", "OreDisallowTypes", "RoundLog,FineWood", Loc.T("CraftFromContainers.Ore_Disallow_Types"), Loc.T("config.CraftFromContainers.OreDisallowTypes.help"));
 		leaveOne = Settings.Bind("Containers - General", "LeaveOne", ReserveMode.Inherit, Loc.T("CraftFromContainers.Leave_One"), Loc.T("config.CraftFromContainers.LeaveOne.help"));
@@ -657,7 +654,7 @@ internal static partial class CraftFromContainers
 				}
 			}
 		}
-		if (moved && !string.IsNullOrEmpty(pulledMessage.Value))
-			player.Message(MessageHud.MessageType.Center, pulledMessage.Value);
+		if (moved)
+			player.Message(MessageHud.MessageType.Center, Loc.T("CraftFromContainers.Pulled_items_to_inventory"));
 	}
 }

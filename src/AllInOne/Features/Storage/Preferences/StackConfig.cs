@@ -2,9 +2,21 @@
 using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;
+using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne.Storage;
+
+[HarmonyPatch(typeof(FejdStartup))]
+internal class FejdStartupPatch
+{
+	[HarmonyPatch("Awake")]
+	[HarmonyPostfix]
+	private static void FejdStartupAwakePatch()
+	{
+		StorageSettings.ConfigTemplate_SettingChanged(null, null);
+	}
+}
 
 internal class StorageSettings
 {
@@ -397,94 +409,6 @@ internal class StorageSettings
 		DebugConfig.ResetAllFavoritingData = Bind(section, "ResetAllFavoritingData", ResetFavoritingData.No, Loc.T("StackConfig.Storage_Debug"), Loc.T("StackConfig.Reset_All_Favoriting_Data"), Loc.T("config.StackConfig.ResetAllFavoritingData.help"), local: true);
 		DebugConfig.ResetAllFavoritingData.SettingChanged -= ResetAllFavoritingData_SettingChanged;
 		DebugConfig.ResetAllFavoritingData.SettingChanged += ResetAllFavoritingData_SettingChanged;
-
-		section = "Stack - 9 - Localization";
-		LocalizationConfig.TrashLabel = Bind(section, "TrashLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Trash_Label"), Loc.T("config.StackConfig.TrashLabel.help"), local: true);
-		LocalizationConfig.TrashLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.QuickStackLabel = Bind(section, "QuickStackLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Quick_Stack_Label"), Loc.T("config.StackConfig.QuickStackLabel.help"), local: true);
-		LocalizationConfig.QuickStackLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.StoreAllLabel = Bind(section, "StoreAllLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Store_All_Label"), Loc.T("config.StackConfig.StoreAllLabel.help"), local: true);
-		LocalizationConfig.StoreAllLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.TakeAllLabel = Bind(section, "TakeAllLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Take_All_Label"), Loc.T("config.StackConfig.TakeAllLabel.help"), local: true);
-		LocalizationConfig.TakeAllLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.RestockLabel = Bind(section, "RestockLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Restock_Label"), Loc.T("config.StackConfig.RestockLabel.help"), local: true);
-		LocalizationConfig.RestockLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.SortLabel = Bind(section, "SortLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Sort_Label"), Loc.T("config.StackConfig.SortLabel.help"), local: true);
-		LocalizationConfig.SortLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.QuickStackLabelCharacter = Bind(section, "QuickStackLabelCharacter", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Quick_Stack_Label_Character"), Loc.T("config.StackConfig.QuickStackLabelCharacter.help"), local: true);
-		LocalizationConfig.QuickStackLabelCharacter.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.SortLabelCharacter = Bind(section, "SortLabelCharacter", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Sort_Label_Character"), Loc.T("config.StackConfig.SortLabelCharacter.help"), local: true);
-		LocalizationConfig.SortLabelCharacter.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.RestockLabelCharacter = Bind(section, "RestockLabelCharacter", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Restock_Label_Character"), Loc.T("config.StackConfig.RestockLabelCharacter.help"), local: true);
-		LocalizationConfig.RestockLabelCharacter.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.SortByInternalNameLabel = Bind(section, "SortByInternalNameLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Sort_By_Internal_Name_Label"), Loc.T("config.StackConfig.SortByInternalNameLabel.help"), local: true);
-		LocalizationConfig.SortByInternalNameLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.SortByTranslatedNameLabel = Bind(section, "SortByTranslatedNameLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Sort_By_Translated_Name_Label"), Loc.T("config.StackConfig.SortByTranslatedNameLabel.help"), local: true);
-		LocalizationConfig.SortByTranslatedNameLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.SortByValueLabel = Bind(section, "SortByValueLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Sort_By_Value_Label"), Loc.T("config.StackConfig.SortByValueLabel.help"), local: true);
-		LocalizationConfig.SortByValueLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.SortByWeightLabel = Bind(section, "SortByWeightLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Sort_By_Weight_Label"), Loc.T("config.StackConfig.SortByWeightLabel.help"), local: true);
-		LocalizationConfig.SortByWeightLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.SortByTypeLabel = Bind(section, "SortByTypeLabel", string.Empty, Loc.T("StackConfig.Storage_Button_labels"), Loc.T("StackConfig.Sort_By_Type_Label"), Loc.T("config.StackConfig.SortByTypeLabel.help"), local: true);
-		LocalizationConfig.SortByTypeLabel.SettingChanged += delegate
-		{
-			ButtonRenderer.OnButtonTextTranslationSettingChanged();
-		};
-		LocalizationConfig.QuickStackResultMessageNothing = Bind(section, "QuickStackResultMessageNothing", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Quick_Stack_Result_Message_Nothing"), Loc.T("config.StackConfig.QuickStackResultMessageNothing.help"), local: true);
-		LocalizationConfig.QuickStackResultMessageNone = Bind(section, "QuickStackResultMessageNone", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Quick_Stack_Result_Message_None"), Loc.T("config.StackConfig.QuickStackResultMessageNone.help"), local: true);
-		LocalizationConfig.QuickStackResultMessageOne = Bind(section, "QuickStackResultMessageOne", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Quick_Stack_Result_Message_One"), Loc.T("config.StackConfig.QuickStackResultMessageOne.help"), local: true);
-		LocalizationConfig.QuickStackResultMessageMore = Bind(section, "QuickStackResultMessageMore", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Quick_Stack_Result_Message_More"), Loc.T("config.StackConfig.QuickStackResultMessageMore.help"), local: true);
-		LocalizationConfig.RestockResultMessageNothing = Bind(section, "RestockResultMessageNothing", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Nothing_to_restock"), Loc.T("config.StackConfig.RestockResultMessageNothing.help"), local: true);
-		LocalizationConfig.RestockResultMessageNone = Bind(section, "RestockResultMessageNone", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Restock_Result_Message_None"), Loc.T("config.StackConfig.RestockResultMessageNone.help"), local: true);
-		LocalizationConfig.RestockResultMessagePartial = Bind(section, "RestockResultMessagePartial", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Restock_Result_Message_Partial"), Loc.T("config.StackConfig.RestockResultMessagePartial.help"), local: true);
-		LocalizationConfig.RestockResultMessageFull = Bind(section, "RestockResultMessageFull", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Restock_Result_Message_Full"), Loc.T("config.StackConfig.RestockResultMessageFull.help"), local: true);
-		LocalizationConfig.TrashConfirmationOkayButton = Bind(section, "TrashConfirmationOkayButton", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Trash_Confirmation_Okay_Button"), Loc.T("config.StackConfig.TrashConfirmationOkayButton.help"), local: true);
-		LocalizationConfig.QuickTrashConfirmation = Bind(section, "QuickTrashConfirmation", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Show_Confirm_Dialog_For_Quick_Trash"), Loc.T("config.StackConfig.QuickTrashConfirmation.help"), local: true);
-		LocalizationConfig.CantTrashFavoritedItemWarning = Bind(section, "CantTrashFavoritedItemWarning", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Cant_Trash_Favorited_Item_Warning"), Loc.T("config.StackConfig.CantTrashFavoritedItemWarning.help"), local: true);
-		LocalizationConfig.CantTrashHotkeyBarItemWarning = Bind(section, "CantTrashHotkeyBarItemWarning", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Cant_Trash_Hotkey_Bar_Item_Warning"), Loc.T("config.StackConfig.CantTrashHotkeyBarItemWarning.help"), local: true);
-		LocalizationConfig.CantTrashFlagFavoritedItemWarning = Bind(section, "CantTrashFlagFavoritedItemWarning", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Cant_Trash_Flag_Favorited_Item_Warning"), Loc.T("config.StackConfig.CantTrashFlagFavoritedItemWarning.help"), local: true);
-		LocalizationConfig.CantFavoriteTrashFlaggedItemWarning = Bind(section, "CantFavoriteTrashFlaggedItemWarning", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Cant_Favorite_Trash_Flagged_Item_Warning"), Loc.T("config.StackConfig.CantFavoriteTrashFlaggedItemWarning.help"), local: true);
-		LocalizationConfig.FavoritedItemTooltip = Bind(section, "FavoritedItemTooltip", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Favorited_Item_Tooltip"), Loc.T("config.StackConfig.FavoritedItemTooltip.help"), local: true);
-		LocalizationConfig.TrashFlaggedItemTooltip = Bind(section, "TrashFlaggedItemTooltip", string.Empty, Loc.T("StackConfig.Storage_Messages"), Loc.T("StackConfig.Trash_Flagged_Item_Tooltip"), Loc.T("config.StackConfig.TrashFlaggedItemTooltip.help"), local: true);
 	}
 
 	internal static void ConfigTemplate_SettingChanged(object sender, EventArgs e)

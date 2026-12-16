@@ -98,6 +98,33 @@ TamedFedMultiplier = 15
 """);
 Source("Anonymous.AllInOne", "[1. Death]\nKeepFood = false");
 Source("fresh", """
+[Storage.Stack.Localization]
+QuickStackResultMessageNothing = stale
+SortLabelCharacter = stale
+[Storage.Stack.1.QuickStacking]
+ShowQuickStackResultMessage = false
+[Crafting.Containers.General]
+PulledMessage = stale
+ResourceCostString = {1}/{0}
+[Crafting.Reclaim.InventoryRecycle]
+TrashedSlotTooltip = stale
+DisplayTooltipHint = false
+[Crafting.Encyclopedia]
+TabName = stale
+[Movement.Surfaces.Hud]
+StatusText = stale
+EnableDynamicStatusText = false
+[Movement.Surfaces.Strings]
+BiomeMeadows = stale
+PathStone = stale
+[Inventory.Backpacks.BackpackSatchel]
+CustomEffectName = stale
+ShowStatusEffect = false
+[Display.Interface.Info.Clock]
+TimeFuzzyWords = stale
+TimeFormatGameAndRealTime = {1} {0}
+[Display.Interface.Chat.InworldText]
+PingText = stale
 [Display.Menu]
 LogLevel = Off
 [Inventory.Backpacks.LogOutputConfiguration]
@@ -204,8 +231,6 @@ Equal(3f, Import("FastSwap - Balance", "SprintStaminaCost", 3f), "NaN rejected")
 Equal(true, Import("ExtraSlots - Extra slots", "Slots progression enabled", false), "prior value beats preset");
 Equal(false, Import("Network - 1 - General", "Enabled", true), "network flag");
 Equal(0.00001f, Import("9. Inventory", "StackSizeMultiplier", 2f), "legacy zero");
-Equal("My Sort", Import("Stack - 9 - Localization", "SortLabelCharacter", ""), "custom label");
-Equal("", Import("Stack - 9 - Localization", "QuickStackLabelCharacter", ""), "old preset follows language");
 Equal("Backspace + LeftAlt", Import("Reclaim - 2 - Inventory Recycle", "DiscardHotkey(s)", KeyboardShortcut.Empty).ToString(), "shortcut");
 Equal(0f, Import("19. Building", "AreaRepairRadius", 15f), "disabled area repair");
 Equal("BelowCompass", Import("Sailing - Ships", "HudPosition", ""), "HUD anchor");
@@ -257,6 +282,13 @@ Equal(false, AllInOnePlugin.Log.Warnings.Any(x => x.Contains("private-test-value
 Equal("[Extra slots]\nSlots progression enabled = true", File.ReadAllText(dir.PathOf("shudnal.ExtraSlots")), "source unchanged");
 var newFile = dir.PathOf("fresh");
 var saved = File.ReadAllLines(newFile);
+Equal(false, saved.Any(x => x.EndsWith(" = stale") || x.StartsWith("QuickStackLabelCharacter =") ||
+    x.StartsWith("SortLabelCharacter =")), "retired translations removed and not reimported");
+Equal(false, AllInOnePlugin.Log.Warnings.Any(x => x.Contains("SortLabelCharacter")), "retired labels ignored on import");
+foreach (var option in new[] { "ShowQuickStackResultMessage = false", "ResourceCostString = {1}/{0}",
+    "DisplayTooltipHint = false", "EnableDynamicStatusText = false", "ShowStatusEffect = false",
+    "TimeFormatGameAndRealTime = {1} {0}" })
+    Equal(true, saved.Contains(option), "preserve display setting " + option);
 Equal(false, saved.Any(x => x.Contains("private-test-value")), "no orphans");
 Equal(false, saved.Any(x => x.Contains("EnableUnlockMessages")), "retired notification toggle removed");
 Equal(false, saved.Any(x => x.StartsWith("ShowCrewHud =") || x.StartsWith("ShowTailwindBadge =")), "retired ship HUD toggles removed");
@@ -352,9 +384,6 @@ namespace AllInOne
     }
     static class Loc
     {
-        static readonly Dictionary<string, string> Chinese = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string,string>>(
-            typeof(Loc).Assembly.GetManifestResourceStream("zh.json"));
-        public static bool MatchesLegacyLabel(string key, string value) => Chinese.TryGetValue(key, out var label) && value == label;
         public static string T(string key, params object[] args) => key + " " + string.Join(" ", args);
         public static string TranslateChoice(string saved, string[] choices) => saved;
     }

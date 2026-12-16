@@ -377,7 +377,7 @@ internal class InventoryGridButtonHandlingPatches
 			}
 			if (!UserConfig.GetPlayerConfig(localPlayer.GetPlayerID()).ToggleItemNameFavoriting(itemAt.m_shared))
 			{
-				localPlayer.Message(MessageHud.MessageType.Center, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.CantFavoriteTrashFlaggedItemWarning, "CantFavoriteTrashFlaggedItemWarning"), 0, (Sprite)null, false);
+				localPlayer.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_cantfavoritetrashflaggeditemwarning"), 0, (Sprite)null, false);
 			}
 		}
 		return false;
@@ -407,12 +407,12 @@ internal static class TooltipRenderer
 			if (playerConfig.IsItemNameFavorited(item.m_shared))
 			{
 				string text = ColorUtility.ToHtmlStringRGB(StorageSettings.FavoriteConfig.BorderColorFavoritedItem.Value);
-				stringBuilder.Append("\n<color=#" + text + ">" + LocalizationConfig.GetRelevantTranslation(LocalizationConfig.FavoritedItemTooltip, "FavoritedItemTooltip") + "</color>");
+				stringBuilder.Append("\n<color=#" + text + ">" + Loc.T("token.quickstackstore_favoriteditemtooltip") + "</color>");
 			}
 			else if (playerConfig.IsItemNameConsideredTrashFlagged(item.m_shared))
 			{
 				string text2 = ColorUtility.ToHtmlStringRGB(StorageSettings.FavoriteConfig.BorderColorTrashFlaggedItem.Value);
-				stringBuilder.Append("\n<color=#" + text2 + ">" + LocalizationConfig.GetRelevantTranslation(LocalizationConfig.TrashFlaggedItemTooltip, "TrashFlaggedItemTooltip") + "</color>");
+				stringBuilder.Append("\n<color=#" + text2 + ">" + Loc.T("token.quickstackstore_trashflaggeditemtooltip") + "</color>");
 			}
 			__result = stringBuilder.ToString();
 		}

@@ -813,7 +813,7 @@ public partial class DisplayModule
 			}
 			else if (wt.m_type == Talker.Type.Ping)
 			{
-				wt.m_textMeshField.text = wt.m_textMeshField.text.Replace("PING", Localization.instance.Localize(inworldPingText.Value));
+				wt.m_textMeshField.text = wt.m_textMeshField.text.Replace("PING", Loc.T("LittleUISettings.PING"));
 				wt.m_textMeshField.color = inworldPingColor.Value;
 			}
 			else if (wt.m_type == Talker.Type.Whisper)

@@ -65,7 +65,7 @@ internal static partial class StorageTransfers
 		if (count == 0)
 		{
 			if (StorageSettings.RestockConfig.ShowRestockResultMessage.Value)
-				NearbyStorageWindow.Notify(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageNothing, "RestockResultMessageNothing"));
+				NearbyStorageWindow.Notify(Loc.T("token.quickstackstore_restockresultmessagenothing"));
 			return;
 		}
 		list.Sort((RestockData a, RestockData b) => -1 * Helper.CompareSlotOrder(a.itemData.m_gridPos, b.itemData.m_gridPos));
@@ -137,15 +137,15 @@ internal static partial class StorageTransfers
 			string text;
 			if (movedCount == 0 && partiallyFilledCount == 0)
 			{
-				text = string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageNone, "RestockResultMessageNone"), totalCount);
+				text = Loc.T("token.quickstackstore_restockresultmessagenone", totalCount);
 			}
 			else if (movedCount < totalCount)
 			{
-				text = string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessagePartial, "RestockResultMessagePartial"), partiallyFilledCount, totalCount);
+				text = Loc.T("token.quickstackstore_restockresultmessagepartial", partiallyFilledCount, totalCount);
 			}
 			else if (movedCount == totalCount)
 			{
-				text = string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.RestockResultMessageFull, "RestockResultMessageFull"), totalCount);
+				text = Loc.T("token.quickstackstore_restockresultmessagefull", totalCount);
 			}
 			else
 			{

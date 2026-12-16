@@ -27,6 +27,23 @@ Require(!defaults.GetProperty("Crafting.Encyclopedia").GetProperty("Enabled").Ge
 Require(defaults.GetProperty("Gathering.Angling.Minigame").GetProperty("Enabled").GetString() == "On", "Hooked should be enabled on a fresh install.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");
 Require(defaults.GetProperty("Production.Kiln").GetProperty("RangeMeters").GetInt32() == 2, "Incorrect kiln range");
+Require(defaults.GetProperty("Production.Kiln").GetProperty("ProductThreshold").GetInt32() == 150, "Pause kiln loading at 150 coal.");
+Require(defaults.GetProperty("Production").GetProperty("ProductionCapacity").GetSingle() == 2, "Double production capacity.");
+Require(defaults.GetProperty("Production").GetProperty("ProductionSpeed").GetSingle() == 1, "Keep normal production speed.");
+Require(defaults.GetProperty("Production").GetProperty("ShowProductionTime").GetBoolean(), "Show station timers.");
+Require(defaults.GetProperty("Building").GetProperty("NoRainDamage").GetBoolean(), "Protect buildings from rain.");
+Require(defaults.GetProperty("Inventory").GetProperty("ShowChestSlots").GetBoolean(), "Show chest capacity.");
+Require(defaults.GetProperty("Inventory").GetProperty("ShowUsedIn").GetBoolean(), "Show known uses for materials.");
+Require(defaults.GetProperty("Loot").GetProperty("AutoPickupRange").GetSingle() == 4, "Expected a 4 m pickup radius.");
+Require(defaults.GetProperty("Farming").GetProperty("ShowRegrowTime").GetBoolean(), "Show regrowth timers.");
+Require(defaults.GetProperty("Taming.Pets").GetProperty("ShowTameInfo").GetBoolean(), "Show animal and egg timers.");
+Require(defaults.GetProperty("Taming.Pets").GetProperty("TamedBuildDamage").GetSingle() == 0, "Protect buildings from tamed animals.");
+var feeding = defaults.GetProperty("Taming.Pantry.Feeding");
+Require(feeding.GetProperty("RangeMeters").GetSingle() == 8, "Expected an 8 m feeding radius.");
+Require(feeding.GetProperty("RequireOnlyFood").GetBoolean(), "Skip mixed storage when feeding animals.");
+Require(defaults.GetProperty("Storage.Logistics").GetProperty("CollectionDelay").GetSingle() == 5, "Wait 5 seconds before storing drops.");
+Require(defaults.GetProperty("Production").GetProperty("InfiniteFireFuel").GetBoolean(), "Pack fires should not run out of fuel.");
+Require(defaults.GetProperty("Equipment.Durability").GetProperty("AutoRepair").GetBoolean(), "Pack should repair equipment when opening a crafting station.");
 Require(defaults.GetProperty("Death").GetProperty("KeepSkills").GetBoolean(), "Incorrect skill policy");
 var weight = defaults.GetProperty("Weight");
 Require(weight.GetProperty("CustomCarryWeightEnabled").GetBoolean(), "Custom carry limit should be on");
@@ -62,21 +79,37 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("4. Craft from Containers", "CraftFromContainers", "Crafting.Containers", "Enabled"),
 	("4. Craft from Containers", "CraftRange", "Crafting.Containers", "RangeMeters"),
 	("19. Building", "AreaRepairRadius", "Building.Repair", "RangeMeters"),
+	("19. Building", "NoRainDamage", "Building", "NoRainDamage"),
+	("Logistics", "Collection delay", "Storage.Logistics", "CollectionDelay"),
 	("BuildMenu - Display", "Enable Recipe Pinning", "Building.Menu.Display", "EnableRecipePinning"),
 	("BuildMenu - Display", "Show Pin Indicator", "Building.Menu.Display", "ShowPinIndicator"),
 	("BuildMenu - Display", "Pinned Tab", "Building.Menu.Display", "PinnedTab"),
 	("36. Production", "PerStationAutomation", "Production", "PerStationAutomation"),
+	("36. Production", "InfiniteFireFuel", "Production", "InfiniteFireFuel"),
+	("36. Production", "ProductionCapacity", "Production", "ProductionCapacity"),
+	("36. Production", "ProductionSpeed", "Production", "ProductionSpeed"),
+	("36. Production", "ShowProductionTime", "Production", "ShowProductionTime"),
+	("6. Durability", "AutoRepair", "Equipment.Durability", "AutoRepair"),
 	("FastSwap - General", "Enabled", "Equipment.FastSwap.General", "Enabled"),
 	("FastSwap - Balance", "SprintStaminaCost", "Equipment.FastSwap.Balance", "SprintStaminaCost"),
 	("FastSwap - Features", "AllowAttackCancel", "Equipment.FastSwap.Features", "AllowAttackCancel"),
 	("FastSwap - Features", "AllowWeaponSwitchWhileRunning", "Equipment.FastSwap.Features", "AllowWeaponSwitchWhileRunning"),
 	("FastSwap - Features", "LimitSlowdownRemovalToEquipmentAndConsumables", "Equipment.FastSwap.Features", "LimitSlowdownRemovalToEquipmentAndConsumables"),
 	("Automation - 10- Kiln", "Radius", "Production.Kiln", "RangeMeters"),
+	("Automation - 10- Kiln", "Product Threshold", "Production.Kiln", "ProductThreshold"),
 	("Achievements - General", "Enabled", "Achievements.General", "Enabled"),
 	("Reclaim - 2 - Inventory Recycle", "DiscardHotkey(s)", "Crafting.Reclaim.InventoryRecycle", "DiscardHotkey"),
 	("Tame - General", "TamedFedMultiplier", "Taming.General", "TamedFedMultiplier"),
+	("Pantry - Feeding", "ContainerRange", "Taming.Pantry.Feeding", "RangeMeters"),
+	("Pantry - Feeding", "Require Only Food", "Taming.Pantry.Feeding", "RequireOnlyFood"),
+	("32. Pets", "TamedBuildDamage", "Taming.Pets", "TamedBuildDamage"),
+	("32. Pets", "ShowTameInfo", "Taming.Pets", "ShowTameInfo"),
+	("37. Planting", "ShowRegrowTime", "Farming", "ShowRegrowTime"),
+	("27. Loot", "AutoPickupRange", "Loot", "AutoPickupRange"),
 	("ExtraSlots - Extra slots", "Slots progression enabled", "Inventory.Slots", "SlotsProgressionEnabled"),
 	("9. Inventory", "ChestSizeEnabled", "Inventory", "ChestSizeEnabled"),
+	("9. Inventory", "ShowChestSlots", "Inventory", "ShowChestSlots"),
+	("9. Inventory", "ShowUsedIn", "Inventory", "ShowUsedIn"),
 	("9. Inventory", "ChestRows", "Inventory", "ChestRows"),
 	("9. Inventory", "InventoryRows", "Inventory", "InventoryRows"),
 	("9. Inventory", "InventoryRowCount", "Inventory", "InventoryRowCount"),

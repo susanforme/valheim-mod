@@ -86,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.2";
+	public const string PluginVersion = "48.1.3";
 
 	internal static ModLog Log;
 
@@ -119,6 +119,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	internal static ConfigEntry<bool> UnrestrictedPortals;
 
 	internal static ConfigEntry<bool> ShowProductionTime;
+
+	internal static ConfigEntry<bool> ShowAutomationRanges;
 
 	internal static ConfigEntry<bool> CustomCarryWeightEnabled;
 
@@ -651,7 +653,9 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			finally { ResourceTurn.Flush(); }
 		}
 		else ResourceTurn.Reset();
-		if (Settings.Dedicated || !Settings.Ready) return;
+		if (Settings.Dedicated) return;
+		AutomationPreview.Tick();
+		if (!Settings.Ready) return;
 		CommunityPatch.Client.DisplayWork.Tick();
 		InventoryModule.LateTick();
 		AllInOne.CraftFromContainers.LateUpdate();

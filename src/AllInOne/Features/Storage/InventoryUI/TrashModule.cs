@@ -74,7 +74,7 @@ internal class TrashModule
 			{
 				if (!playerConfig.ToggleItemNameTrashFlagging(InventoryGui.instance.m_dragItem.m_shared))
 				{
-					localPlayer.Message(MessageHud.MessageType.Center, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.CantTrashFlagFavoritedItemWarning, "CantTrashFlagFavoritedItemWarning"), 0, (Sprite)null, false);
+					localPlayer.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashflagfavoriteditemwarning"), 0, (Sprite)null, false);
 				}
 				clickState = ClickState.None;
 			}
@@ -86,13 +86,13 @@ internal class TrashModule
 				}
 				if (localPlayer.GetInventory() == ___m_dragInventory && ___m_dragItem.m_gridPos.y == 0 && (StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value == StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar || !StorageSettings.TrashConfig.TrashingCanAffectHotkeyBar.Value))
 				{
-					localPlayer.Message(MessageHud.MessageType.Center, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.CantTrashHotkeyBarItemWarning, "CantTrashHotkeyBarItemWarning"), 0, (Sprite)null, false);
+					localPlayer.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashhotkeybaritemwarning"), 0, (Sprite)null, false);
 					clickState = ClickState.None;
 					return;
 				}
 				if ((localPlayer.GetInventory() == ___m_dragInventory && playerConfig.IsSlotFavorited(___m_dragItem.m_gridPos)) || playerConfig.IsItemNameFavorited(___m_dragItem.m_shared))
 				{
-					localPlayer.Message(MessageHud.MessageType.Center, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.CantTrashFavoritedItemWarning, "CantTrashFavoritedItemWarning"), 0, (Sprite)null, false);
+					localPlayer.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_canttrashfavoriteditemwarning"), 0, (Sprite)null, false);
 					clickState = ClickState.None;
 					return;
 				}
@@ -176,7 +176,7 @@ internal class TrashModule
 				Helper.LogO("If you are using Better UI Reforged, this happens the moment you edit the config to reenable the trash can UI while already ingame. A simple log out to main menu and log back in will fix this, don't worry about it. If not, please report this on the mod page or on github.");
 				return;
 			}
-			transform2.GetComponent<TextMeshProUGUI>().text = LocalizationConfig.GetRelevantTranslation(LocalizationConfig.TrashLabel, "TrashLabel");
+			transform2.GetComponent<TextMeshProUGUI>().text = Loc.T("token.quickstackstore_trashlabel");
 			transform2.GetComponent<TextMeshProUGUI>().color = StorageSettings.TrashConfig.TrashLabelColor.Value;
 			transform2.GetComponent<RectTransform>().sizeDelta -= new Vector2(9f, 0f);
 			transform3.GetComponent<Image>().sprite = trashSprite;
@@ -228,7 +228,7 @@ internal class TrashModule
 	{
 		if (StorageSettings.TrashConfig.ShowConfirmDialogForQuickTrash.Value)
 		{
-			ShowBaseConfirmDialog(null, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickTrashConfirmation, "QuickTrashConfirmation"), string.Empty, QuickTrash);
+			ShowBaseConfirmDialog(null, Loc.T("token.quickstackstore_quicktrashconfirmation"), string.Empty, QuickTrash);
 		}
 		else
 		{
@@ -308,7 +308,7 @@ internal class TrashModule
 			component.onClick.RemoveAllListeners();
 			component.onClick.AddListener(OnChoice);
 			component.onClick.AddListener(onConfirm);
-			component.GetComponentInChildren<TextMeshProUGUI>().text = LocalizationConfig.GetRelevantTranslation(LocalizationConfig.TrashConfirmationOkayButton, "TrashConfirmationOkayButton");
+			component.GetComponentInChildren<TextMeshProUGUI>().text = Loc.T("token.quickstackstore_trashconfirmationokaybutton");
 			component.GetComponentInChildren<TextMeshProUGUI>().color = new Color(1f, 0.2f, 0.1f);
 			Button component2 = dialog.transform.Find("win_bkg/Button_cancel").GetComponent<Button>();
 			component2.onClick.RemoveAllListeners();

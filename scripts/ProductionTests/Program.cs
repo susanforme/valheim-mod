@@ -6,6 +6,44 @@ static void Check(bool condition, string problem)
     if (!condition) throw new InvalidOperationException(problem);
 }
 
+var kilnCircle = new RangeCircle(0, 0, 2, 0);
+Check(Math.Abs(new RangeCircle(0, 0, 2, -1).Radius - Math.Sqrt(3)) < 1e-5, "Incorrect chest-height section.");
+Check(new RangeCircle(0, 0, 2, 2.01f).Radius == 0, "A different storey must not get an outline.");
+var hidden = new List<(float From, float To)>();
+var arcs = new List<(float From, float To)>();
+Check(!kilnCircle.CoveredBy(kilnCircle, false, hidden) && kilnCircle.CoveredBy(kilnCircle, true, hidden),
+    "Overlapping identical stations must retain one outline.");
+Check(kilnCircle.CoveredBy(new RangeCircle(1, 0, 4, 0), false, hidden), "Nested ring was not suppressed.");
+Check(!kilnCircle.CoveredBy(new RangeCircle(4, 0, 2, 0), false, hidden) && hidden.Count == 0,
+    "Touching circles should not cut each other.");
+Check(!kilnCircle.CoveredBy(new RangeCircle(2, 0, 2, 0), false, hidden), "Overlap removed entire ring.");
+RangeCircle.Visible(hidden, arcs);
+Check(arcs.Count == 1 && Math.Abs(arcs[0].From - Math.PI / 3) < 1e-5 &&
+    Math.Abs(arcs[0].To - Math.PI * 5 / 3) < 1e-5, "Incorrect seam at the outlet.");
+kilnCircle.CoveredBy(new RangeCircle(-2, 0, 2, 0), false, hidden);
+RangeCircle.Visible(hidden, arcs);
+Check(arcs.Count == 2 && Math.Abs(arcs.Sum(a => a.To - a.From) - Math.PI * 2 / 3) < 1e-5,
+    "Both uncovered arcs should be visible.");
+
+var fire = new Fireplace();
+var permanentFire = new Fireplace { m_infiniteFuel = true };
+AllInOnePlugin.InfiniteFireFuel = new(true);
+Settings.Ready = false;
+InfiniteFire.Apply(fire);
+Check(!fire.m_infiniteFuel, "Local fire preset applied before rule sync.");
+Settings.Ready = true;
+InfiniteFire.Apply(fire);
+Check(fire.m_infiniteFuel, "Synced infinite fuel not applied.");
+AllInOnePlugin.InfiniteFireFuel = new(false);
+InfiniteFire.Apply(fire);
+InfiniteFire.Apply(permanentFire);
+Check(!fire.m_infiniteFuel && permanentFire.m_infiniteFuel, "Disabling infinite fuel changed native fire rules.");
+AllInOnePlugin.InfiniteFireFuel = new(true);
+InfiniteFire.Apply(fire);
+InfiniteFire.ResetSession();
+Check(!fire.m_infiniteFuel && permanentFire.m_infiniteFuel, "Fire override leaked across sessions.");
+AllInOnePlugin.InfiniteFireFuel = new(false);
+
 var station = new GameObject();
 var first = new Container(1, 2);
 var second = new Container(3, 1);

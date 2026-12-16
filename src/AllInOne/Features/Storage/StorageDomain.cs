@@ -22,6 +22,7 @@ internal static class StorageDomain
 
 	internal static void InitializeClient()
 	{
+		Loc.Changed += ButtonRenderer.RefreshLabels;
 		CompatibilitySupport.InitializeSlots();
 		const string prefix = "QuickStackStore.Resources.";
 		BorderRenderer.border = Helper.LoadSprite(prefix + "border.png", new Rect(0, 0, 1024, 1024));
@@ -63,6 +64,7 @@ internal static class StorageDomain
 	internal static void Shutdown()
 	{
 		if (!Settings.Dedicated) { GridSelection.Clear(); NearbyStorageWindow.Close(); }
+		Loc.Changed -= ButtonRenderer.RefreshLabels;
 		GroundStorage.Reset();
 		Signs.SignModule.Shutdown();
 	}

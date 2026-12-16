@@ -144,6 +144,7 @@ internal static class Session
 		SkillFeatures.SkillModule.ResetSession();
 		if (!Settings.Dedicated)
 		{
+			AutomationPreview.Reset();
 			Movement.Reset();
 			GuardianPower.Reset();
 			UpgradeSafety.Reset();

@@ -41,8 +41,6 @@ internal abstract class BackpackItem : AssetItem, IBackpackItem, IAssetItem
 
 	internal ConfigEntry<bool> ShowBackpackStatusEffect;
 
-	internal ConfigEntry<string> CustomStatusEffectName;
-
 	internal ConfigEntry<BackpackBiomes> BackpackBiome;
 
 	internal ConfigEntry<ModelStyle> ModelStyle;
@@ -224,7 +222,7 @@ internal abstract class BackpackItem : AssetItem, IBackpackItem, IAssetItem
 		}
 	}
 
-	internal virtual void RegisterStatusEffectInfo(bool defaultShowStatus = true, string defaultEffectName = "")
+	internal virtual void RegisterStatusEffectInfo(bool defaultShowStatus = true)
 	{
 		ConfigSyncBase.UnsyncedConfig(_englishSection, "Show Status Effect", defaultShowStatus, new ConfigDescription(string.Empty, null, new ConfigurationManagerAttributes
 		{
@@ -234,15 +232,6 @@ internal abstract class BackpackItem : AssetItem, IBackpackItem, IAssetItem
 		if (ShowBackpackStatusEffect != null)
 		{
 			ShowBackpackStatusEffect.SettingChanged += Backpacks.UpdateItemDataConfigValues;
-		}
-		ConfigSyncBase.UnsyncedConfig(_englishSection, "Custom Effect Name", defaultEffectName, new ConfigDescription(string.Empty, null, new ConfigurationManagerAttributes
-		{
-			Category = _localizedCategory,
-			Order = 2
-		}), ref CustomStatusEffectName);
-		if (CustomStatusEffectName != null)
-		{
-			CustomStatusEffectName.SettingChanged += Backpacks.UpdateItemDataConfigValues;
 		}
 	}
 

@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 
@@ -16,8 +15,8 @@ public class TabButton : MonoBehaviour
 		nameText.enableAutoSizing = true;
 		nameText.textWrappingMode = TextWrappingModes.NoWrap;
 		nameText.overflowMode = TextOverflowModes.Ellipsis;
-		Plugin.tabName.SettingChanged += UpdateTabName;
-		UpdateTabName(null, EventArgs.Empty);
+		Loc.Changed += UpdateTabName;
+		UpdateTabName();
 	}
 
 	private void LateUpdate()
@@ -29,11 +28,11 @@ public class TabButton : MonoBehaviour
 
 	private void OnDestroy()
 	{
-		Plugin.tabName.SettingChanged -= UpdateTabName;
+		Loc.Changed -= UpdateTabName;
 	}
 
-	private void UpdateTabName(object sender, EventArgs e)
+	private void UpdateTabName()
 	{
-		nameText.text = Plugin.tabName.Value;
+		nameText.text = Loc.T("Plugin.VNEI");
 	}
 }

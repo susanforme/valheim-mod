@@ -271,6 +271,7 @@ public static class PlayerExtensions
 			ItemDrop itemDrop = ItemDrop.DropItem(equippedBackpack.Item, 1, player.transform.position - player.transform.forward + player.transform.up, player.transform.rotation);
 			if (itemDrop != null)
 			{
+				AllInOne.Logistics.GroundStorage.MarkPlayerDrop(itemDrop);
 				Rigidbody component = itemDrop.GetComponent<Rigidbody>();
 				if (component != null)
 				{

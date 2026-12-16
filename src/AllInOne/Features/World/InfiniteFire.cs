@@ -34,8 +34,14 @@ internal static class InfiniteFire
 				}
 			}
 		}
-		bool flag = AllInOnePlugin.InfiniteFireFuel != null && AllInOnePlugin.InfiniteFireFuel.Value;
-		f.m_infiniteFuel = value || flag;
+		f.m_infiniteFuel = value || (Settings.Ready && AllInOnePlugin.InfiniteFireFuel?.Value == true);
+	}
+
+	internal static void ResetSession()
+	{
+		foreach (var pair in Original)
+			if (pair.Key) pair.Key.m_infiniteFuel = pair.Value;
+		Original.Clear();
 	}
 }
 

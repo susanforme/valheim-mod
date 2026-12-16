@@ -49,6 +49,7 @@ internal static class SaveKeys
 	internal const string ShipAnchorPosition = "AllInOne.Sailing.AnchorPosition";
 	internal const string LegacyShipAnchor = "BoatAnchored";
 	internal const string LogisticsLease = "AllInOne.Logistics.Lease";
+	internal const string PlayerDrop = "AllInOne.Logistics.PlayerDrop";
 	internal const string Wardrobe = "AllInOne.Wardrobe";
 	internal const string LegacyWardrobe = "CDEV_EquipmentSlots_look";
 	internal const string LegacyQuiver = "BetterArchery.QuiverPrefab";

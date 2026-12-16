@@ -30,7 +30,7 @@ internal static class Settings
 
 	private static readonly HashSet<string> LocalKeys = new HashSet<string>(StringComparer.Ordinal)
 	{
-		"ResourceCostString", "FlashColor", "UnFlashColor", "PulledMessage",
+		"ResourceCostString", "FlashColor", "UnFlashColor",
 		"PreventModKey", "PullItemsKey", "FillAllModKey", "Notification Type",
 		"ShowAllRequirements", "ShowSecretAchievements", "ShowHaveCount", "ShowUsedIn", "ShowChestSlots",
 		"ShowQuickSlotBar", "QuickSlotBarX", "QuickSlotBarY", "QuickSlotBarSize", "QuickSlotBarOpacity",
@@ -39,7 +39,7 @@ internal static class Settings
 		"UiScalePercent",
 		"NoDamageFlash", "CameraShakePercent", "CameraFov", "CameraMaxDistance", "PlayerNameplateDistance",
 		"FogDensity", "AutoPinPortals", "Reset Snaps On New Piece",
-		"ShowProductionTime", "ShowRegrowTime", "ShowTameInfo", "SkipIntro",
+		"ShowProductionTime", "ShowAutomationRanges", "ShowRegrowTime", "ShowTameInfo", "SkipIntro",
 		"ShowConnections", "ConnectionStartOffset", "ConnectionRemoveDelay", "SwitchPrevent",
 		"Camera Move Speed Multiplier", "Camera Terrain Clearance", "Move With Respect To World"
 	};
@@ -47,7 +47,7 @@ internal static class Settings
 	private static bool Local(string section, string key, Type type)
 	{
 		return type == typeof(KeyboardShortcut) || type == typeof(KeyCode)
-			|| section == "0. Menu" || section == "Paths - Hud" || section == "Paths - Strings"
+			|| section == "0. Menu" || section == "Paths - Hud"
 			|| section == "Camera - Controls" || section == "Camera - HUD" || section == "Camera - Helmet Light"
 			|| LocalKeys.Contains(key);
 	}

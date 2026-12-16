@@ -37,6 +37,7 @@ internal static partial class Production
 		type == typeof(Patch_CookingStation_UpdateCooking_Speed) || type == typeof(Patch_CookingStation_UpdateCooking_Auto) ||
 		type == typeof(Patch_Beehive_Awake_Production) || type == typeof(Patch_Beehive_UpdateBees_Production) ||
 		type == typeof(Patch_Smelter_Awake_Production) || type == typeof(Patch_Smelter_UpdateSmelter_Production) ||
+		type == typeof(Patch_Fireplace_Awake_Infinite) || type == typeof(Patch_Fireplace_UpdateFireplace_Infinite) ||
 		type == typeof(Patch_Fireplace_UpdateFireplace_AutoFuel) || type == typeof(Patch_Fermenter_Awake_Production) ||
 		type == typeof(Patch_Fermenter_SlowUpdate_Production) || type == typeof(Patch_SapCollector_UpdateTick_Speed) ||
 		type == typeof(Patch_SapCollector_UpdateTick_Deposit) || type == typeof(Patch_Smelter_DropAllItems_Hold) ||
@@ -47,6 +48,7 @@ internal static partial class Production
 		OpenSince.Clear();
 		LastChest.Clear();
 		Stations.DeviceSupply.ResetCooldowns();
+		InfiniteFire.ResetSession();
 		// StopAll can run before scene destruction. Restore still-live instances so
 		// another world never records a multiplied rate as its original value.
 		foreach (var pair in Smelters)

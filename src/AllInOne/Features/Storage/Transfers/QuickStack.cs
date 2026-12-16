@@ -139,7 +139,7 @@ internal static partial class StorageTransfers
 		if (items.Count == 0)
 		{
 			if (StorageSettings.QuickStackConfig.ShowQuickStackResultMessage.Value)
-				player.Message(MessageHud.MessageType.Center, LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickStackResultMessageNothing, "QuickStackResultMessageNothing"));
+				player.Message(MessageHud.MessageType.Center, Loc.T("token.quickstackstore_quickstackresultmessagenothing"));
 			return;
 		}
 		items.Sort((a,b) => Helper.CompareSlotOrder(b.m_gridPos, a.m_gridPos));
@@ -169,9 +169,9 @@ internal static partial class StorageTransfers
 		{
 			NearbyStorageWindow.Notify(movedCount switch
 			{
-				0 => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickStackResultMessageNone, "QuickStackResultMessageNone"),
-				1 => LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickStackResultMessageOne, "QuickStackResultMessageOne"),
-				_ => string.Format(LocalizationConfig.GetRelevantTranslation(LocalizationConfig.QuickStackResultMessageMore, "QuickStackResultMessageMore"), movedCount),
+				0 => Loc.T("token.quickstackstore_quickstackresultmessagenone"),
+				1 => Loc.T("token.quickstackstore_quickstackresultmessageone"),
+				_ => Loc.T("token.quickstackstore_quickstackresultmessagemore", movedCount),
 			});
 		}
 	}

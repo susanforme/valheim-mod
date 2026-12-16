@@ -24,6 +24,7 @@ public partial class AllInOnePlugin
 		ProductionChestRange = Settings.Bind("36. Production", "ProductionChestRange", 10f, Loc.T("Bindings.Production_Chest_Range"), Loc.T("config.Bindings.ProductionChestRange.help"), new AcceptableValueRange<float>(0f, 200f));
 		InfiniteFireFuel = Settings.Bind("36. Production", "InfiniteFireFuel", false, Loc.T("Bindings.Fires_never_run_out_of_fuel"), Loc.T("config.Bindings.InfiniteFireFuel.help"));
 		ShowProductionTime = Settings.Bind("36. Production", "ShowProductionTime", false, Loc.T("Bindings.Show_time_left"), Loc.T("config.Bindings.ShowProductionTime.help"));
+		ShowAutomationRanges = Settings.Bind("36. Production", "ShowAutomationRanges", true, Loc.T("production.ranges.name"), Loc.T("production.ranges.help"));
 		AutomationNoInput = Settings.Bind("36. Production", "AutomationNoInput", "", Loc.T("Bindings.Automation_No_Input"), Loc.T("config.Bindings.AutomationNoInput.help"));
 		AutomationNoFuel = Settings.Bind("36. Production", "AutomationNoFuel", "", Loc.T("Bindings.Automation_No_Fuel"), Loc.T("config.Bindings.AutomationNoFuel.help"));
 		AutomationNoOutput = Settings.Bind("36. Production", "AutomationNoOutput", "", Loc.T("Bindings.Automation_No_Output"), Loc.T("config.Bindings.AutomationNoOutput.help"));

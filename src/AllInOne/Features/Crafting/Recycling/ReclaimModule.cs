@@ -23,7 +23,7 @@ internal static partial class ReclaimModule
 	internal static ConfigEntry<Color> BorderColorTrashedSlot;
 	internal static ConfigEntry<Vector3> ContainerRecyclingButtonPositionJsonString;
 	internal static ConfigEntry<bool> DisplayTooltipHint, ShowRecycleYieldInTooltip;
-	internal static ConfigEntry<string> TrashedSlotTooltip, StationFilterListString;
+	internal static ConfigEntry<string> StationFilterListString;
 	internal static List<string> StationFilterList;
 	internal static StationRecyclingTabHolder RecyclingTabButtonHolder;
 	internal static bool InRecycleTab => RecyclingTabButtonHolder != null && RecyclingTabButtonHolder.InRecycleTab();
@@ -55,7 +55,6 @@ internal static partial class ReclaimModule
 		ShowRecycleYieldInTooltip = Settings.Module(inv, "ShowRecycleYieldInTooltip", false, marks, Loc.T("ReclaimModule.Show_Recycle_Yield_In_Tooltip"), Loc.T("config.ReclaimModule.ShowRecycleYieldInTooltip.help"), true);
 		TrashingModifierKeybind1 = Settings.Module(inv, "TrashingModifierKeybind1", new KeyboardShortcut(KeyCode.X), marks, Loc.T("ReclaimModule.Trashing_Modifier_Keybind1"), Loc.T("config.ReclaimModule.TrashingModifierKeybind1.help"), true);
 		TrashingKeybind = Settings.Module(inv, "TrashingKeybind", new KeyboardShortcut(KeyCode.Mouse2), marks, Loc.T("ReclaimModule.Trashing_Keybind"), Loc.T("config.ReclaimModule.TrashingKeybind.help"), true);
-		TrashedSlotTooltip = Settings.Module(inv, "TrashedSlotTooltip", Loc.T("ReclaimModule.Slot_is_Trashed_and_will_be_a"), marks, Loc.T("ReclaimModule.Trashed_Slot_Tooltip"), Loc.T("config.ReclaimModule.TrashedSlotTooltip.help"), true);
 		RecyclingRate = Settings.Module(station, "RecyclingRate", 0.5f, craft, Loc.T("ReclaimModule.Recycling_Rate"), Loc.T("config.ReclaimModule.RecyclingRate.help"), range: rate);
 		UnstackableItemsAlwaysReturnAtLeastOneResource = Settings.Module(station, "UnstackableItemsAlwaysReturnAtLeastOneResource", Toggle.On, craft, Loc.T("ReclaimModule.Unstackable_Items_Always_Return_At_Least_One"), Loc.T("config.ReclaimModule.UnstackableItemsAlwaysReturnAtLeastOneResource.help"));
 		RequireExactCraftingStationForRecycling = Settings.Module(station, "RequireExactCraftingStationForRecycling", Toggle.On, craft, Loc.T("ReclaimModule.Require_Exact_Crafting_Station_For_Recycling"), Loc.T("config.ReclaimModule.RequireExactCraftingStationForRecycling.help"));

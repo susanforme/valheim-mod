@@ -10,6 +10,10 @@ namespace AllInOne.Logistics;
 // An override names an individual prefab and wins over both group and direct exclusions.
 internal sealed class GroundRules
 {
+	internal static bool DelayElapsed(long spawn, long now, float seconds, bool playerDrop) =>
+		spawn > 0 && now >= spawn &&
+		now - spawn >= TimeSpan.TicksPerSecond * (double)seconds * (playerDrop ? 10 : 1);
+
 	private sealed class Rule
 	{
 		internal float? Range;

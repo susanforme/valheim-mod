@@ -19,6 +19,8 @@ Loc.Init(true);
 if (UnityEngine.PlayerPrefs.Reads != 0) throw new Exception("Dedicated startup accessed preferences");
 Loc.Init(false);
 var game = Localization.instance = new Localization();
+string tabCaption = null;
+Loc.Changed += () => tabCaption = Loc.T("Plugin.VNEI");
 void Check(string language, string expected)
 {
     game.Language = language;
@@ -27,6 +29,9 @@ void Check(string language, string expected)
     using var reader = new StreamReader(Assembly.GetExecutingAssembly()
         .GetManifestResourceStream($"AllInOne.Localization.{expected}.json")!);
     var words = JObject.Parse(reader.ReadToEnd());
+    foreach (var key in new[] { "production.ranges.name", "production.ranges.help" })
+        if (words[key] == null || Loc.T(key) != (string)words[key])
+            throw new Exception($"{language} lost the automation range setting {key}");
     foreach (var key in new[] { "sailing.config.speed", "sailing.config.speed.help", "config.Bindings.BoatSpeed.help" })
         if (Loc.T(key) != (string)words[key]) throw new Exception($"{language} lost the sailing setting {key}");
     if (Loc.T("sailing.hud.hull") != (string)words["sailing.hud.hull"] ||
@@ -44,6 +49,18 @@ void Check(string language, string expected)
         var key = "CommunityPatch.spawn." + mode;
         if (words[key] == null || Loc.T(key) != (string)words[key]) throw new Exception("Missing spawn mode " + key);
     }
+    if (tabCaption != (string)words["Plugin.VNEI"] ||
+        Loc.T("LittleUISettings.Midnight_Early_Morning_Before_Dawn_Dawn_Morning").Split(',').Length != 12)
+        throw new Exception($"{language} did not refresh the encyclopedia or clock");
+    foreach (string key in new[] { "CraftFromContainers.Pulled_items_to_inventory",
+        "ReclaimModule.Slot_is_Trashed_and_will_be_a", "SurfaceMovement.Speedy_Path", "LittleUISettings.PING" })
+        if (Loc.T(key) != (string)words[key]) throw new Exception($"{language} missing display text {key}");
+    foreach (var token in words.Properties().Where(p => p.Name.StartsWith("token.quickstackstore_")))
+        if (game.Words[token.Name["token.".Length..]] != (string)token.Value)
+            throw new Exception($"{language} did not refresh {token.Name}");
+    const string partial = "token.quickstackstore_restockresultmessagepartial";
+    if (Loc.T(partial, 2, 5) != string.Format((string)words[partial], 2, 5))
+        throw new Exception($"{language} lost restock counts");
     var storageTitle = Loc.T("logistics.window.titleCount", 18);
     if (!storageTitle.Contains("18") || storageTitle != string.Format((string)words["logistics.window.titleCount"], 18) ||
         Loc.T("logistics.window.outside") != (string)words["logistics.window.outside"])

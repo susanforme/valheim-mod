@@ -35,8 +35,6 @@ namespace AllInOne
 
 		private static ConfigEntry<bool> _showHudStatus;
 
-		private static ConfigEntry<string> _hudStatusText;
-
 		private static ConfigEntry<bool> _hudDynamicStatusText;
 
 		private static ConfigEntry<bool> _hudShowEffectPercent;
@@ -48,10 +46,6 @@ namespace AllInOne
 		private static ConfigEntry<float> _groundSensorUpdateInterval;
 
 		private static ConfigEntry<int> _groundSensorRadius;
-
-		private static Dictionary<GroundType, ConfigEntry<string>> _groundTypeStrings = new Dictionary<GroundType, ConfigEntry<string>>();
-
-		private static Dictionary<Heightmap.Biome, ConfigEntry<string>> _biomeTypeStrings = new Dictionary<Heightmap.Biome, ConfigEntry<string>>();
 
 		private static int m_pieceLayer;
 
@@ -77,7 +71,7 @@ namespace AllInOne
 
 		private static float _activeStaminaModifier = 1f;
 
-		private static string _activeStatusText;
+		private static Heightmap.Biome _activeBiome;
 
 		private static Sprite _activeStatusSprite;
 
@@ -90,7 +84,7 @@ namespace AllInOne
 			m_sensorTime = 0;
 			m_cachedGroundType = default;
 			_activeSpeedModifier = _activeStaminaModifier = _prevModValue = 1f;
-			_activeStatusText = null;
+			_activeBiome = Heightmap.Biome.None;
 			_activeStatusSprite = null;
 			_pathBuffSEDummy = null;
 		}
@@ -102,7 +96,6 @@ namespace AllInOne
 			_hudDynamicStatusText = AllInOne.Settings.Bind("Paths - Hud", "EnableDynamicStatusText", true, Loc.T("SurfaceMovement.Enable_Dynamic_Status_Text"), Loc.T("config.SurfaceMovement.EnableDynamicStatusText.help"));
 			_hudShowEffectPercent = AllInOne.Settings.Bind("Paths - Hud", "ShowStatusEffectPercent", true, Loc.T("SurfaceMovement.Show_Status_Effect_Percent"), Loc.T("config.SurfaceMovement.ShowStatusEffectPercent.help"));
 			_showHudStatus = AllInOne.Settings.Bind("Paths - Hud", "ShowStatusIcon", true, Loc.T("SurfaceMovement.Show_Status_Icon"), Loc.T("config.SurfaceMovement.ShowStatusIcon.help"));
-			_hudStatusText = AllInOne.Settings.Bind("Paths - Hud", "StatusText", Loc.T("SurfaceMovement.Speedy_Path"), Loc.T("SurfaceMovement.Status_Text"), Loc.T("config.SurfaceMovement.StatusText.help"));
 			_hudPosIconThresholds.Add(AllInOne.Settings.Bind("Paths - Hud", "BuffIcon +1", 1f, Loc.T("SurfaceMovement.Buff_Icon_1"), Loc.T("config.SurfaceMovement.BuffIcon_1.help")));
 			_hudPosIconThresholds.Add(AllInOne.Settings.Bind("Paths - Hud", "BuffIcon +2", 1.39f, Loc.T("SurfaceMovement.Buff_Icon_2"), Loc.T("config.SurfaceMovement.BuffIcon_2.help")));
 			_hudNegIconThresholds.Add(AllInOne.Settings.Bind("Paths - Hud", "DebuffIcon -1", 1f, Loc.T("SurfaceMovement.Debuff_Icon_1"), Loc.T("config.SurfaceMovement.DebuffIcon_1.help")));
@@ -131,17 +124,7 @@ namespace AllInOne
 			{
 				_untamedSpeedModifiers[value] = AllInOne.Settings.Bind("Paths - SpeedModifiers_Biomes", "Untamed_" + value.ToString() + "_Speed", 1f, Loc.T("surface.speed", AllInOne.ConfigLabels.Biome(value)), Loc.T("config.SurfaceMovement.Untamed.help"));
 				_untamedStaminaModifiers[value] = AllInOne.Settings.Bind("Paths - StaminaModifiers_Biomes", "Untamed_" + value.ToString() + "_Stamina", 1f, Loc.T("surface.stamina", AllInOne.ConfigLabels.Biome(value)), Loc.T("SurfaceMovement.Running_stamina_cost_on_unpaved_ground_in"));
-				_biomeTypeStrings[value] = AllInOne.Settings.Bind("Paths - Strings", "Biome_" + value, "default", Loc.T("surface.name", AllInOne.ConfigLabels.Biome(value)), Loc.T("config.SurfaceMovement.Biome.help"));
 			}
-			_groundTypeStrings[GroundType.PathDirt] = AllInOne.Settings.Bind("Paths - Strings", "PathDirt", Loc.T("SurfaceMovement.Dirt_Path"), Loc.T("SurfaceMovement.Path_Dirt"), Loc.T("config.SurfaceMovement.PathDirt.help"));
-			_groundTypeStrings[GroundType.PathStone] = AllInOne.Settings.Bind("Paths - Strings", "PathStone", Loc.T("SurfaceMovement.Stone_Path"), Loc.T("SurfaceMovement.Path_Stone"), Loc.T("config.SurfaceMovement.PathStone.help"));
-			_groundTypeStrings[GroundType.Cultivated] = AllInOne.Settings.Bind("Paths - Strings", "Cultivated", Loc.T("SurfaceMovement.Cultivated_2"), Loc.T("SurfaceMovement.Cultivated"), Loc.T("config.SurfaceMovement.Cultivated.help"));
-			_groundTypeStrings[GroundType.StructureWood] = AllInOne.Settings.Bind("Paths - Strings", "StructureWood", Loc.T("SurfaceMovement.Wood"), Loc.T("SurfaceMovement.Structure_Wood"), Loc.T("config.SurfaceMovement.StructureWood.help"));
-			_groundTypeStrings[GroundType.StructureHardWood] = AllInOne.Settings.Bind("Paths - Strings", "StructureHardWood", Loc.T("SurfaceMovement.Hardwood"), Loc.T("SurfaceMovement.Structure_Hard_Wood"), Loc.T("config.SurfaceMovement.StructureHardWood.help"));
-			_groundTypeStrings[GroundType.StructureStone] = AllInOne.Settings.Bind("Paths - Strings", "StructureStone", Loc.T("SurfaceMovement.Stone"), Loc.T("SurfaceMovement.Structure_Stone"), Loc.T("config.SurfaceMovement.StructureStone.help"));
-			_groundTypeStrings[GroundType.StructureIron] = AllInOne.Settings.Bind("Paths - Strings", "StructureIron", Loc.T("SurfaceMovement.Iron"), Loc.T("SurfaceMovement.Structure_Iron"), Loc.T("config.SurfaceMovement.StructureIron.help"));
-			_groundTypeStrings[GroundType.StructureMarble] = AllInOne.Settings.Bind("Paths - Strings", "StructureMarble", Loc.T("SurfaceMovement.Marble"), Loc.T("SurfaceMovement.Structure_Marble"), Loc.T("config.SurfaceMovement.StructureMarble.help"));
-			_groundTypeStrings[GroundType.StructureGrausten] = AllInOne.Settings.Bind("Paths - Strings", "StructureGrausten", Loc.T("SurfaceMovement.Grausten"), Loc.T("SurfaceMovement.Structure_Grausten"), Loc.T("config.SurfaceMovement.StructureGrausten.help"));
 			if (AllInOne.Settings.Dedicated) return;
 			m_pieceLayer = LayerMask.NameToLayer("piece");
 			foreach (int level in new[] { 1, 2, -1, -2 }) _speedSprites.Add(CreateIcon(level));
@@ -239,7 +222,7 @@ namespace AllInOne
 			{
 				_pathBuffSEDummy = ScriptableObject.CreateInstance(typeof(StatusEffect)) as StatusEffect;
 			}
-			_pathBuffSEDummy.m_name = (_hudDynamicStatusText.Value ? _activeStatusText : _hudStatusText.Value);
+			_pathBuffSEDummy.m_name = _hudDynamicStatusText.Value ? SurfaceName() : Loc.T("SurfaceMovement.Speedy_Path");
 			_pathBuffSEDummy.m_icon = _activeStatusSprite;
 			if (_activeSpeedModifier != 1f)
 			{
@@ -262,13 +245,41 @@ namespace AllInOne
 			}
 		}
 
+		private static string SurfaceName() => m_cachedGroundType switch
+		{
+			GroundType.PathDirt => Loc.T("SurfaceMovement.Dirt_Path"),
+			GroundType.PathStone => Loc.T("SurfaceMovement.Stone_Path"),
+			GroundType.Cultivated => Loc.T("SurfaceMovement.Cultivated_2"),
+			GroundType.StructureWood => Loc.T("SurfaceMovement.Wood"),
+			GroundType.StructureHardWood => Loc.T("SurfaceMovement.Hardwood"),
+			GroundType.StructureStone => Loc.T("SurfaceMovement.Stone"),
+			GroundType.StructureIron => Loc.T("SurfaceMovement.Iron"),
+			GroundType.StructureMarble => Loc.T("SurfaceMovement.Marble"),
+			GroundType.StructureGrausten => Loc.T("SurfaceMovement.Grausten"),
+			_ => BiomeName(_activeBiome)
+		};
+
+		// Keep game tokens for real biomes. None and the combined masks have no map label.
+		private static string BiomeName(Heightmap.Biome biome) => biome switch
+		{
+			Heightmap.Biome.Meadows => "$biome_meadows",
+			Heightmap.Biome.BlackForest => "$biome_blackforest",
+			Heightmap.Biome.Swamp => "$biome_swamp",
+			Heightmap.Biome.Mountain => "$biome_mountain",
+			Heightmap.Biome.Plains => "$biome_plains",
+			Heightmap.Biome.Mistlands => "$biome_mistlands",
+			Heightmap.Biome.AshLands => "$biome_ashlands",
+			Heightmap.Biome.DeepNorth => "$biome_deepnorth",
+			Heightmap.Biome.Ocean => "$biome_ocean",
+			_ => ConfigLabels.Biome(biome)
+		};
+
 		private static float GetSpeedyPathModifier(Player player)
 		{
 			if (!player.IsSwimming() && !player.InInterior())
 			{
 				if (_speedModifiers.ContainsKey(m_cachedGroundType))
 				{
-					_activeStatusText = _groundTypeStrings[m_cachedGroundType].Value;
 					return _speedModifiers[m_cachedGroundType].Value;
 				}
 				Heightmap.Biome key = player.GetCurrentBiome();
@@ -277,11 +288,7 @@ namespace AllInOne
 					Logger.LogWarning("New biome " + key.ToString() + ". Unsure how to Handle. Falling back to None.");
 					key = Heightmap.Biome.None;
 				}
-				_activeStatusText = "$biome_" + key.ToString().ToLower();
-				if (_biomeTypeStrings.ContainsKey(key) && _biomeTypeStrings[key].Value != "default")
-				{
-					_activeStatusText = _biomeTypeStrings[key].Value;
-				}
+				_activeBiome = key;
 				return _untamedSpeedModifiers[key].Value;
 			}
 			return 1f;

@@ -44,7 +44,7 @@
 
 ## 安装和服务端控制
 
-- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。玩法规则在单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.1.2。专服无须打开图形菜单。
+- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。玩法规则在单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.1.3。专服无须打开图形菜单。
 - 服务器下发完整配置后，加入者只能查看玩法项。远程管理员仅可通过生物传送的草稿流程提交该模块规则，由服务器验证权限与版本后应用。界面布局、语言、显示和快捷键等偏好保留在本机。离开世界后恢复本机值。
 - 房主可在游戏中修改。专服每两秒检查一次配置文件，写入稳定一秒后重新读取，生效的变更同步到在线客户端。初次创建对象时应用的设置（如高炉额外矿种）需要重新加载对象，角色加载和成就补录设置在下次相应加载时应用。修改 DLL、可选扩展或版本后重启各端。
 - [整合包清单](../../profiles/valheim.json) 只写预设值，其余项由插件首次启动补齐。升级时清理下表的独立 DLL，保留旧配置备份。各模块支持的旧数据导入范围见升级说明。不要同时加载 Unbound。切换前备份角色和世界，尤其是成就模块默认会清除角色及物品的作弊标记，退服不会撤销已经写入的存档变化。
@@ -156,7 +156,7 @@ F1 说明标有「仅本机」的设置在单机、开房和加入服务器时�
 | DeathTweaks | `Death` | `KeepAllItems = true` 对应 `KeepInventory = true`，`ReduceSkills = false` 对应 `KeepSkills = true`。普通死亡和世界强制重置技能均保留技能。 |
 | FortifySkillsReborn | `Death` | 原 `FortifyFloor` 仅在技能会降低时限制损失。原预设已禁止死亡降级，因此沿用 `KeepSkills = true`。移除强化系统后不再计算强化下限，手动关闭保留技能时按世界规则结算。 |
 | FastSwap | `Equipment.FastSwap.General / .Balance / .Features` | 开启，冲刺切换消耗 0，允许攻击取消和跑动切换，仅装备和消耗品免减速。 |
-| Quick Stack | `Storage.Stack.Localization` | 三个按钮默认跟随游戏语言，中文显示「整理、补货、存储」。已保存的自定义标签优先。 |
+| Quick Stack | [本地化词库](Localization/Translations) | 收纳按钮和操作提示随游戏语言显示，不再导入旧版自定义文字。 |
 | Recycle N Reclaim | `Crafting.Reclaim.InventoryRecycle` | 拖曳回收快捷键 `DiscardHotkey` 为 `Backspace + LeftAlt`。 |
 | LetMeTameYou | `Taming.General` | 驯服后饱食时长倍率 4。原 YAML 的 86 种生物规则已写入 [TameDefaults.cs](Features/Taming/Domestication/TameDefaults.cs)，默认驯服时间 180 秒，可用「生物规则覆盖」单独调整。 |
 
@@ -202,7 +202,9 @@ piece_chest_private:
   range: 0
 ```
 
-木箱拒收石头和鱼，黑色大理石例外。名称区分大小写。`exclude` 和 `includeOverride` 也用于快速存入。半径只影响地面物品，0 停止该类箱子自动吸取。`[Storage.Logistics] GroundCollection` 默认开启。先在目标箱里放 1 件要收集的物品。物品掉落 2 秒后，5 米内符合条件的箱子可以收走整堆。吸鱼跳过已上钩的鱼。暂停键只影响暂停范围内自己建造且可访问的箱子，默认 15 米，持续 10 秒。旧版仓库半径仅迁移到暂停范围。
+木箱拒收石头和鱼，黑色大理石例外。名称区分大小写。`exclude` 和 `includeOverride` 也用于快速存入。半径只影响地面物品，0 停止该类箱子自动吸取。`[Storage.Logistics] GroundCollection` 默认开启。先在目标箱里放 1 件要收集的物品。等待时间结束后，5 米内符合条件的箱子可以收走整堆。吸鱼跳过已上钩的鱼。暂停键只影响暂停范围内自己建造且可访问的箱子，默认 15 米，持续 10 秒。旧版仓库半径仅迁移到暂停范围。
+
+`CollectionDelay` 以秒为单位。玩家主动丢下的物品（包括快捷丢下的背包）等待 10 倍时间，期间可手动拾取，也不会与其他地面物品自动合堆。独立插件默认普通掉落物等 2 秒、玩家丢下的等 20 秒，整合包预设为 5 秒和 50 秒。设为 0 时两者均可在下一次检查时入箱。联机按服务器当前值和本次掉落的生成时间计算，捡起再丢会重新计时。升级前已在地面的物品沿用普通等待时间。
 
 **锄地耐力**
 
@@ -490,7 +492,7 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 50 个
 
 ## 地下挖掘与水流
 
-[地形入口](Features/World/Terrain/TerrainDomain.cs) 管理洞穴和水流。来源为 HearthBelow 0.7.1、DryPits 1.0.0，详见[许可说明](Features/World/Terrain/NOTICE.txt)。所有端使用同版 AllInOne 48.1.2 和预加载器。首次启动前停止游戏与服务器，备份世界、角色和配置，移除独立 DLL。旧配置文件留在原处即可。降低已有世界的最大洞深会影响深层洞穴，先在存档副本核对。
+[地形入口](Features/World/Terrain/TerrainDomain.cs) 管理洞穴和水流。来源为 HearthBelow 0.7.1、DryPits 1.0.0，详见[许可说明](Features/World/Terrain/NOTICE.txt)。所有端使用同版 AllInOne 48.1.3 和预加载器。首次启动前停止游戏与服务器，备份世界、角色和配置，移除独立 DLL。旧配置文件留在原处即可。降低已有世界的最大洞深会影响深层洞穴，先在存档副本核对。
 
 - 在 F1 的「09 世界与采集」中查找[挖掘和水流设置](Configuration.md#terrain-controls)。玩法由服务器同步。挖掘预览、快捷键、环境显示和日志偏好由本机选择。服务器关闭自定义后，个人尺寸、形状和模式不再覆盖服务器设置。
 - 默认按住左 Alt 用滚轮调整挖掘尺寸，Z 切换形状，V 切换模式，左 Alt + B 开关预览。整合包新装默认关闭预览。工具等级、耐久和体力参与挖掘计算。

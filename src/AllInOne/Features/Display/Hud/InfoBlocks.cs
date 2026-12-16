@@ -463,7 +463,7 @@ internal static class InfoBlocks
 		}
 	}
 
-	internal static void FuzzyWordsOnChange()
+	internal static void RefreshLanguage()
 	{
 		fuzzyTime = null;
 		UpdateClock();
@@ -490,7 +490,7 @@ internal static class InfoBlocks
 		{
 			if (fuzzyTime == null)
 			{
-				fuzzyTime = (from str in DisplayModule.clockFuzzy.Value.Split(',')
+				fuzzyTime = (from str in Loc.T("LittleUISettings.Midnight_Early_Morning_Before_Dawn_Dawn_Morning").Split(',')
 					select str.Trim()).ToArray();
 			}
 			if (fuzzyTime.Length != 0)

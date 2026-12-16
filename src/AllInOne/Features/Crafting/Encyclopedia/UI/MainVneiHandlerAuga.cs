@@ -25,7 +25,7 @@ public class MainVneiHandlerAuga : VneiHandler
 
 	internal void Close()
 	{
-		Plugin.tabName.SettingChanged -= Rename;
+		Loc.Changed -= Rename;
 		if (panel != null && Field<GameObject>("TabButtonGO") is { } tab && tab)
 		{
 			ReturnToDefault();
@@ -35,9 +35,9 @@ public class MainVneiHandlerAuga : VneiHandler
 		baseUI = null;
 	}
 
-	private void Rename(object sender, EventArgs args)
+	private void Rename()
 	{
-		if (panel != null && Field<Text>("TabTitle") is { } title && title) title.text = Plugin.tabName.Value;
+		if (panel != null && Field<Text>("TabTitle") is { } title && title) title.text = Loc.T("Plugin.VNEI");
 	}
 
 	public BaseUI GetBaseUI() => baseUI ? baseUI : CreateBaseUI();
@@ -57,10 +57,11 @@ public class MainVneiHandlerAuga : VneiHandler
 		baseUI = BaseUI.CreateBaseUI(true, !attach, !attach);
 		if (!attach) return baseUI;
 		if (Call("PlayerPanel_HasTab", Tab) is false)
-			panel = Call("PlayerPanel_AddTab", Tab, null, Plugin.tabName.Value, new Action<int>(_ => {}));
+			panel = Call("PlayerPanel_AddTab", Tab, null, Loc.T("Plugin.VNEI"), new Action<int>(_ => {}));
 		Field<GameObject>("TabButtonGO").SetActive(true);
-		Plugin.tabName.SettingChanged += Rename;
-		Rename(null, EventArgs.Empty);
+		Loc.Changed -= Rename;
+		Loc.Changed += Rename;
+		Rename();
 		var rect = (RectTransform)Field<GameObject>("ContentGO").transform;
 		baseUI.AttachToPanel(rect, PanelLayout.AugaHeader);
 		baseUI.SetVisibility(true);

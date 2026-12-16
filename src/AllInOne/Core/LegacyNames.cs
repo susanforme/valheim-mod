@@ -127,10 +127,6 @@ internal static class LegacyNames
 				return new("19. Building", "AreaRepairRadius");
 			case "BuildMenu":
 				return new("BuildMenu - Display", key);
-			case "Stack" when section == "9 - Localization" && key is "SortLabelCharacter" or "RestockLabelCharacter" or "QuickStackLabelCharacter":
-				// 1.0.23 pinned these three translations. An empty override follows the player's language.
-				if (Loc.MatchesLegacyLabel("token.quickstackstore_" + key.ToLowerInvariant(), raw)) raw = "";
-				break;
 			case "Tame":
 				return section switch
 				{

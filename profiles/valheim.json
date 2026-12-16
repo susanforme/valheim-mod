@@ -1,5 +1,5 @@
 {
-  "version": "1.0.49",
+  "version": "1.0.50",
   "configs": {
     "BepInEx.cfg": {
       "Logging.Console": {
@@ -36,6 +36,12 @@
         "RangeMeters": 0,
         "LeaveOne": "Inherit"
       },
+      "Storage.Logistics": {
+        "CollectionDelay": 5
+      },
+      "Building": {
+        "NoRainDamage": true
+      },
       "Building.Repair": {
         "RangeMeters": 15
       },
@@ -45,10 +51,17 @@
         "PinnedTab": false
       },
       "Production": {
-        "PerStationAutomation": true
+        "PerStationAutomation": true,
+        "InfiniteFireFuel": true,
+        "ProductionCapacity": 2,
+        "ProductionSpeed": 1,
+        "ShowProductionTime": true
       },
       "Production.General": {
         "LeaveOne": "On"
+      },
+      "Equipment.Durability": {
+        "AutoRepair": true
       },
       "Equipment.FastSwap.General": {
         "Enabled": true
@@ -62,7 +75,8 @@
         "LimitSlowdownRemovalToEquipmentAndConsumables": true
       },
       "Production.Kiln": {
-        "RangeMeters": 2
+        "RangeMeters": 2,
+        "ProductThreshold": 150
       },
       "Achievements.General": {
         "Enabled": true
@@ -72,6 +86,20 @@
       },
       "Taming.General": {
         "TamedFedMultiplier": 4
+      },
+      "Taming.Pantry.Feeding": {
+        "RangeMeters": 8,
+        "RequireOnlyFood": true
+      },
+      "Taming.Pets": {
+        "TamedBuildDamage": 0,
+        "ShowTameInfo": true
+      },
+      "Farming": {
+        "ShowRegrowTime": true
+      },
+      "Loot": {
+        "AutoPickupRange": 4
       },
       "Weight": {
         "CustomCarryWeightEnabled": true,
@@ -100,6 +128,8 @@
         "MaxRowSpeedRatio": 0
       },
       "Inventory": {
+        "ShowChestSlots": true,
+        "ShowUsedIn": true,
         "ChestSizeEnabled": true,
         "ChestRows": "piece_chest_wood=6,piece_chest=12,piece_chest_blackmetal=12,piece_chest_private=6",
         "InventoryRows": true,
@@ -874,7 +904,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "48.1.2",
+      "version": "48.1.3",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true

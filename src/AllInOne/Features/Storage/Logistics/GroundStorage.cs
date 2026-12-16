@@ -27,12 +27,34 @@ internal static class GroundStorage
 	private static int sequence;
 	private static readonly PeerChannel<(int Id, float Cooldown)> Peers = new(NetworkProtocol.GroundPause, Receive);
 	private static readonly Dictionary<ZDOID, float> Paused = new();
+	private static readonly int PlayerDropKey = SaveKeys.PlayerDrop.GetStableHashCode();
 
 	internal static float Interval => interval.Value;
-	internal static float Delay => delay.Value;
 	internal static bool FishSuction => Settings.Ready && fish.Value;
 	internal static bool Ready => Settings.Ready && rules != null;
 	internal static float SearchRange => Math.Max(LogisticsModule.GroundRange, rules?.MaxRange ?? 0);
+
+	// Store provenance on this world object only. The server evaluates the current
+	// delay from the original spawn time, even after reload or ownership transfer.
+	internal static void MarkPlayerDrop(ItemDrop drop)
+	{
+		var view = drop.m_nview;
+		if (view && view.IsValid() && view.IsOwner())
+			view.GetZDO().Set(PlayerDropKey, true);
+	}
+
+	internal static bool DelayElapsed(ZDO record) =>
+		GroundRules.DelayElapsed(record.GetLong(ZDOVars.s_spawnTime), ZNet.instance.GetTime().Ticks,
+			delay.Value, record.GetBool(PlayerDropKey));
+
+	internal static bool WaitingForPlayerPickup(ItemDrop drop)
+	{
+		if (!drop || !drop.m_nview || !drop.m_nview.IsValid()) return false;
+		var record = drop.m_nview.GetZDO();
+		if (!record.GetBool(PlayerDropKey)) return false;
+		if (!Settings.Ready || !ZNet.instance) return true;
+		return LogisticsModule.GroundEnabled && !DelayElapsed(record);
+	}
 
 	internal static void Bind()
 	{

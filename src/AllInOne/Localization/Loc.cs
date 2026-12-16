@@ -23,6 +23,7 @@ internal static class Loc
 	private static float nextLanguageCheck;
 	internal static string CurrentLanguage { get; private set; } = "English";
 	internal static int Revision { get; private set; }
+	internal static event Action Changed;
 
 	private static Dictionary<string, string> Read(string code)
 	{
@@ -60,9 +61,6 @@ internal static class Loc
 	// Use only embedded single-line comments when generating a gameplay YAML file.
 	internal static string Comment(string key) => (CurrentLanguage == "Chinese" ? Chinese : English)[key]
 		.Replace('\r', ' ').Replace('\n', ' ');
-
-	internal static bool MatchesLegacyLabel(string key, string value) =>
-		Chinese.TryGetValue(key, out var label) && value == label;
 
 	// Local dropdowns in older configs stored display text. Keep the selected option
 	// when switching languages, without touching synchronized settings.
@@ -148,6 +146,7 @@ internal static class Loc
 		foreach (string key in English.Keys)
 			if (key.StartsWith(TokenPrefix, StringComparison.Ordinal))
 				game.AddWord(key.Substring(TokenPrefix.Length), T(key));
+		Changed?.Invoke();
 	}
 }
 

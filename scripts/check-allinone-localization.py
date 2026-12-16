@@ -91,9 +91,6 @@ def references(path, text):
             if name:
                 yield "token.pe" + name[1] + "Name"
                 yield "token.pe" + name[1] + "Description"
-    if "Storage" in path.parts:
-        for key in re.findall(r'GetRelevantTranslation\([^,]+, "([^"]+)"\)', text):
-            yield "token.quickstackstore_" + key.lower()
     if "Transport" in path.parts:
         for key in re.findall(r'"\$(tc_\w+)"', text):
             yield "transport." + key

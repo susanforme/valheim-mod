@@ -127,6 +127,7 @@ static class GameCompatibility
             count++;
         }
         Verify(typeof(WearNTear), "UpdateSupport", "CommunityPatch.SupportPairs", "Transpiler", "Evaluate");
+        Verify(typeof(ItemDrop), "AutoStackItems", "Logistics.LogisticsLocks", "StackCandidates", "StackCandidate");
         Verify(typeof(WearNTear), "Start", "CommunityPatch.SupportGroups", "Attach", "Add");
         Verify(typeof(WearNTear), "OnDestroy", "CommunityPatch.SupportGroups", "Detach", "Remove");
         Verify(typeof(Fermenter), "DelayedTap", "Stations.FermenterPatch", "DelayedTapTranspiler", "DepositToContainers");

@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 
 namespace AllInOne.Logistics;
@@ -21,8 +24,27 @@ internal static class LogisticsLocks
 	[HarmonyPrefix, HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.TimedDestruction))]
 	private static bool Expiry(ItemDrop __instance) => Pickup(__instance);
 
+	[HarmonyPostfix, HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.OnPlayerDrop))]
+	private static void PlayerDrop(ItemDrop __instance) => GroundStorage.MarkPlayerDrop(__instance);
+
 	[HarmonyPrefix, HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.AutoStackItems))]
-	private static bool AutoStack(ItemDrop __instance) => !LogisticsAuthority.ReservedDropNear(__instance.transform.position);
+	private static bool AutoStack(ItemDrop __instance) => !GroundStorage.WaitingForPlayerPickup(__instance) &&
+		!LogisticsAuthority.ReservedDropNear(__instance.transform.position);
+
+	// The receiving stack keeps its own spawn time. Exclude protected drops
+	// from the candidates too, so an older stack cannot absorb a fresh throw.
+	[HarmonyTranspiler, HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.AutoStackItems))]
+	private static IEnumerable<CodeInstruction> StackCandidates(IEnumerable<CodeInstruction> instructions)
+	{
+		foreach (var op in instructions)
+		{
+			yield return op;
+			if (op.operand is MethodInfo { Name: "GetComponent" } method && method.ReturnType == typeof(ItemDrop))
+				yield return new CodeInstruction(OpCodes.Call, new System.Func<ItemDrop, ItemDrop>(StackCandidate).Method);
+		}
+	}
+
+	private static ItemDrop StackCandidate(ItemDrop drop) => GroundStorage.WaitingForPlayerPickup(drop) ? null : drop;
 
 	[HarmonyPostfix, HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.CanPickup))]
 	private static void CanPickup(ItemDrop __instance, ref bool __result)

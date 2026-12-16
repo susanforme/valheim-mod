@@ -4,6 +4,7 @@ namespace HarmonyLib
 {
     class HarmonyPatch : Attribute { public HarmonyPatch() {} public HarmonyPatch(Type t, string name) {} }
     class HarmonyTargetMethods : Attribute {}
+    class HarmonyPriority : Attribute { public HarmonyPriority(int priority) {} }
     static partial class AccessTools { public static MethodInfo Method(Type type, string name, Type[] signature = null) => null; }
 }
 
@@ -29,6 +30,7 @@ namespace AllInOne
     {
         public record Entry(bool Value);
         public static Entry AutoCooking = new(true);
+        public static Entry InfiniteFireFuel = new(false);
         public static Entry FeedCookingStations = new(true), FeedFromContainers = new(true), ProtectRareWood = new(true);
         public class Sink { public void LogWarning(string msg) {} }
         public static Sink Log = new();

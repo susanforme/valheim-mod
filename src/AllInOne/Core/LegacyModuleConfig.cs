@@ -25,6 +25,20 @@ internal static class LegacyModuleConfig
 	private static readonly PropertyInfo Orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
 		BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
+	// These two sections contained only text overrides. Other sections still have
+	// display options, so retire only the specific text key there.
+	private static bool RetiredText(ConfigDefinition id) => id.Section switch
+	{
+		"Storage.Stack.Localization" or "Movement.Surfaces.Strings" => true,
+		"Crafting.Containers.General" => id.Key == "PulledMessage",
+		"Crafting.Reclaim.InventoryRecycle" => id.Key == "TrashedSlotTooltip",
+		"Crafting.Encyclopedia" => id.Key == "TabName",
+		"Movement.Surfaces.Hud" => id.Key == "StatusText",
+		"Display.Interface.Info.Clock" => id.Key == "TimeFuzzyWords",
+		"Display.Interface.Chat.InworldText" => id.Key == "PingText",
+		_ => id.Key == "CustomEffectName" && ConfigSchema.InGroup(id.Section, "Inventory.Backpacks")
+	};
+
 	internal static void Begin(ConfigFile file)
 	{
 		files.Clear();
@@ -36,7 +50,10 @@ internal static class LegacyModuleConfig
 				Path.GetFileName(file.ConfigFilePath), "ConfigFile.OrphanedEntries"));
 			return;
 		}
-		// BepInEx writes unbound keys back to disk. Retire obsolete HUD and logging entries.
+		// BepInEx writes unbound keys back to disk.
+		foreach (var id in new List<ConfigDefinition>(saved.Keys))
+			if (RetiredText(id)) saved.Remove(id);
+
 		const string ships = "Sailing - Ships";
 		saved.Remove(Settings.Definition(ships, "ShowCrewHud"));
 		saved.Remove(Settings.Definition(ships, "ShowTailwindBadge"));
@@ -207,6 +224,7 @@ internal static class LegacyModuleConfig
 					string label = $"[{row.Key.Section}] {row.Key.Key}";
 					foreach (var (mapped, raw) in LegacyNames.Resolve(module, row.Key, entries))
 					{
+						if (mapped != null && RetiredText(Settings.Definition(mapped.Section, mapped.Key))) continue;
 						if (mapped == null || pending.ContainsKey(mapped)) source.Skipped.Add(label);
 						else pending.Add(mapped, (source, label, raw));
 					}

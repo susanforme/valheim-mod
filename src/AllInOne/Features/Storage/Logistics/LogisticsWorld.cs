@@ -94,8 +94,7 @@ internal static partial class LogisticsWorld
 	{
 		if (record == null || !record.IsValid() || record.GetBool(ZDOVars.s_piece) ||
 			record.GetByteArray(ZDOVars.s_itemData) is not { Length: > 2 }) return null;
-		long spawn = record.GetLong(ZDOVars.s_spawnTime);
-		if (spawn <= 0 || ZNet.instance.GetTime().Ticks - spawn < TimeSpan.TicksPerSecond * (double)GroundStorage.Delay) return null;
+		if (!GroundStorage.DelayElapsed(record)) return null;
 		var prefab = ZNetScene.instance.GetPrefab(record.GetPrefab());
 		if (!prefab || !prefab.TryGetComponent<ItemDrop>(out var itemDrop)) return null;
 		var live = LiveDrop(record);

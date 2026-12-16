@@ -209,7 +209,7 @@ internal static class TooltipRenderer
 		if (ReclaimModule.DisplayTooltipHint.Value && UserConfig.GetPlayerConfig(Player.m_localPlayer.GetPlayerID()).IsSlotTrashed(item.m_gridPos))
 		{
 			string text = ColorUtility.ToHtmlStringRGB(ReclaimModule.BorderColorTrashedSlot.Value);
-			stringBuilder.Append(Environment.NewLine + "<color=#" + text + ">" + ReclaimModule.TrashedSlotTooltip.Value + "</color>");
+			stringBuilder.Append(Environment.NewLine + "<color=#" + text + ">" + Loc.T("ReclaimModule.Slot_is_Trashed_and_will_be_a") + "</color>");
 		}
 		if (ReclaimModule.ShowRecycleYieldInTooltip.Value)
 		{

@@ -133,6 +133,7 @@ public partial class DisplayModule : MonoBehaviour
 	{
 		ConfigInit();
 		if (AioSettings.Dedicated) return;
+		Loc.Changed += InfoBlocks.RefreshLanguage;
 		AAA_Crafting = Chainloader.PluginInfos.ContainsKey("Azumatt.AzuAntiArthriticCrafting");
 		ZenUI = Chainloader.PluginInfos.ContainsKey("ZenDragon.ZenUI");
 		Jewelcrafting = Chainloader.PluginInfos.ContainsKey("org.bepinex.plugins.jewelcrafting");
@@ -149,6 +150,7 @@ public partial class DisplayModule : MonoBehaviour
 	internal static void Shutdown()
 	{
 		if (!instance) return;
+		Loc.Changed -= InfoBlocks.RefreshLanguage;
 		SeasonsHoverCompatibility.Shutdown();
 		StationRepair.StopWorker();
 		HoldToFuel.StopWorker();

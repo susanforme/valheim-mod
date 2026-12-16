@@ -311,10 +311,9 @@ public static class Backpacks
 		string name = itemData.m_shared.m_name;
 		int quality = itemData.m_quality;
 		CustomSE customSE = new CustomSE(Enums.StatusEffects.Stats, $"SE_{name}_{quality}");
-		string text = $"{name} $vapok_mod_level {quality} $vapok_mod_effect";
 		if (backpack.ShowBackpackStatusEffect.Value)
 		{
-			customSE.Effect.m_name = (string.IsNullOrEmpty(backpack.CustomStatusEffectName.Value) ? text : backpack.CustomStatusEffectName.Value);
+			customSE.Effect.m_name = $"{name} $vapok_mod_level {quality} $vapok_mod_effect";
 			customSE.Effect.m_startMessageType = MessageHud.MessageType.TopLeft;
 			customSE.Effect.m_startMessage = "$vapok_mod_useful_backpack";
 		}
