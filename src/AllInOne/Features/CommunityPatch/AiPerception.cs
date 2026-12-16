@@ -12,12 +12,14 @@ namespace AllInOne.CommunityPatch;
 internal static class AiPerception
 {
 	private static bool patched, compatible;
+	internal static bool Compatible => compatible;
 
 	private static MethodInfo Sense() => AccessTools.DeclaredMethod(typeof(BaseAI), "CanSenseTarget",
 		new[] { typeof(Transform), typeof(Vector3), typeof(float), typeof(float), typeof(float),
 			typeof(bool), typeof(bool), typeof(Character), typeof(bool), typeof(bool) });
 
-	private static IEnumerable<MethodBase> TargetMethods()
+	[HarmonyTargetMethods]
+	private static IEnumerable<MethodBase> AllInOne_SenseTargets()
 	{
 		if (Sense() is { IsStatic: true } method) yield return method;
 	}
@@ -26,10 +28,42 @@ internal static class AiPerception
 
 	internal static void Check()
 	{
-		compatible = patched && QueryHooks.Exclusive(Sense());
+		compatible = false;
+		if (!patched || !QueryHooks.Exclusive(Sense()))
+		{
+			QueryHooks.Warn(typeof(BaseAI), "CanSenseTarget", patched ? "CanSenseTarget(static)" : nameof(AllInOne_SenseTranspiler));
+			return;
+		}
 		foreach (var method in Helpers())
-			compatible &= QueryHooks.Exclusive(method);
-		if (!compatible) QueryHooks.Warn(typeof(BaseAI), "CanSenseTarget");
+		{
+			if (CompatibleHelper(method, Harmony.GetPatchInfo(method))) continue;
+			QueryHooks.Warn(typeof(BaseAI), "CanSenseTarget", method.DeclaringType.Name + "." +
+				method.Name + " " + QueryHooks.Describe(method.DeclaringType, method.Name));
+			return;
+		}
+		compatible = true;
+	}
+
+	// These two postfixes only read permissions and return a visibility flag.
+	// Neither can extend a hard distance limit. In-range calls still run both.
+	internal static bool CompatibleHelper(MethodInfo method, Patches info)
+	{
+		if (info == null) return true;
+		foreach (var group in new[] { info.Prefixes, info.Transpilers, info.Finalizers, info.ILManipulators })
+			foreach (var patch in group)
+				if (patch.owner != AllInOnePlugin.PluginGuid) return false;
+		foreach (var patch in info.Postfixes)
+		{
+			if (patch.owner == AllInOnePlugin.PluginGuid) continue;
+			if (method.DeclaringType != typeof(Player) || patch.owner != "server_devcommands") return false;
+			var hook = patch.PatchMethod;
+			var type = hook?.DeclaringType;
+			if (type == null || !ModHooks.Matches(patch.owner, "1.120", type.Assembly)) return false;
+			if ((method.Name, type.FullName, hook.Name) is not
+				(("InGhostMode", "ServerDevcommands.GhostFeatures", "InGhostModePostfix") or
+				 ("InDebugFlyMode", "ServerDevcommands.FlyFeatures", "InDebugFlyModePostfix"))) return false;
+		}
+		return true;
 	}
 
 	// Instance CanSenseTarget overloads are callers, never skipped helpers.
@@ -59,7 +93,8 @@ internal static class AiPerception
 		compatible && Rules.AiPerception.Active() && target && me &&
 		Outside(me.position, target.transform.position, hear, view);
 
-	private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions,
+	[HarmonyTranspiler]
+	private static IEnumerable<CodeInstruction> AllInOne_SenseTranspiler(IEnumerable<CodeInstruction> instructions,
 		ILGenerator generator, MethodBase original)
 	{
 		patched = false;

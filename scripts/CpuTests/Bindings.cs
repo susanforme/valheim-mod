@@ -90,7 +90,7 @@ static class Bindings
         }
         var collision = QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh");
         var (_, fromCollision) = Read(collision, new DynamicMethod("collision", typeof(void), Type.EmptyTypes));
-        var bind = Apply(typeof(TerrainMeshJobs), "Collision", fromCollision, collision);
+        var bind = Apply(typeof(TerrainMeshJobs), "AllInOne_Collision", fromCollision, collision);
         int assign = bind.FindIndex(op => op.operand is MethodInfo { Name: "Assign" });
         if (assign <= 0 || bind[assign - 1].opcode != OpCodes.Ldarg_0 ||
             bind.Count != fromCollision.Count + 1 || bind.Any(op => op.operand is MethodInfo { Name: "set_sharedMesh" }))
@@ -101,8 +101,8 @@ static class Bindings
             var targetLoop = new DynamicMethod("vertices", typeof(void),
                 [typeof(Heightmap), typeof(WorldGenerator), typeof(Vector3)], typeof(Bindings), true);
             var (il, inputMesh) = Read(render, targetLoop);
-            var ops = patch ? Apply(typeof(TerrainMeshJobs), "Render", inputMesh, il, render) : inputMesh;
-            if (patch && ops.Count(op => op.operand is MethodInfo { Name: "Prepare" }) != 1)
+            var ops = patch ? Apply(typeof(TerrainMeshJobs), "AllInOne_Render", inputMesh, il, render) : inputMesh;
+            if (patch && ops.Count(op => op.operand is MethodInfo { Name: "AllInOne_TryFillVertices" }) != 1)
                 throw new Exception("Missing vertex branch");
             int begin = ops.FindIndex(op => op.operand is FieldInfo { Name: "s_tempVertices" });
             int end = ops.FindIndex(op => op.operand is MethodInfo { Name: "GetVertices" }) - 3;

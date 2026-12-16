@@ -7,7 +7,8 @@ static class ModHooks
     public static string TraderVersion = "1.6.9";
     public static bool Matches(string guid, string version, System.Reflection.Assembly assembly) =>
         assembly == typeof(ModHooks).Assembly &&
-        (guid == Trader && version == TraderVersion || (guid, version) is ("shudnal.Seasons", "1.11.0"));
+        (guid == Trader && version == TraderVersion ||
+            (guid, version) is ("shudnal.Seasons", "1.11.0") or ("server_devcommands", "1.120"));
 }
 static class Rules
 {

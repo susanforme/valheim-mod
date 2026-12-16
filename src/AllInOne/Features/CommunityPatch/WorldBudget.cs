@@ -45,7 +45,7 @@ internal static class WorldBudget
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "CreateGhostZones")]
-	private static bool Background(out long __state, ref bool __result)
+	private static bool AllInOne_Background(out long __state, ref bool __result)
 	{
 		__state = 0;
 		if (!Settings.Ready) return true;
@@ -62,21 +62,21 @@ internal static class WorldBudget
 	}
 
 	[HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "CreateGhostZones")]
-	private static void Cost(long __state)
+	private static void AllInOne_Cost(long __state)
 	{
 		if (__state != 0 && Stopwatch.GetTimestamp() - __state > FrameBudget.Ticks(Rules.Zones.Value))
 			ghosts.Cooldown(Rules.Cooldown.Value);
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(LocationProxy), "SetLocation")]
-	private static void Enter(bool spawnNow, out bool __state)
+	private static void AllInOne_Enter(bool spawnNow, out bool __state)
 	{
 		__state = spawnNow;
 		if (spawnNow) ++immediate;
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(LocationProxy), "SetLocation")]
-	private static void Exit(bool __state)
+	private static void AllInOne_Exit(bool __state)
 	{
 		if (__state && immediate > 0) --immediate;
 	}
@@ -96,7 +96,7 @@ internal static class WorldBudget
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
-	private static void BeginPlacement(ZoneSystem.SpawnMode mode, out bool __state)
+	private static void AllInOne_BeginPlacement(ZoneSystem.SpawnMode mode, out bool __state)
 	{
 		__state = Settings.Ready && Rules.Locations.Value > 0;
 		if (!__state) return;
@@ -105,7 +105,7 @@ internal static class WorldBudget
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
-	private static void EndPlacement(ZoneSystem.SpawnMode mode, bool __state)
+	private static void AllInOne_EndPlacement(ZoneSystem.SpawnMode mode, bool __state)
 	{
 		if (!__state) return;
 		if (mode == ZoneSystem.SpawnMode.Full && placing > 0) --placing;
@@ -113,7 +113,7 @@ internal static class WorldBudget
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
-	private static void Begin(ZoneSystem __instance, int hash, out bool __state)
+	private static void AllInOne_Begin(ZoneSystem __instance, int hash, out bool __state)
 	{
 		__state = Settings.Ready && Rules.Locations.Value > 0;
 		if (!__state) return;
@@ -122,7 +122,7 @@ internal static class WorldBudget
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
-	private static void End(bool __state)
+	private static void AllInOne_End(bool __state)
 	{
 		if (__state) EndLocation();
 	}
@@ -130,17 +130,17 @@ internal static class WorldBudget
 	// ShouldDelay receives only a prefab hash. Different instances of the same
 	// prefab must not inherit each other's wait time, even on a nested spawn.
 	[HarmonyPrefix, HarmonyPatch(typeof(LocationProxy), "SpawnLocation")]
-	private static void Push(LocationProxy __instance, out LocationProxy __state)
+	private static void AllInOne_Push(LocationProxy __instance, out LocationProxy __state)
 	{
 		__state = current;
 		current = __instance;
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(LocationProxy), "SpawnLocation")]
-	private static void Pop(LocationProxy __state) => current = __state;
+	private static void AllInOne_Pop(LocationProxy __state) => current = __state;
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "ShouldDelayProxyLocationSpawning")]
-	private static void Delay(ZoneSystem __instance, int hash, ref bool __result)
+	private static void AllInOne_Delay(ZoneSystem __instance, int hash, ref bool __result)
 	{
 		// Only defer the proxy. LocationProxy marks its own ZDO as loading and
 		// retries on Update. Never interrupt the authoritative object loop or
@@ -174,7 +174,7 @@ internal static class WorldBudget
 	private static float deferred = -1, empty = -1, poll;
 
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(Game), "CollectResourcesCheckPeriodic")]
-	private static bool Cleanup(Game __instance)
+	private static bool AllInOne_DeferCollection(Game __instance)
 	{
 		if (!Settings.Dedicated || !Rules.Unload.Value || !ZNet.instance ||
 			(DateTime.Now - __instance.m_lastCollectResources).TotalSeconds < 3599) return true;

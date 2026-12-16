@@ -40,13 +40,25 @@ static class AiChecks
         var sense = typeof(BaseAI).GetMethods().Single(m => m.Name == "CanSenseTarget" && m.IsStatic);
         var wrapper = typeof(BaseAI).GetMethod("CanSenseTarget", [typeof(Character), typeof(bool)]);
         var helpers = AiPerception.Helpers().ToHashSet();
+        var ghost = helpers.Single(m => m.DeclaringType == typeof(Player) && m.Name == "InGhostMode");
+        var fly = helpers.Single(m => m.DeclaringType == typeof(Player) && m.Name == "InDebugFlyMode");
+        Patch Dev(Type type, string method) => new(type.GetMethod(method, hidden), 0, "server_devcommands", 400, [], [], false);
+        var ghostHook = Dev(typeof(ServerDevcommands.GhostFeatures), "InGhostModePostfix");
+        var flyHook = Dev(typeof(ServerDevcommands.FlyFeatures), "InDebugFlyModePostfix");
+        Assert(AiPerception.CompatibleHelper(ghost, new Patches([], [ghostHook], [], [], [])) &&
+            AiPerception.CompatibleHelper(fly, new Patches([], [flyHook], [], [], [])),
+            "Reviewed visibility postfixes should keep the distance guard available");
+        Assert(!AiPerception.CompatibleHelper(ghost, new Patches([], [flyHook], [], [], [])) &&
+            !AiPerception.CompatibleHelper(fly, new Patches([flyHook], [], [], [], [])) &&
+            !AiPerception.CompatibleHelper(ghost, new Patches([], [ghostHook], [ghostHook], [], [])),
+            "Reject changed targets, prefixes and rewrites even for a known owner");
         Assert(wrapper is { IsStatic: false } && !helpers.Contains(wrapper) &&
             helpers.Any(m => m.IsStatic && m.Name == "CanHearTarget") &&
             helpers.Any(m => m.IsStatic && m.Name == "CanSeeTarget"),
             "Keep Seasons on the outer caller while protecting both skipped helpers");
         using var game = ModuleDefinition.ReadModule(sense.Module.Assembly.Location);
         var (il, code) = Bindings.ReadBody(game, sense, new DynamicMethod("sense", typeof(void), Type.EmptyTypes));
-        var patch = typeof(AiPerception).GetMethod("Transpiler", hidden);
+        var patch = typeof(AiPerception).GetMethod("AllInOne_SenseTranspiler", hidden);
         List<CodeInstruction> Rewrite(List<CodeInstruction> original) =>
             ((IEnumerable<CodeInstruction>)patch.Invoke(null, [original, il, sense])).ToList();
         var changed = code.ConvertAll(i => new CodeInstruction(i));
@@ -111,4 +123,10 @@ static class AiChecks
         Assert(PathTiles.RefreshBatch(NewNav(), a, a, 42, 96) == 9, "Other pathfinding instance");
         PathTiles.Reset();
     }
+}
+
+namespace ServerDevcommands
+{
+    static class GhostFeatures { static bool InGhostModePostfix(bool result, Player player) => result; }
+    static class FlyFeatures { static bool InDebugFlyModePostfix(bool result, Player player) => result; }
 }

@@ -12,6 +12,8 @@ namespace AllInOne.CommunityPatch;
 internal static class TerrainMeshJobs
 {
 	private static bool bakeHook, colorHook, bake, colors;
+	internal static bool ColorsCompatible => colors;
+	internal static bool BakeCompatible => bake;
 	private static VertexGrid near, far;
 	private static bool serialDistant;
 	private static VertexGrid.EdgeColor edge;
@@ -90,7 +92,7 @@ internal static class TerrainMeshJobs
 		// Identify the failed guard. Reporting every wrapper on the render method
 		// alone also implicates unrelated mods when only a helper has changed.
 		string rejected = null;
-		if (!colorHook) rejected = nameof(Render);
+		if (!colorHook) rejected = nameof(AllInOne_Render);
 		else if (!Wrappers(render)) rejected = nameof(Wrappers);
 		else if (blend?.GetMethodBody()?.GetILAsByteArray().Length != 157 ||
 			!SeasonColors(Harmony.GetPatchInfo(blend), true, out edge)) rejected = "GetBiomeColor(float,float)";
@@ -155,7 +157,9 @@ internal static class TerrainMeshJobs
 		collider.sharedMesh = mesh;
 	}
 
-	private static bool Prepare(Heightmap tile, WorldGenerator source, Vector3 origin)
+	// HarmonyX treats a method named Prepare as the registration guard for
+	// both transpilers. This callback needs a live tile and runs inside the loop.
+	private static bool AllInOne_TryFillVertices(Heightmap tile, WorldGenerator source, Vector3 origin)
 	{
 		if (!Eligible(tile)) return false;
 		VertexGrid grid;
@@ -203,7 +207,7 @@ internal static class TerrainMeshJobs
 	}
 
 	[HarmonyTranspiler, HarmonyPatch("RebuildCollisionMesh")]
-	private static IEnumerable<CodeInstruction> Collision(IEnumerable<CodeInstruction> instructions, MethodBase original)
+	private static IEnumerable<CodeInstruction> AllInOne_Collision(IEnumerable<CodeInstruction> instructions, MethodBase original)
 	{
 		var code = new List<CodeInstruction>(instructions);
 		bakeHook = false;
@@ -220,7 +224,7 @@ internal static class TerrainMeshJobs
 	}
 
 	[HarmonyTranspiler, HarmonyPatch("RebuildRenderMesh")]
-	private static IEnumerable<CodeInstruction> Render(IEnumerable<CodeInstruction> instructions,
+	private static IEnumerable<CodeInstruction> AllInOne_Render(IEnumerable<CodeInstruction> instructions,
 		ILGenerator generator, MethodBase original)
 	{
 		var code = new List<CodeInstruction>(instructions);
@@ -240,7 +244,7 @@ internal static class TerrainMeshJobs
 		code[end].labels.Add(done);
 		code.InsertRange(begin, new CodeInstruction[] {
 			new(OpCodes.Ldarg_0), new(OpCodes.Ldloc_0), new(OpCodes.Ldloc_2),
-			new(OpCodes.Call, QueryHooks.Unique(typeof(TerrainMeshJobs), nameof(Prepare))), new(OpCodes.Brtrue, done)
+			new(OpCodes.Call, QueryHooks.Unique(typeof(TerrainMeshJobs), nameof(AllInOne_TryFillVertices))), new(OpCodes.Brtrue, done)
 		});
 		colorHook = true;
 		return code;

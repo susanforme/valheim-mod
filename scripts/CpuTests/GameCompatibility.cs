@@ -194,16 +194,19 @@ static class GameCompatibility
         Verify(typeof(SpawnSystem), "Spawn", "CommunityPatch.SpawnTimings", "Creation", "Create");
         Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnTimings", "Logging", "LogStart", "LogEnd");
         Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnQueries", "Rewrite", "Find", "Count", "IntervalKey");
-        Verify(typeof(BaseAI), "CanSenseTarget", "CommunityPatch.AiPerception", "Transpiler", "Skip");
+        Verify(typeof(BaseAI), "CanSenseTarget", "CommunityPatch.AiPerception", "AllInOne_SenseTranspiler", "Skip");
         Verify(typeof(Pathfinding), "GetPath", "CommunityPatch.PathTiles", "Transpiler", "Touch");
         Verify(typeof(ZNetScene), "CreateDestroyObjects", "CommunityPatch.SceneQueries", "Transpiler", "Find");
-        Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "Near", "Limit", "Divisor");
-        Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "Distant", "LimitDistant", "LimitDistant");
+        Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "AllInOne_Near", "Limit", "Divisor");
+        Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "AllInOne_Distant", "LimitDistant", "LimitDistant");
         Verify(typeof(ZoneSystem), "SpawnLocation", "CommunityPatch.WorldFrameTimings", "Items", "Instantiate");
         Verify(typeof(ZoneSystem), "PlaceVegetation", "CommunityPatch.VegetationSamples", "Transpiler", "Maximum", "Average", "Blocked");
         Verify(typeof(HeightmapBuilder), "Build", "CommunityPatch.TerrainJobs", "Transpiler", "Fill");
-        Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "Collision", "Assign");
-        Verify(typeof(Heightmap), "RebuildRenderMesh", "CommunityPatch.TerrainMeshJobs", "Render", "Prepare");
+        Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "AllInOne_Collision", "Assign");
+        var meshJobs = plugin.GetType("AllInOne.CommunityPatch.TerrainMeshJobs", true);
+        if (meshJobs.GetMethod("Prepare", declared | BindingFlags.Static | BindingFlags.Instance) != null)
+            throw new Exception("HarmonyX would call Prepare before installing either mesh transpiler.");
+        Verify(typeof(Heightmap), "RebuildRenderMesh", "CommunityPatch.TerrainMeshJobs", "AllInOne_Render", "AllInOne_TryFillVertices");
         System.Console.WriteLine($"Compatibility: {count} compiled transpilers checked against {game.Mvid}.");
     }
 }

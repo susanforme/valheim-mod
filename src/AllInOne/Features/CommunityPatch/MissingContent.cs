@@ -13,7 +13,8 @@ namespace AllInOne.CommunityPatch;
 [HarmonyPatch(typeof(Jotunn.PrefabExtension), nameof(Jotunn.PrefabExtension.FixReferences), typeof(GameObject), typeof(bool))]
 internal static class OptionalPortTrader
 {
-	private static void Prefix(GameObject __0, bool __1)
+	[HarmonyPrefix]
+	private static void AllInOne_ResolvePortMarker(GameObject __0, bool __1)
 	{
 		if (!__1 || !__0 || __0.name is not ("MWL_Port1" or "MWL_Port2" or "MWL_Port3" or "MWL_Port4" or "MWL_Port5" or "MWL_Port6")
 			|| !__0.scene.IsValid() || Jotunn.Managers.PrefabManager.Cache.GetPrefab<GameObject>("PraetorisBountyNPC")) return;
@@ -45,11 +46,12 @@ internal static class SceneCreation
 	{
 		if (AllInOnePlugin.Log.DebugEnabled)
 			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sceneHooks", nearLimit, distantLimit,
-				WorldFrameTimings.ItemsPatched, SectorChanges.Tracking, SectorChanges.Ready, SectorChanges.Rooms));
+				WorldFrameTimings.ItemsPatched, SectorChanges.Tracking, SectorChanges.CanQuery, SectorChanges.Rooms,
+				AiPerception.Compatible, TerrainMeshJobs.ColorsCompatible, TerrainMeshJobs.BakeCompatible));
 	}
 
 	[HarmonyPrefix, HarmonyPatch("CreateObjects")]
-	private static void StartBatch(out CreationBudget __state)
+	private static void AllInOne_StartBatch(out CreationBudget __state)
 	{
 		__state = batch;
 		batch = default;
@@ -62,14 +64,14 @@ internal static class SceneCreation
 	}
 
 	[HarmonyFinalizer, HarmonyPatch("CreateObjects")]
-	private static void FinishBatch(CreationBudget __state)
+	private static void AllInOne_FinishBatch(CreationBudget __state)
 	{
 		if (batch.Started) FrameBudget.EndShared(Time.frameCount, Stopwatch.GetTimestamp());
 		batch = __state;
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("CreateObject")]
-	private static void StartObject(ZDO zdo)
+	private static void AllInOne_StartObject(ZDO zdo)
 	{
 		if (!batch.Active) return;
 		if (batch.Waiting)
@@ -87,7 +89,7 @@ internal static class SceneCreation
 	private static int Limit(int original) => batch.Quota(original, false);
 
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch("CreateDistantObjects")]
-	private static void DistantStart(List<ZDO> __0, int __1, int __2)
+	private static void AllInOne_DistantStart(List<ZDO> __0, int __1, int __2)
 	{
 		admitDistant = distantTurn.Take(batch.Active && distantLimit && __0.Count > 0, __2, __1, batch.Quota(__1, true));
 	}
@@ -133,7 +135,7 @@ internal static class SceneCreation
 	private static int Divisor() => ScenePacing.Limited ? Rules.Burst.Value : 100;
 
 	[HarmonyTranspiler, HarmonyPatch("CreateObjectsSorted")]
-	private static IEnumerable<CodeInstruction> Near(IEnumerable<CodeInstruction> instructions)
+	private static IEnumerable<CodeInstruction> AllInOne_Near(IEnumerable<CodeInstruction> instructions)
 	{
 		var code = new List<CodeInstruction>(Protect(instructions));
 		nearLimit = ApplyLimit(code, false);
@@ -149,7 +151,7 @@ internal static class SceneCreation
 	}
 
 	[HarmonyTranspiler, HarmonyPatch("CreateDistantObjects")]
-	private static IEnumerable<CodeInstruction> Distant(IEnumerable<CodeInstruction> instructions)
+	private static IEnumerable<CodeInstruction> AllInOne_Distant(IEnumerable<CodeInstruction> instructions)
 	{
 		var code = new List<CodeInstruction>(Protect(instructions));
 		distantLimit = ApplyLimit(code, true);
@@ -180,7 +182,7 @@ internal static class LocationRecords
 	private static readonly ConditionalWeakTable<List<ZoneSystem.LocationInstance>, Record[]> Snapshots = new();
 
 	[HarmonyPrefix, HarmonyPatch("Load")]
-	private static void Begin(ZoneSystem __instance) => Missing.Remove(__instance);
+	private static void AllInOne_Begin(ZoneSystem __instance) => Missing.Remove(__instance);
 
 	private static ZoneSystem.ZoneLocation Resolve(ZoneSystem world, int hash, Vector3 position, bool placed)
 	{
@@ -191,7 +193,7 @@ internal static class LocationRecords
 	}
 
 	[HarmonyTranspiler, HarmonyPatch("Load")]
-	private static IEnumerable<CodeInstruction> Capture(IEnumerable<CodeInstruction> instructions)
+	private static IEnumerable<CodeInstruction> AllInOne_Capture(IEnumerable<CodeInstruction> instructions)
 	{
 		// Capture the exact Vector3 and bool just read by the vanilla record loop.
 		var code = new List<CodeInstruction>(instructions);
@@ -215,7 +217,7 @@ internal static class LocationRecords
 	}
 
 	[HarmonyPostfix, HarmonyPatch("PrepareSave")]
-	private static void Snapshot(ZoneSystem __instance)
+	private static void AllInOne_Snapshot(ZoneSystem __instance)
 	{
 		var clone = __instance.m_tempLocationsSaveClone;
 		if (clone == null || !Missing.TryGetValue(__instance, out var records) || records.Count == 0) return;
@@ -232,7 +234,7 @@ internal static class LocationRecords
 	}
 
 	[HarmonyTranspiler, HarmonyPatch("Save")]
-	private static IEnumerable<CodeInstruction> Append(IEnumerable<CodeInstruction> instructions)
+	private static IEnumerable<CodeInstruction> AllInOne_Append(IEnumerable<CodeInstruction> instructions)
 	{
 		var code = new List<CodeInstruction>(instructions);
 		var list = AccessTools.Field(typeof(ZoneSystem), "m_tempLocationsSaveClone");

@@ -23,6 +23,11 @@
 - 共享逻辑必须能在无界面的专服运行。客户端负责输入和显示。检查插件进程过滤、初始化、补丁注册和退出清理，确保服务端逻辑不依赖 `Player.m_localPlayer`、相机或 UI。
 - 修改 AllInOne 时，同时检查 [客户端入口](src/AllInOne/AllInOnePlugin.cs) 和 [专服入口](src/AllInOne/Features/Teleport/Portals/PortalMapServerPlugin.cs)。传送门 RPC 可用不能证明其他玩法配置已同步。自定义协议和存档键分别集中在 [NetworkProtocol.cs](src/AllInOne/Core/NetworkProtocol.cs) 与 [SaveKeys.cs](src/AllInOne/Core/SaveKeys.cs)。
 
+## Harmony 补丁命名
+
+- 新增或修改自有 MOD 的补丁方法时，使用对应 MOD 名作前缀，例如 `AllInOne_Render`，并显式标注 `[HarmonyTranspiler]`、`[HarmonyPrefix]` 等用途。改名时同步更新反射、动态注册和测试中的引用。保留第三方兼容逻辑依赖的外部标识。
+- HarmonyX 会按名称查找 `Prepare`、`Cleanup`、`TargetMethod` 和 `TargetMethods`。补丁类的普通辅助函数不要使用这些名称。验收时同时检查补丁注册条件和实际指令改写。
+
 ## 验收要求
 
 每次修改都要构建相关项目，并按影响范围实测以下场景。提交结果时逐项说明实测环境、结果和未验证项。缺少联机环境时明确标记“联机未验证”，不得用编译通过、静态检查或模拟收发代替联机验收。

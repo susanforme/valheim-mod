@@ -66,7 +66,9 @@ pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 
 ## 沉浸式商人
 
-[ImmersiveTrader](src/ImmersiveTrader/package/README.md) 由本仓库独立编译，沿用原插件标识和整合包目录。中英文词库内嵌，公共资源读取和语言判断复用 ValheimCommon。构建前可用 `python3 scripts/check-immersivetrader-localization.py` 校验译文，单独打包使用 `pwsh -File scripts/build.ps1 -Mode BuildMod -Project ImmersiveTrader`。
+[ImmersiveTrader](src/ImmersiveTrader/package/README.md) 从整合包 v1.0.54 起改为可单独构建，不随整合包安装。中英文词库内嵌，公共资源读取和语言判断复用 ValheimCommon。构建前可用 `python3 scripts/check-immersivetrader-localization.py` 校验译文，单独打包使用 `pwsh -File scripts/build.ps1 -Mode BuildMod -Project ImmersiveTrader`。
+
+从旧版升级时，安装器会移除清单内的商人 DLL。手动覆盖安装的玩家需要先移出 `BepInEx/plugins/Hypnogoogic-ImmersiveTrader/`，并检查其他目录有无 `ImmersiveTrader.dll` 副本。房主、加入者及专服需同步移除。请先备份角色、世界和 `BepInEx/data/ImmersiveTrader/`，商人专属地点和物品在缺少插件时可能无法加载。
 
 ## 生物驯养
 
@@ -74,7 +76,7 @@ AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟
 
 ## 随整合包分发配置
 
-在 `profiles/valheim.json` 的 `configs` 中，`.cfg` 按文件名、分组和键填写。字符串、数字和布尔值都可以直接写，其他选项由 MOD 在加载时补齐。`.json` 和 `.txt` 使用相对于 `BepInEx/config/` 的路径。`.json` 写完整的 JSON 内容，例如 Epic Loot 的掉落补丁。`.txt` 用字符串数组写，每个元素生成一行，例如 ImmersiveTrader 的库存和价格表。安装器对这些文件使用相同的备份和覆盖规则。
+在 `profiles/valheim.json` 的 `configs` 中，`.cfg` 按文件名、分组和键填写。字符串、数字和布尔值都可以直接写，其他选项由 MOD 在加载时补齐。`.json` 和 `.txt` 使用相对于 `BepInEx/config/` 的路径。`.json` 写完整的 JSON 内容，例如 Epic Loot 的掉落补丁。`.txt` 用字符串数组写，每个元素生成一行。安装器对这些文件使用相同的备份和覆盖规则。
 
 仓库内的项目 JSON 还可以把 `.yml` 配置的值写成相对于 profile 所在目录的 YAML 文件路径。
 

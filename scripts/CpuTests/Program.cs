@@ -6,6 +6,30 @@ using var resolver = new DefaultAssemblyResolver();
 resolver.AddSearchDirectory(AppContext.BaseDirectory);
 resolver.AddSearchDirectory(Path.GetDirectoryName(typeof(object).Assembly.Location));
 
+// HarmonyX looks up Prepare and Cleanup by name at registration time, before
+// any gameplay arguments exist. Directly invoking transpilers misses this step.
+var source = Path.GetFullPath("../../../../../src", AppContext.BaseDirectory);
+if (Directory.Exists(source))
+foreach (var project in Directory.EnumerateDirectories(source))
+{
+    var release = Path.Combine(project, "bin", "Release");
+    if (!Directory.Exists(release)) continue;
+    foreach (var target in Directory.EnumerateDirectories(release))
+    {
+        var path = Path.Combine(target, Path.GetFileName(project) + ".dll");
+        if (!File.Exists(path)) continue;
+        using var assembly = ModuleDefinition.ReadModule(path);
+        foreach (var type in assembly.GetTypes().Where(t => t.CustomAttributes.Any(a => a.AttributeType.FullName == "HarmonyLib.HarmonyPatch")))
+        foreach (var method in type.Methods.Where(m => m.Name is "Prepare" or "Cleanup"))
+        {
+            if (method.Name == "Prepare" && method.ReturnType.FullName == "System.Boolean" &&
+                method.Parameters.All(p => p.ParameterType.FullName == "System.Reflection.MethodBase")) continue;
+            if (!method.CustomAttributes.Any(a => a.AttributeType.FullName == "HarmonyLib.Harmony" + method.Name))
+                throw new Exception($"Unexpected HarmonyX registration method in {assembly.Name}: {method.FullName}");
+        }
+    }
+}
+
 // The private game binaries are optional and never replace the normal references.
 var localGame = Path.GetFullPath("../../../../../_game", AppContext.BaseDirectory);
 var managed = Path.Combine(localGame, "valheim_Data", "Managed");

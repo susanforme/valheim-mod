@@ -964,7 +964,8 @@ namespace BuildingPlacement
 
 		private static float _originalForceFieldRange;
 
-		public static bool Prefix(SE_Demister __instance, float dt)
+		[HarmonyPrefix]
+		public static bool AllInOne_UpdateDemister(SE_Demister __instance, float dt)
 		{
 			Player player = __instance.m_character as Player;
 			GameCamera instance = GameCamera.instance;
@@ -1076,7 +1077,7 @@ namespace BuildingPlacement
 			}
 		}
 
-		internal static void Cleanup()
+		internal static void AllInOne_RestoreDemister()
 		{
 			RestoreNormalForceField();
 		}
@@ -1085,7 +1086,7 @@ namespace BuildingPlacement
 	public static class SE_DemisterCleanupPatch
 	{
 		[HarmonyPrefix]
-		public static void RemoveEffects_Prefix(SE_Demister __instance)
+		public static void AllInOne_RemoveDemisterEffects(SE_Demister __instance)
 		{
 			SE_DemisterCameraPatch.CleanupBall(__instance.m_ballInstance);
 		}
@@ -1136,7 +1137,7 @@ namespace BuildingPlacement
 			_nextComfortRefresh = 0f;
 			_nextComfortMessageTime = 0f;
 			DvergrCircletCameraLight.Cleanup();
-			SE_DemisterCameraPatch.Cleanup();
+			SE_DemisterCameraPatch.AllInOne_RestoreDemister();
 		}
 
 		internal static void EnableBuildMode()
