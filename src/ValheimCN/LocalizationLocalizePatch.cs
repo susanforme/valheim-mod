@@ -19,7 +19,7 @@ internal static class LocalizationLocalizePatch
 					?? (text[0] == '$' && LocEngine.ShouldTranslate() ? PrefabDisplayText.TryTranslate(text) : null) ?? text;
 			}
 			text = ItemTooltipPatch.TranslateDescription(text);
-			text = LocEngine.ReplaceDeclaredTokens(ImmersiveTraderGameplayText.TranslateHoverName(text));
+			text = LocEngine.ReplaceDeclaredTokens(text);
 		}
 		catch
 		{

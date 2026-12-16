@@ -5,7 +5,8 @@ using UnityEngine;
 namespace AllInOne;
 
 // Main thread only. Keep formatting and logging outside the measured hot paths.
-internal enum WorkKind { Containers, Materials, Ground, Buildings, Terrain, Scene, Spawn, Network, Grid, Save, Navigation, Solid, Support, Zones, Locations, SpawnCycle, SpawnPoint, SpawnCount, SpawnCreate }
+internal enum WorkKind { Containers, Materials, Ground, Buildings, Terrain, Scene, Spawn, Network, Grid, Save, Navigation, Solid, Support, Zones, Locations, SpawnCycle, SpawnPoint, SpawnCount, SpawnCreate,
+	InventoryGrid, RecipePanel, RecipeTooltip }
 
 internal static class PerformanceMetrics
 {

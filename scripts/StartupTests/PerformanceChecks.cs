@@ -49,6 +49,13 @@ namespace AllInOne.CommunityPatch
                 !SectorQueryCache.SupportsRooms(new Patches([enter], [rooms, save], [rooms], [], [])) &&
                 !SectorQueryCache.SupportsRooms(new Patches([enter], [rooms, save, rooms], [], [], [])),
                 "unknown or incomplete sector hooks must use full queries");
+            ModHooks.TraderVersion = "1.6.11";
+            Assert(SectorQueryCache.SupportsRooms(new Patches([enter], [save, rooms], [], [], [])) &&
+                QueryHooks.SupportPrefix("UpdateSupport", ModHooks.Trader, collapse), "standalone trader port");
+            ModHooks.TraderVersion = "1.6.12";
+            Assert(!SectorQueryCache.SupportsRooms(new Patches([enter], [save, rooms], [], [], [])) &&
+                !QueryHooks.SupportPrefix("UpdateSupport", ModHooks.Trader, collapse), "unreviewed trader hooks");
+            ModHooks.TraderVersion = "1.6.9";
             SectorChanges.Rooms = true;
             var cache = new SectorQueryCache();
             var source = new ZDOMan { Room = new() };
@@ -606,9 +613,9 @@ namespace AllInOne.CommunityPatch
     static class ModHooks
     {
         public const string Levels = "org.bepinex.plugins.creaturelevelcontrol", Trader = "p0kahontazz.immersivetrader";
-        public static string Version = "5.0.7";
+        public static string Version = "5.0.7", TraderVersion = "1.6.9";
         public static bool Matches(string guid, string version, Assembly assembly) =>
-            assembly == typeof(ModHooks).Assembly && version == (guid == Levels ? Version : guid == Trader ? "1.6.9" : "1.11.0");
+            assembly == typeof(ModHooks).Assembly && version == (guid == Levels ? Version : guid == Trader ? TraderVersion : "1.11.0");
     }
     class Heightmap
     {
@@ -724,6 +731,26 @@ namespace AllInOne.Logistics
                 areas.Clear();
             }
             CommunityPatch.SectorChanges.Ready = false;
+            // Immersive Trader affects FindSectorObjects only. Reuse the
+            // lower-level FindObjects scan within a poll under that profile.
+            CommunityPatch.SectorChanges.Rooms = true;
+            scans = 0;
+            for (int i = 0; i < 32; i++)
+            {
+                var candidates = areas.Read(new(0), 25, true);
+                if (candidates.Count != 2 || !ReferenceEquals(candidates[0], World[^2]) ||
+                    !ReferenceEquals(candidates[1], World[^1])) throw new Exception("Trader changed storage order.");
+            }
+            if (scans != 1) throw new Exception("Trader disabled ground scan reuse.");
+            World.Add(new ZDO(1));
+            CommunityPatch.SectorChanges.Changed();
+            if (areas.Read(new(0), 25, true).Count != 3 || scans != 2)
+                throw new Exception("Trader scan ignored sector change.");
+            World.RemoveAt(World.Count - 1);
+            areas.Clear();
+            if (areas.Read(new(0), 25, true).Count != 2 || scans != 3)
+                throw new Exception("Trader scan crossed poll boundary.");
+            CommunityPatch.SectorChanges.Rooms = false;
             scans = 0;
             areas.Read(new(0), 25, true);
             World.Add(new ZDO(1));

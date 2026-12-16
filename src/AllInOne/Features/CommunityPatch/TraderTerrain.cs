@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace AllInOne.CommunityPatch;
 
-// ImmersiveTrader 1.6.9 publishes a new table when the island layout changes.
+// ImmersiveTrader publishes a new table when the island layout changes.
 // Its island height and paint calculations must stay on the original builder.
 internal sealed class TraderTerrain
 {
@@ -82,7 +82,7 @@ internal sealed class TraderTerrain
 			var method = patch.PatchMethod;
 			var type = method?.DeclaringType;
 			if (type == null || patch.owner != ModHooks.Trader || method.Name != "Postfix" ||
-				!Known(target.Name, type.FullName) || !ModHooks.Matches(patch.owner, "1.6.9", type.Assembly)) return false;
+				!Known(target.Name, type.FullName) || !QueryHooks.KnownTrader(type.Assembly)) return false;
 			try { trader ??= new TraderTerrain(type.Assembly); }
 			catch (Exception) { return false; }
 		}

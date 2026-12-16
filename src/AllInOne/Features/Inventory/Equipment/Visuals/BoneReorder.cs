@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using Jotunn.Managers;
 using UnityEngine;
 using Vapok.Common.Abstractions;
 using Vapok.Common.Managers;
 
 namespace Vapok.Common.Tools;
 
-internal static class BoneReorder
+internal static partial class BoneReorder
 {
 	private static bool applied;
 
@@ -94,68 +93,11 @@ internal static class BoneReorder
 				_log?.Debug($"Prefab missing components. Skipping {itemPrefab} {transform}");
 				return;
 			}
-			_log?.Debug("Reordering bones");
-			int childCount = itemPrefab.transform.childCount;
-			int num = 0;
-			for (int i = 0; i < childCount; i++)
-			{
-				Transform child = itemPrefab.transform.GetChild(i);
-				if (child.name.StartsWith("attach_skin"))
-				{
-					int num2 = 0;
-					SkinnedMeshRenderer[] componentsInChildren = instancesToFix[num].GetComponentsInChildren<SkinnedMeshRenderer>(includeInactive: true);
-					SkinnedMeshRenderer[] componentsInChildren2 = child.GetComponentsInChildren<SkinnedMeshRenderer>(includeInactive: true);
-					foreach (SkinnedMeshRenderer skinnedMeshRenderer in componentsInChildren2)
-					{
-						componentsInChildren[num2].SetBones(skinnedMeshRenderer.GetBoneNames(), transform);
-						num2++;
-					}
-					num++;
-				}
-			}
+			ReorderSkins(itemPrefab.transform, instancesToFix, transform);
 		}
 		catch (Exception arg)
 		{
 			_log?.Debug($"Exception caught while reordering bones: {arg}");
 		}
-	}
-
-	private static void SetBones(this SkinnedMeshRenderer skinnedMeshRenderer, string[] boneNames, Transform skeletonRoot)
-	{
-		Transform[] array = new Transform[skinnedMeshRenderer.bones.Length];
-		for (int i = 0; i < array.Length; i++)
-		{
-			array[i] = FindInChildren(skeletonRoot, boneNames[i]);
-		}
-		skinnedMeshRenderer.bones = array;
-		skinnedMeshRenderer.rootBone = skeletonRoot;
-	}
-
-	private static string[] GetBoneNames(this SkinnedMeshRenderer skinnedMeshRenderer)
-	{
-		List<string> list = new List<string>();
-		Transform[] bones = skinnedMeshRenderer.bones;
-		foreach (Transform transform in bones)
-		{
-			list.Add(transform.name);
-		}
-		return list.ToArray();
-	}
-
-	private static Transform FindInChildren(Transform transform, string name)
-	{
-		if (transform.name == name)
-		{
-			return transform;
-		}
-		for (int i = 0; i < transform.childCount; i++)
-		{
-			Transform transform2 = FindInChildren(transform.GetChild(i), name);
-			if (transform2 != null)
-			{
-				return transform2;
-			}
-		}
-		return null;
 	}
 }

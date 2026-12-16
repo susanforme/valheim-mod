@@ -4,8 +4,10 @@ static class SectorChanges { internal static int Version; }
 static class ModHooks
 {
     public const string Trader = "p0kahontazz.immersivetrader";
+    public static string TraderVersion = "1.6.9";
     public static bool Matches(string guid, string version, System.Reflection.Assembly assembly) =>
-        assembly == typeof(ModHooks).Assembly && (guid, version) is (Trader, "1.6.9") or ("shudnal.Seasons", "1.11.0");
+        assembly == typeof(ModHooks).Assembly &&
+        (guid == Trader && version == TraderVersion || (guid, version) is ("shudnal.Seasons", "1.11.0"));
 }
 static class Rules
 {

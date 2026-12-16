@@ -24,6 +24,7 @@ internal static class ChestAuthority
 	private static readonly Dictionary<string, ZDOID> Undelivered = new();
 	private static readonly List<string> Work = new();
 	private static int serial, lastPermit;
+	private static float nextDiagnostic;
 
 	// A permit sent to an owner may already be changing cargo even before its
 	// receipt is replicated. A vehicle must not move or change owner in that gap.
@@ -41,6 +42,7 @@ internal static class ChestAuthority
 		Undelivered.Clear();
 		Work.Clear();
 		lastPermit = serial = 0;
+		nextDiagnostic = 0;
 	}
 
 	internal static void Tick()
@@ -240,26 +242,36 @@ internal static class ChestAuthority
 		return order;
 	}
 
+	// One deposit can submit dozens of requests. Record the first rejection
+	// at the server/owner without logging player names, tokens or item data.
+	private static bool Reject(ZDO zdo, ChestOrder order, string stage)
+	{
+		if (order.Warehouse && Time.unscaledTime >= nextDiagnostic)
+		{
+			nextDiagnostic = Time.unscaledTime + 1f;
+			AllInOnePlugin.Log.LogWarning(Loc.T("logistics.transferRejected", order.Kind, zdo.m_uid, stage));
+		}
+		return false;
+	}
+
 	private static bool Allowed(ZDO zdo, ChestOrder order, long player, Vector3 point, out Failure failure)
 	{
 		failure = Failure.Changed;
 		var prefab = ZNetScene.instance.GetPrefab(zdo.GetPrefab());
 		var box = prefab ? prefab.GetComponentInChildren<Container>(true) : null;
-		if (!box || zdo.GetBool(SaveKeys.ChestIgnore) || prefab.GetComponent<Player>()) return false;
+		if (!box || zdo.GetBool(SaveKeys.ChestIgnore) || prefab.GetComponent<Player>()) return Reject(zdo, order, "prefab");
 		if (!ContainerAccess.Allows(box, zdo, player)) { failure = Failure.Access; return false; }
-		if (order.Parts != null && (!order.ValidSelection() || !Logistics.LogisticsModule.StorageType(box))) return false;
+		if (order.Parts != null && (!order.ValidSelection() || !Logistics.LogisticsModule.StorageType(box)))
+			return Reject(zdo, order, "selection");
 		if (order.Warehouse)
 		{
 			var target = Logistics.LogisticsWorld.FindBox(zdo);
-			if (!Logistics.LogisticsModule.Enabled || target == null || !order.ValidWarehouse()) return false;
+			if (!Logistics.LogisticsModule.Enabled || !order.ValidWarehouse()) return Reject(zdo, order, "request");
+			if (target == null) return Reject(zdo, order, "storage");
 			if (!target.AllowsTransfer) { failure = Failure.Busy; return false; }
-			if (!target.CanAccess(player))
-			{
-				if (box.m_checkGuardStone && !WorldAccess.CanChange(target.Position, player)) failure = Failure.Access;
-				return false;
-			}
+			if (!target.CanAccess(player)) { failure = Failure.Access; return false; }
 			if (!BaseDetection.At(point).Contains(target.Position)) { failure = Failure.Range; return false; }
-			return !order.Nearby || WarehouseAreaAllowed(target, order);
+			return !order.Nearby || WarehouseAreaAllowed(target, order) || Reject(zdo, order, "area");
 		}
 		float range = 6f + Mathf.Max(0, box.m_hoverOffset);
 		if (order.Nearby)
@@ -285,7 +297,8 @@ internal static class ChestAuthority
 
 	private static bool Commit(ZDO zdo, string token, long player, ChestOrder order)
 	{
-		if ((!ChestModule.Enabled && !order.Warehouse && order.Parts == null) || ChestRequests.Blocked(zdo) || !zdo.IsOwner()) return false;
+		if ((!ChestModule.Enabled && !order.Warehouse && order.Parts == null) || ChestRequests.Blocked(zdo) || !zdo.IsOwner())
+			return Reject(zdo, order, "owner");
 		if (order.Warehouse) return CommitWarehouse(zdo, token, player, order);
 		var instance = ZNetScene.instance.FindInstance(zdo.m_uid);
 		var box = instance ? instance.GetComponentInChildren<Container>() : null;
@@ -341,11 +354,13 @@ internal static class ChestAuthority
 		string receipts = zdo.GetString(SaveKeys.ChestReceipts);
 		if (receipts.Contains(token)) return true;
 		var target = Logistics.LogisticsWorld.FindBox(zdo);
-		if (!order.ValidWarehouse() || receipts.Length >= 48 * 512 || !Logistics.LogisticsModule.Enabled || target == null ||
-			!target.AllowsTransfer || !target.CanAccess(player) || order.Nearby && !WarehouseAreaAllowed(target, order) ||
-			!order.Accepts(target.Live)) return false;
+		if (!order.ValidWarehouse() || receipts.Length >= 48 * 512 || !Logistics.LogisticsModule.Enabled || target == null)
+			return Reject(zdo, order, "owner.request");
+		if (!target.AllowsTransfer || !target.CanAccess(player)) return Reject(zdo, order, "owner.access");
+		if (order.Nearby && !WarehouseAreaAllowed(target, order) || !order.Accepts(target.Live))
+			return Reject(zdo, order, "owner.rules");
 		var copy = Logistics.LogisticsWorld.ReadInventory(target, out var capacity, warehouse: true);
-		if (copy == null) return false;
+		if (copy == null) return Reject(zdo, order, "owner.inventory");
 		if (order.Kind == ActionKind.Put || order.Kind == ActionKind.Move || order.Offer != null)
 		{
 			// Temporarily exclude surplus rows from capacity calculations. Old
@@ -354,13 +369,13 @@ internal static class ChestAuthority
 			foreach (var item in overflow) copy.m_inventory.Remove(item);
 			copy.m_width = capacity.x;
 			copy.m_height = capacity.y;
-			if (!order.Apply(copy)) return false;
+			if (!order.Apply(copy)) return Reject(zdo, order, "owner.insert");
 			copy.m_inventory.AddRange(overflow);
 		}
-		else if (!order.Apply(copy)) return false;
+		else if (!order.Apply(copy)) return Reject(zdo, order, "owner.withdraw");
 		var packet = new ZPackage();
 		copy.Save(packet);
-		if (!zdo.IsOwner()) return false;
+		if (!zdo.IsOwner()) return Reject(zdo, order, "owner.changed");
 		ResourceTurn.Manual(zdo);
 		zdo.Set(ZDOVars.s_items, packet.GetArray());
 		zdo.Set(SaveKeys.ChestReceipts, receipts + token);
@@ -372,7 +387,9 @@ internal static class ChestAuthority
 
 	private static void Forget(ZDO chest, string token)
 	{
-		chest.Set(SaveKeys.ChestReceipts, chest.GetString(SaveKeys.ChestReceipts).Replace(token, ""));
+		var instance = ZNetScene.instance.FindInstance(chest.m_uid);
+		var live = instance ? instance.GetComponentInChildren<Container>(true) : null;
+		ChestResult.Forget(chest, live, token);
 	}
 
 	private static void Finish(string token, bool success)

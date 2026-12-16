@@ -14,7 +14,7 @@ var localUtils = Path.Combine(localGame, "assembly_utils.dll");
 var localValheim = Path.Combine(localGame, "assembly_valheim.dll");
 if (File.Exists(localUtils) && File.Exists(localValheim))
 {
-    var runtime = new FixtureContext();
+    var runtime = new FixtureContext(localGame);
     // ZDO initializes its identity rotation via a native Unity call. In this
     // isolated context all rotations are identity. Leave game serializers intact.
     using var unity = ModuleDefinition.ReadModule(Path.Combine(AppContext.BaseDirectory, "UnityEngine.CoreModule.dll"),
@@ -109,11 +109,12 @@ public static class Noise
     public static float Sample(float x, float y) => (float)(0.5 + 0.34 * Math.Sin(x + y * 1.7));
 }
 
-sealed class FixtureContext : AssemblyLoadContext
+sealed class FixtureContext(string managed = null) : AssemblyLoadContext
 {
     protected override System.Reflection.Assembly Load(System.Reflection.AssemblyName name)
     {
         var path = Path.Combine(AppContext.BaseDirectory, name.Name + ".dll");
+        if (managed != null && (name.Name.StartsWith("Unity") || name.Name is "gui_framework" or "assembly_guiutils") && !File.Exists(path)) path = Path.Combine(managed, name.Name + ".dll");
         return File.Exists(path) ? LoadFromAssemblyPath(path) : null;
     }
 }

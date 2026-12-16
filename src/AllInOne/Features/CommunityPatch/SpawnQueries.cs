@@ -84,7 +84,7 @@ internal static partial class SpawnQueries
 		if (owner == ModHooks.Levels)
 			return target == "Spawn" && type.FullName == "CreatureLevelControl.CreatureLevelControl+PatchSpawnLevelSpawnSystem" &&
 				ModHooks.Matches(owner, "5.0.7", type.Assembly);
-		if (owner != ModHooks.Trader || kind != "Prefix" || !ModHooks.Matches(owner, "1.6.9", type.Assembly)) return false;
+		if (owner != ModHooks.Trader || kind != "Prefix" || !QueryHooks.KnownTrader(type.Assembly)) return false;
 		return target == "Spawn" ? type.FullName == "HypnoCode.ItIsle.LevCastlePatches+NoSpawns" :
 			target == "UpdateSpawnList" && type.FullName is "HypnoCode.Sea.SeaLabPatches+NoCreatures" or
 				"HypnoCode.Sea.SeaTerrainPatches+NoSpawns";

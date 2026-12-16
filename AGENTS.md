@@ -32,6 +32,10 @@
 3. **专用服务器**　使用无界面专服和至少两个客户端，验证服务器规则、晚加入、多人操作同一对象及结果一致性。确认服务端日志无客户端依赖错误。
 4. **会话切换**　验证服务端改值生效、断线重连、切换不同规则的服务器、退回单机，以及缺少必需 MOD 或版本不兼容时的提示和处理。
 
+## 发布流程
+
+发布前按上文完成构建与验收。成功触发发布工作流后，无需等待工作流结束或额外验证发布结果。回复时区分已触发发布和已确认发布成功。
+
 ## 仓库内参考
 
 - [AllInOne 配置注册](src/AllInOne/Core/Settings.cs) 集中处理 `ConfigSync.AddConfigEntry`、`SynchronizedConfig` 和联机锁定。[按设备自动化](src/AllInOne/Features/Production/Automation/StationAutomation.cs) 包含设备与容器的网络对象有效性和所有权检查。原独立插件及版本见[迁移表](src/AllInOne/Modules.md)。

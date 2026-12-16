@@ -140,13 +140,8 @@ internal static partial class LogisticsWorld
 		capacity = new Vector2i(width, height);
 
 		var live = warehouse ? box.Live : null;
-		if (live && (!box.Record.IsOwner() || live.m_loading)) return null;
-		if (live && live.m_inUse) return MultiUser.ChestOrder.Copy(live.GetInventory());
-
 		var snapshot = ReadSnapshot(box.Record, box.Prefab.m_name, width, height);
-		if (snapshot == null || !live || live.m_lastRevision != box.Record.DataRevision) return snapshot;
-		MultiUser.ChestOrder.RestoreLiveValues(snapshot, live.GetInventory());
-		return snapshot;
+		return live ? MultiUser.ChestOrder.OwnerCopy(snapshot, live, box.Record) : snapshot;
 	}
 
 	// A pulled cart is not idle for unloading but its server-side cargo must

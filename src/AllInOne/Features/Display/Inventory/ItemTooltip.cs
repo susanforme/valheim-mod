@@ -40,15 +40,21 @@ public static class ItemTooltip
 			{
 				return;
 			}
+			using var timing = crafting ? PerformanceMetrics.Measure(WorkKind.RecipeTooltip) : default;
 			ItemDrop appendToolTip = item.m_shared.m_appendToolTip;
 			if (appending || ((bool)appendToolTip && appendToolTip.m_itemData.m_shared.m_food <= 0f && appendToolTip.m_itemData.m_shared.m_foodStamina <= 0f && appendToolTip.m_itemData.m_shared.m_foodEitr <= 0f))
 			{
 				__result = RecolorTooltip(__result);
 				return;
 			}
-			Tuple<ItemDrop.ItemData, int, bool, float, bool, string> key = Tuple.Create(item, qualityLevel, crafting, worldLevel, DisplayModule.itemTooltipColored.Value, __result);
-			if (!crafting && tooltipCache.TryGetValue(key, out var value))
+			// UpdateRecipe asks for the same description every frame. Reuse only
+			// formatting of the current text. Previous-tier stats in an upgrade
+			// comparison can change independently of the supplied description.
+			bool cacheable = !crafting || qualityLevel == 1;
+			var key = (item, qualityLevel, crafting, worldLevel, DisplayModule.itemTooltipColored.Value, Loc.Revision, __result);
+			if (cacheable && tooltipCache.TryGetValue(key, out var value))
 			{
+				if (crafting) PerformanceMetrics.Count(WorkKind.RecipeTooltip, 0, 1);
 				__result = value;
 				return;
 			}
@@ -116,9 +122,9 @@ public static class ItemTooltip
 				ReorderTooltip(item, qualityLevel, worldLevel, crafting && qualityLevel > 1);
 				sb.Append(value2);
 				__result = RecolorTooltip(sb.ToString());
-				if (!crafting)
+				if (cacheable)
 				{
-					if (tooltipCache.Count >= 200)
+					if (tooltipCache.Count >= tooltipCachedEntriesMax)
 					{
 						tooltipCache.Clear();
 					}
@@ -168,7 +174,9 @@ public static class ItemTooltip
 
 	private static readonly List<string> arrResult = new List<string>();
 
-	private static readonly Dictionary<Tuple<ItemDrop.ItemData, int, bool, float, bool, string>, string> tooltipCache = new Dictionary<Tuple<ItemDrop.ItemData, int, bool, float, bool, string>, string>();
+	private static readonly Dictionary<(ItemDrop.ItemData, int, bool, float, bool, int, string), string> tooltipCache = new();
+
+	internal static void ClearCache() => tooltipCache.Clear();
 
 	private static bool buildingTooltip;
 

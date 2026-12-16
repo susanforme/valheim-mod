@@ -19,90 +19,40 @@ internal static class BorderRenderer
 {
 	public static Sprite border;
 
-	public const string borderImageKey = "QuickStackStoreBorderImage";
+	private static readonly SlotOverlay Borders = new("QuickStackStoreBorderImage");
+
+	internal static void Clear() => Borders.Clear();
 
 	[HarmonyPatch("UpdateGui")]
 	[HarmonyPostfix]
 	internal static void UpdateGui(Player player, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
 	{
-		if (player == null || player.GetInventory() != ___m_inventory)
+		if (!player || player.GetInventory() != ___m_inventory) return;
+		var config = UserConfig.GetPlayerConfig(player.GetPlayerID());
+		bool slots = config.HasFavoriteSlots;
+		if (slots)
 		{
-			return;
+			foreach (var cell in ___m_elements)
+				if (cell && config.IsSlotFavorited(cell.Position))
+					Borders.Mark(cell, StorageSettings.FavoriteConfig.BorderColorFavoritedSlot.Value);
 		}
-		int width = ___m_inventory.GetWidth();
-		UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
-		for (int i = 0; i < ___m_inventory.GetHeight(); i++)
+		if (config.HasItemMarks)
 		{
-			for (int j = 0; j < ___m_inventory.GetWidth(); j++)
+			int width = ___m_inventory.GetWidth();
+			foreach (var item in ___m_inventory.m_inventory)
 			{
-				int index = i * width + j;
-				if ((uint)index >= ___m_elements.Count || !___m_elements[index]?.m_queued) continue;
-				Image image = ___m_elements[index].m_queued.transform.Find("QuickStackStoreBorderImage")?.GetComponent<Image>();
-				if (image == null)
-				{
-					image = CreateBorderImage(___m_elements[index].m_queued);
-				}
-				if (image != null)
-				{
-					image.color = StorageSettings.FavoriteConfig.BorderColorFavoritedSlot.Value;
-					image.enabled = playerConfig.IsSlotFavorited(new Vector2i(j, i));
-				}
-			}
-		}
-		foreach (ItemDrop.ItemData item in ___m_inventory.m_inventory)
-		{
-			int index2 = item.GridVectorToGridIndex(width);
-			if ((uint)index2 >= ___m_elements.Count || !___m_elements[index2]?.m_queued) continue;
-			Image image2 = ___m_elements[index2].m_queued.transform.Find("QuickStackStoreBorderImage")?.GetComponent<Image>();
-			if (image2 == null)
-			{
-				image2 = CreateBorderImage(___m_elements[index2].m_queued);
-			}
-			if (image2 == null)
-			{
-				continue;
-			}
-			bool flag = playerConfig.IsItemNameFavorited(item.m_shared);
-			if (flag)
-			{
-				if (image2.enabled)
-				{
-					image2.color = StorageSettings.FavoriteConfig.BorderColorFavoritedItemOnFavoritedSlot.Value;
-				}
-				else
-				{
-					image2.color = StorageSettings.FavoriteConfig.BorderColorFavoritedItem.Value;
-				}
-				image2.enabled |= flag;
-				continue;
-			}
-			bool flag2 = playerConfig.IsItemNameConsideredTrashFlagged(item.m_shared);
-			if (flag2)
-			{
-				if (image2.enabled)
-				{
-					image2.color = StorageSettings.FavoriteConfig.BorderColorTrashFlaggedItemOnFavoritedSlot.Value;
-				}
-				else
-				{
-					image2.color = StorageSettings.FavoriteConfig.BorderColorTrashFlaggedItem.Value;
-				}
-				image2.enabled |= flag2;
+				int index = item.GridVectorToGridIndex(width);
+				if ((uint)index >= ___m_elements.Count) continue;
+				bool favorite = config.IsItemNameFavorited(item.m_shared);
+				if (!favorite && !config.IsItemNameConsideredTrashFlagged(item.m_shared)) continue;
+				bool slot = slots && config.IsSlotFavorited(item.m_gridPos);
+				var color = favorite
+					? (slot ? StorageSettings.FavoriteConfig.BorderColorFavoritedItemOnFavoritedSlot : StorageSettings.FavoriteConfig.BorderColorFavoritedItem)
+					: (slot ? StorageSettings.FavoriteConfig.BorderColorTrashFlaggedItemOnFavoritedSlot : StorageSettings.FavoriteConfig.BorderColorTrashFlaggedItem);
+				Borders.Mark(___m_elements[index], color.Value);
 			}
 		}
-	}
-
-	private static Image CreateBorderImage(Image baseImg)
-	{
-		Image image = UnityEngine.Object.Instantiate(baseImg, baseImg.transform.parent);
-		foreach (Transform item in image.transform)
-		{
-			UnityEngine.Object.Destroy(item.gameObject);
-		}
-		image.name = "QuickStackStoreBorderImage";
-		image.transform.SetParent(baseImg.transform);
-		image.sprite = border;
-		return image;
+		Borders.Apply(border);
 	}
 }
 

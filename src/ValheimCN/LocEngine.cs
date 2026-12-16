@@ -1726,7 +1726,7 @@ internal static class LocEngine
 		{
 			NoteSilent("LocEngine.TryAttributedTier");
 		}
-		if ((PrefabDisplayText.TryTranslate(text) ?? ImmersiveTraderGameplayText.TryTranslateCatalogueRow(text, host)) is string prefabText)
+		if (PrefabDisplayText.TryTranslate(text) is string prefabText)
 		{
 			_lastHitSource = "attributed";
 			return prefabText;

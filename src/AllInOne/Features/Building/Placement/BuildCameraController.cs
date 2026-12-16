@@ -9,6 +9,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using BuildingPlacement.Compatibility.WardIsLove;
+using AllInOne.InventoryFeatures;
+using AllInOne.Storage;
 
 namespace BuildingPlacement
 {
@@ -1484,13 +1486,16 @@ namespace BuildingPlacement
 
 		internal static void AutoPickup(GameCamera camera, Player player)
 		{
+			using var pickup = new InventoryInteraction.Player_AutoPickup_PreventAutoPickupInExtraSlots.Scope(player);
 			int num = Physics.OverlapSphereNonAlloc(camera.transform.position + Vector3.up, BuildCameraController.resourcePickupRange.Value, NearbyPickupColliders, player.m_autoPickupMask);
 			NearbyPickupItemIds.Clear();
 			try
 			{
 				for (int i = 0; i < num; i++)
 				{
-					if (!TryFindItemDrop(NearbyPickupColliders[i], out ItemDrop item) || !item.m_autoPickup || item.IsPiece() || player.HaveUniqueKey(item.m_itemData.m_shared.m_name) || !NearbyPickupItemIds.Add(item.GetInstanceID()))
+					if (!TryFindItemDrop(NearbyPickupColliders[i], out ItemDrop item) || !NearbyPickupItemIds.Add(item.GetInstanceID()) ||
+						!TrashModule.TrashItemPlayerPatches.ShouldAutoPickup(item, item.m_autoPickup, player) ||
+						item.IsPiece() || player.HaveUniqueKey(item.m_itemData.m_shared.m_name))
 					{
 						continue;
 					}
@@ -1506,7 +1511,8 @@ namespace BuildingPlacement
 					else if (!item.InTar())
 					{
 						item.Load();
-						if (player.m_inventory.CanAddItem(item.m_itemData) && !(item.m_itemData.GetWeight() + player.m_inventory.GetTotalWeight() > AllInOne.CarryWeight.PickupLimit(player)))
+						if (AutomaticPickup.CanAdd(player.m_inventory, item.m_itemData, -1) &&
+							AutomaticPickup.Weight(item.m_itemData, -1) + player.m_inventory.GetTotalWeight() <= AllInOne.CarryWeight.PickupLimit(player))
 						{
 							player.Pickup(item.gameObject);
 						}

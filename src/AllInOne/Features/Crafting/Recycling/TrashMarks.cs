@@ -47,28 +47,26 @@ internal static class ToggleExtensions
 internal static class InventoryGridUpdateGuiPatch
 {
 	public static Sprite border;
+	internal static readonly SlotOverlay Borders = new("RecycleNReclaimBorderImage");
 
 	[HarmonyAfter(new string[] { "Azumatt.AzuAutoStore", "goldenrevolver.quick_stack_store" })]
 	internal static void Postfix(Player player, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
 	{
-		if (!ReclaimModule.InventoryActive || player == null || player.m_inventory != ___m_inventory)
+		if (player == null || player.m_inventory != ___m_inventory) return;
+		if (!ReclaimModule.InventoryActive)
 		{
+			Borders.Clear();
 			return;
 		}
 		int width = ___m_inventory.GetWidth();
 		UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
-		for (int i = 0; i < ___m_inventory.GetHeight(); i++)
+		foreach (var pos in playerConfig.Marks)
 		{
-			for (int num = 0; num < ___m_inventory.GetWidth(); num++)
-			{
-				int index = i * width + num;
-				if (index >= ___m_elements.Count || ___m_elements[index]?.m_queued == null) continue;
-				var queued = ___m_elements[index].m_queued;
-				var image = queued.transform.Find("RecycleNReclaimBorderImage")?.GetComponent<Image>() ?? CreateBorderImage(queued);
-				image.color = ReclaimModule.BorderColorTrashedSlot.Value;
-				image.enabled = playerConfig.IsSlotTrashed(new Vector2i(num, i));
-			}
+			int index = pos.y * width + pos.x;
+			if ((uint)index < ___m_elements.Count && (uint)pos.x < width)
+				Borders.Mark(___m_elements[index], ReclaimModule.BorderColorTrashedSlot.Value);
 		}
+		Borders.Apply(border);
 		if (ReclaimModule.TrashingModifierKeybind1.Value.IsKeyHeld() && ReclaimModule.TrashingKeybind.Value.IsKeyDown())
 		{
 			List<ItemDrop.ItemData> list = new List<ItemDrop.ItemData>();
@@ -97,19 +95,6 @@ internal static class InventoryGridUpdateGuiPatch
 		{
 			UserConfig.ResetAllTrashing();
 		}
-	}
-
-	private static Image CreateBorderImage(Image baseImg)
-	{
-		Image image = UnityEngine.Object.Instantiate(baseImg, baseImg.transform.parent);
-		foreach (Transform item in image.transform)
-		{
-			UnityEngine.Object.Destroy(item.gameObject);
-		}
-		image.name = "RecycleNReclaimBorderImage";
-		image.transform.SetParent(baseImg.transform);
-		image.sprite = border;
-		return image;
 	}
 }
 [HarmonyPatch(typeof(InventoryGrid))]
@@ -246,7 +231,13 @@ internal sealed class UserConfig
 		if (Active.player != id) { Active.player = id; ResetAllTrashing(); }
 		return Active;
 	}
-	internal static void ResetAllTrashing() => Active.marks.Clear();
+	internal HashSet<Vector2i> Marks => marks;
+
+	internal static void ResetAllTrashing()
+	{
+		Active.marks.Clear();
+		InventoryGridUpdateGuiPatch.Borders.Clear();
+	}
 	internal void ToggleSlotTrashing(Vector2i pos)
 	{
 		if (!marks.Add(pos)) marks.Remove(pos);

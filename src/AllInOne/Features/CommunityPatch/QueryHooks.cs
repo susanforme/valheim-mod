@@ -14,14 +14,14 @@ internal static class QueryHooks
 
 	// Fallback checks run at every world entry. Inspect metadata only on the first
 	// failure and keep the original warning usable if Harmony cannot inspect a patch.
-	internal static void Warn(Type type, string name)
+	internal static void Warn(Type type, string name, string detail = null)
 	{
 		var key = type.FullName + "." + name;
 		lock (Warned)
 			if (!Warned.Add(key)) return;
 		try
 		{
-			var message = key + " [" + Describe(type, name) + "]";
+			var message = key + " [" + Describe(type, name) + (detail == null ? "" : " | " + detail) + "]";
 			AllInOnePlugin.Log?.LogWarning(Loc.T("CommunityPatch.perf.fallback", message));
 		}
 		catch (Exception) { /* Diagnostic failures must not interrupt world entry. */ }
@@ -75,6 +75,12 @@ internal static class QueryHooks
 		return true;
 	}
 
+	// The standalone port keeps the original plugin ID and the reviewed hook
+	// contracts. Require the loaded plugin assembly for both supported releases.
+	internal static bool KnownTrader(Assembly assembly) =>
+		ModHooks.Matches(ModHooks.Trader, "1.6.9", assembly) ||
+		ModHooks.Matches(ModHooks.Trader, "1.6.11", assembly);
+
 	// These prefixes run before the original body. They can cancel the call or
 	// clean up snow visuals, but never change the loops and subscriptions we edit.
 	internal static bool SupportPrefix(string target, string owner, MethodInfo method)
@@ -83,7 +89,7 @@ internal static class QueryHooks
 		if (type == null || method.Name != "Prefix") return false;
 		if (target == "UpdateSupport")
 			return owner == ModHooks.Trader && type.FullName == "HypnoCode.Sea.SeaPiecePatches+NoCollapse" &&
-				ModHooks.Matches(owner, "1.6.9", type.Assembly);
+				KnownTrader(type.Assembly);
 		return target == "OnDestroy" && owner == "shudnal.Seasons" &&
 			type.FullName is "Seasons.WearNTear_OnDestroy_SnowRuntime" or "Seasons.WearNTear_OnDestroy_PooledCaps" &&
 			ModHooks.Matches(owner, "1.11.0", type.Assembly);

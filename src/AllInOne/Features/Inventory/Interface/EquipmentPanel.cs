@@ -3,6 +3,7 @@ using ExtraSlots;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -123,6 +124,19 @@ public static class EquipmentPanel
 	[HarmonyPatch(typeof(InventoryGrid), "UpdateGui")]
 	internal static class InventoryGrid_UpdateGui_UpdateSlotsOnDirty
 	{
+		// Vanilla resizes the root to include all equipment and scrolled rows
+		// every frame. Let UpdateInventorySlots set the visible height once.
+		private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
+			instructions.MethodReplacer(typeof(RectTransform).GetMethod(nameof(RectTransform.SetSizeWithCurrentAnchors)),
+				typeof(InventoryGrid_UpdateGui_UpdateSlotsOnDirty).GetMethod(nameof(SizeGrid), BindingFlags.NonPublic | BindingFlags.Static));
+
+		private static void SizeGrid(RectTransform root, RectTransform.Axis axis, float size)
+		{
+			var gui = InventoryGui.instance;
+			if (axis == RectTransform.Axis.Vertical && gui && gui.m_playerGrid && root == gui.m_playerGrid.m_gridRoot) return;
+			root.SetSizeWithCurrentAnchors(axis, size);
+		}
+
 		private static void Prefix(InventoryGrid __instance, out int __state) =>
 			__state = __instance.m_elements?.Count ?? 0;
 
@@ -615,9 +629,8 @@ public static class EquipmentPanel
 
 	private static Color highlightedColorUnfit = Color.clear;
 
-	private static Material iconMaterial;
-
-	private static Vector3 originalScale = Vector3.zero;
+	private static readonly Dictionary<Image, Image> hints = new();
+	private static InventoryElement firstCell;
 
 	private static Vector2 originalTooltipPosition = Vector2.zero;
 
@@ -878,20 +891,25 @@ public static class EquipmentPanel
 	{
 		var grid = InventoryGui.instance.m_playerGrid;
 		var layout = new BagRows(Slots.InventoryHeightPlayer);
-		grid.m_gridRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Math.Min(layout.Count, BagRows.Full) * grid.m_elementSpace);
+		float height = Math.Min(layout.Count, BagRows.Full) * grid.m_elementSpace;
+		if (!Mathf.Approximately(grid.m_gridRoot.rect.height, height))
+			grid.m_gridRoot.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
 		BagScroll.Update(InventoryGui.instance, layout);
-		if (originalScale == Vector3.zero && InventoryGui.instance.m_playerGrid.m_elements.Count > 0)
+		if (grid.m_elements.Count == 0) return;
+		if (firstCell != grid.m_elements[0])
 		{
-			Image icon = InventoryGui.instance.m_playerGrid.m_elements[0].m_icon;
-			if ((object)icon != null && icon.material != null)
-			{
-				originalScale = icon.transform.localScale;
-			}
+			firstCell = grid.m_elements[0];
+			hints.Clear();
+			MarkDirty();
 		}
+		var focused = grid.m_uiGroup.IsActive && (ZInput.IsExclusiveGamepadActive() || ZInput.IsTouchActive())
+			? grid.GetElement(grid.m_selected.x, grid.m_selected.y, grid.m_width)
+			: grid.GetHoveredElement();
 		int inventorySizePlayer = layout.Count * grid.m_width;
 		for (int i = 0; i < Math.Min(Slots.slots.Length, InventoryGui.instance.m_playerGrid.m_elements.Count - inventorySizePlayer); i++)
 		{
-			SetSlotBackgroundImage(InventoryGui.instance.m_playerGrid.m_elements[inventorySizePlayer + i], Slots.slots[i]);
+			var cell = grid.m_elements[inventorySizePlayer + i];
+			SetSlotBackgroundImage(cell, Slots.slots[i], focused == cell);
 		}
 		for (int row = 0; row < layout.Count; row++)
 		{
@@ -899,7 +917,7 @@ public static class EquipmentPanel
 			bool lightened = LightenedSlots.IsRowAffected(row);
 			int end = Math.Min((row + 1) * grid.m_width, grid.m_elements.Count);
 			for (int j = row * grid.m_width; j < end; j++)
-				SetInventorySlotBackgroundImage(grid.m_elements[j], lightened);
+				SetInventorySlotBackgroundImage(grid.m_elements[j], lightened, focused == grid.m_elements[j]);
 		}
 		if (isDirty && Slots.PlayerInventory != null && (bool)InventoryGui.instance.m_playerGrid)
 		{
@@ -1031,54 +1049,48 @@ public static class EquipmentPanel
 		}
 	}
 
-	private static void SetInventorySlotBackgroundImage(InventoryElement element, bool weightReduction)
+	// Vanilla disables empty item graphics each frame. Keep the hint on a
+	// separate child, so a stationary empty slot never toggles its Image.
+	private static void Hint(Image source, bool show, Sprite sprite = null, float scale = 1f, float alpha = 1f)
 	{
-		if (iconMaterial == null && element.m_icon.material != null)
+		if (!hints.TryGetValue(source, out var hint) || !hint)
 		{
-			iconMaterial = element.m_icon.material;
+			if (!show) return;
+			hint = SlotOverlay.Child(source.transform, "AllInOne.SlotHint");
+			hints[source] = hint;
 		}
-		if (element.m_icon.material == null)
-		{
-			element.m_icon.material = iconMaterial;
-		}
-		if (element.m_used || !weightReduction)
-		{
-			element.m_icon.material = iconMaterial;
-			element.m_icon.transform.localScale = ((originalScale == Vector3.zero) ? Vector3.one : originalScale);
-			return;
-		}
-		element.m_icon.enabled = SlotSettings.lightenedSlotsShowHintImage.Value;
-		element.m_icon.material = null;
-		element.m_icon.sprite = lightenedSlot;
-		element.m_icon.transform.localScale = Vector3.one * 0.7f;
-		element.m_icon.color = Color.grey - new Color(0f, 0f, 0f, 0.7f);
-		if (SlotSettings.lightenedSlotsShowTooltip.Value)
+		if (hint.enabled != show) hint.enabled = show;
+		if (!show) return;
+		hint.sprite = sprite;
+		hint.color = new Color(.5f, .5f, .5f, alpha);
+		if (hint.transform.localScale != Vector3.one * scale) hint.transform.localScale = Vector3.one * scale;
+	}
+
+	private static void SetInventorySlotBackgroundImage(InventoryElement element, bool weightReduction, bool focused)
+	{
+		bool empty = !element.m_used && weightReduction;
+		Hint(element.m_icon, empty && SlotSettings.lightenedSlotsShowHintImage.Value, lightenedSlot, .7f, .3f);
+		if (focused && empty && SlotSettings.lightenedSlotsShowTooltip.Value)
 		{
 			element.m_tooltip.Set("$exsl_slot_lightened", Localization.instance.Localize("$exsl_slot_lightened_desc", $"{1f - LightenedSlots.WeightFactor:P0}"), InventoryGui.instance.m_playerGrid.m_tooltipAnchor);
 		}
 	}
 
-	private static void SetSlotBackgroundImage(InventoryElement element, Slots.Slot slot)
+	private static void SetSlotBackgroundImage(InventoryElement element, Slots.Slot slot, bool focused)
 	{
-		if (iconMaterial == null && element.m_icon.material != null)
-		{
-			iconMaterial = element.m_icon.material;
-		}
-		if (element.m_icon.material == null)
-		{
-			element.m_icon.material = iconMaterial;
-		}
-		bool isFree = slot.IsFree;
+		bool isFree = !element.m_used;
+		if (isFree && slot.IsAmmoSlot)
+			Hint(element.m_icon, SlotSettings.ammoSlotsShowHintImage.Value, ammoSlot, .8f, .9f);
+		else if (isFree && slot.IsQuickSlot)
+			Hint(element.m_icon, SlotSettings.quickSlotsShowHintImage.Value, quickSlot, .6f, .4f);
+		else if (isFree && slot.IsMiscSlot)
+			Hint(element.m_icon, SlotSettings.miscSlotsShowHintImage.Value, miscSlot, .8f, .9f);
+		else Hint(element.m_icon, false);
+		Hint(element.m_food, isFree && slot.IsFoodSlot && SlotSettings.foodSlotsShowHintImage.Value, element.m_food.sprite, 1f, .9f);
 		if (!isFree)
 		{
-			ItemDrop.ItemData item = slot.Item;
-			if (element.m_tooltip.m_topic.IndexOf(item.m_shared.m_name, StringComparison.OrdinalIgnoreCase) == -1)
-			{
-				element.m_tooltip.Set(item.m_shared.m_name, item.GetTooltip(), InventoryGui.instance.m_playerGrid.m_tooltipAnchor);
-			}
-			element.m_icon.transform.localScale = ((originalScale == Vector3.zero) ? Vector3.one : originalScale);
-			element.m_icon.material = iconMaterial;
-			if (!slot.IsEquipmentSlot || !EpicLootCompat.isEnabled || SlotSettings.epicLootMagicItemUnequippedAlpha.Value == 1f || item.m_equipped)
+			// InventoryGrid already renders the tooltip for the focused item.
+			if (!slot.IsEquipmentSlot || !EpicLootCompat.isEnabled || SlotSettings.epicLootMagicItemUnequippedAlpha.Value == 1f || slot.Item?.m_equipped != false)
 			{
 				return;
 			}
@@ -1092,6 +1104,7 @@ public static class EquipmentPanel
 				}
 			}
 		}
+		else if (!focused) return;
 		else if (slot.IsEquipmentSlot)
 		{
 			if (SlotSettings.equipmentSlotsShowTooltip.Value)
@@ -1101,11 +1114,6 @@ public static class EquipmentPanel
 		}
 		else if (slot.IsAmmoSlot)
 		{
-			element.m_icon.enabled = SlotSettings.ammoSlotsShowHintImage.Value;
-			element.m_icon.material = null;
-			element.m_icon.sprite = ammoSlot;
-			element.m_icon.transform.localScale = Vector3.one * 0.8f;
-			element.m_icon.color = Color.grey - new Color(0f, 0f, 0f, 0.1f);
 			if (SlotSettings.ammoSlotsShowTooltip.Value)
 			{
 				SetTooltip(string.Format(SlotSettings.ammoSlotsTooltipNameFormat.Value, "$exsl_slot_ammo", slot.GetShortcutText()), "$exsl_slot_ammo_desc");
@@ -1113,11 +1121,6 @@ public static class EquipmentPanel
 		}
 		else if (slot.IsQuickSlot)
 		{
-			element.m_icon.enabled = SlotSettings.quickSlotsShowHintImage.Value;
-			element.m_icon.material = null;
-			element.m_icon.sprite = quickSlot;
-			element.m_icon.transform.localScale = Vector3.one * 0.6f;
-			element.m_icon.color = Color.grey - new Color(0f, 0f, 0f, 0.6f);
 			if (SlotSettings.quickSlotsShowTooltip.Value)
 			{
 				SetTooltip(string.Format(SlotSettings.quickSlotsTooltipNameFormat.Value, "$exsl_slot_quick", slot.GetShortcutText()), "$exsl_slot_quick_desc");
@@ -1125,11 +1128,6 @@ public static class EquipmentPanel
 		}
 		else if (slot.IsMiscSlot)
 		{
-			element.m_icon.enabled = SlotSettings.miscSlotsShowHintImage.Value;
-			element.m_icon.material = null;
-			element.m_icon.sprite = miscSlot;
-			element.m_icon.transform.localScale = Vector3.one * 0.8f;
-			element.m_icon.color = Color.grey - new Color(0f, 0f, 0f, 0.75f);
 			if (SlotSettings.miscSlotsShowTooltip.Value)
 			{
 				SetTooltip("$exsl_slot_misc", "$exsl_slot_misc_desc");
@@ -1137,8 +1135,6 @@ public static class EquipmentPanel
 		}
 		else if (slot.IsFoodSlot && isFree)
 		{
-			element.m_food.enabled = SlotSettings.foodSlotsShowHintImage.Value;
-			element.m_food.color = Color.grey - new Color(0f, 0f, 0f, 0.5f);
 			if (SlotSettings.foodSlotsShowTooltip.Value)
 			{
 				SetTooltip(string.Format(SlotSettings.foodSlotsTooltipNameFormat.Value, "$exsl_slot_food", slot.GetShortcutText()), "$exsl_slot_food_desc");
@@ -1535,8 +1531,11 @@ public static class EquipmentPanel
 		highlightedColor = Color.clear;
 		normalColorUnfit = Color.clear;
 		highlightedColorUnfit = Color.clear;
-		iconMaterial = null;
-		originalScale = Vector3.zero;
+		firstCell = null;
+		hints.Clear();
+		SlotHighlight.Clear();
+		AllInOne.Storage.BorderRenderer.Clear();
+		Reclaim.InventoryGridUpdateGuiPatch.Borders.Clear();
 		draggedPanelOffset = null;
 		updateSidePanelsInFrames = 0;
 		updateSidePanelsPreviousExtraRows = -10;

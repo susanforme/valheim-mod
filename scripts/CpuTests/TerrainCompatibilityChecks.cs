@@ -23,6 +23,16 @@ static class TerrainCompatibilityChecks
             !TraderTerrain.Compatible(QueryHooks.Unique(typeof(WorldGenerator), "GetTerrainDelta"), hooks, ref trader),
             "Unknown terrain rewrite accepted");
         Require(TraderTerrain.Compatible(height, hooks, ref trader), "Trader terrain adapter missing");
+        var colors = Hook(typeof(ImmersiveTrader.Components.MokraGroundColours), "Postfix", ModHooks.Trader);
+        bool Accepts(string name) => TerrainMeshJobs.KnownWrapper(name, colors.owner, colors.PatchMethod);
+        Require(Accepts("RebuildRenderMesh"), "Original trader palette hook");
+        ModHooks.TraderVersion = "1.6.11";
+        Require(TraderTerrain.Compatible(height, hooks, ref trader) &&
+            Accepts("RebuildRenderMesh") && !Accepts("RebuildCollisionMesh"), "Standalone trader hooks");
+        ModHooks.TraderVersion = "1.6.12";
+        Require(!TraderTerrain.Compatible(height, hooks, ref trader) && !Accepts("RebuildRenderMesh"),
+            "Unknown trader version must retain original terrain loops");
+        ModHooks.TraderVersion = "1.6.9";
         HypnoCode.Sea.SeaTerrain.Table = [new() { X = 138, Z = 70, Reach = 10 }];
         Require(!trader.Outside(Vector3.zero, 64, 2) && trader.Outside(Vector3.zero, 32, 2), "Island boundary");
         HypnoCode.Sea.SeaTerrain.Table = [new() { X = -32, Z = -8, Reach = 5 }];
@@ -43,6 +53,8 @@ static class TerrainCompatibilityChecks
         const string seasons = "shudnal.Seasons";
         var color = typeof(Seasons.Heightmap_GetBiomeColor_TerrainColor);
         var edge = Hook(typeof(Seasons.Heightmap_GetBiomeColor_BiomesEdgeFix), "Postfix", seasons);
+        Require(TerrainMeshJobs.SeasonColors(new Patches([], [], [], [], []), true, out var empty) && empty == null,
+            "Unpatched color method should use the original palette");
         Require(TerrainMeshJobs.SeasonColors(new Patches([Hook(color, "Prefix", seasons)],
             [Hook(color, "Postfix", seasons)], [], [], []), false, out _), "Season palette rejected");
         Require(!TerrainMeshJobs.SeasonColors(new Patches([], [edge, edge], [], [], []), true, out _) &&
@@ -83,6 +95,8 @@ static class TerrainCompatibilityChecks
         System.Console.WriteLine("Season edge callback: three palettes on one cached tile, 12675 caller-thread samples.");
     }
 }
+
+namespace ImmersiveTrader.Components { class MokraGroundColours { static void Postfix() {} } }
 
 namespace HypnoCode.Sea
 {

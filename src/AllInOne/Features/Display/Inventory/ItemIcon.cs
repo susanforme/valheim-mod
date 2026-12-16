@@ -216,7 +216,7 @@ internal static class ItemIcon
 				{
 					if (HideEquipmentSlotsQuality(__instance, allItem) || (DisplayModule.itemQualityHideLvl1.Value && allItem.m_quality < 2))
 					{
-						inventoryElement.m_quality.SetText("");
+						inventoryElement.m_quality.text = string.Empty;
 					}
 					else if (!IgnoreItemQuality(__instance, allItem))
 					{
@@ -279,7 +279,9 @@ internal static class ItemIcon
 		{
 			itemIconScaleOriginal = icon.transform.localScale;
 		}
-		icon.transform.localScale = itemIconScaleOriginal * Mathf.Clamp(DisplayModule.itemIconScale.Value, 0.2f, 2f);
+		var targetScale = itemIconScaleOriginal * Mathf.Clamp(DisplayModule.itemIconScale.Value, 0.2f, 2f);
+		var iconTransform = icon.transform;
+		if (iconTransform.localScale != targetScale) iconTransform.localScale = targetScale;
 		if (equiped != null)
 		{
 			if (itemEquippedColorOriginal == Color.clear)
@@ -295,7 +297,7 @@ internal static class ItemIcon
 				equiped.color = itemEquippedColorOriginal;
 			}
 		}
-		if (!DisplayModule.durabilityEnabled.Value || !(durability != null))
+		if (!DisplayModule.durabilityEnabled.Value || !durability || !durability.gameObject.activeSelf)
 		{
 			return;
 		}
@@ -384,8 +386,7 @@ internal static class ItemIcon
 			string value;
 			bool flag = qualityCache.TryGetValue(m_quality, out value);
 			float value2 = DisplayModule.itemQualitySymbolSize.Value;
-			string arg = GetQualitySymbol().ToString();
-			quality.text = (flag ? value : $"{m_quality}<size={value2.ToString(CultureInfo.InvariantCulture)}>{arg}</size>");
+			quality.text = (flag ? value : $"{m_quality}<size={value2.ToString(CultureInfo.InvariantCulture)}>{GetQualitySymbol()}</size>");
 			quality.textWrappingMode = TextWrappingModes.PreserveWhitespaceNoWrap;
 			quality.fontSize = (flag ? value2 : DefaultQualityStyle.fontSize);
 			quality.richText = !flag || DefaultQualityStyle.richText;

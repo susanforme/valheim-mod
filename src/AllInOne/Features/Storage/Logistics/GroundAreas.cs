@@ -32,7 +32,9 @@ internal static partial class LogisticsWorld
 		internal List<ZDO> Read(Vector3 position, float radius, bool storageOnly = false)
 		{
 			int version = CommunityPatch.SectorChanges.Version;
-			if (revision != version || !CommunityPatch.SectorChanges.Ready) { Clear(); revision = version; }
+			// WorldSectors.Fill uses FindObjects directly. The supported trader
+			// postfix appends rooms only to FindSectorObjects, outside this scan.
+			if (revision != version || !CommunityPatch.SectorChanges.CanQuery) { Clear(); revision = version; }
 			var sector = ZoneSystem.GetZone(position);
 			int extent = WorldSectors.Extent(radius);
 			if (!areas.TryGetValue((sector, extent), out var area))

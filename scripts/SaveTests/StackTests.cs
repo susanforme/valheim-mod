@@ -36,18 +36,18 @@ static class StackTests
 }
 namespace AllInOne
 {
-    static class SlotLock { public static bool IsLocked(Inventory inventory, ItemDrop.ItemData item) => item.Locked; }
+    static partial class SlotLock { public static bool IsLocked(Inventory inventory, ItemDrop.ItemData item) => item.Locked; }
 }
 namespace ExtraSlots
 {
-    class Inventory
+    partial class Inventory
     {
         public bool m_temoraryInventory { get; set; }
         public void UpdateTotalWeight() {}
         public List<ItemDrop.ItemData> m_inventory = [];
         public List<ItemDrop.ItemData> GetHotbar() => [];
     }
-    static class ItemDrop { public class ItemData { public bool Locked, Quick; public int m_stack = 2; public (int x,int y) m_gridPos = (0, 3); public float GetWeight() => 0; } }
+    static partial class ItemDrop { public partial class ItemData { public bool Locked, Quick; public int m_stack = 2; public Vector2i m_gridPos = new(0, 3); } }
     partial class Player
     {
         public static Player m_localPlayer = new();
@@ -64,9 +64,12 @@ namespace ExtraSlots
     {
         public static Inventory PlayerInventory = new();
         public static Slot GetItemSlot(ItemDrop.ItemData item) => item.Quick ? new() : null;
+        public static bool TryFindEmptyQuickSlot(out Slot slot) { slot = new(); return true; }
+        public static bool TryFindFreeSlotForItem(ItemDrop.ItemData item, out Slot slot) { slot = null; return false; }
         public static void ClearCachedItems() {}
         public class Slot
         {
+            public Vector2i GridPosition => new(0, 5);
             public bool IsQuickSlot => true;
             public bool IsEquipmentSlot => false;
             public bool IsMiscSlot => false;

@@ -173,6 +173,7 @@ public partial class DisplayModule : MonoBehaviour
 	{
 		Network.InteractionAuthority.ResetSession();
 		if (!instance) return;
+		ItemTooltip.ClearCache();
 		instance.wasEnabled = false;
 		MultiCraft.ResetSession();
 	}

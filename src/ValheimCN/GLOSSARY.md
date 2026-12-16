@@ -104,7 +104,7 @@
 
 ## MOD 装备稀有度
 
-下表适用于 MOD 实际定义的装备等级。`Legendary Trader` 是 ImmersiveTrader 的角色称号，沿用「传奇商人」。
+下表适用于 MOD 实际定义的装备等级。`Legendary Trader` 是角色称号，沿用「传奇商人」。
 
 | 英文 | 简中 |
 | --- | --- |

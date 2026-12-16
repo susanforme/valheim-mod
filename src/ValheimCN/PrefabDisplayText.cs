@@ -60,7 +60,7 @@ internal static class PrefabDisplayText
 
     internal static string TryTranslate(string text)
     {
-        string translated = ItemTooltipPatch.TryTranslateTraderScrollEffect(text) ?? TranslateText(text, translations);
+        string translated = TranslateText(text, translations);
         if (translated == null)
             return TranslateShipyardLabels(text);
         return translated.IndexOf('\n') >= 0 ? TranslateShipyardLabels(translated) ?? translated : translated;

@@ -46,7 +46,7 @@ check_scope((root / 'Features/Storage/Signs/SignModule.cs').read_text(),
             ['Search', 'Duration', 'TextColor'], ['Radius', 'Fuel', 'NoTags'])
 module = (encyclopedia / 'EncyclopediaModule.cs').read_text()
 assert 'Plugin.Enabled' not in module[module.index('bool RulesReady'):module.index('bool Active')]
-assert module.index('EncyclopediaGrant.Poll()') < module.index('if (!show)') < module.index('Indexing.IndexAll()')
+assert module.index('EncyclopediaGrant.Poll()') < module.index('if (!show)') < module.index('if (!Indexing.IndexFrame()) return')
 skills = (root / 'Features/Player/Skills/Configuration/ExtraSkillsConfig.cs').read_text()
 assert 'FarmingGrowthTimeDisplayEnabled = Local(' in skills and 'FarmingGrowthTimeDisplayUnlockLevel = SyncedInt(' in skills
 assert 'ForagingRespawnInfoEnabled = Local(' in skills and 'ForagingRespawnInfoUnlockLevel = SyncedInt(' in skills

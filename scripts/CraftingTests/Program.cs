@@ -1,12 +1,40 @@
 using System;
 using System.Collections.Generic;
 using AllInOne;
+using VNEI.Logic;
 using VNEI.UI;
 
 static void Require(bool ok, string message)
 {
 	if (!ok) throw new InvalidOperationException(message);
 }
+
+int entries = 0, completed = 0, disposed = 0;
+IEnumerable<byte> Catalog()
+{
+    try
+    {
+        for (int i = 1; i <= 5310 + 8540; ++i)
+        {
+            Require(++entries == i, "Duplicated or skipped catalog record.");
+            yield return 0;
+        }
+        completed++;
+    }
+    finally { disposed++; }
+}
+using (var canceled = new IndexBatch(Catalog()))
+    Require(!canceled.Advance(0) && entries == 1, "An expired frame should still make one step.");
+Require(disposed == 1 && completed == 0, "A world change should discard unfinished catalog work.");
+entries = 0;
+using (var resumed = new IndexBatch(Catalog()))
+{
+    for (int i = 1; i <= 5310; ++i)
+        Require(!resumed.Advance(0) && entries == i && completed == 0, "Partial catalog published early.");
+    Require(resumed.Advance(long.MaxValue) && entries == 13850 && completed == 1, "Incomplete synchronous finish.");
+}
+Require(disposed == 2, "Catalog iterator leaked.");
+Console.WriteLine("Catalog scheduling passed partial, canceled, restarted and synchronous completion checks.");
 
 var craftingGrid = PanelLayout.Fit(590, 660, PanelLayout.CraftingHeader);
 Require(craftingGrid == (11, 9, 1f), "The crafting grid should fill the panel at native inventory scale.");

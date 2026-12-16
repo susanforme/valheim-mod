@@ -39,6 +39,20 @@ static class SelectionChecks
 		ChestResult.Write(success, true, default);
 		check(success.Size() == 1 && ChestResult.Read(success).Success, "Changed positive receipt format.");
 		Console.WriteLine("Shared drag revalidation and chest reply compatibility passed.");
+		var record = new ZDO();
+		var live = new Container { m_nview = new(record) };
+		record.Set(SaveKeys.ChestReceipts, "ticket1ticket2ticket3");
+		live.m_lastRevision = record.DataRevision;
+		ChestResult.Forget(record, live, "ticket1");
+		check(live.m_lastRevision == record.DataRevision && record.GetString(SaveKeys.ChestReceipts) == "ticket2ticket3",
+			"A receipt-only revision forced the owner to reload or erased another receipt.");
+		++record.DataRevision;
+		ChestResult.Forget(record, live, "ticket2");
+		check(live.m_lastRevision != record.DataRevision, "Receipt cleanup marked a stale inventory current.");
+		record.Owner = false;
+		ChestResult.Forget(record, live, "ticket3");
+		check(record.GetString(SaveKeys.ChestReceipts) == "ticket3", "A former owner erased a receipt.");
+		Console.WriteLine("Receipt revisions preserve current inventory, stale detection and owner checks.");
 		var firstBox = new Container(2);
 		var otherBox = new Container();
 		var occupied = new Container();
@@ -107,8 +121,10 @@ static class SelectionChecks
 		Console.WriteLine("Single warehouse drops, full grid merge, split withdrawal and refill validation passed.");
 		foreach (bool marked in new[] { false, true })
 		{
-			var box = new Inventory("warehouse", null, 2, 1);
-			var stack = new Item { m_gridPos = new(1, 0), m_stack = 9, m_cheated = marked };
+			var zdo = new ZDO { DataRevision = 3 };
+			var container = new Container { m_nview = new(zdo), m_lastRevision = 2 };
+			var box = container.GetInventory();
+			var stack = new Item { m_gridPos = new(0, 0), m_stack = 9, m_cheated = marked };
 			box.m_inventory.Add(stack);
 			var drag = new ChestOrder { Kind = ActionKind.Take, Amount = 4, Expected = stack.Clone(),
 				Warehouse = true, Slot = stack.m_gridPos, Destination = new(2, 1), PlayerSlot = new(2, 1) };
@@ -124,12 +140,30 @@ static class SelectionChecks
 			var saved = snapshot.m_inventory[0];
 			saved.m_cheated = false;
 			saved.m_durability -= 0.009f;
-			ChestOrder.RestoreLiveValues(snapshot, box);
-			check(saved.m_cheated == marked && saved.m_durability == stack.m_durability &&
-				drag.Apply(snapshot) && saved.m_stack == 5 && stack.m_stack == 9, "Reload changed the owner's stack.");
-			saved.m_cheated = !marked;
-			ChestOrder.RestoreLiveValues(snapshot, box);
-			check(saved.m_cheated != marked, "Owner values leaked to a different stack.");
+			saved.m_shared = new() { m_maxStackSize = 9 };
+			var ownerCopy = ChestOrder.OwnerCopy(snapshot, container, zdo);
+			var current = ownerCopy.m_inventory[0];
+			check(current.m_cheated == marked && current.m_durability == stack.m_durability &&
+				drag.Apply(ownerCopy) && current.m_stack == 5 && stack.m_stack == 9, "Reload changed the owner's stack.");
+			var deposit = new ChestOrder { Kind = ActionKind.Put, Warehouse = true, Nearby = true,
+				Slot = ChestOrder.Any, Destination = ChestOrder.Any, PlayerSlot = new(1, 1), Amount = 1,
+				Offer = ChestOrder.Portion(stack, 1) };
+			var projected = ChestOrder.OwnerCopy(snapshot, container, zdo);
+			check(deposit.ValidWarehouse() && !deposit.Apply(snapshot) && deposit.Apply(projected) &&
+				projected.m_inventory[0].m_stack == 10, "A metadata revision broke a full-grid deposit.");
+			drag.Nearby = true;
+			drag.Expected = projected.m_inventory[0].Clone();
+			check(drag.ValidWarehouse() && drag.Apply(projected) && projected.m_inventory[0].m_stack == 6 && stack.m_stack == 9,
+				"Refill after deposit failed or modified live items before commit.");
+			drag.Expected = stack.Clone();
+			zdo.Owner = false;
+			check(ChestOrder.OwnerCopy(snapshot, container, zdo) == null, "Former owner supplied a live inventory.");
+			zdo.Owner = true;
+			saved.m_stack--;
+			check(ChestOrder.OwnerCopy(snapshot, container, zdo) == null && ChestOrder.OwnerCopy(null, container, zdo) == null,
+				"Missing data or changed stack accepted.");
+			snapshot.m_inventory.Clear();
+			check(ChestOrder.OwnerCopy(snapshot, container, zdo) == null, "An empty record replaced a non-empty live box.");
 			stack.m_cheated = !marked;
 			check(!drag.Apply(box) && stack.m_stack == 9, "Withdrawal accepted a replacement with a different flag.");
 			stack.m_cheated = marked;
@@ -201,8 +235,30 @@ static class SelectionChecks
 // Stand-ins for the game types used by ChestOrder. This checks the order
 // format and snapshot operations, not Valheim networking or item serialization.
 readonly record struct Vector2i(int x, int y);
+class ZDO
+{
+	public uint DataRevision;
+	public bool Owner = true;
+	private string receipts = "";
+	public bool IsOwner() => Owner;
+	public string GetString(string key) => key == SaveKeys.ChestReceipts ? receipts : throw new ArgumentException();
+	public void Set(string key, string value)
+	{
+		if (value == GetString(key)) return;
+		receipts = value;
+		++DataRevision;
+	}
+}
+class ZNetView(ZDO record)
+{
+	public ZDO GetZDO() => record;
+	public static implicit operator bool(ZNetView view) => view != null;
+}
 class Container(int width = 1)
 {
+	public uint m_lastRevision;
+	public bool m_loading { get; set; }
+	public ZNetView m_nview;
 	private readonly Inventory inventory = new("warehouse", null, width, 1);
 	public Inventory GetInventory() => inventory;
 	public string m_name => "chest";

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssetTargetFallback>net48</AssetTargetFallback>
+    <LangVersion>latest</LangVersion>
+    <Nullable>annotations</Nullable>
+    <Version>1.6.11</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace></RootNamespace>
+  </PropertyGroup>
+  <Import Project="../ValheimCommon/Shared.targets" />
+  <ItemGroup>
+    <PackageReference Include="JotunnLib" Version="2.30.3" GeneratePathProperty="true" ExcludeAssets="all" PrivateAssets="all" />
+    <Reference Include="Jotunn">
+      <HintPath>$(PkgJotunnLib)/lib/net462/Jotunn.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json;MagicaClothV2;UnityEngine.ImageConversionModule;UnityEngine.UnityWebRequestModule;UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

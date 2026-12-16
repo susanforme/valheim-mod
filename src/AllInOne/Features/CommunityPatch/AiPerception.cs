@@ -27,15 +27,23 @@ internal static class AiPerception
 	internal static void Check()
 	{
 		compatible = patched && QueryHooks.Exclusive(Sense());
+		foreach (var method in Helpers())
+			compatible &= QueryHooks.Exclusive(method);
+		if (!compatible) QueryHooks.Warn(typeof(BaseAI), "CanSenseTarget");
+	}
+
+	// Instance CanSenseTarget overloads are callers, never skipped helpers.
+	// Their prefixes (including Seasons' frozen-ocean check) still run first.
+	internal static IEnumerable<MethodInfo> Helpers()
+	{
 		foreach (var type in new[] { typeof(BaseAI), typeof(Character), typeof(Player) })
 		foreach (var method in type.GetMethods(BindingFlags.DeclaredOnly | BindingFlags.Instance |
 			BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public))
 		{
-			if (method.Name is "CanSenseTarget" or "CanSeeTarget" or "CanHearTarget" or
+			if (method.Name is "CanSeeTarget" or "CanHearTarget" or
 				"InInterior" or "IsPlayer" or "InDebugFlyMode" or "InGhostMode")
-				compatible &= QueryHooks.Exclusive(method);
+				yield return method;
 		}
-		if (!compatible) QueryHooks.Warn(typeof(BaseAI), "CanSenseTarget");
 	}
 
 	// Match Vector3.Distance and the game's strict comparisons (including NaN).

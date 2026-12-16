@@ -524,6 +524,13 @@ public static class InventoryPatches
 			}
 			if (Player.m_localPlayer != null && __instance == Player.m_localPlayer.GetInventory() && !_movingItemBetweenContainers)
 			{
+				// A failed discounted pickup must not fall through into a heavier slot.
+				if (AutomaticPickup.Current.Item == item)
+				{
+					if (AutomaticPickup.Current.Bag == null) return true;
+					__result = StoreToBackpack.TryStoreItem(Player.m_localPlayer, item, AutomaticPickup.Current.Bag);
+					return false;
+				}
 				if (CraftingContext.IsActive && !item.IsBackpack() && !item.TryGetBackpackItem(out var _) && CraftFromBackpack.CanCraftOutputToBackpack(Player.m_localPlayer, out var backpackInventory) && !StoreToBackpack.CanInventoryAccept(__instance, item, item.m_stack) && StoreToBackpack.TryStoreItem(Player.m_localPlayer, item, backpackInventory))
 				{
 					__result = true;

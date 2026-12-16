@@ -4,6 +4,8 @@
 
 [中文配置表](Configuration.md) · [内置 MOD 清单](MODS.md) · [模块迁移、F1 配置和联机设置](Modules.md) · [整合包预设](../../profiles/valheim.json)
 
+**48.1.5** 自动拾取从快捷栏下方开始，检查同款装备和拾取后负重。减少打开物品栏时重复的布局和说明刷新，修正附近仓库对箱子和库存状态的判断。联机请一起更新主插件和预加载器并重启。
+
 **48.1.4** 对准生产设备，按 **U** 关闭或恢复这一台的自动化。按键提示在原有「使用」下方，按键可在 F1 → 生产自动化 → 模式与通用规则中修改。设备状态随世界保存。房主、加入者和专服需一起更新主插件和预加载器并重启。[操作与联机权限](Modules.md#单台设备的自动化)
 
 **48.1.3** 按 F9 显示或收起附近生产设备的淡色范围圈。用工具锤放箱子时自动预览，切换建材后恢复原来的显示状态。可在 F1 → 生产自动化 → 倍率与显示中关闭「显示自动化范围」。
@@ -90,7 +92,7 @@
 
 本版同时修复自动喂食和增强建造菜单的补丁加载失败，兼容独立安装的 Server Devcommands 1.120.0。单机、房主、加入者和专服使用相同版本，安装主插件和预加载器。旧独立 MOD 的配置在首次启动时按等价关系导入。整合包仅分发 `Anonymous.AllInOne.defaults.cfg`，个人设置和专服设置保存在各自的 `Anonymous.AllInOne.cfg`。
 
-如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.1.4”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
+如果旧版启动时出现 `FieldAccessException` 或 `JToken.ToString` 的 `MissingMethodException`，请先备份角色和世界，将本机日志级别设为「信息」，更新并重启后确认日志出现“已加载 AllInOne v48.1.5”，再用存档副本检查装备槽、弹药槽和蓝图工具。如果日志出现 `Dropping ... invalid positioned items`，先核对角色背包，再检查当时的出生位置。已被游戏清理的世界对象需要从故障前的世界备份恢复。
 
 本版改用游戏材质显示船桨，并在木筏生成时添加座位。整合包还将 [More World Locations](https://thunderstore.io/c/valheim/p/warpalicious/More_World_Locations_AIO/changelog/) 更新到 5.2.7，修复港口资源和地下遗迹谜题。各端请一并更新该插件的 DLL、资源清单和 Bundles 目录。
 

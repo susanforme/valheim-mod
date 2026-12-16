@@ -50,6 +50,8 @@ public class Item
 
 	private Sprite icon;
 
+	private bool triedRender;
+
 	public bool IsKnown => isKnown || !Plugin.ShowOnlyKnown;
 
 	public bool IsSelfKnown { get; private set; }
@@ -73,16 +75,6 @@ public class Item
 		if ((bool)icon)
 		{
 			SetIcon(icon);
-		}
-		else if ((bool)prefab)
-		{
-			RenderManager.RenderRequest renderRequest = new RenderManager.RenderRequest(prefab)
-			{
-				Rotation = RenderManager.IsometricRotation,
-				TargetPlugin = mod,
-				UseCache = true
-			};
-			SetIcon(RenderManager.Instance.Render(renderRequest));
 		}
 	}
 
@@ -171,6 +163,25 @@ public class Item
 
 	public Sprite GetIcon()
 	{
+		// Most catalogue entries are never displayed. Render missing icons once
+		// on demand, including for explicit icon exports.
+		if (!icon && !triedRender && prefab)
+		{
+			triedRender = true;
+			try
+			{
+				SetIcon(RenderManager.Instance.Render(new RenderManager.RenderRequest(prefab)
+				{
+					Rotation = RenderManager.IsometricRotation,
+					TargetPlugin = mod,
+					UseCache = true
+				}));
+			}
+			catch (Exception error)
+			{
+				Log.LogError(internalName + Environment.NewLine + error);
+			}
+		}
 		return icon ? icon : Plugin.Instance.noIconSprite;
 	}
 

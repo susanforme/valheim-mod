@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using BepInEx;
 using UnityEngine;
@@ -9,6 +10,11 @@ namespace VNEI.Logic;
 
 public static class Indexing
 {
+	private static IndexBatch pending;
+	private static bool complete;
+
+	internal static bool InProgress => pending != null;
+
 	private static int currentKnownCount;
 
 	private static bool currentShowOnlyKnown;
@@ -39,6 +45,9 @@ public static class Indexing
 
 	internal static void Reset()
 	{
+		pending?.Dispose();
+		pending = null;
+		complete = false;
 		Items.Clear();
 		ItemsByPreLocalizedName.Clear();
 		ItemsByLocalizedName.Clear();
@@ -47,40 +56,54 @@ public static class Indexing
 		currentKnownCount = -1;
 	}
 
-	public static void IndexAll()
+	// Preserve synchronous completion for external callers of the original VNEI API.
+	public static void IndexAll() => Advance(long.MaxValue);
+
+	internal static bool IndexFrame() => Advance(Stopwatch.GetTimestamp() + Stopwatch.Frequency / 1000);
+
+	private static bool Advance(long deadline)
 	{
-		if (HasIndexed())
-		{
-			return;
-		}
+		if (complete) return true;
 		if (!ZNetScene.instance)
 		{
 			Log.LogWarning("Cannot index: ZNetScene.instance is null");
-			return;
+			return false;
 		}
-		Log.LogInfo("Index items and recipes");
-		ModNames.IndexModNames();
-		Dictionary<string, PieceTable> pieceTables = new Dictionary<string, PieceTable>();
-		List<GameObject> prefabs = GetPrefabs();
-		IndexItems(prefabs, pieceTables);
-		DisableItems(prefabs);
-		IndexRecipes();
-		IndexItemRecipes(prefabs, pieceTables);
-		foreach (RecipeInfo recipe in RecipeInfo.Recipes)
-		{
-			recipe.CalculateIsOnBlacklist();
-			recipe.CalculateWidth();
-		}
-		FavouritesSave.Load();
-		Log.LogInfo($"Loaded {GetActiveItems().Count()} items and {RecipeInfo.Recipes.Count} recipes");
+		pending ??= new IndexBatch(Build());
+		if (!pending.Advance(deadline)) return false;
+		pending.Dispose();
+		pending = null;
+		complete = true;
 		try
 		{
-			Indexing.IndexFinished?.Invoke();
+			IndexFinished?.Invoke();
 		}
 		catch (Exception data)
 		{
 			Log.LogError(data);
 		}
+		return true;
+	}
+
+	private static IEnumerable<byte> Build()
+	{
+		Log.LogInfo("Index items and recipes");
+		ModNames.IndexModNames();
+		yield return 0;
+		Dictionary<string, PieceTable> pieceTables = new Dictionary<string, PieceTable>();
+		List<GameObject> prefabs = GetPrefabs();
+		foreach (var step in IndexItems(prefabs, pieceTables)) yield return step;
+		foreach (var step in DisableItems(prefabs)) yield return step;
+		foreach (var step in IndexRecipes()) yield return step;
+		foreach (var step in IndexItemRecipes(prefabs, pieceTables)) yield return step;
+		foreach (RecipeInfo recipe in RecipeInfo.Recipes)
+		{
+			recipe.CalculateIsOnBlacklist();
+			recipe.CalculateWidth();
+			yield return 0;
+		}
+		FavouritesSave.Load();
+		Log.LogInfo($"Loaded {GetActiveItems().Count()} items and {RecipeInfo.Recipes.Count} recipes");
 	}
 
 	private static List<GameObject> GetPrefabs()
@@ -92,7 +115,7 @@ public static class Indexing
 		return list;
 	}
 
-	private static void IndexItems(List<GameObject> prefabs, Dictionary<string, PieceTable> pieceTables)
+	private static IEnumerable<byte> IndexItems(List<GameObject> prefabs, Dictionary<string, PieceTable> pieceTables)
 	{
 		AddItem(new Item("vnei_any_item", "$vnei_any_item", string.Empty, null, ItemType.Undefined, null));
 		AddItem(new Item("vnei_unknown_item", "$vnei_unknown_item", string.Empty, null, ItemType.Undefined, null));
@@ -109,6 +132,8 @@ public static class Indexing
 		DisableItem("vnei_no_station", "is not an item");
 		foreach (GameObject prefab in prefabs)
 		{
+			yield return 0;
+			if (!prefab) continue;
 			string name = prefab.name;
 			string text = string.Empty;
 			if (prefab.TryGetComponent<HoverText>(out var component))
@@ -166,8 +191,10 @@ public static class Indexing
 		}
 		foreach (PieceTable value in pieceTables.Values)
 		{
-			foreach (GameObject piece in value.m_pieces)
+			if (!value) continue;
+			foreach (GameObject piece in value.m_pieces.ToArray())
 			{
+				yield return 0;
 				if (!piece) continue;
 				TryAddItem(piece, (Piece i) => i.m_name, piece.name, ItemType.Piece, (Piece i) => i.m_description, (Piece i) => i.m_icon);
 				try
@@ -190,14 +217,12 @@ public static class Indexing
 		}
 	}
 
-	private static void DisableItems(List<GameObject> prefabs)
+	private static IEnumerable<byte> DisableItems(List<GameObject> prefabs)
 	{
 		foreach (GameObject prefab in prefabs)
 		{
-			if (prefab.TryGetComponent<Piece>(out var component) && GetItem(prefab.name) == null)
-			{
-				Log.LogDebug("not indexed piece " + component.name + ": not buildable");
-			}
+			yield return 0;
+			if (!prefab) continue;
 			if (prefab.TryGetComponent<Humanoid>(out var component2))
 			{
 				DisableArray(prefab, component2.m_defaultItems);
@@ -259,7 +284,6 @@ public static class Indexing
 				ItemDrop.ItemData itemData = component.m_itemData;
 				if (itemData != null && itemData.m_shared?.m_icons?.Length > 0)
 				{
-					Log.LogDebug("Not disabling item " + item.name + " because it has icons");
 					continue;
 				}
 			}
@@ -279,15 +303,16 @@ public static class Indexing
 		}
 	}
 
-	private static void IndexRecipes()
+	private static IEnumerable<byte> IndexRecipes()
 	{
 		if (!ObjectDB.instance)
 		{
 			Log.LogWarning("Cannot index recipes: ObjectDB.instance is null");
-			return;
+			yield break;
 		}
-		foreach (Recipe recipe in ObjectDB.instance.m_recipes)
+		foreach (Recipe recipe in ObjectDB.instance.m_recipes.ToArray())
 		{
+			yield return 0;
 			if (!recipe || !recipe.m_item || recipe.m_item.m_itemData?.m_shared == null) continue;
 			bool flag = WackysDatabaseCompat.HasRecipeEnableOverride(recipe);
 			if (!(recipe.m_enabled || flag))
@@ -312,10 +337,12 @@ public static class Indexing
 		}
 	}
 
-	private static void IndexItemRecipes(List<GameObject> prefabs, Dictionary<string, PieceTable> pieceTables)
+	private static IEnumerable<byte> IndexItemRecipes(List<GameObject> prefabs, Dictionary<string, PieceTable> pieceTables)
 	{
 		foreach (GameObject prefab in prefabs)
 		{
+			yield return 0;
+			if (!prefab) continue;
 			TryAddRecipeToItemsForEach(prefab, (Smelter i) => i.m_conversion, (Smelter s, Smelter.ItemConversion i) => new RecipeInfo(i, s));
 			TryAddRecipeToItemsForEach(prefab, (Fermenter i) => i.m_conversion, (Fermenter f, Fermenter.ItemConversion i) => new RecipeInfo(i, f));
 			TryAddRecipeToItemsForEach(prefab, (CookingStation i) => i.m_conversion, (CookingStation c, CookingStation.ItemConversion i) => new RecipeInfo(i, c));
@@ -378,8 +405,9 @@ public static class Indexing
 				Log.LogDebug("IndexItemRecipes: pieceTable " + pieceTable.Key + " is null");
 				continue;
 			}
-			foreach (GameObject piece in pieceTable.Value.m_pieces)
+			foreach (GameObject piece in pieceTable.Value.m_pieces.ToArray())
 			{
+				yield return 0;
 				Piece component5;
 				if (!piece)
 				{
@@ -466,7 +494,7 @@ public static class Indexing
 
 	public static bool HasIndexed()
 	{
-		return Items.Count > 0;
+		return complete;
 	}
 
 	public static void DisableItem(string name, string context)
@@ -475,7 +503,6 @@ public static class Indexing
 		if (item != null)
 		{
 			item.isActive = false;
-			Log.LogDebug("disabling " + name + ": " + context);
 		}
 	}
 
@@ -584,7 +611,7 @@ public static class Indexing
 
 	public static void UpdateKnown()
 	{
-		if (!Player.m_localPlayer)
+		if (!complete || !Player.m_localPlayer)
 		{
 			return;
 		}

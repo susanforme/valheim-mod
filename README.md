@@ -64,6 +64,10 @@ ValheimCN 的 `assets/` 嵌入插件 DLL，汉化词典直接从 DLL 加载。�
 pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 ```
 
+## 沉浸式商人
+
+[ImmersiveTrader](src/ImmersiveTrader/package/README.md) 由本仓库独立编译，沿用原插件标识和整合包目录。中英文词库内嵌，公共资源读取和语言判断复用 ValheimCommon。构建前可用 `python3 scripts/check-immersivetrader-localization.py` 校验译文，单独打包使用 `pwsh -File scripts/build.ps1 -Mode BuildMod -Project ImmersiveTrader`。
+
 ## 生物驯养
 
 AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟，野生时一餐维持 10 分钟，驯服后为 40 分钟。驯养规则和配方在 F1 的 AllInOne 中设置，联机时以服务器为准。首次启动时可导入原独立 MOD 的 `LetMeTameYou_*.yml`，导入后请在 AllInOne 中修改规则。详见[中文设置手册](docs/LetMeTameYou/README.md)。

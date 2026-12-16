@@ -132,31 +132,40 @@ public static class InventoryInteraction
 	[HarmonyPatch(typeof(Player), "AutoPickup")]
 	public static class Player_AutoPickup_PreventAutoPickupInExtraSlots
 	{
-		public static bool preventAddItem;
+		internal static bool Active { get; private set; }
+		public static bool preventAddItem => Active && SlotSettings.preventAutoPickup.Value;
 
-		[HarmonyPriority(800)]
-		private static void Prefix(Player __instance, out bool? __state)
+		internal readonly struct Scope : IDisposable
 		{
-			__state = preventAddItem;
-			preventAddItem = SlotSettings.preventAutoPickup.Value && __instance == Slots.CurrentPlayer;
-		}
+			private readonly bool previous;
+			private readonly (ItemDrop.ItemData, Inventory, Vector2i, float) priorPickup;
 
-		[HarmonyPriority(800)]
-		private static void Postfix(bool? __state)
-		{
-			if (__state.HasValue)
+			internal Scope(Player player)
 			{
-				preventAddItem = __state.Value;
+				previous = Active;
+				priorPickup = AutomaticPickup.Current;
+				AutomaticPickup.Current = default;
+				Active = player == Slots.CurrentPlayer && Settings.Ready;
+			}
+
+			public void Dispose()
+			{
+				AutomaticPickup.Current = priorPickup;
+				Active = previous;
 			}
 		}
 
-		private static void Finalizer(bool? __state)
-		{
-			if (__state.HasValue)
-			{
-				preventAddItem = __state.Value;
-			}
-		}
+		[HarmonyPriority(800)]
+		private static void Prefix(Player __instance, out Scope? __state) => __state = new Scope(__instance);
+
+		private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
+			instructions
+				.MethodReplacer(typeof(Inventory).GetMethod(nameof(Inventory.CanAddItem), new[] { typeof(ItemDrop.ItemData), typeof(int) }),
+					typeof(AutomaticPickup).GetMethod(nameof(AutomaticPickup.CanAdd), BindingFlags.NonPublic | BindingFlags.Static))
+				.MethodReplacer(typeof(ItemDrop.ItemData).GetMethod(nameof(ItemDrop.ItemData.GetWeight), new[] { typeof(int) }),
+					typeof(AutomaticPickup).GetMethod(nameof(AutomaticPickup.Weight), BindingFlags.NonPublic | BindingFlags.Static));
+
+		private static void Finalizer(Scope? __state) => __state?.Dispose();
 	}
 
 	[HarmonyPatch(typeof(Inventory), "SlotsUsedPercentage")]
@@ -193,14 +202,22 @@ public static class InventoryInteraction
 	private static class Inventory_FindEmptySlot_FindAppropriateSlot
 	{
 		[HarmonyPriority(800)]
-		private static void Prefix(Inventory __instance, out int? __state)
+		private static bool Prefix(Inventory __instance, out int? __state, ref Vector2i __result)
 		{
 			__state = null;
 			if (!__instance.m_temoraryInventory && __instance == Slots.PlayerInventory)
 			{
+				if (Player_AutoPickup_PreventAutoPickupInExtraSlots.Active && AutomaticPickup.Current.Item != null)
+				{
+					__result = AutomaticPickup.Current.Cell;
+					if (__result.x >= 0 && __instance.GetItemAt(__result.x, __result.y) != null)
+						__result = Slots.emptyPosition;
+					return false;
+				}
 				__state = __instance.m_height;
 				__instance.m_height = Slots.InventoryHeightPlayer;
 			}
+			return true;
 		}
 
 		[HarmonyPriority(800)]
@@ -827,6 +844,7 @@ public static class InventoryInteraction
 		[HarmonyPriority(800)]
 		private static void Postfix(Inventory __instance, ItemDrop.ItemData item, bool __runOriginal, ref bool __result)
 		{
+			if (AutomaticPickup.Current.Item == item) return;
 			if (!__instance.m_temoraryInventory && item?.m_shared != null && __instance == Slots.PlayerInventory && !__result && __runOriginal && !Player_AutoPickup_PreventAutoPickupInExtraSlots.preventAddItem && Slots.TryFindFreeSlotForItem(item, out var slot))
 			{
 				SlotSettings.LogDebug($"Inventory.AddItem_Item item {item.m_shared.m_name} found free slot {slot} {slot.GridPosition}");

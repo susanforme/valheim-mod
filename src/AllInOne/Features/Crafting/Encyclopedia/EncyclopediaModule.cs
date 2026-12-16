@@ -104,7 +104,7 @@ internal static class EncyclopediaModule
 		EncyclopediaGrant.Poll();
 		if (!show)
 		{
-			if (indexed || clientFailed) ResetClient();
+			if (indexed || Indexing.InProgress || clientFailed) ResetClient();
 			return;
 		}
 		if (inventory != InventoryGui.instance || attached != Plugin.AttachToCrafting() || knownOnly != Plugin.ShowOnlyKnown)
@@ -120,8 +120,8 @@ internal static class EncyclopediaModule
 			if (!indexed)
 			{
 				Plugin.Instance.LoadAssets();
+				if (!Indexing.IndexFrame()) return;
 				Plugin.isUiOpen = !Plugin.hideUIAtStartup.Value;
-				Indexing.IndexAll();
 				Indexing.UpdateKnown();
 				Plugin.GetMainUI().CreateBaseUI();
 				indexed = true;
@@ -152,6 +152,7 @@ internal static class EncyclopediaModule
 	{
 		EncyclopediaGrant.CancelPending();
 		if (indexed) Close();
+		else if (Indexing.InProgress) Indexing.Reset();
 		inventory = null;
 		clientFailed = false;
 	}

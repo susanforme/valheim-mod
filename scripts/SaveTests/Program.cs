@@ -5,6 +5,7 @@ using System.Globalization;
 GraveTests.Run();
 StackTests.Run();
 WeightTests.Run();
+PickupTests.Run();
 int checks = 0;
 void Check(bool condition, string scenario)
 {

@@ -35,7 +35,7 @@ internal sealed class SectorQueryCache
 			if (patch.owner == AllInOnePlugin.PluginGuid && method.DeclaringType == typeof(SectorQueryCache)) capture = true;
 			else if (patch.owner == ModHooks.Trader && method.Name == "Postfix" &&
 				method.DeclaringType?.FullName == "HypnoCode.Dungeons.KeepRoomsAlive" &&
-				ModHooks.Matches(patch.owner, "1.6.9", method.DeclaringType.Assembly)) rooms = true;
+				QueryHooks.KnownTrader(method.DeclaringType.Assembly)) rooms = true;
 		}
 		return capture && rooms;
 	}

@@ -120,8 +120,8 @@ internal class TrashModule
 		[HarmonyTranspiler]
 		private static IEnumerable<CodeInstruction> AutoPickupTranspiler(IEnumerable<CodeInstruction> instructions)
 		{
-			FieldInfo autoPickupField = AccessTools.DeclaredField(typeof(ItemDrop), "m_autoPickup");
-			MethodInfo operand = AccessTools.DeclaredMethod(typeof(TrashItemPlayerPatches), "ShouldAutoPickup");
+			FieldInfo autoPickupField = typeof(ItemDrop).GetField(nameof(ItemDrop.m_autoPickup));
+			MethodInfo operand = typeof(TrashItemPlayerPatches).GetMethod(nameof(ShouldAutoPickup));
 			return new CodeMatcher(instructions).MatchForward(false, new CodeMatch((CodeInstruction i) => i.LoadsField(autoPickupField))).InsertAndAdvance(new CodeInstruction(OpCodes.Dup)).Advance(1)
 				.InsertAndAdvance(new CodeInstruction(OpCodes.Ldarg_0))
 				.InsertAndAdvance(new CodeInstruction(OpCodes.Call, operand))
@@ -130,18 +130,9 @@ internal class TrashModule
 
 		public static bool ShouldAutoPickup(ItemDrop itemDrop, bool isAutoPickupable, Player player)
 		{
-			if (!itemDrop || itemDrop.m_itemData == null || itemDrop.m_itemData.m_shared == null)
-			{
-				return isAutoPickupable;
-			}
-			if (!AllInOne.Settings.Ready || player == null || player != Player.m_localPlayer || !StorageSettings.TrashConfig.PreventAutoPickupOfTrashFlaggedItems.Value)
-			{
-				return isAutoPickupable;
-			}
-			if (!isAutoPickupable)
-			{
-				return isAutoPickupable;
-			}
+			if (!isAutoPickupable || !itemDrop || !InventoryFeatures.AutomaticPickup.Allowed(player, itemDrop.m_itemData))
+				return false;
+			if (!StorageSettings.TrashConfig.PreventAutoPickupOfTrashFlaggedItems.Value) return true;
 			UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
 			return !playerConfig.IsItemNameConsideredTrashFlagged(itemDrop.m_itemData.m_shared);
 		}

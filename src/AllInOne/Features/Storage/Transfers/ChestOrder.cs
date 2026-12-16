@@ -10,6 +10,18 @@ internal enum ActionKind : byte { Put, Take, Move, Eat, Drop, Trash }
 
 internal static class ChestResult
 {
+	// Only the receipt changes. If the owner already has this exact
+	// revision, do not reload the just-committed inventory on the next
+	// scan. Loading can normalize stack flags and round durability.
+	internal static void Forget(ZDO chest, Container live, string token)
+	{
+		if (!chest.IsOwner()) return;
+		bool current = live && live.m_nview && live.m_nview.GetZDO() == chest &&
+			!live.m_loading && live.m_lastRevision == chest.DataRevision;
+		chest.Set(SaveKeys.ChestReceipts, chest.GetString(SaveKeys.ChestReceipts).Replace(token, ""));
+		if (current) live.m_lastRevision = chest.DataRevision;
+	}
+
 	internal static void Write(ZPackage packet, bool success, NetworkProtocol.ChestFailure failure)
 	{
 		packet.Write(success);
@@ -107,21 +119,26 @@ internal sealed class ChestOrder
 	private static bool SameData(Item a, Item b) => a.m_customData.Count == b.m_customData.Count &&
 		a.m_customData.All(pair => b.m_customData.TryGetValue(pair.Key, out string value) && pair.Value == value);
 
-	// Only for a validated snapshot of the owner's current revision. Loading a
-	// second time can clear a newly deposited flag or truncate durability.
-	internal static void RestoreLiveValues(Inventory snapshot, Inventory live)
+	// A prefab-derived snapshot lacks per-instance stack limits and may have
+	// normalized flags or truncated durability. Use the owner's actual stacks
+	// after proving every saved slot is present. Never overwrite a missing mod
+	// item, an unrecognized record or an unrelated local change.
+	internal static Inventory OwnerCopy(Inventory snapshot, Container box, ZDO record)
 	{
+		// UpdateUseVisual and receipts also bump DataRevision. A mismatch with
+		// m_lastRevision says nothing about whether the saved items changed.
+		if (!box || box.m_loading || !box.m_nview || box.m_nview.GetZDO() != record || !record.IsOwner()) return null;
+		var live = box.GetInventory();
+		if (snapshot == null || live == null || snapshot.m_inventory.Count != live.m_inventory.Count) return null;
 		for (int i = 0; i < snapshot.m_inventory.Count; ++i)
 		{
 			var saved = snapshot.m_inventory[i];
-			var current = i < live.m_inventory.Count ? live.m_inventory[i] : null;
+			var current = live.m_inventory[i];
 			if (current == null || current.m_gridPos != saved.m_gridPos) current = At(live, saved.m_gridPos);
-			if (current == null || current.m_equipped != saved.m_equipped ||
-				current.m_cheated == saved.m_cheated && current.m_durability == saved.m_durability) continue;
-			if (!SameSavedStack(saved, current)) continue;
-			saved.m_cheated = current.m_cheated;
-			saved.m_durability = current.m_durability;
+			if (current?.m_shared == null || current.m_equipped != saved.m_equipped ||
+				!SameSavedStack(saved, current)) return null;
 		}
+		return Copy(live);
 	}
 
 	// A shared chest refresh can replace every ItemData. Only rebind a cursor

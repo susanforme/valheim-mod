@@ -25,19 +25,20 @@ internal static class TerrainMeshJobs
 
 	// These outer hooks still execute in Harmony's original order. Only the
 	// numeric loop inside RebuildRenderMesh and the collider handoff change.
-	private static bool KnownWrapper(string target, string owner, MethodInfo method)
+	internal static bool KnownWrapper(string target, string owner, MethodInfo method)
 	{
 		var type = method?.DeclaringType;
 		if (type == null) return false;
-		string version = (target, owner, type.FullName, method.Name) switch
+		return (target, owner, type.FullName, method.Name) switch
 		{
-			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_TerrainColor", "Prefix" or "Finalizer") => "1.11.0",
-			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_UpdateProtectedHmap", "Postfix") => "1.11.0",
-			("RebuildRenderMesh", ModHooks.Trader, "ImmersiveTrader.Components.MokraGroundColours", "Postfix") => "1.6.9",
-			("RebuildCollisionMesh", ModHooks.Trader, "HypnoCode.ItIsle.LevPatches+Cut", "Postfix") => "1.6.9",
-			_ => null
+			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_TerrainColor", "Prefix" or "Finalizer") or
+			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_UpdateProtectedHmap", "Postfix")
+				=> ModHooks.Matches(owner, "1.11.0", type.Assembly),
+			("RebuildRenderMesh", ModHooks.Trader, "ImmersiveTrader.Components.MokraGroundColours", "Postfix") or
+			("RebuildCollisionMesh", ModHooks.Trader, "HypnoCode.ItIsle.LevPatches+Cut", "Postfix")
+				=> QueryHooks.KnownTrader(type.Assembly),
+			_ => false
 		};
-		return version != null && ModHooks.Matches(owner, version, type.Assembly);
 	}
 
 	private static bool Wrappers(MethodInfo method)
@@ -57,8 +58,10 @@ internal static class TerrainMeshJobs
 	{
 		callback = null;
 		if (info == null) return true;
-		if (info.Transpilers.Count != 0 || info.ILManipulators.Count != 0 || info.Finalizers.Count != 0 ||
-			info.Prefixes.Count != (interpolated ? 0 : 1) || info.Postfixes.Count != 1) return false;
+		if (info.Transpilers.Count != 0 || info.ILManipulators.Count != 0 || info.Finalizers.Count != 0) return false;
+		// Harmony can retain a method entry after the last patch is removed.
+		if (info.Prefixes.Count == 0 && info.Postfixes.Count == 0) return true;
+		if (info.Prefixes.Count != (interpolated ? 0 : 1) || info.Postfixes.Count != 1) return false;
 		var patch = info.Postfixes[0];
 		var method = patch.PatchMethod;
 		var type = method?.DeclaringType;
@@ -84,17 +87,24 @@ internal static class TerrainMeshJobs
 		var blend = ColorMethod(typeof(float), typeof(float));
 		var sector = ColorMethod(typeof(BiomeSector));
 		var biome = ColorMethod(typeof(Heightmap.Biome));
-		colors = colorHook && Wrappers(render) &&
-			blend?.GetMethodBody()?.GetILAsByteArray().Length == 157 &&
-			sector?.GetMethodBody()?.GetILAsByteArray().Length == 83 &&
-			biome?.GetMethodBody()?.GetILAsByteArray().Length == 176 &&
-			QueryHooks.Exclusive(sector) && SeasonColors(Harmony.GetPatchInfo(blend), true, out edge) &&
-			SeasonColors(Harmony.GetPatchInfo(biome), false, out _) &&
-			QueryHooks.Exclusive(typeof(DUtils).GetMethod("SmoothStep", flags, null, new[] { typeof(float), typeof(float), typeof(float) }, null));
+		// Identify the failed guard. Reporting every wrapper on the render method
+		// alone also implicates unrelated mods when only a helper has changed.
+		string rejected = null;
+		if (!colorHook) rejected = nameof(Render);
+		else if (!Wrappers(render)) rejected = nameof(Wrappers);
+		else if (blend?.GetMethodBody()?.GetILAsByteArray().Length != 157 ||
+			!SeasonColors(Harmony.GetPatchInfo(blend), true, out edge)) rejected = "GetBiomeColor(float,float)";
+		else if (sector?.GetMethodBody()?.GetILAsByteArray().Length != 83 ||
+			!QueryHooks.Exclusive(sector)) rejected = "GetBiomeColor(BiomeSector)";
+		else if (biome?.GetMethodBody()?.GetILAsByteArray().Length != 176 ||
+			!SeasonColors(Harmony.GetPatchInfo(biome), false, out _)) rejected = "GetBiomeColor(Biome)";
+		else if (!QueryHooks.Exclusive(typeof(DUtils).GetMethod("SmoothStep", flags, null,
+			new[] { typeof(float), typeof(float), typeof(float) }, null))) rejected = "DUtils.SmoothStep";
+		colors = rejected == null;
 		serialDistant = colors && (!QueryHooks.Exclusive(biome) || !BiomeMap.CompatibleSamplers(render));
 		bake = colors && bakeHook && Wrappers(QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh")) &&
 			Wrappers(QueryHooks.Unique(typeof(Heightmap), "Regenerate"));
-		if (!colors) QueryHooks.Warn(typeof(Heightmap), "RebuildRenderMesh");
+		if (!colors) QueryHooks.Warn(typeof(Heightmap), "RebuildRenderMesh", rejected);
 		else if (!bake) QueryHooks.Warn(typeof(Heightmap), "RebuildCollisionMesh");
 	}
 

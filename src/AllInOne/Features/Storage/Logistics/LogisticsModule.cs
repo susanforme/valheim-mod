@@ -44,7 +44,7 @@ internal static partial class LogisticsModule
 	internal static bool Reserved(ZDO zdo) => LogisticsAuthority.Reserved(zdo);
 
 	internal static bool CargoSource(Container box) => box &&
-		(box.m_wagon || box.GetComponentInParent<Vagon>() || box.GetComponentInParent<Ship>());
+		(box.m_wagon || box.GetComponentInParent<Vagon>(true) || box.GetComponentInParent<Ship>(true));
 
 	internal static bool IsStorage(Container box)
 	{
@@ -54,10 +54,12 @@ internal static partial class LogisticsModule
 
 	internal static bool StorageType(Container box)
 	{
-		if (box.GetComponentInParent<Player>() || box.GetComponentInParent<TombStone>() ||
-			box.GetComponentInParent<Incinerator>() || box.GetComponentInParent<PlanBuild.Plans.PlanPiece>() ||
+		// The server also calls this on inactive prefabs. Search the same
+		// hierarchy as the live instance, including the excluded ancestors.
+		if (box.GetComponentInParent<Player>(true) || box.GetComponentInParent<TombStone>(true) ||
+			box.GetComponentInParent<Incinerator>(true) || box.GetComponentInParent<PlanBuild.Plans.PlanPiece>(true) ||
 			box.m_defaultItems?.m_drops?.Count > 0) return false;
-		return CargoSource(box) || box.GetComponentInParent<Piece>() || box.m_name == "piece_chest_drawer";
+		return CargoSource(box) || box.GetComponentInParent<Piece>(true) || box.m_name == "piece_chest_drawer";
 	}
 
 	internal static bool Access(Container box, Player player) => player && box &&

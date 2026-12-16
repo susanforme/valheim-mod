@@ -162,8 +162,10 @@ static class GameCompatibility
             var args = apply.GetParameters().Select(p => p.ParameterType == typeof(ILGenerator) ? (object)il :
                 p.ParameterType == typeof(MethodBase) ? (object)method : code).ToArray();
             var result = ((IEnumerable<CodeInstruction>)apply.Invoke(null, args)).ToList();
+            var callOwner = type.Name == "Player_AutoPickup_PreventAutoPickupInExtraSlots"
+                ? plugin.GetType("AllInOne.InventoryFeatures.AutomaticPickup", true) : type;
             foreach (var call in expected.GroupBy(name => name))
-                if (result.Count(op => op.operand is MethodInfo m && m.DeclaringType == type && m.Name == call.Key) != call.Count())
+                if (result.Count(op => op.operand is MethodInfo m && m.DeclaringType == callOwner && m.Name == call.Key) != call.Count())
                     throw new Exception($"Missing or repeated {type}.{call.Key} in {method}");
             if (type.Name == "SpawnTimings" && rewrite == "Logging")
             {
@@ -181,6 +183,9 @@ static class GameCompatibility
                     throw new Exception("Dangling branch in " + method);
             count++;
         }
+        Verify(typeof(InventoryGrid), "UpdateGui", "InventoryFeatures.EquipmentPanel+InventoryGrid_UpdateGui_UpdateSlotsOnDirty", "Transpiler", "SizeGrid");
+        Verify(typeof(Player), "AutoPickup", "Storage.TrashModule+TrashItemPlayerPatches", "AutoPickupTranspiler", "ShouldAutoPickup");
+        Verify(typeof(Player), "AutoPickup", "InventoryFeatures.InventoryInteraction+Player_AutoPickup_PreventAutoPickupInExtraSlots", "Transpiler", "CanAdd", "Weight");
         Verify(typeof(WearNTear), "UpdateSupport", "CommunityPatch.SupportPairs", "Transpiler", "Evaluate");
         Verify(typeof(ItemDrop), "AutoStackItems", "Logistics.LogisticsLocks", "StackCandidates", "StackCandidate");
         Verify(typeof(WearNTear), "Start", "CommunityPatch.SupportGroups", "Attach", "Add");

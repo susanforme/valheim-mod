@@ -69,6 +69,7 @@ carried.Contents = null;
 Require(AllInOne.BackpackRuntime.WithContents(carried, 2) == 2, "Unreadable contents affected weight.");
 Console.WriteLine("Backpack base and contents weight passed.");
 EquipmentChecks.Run();
+BoneChecks.Run();
 
 var inventory = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../src/AllInOne/Features/Inventory"));
 string Read(string path) => File.ReadAllText(Path.Combine(inventory, path));

@@ -38,6 +38,12 @@ static class AiChecks
     {
         const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
         var sense = typeof(BaseAI).GetMethods().Single(m => m.Name == "CanSenseTarget" && m.IsStatic);
+        var wrapper = typeof(BaseAI).GetMethod("CanSenseTarget", [typeof(Character), typeof(bool)]);
+        var helpers = AiPerception.Helpers().ToHashSet();
+        Assert(wrapper is { IsStatic: false } && !helpers.Contains(wrapper) &&
+            helpers.Any(m => m.IsStatic && m.Name == "CanHearTarget") &&
+            helpers.Any(m => m.IsStatic && m.Name == "CanSeeTarget"),
+            "Keep Seasons on the outer caller while protecting both skipped helpers");
         using var game = ModuleDefinition.ReadModule(sense.Module.Assembly.Location);
         var (il, code) = Bindings.ReadBody(game, sense, new DynamicMethod("sense", typeof(void), Type.EmptyTypes));
         var patch = typeof(AiPerception).GetMethod("Transpiler", hidden);

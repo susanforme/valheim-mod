@@ -135,6 +135,10 @@ public class UserConfig
 		return true;
 	}
 
+	internal bool HasFavoriteSlots => favoritedSlots.Count > 0 || SlotLock.AnyLocked;
+	internal bool HasItemMarks => favoritedItems.Count > 0 || trashFlaggedItems.Count > 0 ||
+		StorageSettings.TrashConfig.AlwaysConsiderTrophiesTrashFlagged.Value;
+
 	public bool IsSlotFavorited(Vector2i position)
 	{
 		return SlotLock.IsLocked(position) || favoritedSlots.Contains(position);
