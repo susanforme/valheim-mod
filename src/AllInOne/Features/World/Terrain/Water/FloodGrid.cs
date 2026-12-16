@@ -152,6 +152,7 @@ internal sealed partial class FloodGrid
 		Array.Copy(ground, page.Ground, FloodPage.Count);
 		Array.Copy(original, page.Original, FloodPage.Count);
 		page.HasGround = true;
+		page.GroundChanged();
 		touched.Clear();
 		if (!page.Loaded && ready)
 		{
@@ -254,7 +255,7 @@ internal sealed partial class FloodGrid
 		{
 			if (state.Reclaimed[i])
 			{
-				p.Reclaimed[i] = true;
+				p.Reclaim(i);
 			}
 		}
 		for (int j = 0; j < FloodPage.Count; j++)
@@ -290,7 +291,7 @@ internal sealed partial class FloodGrid
 			{
 				if (reclaimed && !copyPages[k].Reclaimed[copyIndex[k]])
 				{
-					copyPages[k].Reclaimed[copyIndex[k]] = true;
+					copyPages[k].Reclaim(copyIndex[k]);
 					copyPages[k].Revision++;
 					touched.Add(copyPages[k]);
 				}
@@ -321,7 +322,7 @@ internal sealed partial class FloodGrid
 				for (int j = 0; j < num; j++)
 				{
 					FloodPage floodPage = copyPages[j];
-					floodPage.Reclaimed[copyIndex[j]] = true;
+					floodPage.Reclaim(copyIndex[j]);
 					floodPage.PersistDirty = true;
 					floodPage.Revision++;
 					touched.Add(floodPage);
@@ -349,8 +350,13 @@ internal sealed partial class FloodGrid
 		foreach (var page in touched)
 		{
 			page.Custom = page.Dungeon;
-			for (int i = 0; !page.Custom && i < FloodPage.Count; i++)
-				page.Custom = page.IsNode(i) && page.Ground[i] + page.Depth[i] < -Resolution;
+			if (page.Custom) continue;
+			foreach (int i in page.Candidates)
+			{
+				if (page.Ground[i] + page.Depth[i] >= -Resolution) continue;
+				page.Custom = true;
+				break;
+			}
 		}
 		touched.Clear();
 	}

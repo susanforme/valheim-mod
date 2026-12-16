@@ -77,6 +77,35 @@ work.Flush();
 Expect("failed callback must not block future updates", neighbor, neighbor);
 Console.WriteLine("Terrain surface batching and lifecycle passed");
 
+var queue = new TerrainVisualQueue<Tile>(calls.Add);
+for (int i = 0; i < 200; i++) queue.Schedule(original);
+queue.Schedule(neighbor);
+queue.Drain(10, () => false);
+Expect("one guaranteed refresh", original);
+queue.Schedule(original);
+queue.Drain(11, () => false);
+queue.Drain(13, () => false);
+Expect("defers optional work under load");
+queue.Drain(14, () => false);
+Expect("dirty tile cannot starve its neighbor", neighbor);
+queue.Cancel(original);
+queue.Schedule(replacement);
+queue.Drain(15, () => true);
+Expect("unload drops the queued surface", replacement);
+queue.Schedule(original);
+queue.Schedule(neighbor);
+queue.Schedule(replacement);
+int spare = 2;
+queue.Drain(17, () => spare-- > 0);
+Expect("stop when shared budget runs out", original, neighbor);
+queue.Clear();
+queue.Schedule(original);
+queue.Drain(int.MaxValue, () => false);
+queue.Schedule(neighbor);
+queue.Drain(int.MinValue + 3, () => false);
+Expect("new session and frame counter rollover", original, neighbor);
+Console.WriteLine("Terrain visual deadlines passed");
+
 sealed class Tile(int zone)
 {
 	internal readonly int Zone = zone;

@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using UnityEngine;
 
@@ -8,17 +9,36 @@ namespace AllInOne.CommunityPatch;
 [HarmonyPatch]
 internal static class WorldBudget
 {
-	private static int decision, skipped, cooldown, immediate, placing;
-	private static bool defer;
+	private static int immediate, placing;
+	private static GhostPacing ghosts;
+	private static LocationProxy current;
+	private sealed class Waiting { internal int? First; }
+	private static ConditionalWeakTable<LocationProxy, Waiting> pending = new();
 	private static FrameBudget locations;
+	private static ProxyPacing proxies;
 	private static float lastSweep, nextPrune;
+
+	internal static bool BeginFrame()
+	{
+		var world = ZNet.instance;
+		bool playing = world && !world.HaveStopped && ScenePacing.Limited;
+		FrameBudget.Advance(Time.frameCount, Time.unscaledDeltaTime * 1000d,
+			playing ? Rules.AdaptiveCeiling.Value : 0, Settings.Dedicated);
+		return playing;
+	}
 
 	internal static void Reset()
 	{
-		decision = -1;
-		locations = FrameBudget.Shared = default;
+		ghosts = default;
+		current = null;
+		pending = new();
+		locations = default;
+		proxies = default;
+		FrameBudget.Reset();
+		SceneCleanup.Reset();
+		LocationWarmup.Reset();
 		Client.DisplayWork.Reset();
-		skipped = cooldown = immediate = placing = 0;
+		immediate = placing = 0;
 		lastSweep = float.NegativeInfinity;
 		nextPrune = 0;
 		deferred = empty = -1;
@@ -30,15 +50,13 @@ internal static class WorldBudget
 		__state = 0;
 		if (!Settings.Ready) return true;
 		// A multiplayer tick may visit multiple peers. Give them the same decision.
-		if (decision != Time.frameCount)
+		int frame = Time.frameCount;
+		if (ghosts.Delay(frame, Time.unscaledDeltaTime * 1000f > Rules.Zones.Value,
+			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations.Value)))
 		{
-			decision = Time.frameCount;
-			defer = skipped < 10 && (cooldown > 0 || Time.unscaledDeltaTime * 1000f > Rules.Zones.Value ||
-				Rules.Locations.Value > 0 && locations.Exhausted(decision, Stopwatch.GetTimestamp(), Rules.Locations.Value));
-			skipped = defer ? skipped + 1 : 0;
-			if (cooldown > 0) --cooldown;
+			__result = false;
+			return false;
 		}
-		if (defer) { __result = false; return false; }
 		__state = Stopwatch.GetTimestamp();
 		return true;
 	}
@@ -47,7 +65,7 @@ internal static class WorldBudget
 	private static void Cost(long __state)
 	{
 		if (__state != 0 && Stopwatch.GetTimestamp() - __state > FrameBudget.Ticks(Rules.Zones.Value))
-			cooldown = Rules.Cooldown.Value;
+			ghosts.Cooldown(Rules.Cooldown.Value);
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(LocationProxy), "SetLocation")]
@@ -74,7 +92,7 @@ internal static class WorldBudget
 	{
 		long ticks = Stopwatch.GetTimestamp();
 		locations.End(Time.frameCount, ticks);
-		FrameBudget.Shared.End(Time.frameCount, ticks);
+		FrameBudget.EndShared(Time.frameCount, ticks);
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
@@ -95,10 +113,12 @@ internal static class WorldBudget
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
-	private static void Begin(out bool __state)
+	private static void Begin(ZoneSystem __instance, int hash, out bool __state)
 	{
 		__state = Settings.Ready && Rules.Locations.Value > 0;
-		if (__state) BeginLocation();
+		if (!__state) return;
+		BeginLocation();
+		if (LocationWarmup.Large(__instance.GetLocation(hash))) proxies.Charge(Time.frameCount);
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
@@ -107,16 +127,32 @@ internal static class WorldBudget
 		if (__state) EndLocation();
 	}
 
+	// ShouldDelay receives only a prefab hash. Different instances of the same
+	// prefab must not inherit each other's wait time, even on a nested spawn.
+	[HarmonyPrefix, HarmonyPatch(typeof(LocationProxy), "SpawnLocation")]
+	private static void Push(LocationProxy __instance, out LocationProxy __state)
+	{
+		__state = current;
+		current = __instance;
+	}
+
+	[HarmonyFinalizer, HarmonyPatch(typeof(LocationProxy), "SpawnLocation")]
+	private static void Pop(LocationProxy __state) => current = __state;
+
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "ShouldDelayProxyLocationSpawning")]
 	private static void Delay(ZoneSystem __instance, int hash, ref bool __result)
 	{
 		// Only defer the proxy. LocationProxy marks its own ZDO as loading and
 		// retries on Update. Never interrupt the authoritative object loop or
 		// delay explicit SetLocation calls made outside a full world placement.
-		if (__result || !Settings.Ready || (immediate > 0 && placing == 0) ||
-			Rules.Locations.Value <= 0 || !locations.Exhausted(Time.frameCount, Stopwatch.GetTimestamp(), Rules.Locations.Value)) return;
-		if (!Settings.Dedicated && (!Player.m_localPlayer || Player.m_localPlayer.IsTeleporting())) return;
-		if (__instance.GetLocation(hash) != null) __result = true;
+		if (__result || !current || !ScenePacing.Limited || Rules.Locations.Value <= 0 || (immediate > 0 && placing == 0)) return;
+		var location = __instance.GetLocation(hash);
+		if (location == null) return;
+		int frame = Time.frameCount;
+		var wait = pending.GetOrCreateValue(current);
+		__result = proxies.Delay(frame, immediate > 0, placing > 0, LocationWarmup.Large(location),
+			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations.Value), ref wait.First);
+		if (!__result) pending.Remove(current);
 	}
 
 	internal static bool Sweep()

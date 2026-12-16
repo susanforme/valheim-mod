@@ -15,7 +15,7 @@ internal static class Compass
 	private static ConfigEntry<int> offset;
 	private static ConfigEntry<KeyboardShortcut> toggle;
 	private static ConfigEntry<Color> ink, pinColor, needle;
-	private static readonly Filter IgnoreNames = new(), IgnoreTypes = new(), FullSize = new();
+	private static readonly CompassFilter IgnoreNames = new(), IgnoreTypes = new(), FullSize = new();
 	private static readonly List<Mark> Marks = new();
 
 	// Private game fields in some builds. Keep bindings out of config registration on a dedicated server.
@@ -34,7 +34,8 @@ internal static class Compass
 	private static Texture2D ruler;
 	private static readonly GUIContent[] Titles = new GUIContent[8];
 	private static readonly HashSet<string> Prepared = new(StringComparer.Ordinal);
-	private static string language, focusName, focusText;
+	private static string language, focusName;
+	private static GUIContent focusText, fallbackIcon;
 	private static float focusDistance;
 	private static bool warmTitles;
 	private static float combatUntil, refresh;
@@ -68,9 +69,9 @@ internal static class Compass
 		ink = Bind("Color", new Color(1f,.87f,.62f), Loc.T("Compass.Compass_Color"), Loc.T("Compass.Color"));
 		pinColor = Bind("PinColor", Color.white, Loc.T("Compass.Pin_Color"), Loc.T("Compass.Pin_Color_2"));
 		needle = Bind("Needle", Color.yellow, Loc.T("Compass.Center_Mark_Color"), Loc.T("Compass.Needle"));
-		IgnoreNames.Bind("IgnoreNames", Loc.T("Compass.Pin_Names"), "");
-		IgnoreTypes.Bind("IgnoreTypes", Loc.T("Compass.Pin_Types"), "Shout,Ping");
-		FullSize.Bind("FullSize", Loc.T("Compass.Always_Visible"), "");
+		BindFilter(IgnoreNames, "IgnoreNames", Loc.T("Compass.Pin_Names"), "");
+		BindFilter(IgnoreTypes, "IgnoreTypes", Loc.T("Compass.Pin_Types"), "Shout,Ping");
+		BindFilter(FullSize, "FullSize", Loc.T("Compass.Always_Visible"), "");
 		hideMist = Bind("HideInMist", false, Loc.T("Compass.Hide_Compass_in_Mist"), Loc.T("Compass.Hide_In_Mist"));
 		hideFog = Bind("HideInFog", false, Loc.T("Compass.Hide_Compass_in_Fog"), Loc.T("config.Compass.HideInFog.help"));
 		hideRunning = Bind("HideRunning", false, Loc.T("Compass.Hide_Compass_While_Running"), Loc.T("Compass.Hide_Running"));
@@ -82,29 +83,12 @@ internal static class Compass
 		VehicleNames.Bind();
 	}
 
-	private sealed class Filter
+	private static void BindFilter(CompassFilter filter, string key, string name, string initial)
 	{
-		private string[] patterns = Array.Empty<string>();
-		internal void Bind(string key, string name, string initial)
-		{
-			var entry = Settings.Module("Compass - Filters", key, initial, Loc.T("Compass.Compass_pin_filter"), name,
-				Loc.T("config.Compass.Compass_Filters.help"), local: true);
-			void Load() => patterns = entry.Value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-			entry.SettingChanged += (_, _) => Load();
-			Load();
-		}
-		internal bool Matches(string text)
-		{
-			if (string.IsNullOrEmpty(text)) return false;
-			foreach (var pattern in patterns)
-			{
-				var key = pattern.Trim();
-				if (key.StartsWith("*") ? text.EndsWith(key.Substring(1), StringComparison.OrdinalIgnoreCase)
-					: key.EndsWith("*") ? text.StartsWith(key.Substring(0, key.Length - 1), StringComparison.OrdinalIgnoreCase)
-					: text.Equals(key, StringComparison.OrdinalIgnoreCase)) return true;
-			}
-			return false;
-		}
+		var entry = Settings.Module("Compass - Filters", key, initial, Loc.T("Compass.Compass_pin_filter"), name,
+			Loc.T("config.Compass.Compass_Filters.help"), local: true);
+		entry.SettingChanged += (_, _) => filter.Load(entry.Value);
+		filter.Load(entry.Value);
 	}
 
 	private struct Mark
@@ -118,10 +102,18 @@ internal static class Compass
 
 	internal static void Tick()
 	{
-		if (!player || !map || !Enabled) return;
+		if (!player || !map || !Enabled)
+		{
+			Hide();
+			return;
+		}
 		if (!GameplayWindows.AnyOpen && !InventoryGui.IsVisible() && !TextInput.IsVisible() && (!Chat.instance || !Chat.instance.HasFocus()) &&
 			toggle.Value.IsDown()) visible.Value = !visible.Value;
-		if (!visible.Value) return;
+		if (!visible.Value)
+		{
+			Hide();
+			return;
+		}
 		if (hideCombat.Value && (player.InAttack() || player.IsStaggering())) combatUntil = Time.time + combatDelay.Value;
 		if (Time.unscaledTime < refresh) return;
 		refresh = Time.unscaledTime + .2f;
@@ -130,32 +122,52 @@ internal static class Compass
 			|| (hideIndoors.Value && (player.InInterior() || player.InShelter())) || (hideRunning.Value && player.IsRunning());
 		Marks.Clear();
 		if (hidden || !HasMap) return;
-		foreach (var pin in Access.Pins(map))
-			if (!PortalPins.IsDynamic(pin)) Add(pin, pos);
-		foreach (var pin in Access.Locations(map).Values) Add(pin, pos);
-		if (players.Value) foreach (var pin in Access.Players(map)) Add(pin, pos);
-		foreach (var pin in Access.Pings(map)) Add(pin, pos);
-		foreach (var pin in Access.Shouts(map)) Add(pin, pos);
-		if (Access.Death(map) != null && !Access.Pins(map).Contains(Access.Death(map))) Add(Access.Death(map), pos);
+		try
+		{
+			var shown = Access.Visible(map);
+			foreach (var pin in Access.Pins(map)) Add(pin, pos, shown);
+			foreach (var pin in Access.Locations(map).Values) Add(pin, pos, shown);
+			if (players.Value) foreach (var pin in Access.Players(map)) Add(pin, pos, shown);
+			foreach (var pin in Access.Pings(map)) Add(pin, pos, shown);
+			foreach (var pin in Access.Shouts(map)) Add(pin, pos, shown);
+			Add(Access.Death(map), pos, shown);
+		}
+		finally { CompassPins.EndScan(); }
 		if (dynamicHud.Value) PortalPins.Collect(pos);
 		Marks.Sort((a,b) => b.Distance.CompareTo(a.Distance));
 		PrepareText();
 	}
 
-	private static void Add(Minimap.PinData pin, Vector3 pos)
+	private static void Hide()
 	{
-		if (pin == null || pin.m_checked || !pin.m_icon || pin.m_type == Minimap.PinType.Player && !players.Value) return;
-		int type = (int)pin.m_type;
-		if (type >= 0 && type < Access.Visible(map).Length && !Access.Visible(map)[type]) return;
-		Add(pos, pin.m_pos, pin.m_name, pin.m_icon, pinColor.Value, pin.m_type.ToString());
+		if (Marks.Count > 0) Marks.Clear();
+		refresh = 0;
 	}
 
-	internal static void Add(Vector3 pos, Vector3 target, string name, Sprite icon, Color tint, string type)
+	private static void Add(Minimap.PinData pin, Vector3 pos, bool[] shown)
+	{
+		if (pin == null || pin.m_checked || pin.m_type == Minimap.PinType.Player && !players.Value) return;
+		int type = (int)pin.m_type;
+		if (type >= 0 && type < shown.Length && !shown[type]) return;
+		Add(pos, pin.m_pos, pin.m_name, pin.m_icon, pinColor.Value, null, pin);
+	}
+
+	internal static void Add(Vector3 pos, Vector3 target, string name, Sprite icon, Color tint, string type, Minimap.PinData pin = null)
 	{
 		Vector3 delta = target - pos;
 		float distance = Mathf.Sqrt(delta.x * delta.x + delta.z * delta.z);
-		if (!(distance >= min.Value && distance <= max.Value) || IgnoreTypes.Matches(type)) return;
-		name = Localization.instance.Localize(name ?? "").RemoveRichTextTags();
+		if (!(distance >= min.Value && distance <= max.Value)) return;
+		if (pin != null)
+		{
+			if (!CompassPins.FirstVisit(pin) || PortalPins.IsDynamic(pin) || !icon) return;
+			type = CompassPins.TypeName(pin.m_type);
+		}
+		if (IgnoreTypes.Matches(type)) return;
+		if (!string.IsNullOrEmpty(name))
+		{
+			name = Localization.instance.Localize(name);
+			if (name.IndexOf('<') >= 0) name = name.RemoveRichTextTags();
+		}
 		if (IgnoreNames.Matches(name)) return;
 		float ratio = FullSize.Matches(type) || FullSize.Matches(name) ? 1 : Mathf.Lerp(1, smallest.Value, distance / max.Value);
 		var mark = new Mark { Angle = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg, Distance = distance,
@@ -198,7 +210,10 @@ internal static class Compass
 		label = new GUIStyle(source) { alignment = TextAnchor.MiddleCenter, richText = false, fontSize = fontSize };
 		language = Loc.CurrentLanguage;
 		for (int i = 0; i < Titles.Length; ++i) Titles[i] = new GUIContent(Loc.T(Directions[i]));
-		focusName = focusText = null;
+		// GUI.Label(string) rebuilds GUIContent.Temp's whitespace suffix on every repaint.
+		fallbackIcon ??= new GUIContent("◆");
+		focusText ??= new GUIContent();
+		focusName = null;
 		warmTitles = true;
 		Prepared.Clear();
 	}
@@ -278,7 +293,7 @@ internal static class Compass
 					float u = x+angle*4*s, d = mark.Size*s;
 					GUI.color = mark.Tint;
 					if (mark.Texture) GUI.DrawTextureWithTexCoords(new Rect(u-d/2,y+24*s-d/2,d,d), mark.Texture, mark.UV);
-					else GUI.Label(new Rect(u-12*s,y+11*s,24*s,26*s),"◆",label);
+					else GUI.Label(new Rect(u-12*s,y+11*s,24*s,26*s),fallbackIcon,label);
 					if (Mathf.Abs(angle) <= nearest) { nearest = Mathf.Abs(angle); focus = mark; }
 				}
 			}
@@ -289,7 +304,7 @@ internal static class Compass
 				{
 					focusName = focus.Name;
 					focusDistance = focus.Distance;
-					focusText = Loc.T("Compass.m", focusName, focusDistance);
+					focusText.text = Loc.T("Compass.m", focusName, focusDistance);
 				}
 				GUI.color = Color.white;
 				GUI.Label(new Rect(x-170*s,y+38*s,340*s,26*s), focusText, label);
@@ -301,11 +316,14 @@ internal static class Compass
 	internal static void Reset()
 	{
 		Marks.Clear();
+		Marks.Capacity = 0;
+		CompassPins.Reset();
 		Prepared.Clear();
 		if (ruler) UnityEngine.Object.Destroy(ruler);
 		ruler = null;
 		label = null;
-		language = focusName = focusText = null;
+		language = focusName = null;
+		focusText = fallbackIcon = null;
 		refresh = combatUntil = 0;
 		hidden = false;
 	}

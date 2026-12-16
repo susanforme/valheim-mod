@@ -39,9 +39,57 @@ internal struct FrameBudget
 	internal readonly long Deadline(int now, long ticks, double milliseconds) =>
 		ticks + Math.Max(0, Ticks(milliseconds) - Used(now, ticks));
 
-	// Only optional visual work consults this balance. Client display settings
-	// cannot throttle world generation, collision updates or network processing.
+	// Shared by both roles of a listen server. Optional work checks the balance.
+	// Authoritative operations finish normally even when they overrun it.
 	internal static FrameBudget Shared;
+	private static double cadence, allowance;
+	private static int updated;
+
+	internal static void Reset()
+	{
+		Shared = default;
+		cadence = allowance = 0;
+		updated = -1;
+	}
+
+	// Run from Update, not FixedUpdate. Unscaled frame intervals include VSync
+	// and GPU waits, so they are a pacing signal, never an estimate of CPU time.
+	// Track sustained changes slowly on the way up. A hitch must not immediately
+	// earn a larger slice on the next frame. No history buffer or per-task timer.
+	internal static void Advance(int frameIndex, double intervalMs, double ceiling, bool dedicated)
+	{
+		if (!(ceiling > 0 && ceiling <= 10))
+		{
+			cadence = allowance = 0;
+			return;
+		}
+		if (allowance > 0 && updated == frameIndex) return;
+		updated = frameIndex;
+		double fastest = dedicated ? 1000d / 60 : 1000d / 240;
+		const double slowest = 1000d / 30;
+		if (!(intervalMs > 0 && intervalMs < 250))
+			intervalMs = cadence > 0 ? cadence : 1000d / 60;
+		double sample = Math.Min(slowest, Math.Max(fastest, intervalMs));
+		if (cadence == 0) cadence = sample;
+		double ratio = intervalMs / cadence;
+		cadence += (sample - cadence) * (sample < cadence ? .2 : .015);
+		double target = Math.Min(ceiling, cadence * .16);
+		if (ratio > 1.2)
+			allowance = Math.Max(Math.Min(.25, target), Math.Min(allowance, target) * (ratio > 1.6 ? .5 : .8));
+		else
+			allowance = allowance == 0 ? target : Math.Min(target, allowance + target * .05);
+	}
+
+	internal static bool Adaptive => allowance > 0;
+	internal static double RemainingMs => !Adaptive ? double.PositiveInfinity :
+		Math.Max(0, allowance - Shared.Used(Time.frameCount, Stopwatch.GetTimestamp()) * (1000d / Stopwatch.Frequency));
+
+	internal static void EndShared(int now, long ticks)
+	{
+		Shared.End(now, ticks);
+		if (Adaptive && PerformanceMetrics.Enabled && Shared.depth == 0 && Shared.frame == now)
+			FrameTrace.Budget(allowance, Shared.spent);
+	}
 
 	internal readonly struct Slice : IDisposable
 	{
@@ -52,8 +100,9 @@ internal struct FrameBudget
 			Shared.Begin(Time.frameCount, start);
 		}
 
-		internal long Deadline(double milliseconds) => Shared.Deadline(Time.frameCount, Start, milliseconds);
-		public void Dispose() => Shared.End(Time.frameCount, Stopwatch.GetTimestamp());
+		internal long Deadline(double milliseconds) =>
+			Shared.Deadline(Time.frameCount, Start, Adaptive ? Math.Min(allowance, milliseconds) : milliseconds);
+		public void Dispose() => EndShared(Time.frameCount, Stopwatch.GetTimestamp());
 	}
 
 	internal static Slice Enter() => new(Stopwatch.GetTimestamp());

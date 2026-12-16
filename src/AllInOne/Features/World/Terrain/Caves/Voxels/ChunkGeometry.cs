@@ -41,7 +41,7 @@ internal partial class VoxelZone
 			GameObject gameObject = new GameObject($"chunk_{chunkKey.x}_{chunkKey.y}_{chunkKey.z}");
 			gameObject.layer = _layer;
 			gameObject.transform.SetParent(Root.transform, worldPositionStays: false);
-			gameObject.AddComponent<MeshFilter>();
+			var filter = gameObject.AddComponent<MeshFilter>();
 			MeshRenderer meshRenderer = gameObject.AddComponent<MeshRenderer>();
 			meshRenderer.motionVectorGenerationMode = MotionVectorGenerationMode.Camera;
 			if (_material != null)
@@ -66,6 +66,8 @@ internal partial class VoxelZone
 			value = new Chunk
 			{
 				GameObject = gameObject,
+				Filter = filter,
+				Renderer = meshRenderer,
 				Collider = SourceHeightmap.gameObject.AddComponent<MeshCollider>()
 			};
 			value.Collider.enabled = false;
@@ -74,7 +76,7 @@ internal partial class VoxelZone
 			{
 				meshFilter.sharedMesh = sharedMesh;
 			}
-			value.Collider.cookingOptions = MeshColliderCookingOptions.CookForFasterSimulation | MeshColliderCookingOptions.EnableMeshCleaning | MeshColliderCookingOptions.WeldColocatedVertices | MeshColliderCookingOptions.UseFastMidphase;
+			value.Collider.cookingOptions = Cooking;
 			_chunks[chunkKey] = value;
 		}
 		Vector3 vector = Origin - SourceHeightmap.transform.position;
@@ -103,7 +105,6 @@ internal partial class VoxelZone
 			DropChunk(chunkKey, value);
 			return;
 		}
-		MeshFilter component = value.GameObject.GetComponent<MeshFilter>();
 		AbandonBake(chunkKey, value);
 		Mesh mesh = new Mesh
 		{
@@ -113,20 +114,19 @@ internal partial class VoxelZone
 		mesh.SetNormals(normals);
 		mesh.SetColors(colors);
 		mesh.SetUVs(0, uvs);
-		mesh.SetTriangles(triangles, 0);
+		mesh.SetTriangles(triangles, 0, calculateBounds: true);
 		if (_needTangents)
 		{
 			SetTangents(mesh, vertices);
 		}
-		mesh.RecalculateBounds();
-		component.sharedMesh = mesh;
+		value.Filter.sharedMesh = mesh;
 		if (bakeOffThread)
 		{
 			int meshId = mesh.GetInstanceID();
 			value.Baking = mesh;
 			value.Bake = Task.Run(() =>
 			{
-				Physics.BakeMesh(meshId, convex: false, MeshColliderCookingOptions.CookForFasterSimulation | MeshColliderCookingOptions.EnableMeshCleaning | MeshColliderCookingOptions.WeldColocatedVertices | MeshColliderCookingOptions.UseFastMidphase);
+				Physics.BakeMesh(meshId, convex: false, Cooking);
 			});
 			_baking.Add(chunkKey);
 			if (flag)
@@ -283,8 +283,8 @@ internal partial class VoxelZone
 
 	private void SetTangents(Mesh mesh, List<Vector3> vertices)
 	{
-		Vector4[] vanillaTangents = _vanillaTangents;
-		if (vanillaTangents != null)
+		var vanillaTangents = _vanillaTangents;
+		if (vanillaTangents.Count != 0)
 		{
 			int width = SourceHeightmap.m_width;
 			int num = width + 1;

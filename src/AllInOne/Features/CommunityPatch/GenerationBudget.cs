@@ -14,9 +14,11 @@ internal struct CreationBudget(int milliseconds, int count = 0)
 
 	internal bool Started => deadline != 0;
 	internal bool Waiting => duration > 0 && deadline == 0;
-	internal void Start(long ticks)
+	internal void Start(long ticks, double availableMs = double.PositiveInfinity)
 	{
-		if (Waiting) deadline = ticks + duration;
+		if (!Waiting) return;
+		long available = double.IsPositiveInfinity(availableMs) ? duration : FrameBudget.Ticks(System.Math.Max(0, availableMs));
+		deadline = ticks + System.Math.Min(duration, available);
 	}
 
 	// Called only at vanilla quota checks, never in place of CreateObject.
@@ -31,6 +33,23 @@ internal struct CreationBudget(int milliseconds, int count = 0)
 
 	internal int Quota(int original, bool distant) =>
 		Limit(original, deadline == 0 ? 0 : Stopwatch.GetTimestamp(), distant);
+}
+
+// The vanilla distant loop uses 'created > max', both on entry and after
+// each success. Lift only the entry check after four soft-budget deferrals.
+// The second check still sees the normal cap so this buys just one object.
+internal struct DistantTurn
+{
+	private int skipped;
+
+	internal bool Take(bool queued, int created, int vanilla, int soft)
+	{
+		if (!queued || created <= soft) { skipped = 0; return false; }
+		if (created > vanilla) return false;
+		if (skipped < 4) { skipped++; return false; }
+		skipped = 0;
+		return true;
+	}
 }
 
 // Only optional late updates enter this budget. The pending request remains

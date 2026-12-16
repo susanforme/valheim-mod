@@ -14,6 +14,8 @@ internal partial class VoxelZone
 		public GameObject GameObject;
 
 		public MeshCollider Collider;
+		public MeshFilter Filter;
+		public MeshRenderer Renderer;
 
 		public Mesh? Baking;
 
@@ -168,7 +170,7 @@ internal partial class VoxelZone
 
 	private bool _needTangents;
 
-	private Vector4[]? _vanillaTangents;
+	private readonly List<Vector4> _vanillaTangents = new();
 
 	private static readonly List<Vector4> TangentScratch = new();
 
@@ -270,7 +272,10 @@ internal partial class VoxelZone
 		}
 	}
 
-	internal bool NeedsPump => _swapPending || _dirty.Count != 0 || _baking.Count != 0;
+	// A completed, untouched prewarm intentionally keeps the vanilla surface
+	// active until the first edit. It need not be sorted on every idle frame.
+	internal bool NeedsPump => _dirty.Count != 0 || _baking.Count != 0 ||
+		(_swapPending && (_frozenBodies.Count != 0 || HasCarvedGeometry));
 
 	public int DirtyChunkCount => _dirty.Count;
 
@@ -315,13 +320,13 @@ internal partial class VoxelZone
 		return Mathf.Clamp(height - (Origin.y + (float)gridY * 1f), -8f, 8f);
 	}
 
-	private void EnsureDensity()
+	private void EnsureDensity(float[]? reusable = null)
 	{
 		if (Density != null)
 		{
 			return;
 		}
-		float[] array = new float[NX * NY * NZ];
+		float[] array = reusable ?? new float[NX * NY * NZ];
 		for (int i = 0; i < NY; i++)
 		{
 			float num = Origin.y + (float)i * 1f;

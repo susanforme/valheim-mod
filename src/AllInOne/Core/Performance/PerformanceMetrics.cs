@@ -100,7 +100,7 @@ internal static class PerformanceMetrics
 		next = 0;
 	}
 
-	internal static void Poll()
+	internal static void Poll(bool playing = true)
 	{
 		if (tracking && !Enabled) Reset();
 		if (!AllInOnePlugin.Log.DebugEnabled || !Settings.Ready)
@@ -118,9 +118,10 @@ internal static class PerformanceMetrics
 			CommunityPatch.SpawnTimings.Report();
 		}
 		using var trace = FrameTrace.Measure(Phase.PerformanceLog);
-		FrameTrace.Poll();
+		FrameTrace.Poll(playing);
 		if (now < next) return;
 		next = now + 30;
+		FrameTrace.ReportIntervals();
 		if (Samples[(int)WorkKind.SpawnCycle].Calls > 0) CommunityPatch.SpawnQueries.Report();
 		double ms = 1000d / Stopwatch.Frequency;
 		for (int i = 0; i < Samples.Length; ++i)

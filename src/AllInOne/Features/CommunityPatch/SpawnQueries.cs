@@ -2,17 +2,22 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using SpawnTimer = AllInOne.FrameTrace.SpawnTimer;
 using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
 namespace AllInOne.CommunityPatch;
 
 [HarmonyPatch]
-internal static class SpawnQueries
+internal static partial class SpawnQueries
 {
 	private static readonly SectorQueryCache Cache = new();
 	private static readonly Dictionary<(int Prefab, bool Event), int> Counts = new();
-	private static bool compatible, patched;
+	private static readonly Dictionary<(string Salt, string Name, int Slot), int> IntervalKeys = new();
+	private static MethodInfo stableHash;
+	private static bool compatible, patched, cacheKeys;
+	private static bool Active => depth == 1 && compatible && Rules.SpawnQueries.Active();
+	static partial void CheckRange();
 	private static int depth, version;
 	private static List<ZDO> current;
 	private static long peak;
@@ -50,6 +55,8 @@ internal static class SpawnQueries
 	{
 		Clear();
 		ResetDiagnostics();
+		cacheKeys = stableHash != null && QueryHooks.Exclusive(stableHash);
+		CheckRange();
 		compatible = patched && SectorChanges.Tracking &&
 			QueryHooks.Compatible(typeof(SpawnSystem), "UpdateSpawning", "GetNrOfZDOInstances") &&
 			Compatible("UpdateSpawnList") && Compatible("Spawn");
@@ -85,6 +92,12 @@ internal static class SpawnQueries
 
 	internal static void Clear()
 	{
+		IntervalKeys.Clear();
+		ClearList();
+	}
+
+	private static void ClearList()
+	{
 		current = null;
 		Cache.Clear();
 		Counts.Clear();
@@ -95,7 +108,7 @@ internal static class SpawnQueries
 	{
 		__state = new SpawnTimer(Phase.UpdateSpawning);
 		++depth;
-		Clear();
+		ClearList();
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(SpawnSystem), "UpdateSpawning")]
@@ -103,14 +116,14 @@ internal static class SpawnQueries
 	{
 		if (__state.Start == 0) return;
 		--depth;
-		Clear();
+		ClearList();
 		__state.Dispose();
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(SpawnSystem), "Spawn")]
 	private static void BeforeSpawn(out SpawnTimer __state)
 	{
-		Clear();
+		ClearList();
 		__state = new SpawnTimer(Phase.Spawn);
 	}
 
@@ -118,7 +131,7 @@ internal static class SpawnQueries
 	private static void AfterSpawn(SpawnTimer __state, SpawnSystem.SpawnData __0)
 	{
 		// CLLC can create extra creatures in its postfix, including nested calls.
-		Clear();
+		ClearList();
 		if (__state.Start <= 0 || !PerformanceMetrics.Enabled) return;
 		string prefab = __0 != null && __0.m_prefab ? __0.m_prefab.name : null;
 		if (__state.Finish(out long elapsed, prefab: prefab)) FrameTrace.Peak(Phase.Spawn, prefab);
@@ -146,17 +159,49 @@ internal static class SpawnQueries
 		var code = original.ConvertAll(op => new CodeInstruction(op));
 		patched = QueryHooks.Replace(code, QueryHooks.Unique(typeof(ZDOMan), "FindSectorObjects"), typeof(SpawnQueries), nameof(Find))
 			&& QueryHooks.Replace(code, QueryHooks.Unique(typeof(SpawnSystem), "GetNrOfZDOInstances"), typeof(SpawnQueries), nameof(Count));
+		stableHash = patched ? RewriteIntervalKey(code) : null;
 		return patched ? code : original;
+	}
+
+	// The original game still reads the live prefab name and advances its own
+	// counter. Replace only Int32.ToString + Concat + the stable hash call.
+	private static MethodInfo RewriteIntervalKey(List<CodeInstruction> code)
+	{
+		var format = typeof(int).GetMethod(nameof(int.ToString), System.Type.EmptyTypes);
+		var concat = typeof(string).GetMethod(nameof(string.Concat), new[] { typeof(string), typeof(string), typeof(string) });
+		int at = code.FindIndex(op => op.operand is MethodInfo { Name: "GetStableHashCode" });
+		if (at < 4 || at != code.FindLastIndex(op => op.operand is MethodInfo { Name: "GetStableHashCode" }) ||
+			code[at].opcode != OpCodes.Call || code[at].operand is not MethodInfo hash ||
+			hash.DeclaringType?.Name != "StringExtensionMethods" || !hash.IsStatic || hash.ReturnType != typeof(int) ||
+			hash.GetParameters().Length != 1 || hash.GetParameters()[0].ParameterType != typeof(string) ||
+			!code[at - 1].Calls(concat) || !code[at - 2].Calls(format) ||
+			code[at - 3].opcode != OpCodes.Ldloca_S && code[at - 3].opcode != OpCodes.Ldloca ||
+			code[at - 4].operand is not MethodInfo { Name: "get_name" }) return null;
+		for (int i = at - 2; i <= at; i++)
+			if (code[i].labels.Count != 0 || code[i].blocks.Count != 0) return null;
+		code[at - 2] = new CodeInstruction(OpCodes.Call, QueryHooks.Unique(typeof(SpawnQueries), nameof(IntervalKey)));
+		code.RemoveRange(at - 1, 2);
+		return hash;
+	}
+
+	private static int IntervalKey(string salt, string name, in int slot)
+	{
+		bool reuse = cacheKeys && Active;
+		var key = (salt, name, slot);
+		if (reuse && IntervalKeys.TryGetValue(key, out int known)) return known;
+		int hash = string.Concat(salt, name, slot.ToString()).GetStableHashCode();
+		if (reuse && IntervalKeys.Count < 4096) IntervalKeys[key] = hash;
+		return hash;
 	}
 
 	private static void Find(ZDOMan source, Vector2s zone, SimulationDistance distance, List<ZDO> near, List<ZDO> far)
 	{
 		var trace = new SpawnTimer(Phase.SpawnSectors);
-		bool reuse = depth == 1 && compatible && Rules.SpawnQueries.Active() && near.Count == 0 && far == null;
+		bool reuse = Active && near.Count == 0 && far == null;
 		bool hit = false;
 		if (!reuse || !SectorChanges.CanQuery)
 		{
-			Clear();
+			ClearList();
 			source.FindSectorObjects(zone, distance, near, far);
 		}
 		else hit = Cache.Read(source, zone, distance, near, null);

@@ -32,7 +32,7 @@ internal partial class VoxelZone
 		{
 			if (!(value.GameObject == null))
 			{
-				MeshRenderer component = value.GameObject.GetComponent<MeshRenderer>();
+				MeshRenderer component = value.Renderer;
 				if (component != null)
 				{
 					yield return component;
@@ -59,7 +59,7 @@ internal partial class VoxelZone
 		{
 			if (!(value.GameObject == null))
 			{
-				MeshFilter component = value.GameObject.GetComponent<MeshFilter>();
+				MeshFilter component = value.Filter;
 				if (component != null && component.sharedMesh != null)
 				{
 					yield return component.sharedMesh;
@@ -130,7 +130,7 @@ internal partial class VoxelZone
 		}
 		foreach (Chunk value in _chunks.Values)
 		{
-			MeshRenderer meshRenderer2 = ((value.GameObject != null) ? value.GameObject.GetComponent<MeshRenderer>() : null);
+			MeshRenderer meshRenderer2 = ((value.GameObject != null) ? value.Renderer : null);
 			if (meshRenderer2 != null)
 			{
 				meshRenderer2.SetPropertyBlock(_rendererProperties);
@@ -180,7 +180,7 @@ internal partial class VoxelZone
 		Mesh mesh = ((chunk.Collider != null) ? chunk.Collider.sharedMesh : null);
 		if (chunk.GameObject != null)
 		{
-			MeshFilter component = chunk.GameObject.GetComponent<MeshFilter>();
+			MeshFilter component = chunk.Filter;
 			if (component != null && component.sharedMesh != null && component.sharedMesh == mesh)
 			{
 				mesh = null;

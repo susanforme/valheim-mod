@@ -13,7 +13,7 @@ internal static class DistantLod
 
 	private static readonly List<Heightmap> LodMaps = new();
 
-	private static readonly HashSet<Heightmap> Pending = new();
+	private static readonly TerrainVisualQueue<Heightmap> Pending = new(Refresh);
 
 	private static readonly Dictionary<Heightmap, List<int>> PristineTriangles = new();
 
@@ -22,8 +22,6 @@ internal static class DistantLod
 	private static readonly List<Vector3> StripVertices = new();
 
 	private static readonly List<int> KeptTriangles = new();
-
-	private static readonly HashSet<Vector2Int> ActiveZones = new();
 
 	private static readonly HashSet<Vector2Int> Stripped = new();
 
@@ -37,7 +35,7 @@ internal static class DistantLod
 
 	public static void Register(Heightmap distantHeightmap)
 	{
-		if (!LodMaps.Contains(distantHeightmap))
+		if (!Settings.Dedicated && !LodMaps.Contains(distantHeightmap))
 		{
 			LodMaps.Add(distantHeightmap);
 		}
@@ -45,27 +43,20 @@ internal static class DistantLod
 
 	public static void OnRenderMeshRebuilt(Heightmap distantHeightmap)
 	{
+		if (Settings.Dedicated) return;
 		Register(distantHeightmap);
-		Mesh renderMesh = distantHeightmap.m_renderMesh;
-		if (!(renderMesh == null))
-		{
-			if (!PristineTriangles.TryGetValue(distantHeightmap, out List<int> value))
-			{
-				value = (PristineTriangles[distantHeightmap] = new List<int>());
-			}
-			renderMesh.GetTriangles(value, 0);
-			if (distantHeightmap.m_meshRenderer != null)
-			{
-				distantHeightmap.m_meshRenderer.enabled = _visible;
-			}
-			StripUnderActiveZones(distantHeightmap, renderMesh);
-		}
+		// Heightmap.RebuildRenderMesh replaces all indices from the collision
+		// mesh. Capture that fresh baseline lazily, only if a cave overlaps.
+		if (PristineTriangles.TryGetValue(distantHeightmap, out var previous)) previous.Clear();
+		if (distantHeightmap.m_meshRenderer) distantHeightmap.m_meshRenderer.enabled = _visible;
+		if (VoxelWorld.Zones.Count > 0) Pending.Schedule(distantHeightmap);
+		else PristineTriangles.Remove(distantHeightmap);
 	}
 
 	public static void Unregister(Heightmap distantHeightmap)
 	{
 		LodMaps.Remove(distantHeightmap);
-		Pending.Remove(distantHeightmap);
+		Pending.Cancel(distantHeightmap);
 		PristineTriangles.Remove(distantHeightmap);
 	}
 
@@ -109,7 +100,7 @@ internal static class DistantLod
 				Vector3 position = heightmap.transform.position;
 				if (!(Mathf.Abs(centre.x - position.x) > num2 + half) && !(Mathf.Abs(centre.z - position.z) > num2 + half))
 				{
-					Pending.Add(heightmap);
+					Pending.Schedule(heightmap);
 				}
 			}
 		}
@@ -120,8 +111,9 @@ internal static class DistantLod
 		if (_lastTickFrame != Time.frameCount)
 		{
 			_lastTickFrame = Time.frameCount;
+			if (LodMaps.Count == 0) return;
 			RefreshEligibility();
-			FlushPending();
+			Pending.Drain(_lastTickFrame, CanRefresh);
 		}
 	}
 
@@ -146,7 +138,7 @@ internal static class DistantLod
 			return;
 		}
 		Vector3 vector = Eye(Player.m_localPlayer);
-		bool flag = Utils.DistanceXZ(vector, _lastStripEye) > 8f;
+		bool flag = Utils.DistanceXZ(vector, _lastStripEye) > RestripStep;
 		if (!flag && Scratch.SetEquals(Stripped))
 		{
 			return;
@@ -228,50 +220,32 @@ internal static class DistantLod
 		return result;
 	}
 
-	private static void FlushPending()
+	private static bool CanRefresh() => Stripped.Count == 0 ||
+		(Player.m_localPlayer && Player.m_localPlayer.IsTeleporting()) || TerrainDomain.HasDisplayTime();
+
+	private static void Refresh(Heightmap distantHeightmap)
 	{
-		if (Pending.Count == 0)
+		if (!distantHeightmap) return;
+		var mesh = distantHeightmap.m_renderMesh;
+		if (!mesh) return;
+		// Eligibility was collected once this tick. All queued maps use the
+		// same latest set, even if the player moved while they were waiting.
+		float num = _lastZoneSize;
+		PristineTriangles.TryGetValue(distantHeightmap, out var value);
+		Vector3 center = distantHeightmap.transform.position;
+		float half = distantHeightmap.m_width * distantHeightmap.m_scale * .5f;
+		if (Stripped.Count == 0 || num <= 0f || !Overlaps(center, half, num))
 		{
+			if (value != null && value.Count != 0) mesh.SetTriangles(value, 0);
+			PristineTriangles.Remove(distantHeightmap);
 			return;
 		}
-		foreach (Heightmap item in Pending)
-		{
-			if (item != null)
-			{
-				StripUnderActiveZones(item, item.m_renderMesh);
-			}
-		}
-		Pending.Clear();
-	}
-
-	public static bool StripUnderActiveZones(Heightmap distantHeightmap, Mesh? mesh)
-	{
-		if (distantHeightmap == null || mesh == null)
-		{
-			return false;
-		}
-		if (!PristineTriangles.TryGetValue(distantHeightmap, out List<int> value))
-		{
-			value = (PristineTriangles[distantHeightmap] = new List<int>());
-			mesh.GetTriangles(value, 0);
-		}
-		if (value.Count == 0)
-		{
-			return false;
-		}
-		float num = CollectStrippable(ActiveZones);
-		if (ActiveZones.Count == 0 || num <= 0f)
-		{
-			if (mesh.GetIndexCount(0) == (uint)value.Count)
-			{
-				return false;
-			}
-			mesh.SetTriangles(value, 0);
-			return true;
-		}
+		if (value == null) PristineTriangles[distantHeightmap] = value = new List<int>();
+		if (value.Count == 0) mesh.GetTriangles(value, 0);
+		if (value.Count == 0) return;
 		StripVertices.Clear();
 		mesh.GetVertices(StripVertices);
-		Transform transform = distantHeightmap.transform;
+		Matrix4x4 toWorld = distantHeightmap.transform.localToWorldMatrix;
 		Vector3 vector = Eye(Player.m_localPlayer);
 		float num2 = StripReach();
 		float num3 = num2 * num2;
@@ -279,27 +253,37 @@ internal static class DistantLod
 		for (int i = 0; i + 2 < value.Count; i += 3)
 		{
 			Vector3 position = (StripVertices[value[i]] + StripVertices[value[i + 1]] + StripVertices[value[i + 2]]) / 3f;
-			Vector3 vector2 = transform.TransformPoint(position);
+			Vector3 vector2 = toWorld.MultiplyPoint3x4(position);
 			float num4 = vector2.x - vector.x;
 			float num5 = vector2.z - vector.z;
-			if (!(num4 * num4 + num5 * num5 < num3) || !ActiveZones.Contains(ZoneKey(vector2.x, vector2.z, num)))
+			if (!(num4 * num4 + num5 * num5 < num3) || !Stripped.Contains(ZoneKey(vector2.x, vector2.z, num)))
 			{
 				KeptTriangles.Add(value[i]);
 				KeptTriangles.Add(value[i + 1]);
 				KeptTriangles.Add(value[i + 2]);
 			}
 		}
-		if (KeptTriangles.Count == value.Count && mesh.GetIndexCount(0) == (uint)value.Count)
+		if (KeptTriangles.Count == value.Count)
 		{
-			return false;
+			if (mesh.GetIndexCount(0) != (uint)value.Count) mesh.SetTriangles(value, 0);
+			PristineTriangles.Remove(distantHeightmap);
+			return;
 		}
 		mesh.SetTriangles(KeptTriangles, 0);
-		return true;
+	}
+
+	private static bool Overlaps(Vector3 center, float half, float width)
+	{
+		float span = half + width * .5f;
+		foreach (var zone in Stripped)
+			if (Mathf.Abs(zone.x * width - center.x) <= span && Mathf.Abs(zone.y * width - center.z) <= span)
+				return true;
+		return false;
 	}
 
 	private static float StripReach()
 	{
-		return Mathf.Max(0f, VoxelZone.LodHideDistance() * 0.7f - 16f);
+		return Mathf.Max(0f, VoxelZone.LodHideDistance() * DitherStart - HideMargin);
 	}
 
 	private static Vector3 Eye(Player player)
@@ -321,7 +305,7 @@ internal static class DistantLod
 	{
 		LodMaps.Clear(); Pending.Clear(); PristineTriangles.Clear();
 		StripVertices.Clear(); KeptTriangles.Clear();
-		ActiveZones.Clear(); Stripped.Clear(); Scratch.Clear();
+		Stripped.Clear(); Scratch.Clear();
 		_lastTickFrame = -1;
 		_lastZoneSize = 0;
 		_lastStripEye = default;

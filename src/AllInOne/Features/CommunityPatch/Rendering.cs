@@ -10,16 +10,23 @@ internal static class Grass
 	[HarmonyPriority(Priority.Last)]
 	private static bool Prefix(ClutterSystem __instance, Vector3 center, bool rebuildAll)
 	{
-		if (!rebuildAll || !Settings.Ready || __instance.m_grassPatchSize <= 0) return true;
+		if (!Settings.Ready || __instance.m_menuHack || __instance.m_grassPatchSize <= 0) return true;
+		bool adaptive = FrameBudget.Adaptive;
+		if (!adaptive && !rebuildAll) return true;
+		using FrameBudget.Slice? slice = adaptive ? FrameBudget.Enter() : null;
+		long deadline = adaptive ? DisplayWork.Deadline(slice.Value) : long.MaxValue;
 		var origin = __instance.GetVegPatch(center);
-		int radius = Mathf.CeilToInt(__instance.m_distance / __instance.m_grassPatchSize - 0.5f);
-		int remaining = Rules.Grass.Value;
+		float size = __instance.m_grassPatchSize;
+		int radius = Mathf.CeilToInt((__instance.m_distance - size / 2f) / size);
+		int remaining = rebuildAll ? Rules.Grass.Value : 1;
+		if (adaptive) remaining = DisplayWork.GrassSlots(slice.Value, deadline, remaining);
 		// Continue visiting live patches after the budget runs out to refresh their lifetime.
 		void Visit(int x, int y)
 		{
 			bool generated = remaining == 0;
 			__instance.GeneratePatch(center, new Vector2Int(origin.x + x, origin.y + y), ref generated, false);
-			if (remaining > 0 && generated) --remaining;
+			if (remaining > 0 && generated)
+				remaining = adaptive ? DisplayWork.GrassGenerated(remaining, deadline) : remaining - 1;
 		}
 		Visit(0, 0);
 		for (int ring = 1; ring <= radius; ++ring)
@@ -27,7 +34,7 @@ internal static class Grass
 			for (int x = -ring; x <= ring; ++x) { Visit(x, -ring); Visit(x, ring); }
 			for (int y = 1 - ring; y < ring; ++y) { Visit(-ring, y); Visit(ring, y); }
 		}
-		if (remaining == 0) __instance.m_forceRebuild = true;
+		if (rebuildAll && remaining == 0) __instance.m_forceRebuild = true;
 		return false;
 	}
 }

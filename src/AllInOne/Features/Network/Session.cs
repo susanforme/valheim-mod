@@ -28,6 +28,7 @@ internal static class Session
 		CommunityPatch.MistQueries.Check();
 		CommunityPatch.VegetationSamples.Check();
 		CommunityPatch.PathTiles.Check();
+		CommunityPatch.AiPerception.Check();
 		CommunityPatch.SolidHeights.Check();
 		CommunityPatch.SupportPairs.Check();
 		CommunityPatch.TerrainJobs.Check();
@@ -126,6 +127,7 @@ internal static class Session
 		CommunityPatch.MistQueries.Reset();
 		CommunityPatch.VegetationSamples.Reset();
 		CommunityPatch.PathTiles.Reset();
+		CommunityPatch.AiPerception.Reset();
 		CommunityPatch.SolidHeights.Reset();
 		CommunityPatch.SupportPairs.Reset();
 		CommunityPatch.TerrainJobs.Reset();

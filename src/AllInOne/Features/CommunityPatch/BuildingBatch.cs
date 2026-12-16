@@ -18,9 +18,9 @@ internal static class BuildingBatch
 		internal readonly HashSet<WearNTear> Pieces = new();
 		internal readonly List<Part> Hidden = new();
 		internal readonly List<MeshFilter> Merged = new();
-		internal bool Queued;
+		internal bool Queued, Resume;
 		internal float After;
-		internal int Slot, Sample;
+		internal int Slot, Sample, Vertices;
 	}
 
 	private struct Part(MeshRenderer renderer, MeshFilter filter, Mesh source, Material material, Matrix4x4 matrix, Vector2 uv)
@@ -53,9 +53,12 @@ internal static class BuildingBatch
 
 	private static Vector3Int Key(Vector3 p) => new(Mathf.FloorToInt(p.x / 16), Mathf.FloorToInt(p.y / 16), Mathf.FloorToInt(p.z / 16));
 
-	private static void Queue(Cell cell)
+	private static void Queue(Cell cell, bool resume = false)
 	{
-		cell.After = Time.unscaledTime + 0.4f;
+		// Membership/material changes always request a fresh merge. A time
+		// slice only leaves unmerged renderers pending for the next pass.
+		cell.Resume = resume;
+		cell.After = Time.unscaledTime + (resume ? 0f : 0.4f);
 		if (cell.Queued) return;
 		cell.Queued = true;
 		Work.Enqueue(cell);
@@ -77,6 +80,7 @@ internal static class BuildingBatch
 			Object.Destroy(filter.gameObject);
 		}
 		cell.Merged.Clear();
+		cell.Vertices = 0;
 	}
 
 	private static void Refresh(Cell cell)
@@ -265,11 +269,30 @@ internal static class BuildingBatch
 		Materials.Clear();
 	}
 
-	private static void Build(Cell cell)
+	private static bool Unchanged(Part part)
 	{
-		Show(cell);
+		var renderer = part.Renderer;
+		return renderer && renderer.enabled && renderer.gameObject.activeInHierarchy && renderer.forceRenderingOff &&
+			part.Filter && part.Filter.sharedMesh == part.Source && renderer.sharedMaterial == part.Material &&
+			renderer.localToWorldMatrix == part.Matrix;
+	}
+
+	private static bool CanResume(Cell cell)
+	{
+		if (!cell.Resume) return false;
+		foreach (var part in cell.Hidden)
+			if (!Unchanged(part)) return false;
+		return true;
+	}
+
+	private static void Build(Cell cell, long deadline)
+	{
+		// Collect skips forceRenderingOff parts, including earlier slices of
+		// this cell. Keep only published meshes, never stale renderer snapshots.
+		if (!CanResume(cell)) Show(cell);
+		cell.Resume = false;
 		if (cell.Pieces.Count < 3) return;
-		bool retry = false;
+		bool retry = false, submitted = false;
 		try
 		{
 			foreach (var piece in cell.Pieces) Collect(piece);
@@ -282,20 +305,26 @@ internal static class BuildingBatch
 				for (int i = 0; i < parts.Count; ++i)
 				{
 					var part = parts[i];
-					part.Readable = BuildingMeshes.Read(part.Source, ref retry);
+					part.Readable = BuildingMeshes.Read(part.Source, deadline, ref submitted, ref retry);
 					if (part.Readable) parts[kept++] = part;
 				}
 				if (kept < parts.Count) parts.RemoveRange(kept, parts.Count - kept);
 			}
 			if (retry) { Queue(cell); return; }
-			int remaining = 60000;
+			int before = cell.Merged.Count;
 			foreach (var parts in Groups.Values)
 			{
 				if (parts.Count < 3) continue;
 				int vertices = 0;
 				foreach (var part in parts) vertices += part.Readable.vertexCount;
-				if (vertices > remaining) continue;
-				remaining -= vertices;
+				if (vertices > 60000 - cell.Vertices) continue;
+				// Group publication is atomic. Stop only between successful
+				// merges so an incompatible first group cannot starve the rest.
+				if (FrameBudget.Adaptive && !DisplayWork.MayStart(deadline, cell.Merged.Count == before))
+				{
+					Queue(cell, resume: true);
+					break;
+				}
 				Combine(cell, parts, vertices);
 			}
 		}
@@ -363,6 +392,7 @@ internal static class BuildingBatch
 			target.lightProbeUsage = first.lightProbeUsage;
 			target.reflectionProbeUsage = first.reflectionProbeUsage;
 			cell.Merged.Add(filter);
+			cell.Vertices += count;
 			published = true;
 			foreach (var part in parts)
 			{
@@ -398,8 +428,12 @@ internal static class BuildingBatch
 				enabled = true;
 				adopt = WearNTear.GetAllInstances().Count;
 			}
+			// During a teleport the scene can discard the old ZDO before its
+			// WearNTear is destroyed. Keep validating visibility, but wait until
+			// arrival before combining anything from a changing scene.
+			bool loading = (adopt > 0 || Work.Count > 0) && !ScenePacing.Limited;
 			// On a live toggle, spread adoption of an already loaded base across frames.
-			if (adopt > 0 && (guarantee || FrameBudget.Available(deadline)))
+			if (!loading && adopt > 0 && DisplayWork.MayStart(deadline, guarantee))
 			{
 				guarantee = false;
 				var all = WearNTear.GetAllInstances();
@@ -417,13 +451,9 @@ internal static class BuildingBatch
 				var cell = Active[cursor++];
 				if (cell.Hidden.Count == 0) continue;
 				if (cell.Sample >= cell.Hidden.Count) cell.Sample = 0;
-				var part = cell.Hidden[cell.Sample++];
-				var r = part.Renderer;
-				if (!r || !r.enabled || !r.gameObject.activeInHierarchy || !r.forceRenderingOff ||
-					!part.Filter || part.Filter.sharedMesh != part.Source || r.sharedMaterial != part.Material ||
-					r.localToWorldMatrix != part.Matrix) Refresh(cell);
+				if (!Unchanged(cell.Hidden[cell.Sample++])) Refresh(cell);
 			}
-			if (!guarantee && !FrameBudget.Available(deadline)) return;
+			if (loading || Work.Count == 0 || !DisplayWork.MayStart(deadline, guarantee)) return;
 			int n = Math.Min(Work.Count, 24);
 			for (int i = 0; i < n; i++)
 			{
@@ -432,7 +462,7 @@ internal static class BuildingBatch
 				if (cell.After > Time.unscaledTime) { Work.Enqueue(cell); continue; }
 				cell.Queued = false;
 				if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Buildings, cell.Pieces.Count, pending: Work.Count);
-				Build(cell);
+				Build(cell, deadline);
 				break;
 			}
 		}

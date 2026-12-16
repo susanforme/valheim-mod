@@ -98,7 +98,9 @@ static class GameCompatibility
         int count = 0;
         void Verify(Type target, string name, string patch, string rewrite, params string[] expected)
         {
-            var method = target.GetMethod(name, declared | BindingFlags.Instance | BindingFlags.Static);
+            var method = target == typeof(BaseAI) && name == "CanSenseTarget"
+                ? target.GetMethod(name, declared | BindingFlags.Static)
+                : target.GetMethod(name, declared | BindingFlags.Instance | BindingFlags.Static);
             var (il, code) = Bindings.ReadBody(game, method, new DynamicMethod(name, typeof(void), Type.EmptyTypes));
             var type = plugin.GetType("AllInOne." + patch, true);
             var apply = type.GetMethod(rewrite, declared | BindingFlags.Static);
@@ -130,7 +132,9 @@ static class GameCompatibility
         Verify(typeof(Fermenter), "DelayedTap", "Stations.FermenterPatch", "DelayedTapTranspiler", "DepositToContainers");
         Verify(typeof(SpawnSystem), "Spawn", "CommunityPatch.SpawnTimings", "Creation", "Create");
         Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnTimings", "Logging", "LogStart", "LogEnd");
-        Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnQueries", "Rewrite", "Find", "Count");
+        Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnQueries", "Rewrite", "Find", "Count", "IntervalKey");
+        Verify(typeof(BaseAI), "CanSenseTarget", "CommunityPatch.AiPerception", "Transpiler", "Skip");
+        Verify(typeof(Pathfinding), "GetPath", "CommunityPatch.PathTiles", "Transpiler", "Touch");
         Verify(typeof(ZNetScene), "CreateDestroyObjects", "CommunityPatch.SceneQueries", "Transpiler", "Find");
         Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "Near", "Limit", "Divisor");
         Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "Distant", "LimitDistant", "LimitDistant");

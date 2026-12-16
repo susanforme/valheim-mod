@@ -25,7 +25,7 @@ internal static class BuildingMeshes
 		reserved = 0;
 	}
 
-	internal static Mesh Read(Mesh source, ref bool retry)
+	internal static Mesh Read(Mesh source, long deadline, ref bool submitted, ref bool retry)
 	{
 		if (source.isReadable) return source;
 		if (Copies.TryGetValue(source, out var copy)) return copy;
@@ -35,6 +35,10 @@ internal static class BuildingMeshes
 		long size = (long)source.vertexCount * source.GetVertexBufferStride(0) + sub.indexCount * 4L;
 		if (sub.indexStart != 0 || size <= 0 || size > 2 * 1024 * 1024 || reserved + size > Limit) return null;
 
+		// Leave in-flight callbacks alone. Bound new submissions within the
+		// parent display slice without starting a second clock.
+		if (FrameBudget.Adaptive && !DisplayWork.MayStart(deadline, !submitted)) { retry = true; return null; }
+		submitted = true;
 		Request(source, sub, size, ref retry);
 		return null;
 	}

@@ -1,5 +1,7 @@
 // Adapted from Chistix Dry Pits 1.0.0 (plugin 0.3.0), with permission.
 
+using System.Collections.Generic;
+
 namespace AllInOne.Terrain.Water;
 
 internal sealed class FloodPage
@@ -37,6 +39,36 @@ internal sealed class FloodPage
 		Zz = zz;
 		OriginX = zx * 64 - 32;
 		OriginZ = zz * 64 - 32;
+	}
+
+	// Node eligibility depends on geometry and reclaimed seabed, never
+	// current depth. Most pages have no nodes. Include the shared border
+	// for surface classification but only integrate each cell on its owner.
+	private readonly List<ushort> candidates = new();
+	private bool changed = true;
+
+	internal void GroundChanged() => changed = true;
+
+	internal void Reclaim(int index)
+	{
+		if (Reclaimed[index]) return;
+		Reclaimed[index] = true;
+		changed = true;
+	}
+
+	internal List<ushort> Candidates
+	{
+		get
+		{
+			if (changed)
+			{
+				candidates.Clear();
+				for (int i = 0; i < Count; ++i)
+					if (IsNode(i)) candidates.Add((ushort)i);
+				changed = false;
+			}
+			return candidates;
+		}
 	}
 
 	internal bool IsSource(int i) => !Reclaimed[i] && Original[i] <= 0f;

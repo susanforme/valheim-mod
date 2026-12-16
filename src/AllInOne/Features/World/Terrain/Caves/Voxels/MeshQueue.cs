@@ -204,7 +204,13 @@ internal partial class VoxelZone
 		_rush = _dirty.Count > 0;
 	}
 
-	public void Pump(ref long started)
+	// The first dirty tile makes progress even when other work exhausted
+	// the frame. Promote the oldest deferred tiles ahead of a constantly
+	// dirty nearby tile without giving each zone a separate time budget.
+	private int skipped;
+	internal int Urgency => skipped >= 8 ? skipped : _rush ? 1 : 0;
+
+	public void Pump(ref long started, bool standing)
 	{
 		if (Root == null)
 		{
@@ -216,8 +222,12 @@ internal partial class VoxelZone
 		bool first = started == 0;
 		if (first && _dirty.Count > 0) started = Stopwatch.GetTimestamp();
 		long deadline = started + (_rush ? RushTicks : PumpTicks);
-		if (_dirty.Count > 0 && (first || FrameBudget.Available(deadline)))
+		// Never make collision handoffs, a pending ground swap or a
+		// teleport wait for optional rendering work on a player host.
+		bool urgent = _rush || standing || _frozenBodies.Count != 0 || (_swapPending && HasCarvedGeometry);
+		if (_dirty.Count > 0 && (first || FrameBudget.Available(deadline) && (urgent || FrameBudget.RemainingMs > 0)))
 		{
+			skipped = 0;
 			var mesh = _swapPending && _swapTimer.Active ? PerformanceMetrics.Start() : default;
 			_pumpList.Clear();
 			_pumpList.AddRange(_dirty);
@@ -225,7 +235,7 @@ internal partial class VoxelZone
 			{
 				BuildChunkMesh(pump, bakeOffThread: true);
 				_dirty.Remove(pump);
-				if (!FrameBudget.Available(deadline))
+				if (!FrameBudget.Available(deadline) || !urgent && FrameBudget.RemainingMs <= 0)
 				{
 					break;
 				}
@@ -240,6 +250,7 @@ internal partial class VoxelZone
 				_rush = false;
 			}
 		}
+		else skipped = _dirty.Count == 0 ? 0 : skipped + 1;
 		if (_swapPending && _dirty.Count == 0 && _baking.Count == 0)
 		{
 			if (!HasCarvedGeometry)
@@ -259,7 +270,8 @@ internal partial class VoxelZone
 		{
 			return;
 		}
-		if (_dirty.Count > 12)
+		LandBakes();
+		if (_dirty.Count + _baking.Count > SwapNowLimit)
 		{
 			Rush();
 			return;

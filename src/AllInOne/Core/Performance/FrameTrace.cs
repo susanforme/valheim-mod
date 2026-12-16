@@ -51,6 +51,8 @@ internal static class FrameTrace
 	private sealed class Frame
 	{
 		internal int Index = -1;
+		internal double BudgetMs;
+		internal long BudgetTicks;
 		internal int TileCount, Deferred, CreatureCount, Current = -1;
 		internal readonly Creature[] Creatures = new Creature[8];
 		internal readonly Tile[] Tiles = new Tile[24];
@@ -62,13 +64,18 @@ internal static class FrameTrace
 			Array.Clear(Creatures, 0, Math.Min(CreatureCount, Creatures.Length));
 			Index = index;
 			TileCount = Deferred = CreatureCount = 0;
+			BudgetMs = BudgetTicks = 0;
 			Current = -1;
 		}
 	}
 
 	private static readonly Frame[] Frames = { new(), new() };
+	private static FrameIntervals intervals;
+	private static int? playingFrame;
 	internal static void Reset()
 	{
+		playingFrame = null;
+		intervals?.Clear();
 		foreach (var frame in Frames) frame.Clear(-1);
 	}
 
@@ -84,6 +91,41 @@ internal static class FrameTrace
 	internal static Scope Measure(Phase phase) => PerformanceMetrics.Enabled ? new Scope(phase) : default;
 	internal static long Begin() => PerformanceMetrics.Enabled ? Stopwatch.GetTimestamp() : 0;
 
+	// Charge unavoidable work to the adaptive budget. Use the same timestamps
+	// for debug traces. Nested local budgets cannot double bill this interval.
+	internal readonly struct Budgeted : IDisposable
+	{
+		internal readonly Phase Kind;
+		internal readonly long Start;
+		private readonly int session;
+		private readonly bool charged;
+
+		internal Budgeted(Phase phase, bool budget = true)
+		{
+			Kind = phase;
+			session = PerformanceMetrics.Session;
+			charged = budget && FrameBudget.Adaptive;
+			// -1 marks an untimed call, 0 is an uninitialized Harmony state.
+			Start = charged || session != 0 ? Stopwatch.GetTimestamp() : -1;
+			if (charged) FrameBudget.Shared.Begin(Time.frameCount, Start);
+		}
+
+		internal bool Elapsed(out long ticks)
+		{
+			ticks = 0;
+			bool trace = session != 0 && session == PerformanceMetrics.Session;
+			if (!charged && !trace) return false;
+			long now = Stopwatch.GetTimestamp();
+			if (charged) FrameBudget.EndShared(Time.frameCount, now);
+			if (!trace) return false;
+			ticks = now - Start;
+			return true;
+		}
+
+		internal bool Finish() => Elapsed(out long ticks) && Record(Kind, Start, ticks);
+		public void Dispose() => Finish();
+	}
+
 	private static Frame CurrentFrame()
 	{
 		int index = Time.frameCount;
@@ -92,22 +134,27 @@ internal static class FrameTrace
 		return frame;
 	}
 
+	internal static void Budget(double limit, long spent)
+	{
+		var frame = CurrentFrame();
+		frame.BudgetMs = limit;
+		frame.BudgetTicks = spent;
+	}
+
 	// Capture collection counts only within spawn-related work. A change
 	// indicates overlap, not the duration or the cause of a collection.
 	internal readonly struct SpawnTimer : IDisposable
 	{
-		private readonly Phase phase;
-		private readonly int collections, previous, session;
-		internal readonly long Start;
+		private readonly Budgeted timer;
+		private readonly int collections, previous;
+		internal long Start => timer.Start;
 
 		internal SpawnTimer(Phase phase)
 		{
-			this.phase = phase;
 			previous = -1;
 			collections = 0;
-			Start = -1;
-			session = PerformanceMetrics.Session;
-			if (session == 0) return;
+			timer = new Budgeted(phase, phase == Phase.UpdateSpawning);
+			if (!PerformanceMetrics.Enabled) return;
 			if (phase == Phase.Spawn)
 			{
 				var frame = CurrentFrame();
@@ -117,14 +164,12 @@ internal static class FrameTrace
 				if (slot < frame.Creatures.Length) frame.Creatures[slot] = default;
 			}
 			collections = GC.CollectionCount(0);
-			Start = Stopwatch.GetTimestamp();
 		}
 
 		internal bool Finish(out long ticks, int inspected = 0, bool hit = false, string prefab = null)
 		{
-			ticks = 0;
-			if (Start <= 0 || session != PerformanceMetrics.Session) return false;
-			ticks = Stopwatch.GetTimestamp() - Start;
+			if (!timer.Elapsed(out ticks)) return false;
+			var phase = timer.Kind;
 			int delta = GC.CollectionCount(0) - collections;
 			bool peak = Record(phase, Start, ticks);
 			// GC, frame detail and the 30-second totals share a single timestamp pair.
@@ -228,13 +273,26 @@ internal static class FrameTrace
 			frame.Tiles[frame.TileCount++] = new Tile { Id = id, X = x, Y = y, Source = source, Calls = 1, Ticks = ticks };
 	}
 
-	internal static void Poll()
+	internal static void ReportIntervals()
+	{
+		if (intervals == null || intervals.Count == 0) return;
+		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.intervals", intervals.Count,
+			intervals.P99, intervals.Peak, intervals.Long, intervals.OverBudget));
+		intervals.Clear();
+	}
+
+	internal static void Poll(bool playing)
 	{
 		int index = Time.frameCount - 1;
 		var frame = Frames[index & 1];
+		bool continuous = playing && playingFrame == index;
+		playingFrame = playing ? Time.frameCount : null;
 		if (index < 0 || frame.Index != index) return;
 		frame.Index = -1;
 		double duration = Time.unscaledDeltaTime * 1000d;
+		if (continuous)
+			(intervals ??= new FrameIntervals()).Add(Time.unscaledDeltaTime,
+				frame.BudgetMs > 0 && frame.BudgetTicks > FrameBudget.Ticks(frame.BudgetMs));
 		bool report = frame.CreatureCount > 0 || frame.Samples[(int)Phase.SpawnHumanoidStart].Calls > 0 ||
 			!Settings.Dedicated && duration >= 25;
 		foreach (var sample in frame.Samples)
@@ -243,6 +301,8 @@ internal static class FrameTrace
 
 		var details = new StringBuilder();
 		double ms = 1000d / Stopwatch.Frequency;
+		if (frame.BudgetMs > 0)
+			details.Append(Loc.T("CommunityPatch.perf.budget", frame.BudgetTicks * ms, frame.BudgetMs));
 		for (int i = 0; i < frame.Samples.Length; ++i)
 		{
 			ref var s = ref frame.Samples[i];

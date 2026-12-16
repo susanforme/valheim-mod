@@ -23,11 +23,13 @@ namespace AllInOne.CommunityPatch
 		};
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "SpawnZone")]
-		private static void StartZone(out long __state) => __state = FrameTrace.Begin();
+		private static void StartZone(out FrameTrace.Budgeted __state) => __state = new(Phase.SpawnZone);
 
-		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "SpawnZone")]
-		private static void EndZone(long __state, Vector2s zoneID, ZoneSystem.SpawnMode mode) =>
-			Zone(Phase.SpawnZone, __state, zoneID, mode);
+		[HarmonyFinalizer, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "SpawnZone")]
+		private static void EndZone(FrameTrace.Budgeted __state, Vector2s zoneID, ZoneSystem.SpawnMode mode)
+		{
+			if (__state.Finish()) FrameTrace.Peak(Phase.SpawnZone, null, zoneID.x, zoneID.y, Mode(mode));
+		}
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
 		private static void StartLocations(out long __state) => __state = FrameTrace.Begin();

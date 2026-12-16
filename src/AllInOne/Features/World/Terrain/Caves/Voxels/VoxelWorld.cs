@@ -393,9 +393,14 @@ internal static partial class VoxelWorld
 		{
 			if (left == right) return 0;
 			if (!left || !right) return left ? -1 : 1;
+			var first = Zones[left];
+			var second = Zones[right];
+			int age = second.Urgency.CompareTo(first.Urgency);
+			if (age != 0 && (first.Urgency > 1 || second.Urgency > 1)) return age;
 			if (left == StandingOn) return -1;
 			if (right == StandingOn) return 1;
-			int priority = Zones[right].IsSwapPending.CompareTo(Zones[left].IsSwapPending);
+			if (age != 0) return age;
+			int priority = second.IsSwapPending.CompareTo(first.IsSwapPending);
 			if (priority != 0 || !HaveEye) return priority;
 			return (left.transform.position - Eye).sqrMagnitude.CompareTo((right.transform.position - Eye).sqrMagnitude);
 		}
@@ -403,7 +408,6 @@ internal static partial class VoxelWorld
 
 	public static void PumpAllZones()
 	{
-		DistantLod.Tick();
 		VoxelZone.DestroyFinishedOrphans();
 		SyncOverworldVisibility();
 		if (Zones.Count == 0)
@@ -424,20 +428,17 @@ internal static partial class VoxelWorld
 		if (PumpList.Count == 0) return;
 		using var slice = FrameBudget.Enter();
 		long meshStart = 0;
-		if (PumpList.Count > 1)
-		{
-			var player = Settings.Dedicated ? null : Player.m_localPlayer;
-			order.HaveEye = player;
-			order.Eye = player ? player.transform.position : default;
-			order.StandingOn = player ? Heightmap.FindHeightmap(order.Eye) : null;
-			PumpList.Sort(order);
-			order.StandingOn = null;
-		}
+		var player = Settings.Dedicated ? null : Player.m_localPlayer;
+		order.HaveEye = player;
+		order.Eye = player ? player.transform.position : default;
+		var standing = order.StandingOn = player ? Heightmap.FindHeightmap(order.Eye) : null;
+		if (PumpList.Count > 1) PumpList.Sort(order);
+		order.StandingOn = null;
 		foreach (Heightmap pump in PumpList)
 		{
 			if (pump != null && Zones.TryGetValue(pump, out VoxelZone value))
 			{
-				value.Pump(ref meshStart);
+				value.Pump(ref meshStart, pump == standing);
 			}
 		}
 	}

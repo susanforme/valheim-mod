@@ -11,6 +11,7 @@ internal static class TerrainRebuilds
 	private sealed class Tile
 	{
 		internal int? Waiting;
+		internal bool ChargeRebuild;
 		internal string Request;
 	}
 
@@ -41,7 +42,14 @@ internal static class TerrainRebuilds
 			Rules.QueuedTiles.Value <= 0 || !ZNet.instance || __instance.IsDistantLod) return true;
 		if (!Settings.Dedicated && (!Player.m_localPlayer || Player.m_localPlayer.IsTeleporting())) return true;
 		var tile = tiles.GetOrCreateValue(__instance);
-		bool run = budget.Allow(Time.frameCount, Rules.QueuedTiles.Value, Nearby(__instance), ref tile.Waiting);
+		int now = Time.frameCount;
+		bool nearby = Nearby(__instance);
+		// Full regeneration also publishes collision and invalidates attached
+		// pieces. Only distant paint may wait on a client display preference.
+		bool wait = Client.DisplayWork.WaitForPaint(now, __instance.m_regenRequest == Heightmap.RegenRequest.PaintOnly,
+			nearby, ref tile.Waiting);
+		bool run = !wait && budget.Allow(now, Rules.QueuedTiles.Value, nearby, ref tile.Waiting);
+		tile.ChargeRebuild = run && !Settings.Dedicated && FrameBudget.Adaptive;
 		if (!run && PerformanceMetrics.Enabled) FrameTrace.DeferTile();
 		return run;
 	}
@@ -73,25 +81,49 @@ internal static class TerrainRebuilds
 			tiles.GetOrCreateValue(__instance).Request = delayed switch { 2 => "Poke(2)", 1 => "Poke(1)", _ => "Poke(0)" };
 	}
 
-	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("Regenerate")]
-	private static void Start(Heightmap __instance, out (PerformanceMetrics.Timer Timer, string Request) __state)
+	// CustomLateUpdate runs on every active tile, even when idle. Charge only
+	// the actual Regenerate call, reusing the diagnostic timestamps if active.
+	private struct Rebuild
 	{
-		string request = null;
+		internal PerformanceMetrics.Timer Timer;
+		internal FrameBudget.Slice? Slice;
+		internal string Request;
+	}
+
+	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("Regenerate")]
+	private static void Start(Heightmap __instance, out Rebuild __state)
+	{
+		__state = new Rebuild { Timer = PerformanceMetrics.Start() };
 		if (tiles.TryGetValue(__instance, out var tile))
 		{
 			tile.Waiting = null;
-			request = tile.Request;
+			__state.Request = tile.Request;
 			tile.Request = null;
+			if (tile.ChargeRebuild)
+			{
+				tile.ChargeRebuild = false;
+				__state.Slice = __state.Timer.Active ? new FrameBudget.Slice(__state.Timer.Start) : FrameBudget.Enter();
+			}
 		}
-		__state = (PerformanceMetrics.Start(), request);
 	}
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch("Regenerate")]
-	private static void End(Heightmap __instance, (PerformanceMetrics.Timer Timer, string Request) __state, bool __runOriginal)
+	private static void End(Heightmap __instance, bool __runOriginal)
 	{
 		if (__runOriginal) VoxelWorld.OnHeightmapRegenerated(__instance);
-		if (!__state.Timer.Active || !__instance) return;
+	}
+
+	[HarmonyFinalizer, HarmonyPatch("Regenerate")]
+	private static void Finish(Heightmap __instance, Rebuild __state)
+	{
+		if (!__state.Timer.Active)
+		{
+			__state.Slice?.Dispose();
+			return;
+		}
 		long ticks = __state.Timer.ElapsedTicks;
+		if (__state.Slice.HasValue) FrameBudget.EndShared(Time.frameCount, __state.Timer.Start + ticks);
+		if (!__instance) return;
 		FrameTrace.Record(Phase.Regenerate, __state.Timer.Start, ticks);
 		var zone = ZoneSystem.GetZone(__instance.transform.position);
 		FrameTrace.Terrain(__instance.GetInstanceID(), zone.x, zone.y,

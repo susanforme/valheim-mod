@@ -31,6 +31,15 @@ internal static class SceneCreation
 {
 	private static CreationBudget batch;
 	private static bool nearLimit, distantLimit;
+	private static DistantTurn distantTurn;
+	private static bool admitDistant;
+
+	internal static void Reset()
+	{
+		batch = default;
+		distantTurn = default;
+		admitDistant = false;
+	}
 
 	internal static void Report()
 	{
@@ -44,15 +53,18 @@ internal static class SceneCreation
 	{
 		__state = batch;
 		batch = default;
-		if (!Settings.Ready) return;
-		if (!Settings.Dedicated && (!Player.m_localPlayer || Player.m_localPlayer.IsTeleporting())) return;
+		if (!ScenePacing.Limited)
+		{
+			distantTurn = default;
+			return;
+		}
 		batch = new CreationBudget(Rules.Creation.Value, Rules.CreationLimit.Value);
 	}
 
 	[HarmonyFinalizer, HarmonyPatch("CreateObjects")]
 	private static void FinishBatch(CreationBudget __state)
 	{
-		if (batch.Started) FrameBudget.Shared.End(Time.frameCount, Stopwatch.GetTimestamp());
+		if (batch.Started) FrameBudget.EndShared(Time.frameCount, Stopwatch.GetTimestamp());
 		batch = __state;
 	}
 
@@ -63,16 +75,29 @@ internal static class SceneCreation
 		if (batch.Waiting)
 		{
 			long start = Stopwatch.GetTimestamp();
-			batch.Start(start);
+			batch.Start(start, FrameBudget.RemainingMs);
 			FrameBudget.Shared.Begin(Time.frameCount, start);
 		}
 		// Preserve the game's type/distance ordering. Finish the critical run
 		// even when expensive, without raising the original count ceiling.
-		batch.Protected = zdo != null && (zdo.Type == ZDO.ObjectType.Prioritized || zdo.m_tempSortValue <= 16f * 16f);
+		batch.Protected = zdo != null && (zdo.Type is ZDO.ObjectType.Prioritized or ZDO.ObjectType.Terrain ||
+			zdo.m_tempSortValue <= 16f * 16f);
 	}
 
 	private static int Limit(int original) => batch.Quota(original, false);
-	private static int LimitDistant(int original) => batch.Quota(original, true);
+
+	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch("CreateDistantObjects")]
+	private static void DistantStart(List<ZDO> __0, int __1, int __2)
+	{
+		admitDistant = distantTurn.Take(batch.Active && distantLimit && __0.Count > 0, __2, __1, batch.Quota(__1, true));
+	}
+
+	private static int LimitDistant(int original)
+	{
+		if (!admitDistant) return batch.Quota(original, true);
+		admitDistant = false;
+		return original;
+	}
 
 	// Lower the quota only after a successful creation, using the game's own
 	// loop exits. Returning null from CreateObject would delete valid server ZDOs.
@@ -105,7 +130,7 @@ internal static class SceneCreation
 		return prefab != 0 && !ZNetScene.instance.GetPrefab(prefab);
 	}
 
-	private static int Divisor() => Settings.Ready ? Rules.Burst.Value : 100;
+	private static int Divisor() => ScenePacing.Limited ? Rules.Burst.Value : 100;
 
 	[HarmonyTranspiler, HarmonyPatch("CreateObjectsSorted")]
 	private static IEnumerable<CodeInstruction> Near(IEnumerable<CodeInstruction> instructions)

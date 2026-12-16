@@ -49,11 +49,10 @@ internal sealed partial class FloodGrid
 		foreach (var page in pages.Values)
 		{
 			if (!page.Loaded) continue;
-			for (int z = 0; z < 64; z++)
-			for (int x = 0; x < 64; x++)
+			foreach (int i in page.Candidates)
 			{
-				int i = z * FloodPage.Size + x;
-				if (!page.IsNode(i)) continue;
+				if (!FloodPage.IsHome(i)) continue;
+				int x = i % FloodPage.Size, z = i / FloodPage.Size;
 				if (!page.Authority)
 				{
 					remote |= page.Depth[i] > 0;

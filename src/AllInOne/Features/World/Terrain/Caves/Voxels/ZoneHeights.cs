@@ -135,7 +135,7 @@ internal partial class VoxelZone
 		_zoneMinimumX = position.x - _zoneSize * 0.5f;
 		_zoneMinimumZ = position.z - _zoneSize * 0.5f;
 		RefreshNeighborFlags();
-		_heights = new float[NX * NZ];
+		if (_heights?.Length != NX * NZ) _heights = new float[NX * NZ];
 		float num2 = float.MaxValue;
 		float num3 = float.MinValue;
 		for (int i = 0; i < NZ; i++)
@@ -188,7 +188,11 @@ internal partial class VoxelZone
 		float num10 = Mathf.Ceil(num3) + 6f;
 		NY = Mathf.CeilToInt((num10 - num9) / 1f) + 1;
 		Origin = new Vector3(_zoneMinimumX - HorizontalSpacing, num9, _zoneMinimumZ - HorizontalSpacing);
+		// Replaying a grid at the same dimensions overwrites every sample.
+		// Reuse its large allocation, but leave pristine zones sparse.
+		var previous = Density;
 		Density = null;
+		if (Operations.Count > 0 && previous?.Length == NX * NY * NZ) EnsureDensity(previous);
 		_surfaceColumns.Clear();
 		if (_changes == null || _changes.Length != NX * NZ) _changes = new bool[NX * NZ];
 		else Array.Clear(_changes, 0, _changes.Length);
@@ -205,15 +209,20 @@ internal partial class VoxelZone
 		CaptureRendererProperties();
 		_needTangents = SourceHeightmap.m_renderMesh != null && SourceHeightmap.m_renderMesh.HasVertexAttribute(VertexAttribute.Tangent);
 		int num11 = SourceHeightmap.m_width + 1;
-		_vanillaTangents = ((_needTangents && SourceHeightmap.m_renderMesh.vertexCount == num11 * num11) ? SourceHeightmap.m_renderMesh.tangents : null);
-		_needTangents = _vanillaTangents != null;
+		_vanillaTangents.Clear();
+		if (_needTangents && SourceHeightmap.m_renderMesh.vertexCount == num11 * num11)
+			SourceHeightmap.m_renderMesh.GetTangents(_vanillaTangents);
+		_needTangents = _vanillaTangents.Count == num11 * num11;
 		_layer = SourceHeightmap.gameObject.layer;
 		_chunksX = Mathf.CeilToInt((float)(NX - 1) / 16f);
 		_chunksY = Mathf.CeilToInt((float)(NY - 1) / 16f);
 		_chunksZ = Mathf.CeilToInt((float)(NZ - 1) / 16f);
 		_heightsChecksum = ComputeHeightsChecksum();
-		_columnMinHeight = new float[_chunksX * _chunksZ];
-		_columnMaxHeight = new float[_chunksX * _chunksZ];
+		if (_columnMinHeight?.Length != _chunksX * _chunksZ)
+		{
+			_columnMinHeight = new float[_chunksX * _chunksZ];
+			_columnMaxHeight = new float[_chunksX * _chunksZ];
+		}
 		UpdateColumnRanges(0, _chunksX - 1, 0, _chunksZ - 1);
 		RefreshPaintColors();
 		_paintChanged = false;
@@ -257,27 +266,25 @@ internal partial class VoxelZone
 		}
 		_paintColorsScratch.Clear();
 		renderMesh.GetColors(_paintColorsScratch);
-		Color32[] array = ((_paintColorsScratch.Count == num * num) ? _paintColorsScratch.ToArray() : null);
-		_paintChanged |= !SamePaint(_paintColors, array);
-		_paintColors = array;
-	}
-
-	private static bool SamePaint(Color32[]? first, Color32[]? second)
-	{
-		if (first == null || second == null || first.Length != second.Length)
+		if (_paintColorsScratch.Count != num * num)
 		{
-			return first == second;
+			_paintChanged |= _paintColors != null;
+			_paintColors = null;
+			return;
 		}
-		for (int i = 0; i < first.Length; i++)
+		if (_paintColors?.Length != _paintColorsScratch.Count)
 		{
-			Color32 color = first[i];
-			Color32 color2 = second[i];
-			if (color.r != color2.r || color.g != color2.g || color.b != color2.b || color.a != color2.a)
-			{
-				return false;
-			}
+			_paintChanged = true;
+			_paintColors = new Color32[_paintColorsScratch.Count];
 		}
-		return true;
+		for (int i = 0; i < _paintColorsScratch.Count; ++i)
+		{
+			var before = _paintColors[i];
+			var after = _paintColorsScratch[i];
+			if (before.r == after.r && before.g == after.g && before.b == after.b && before.a == after.a) continue;
+			_paintChanged = true;
+			_paintColors[i] = after;
+		}
 	}
 
 	public void OnVanillaRenderMeshRebuilt()

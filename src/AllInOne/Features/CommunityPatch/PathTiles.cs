@@ -12,11 +12,36 @@ namespace AllInOne.CommunityPatch;
 internal static class PathTiles
 {
 	private static bool patched, compatible;
-	internal static void Reset() => compatible = false;
+	// Direct-mapped, bounded by a fixed number of centers irrespective of world
+	// size. A collision loses a cache hit, never a tile update. No path data.
+	private struct TouchBlock
+	{
+		internal Vector3Int Center;
+		internal uint Stamp;
+	}
+	private static readonly TouchBlock[] Blocks = new TouchBlock[64];
+	private static object tiles;
+	private static int tileCount, frame;
+	private static uint stamp;
+	private static float clock;
+	private static bool batch;
+
+	internal static void Reset()
+	{
+		compatible = batch = false;
+		Invalidate();
+	}
+
+	internal static void Invalidate() => tiles = null;
 
 	internal static void Check()
 	{
+		Invalidate();
 		compatible = patched;
+		var timeout = QueryHooks.Unique(typeof(Pathfinding), "TimeoutTiles");
+		var lookup = AccessTools.DeclaredMethod(typeof(Pathfinding), "GetNavTile", new[] { typeof(Vector3Int) });
+		batch = timeout?.GetMethodBody()?.GetILAsByteArray().Length == 152 &&
+			lookup?.GetMethodBody()?.GetILAsByteArray().Length == 108 && QueryHooks.Exclusive(timeout);
 		foreach (var method in typeof(Pathfinding).GetMethods(BindingFlags.Instance | BindingFlags.Public |
 			BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
 		{
@@ -30,21 +55,66 @@ internal static class PathTiles
 	{
 		if (!compatible || !Rules.NavigationTiles.Active())
 		{
+			Invalidate();
 			nav.PokeArea(from, agent);
 			nav.PokeArea(to, agent);
 			return;
 		}
 		using var sample = PerformanceMetrics.Measure(WorkKind.Navigation);
-		int skipped = Refresh(nav, nav.GetTile(from, agent), nav.GetTile(to, agent), Time.time);
+		var first = nav.GetTile(from, agent);
+		var last = nav.GetTile(to, agent);
+		int skipped = batch ? RefreshBatch(nav, first, last, Time.time, Time.frameCount) : Refresh(nav, first, last, Time.time);
 		PerformanceMetrics.Count(WorkKind.Navigation, 18, skipped);
 	}
 
-	internal static int Refresh(Pathfinding nav, Vector3Int first, Vector3Int last, float time)
+	private static int Slot(Vector3Int center) =>
+		unchecked(center.x * 31 ^ center.y * 17 ^ center.z * 7) & (Blocks.Length - 1);
+
+	// Time.time inside FixedUpdate is the physics clock. A render frame can
+	// contain multiple ticks. Conversely, paused frames can share a timestamp.
+	internal static int RefreshBatch(Pathfinding nav, Vector3Int first, Vector3Int last, float time, int now)
+	{
+		if (!ReferenceEquals(tiles, nav.m_tiles) || frame != now || clock != time || tileCount != nav.m_tiles.Count)
+		{
+			tiles = nav.m_tiles;
+			frame = now;
+			clock = time;
+			if (++stamp == 0)
+			{
+				System.Array.Clear(Blocks, 0, Blocks.Length);
+				stamp++;
+			}
+		}
+		ref var origin = ref Blocks[Slot(first)];
+		ref var destination = ref Blocks[Slot(last)];
+		if (origin.Stamp == stamp && origin.Center == first && destination.Stamp == stamp && destination.Center == last)
+		{
+			// Restore the same last-tile cache as two complete PokeArea calls.
+			nav.GetNavTile(new Vector3Int(last.x + 1, last.y + 1, last.z));
+			return PerformanceMetrics.Enabled ? 18 : 0;
+		}
+		bool stale = Stale(nav, first);
+		int skipped = Refresh(nav, first, last, time, stale);
+		tileCount = nav.m_tiles.Count;
+		if (stale) Invalidate();
+		else
+		{
+			origin = new TouchBlock { Center = first, Stamp = stamp };
+			destination = new TouchBlock { Center = last, Stamp = stamp };
+		}
+		return skipped;
+	}
+
+	private static bool Stale(Pathfinding nav, Vector3Int first) =>
+		nav.m_cachedTileID == first && (!nav.m_tiles.TryGetValue(first, out var entry) || !ReferenceEquals(entry, nav.m_cachedTile));
+
+	internal static int Refresh(Pathfinding nav, Vector3Int first, Vector3Int last, float time) =>
+		Refresh(nav, first, last, time, Stale(nav, first));
+
+	private static int Refresh(Pathfinding nav, Vector3Int first, Vector3Int last, float time, bool stale)
 	{
 		// TimeoutTiles may leave a removed tile in the game's last lookup.
 		// A second visit must then recreate it just as in the unmerged traversal.
-		bool stale = nav.m_cachedTileID == first &&
-			(!nav.m_tiles.TryGetValue(first, out var entry) || !ReferenceEquals(entry, nav.m_cachedTile));
 		FullBlock(nav, first, time);
 		if (!stale && first == last) return PerformanceMetrics.Enabled ? 9 : 0;
 		if (stale || last.z != first.z || unchecked((uint)(last.x - first.x + 2)) > 4 ||
@@ -107,4 +177,12 @@ internal static class PathTiles
 		patched = true;
 		return code;
 	}
+}
+
+// A removal followed by an insertion could leave Count unchanged. Expire
+// the batch before the only in-world removal path, even if no tile expires.
+[HarmonyPatch(typeof(Pathfinding), "TimeoutTiles")]
+internal static class PathTileExpiry
+{
+	private static void Prefix() => PathTiles.Invalidate();
 }

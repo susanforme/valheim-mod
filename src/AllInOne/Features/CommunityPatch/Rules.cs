@@ -22,7 +22,9 @@ internal static class Rules
 	internal static ConfigEntry<bool> MeshBake, VertexColors, WorldLoading;
 	internal static ConfigEntry<bool> FieldReads, ActiveAreas, MistQueries, VegetationSamples;
 	internal static ConfigEntry<bool> ZoneOccupancy, LocationZones, ZdoWrites;
-	internal static ConfigEntry<float> DisplayBudget;
+	internal static ConfigEntry<float> DisplayBudget, AdaptiveCeiling;
+	internal static ConfigEntry<int> Removal;
+	internal static ConfigEntry<bool> AiPerception;
 	internal static ConfigEntry<bool> Batch, HeightEdges, PaintEdges, Normals, Shore, Shine, ParallelMap;
 	internal static ConfigEntry<float> ShoreWidth, ForestWidth;
 	internal static ConfigEntry<ShoreGround> Ground;
@@ -48,6 +50,7 @@ internal static class Rules
 		LocationZones = Fix("Index location zones", performance);
 		ZdoWrites = Fix("Reuse ZDO field table", performance);
 		NavigationTiles = Fix("Merge path tile updates", performance);
+		AiPerception = Fix("Filter distant AI candidates", performance);
 		SolidHeights = Fix("Select collision height", performance);
 		SupportPairs = Fix("Prune support pairs", performance);
 		TerrainJobs = Fix("Parallel terrain sampling", performance);
@@ -111,6 +114,9 @@ internal static class Rules
 		ConfigEntry<int> Budget(string key, int value, int min, int max, bool local = false) =>
 			ExtensionSettings.Bind("CommunityPatch", performance, key, value, new AcceptableValueRange<int>(min, max), local);
 		UnloadLimit = Budget("Object Unload Frame Budget", 250, 0, 20000);
+		Removal = Budget("Object Unload Time Budget", 2, 0, 50);
+		AdaptiveCeiling = ExtensionSettings.Bind("CommunityPatch", performance, "Adaptive work ceiling", 4f,
+			new AcceptableValueRange<float>(0, 10));
 		Burst = Budget("Spawn Burst Divisor", 100, 10, 2000);
 		Creation = Budget("Scene Creation Budget", 4, 0, 50);
 		CreationLimit = Budget("Scene Creation Limit", 12, 0, 100);

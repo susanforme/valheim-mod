@@ -180,7 +180,7 @@ internal static class TerrainEdges
 
 	internal static void Tick(long deadline, bool guarantee)
 	{
-		if (Work.Count == 0 || !guarantee && !FrameBudget.Available(deadline)) return;
+		if (Work.Count == 0 || !DisplayWork.MayStart(deadline, guarantee)) return;
 		using var sample = PerformanceMetrics.Measure(WorkKind.Terrain);
 		for (int i = 0; i < 4 && Work.Count > 0; i++)
 		{

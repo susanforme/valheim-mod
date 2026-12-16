@@ -236,6 +236,7 @@ namespace AllInOne.CommunityPatch
             FrameTrace.Record(Phase.UpdateCamera, 103, ms);
             FrameTrace.Record(Phase.CreateObjectsSorted, 104, ms);
             FrameTrace.Backlog(Phase.CreateObjectsSorted, 372);
+            FrameTrace.Budget(1, 2 * ms);
             FrameTrace.Record(Phase.Regenerate, 105, ms);
             FrameTrace.Terrain(874, -3, 1, "Poke(2)", ms);
             FrameTrace.Terrain(874, -3, 1, "Poke(2)", ms);
@@ -249,9 +250,14 @@ namespace AllInOne.CommunityPatch
             Time.unscaledDeltaTime = .05f;
             PerformanceMetrics.Poll();
             Assert(log.DebugCount == previous + 2 && log.Debug.Last().Contains("UpdateCamera") &&
+                log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.budget", 2d, 1d)) &&
                 log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.deferredTiles", 1)) &&
                 log.Debug.Last().Contains("Poke(2) ×2") && log.Debug.Last().Contains("372"),
                 "slow interval must preserve fast stages");
+            FrameTrace.ReportIntervals();
+            Assert(log.DebugCount == previous + 3 && log.Debug.Last().Contains(
+                Loc.T("CommunityPatch.perf.intervals", 2, 50d, 50d, 1, 1)), "summary counted duplicate polls");
+            previous++;
             FrameTrace.Record(Phase.CreateObjects, 104, 12 * ms);
             log.DebugEnabled = false;
             PerformanceMetrics.Poll();
@@ -317,6 +323,9 @@ namespace AllInOne.CommunityPatch
             DisabledChecks();
             BudgetChecks();
             SharedBudgetChecks();
+            AdaptiveBudgetChecks.Run();
+            DisplayBudgetChecks.Run();
+            LocationLeadTests.Run();
             MovementChecks();
             SpawnTraceChecks();
             TraceChecks();
@@ -410,7 +419,15 @@ namespace AllInOne.CommunityPatch
             }
             int Count(bool events) => (int)typeof(SpawnQueries).GetMethod("Count", Private)!
                 .Invoke(null, [new GameObject(), near, events])!;
-            SpawnCall("Enter", default(FrameTrace.SpawnTimer));
+            object[] pass = [null];
+            SpawnCall("Enter", pass);
+            var interval = typeof(SpawnQueries).GetMethod("IntervalKey", Private)!;
+            typeof(SpawnQueries).GetField("cacheKeys", Private)!.SetValue(null, true);
+            foreach (var key in new[] { ("s", "Greyling", 1), ("e", "Greyling", 1),
+                ("s", "Greyling", 12), ("s", "Greyling", 1), ("s", "Troll", 1) })
+                Assert((int)interval.Invoke(null, [key.Item1, key.Item2, key.Item3])! ==
+                    (key.Item1 + key.Item2 + key.Item3).GetStableHashCode(), "vanilla spawn interval key mismatch");
+            typeof(SpawnQueries).GetField("cacheKeys", Private)!.SetValue(null, false);
             int before = source.Reads;
             int offReads = Stopwatch.Reads;
             Scan();
@@ -425,11 +442,11 @@ namespace AllInOne.CommunityPatch
             int calls = SpawnSystem.Counts;
             Count(false); Count(false);
             Assert(SpawnSystem.Counts == calls + 2, "postfix must discard nested queries");
-            SpawnCall("Leave", new FrameTrace.SpawnTimer(Phase.UpdateSpawning));
+            SpawnCall("Leave", pass);
             Scan();
             Assert(source.Reads == before + 3, "outside spawning scope");
             SectorChanges.Ready = false;
-            SpawnCall("Enter", default(FrameTrace.SpawnTimer));
+            SpawnCall("Enter", pass);
             Scan();
             calls = SpawnSystem.Counts;
             Assert(Count(false) == 2 && Count(false) == 2 && SpawnSystem.Counts == calls + 1, "count-only reuse");
@@ -446,9 +463,9 @@ namespace AllInOne.CommunityPatch
             Count(false); Count(false);
             Assert(SpawnSystem.Counts == calls + 2, "disabled by server");
             Rules.SpawnQueries.Value = true;
-            SpawnCall("Leave", new FrameTrace.SpawnTimer(Phase.UpdateSpawning));
+            SpawnCall("Leave", pass);
             SectorChanges.Rooms = true;
-            SpawnCall("Enter", default(FrameTrace.SpawnTimer));
+            SpawnCall("Enter", pass);
             before = source.Reads;
             source.Room = new();
             Scan();
@@ -456,7 +473,7 @@ namespace AllInOne.CommunityPatch
             source.Room = null;
             Scan();
             Assert(Count(false) == 3 && source.Reads == before + 1, "cached sector must recount after room removal");
-            SpawnCall("Leave", new FrameTrace.SpawnTimer(Phase.UpdateSpawning));
+            SpawnCall("Leave", pass);
             SectorChanges.Reset();
             previous = log.DebugCount;
             SpawnQueries.Report();
@@ -464,8 +481,8 @@ namespace AllInOne.CommunityPatch
             log.DebugEnabled = true;
             PerformanceMetrics.Poll();
             object[] state = [default(FrameTrace.SpawnTimer)];
-            SpawnCall("Enter", state);
-            var start = state[0];
+            SpawnCall("Enter", pass);
+            var start = pass[0];
             int timedReads = Stopwatch.Reads;
             Scan();
             Count(false);

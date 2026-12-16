@@ -11,6 +11,7 @@ static class SimulationChecks
 
     internal static void Run()
     {
+        AiChecks.Run();
         Paths();
         Heights();
         Supports();

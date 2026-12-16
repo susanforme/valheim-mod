@@ -105,10 +105,14 @@ internal static class TerrainDomain
 		else VoxelWorld.GetZone(map)?.OnVanillaRenderMeshRebuilt();
 	}
 
+	internal static bool HasDisplayTime() => FrameBudget.RemainingMs > 0;
+
 	internal static void Tick()
 	{
 		if (!Settings.Dedicated && commandRevision != Loc.Revision && Terminal.m_terminalInitialized) Commands();
-		using (FrameTrace.Measure(Phase.WaterFlow))
+		// Account for the simulation work, but never gate it on a client
+		// display budget. Visuals use whatever remains after collisions.
+		using (new FrameTrace.Budgeted(Phase.WaterFlow))
 		{
 			if (Settings.Ready) Changed.Flush();
 			WaterSystem.Tick();
@@ -120,8 +124,10 @@ internal static class TerrainDomain
 			VoxelZone.DestroyFinishedOrphans();
 			return;
 		}
-		using var trace = FrameTrace.Measure(Phase.CaveMesh);
-		VoxelWorld.PumpAllZones();
+		using (FrameTrace.Measure(Phase.CaveMesh)) VoxelWorld.PumpAllZones();
+		if (Settings.Dedicated) return;
+		using (new FrameTrace.Budgeted(Phase.CaveMesh)) DistantLod.Tick();
+		using (new FrameTrace.Budgeted(Phase.WaterFlow)) WaterSystem.DrainVisuals();
 	}
 
 	internal static void ResetSession()

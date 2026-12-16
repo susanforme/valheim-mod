@@ -30,10 +30,15 @@ internal partial class VoxelZone
 		if (_heights == null || Root == null) return;
 		// Reject distant carves before doing any Y bounds or chunk bookkeeping.
 		// Growing the grid already accounts for every carve in the neighbor.
+		bool notified = false;
 		foreach (var op in operations)
 		{
 			if (!ReachesGridColumns(op)) continue;
-			TerrainDomain.SurfaceChanged(SourceHeightmap);
+			if (!notified)
+			{
+				TerrainDomain.SurfaceChanged(SourceHeightmap);
+				notified = true;
+			}
 			if (OpFloorY(op) < Origin.y + 2f && IsHighSideCarve(op))
 			{
 				ForceRebuild();

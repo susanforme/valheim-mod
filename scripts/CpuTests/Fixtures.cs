@@ -12,7 +12,7 @@ static class Rules
     internal static readonly Option MeshBake = new(), VertexColors = new(), WorldLoading = new();
     internal static readonly Option VegetationSamples = new(), FieldReads = new(), ActiveAreas = new(), MistQueries = new();
     internal static readonly Option ZoneOccupancy = new(), LocationZones = new(), ZdoWrites = new();
-    internal static readonly Option NavigationTiles = new(), SolidHeights = new(), SupportPairs = new();
+    internal static readonly Option AiPerception = new(), NavigationTiles = new(), SolidHeights = new(), SupportPairs = new();
     internal static readonly Option ParallelMap = new(), TerrainJobs = new(), SaveJobs = new();
 }
 class Option { public bool Active() => true; }

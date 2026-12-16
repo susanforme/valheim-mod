@@ -54,6 +54,7 @@ internal static partial class WaterSystem
 	internal static bool QueryActive;
 
 	private static readonly Dictionary<long, Binding> bindings = new();
+	private static readonly TerrainVisualQueue<Binding> visuals = new(RefreshVisual);
 
 	private static readonly Dictionary<Heightmap, long> zoneOf = new();
 
@@ -99,6 +100,7 @@ internal static partial class WaterSystem
 		{
 			value.View?.Dispose();
 		}
+		visuals.Clear();
 		bindings.Clear();
 		zoneOf.Clear();
 		baseHeights.Clear();
@@ -218,6 +220,7 @@ internal static partial class WaterSystem
 
 	private static void Release(long key, Binding binding)
 	{
+		visuals.Cancel(binding);
 		TerrainDomain.ForgetSurface(binding.Heightmap);
 		baseHeights.Remove(binding.Heightmap);
 		bindings.Remove(key);
@@ -264,6 +267,7 @@ internal static partial class WaterSystem
 		{
 			if (suspended) return;
 			suspended = true;
+			visuals.Clear();
 			QueryActive = false;
 			foreach (var binding in bindings.Values)
 				binding.View?.Restore();
@@ -275,6 +279,7 @@ internal static partial class WaterSystem
 			foreach (Binding binding in bindings.Values)
 			{
 				binding.ShownRevision = -1;
+				binding.NextVisual = 0f;
 			}
 		}
 		float time = Time.time;
@@ -304,27 +309,12 @@ internal static partial class WaterSystem
 			hasLocal |= page.Custom;
 			if (page.Revision != binding.ShownRevision && time >= binding.NextVisual)
 			{
-				binding.ShownRevision = page.Revision;
-				binding.NextVisual = time + 0.2f;
-				if (page.Custom)
+				if (Settings.Dedicated || !page.Custom || binding.View == null || binding.View.Due(time))
 				{
-					if (!Settings.Dedicated)
-					{
-						binding.View ??= WaterSurfaceView.Find(binding.Heightmap);
-						binding.View?.Show(page, time);
-						if (binding.View == null) binding.ShownRevision = -1;
-					}
+					visuals.Cancel(binding);
+					Present(binding, page, time);
 				}
-				else
-				{
-					binding.View?.Restore();
-				}
-				if (page.Custom != binding.WasCustom)
-				{
-					binding.WasCustom = page.Custom;
-					if (Logging)
-						AllInOnePlugin.Log.LogInfo(Loc.T("drypits.zoneChange", binding.Zx, binding.Zz, Yes(binding.WasCustom), binding.View?.TriangleCount ?? 0));
-				}
+				else visuals.Schedule(binding);
 			}
 			binding.View?.Update(time);
 			CreateRecordIfNeeded(binding, page, time);
@@ -335,5 +325,36 @@ internal static partial class WaterSystem
 			nextFlush = time + 1f;
 			FlushAll();
 		}
+	}
+
+	internal static void DrainVisuals()
+	{
+		if (!Active) return;
+		try { visuals.Drain(Time.frameCount, TerrainDomain.HasDisplayTime); }
+		catch (Exception e) { WaterPatches.Report(nameof(DrainVisuals), e); }
+	}
+
+	private static void RefreshVisual(Binding binding)
+	{
+		if (!binding.Heightmap) return;
+		var page = Grid.Page(binding.Zx, binding.Zz);
+		if (page != null && page.Revision != binding.ShownRevision) Present(binding, page, Time.time);
+	}
+
+	private static void Present(Binding binding, FloodPage page, float time)
+	{
+		binding.ShownRevision = page.Revision;
+		binding.NextVisual = time + .2f;
+		if (!page.Custom) binding.View?.Restore();
+		else if (!Settings.Dedicated)
+		{
+			binding.View ??= WaterSurfaceView.Find(binding.Heightmap);
+			binding.View?.Show(page, time);
+			if (binding.View == null) binding.ShownRevision = -1;
+		}
+		if (page.Custom == binding.WasCustom) return;
+		binding.WasCustom = page.Custom;
+		if (Logging)
+			AllInOnePlugin.Log.LogInfo(Loc.T("drypits.zoneChange", binding.Zx, binding.Zz, Yes(page.Custom), binding.View?.TriangleCount ?? 0));
 	}
 }

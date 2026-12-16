@@ -167,3 +167,24 @@ using (var zip = new GZipStream(expandedWater, CompressionMode.Compress, true))
 	zip.WriteByte(0);
 }
 Check(ZoneState.Decode(expandedWater.ToArray()) == null, "v1 water format rejects an extra uncompressed byte");
+
+// The sparse candidate list changes only with the terrain or reclaimed
+// seabed. A fully flooded low cell must remain in the solver on wakeup.
+var sparse = new FloodGrid();
+var flat = Land();
+flat[Cell(0)] = -1f;
+var trench = (float[])flat.Clone();
+var sparsePage = sparse.UpdateGround(0, 0, trench, flat, true);
+Check(sparsePage.Candidates.Count == 0, "natural sea needs no solver nodes");
+trench[Cell(1)] = -1f;
+sparse.UpdateGround(0, 0, trench, flat, true);
+Run(sparse);
+Check(sparsePage.Candidates.Count == 1 && sparsePage.Depth[Cell(1)] > .99f, "full cell remains a flow candidate");
+trench[Cell(1)] = 1f;
+sparse.UpdateGround(0, 0, trench, flat, true);
+Check(sparsePage.Candidates.Count == 0, "grading invalidates the sparse flow index");
+trench[Cell(0)] = 1f;
+sparse.UpdateGround(0, 0, trench, flat, true);
+trench[Cell(0)] = -1f;
+sparse.UpdateGround(0, 0, trench, flat, true);
+Check(sparsePage.Candidates.Count == 1 && sparsePage.Candidates[0] == Cell(0), "reclaimed seabed becomes an isolated basin");

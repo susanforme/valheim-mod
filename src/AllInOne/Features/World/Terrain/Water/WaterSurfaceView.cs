@@ -35,6 +35,10 @@ internal sealed class WaterSurfaceView
 	private float nextCook;
 	internal bool Shown => shown;
 
+	// Materialize the initial surface and any collider due for a recook on
+	// time. Between cooks only the displayed triangles are changing.
+	internal bool Due(float now) => !shown || now >= nextCook;
+
 	internal int TriangleCount { get; private set; }
 
 	private WaterSurfaceView(Transform surface, MeshFilter filter)

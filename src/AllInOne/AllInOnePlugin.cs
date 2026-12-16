@@ -86,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.0";
+	public const string PluginVersion = "48.1.1";
 
 	internal static ModLog Log;
 
@@ -589,7 +589,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	{
 		using var frameTrace = FrameTrace.Measure(Phase.AllInOneUpdate);
 		Settings.PollServerConfig();
-		PerformanceMetrics.Poll();
+		bool playing = CommunityPatch.WorldBudget.BeginFrame();
+		PerformanceMetrics.Poll(playing);
 		CommunityPatch.ZdoWrites.Poll();
 		CommunityPatch.ZdoReads.Poll();
 		CommunityPatch.TerrainJobs.Poll();
