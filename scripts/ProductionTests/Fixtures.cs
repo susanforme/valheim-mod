@@ -43,6 +43,9 @@ class ZDO : UnityEngine.Object
     public bool IsOwner() => Owner;
     public bool GetBool(int key) => true;
     public void Set(int key, long value) {}
+    private readonly Dictionary<int, int> numbers = new();
+    public int GetInt(int key) => numbers.GetValueOrDefault(key);
+    public void Set(int key, int value) => numbers[key] = value;
     public long Creator = 42;
     public long GetLong(int key) => Creator;
     public bool Valid = true;
@@ -174,6 +177,12 @@ namespace AllInOne
     namespace Logistics { static class LogisticsModule { public static bool Reserved(ZNetView zdo) => false; } }
     static class WorldAccess
     {
+        public static bool PlayerFor(long sender, out long player, out UnityEngine.Vector3 position)
+        {
+            player = sender;
+            position = default;
+            return sender != 0;
+        }
         public static bool Permit = true;
         public static bool Within(UnityEngine.Vector3 a, UnityEngine.Vector3 b, float radius) => (a-b).sqrMagnitude <= radius*radius;
         public static bool CanChange(ZDO zdo, long id) => Permit;

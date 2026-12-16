@@ -136,7 +136,8 @@ internal static class Patch_Smelter_Spawn_Deposit
 	{
 		if (!__runOriginal) return false;
 		if (!Production.AutoDeposit || !__instance.m_nview || !__instance.m_nview.IsValid() ||
-			!__instance.m_nview.IsOwner() || !AutomationRules.Allows(__instance, AutomationAction.Output) || stack <= 0)
+			!__instance.m_nview.IsOwner() || StationState.Paused(__instance.m_nview.GetZDO()) ||
+			!AutomationRules.Allows(__instance, AutomationAction.Output) || stack <= 0)
 		{
 			return true;
 		}

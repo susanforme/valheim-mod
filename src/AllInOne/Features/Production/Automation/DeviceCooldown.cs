@@ -15,7 +15,7 @@ internal static partial class DeviceSupply
 
 	internal static bool Owns(ZNetView view) => view && view.IsValid() && view.IsOwner();
 
-	internal static bool CanRun(ZNetView view) => Settings.StationRules && Owns(view);
+	internal static bool CanRun(ZNetView view) => Settings.StationRules && Owns(view) && !StationState.Paused(view.GetZDO());
 
 	// Called only after device and ownership checks. A fermenter waits for more
 	// than 1000 whole ms from the end of a scan, even when no input was found.

@@ -86,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.3";
+	public const string PluginVersion = "48.1.4";
 
 	internal static ModLog Log;
 
@@ -119,6 +119,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	internal static ConfigEntry<bool> UnrestrictedPortals;
 
 	internal static ConfigEntry<bool> ShowProductionTime;
+
+	internal static ConfigEntry<KeyboardShortcut> StationToggleKey;
 
 	internal static ConfigEntry<bool> ShowAutomationRanges;
 
@@ -597,6 +599,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		CommunityPatch.ZdoReads.Poll();
 		CommunityPatch.TerrainJobs.Poll();
 		PeerSession.Tick();
+		StationToggle.Tick();
 		CraftingModule.Tick();
 		InventoryModule.Tick();
 		StorageDomain.Tick();

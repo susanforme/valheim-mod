@@ -54,14 +54,25 @@ Check(WorldAccess.PlayerFor(100, out _, out _, out _), "local host");
 Check(WorldAccess.ResolvePlayer(100, out _, out _, out var hostRecord) && hostRecord == null,
     "local host must use local inventory");
 Check(!WorldAccess.RemotePlayer(new ZNetPeer { m_uid = 100 }, out _, out _, out _), "remote actor claimed host UID");
+var equipment = new ZDO { Position = new(6f, 0, 0) };
+Check(StationState.CanRequest(100, equipment, 0), "host at interaction boundary");
 Player.m_localPlayer.Id = 0;
 Check(!WorldAccess.PlayerFor(100, out _, out _, out _), "missing host identity");
 Settings.Dedicated = true;
 Check(WorldAccess.CanChange(default(Vector3), 42), "empty area");
+Check(StationState.CanRequest(9, equipment, 0) && !StationState.CanRequest(100, equipment, 0) &&
+    !StationState.CanRequest(77, equipment, 0) && !StationState.CanRequest(9, equipment, 1), "remote sender and observed revision");
+equipment.Position = new(6.01f, 0, 0);
+Check(!StationState.CanRequest(9, equipment, 0), "remote station outside reach");
+equipment.Position = default;
+ZNet.instance.Server = false;
+Check(!StationState.CanRequest(9, equipment, 0), "client granting station permission");
+ZNet.instance.Server = true;
 ZNetScene.instance.m_prefabs.Add(new() { name="ward", Ward=new() });
 ZDOMan.instance.Objects.Add(new() { Prefab="ward" });
 Check(!WorldAccess.CanChange(default(Vector3), 42), "late prefab registration missed");
 Check(WorldAccess.CanChange(default(Vector3), 808), "ward creator");
+Check(!StationState.CanRequest(9, equipment, 0), "ward denied station change");
 Check(!WorldAccess.CanChange(default(Vector3), 0), "server automation near ward");
 ZNetScene.instance.m_namedPrefabs.Add("extension".GetStableHashCode(), new() { name="extension", Ward=new() });
 ZDOMan.instance.Objects[0].Prefab = "extension";
@@ -84,6 +95,10 @@ Deferred(()=>station.View.State.m_uid = new(77), "reused station changed network
 Deferred(()=>ResourceTurn.ManualStation(station), "manual station use must take priority");
 Deferred(()=>station.isActiveAndEnabled = false, "disabled station was still processed");
 station.isActiveAndEnabled = true;
+var record = station.View.State;
+Deferred(() => Check(StationState.Change(record, record.OwnerRevision, 0), "owner pause"), "pause after enqueue");
+Deferred(() => Settings.StationRules = false, "pause must survive a switch to shared rules");
+Check(StationState.Change(record, record.OwnerRevision, 1), "owner resume");
 runs = 0;
 ResourceTurn.Defer(station, Supply);
 ResourceTurn.Defer(station, Supply);

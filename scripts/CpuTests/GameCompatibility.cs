@@ -65,8 +65,63 @@ static class GameCompatibility
         }
         System.Console.WriteLine($"Compatibility: {references} references, {patches} Harmony bindings in {names.Count} assemblies.");
         var assembly = AssemblyLoadContext.GetLoadContext(typeof(GameCompatibility).Assembly).LoadFromAssemblyPath(path);
+        CheckStations(assembly);
         CheckChestItems(assembly);
         CheckRewrites(assembly);
+    }
+
+    static void CheckStations(Assembly plugin)
+    {
+        const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
+        var insert = plugin.GetType("AllInOne.StationToggle", true).GetMethod("AfterUse", hidden)
+            .CreateDelegate<Func<string, string, string, string>>();
+        using var game = ModuleDefinition.ReadModule(typeof(Smelter).Assembly.Location);
+        const string use = "[<color=yellow><b>$KEY_Use</b></color>]";
+        int count = 0;
+        foreach (string type in new[] { "Smelter", "CookingStation", "Fireplace", "Fermenter", "Beehive", "SapCollector" })
+        {
+            var templates = game.GetType(type).Methods.Where(m => m.HasBody && m.Name.Contains("Hover"))
+                .SelectMany(m => m.Body.Instructions).Select(i => i.Operand).OfType<string>()
+                .Where(text => text.Contains(use)).ToList();
+            if (templates.Count == 0) throw new Exception("Missing vanilla use prompt on " + type);
+            foreach (string raw in templates)
+            {
+                string key = use.Replace("$KEY_Use", "R");
+                string text = raw.Replace(use, key) + "\n[1-8]";
+                int end = text.IndexOf('\n', text.IndexOf(key, StringComparison.Ordinal));
+                if (insert(text, key, "[U]") != text.Insert(end, "\n[U]") ||
+                    insert(text[..end], key, "[U]") != text[..end] + "\n[U]")
+                    throw new Exception("Station hint displaced the original controls on " + type);
+                count++;
+            }
+        }
+
+        // Exercise the original world and replication formats, using independent IDs.
+        var state = plugin.GetType("AllInOne.StationState", true);
+        int field = (int)state.GetField("Key", hidden).GetValue(null);
+        var revision = state.GetMethod("Revision", hidden).CreateDelegate<Func<ZDO, int>>();
+        var load = typeof(ZDO).GetMethod("Load");
+        var world = Enum.GetValues(load.GetParameters()[1].ParameterType).Cast<object>().MaxBy(Convert.ToInt32);
+        foreach (int value in new[] { 0, 1, 2 })
+        {
+            var source = new ZDO { m_uid = new ZDOID(4321, (uint)(value + 10)) };
+            if (value > 0) ZDOExtraData.Set(source.m_uid, field, value);
+            var disk = new ZPackage();
+            ZDOExtraData.PrepareSave();
+            try { source.Save(disk); }
+            finally { ZDOExtraData.ClearSave(); }
+            var restored = new ZDO();
+            disk.SetPos(0);
+            load.Invoke(restored, [disk, world]);
+            var wire = new ZPackage();
+            restored.Serialize(wire);
+            wire.SetPos(0);
+            var replica = new ZDO { m_uid = new ZDOID(4321, (uint)(value + 20)) };
+            replica.Deserialize(wire);
+            if (revision(restored) != value || revision(replica) != value || disk.GetPos() != disk.Size() || wire.GetPos() != wire.Size())
+                throw new Exception("Station state changed after world save or ZDO replication.");
+        }
+        System.Console.WriteLine($"Compatibility: {count} station use prompts, world save/load and ZDO serialization passed.");
     }
 
     static void CheckChestItems(Assembly plugin)

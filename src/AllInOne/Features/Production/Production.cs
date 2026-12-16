@@ -45,6 +45,7 @@ internal static partial class Production
 
 	internal static void ResetSession()
 	{
+		StationToggle.Reset();
 		OpenSince.Clear();
 		LastChest.Clear();
 		Stations.DeviceSupply.ResetCooldowns();

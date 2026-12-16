@@ -53,6 +53,7 @@ internal sealed class ProductionContainers
 		if (!Settings.Ready || !station || !(radius > 0f)) return;
 		view = station.GetComponent<ZNetView>();
 		if (!view || !view.IsValid() || !view.IsOwner()) return;
+		if (StationState.Paused(view.GetZDO())) return;
 		stationRevision = view.GetZDO().OwnerRevision;
 		var position = station.transform.position;
 		var piece = station.GetComponentInParent<Piece>();
@@ -96,7 +97,7 @@ internal sealed class ProductionContainers
 
 	private bool Eligible(Container box) =>
 		Settings.Ready && station && view && view.IsValid() && view.IsOwner() && view.GetZDO().OwnerRevision == stationRevision &&
-		Available(box) && !ContainerScanner.IsOpen(box) &&
+		!StationState.Paused(view.GetZDO()) && Available(box) && !ContainerScanner.IsOpen(box) &&
 		DistanceSquared(box.transform.position) <= radiusSquared;
 
 	private bool Acquire(Container box)

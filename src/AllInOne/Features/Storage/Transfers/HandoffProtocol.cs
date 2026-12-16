@@ -111,6 +111,7 @@ internal static class HandoffProtocol
 						PantryModule.Ready && PantryModule.Allowed(actor) && PantryModule.ChestType(box) &&
 						record.GetLong(ZDOVars.s_creator) != 0 && WorldAccess.CanChange(actor, id) &&
 						WorldAccess.Within(actor.GetPosition(), point, PantryModule.Radius.Value);
+				if (StationState.Paused(actor)) return false;
 				if (Settings.StationRules) return CoalAutomation.AllowsHandoff(prefab, actor, box, id);
 				return actor.GetLong(ZDOVars.s_creator) == id && Production.SupportsHandoff(prefab) &&
 					WorldAccess.Within(actor.GetPosition(), point, Production.Range);

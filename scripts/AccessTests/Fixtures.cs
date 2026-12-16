@@ -51,7 +51,7 @@ namespace UnityEngine
         public static int CeilToInt(float n) => (int)MathF.Ceiling(n);
     }
 }
-static class Settings { public static bool Ready = true, Dedicated = true; }
+static class Settings { public static bool Ready = true, Dedicated = true, StationRules = true; }
 static class Extensions { public static int GetStableHashCode(this string s) => s.GetHashCode(); }
 record struct ZDOID(int Value) { public bool IsNone()=>Value==0; }
 record struct Vector2s(int x,int y);
@@ -161,6 +161,10 @@ class ZDO
     public Vector3 GetPosition()=>Position;
     public long GetLong(string key) => key == "id" ? Id : key == "creator" ? 808 : 0;
     public int GetInt(string key)=>0;
+    private readonly Dictionary<int, int> fields = new();
+    public int GetInt(int key) => fields.GetValueOrDefault(key);
+    public void Set(int key, int value) => fields[key] = value;
+    public bool IsOwner() => Owner == 9;
     public float GetFloat(string key,float fallback)=>Health;
     public int GetPrefab()=>Prefab.GetStableHashCode();
     public bool GetBool(string key,bool fallback)=>fallback;
@@ -185,6 +189,8 @@ class ZNetView : UnityEngine.Object
     public bool IsOwner() => State.Owner == 9;
     public ZDO GetZDO() => State;
 }
+class Smelter : Behaviour {}
+static class SmelterHold { public static void Release(Smelter station) => throw new InvalidOperationException(); }
 class Container : Behaviour { public ZNetView m_nview => View; }
 static class VehicleAccess { public static bool Busy(ZDOID id) => false; }
 namespace AllInOne.Logistics { static class LogisticsModule { public static bool Reserved(ZDO state) => false; } }

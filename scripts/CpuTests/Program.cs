@@ -2,6 +2,10 @@ using System.Runtime.Loader;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
+using var resolver = new DefaultAssemblyResolver();
+resolver.AddSearchDirectory(AppContext.BaseDirectory);
+resolver.AddSearchDirectory(Path.GetDirectoryName(typeof(object).Assembly.Location));
+
 // The private game binaries are optional and never replace the normal references.
 var localGame = Path.GetFullPath("../../../../../_game", AppContext.BaseDirectory);
 var managed = Path.Combine(localGame, "valheim_Data", "Managed");
@@ -11,6 +15,25 @@ var localValheim = Path.Combine(localGame, "assembly_valheim.dll");
 if (File.Exists(localUtils) && File.Exists(localValheim))
 {
     var runtime = new FixtureContext();
+    // ZDO initializes its identity rotation via a native Unity call. In this
+    // isolated context all rotations are identity. Leave game serializers intact.
+    using var unity = ModuleDefinition.ReadModule(Path.Combine(AppContext.BaseDirectory, "UnityEngine.CoreModule.dll"),
+        new ReaderParameters { AssemblyResolver = resolver });
+    var angles = unity.GetType("UnityEngine.Quaternion").Methods.Single(m => m.Name == "get_eulerAngles");
+    angles.Body = new MethodBody(angles);
+    var rotation = angles.Body.GetILProcessor();
+    rotation.Emit(OpCodes.Call, unity.GetType("UnityEngine.Vector3").Methods.Single(m => m.Name == "get_zero"));
+    rotation.Emit(OpCodes.Ret);
+    // Utils initializes a directory even when Save only writes to a ZPackage.
+    var pathGetter = unity.GetType("UnityEngine.Application").Methods.Single(m => m.Name == "get_persistentDataPath");
+    pathGetter.Body = new MethodBody(pathGetter);
+    var pathCode = pathGetter.Body.GetILProcessor();
+    pathCode.Emit(OpCodes.Ldstr, Path.GetTempPath());
+    pathCode.Emit(OpCodes.Ret);
+    using var engine = new MemoryStream();
+    unity.Write(engine);
+    engine.Position = 0;
+    runtime.LoadFromStream(engine);
     // SpawnLocation uses SoftReferenceUtility from the installed version.
     var assets = Path.Combine(localGame, "SoftReferenceableAssets.dll");
     if (File.Exists(assets)) runtime.LoadFromAssemblyPath(assets);
@@ -27,9 +50,6 @@ else System.Console.WriteLine("ZDO: skipping optional _game assembly comparison 
 
 // Only the test process sees this in-memory replacement. Unity's native
 // PerlinNoise cannot be called from dotnet run. Feed both paths the same field.
-using var resolver = new DefaultAssemblyResolver();
-resolver.AddSearchDirectory(AppContext.BaseDirectory);
-resolver.AddSearchDirectory(Path.GetDirectoryName(typeof(object).Assembly.Location));
 using var core = ModuleDefinition.ReadModule(Path.Combine(AppContext.BaseDirectory, "UnityEngine.CoreModule.dll"),
     new ReaderParameters { AssemblyResolver = resolver });
 var noise = core.GetType("UnityEngine.Mathf").Methods.Single(m => m.Name == "PerlinNoise");

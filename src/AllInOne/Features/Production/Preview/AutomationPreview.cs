@@ -128,7 +128,7 @@ internal static class AutomationPreview
 			if (!known.TryGetValue(piece, out var station)) station = PreviewRules.Station(piece);
 			found[piece] = station;
 			if (!station || !station.gameObject.activeInHierarchy || !station.TryGetComponent(out ZNetView view) ||
-				!view.IsValid() || station.GetComponentInParent<PlanBuild.Plans.PlanPiece>()) continue;
+				!view.IsValid() || StationState.Paused(view.GetZDO()) || station.GetComponentInParent<PlanBuild.Plans.PlanPiece>()) continue;
 			float radius = PreviewRules.Radius(station, out var outlet);
 			if (!(radius > 0)) continue;
 			pending.Add(new Source(piece, station, station.transform.position, radius, false));

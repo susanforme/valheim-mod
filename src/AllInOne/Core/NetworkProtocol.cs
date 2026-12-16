@@ -12,6 +12,9 @@ internal static class NetworkProtocol
 	internal const string Honey = "AllInOne.Skills.Honey";
 	internal const string ShipChange = "AllInOne.Ship.Change";
 	internal const string BoatDismantle = "AllInOne.Sailing.Dismantle";
+	internal const string StationRequest = "AllInOne.Production.Request";
+	internal const string StationApply = "AllInOne.Production.Apply";
+	internal const string StationDenied = "AllInOne.Production.Denied";
 	internal const string GroundRules = "AllInOne.Logistics.GroundRules";
 	internal const string GroundPause = "AllInOne.Logistics.GroundPause";
 	internal const string Sailing = "AllInOne.Sailing";

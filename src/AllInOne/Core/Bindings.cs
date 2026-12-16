@@ -10,6 +10,8 @@ public partial class AllInOnePlugin
 	private void BindProductionSettings()
 	{
 		ResourceRules.Bind();
+		StationToggleKey = Settings.Bind("36. Production", "StationToggleKey", new KeyboardShortcut(KeyCode.U),
+			Loc.T("production.toggle.name"), Loc.T("production.toggle.help"));
 		Production.BindDevices();
 		ProductionSpeed = Settings.Bind("36. Production", "ProductionSpeed", 1f, Loc.T("Bindings.Production_Speed"), Loc.T("config.Bindings.ProductionSpeed.help"), new AcceptableValueRange<float>(1f, 10f));
 		ProductionCapacity = Settings.Bind("36. Production", "ProductionCapacity", 1f, Loc.T("Bindings.Production_Capacity"), Loc.T("config.Bindings.ProductionCapacity.help"), new AcceptableValueRange<float>(1f, 10f));

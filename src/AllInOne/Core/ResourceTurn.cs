@@ -48,7 +48,8 @@ internal static class ResourceTurn
 			!source.View || !source.View.IsValid() || !source.View.IsOwner() ||
 			!Batch.CanAutomate(source.Id)) return false;
 		var current = source.View.GetZDO();
-		return current.m_uid == source.Id && current.OwnerRevision == source.Revision;
+		return current.m_uid == source.Id && current.OwnerRevision == source.Revision &&
+			Production.CanRunDeferred(station, current);
 	}
 
 	internal static void Flush() => Batch.Flush(

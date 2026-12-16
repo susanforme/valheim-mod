@@ -92,7 +92,7 @@ public class SmelterPatch
 			return false;
 		}
 		Smelter smelter = __instance;
-		if (!DeviceSupply.Owns(smelter.m_nview))
+		if (!DeviceSupply.CanRun(smelter.m_nview))
 		{
 			return true;
 		}

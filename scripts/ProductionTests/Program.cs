@@ -53,6 +53,29 @@ var sources = ProductionContainers.Nearby(station, 5, checkWard: false, playerBu
 Check(sources.Boxes.SequenceEqual([first, second]), "Must sort eligible chests by distance.");
 Check(sources.HasAtLeast("Wood", 3) && !sources.HasAtLeast("Wood", 4), "Total includes out-of-range stock.");
 Check(first.Saves == 0 && first.Loads == 0, "Reading stock must not claim, reload or save chests.");
+var other = new GameObject();
+Check(!StationState.Paused(station.View), "An old world should not need a migration.");
+Settings.Ready = false;
+Check(!StationState.Change(station.View, 0, 0), "State changed before rule sync.");
+Settings.Ready = true;
+station.View.Owner = false;
+Check(!StationState.Change(station.View, 0, 0), "Non-owner applied a change.");
+station.View.Owner = true;
+other.View.OwnerRevision = 2;
+Check(!StationState.Change(other.View, 0, 0), "Stale permit survived an ownership change.");
+Check(StationState.Change(station.View, 0, 0) && !StationState.Change(station.View, 0, 0) &&
+    StationState.Paused(station.View) && !StationState.Paused(other.View), "Concurrent actions toggled twice or affected a neighbour.");
+foreach (bool specific in new[] { true, false })
+{
+    Settings.StationRules = specific;
+    foreach (Station device in new Station[] { new Smelter(), new Beehive(), new SapCollector(), new Fermenter(), new CookingStation(), new Fireplace() })
+        Check(!Production.CanRunDeferred(device, station.View), "A paused device ran queued work.");
+    Check(!AllInOne.Stations.DeviceSupply.CanRun(station.View) && !sources.TryTake(first, "Wood", 0, out _) &&
+        !sources.TryStore(first, new ItemDrop.ItemData(), 1), "Paused station used previously scanned containers.");
+}
+Check(StationState.Change(station.View, 0, 1) && !StationState.Change(station.View, 0, 0) &&
+    Production.CanRunDeferred(new Beehive(), station.View), "Resume failed or replayed an old disable.");
+Console.WriteLine("Station state, duplicate requests, ownership and queued work checks passed.");
 first.AccessChecks = 0;
 Check(sources.TryTake(first, "Wood", 1, out bool cheated) && cheated, "Lost the metadata of the actual consumed item.");
 Check(first.AccessChecks == 1, "Expected one fresh permission check at commit.");
@@ -353,6 +376,14 @@ FlushCoal();
 Check(Held() == 0 && receiver.Saves == 1 && ItemDrop.Drops.Count == 6, "Revoked chest received output.");
 receiver.Access = true;
 Check(!CoalAutomation.HandleOutput(kiln, coal, 49, false) && Held() == 0 && receiver.Saves == 1, "Full chest partially consumed output.");
+receiver.Busy = true;
+Check(CoalAutomation.HandleOutput(kiln, coal, 2, true) && Held() == 2, "No pending output before pause.");
+receiver.Busy = false;
+Check(StationState.Change(kiln.m_nview, 0, 0) && !Production.CanRunDeferred(kiln, kiln.m_nview) &&
+    !Production.CanRunDeferred(kiln, kiln.m_nview) && !CoalAutomation.HandleOutput(kiln, coal, 1, false) &&
+    Held() == 0 && receiver.Saves == 1 && ItemDrop.Drops.Count == 8 && ItemDrop.Drops.Last(),
+    "Paused kiln must release held output once and leave new output to vanilla.");
+Check(StationState.Change(kiln.m_nview, 0, 1), "Kiln did not resume.");
 Console.WriteLine("Kiln range, handoff, retry, access, headless flush, timeout and release checks passed.");
 
 Settings.Dedicated = false;

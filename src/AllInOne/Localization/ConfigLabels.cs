@@ -57,7 +57,7 @@ internal static class ConfigLabels
 			"Resources" => (Containers, Loc.T("ConfigLabels.Shared_rules")),
 			"36. Production" => key switch
 			{
-				"PerStationAutomation" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),
+				"PerStationAutomation" or "StationToggleKey" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),
 				"ProductionSpeed" or "ProductionCapacity" or "InfiniteFireFuel" or "ShowProductionTime" or "ShowAutomationRanges" => (Production, Loc.T("ConfigLabels.Rates_and_display")),
 				_ => (Production, Loc.T("ConfigLabels.Shared_rules"))
 			},
