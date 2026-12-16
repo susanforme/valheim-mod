@@ -1,8 +1,8 @@
-# AllInOne 48.1.1 性能设置与验证记录
+# AllInOne 48.1.2 性能设置与验证记录
 
 ## 安装与回退
 
-单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.1.1。
+单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.1.2。
 
 - `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`
 - `BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll`

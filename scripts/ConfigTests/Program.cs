@@ -43,7 +43,7 @@ Require(defaults.GetProperty("Skills.General").GetProperty("GlobalXPMultiplier")
 Require(defaults.GetProperty("Movement").GetProperty("RunStaminaPercent").GetInt32() == 50, "Incorrect running stamina cost");
 
 Require(defaults.GetProperty("Resources").GetProperty("RangeMeters").GetInt32() == 25, "Incorrect shared range");
-Require(!defaults.GetProperty("Resources").GetProperty("LeaveOne").GetBoolean(), "Incorrect shared item reserve");
+Require(defaults.GetProperty("Resources").GetProperty("LeaveOne").GetBoolean(), "Keep the last item when crafting from containers.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("LeaveOne").GetString() == "Inherit", "Crafting reserve must inherit");
 Require(defaults.GetProperty("Production.General").GetProperty("LeaveOne").GetString() == "On", "Keep independent production reserve");
 var samples = new (string oldSection, string oldKey, string section, string key)[] {

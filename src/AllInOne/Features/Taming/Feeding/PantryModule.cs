@@ -57,7 +57,7 @@ internal static class PantryModule
 			range: new AcceptableValueRange<float>(1f, 600f));
 		onlyFood = Settings.Module(Section, "Require Only Food", false, Group, Loc.T("PantryModule.Require_Only_Food"),
 			Loc.T("config.PantryModule.Require_Only_Food.help"));
-		reserve = Settings.Module(Section, "Reserve", 0, Group, Loc.T("PantryModule.Reserve"),
+		reserve = Settings.Module(Section, "Reserve", 1, Group, Loc.T("PantryModule.Reserve"),
 			Loc.T("config.PantryModule.Reserve.help"),
 			range: new AcceptableValueRange<int>(0, 999));
 		exclusions = Settings.Module(Section, "Excluded Containers", "", Group, Loc.T("PantryModule.Excluded_Containers"),

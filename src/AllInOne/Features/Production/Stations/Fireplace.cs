@@ -37,7 +37,7 @@ internal static class Patch_Fireplace_UpdateFireplace_AutoFuel
 			if (num + 1f > __instance.m_maxFuel) return;
 			var sources = Production.Inputs(__instance);
 			int num2 = 0;
-			while (num + 1f <= __instance.m_maxFuel && num2 < 10 && sources.TryTake(name, 0, out _))
+			while (num + 1f <= __instance.m_maxFuel && num2 < 10 && sources.TryTake(name, Production.FuelReserve, out _))
 			{
 				num += 1f;
 				num2++;

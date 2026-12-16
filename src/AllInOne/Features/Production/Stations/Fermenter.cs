@@ -104,7 +104,7 @@ internal static class Patch_Fermenter_SlowUpdate_Production
 		var sources = Production.Inputs(f);
 		foreach (Fermenter.ItemConversion item2 in f.m_conversion)
 		{
-			if (item2 != null && !(item2.m_from == null) && sources.TryTake(item2.m_from.m_itemData.m_shared.m_name, 0, out bool cheated))
+			if (item2 != null && !(item2.m_from == null) && sources.TryTake(item2.m_from.m_itemData.m_shared.m_name, Production.Reserve, out bool cheated))
 			{
 				zdo.Set(ZDOVars.s_content, item2.m_from.gameObject.name.GetStableHashCode());
 				zdo.Set(ZDOVars.s_startTime, ZNet.instance.GetTime().Ticks);

@@ -139,7 +139,7 @@ namespace AllInOne.Stations
 		internal static void Bind()
 		{
 			_leaveOne = AllInOne.Settings.Bind("Automation - 02- General", "Leave One", AllInOne.ReserveMode.On, Loc.T("StationAutomation.Leave_One"), Loc.T("config.StationAutomation.Leave_One.help"));
-			_mustHave = AllInOne.Settings.Bind("Automation - 02- General", "Must Have", Toggle.Off, Loc.T("StationAutomation.Must_Have"), Loc.T("config.StationAutomation.Must_Have.help"));
+			_mustHave = AllInOne.Settings.Bind("Automation - 02- General", "Must Have", Toggle.On, Loc.T("StationAutomation.Must_Have"), Loc.T("config.StationAutomation.Must_Have.help"));
 			_enableBeehive = AllInOne.Settings.Bind("Automation - 03- Beehive", "Enable", Toggle.On, Loc.T("config.automation.Beehive.Enable"), Loc.T("config.StationAutomation.Enable.help"));
 			_beehiveRadius = AllInOne.Settings.Bind("Automation - 03- Beehive", "Radius", 5f, Loc.T("config.automation.Beehive.Radius"), Loc.T("config.automation.Beehive.Radius.help"), new AcceptableValueRange<float>(0f, 50f));
 			_enableBlastFurnace = AllInOne.Settings.Bind("Automation - 04- Blast Furnace", "Enable", Toggle.On, Loc.T("config.automation.BlastFurnace.Enable"), Loc.T("config.StationAutomation.Enable.help"));

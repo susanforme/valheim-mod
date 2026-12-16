@@ -32,7 +32,7 @@ internal static partial class LogisticsModule
 		cargo = Settings.Module(Section, "Cargo unloading", true, group, Loc.T("logistics.cargo"), Loc.T("logistics.cargo.help"));
 		cargoRange = Settings.Module(Section, "Cargo range", 10f, group, Loc.T("logistics.cargo_range"),
 			Loc.T("logistics.cargo_range.help"), range: new AcceptableValueRange<float>(2, 30));
-		autoStore = Settings.Module(Section, "Ground collection", false, group, Loc.T("logistics.ground"), Loc.T("logistics.ground.help"));
+		autoStore = Settings.Module(Section, "Ground collection", true, group, Loc.T("logistics.ground"), Loc.T("logistics.ground.help"));
 		groundRange = Settings.Module(Section, "Ground collection range", 5f, group, Loc.T("logistics.ground_range"),
 			Loc.T("logistics.ground_range.help"), range: new AcceptableValueRange<float>(1, 20));
 		existingOnly = Settings.Module(Section, "Ground collection requires a match", true, group, Loc.T("logistics.ground_match"),

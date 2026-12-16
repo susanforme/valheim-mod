@@ -133,6 +133,8 @@ internal static partial class Production
 		}
 	}
 
+	internal static int FuelReserve => Mathf.Max(0, AllInOnePlugin.FuelReserve.Value);
+
 	internal static int Reserve
 	{
 		get

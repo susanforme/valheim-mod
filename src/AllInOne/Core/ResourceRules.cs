@@ -18,7 +18,7 @@ internal static class ResourceRules
 	{
 		range = Settings.Bind("Resources", "RangeMeters", 25f, Loc.T("resources.range"),
 			Loc.T("resources.range.help"), new AcceptableValueRange<float>(1f, 200f));
-		leaveOne = Settings.Bind("Resources", "LeaveOne", false, Loc.T("resources.reserve"),
+		leaveOne = Settings.Bind("Resources", "LeaveOne", true, Loc.T("resources.reserve"),
 			Loc.T("resources.reserve.help"));
 	}
 

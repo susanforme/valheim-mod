@@ -16,10 +16,10 @@ public partial class AllInOnePlugin
 		AutoDeposit = Settings.Bind("36. Production", "AutoDeposit", false, Loc.T("Bindings.Put_products_into_chests"), Loc.T("config.Bindings.AutoDeposit.help"));
 		AutoFuel = Settings.Bind("36. Production", "AutoFuel", false, Loc.T("Bindings.Refuel_fires_from_chests"), Loc.T("config.Bindings.AutoFuel.help"));
 		AutoLoadInputs = Settings.Bind("36. Production", "AutoLoadInputs", false, Loc.T("Bindings.Load_materials_from_chests"), Loc.T("config.Bindings.AutoLoadInputs.help"));
-		InputReserve = Settings.Bind("36. Production", "InputReserve", 50, Loc.T("Bindings.Input_Reserve"), Loc.T("config.Bindings.InputReserve.help"), new AcceptableValueRange<int>(0, 1000));
-		FuelReserve = Settings.Bind("36. Production", "FuelReserve", 0, Loc.T("Bindings.Keep_fuel_in_chests_per_item"), Loc.T("config.Bindings.FuelReserve.help"), new AcceptableValueRange<int>(0, 1000));
+		InputReserve = Settings.Bind("36. Production", "InputReserve", 1, Loc.T("Bindings.Input_Reserve"), Loc.T("config.Bindings.InputReserve.help"), new AcceptableValueRange<int>(0, 1000));
+		FuelReserve = Settings.Bind("36. Production", "FuelReserve", 1, Loc.T("Bindings.Keep_fuel_in_chests_per_item"), Loc.T("config.Bindings.FuelReserve.help"), new AcceptableValueRange<int>(0, 1000));
 		AutoCooking = Settings.Bind("36. Production", "AutoCooking", true, Loc.T("Bindings.Include_cooking_stations"), Loc.T("config.Bindings.AutoCooking.help"));
-		CookingReserve = Settings.Bind("36. Production", "CookingReserve", 0, Loc.T("Bindings.Keep_raw_food_in_chests_per_item"), Loc.T("config.Bindings.CookingReserve.help"), new AcceptableValueRange<int>(0, 1000));
+		CookingReserve = Settings.Bind("36. Production", "CookingReserve", 1, Loc.T("Bindings.Keep_raw_food_in_chests_per_item"), Loc.T("config.Bindings.CookingReserve.help"), new AcceptableValueRange<int>(0, 1000));
 		AutoFuelSmelters = Settings.Bind("36. Production", "AutoFuelSmelters", false, Loc.T("Bindings.Refuel_smelters_from_chests"), Loc.T("config.Bindings.AutoFuelSmelters.help"));
 		ProductionChestRange = Settings.Bind("36. Production", "ProductionChestRange", 10f, Loc.T("Bindings.Production_Chest_Range"), Loc.T("config.Bindings.ProductionChestRange.help"), new AcceptableValueRange<float>(0f, 200f));
 		InfiniteFireFuel = Settings.Bind("36. Production", "InfiniteFireFuel", false, Loc.T("Bindings.Fires_never_run_out_of_fuel"), Loc.T("config.Bindings.InfiniteFireFuel.help"));

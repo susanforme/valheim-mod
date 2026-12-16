@@ -45,7 +45,7 @@ namespace AllInOne
             public static ConfigEntry<Toggle> _smelterIgnorePrivateAreaCheck = new(Toggle.On), _blastfurnaceIgnorePrivateAreaCheck = new(Toggle.On), _steelKilnIgnorePrivateAreaCheck = new(Toggle.On);
             public static ConfigEntry<float> _smelterRadius = new(5), _blastfurnaceRadius = new(5), _steelKilnRadius = new(5);
             public static ConfigEntry<Automation> _smelterAutomation = new(Automation.Both), _blastfurnaceAutomation = new(Automation.Both), _steelKilnAutomation = new(Automation.Both);
-            public static ConfigEntry<Toggle> _enableKiln = new(Toggle.On), _kilnIgnorePrivateAreaCheck = new(Toggle.On), _mustHave = new(Toggle.Off);
+            public static ConfigEntry<Toggle> _enableKiln = new(Toggle.On), _kilnIgnorePrivateAreaCheck = new(Toggle.On), _mustHave = new(Toggle.On);
             public static ConfigEntry<float> _kilnRadius = new(2);
             public static ConfigEntry<Automation> _kilnAutomation = new(Automation.Both);
         }

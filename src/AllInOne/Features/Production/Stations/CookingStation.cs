@@ -162,7 +162,7 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 		if (Production.AutoFuel && AutomationRules.Allows(c, AutomationAction.Fuel))
 		{
 			sources ??= Production.Inputs(c);
-			return sources.HasAtLeast(c.m_fuelItem.m_itemData.m_shared.m_name, 1);
+			return sources.HasAtLeast(c.m_fuelItem.m_itemData.m_shared.m_name, Production.FuelReserve + 1);
 		}
 		return false;
 	}
@@ -214,7 +214,7 @@ internal static class Patch_CookingStation_UpdateCooking_Auto
 			if (num + 1 > c.m_maxFuel) return;
 			sources ??= Production.Inputs(c);
 			int num2 = 0;
-			while (num <= (float)(c.m_maxFuel - 1) && num2 < 10 && sources.TryTake(name, 0, out _))
+			while (num <= (float)(c.m_maxFuel - 1) && num2 < 10 && sources.TryTake(name, Production.FuelReserve, out _))
 			{
 				num += 1f;
 				num2++;

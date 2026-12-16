@@ -185,8 +185,15 @@ void QueueMeal(Tameable animal)
 }
 ChestHandoff.Requests.Clear();
 distant.name = "piece_chest";
-distant.GetInventory().GetItem("Wood").m_dropPrefab = new GameObject { name = "Food" };
 var pet = new Tameable();
+var food = distant.GetInventory().GetItem("Wood");
+food.m_dropPrefab = new GameObject { name = "Food" };
+food.m_stack = 1;
+Check(AllInOne.Pantry.PantryModule.SelectFood(pet.Ai, distant.GetInventory()) == null,
+    "Automatic feeding consumed the last portion by default.");
+food.m_stack++;
+Check(AllInOne.Pantry.PantryModule.SelectFood(pet.Ai, distant.GetInventory()) == food,
+    "Automatic feeding did not resume after restocking.");
 pet.View.Owner = false;
 QueueMeal(pet);
 Check(ChestHandoff.Requests.Count == 0, "A non-owner tried to feed an animal.");
@@ -335,6 +342,13 @@ furnace.m_name = "$piece_smelter";
 FeedCoal();
 FeedCoal();
 Check(Stock() == 1 && furnace.m_nview.FuelCalls == 2, "Smelter and blast furnace ignored the reserve or duplicate fueled.");
+var closerChest = new Container(1, 0);
+ContainerScanner.All.Add(closerChest);
+Check(CoalAutomation.HandleOutput(kiln, coal, 1, false) && Stock() == 2 && closerChest.Saves == 0,
+    "The kiln should route a single coal to the matching chest before a nearer empty chest.");
+ContainerScanner.All.Remove(closerChest);
+FeedCoal();
+Check(Stock() == 1 && furnace.m_nview.FuelCalls == 3, "The furnace did not resume after the kiln restocked coal.");
 furnace.m_name = "$cws_stone_kiln";
 Check(!FuelHandoff(receiver), "Absent steel mod authorized transfer.");
 AllInOne.Stations.DeviceRules._hasOdinSteelWorks = true;
@@ -346,7 +360,7 @@ Check(!FuelHandoff(receiver) && Stock() == 1, "Output-only steel kiln consumed f
 AllInOne.Stations.DeviceRules._steelKilnAutomation = new(AllInOne.Stations.Automation.Fuel);
 FeedCoal();
 Check(receiver.GetInventory().CountItems("Wood") == 7, "Furnace consumed wood instead of coal.");
-Check(Stock() == 0 && furnace.m_nview.FuelCalls == 3, "Coal did not reach the steel kiln exactly once.");
+Check(Stock() == 0 && furnace.m_nview.FuelCalls == 4, "Coal did not reach the steel kiln exactly once.");
 Console.WriteLine("Kiln to shared chest to smelter, blast furnace and optional steel kiln checks passed.");
 
 foreach (var source in new[] { 0, 1, 2 })

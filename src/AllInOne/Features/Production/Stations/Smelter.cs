@@ -47,7 +47,7 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 		float fuel = state.GetFloat(ZDOVars.s_fuel);
 		if (fuel + 1f > station.m_maxFuel) return;
 		string name = station.m_fuelItem.m_itemData.m_shared.m_name;
-		int reserve = fuelOnly ? Production.Reserve : Mathf.Max(0, AllInOnePlugin.FuelReserve.Value);
+		int reserve = fuelOnly ? Production.Reserve : Production.FuelReserve;
 		sources ??= Production.Inputs(station);
 		int added = 0;
 		while (fuel + 1f <= station.m_maxFuel && added < 10 && sources.TryTake(name, reserve, out _))

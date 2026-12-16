@@ -9,7 +9,8 @@
 | 在 F1 中查找 | 当前配置节与键 | 整合包预设 |
 | --- | --- | --- |
 | 共享取材半径 | `[Resources] RangeMeters` | 25 米 |
-| 默认保留最后一件 | `[Resources] LeaveOne` | 关闭 |
+| 默认保留最后一件 | `[Resources] LeaveOne` | 开启 |
+| 动物自动喂食保留食物数量 | `[Taming.Pantry.Feeding] Reserve` | 每箱每种食物 1 份 |
 | 制作保留最后一件 | `[Crafting.Containers] LeaveOne` | `Inherit`，跟随共享规则 |
 | 按设备生产保留最后一件 | `[Production.General] LeaveOne` | `On`，独立保留一件 |
 | 按设备独立配置 | `[Production] PerStationAutomation` | 开启 |
@@ -22,6 +23,8 @@
 制作、各设备和共享生产模式的取材半径设为 0 时继承 `[Resources] RangeMeters`（1 到 200 米）。例如把共享半径改为 12 米，新装时制作可取到 12 米内的材料，炭窑仍为 2 米。将炭窑的 `RangeMeters` 改为 0 后，它才跟随共享半径。维修半径设为 0 恢复原版。附近仓库跟随工作台建造范围。仓库关闭时，快速存入和补货沿用各自的半径。
 
 制作和按设备生产的 `LeaveOne` 支持 `Inherit`、`On`、`Off`，依次代表跟随共享值、每个箱子内每种材料保留一件、可取完。玩家主动操作优先，自动化会跳过正在使用、已预留或不再有权限的箱子。调整取材范围或保留数量不会扩大访问权限。
+
+动物自动喂食独立计算保留量。每箱只剩 1 份某种食物时，默认跳过该食物，补货后可继续取食。关闭「按设备独立配置」后，共享生产在附近可用箱子中合计保留每种原料、燃料和生食材各 1 件，分别由 `[Production]` 的 `InputReserve`、`FuelReserve` 和 `CookingReserve` 控制。数值设为 0 可取完。已保存的配置优先于新默认值。
 
 设置窗口由 ConfigurationManager 提供。蓝图复制确认和玩家传送列表保留，缩放和透明度只影响游戏窗口。蓝图范围统一在 F1 调整。
 
@@ -41,7 +44,7 @@
 
 ## 安装和服务端控制
 
-- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。玩法规则在单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.1.1。专服无须打开图形菜单。
+- 主插件为 `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`，配置为 `BepInEx/config/Anonymous.AllInOne.cfg`。玩法规则在单机读本机，开房读房主，专服读专服。所有端安装同一版 DLL，当前为 48.1.2。专服无须打开图形菜单。
 - 服务器下发完整配置后，加入者只能查看玩法项。远程管理员仅可通过生物传送的草稿流程提交该模块规则，由服务器验证权限与版本后应用。界面布局、语言、显示和快捷键等偏好保留在本机。离开世界后恢复本机值。
 - 房主可在游戏中修改。专服每两秒检查一次配置文件，写入稳定一秒后重新读取，生效的变更同步到在线客户端。初次创建对象时应用的设置（如高炉额外矿种）需要重新加载对象，角色加载和成就补录设置在下次相应加载时应用。修改 DLL、可选扩展或版本后重启各端。
 - [整合包清单](../../profiles/valheim.json) 只写预设值，其余项由插件首次启动补齐。升级时清理下表的独立 DLL，保留旧配置备份。各模块支持的旧数据导入范围见升级说明。不要同时加载 Unbound。切换前备份角色和世界，尤其是成就模块默认会清除角色及物品的作弊标记，退服不会撤销已经写入的存档变化。
@@ -168,7 +171,7 @@ F1 说明标有「仅本机」的设置在单机、开房和加入服务器时�
 | fabenejr-VikingOarsmen 3.4.0 | 装备船桨在船上入座，按 W/S 调档。划桨声和水花跟随世界时钟。船桨沿用原预制件 ID，资源附带 [MIT 许可](Features/World/Sailing/Assets/VikingOarsmen-LICENSE.txt)。 |
 | CharmingBeaver-StorageMaster 1.2.0 | 在工作台建造范围内按 `Tab` 默认显示附近仓库。支持原版 Shift 分堆、搜索、分箱、跨箱搬运和跨箱整理。 |
 | ZenDragon-ZenDistributor 1.3.0 | 对准船舱或板车按 `Alt + F9`，也可在面板点击卸货。船舱优先卸至空闲板车，余货进入附近固定箱。板车只卸至固定箱。绿光标记实际收到货物的目标。 |
-| Azumatt-AzuAutoStore 3.1.4 | 服务端可启用地面收取及水中吸鱼，两项默认均关闭。兼容 `Azumatt.AzuAutoStore.yml`。按 `左 Shift + .` 临时暂停或恢复自己建造的附近箱子。 |
+| Azumatt-AzuAutoStore 3.1.4 | 默认开启地面收取，关闭水中吸鱼。兼容 `Azumatt.AzuAutoStore.yml`。按 `左 Shift + .` 临时暂停或恢复自己建造的附近箱子。 |
 | Zellds-SmartCraftStorage 0.12.2 | 快速存入、补货、跨箱取材、设备供料和产出收取、动物喂食、装备维修沿用现有模块。联机自动供料与收取按设备建造者的容器和守护石权限执行。 |
 | CDEVx-CDEV_EquipmentSlots 0.1.23 | 装备栏和快捷槽由 ExtraSlots 管理。`Shift + F11` 打开装备外观，可选择头盔、胸甲、腿甲和披风的展示样式及隐藏状态。护甲与装备效果按实际装备计算。 |
 | mtnewton-ItemStacks 1.2.0 | 在「背包与制作」设置全局堆叠倍率、逐物品堆叠上限和重量规则。首次发现旧配置时尝试导入四项全局设置，AllInOne 已保存的值优先。逐物品设置需按预制件 ID 填写，格式见 F1 说明。 |
@@ -199,7 +202,7 @@ piece_chest_private:
   range: 0
 ```
 
-木箱拒收石头和鱼，黑色大理石例外。名称区分大小写。`exclude` 和 `includeOverride` 也用于快速存入。半径只影响地面物品，0 停止该类箱子自动吸取。地面收取默认范围 5 米，掉落等待 2 秒，箱内须有同类物品。吸鱼跳过已上钩的鱼。暂停键只影响暂停范围内自己建造且可访问的箱子，默认 15 米，持续 10 秒。旧版仓库半径仅迁移到暂停范围。
+木箱拒收石头和鱼，黑色大理石例外。名称区分大小写。`exclude` 和 `includeOverride` 也用于快速存入。半径只影响地面物品，0 停止该类箱子自动吸取。`[Storage.Logistics] GroundCollection` 默认开启。先在目标箱里放 1 件要收集的物品。物品掉落 2 秒后，5 米内符合条件的箱子可以收走整堆。吸鱼跳过已上钩的鱼。暂停键只影响暂停范围内自己建造且可访问的箱子，默认 15 米，持续 10 秒。旧版仓库半径仅迁移到暂停范围。
 
 **锄地耐力**
 
@@ -436,7 +439,7 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 50 个
 
 ## 按设备自动化
 
-[StationAutomation.cs](Features/Production/Automation/StationAutomation.cs) 的 `Production.General` 默认保留每种材料最后一件，默认不要求目标箱已有同类物品。开启 `MustHave` 会优先找已有同类物品的箱子。每类设备有独立启用状态和半径。适用的设备还可选 `Fuel` 进料、`Deposit` 出料、`Both` 双向，默认双向。
+[StationAutomation.cs](Features/Production/Automation/StationAutomation.cs) 的 `Production.General` 默认在每个箱子保留每种材料的最后一件。`MustHave` 默认开启，出料优先找已有同类物品的箱子，没有合适的同类箱时仍可存入其他可用箱子。炭窑等设备的成品可以全部入箱。每类设备有独立启用状态和半径。适用的设备还可选 `Fuel` 进料、`Deposit` 出料、`Both` 双向，默认双向。
 
 | 设备 | 默认半径 | 特殊设置 |
 | --- | --- | --- |
@@ -487,7 +490,7 @@ F1 → AllInOne → 09 世界与采集 → 社区修复。87 个设置中 50 个
 
 ## 地下挖掘与水流
 
-[地形入口](Features/World/Terrain/TerrainDomain.cs) 管理洞穴和水流。来源为 HearthBelow 0.7.1、DryPits 1.0.0，详见[许可说明](Features/World/Terrain/NOTICE.txt)。所有端使用同版 AllInOne 48.1.1 和预加载器。首次启动前停止游戏与服务器，备份世界、角色和配置，移除独立 DLL。旧配置文件留在原处即可。降低已有世界的最大洞深会影响深层洞穴，先在存档副本核对。
+[地形入口](Features/World/Terrain/TerrainDomain.cs) 管理洞穴和水流。来源为 HearthBelow 0.7.1、DryPits 1.0.0，详见[许可说明](Features/World/Terrain/NOTICE.txt)。所有端使用同版 AllInOne 48.1.2 和预加载器。首次启动前停止游戏与服务器，备份世界、角色和配置，移除独立 DLL。旧配置文件留在原处即可。降低已有世界的最大洞深会影响深层洞穴，先在存档副本核对。
 
 - 在 F1 的「09 世界与采集」中查找[挖掘和水流设置](Configuration.md#terrain-controls)。玩法由服务器同步。挖掘预览、快捷键、环境显示和日志偏好由本机选择。服务器关闭自定义后，个人尺寸、形状和模式不再覆盖服务器设置。
 - 默认按住左 Alt 用滚轮调整挖掘尺寸，Z 切换形状，V 切换模式，左 Alt + B 开关预览。整合包新装默认关闭预览。工具等级、耐久和体力参与挖掘计算。
