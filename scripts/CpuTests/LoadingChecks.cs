@@ -76,6 +76,12 @@ static class LoadingChecks
         }
         Assert(CpuWork.Limit < 2 || typeof(TerrainMeshJobs).GetField("far", Hidden).GetValue(null) != null,
             "Parallel branch not exercised");
+        var serial = typeof(TerrainMeshJobs).GetField("serialDistant", Hidden);
+        serial.SetValue(null, true);
+        Compare(64, mixed, true);
+        Compare(128, mixed, true);
+        serial.SetValue(null, false);
+        if (CpuWork.Limit > 1) TerrainCompatibilityChecks.SeasonsOnCaller(tile, gen, origin);
         Compare(16, mixed, false);
         if (CpuWork.TryEnter())
         {

@@ -131,6 +131,20 @@ static class Checks
             Assert(PerformanceMetrics.Tiles == previous, "Nested workers");
         }
         else Assert(PerformanceMetrics.Tiles == 0, "Low core count must keep the serial path");
+        var terrain = TerrainCompatibilityChecks.Islands();
+        TerrainJobs.Reset();
+        typeof(TerrainJobs).GetField("trader", Hidden).SetValue(null, terrain);
+        typeof(TerrainJobs).GetField("compatible", Hidden).SetValue(null, true);
+        TerrainJobs.Poll();
+        TerrainJobs.Poll();
+        var before = PerformanceMetrics.Tiles;
+        Compare(0, 0, 64, 2, false);
+        Assert(PerformanceMetrics.Tiles == before, "Island ran on workers");
+        Compare(-1200, 1200, 64, 2, false);
+        Assert(PerformanceMetrics.Tiles == before + (CpuWork.Limit > 1 ? 1 : 0), "Ordinary terrain lost parallel path");
+        HypnoCode.Sea.SeaTerrain.Table = [];
+        Compare(0, 0, 64, 2, false);
+        Assert(PerformanceMetrics.Tiles == before + (CpuWork.Limit > 1 ? 2 : 0), "Old island layout persisted");
         long calls = PerformanceMetrics.Tiles;
         world.m_biomeData = (AltBiomeWorldData)RuntimeHelpers.GetUninitializedObject(typeof(AltBiomeWorldData));
         Compare(5, -12, 32, 2, false);

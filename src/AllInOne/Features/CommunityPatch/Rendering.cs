@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 using UnityEngine;
@@ -39,11 +40,14 @@ internal static class DistantTerrain
 	private static bool Rebuild(TerrainLod __instance)
 	{
 		int left = Rules.Lod.Value;
-		if (!Settings.Ready || left >= __instance.m_heightmaps.Count) return true;
+		if (!Settings.Ready) return true;
+		long deadline = Stopwatch.GetTimestamp() + (long)(Rules.DisplayBudget.Value * Stopwatch.Frequency / 1000d);
+		bool started = false;
 		foreach (var tile in __instance.m_heightmaps)
 		{
 			if (tile.m_state == TerrainLod.HeightmapState.Done) continue;
-			if (left-- == 0) return false;
+			if (left-- == 0 || started && !FrameBudget.Available(deadline)) return false;
+			started = true;
 			__instance.RebuildHeightmap(tile);
 		}
 		__instance.m_heightmapState = TerrainLod.HeightmapState.Done;

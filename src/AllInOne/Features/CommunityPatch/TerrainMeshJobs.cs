@@ -13,11 +13,68 @@ internal static class TerrainMeshJobs
 {
 	private static bool bakeHook, colorHook, bake, colors;
 	private static VertexGrid near, far;
+	private static bool serialDistant;
+	private static VertexGrid.EdgeColor edge;
 
 	internal static void Reset()
 	{
-		bake = colors = false;
+		bake = colors = serialDistant = false;
+		edge = null;
 		near = far = null;
+	}
+
+	// These outer hooks still execute in Harmony's original order. Only the
+	// numeric loop inside RebuildRenderMesh and the collider handoff change.
+	internal static bool KnownWrapper(string target, string owner, MethodInfo method)
+	{
+		var type = method?.DeclaringType;
+		if (type == null) return false;
+		string version = (target, owner, type.FullName, method.Name) switch
+		{
+			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_TerrainColor", "Prefix" or "Finalizer") => "1.11.0",
+			("RebuildRenderMesh", "shudnal.Seasons", "Seasons.Heightmap_RebuildRenderMesh_UpdateProtectedHmap", "Postfix") => "1.11.0",
+			("RebuildRenderMesh", "Azumatt.HearthBelow", "HearthBelow.Patches.Heightmap_RebuildRenderMesh_LodPatch", "Postfix") => "0.7.1",
+			("RebuildRenderMesh", ModHooks.Trader, "ImmersiveTrader.Components.MokraGroundColours", "Postfix") => "1.6.9",
+			("Regenerate", "Azumatt.HearthBelow", "HearthBelow.Patches.Heightmap_Regenerate_Patch", "Postfix") => "0.7.1",
+			("RebuildCollisionMesh", "Azumatt.HearthBelow", "HearthBelow.Patches.Heightmap_RebuildCollisionMesh_Patch", "Postfix") => "0.7.1",
+			("RebuildCollisionMesh", ModHooks.Trader, "HypnoCode.ItIsle.LevPatches+Cut", "Postfix") => "1.6.9",
+			("RebuildCollisionMesh", "local.valheim.drypits", "DryPits.TerrainRebuilt", "Postfix") => "0.3.0",
+			_ => null
+		};
+		return version != null && ModHooks.Matches(owner, version, type.Assembly);
+	}
+
+	private static bool Wrappers(MethodInfo method)
+	{
+		if (method == null) return false;
+		var info = Harmony.GetPatchInfo(method);
+		if (info == null) return true;
+		foreach (var patch in info.Transpilers)
+			if (patch.owner != AllInOnePlugin.PluginGuid) return false;
+		foreach (var group in new[] { info.Prefixes, info.Postfixes, info.Finalizers })
+			foreach (var patch in group)
+				if (patch.owner != AllInOnePlugin.PluginGuid && !KnownWrapper(method.Name, patch.owner, patch.PatchMethod)) return false;
+		return info.ILManipulators.Count == 0;
+	}
+
+	internal static bool SeasonColors(Patches info, bool interpolated, out VertexGrid.EdgeColor callback)
+	{
+		callback = null;
+		if (info == null) return true;
+		if (info.Transpilers.Count != 0 || info.ILManipulators.Count != 0 || info.Finalizers.Count != 0 ||
+			info.Prefixes.Count != (interpolated ? 0 : 1) || info.Postfixes.Count != 1) return false;
+		var patch = info.Postfixes[0];
+		var method = patch.PatchMethod;
+		var type = method?.DeclaringType;
+		if (patch.owner != "shudnal.Seasons" || type == null || method.Name != "Postfix" ||
+			!ModHooks.Matches(patch.owner, "1.11.0", type.Assembly)) return false;
+		if (!interpolated)
+			return type.FullName == "Seasons.Heightmap_GetBiomeColor_TerrainColor" &&
+				info.Prefixes[0].owner == patch.owner && info.Prefixes[0].PatchMethod.DeclaringType == type &&
+				info.Prefixes[0].PatchMethod.Name == "Prefix";
+		if (type.FullName != "Seasons.Heightmap_GetBiomeColor_BiomesEdgeFix") return false;
+		callback = Delegate.CreateDelegate(typeof(VertexGrid.EdgeColor), method, false) as VertexGrid.EdgeColor;
+		return callback != null;
 	}
 
 	internal static void Check()
@@ -25,18 +82,22 @@ internal static class TerrainMeshJobs
 		Reset();
 		if (CpuWork.Limit < 2) return;
 		var render = QueryHooks.Unique(typeof(Heightmap), "RebuildRenderMesh");
-		colors = colorHook && QueryHooks.Exclusive(render) && BiomeMap.CompatibleSamplers(render);
 		const BindingFlags flags = BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Static |
 			BindingFlags.Public | BindingFlags.NonPublic;
-		bool SafeColor(int size, params Type[] args)
-		{
-			var method = typeof(Heightmap).GetMethod("GetBiomeColor", flags, null, args, null);
-			return method?.GetMethodBody()?.GetILAsByteArray().Length == size && QueryHooks.Exclusive(method);
-		}
-		colors &= SafeColor(157, typeof(float), typeof(float)) && SafeColor(83, typeof(BiomeSector)) &&
-			SafeColor(176, typeof(Heightmap.Biome));
-		bake = colors && bakeHook && QueryHooks.Exclusive(QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh")) &&
-			QueryHooks.Exclusive(QueryHooks.Unique(typeof(Heightmap), "Regenerate"));
+		MethodInfo ColorMethod(params Type[] args) => typeof(Heightmap).GetMethod("GetBiomeColor", flags, null, args, null);
+		var blend = ColorMethod(typeof(float), typeof(float));
+		var sector = ColorMethod(typeof(BiomeSector));
+		var biome = ColorMethod(typeof(Heightmap.Biome));
+		colors = colorHook && Wrappers(render) &&
+			blend?.GetMethodBody()?.GetILAsByteArray().Length == 157 &&
+			sector?.GetMethodBody()?.GetILAsByteArray().Length == 83 &&
+			biome?.GetMethodBody()?.GetILAsByteArray().Length == 176 &&
+			QueryHooks.Exclusive(sector) && SeasonColors(Harmony.GetPatchInfo(blend), true, out edge) &&
+			SeasonColors(Harmony.GetPatchInfo(biome), false, out _) &&
+			QueryHooks.Exclusive(typeof(DUtils).GetMethod("SmoothStep", flags, null, new[] { typeof(float), typeof(float), typeof(float) }, null));
+		serialDistant = colors && (!QueryHooks.Exclusive(biome) || !BiomeMap.CompatibleSamplers(render));
+		bake = colors && bakeHook && Wrappers(QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh")) &&
+			Wrappers(QueryHooks.Unique(typeof(Heightmap), "Regenerate"));
 		if (!colors) QueryHooks.Warn(typeof(Heightmap), "RebuildRenderMesh");
 		else if (!bake) QueryHooks.Warn(typeof(Heightmap), "RebuildCollisionMesh");
 	}
@@ -92,6 +153,7 @@ internal static class TerrainMeshJobs
 	{
 		if (!Eligible(tile)) return false;
 		VertexGrid grid;
+		Color32[] output;
 		bool entered = false;
 		try
 		{
@@ -99,10 +161,11 @@ internal static class TerrainMeshJobs
 			if (tile.m_isDistantLod)
 			{
 				var map = source?.m_world?.m_biomeData;
-				if (map == null || !map.IsReady || !CpuWork.TryEnter()) return false;
-				entered = true;
+				if (map == null || !map.IsReady) return false;
+				if (!serialDistant && !CpuWork.TryEnter()) return false;
+				entered = !serialDistant;
 				grid = Grid(ref far, width);
-				grid.Distant(source, origin, tile.m_scale, CpuWork.Limit);
+				grid.Distant(source, origin, tile.m_scale, serialDistant ? 1 : CpuWork.Limit);
 				if (source.m_world.m_biomeData != map || !map.IsReady) return false;
 			}
 			else
@@ -117,6 +180,7 @@ internal static class TerrainMeshJobs
 					grid.Nearby(palette, CpuWork.Limit);
 				}
 			}
+			output = edge != null && !tile.m_isDistantLod ? grid.SeasonColors(tile, edge) : grid.Colors;
 		}
 		catch (Exception)
 		{
@@ -128,7 +192,7 @@ internal static class TerrainMeshJobs
 
 		// The original method has cleared both lists. Publish only a complete grid.
 		Heightmap.s_tempUVs.AddRange(grid.UVs);
-		Heightmap.s_tempColors.AddRange(grid.Colors);
+		Heightmap.s_tempColors.AddRange(output);
 		return true;
 	}
 

@@ -68,6 +68,8 @@ internal static class PerformanceMetrics
 	{
 		Array.Clear(Samples, 0, Samples.Length);
 		CommunityPatch.SpawnQueries.ResetDiagnostics();
+		CommunityPatch.SpawnTimings.Reset();
+		FrameTrace.Reset();
 		enabled = false;
 		next = 0;
 	}
@@ -80,7 +82,14 @@ internal static class PerformanceMetrics
 			return;
 		}
 		float now = Time.unscaledTime;
-		if (!enabled) { enabled = true; next = now + 30; }
+		if (!enabled)
+		{
+			enabled = true;
+			next = now + 30;
+			CommunityPatch.SpawnTimings.Report();
+		}
+		using var trace = FrameTrace.Measure(Phase.PerformanceLog);
+		FrameTrace.Poll();
 		if (now < next) return;
 		next = now + 30;
 		if (Samples[(int)WorkKind.SpawnCycle].Calls > 0) CommunityPatch.SpawnQueries.Report();

@@ -25,6 +25,7 @@ internal sealed class VertexGrid
 	internal readonly Vector2[] UVs;
 	private readonly float[] blends;
 	private readonly Color32[] bottom, top;
+	private Color32[] seasonal;
 	private VertexPalette palette;
 	private bool valid;
 
@@ -90,23 +91,56 @@ internal sealed class VertexGrid
 		}
 	}
 
+	internal delegate void EdgeColor(Heightmap tile, float ix, float iy, ref Color color);
+
+	// The season boundary fix uses the live day and may request another
+	// season's palette recursively. Do not cache its output or run it on workers.
+	internal Color32[] SeasonColors(Heightmap tile, EdgeColor edge)
+	{
+		seasonal ??= new Color32[Colors.Length];
+		int side = Width + 1;
+		for (int y = 0; y < side; y++)
+		for (int x = 0; x < side; x++)
+		{
+			Color color = Colors[y * side + x];
+			edge(tile, blends[x], blends[y], ref color);
+			seasonal[y * side + x] = color;
+		}
+		return seasonal;
+	}
+
 	internal void Distant(WorldGenerator source, Vector3 origin, float scale, int workers)
 	{
 		valid = false;
+		// Seasonal overrides and modded sector lookups stay on the render thread.
+		if (workers == 1) DistantRows(source, origin, scale, 0, Width + 1);
+		else ParallelDistant(source, origin, scale, workers);
+	}
+
+	private void ParallelDistant(WorldGenerator source, Vector3 origin, float scale, int workers)
+	{
 		int side = Width + 1;
-		CpuWork.Run(workers, stripe =>
+		CpuWork.Run(workers, stripe => DistantRows(source, origin, scale,
+			stripe * side / workers, (stripe + 1) * side / workers));
+	}
+
+	private void DistantRows(WorldGenerator source, Vector3 origin, float scale, int begin, int end)
+	{
+		BiomeSector previous = null;
+		Color32 color = default;
+		int side = Width + 1;
+		for (int y = begin; y < end; ++y)
 		{
-			int end = (stripe + 1) * side / workers;
-			for (int y = stripe * side / workers; y < end; ++y)
+			float wy = (float)((double)origin.z + (double)y * scale);
+			for (int x = 0; x < side; ++x)
 			{
-				float wy = (float)((double)origin.z + (double)y * scale);
-				for (int x = 0; x < side; ++x)
-				{
-					float wx = (float)((double)origin.x + (double)x * scale);
-					var sector = source.GetBiomeSector(wx, wy);
-					Colors[y * side + x] = Heightmap.GetBiomeColor(sector);
-				}
+				float wx = (float)((double)origin.x + (double)x * scale);
+				var sector = source.GetBiomeSector(wx, wy);
+				if (sector == null || !ReferenceEquals(previous, sector))
+					color = Heightmap.GetBiomeColor(sector);
+				previous = sector;
+				Colors[y * side + x] = color;
 			}
-		});
+		}
 	}
 }

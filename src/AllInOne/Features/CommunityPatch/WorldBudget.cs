@@ -8,15 +8,16 @@ namespace AllInOne.CommunityPatch;
 [HarmonyPatch]
 internal static class WorldBudget
 {
-	private static int decision, skipped, cooldown, locationFrame, immediate;
+	private static int decision, skipped, cooldown, immediate, placing;
 	private static bool defer;
-	private static long spent;
+	private static GenerationBudget locations;
 	private static float lastSweep, nextPrune;
 
 	internal static void Reset()
 	{
-		decision = locationFrame = -1;
-		spent = skipped = cooldown = immediate = 0;
+		decision = -1;
+		locations = default;
+		skipped = cooldown = immediate = placing = 0;
 		lastSweep = float.NegativeInfinity;
 		nextPrune = 0;
 		deferred = empty = -1;
@@ -31,7 +32,8 @@ internal static class WorldBudget
 		if (decision != Time.frameCount)
 		{
 			decision = Time.frameCount;
-			defer = skipped < 10 && (cooldown > 0 || Time.unscaledDeltaTime * 1000f > Rules.Zones.Value);
+			defer = skipped < 10 && (cooldown > 0 || Time.unscaledDeltaTime * 1000f > Rules.Zones.Value ||
+				locations.Exhausted(decision, Stopwatch.GetTimestamp(), Rules.Locations.Value));
 			skipped = defer ? skipped + 1 : 0;
 			if (cooldown > 0) --cooldown;
 		}
@@ -57,26 +59,47 @@ internal static class WorldBudget
 	[HarmonyFinalizer, HarmonyPatch(typeof(LocationProxy), "SetLocation")]
 	private static void Exit(bool __state)
 	{
-		if (__state) --immediate;
+		if (__state && immediate > 0) --immediate;
+	}
+
+	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
+	private static void BeginPlacement(ZoneSystem.SpawnMode mode, out bool __state)
+	{
+		__state = Settings.Ready && Rules.Locations.Value > 0;
+		if (!__state) return;
+		if (mode == ZoneSystem.SpawnMode.Full) ++placing;
+		locations.Begin(Time.frameCount, Stopwatch.GetTimestamp());
+	}
+
+	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
+	private static void EndPlacement(ZoneSystem.SpawnMode mode, bool __state)
+	{
+		if (!__state) return;
+		if (mode == ZoneSystem.SpawnMode.Full && placing > 0) --placing;
+		locations.End(Time.frameCount, Stopwatch.GetTimestamp());
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
-	private static void Begin(out long __state) => __state = Stopwatch.GetTimestamp();
-
-	[HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
-	private static void End(long __state)
+	private static void Begin(out bool __state)
 	{
-		if (__state == 0) return;
-		if (locationFrame != Time.frameCount) { spent = 0; locationFrame = Time.frameCount; }
-		spent += Stopwatch.GetTimestamp() - __state;
+		__state = Settings.Ready && Rules.Locations.Value > 0;
+		if (__state) locations.Begin(Time.frameCount, Stopwatch.GetTimestamp());
+	}
+
+	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
+	private static void End(bool __state)
+	{
+		if (__state) locations.End(Time.frameCount, Stopwatch.GetTimestamp());
 	}
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "ShouldDelayProxyLocationSpawning")]
 	private static void Delay(ZoneSystem __instance, int hash, ref bool __result)
 	{
-		if (__result || immediate > 0 || locationFrame != Time.frameCount || !Settings.Ready) return;
-		int budget = Rules.Locations.Value;
-		if (budget <= 0 || spent < budget * Stopwatch.Frequency / 1000) return;
+		// Only defer the proxy. LocationProxy marks its own ZDO as loading and
+		// retries on Update. Never interrupt the authoritative object loop or
+		// delay explicit SetLocation calls made outside a full world placement.
+		if (__result || !Settings.Ready || (immediate > 0 && placing == 0) ||
+			!locations.Exhausted(Time.frameCount, Stopwatch.GetTimestamp(), Rules.Locations.Value)) return;
 		if (!Settings.Dedicated && (!Player.m_localPlayer || Player.m_localPlayer.IsTeleporting())) return;
 		if (__instance.GetLocation(hash) != null) __result = true;
 	}

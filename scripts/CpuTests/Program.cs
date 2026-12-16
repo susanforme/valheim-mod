@@ -11,6 +11,9 @@ var localValheim = Path.Combine(localGame, "assembly_valheim.dll");
 if (File.Exists(localUtils) && File.Exists(localValheim))
 {
     var runtime = new FixtureContext();
+    // SpawnLocation uses SoftReferenceUtility from the installed version.
+    var assets = Path.Combine(localGame, "SoftReferenceableAssets.dll");
+    if (File.Exists(assets)) runtime.LoadFromAssemblyPath(assets);
     runtime.LoadFromAssemblyPath(localUtils);
     runtime.LoadFromAssemblyPath(localValheim);
     var fixture = runtime.LoadFromAssemblyPath(typeof(Noise).Assembly.Location);

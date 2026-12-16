@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
@@ -28,6 +29,65 @@ internal static class OptionalPortTrader
 [HarmonyPatch(typeof(ZNetScene))]
 internal static class SceneCreation
 {
+	private static CreationBudget batch;
+	private static bool nearLimit, distantLimit;
+
+	internal static void Report()
+	{
+		if (AllInOnePlugin.Log.DebugEnabled)
+			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sceneHooks", nearLimit, distantLimit,
+				WorldFrameTimings.ItemsPatched, SectorChanges.Tracking, SectorChanges.Ready, SectorChanges.Rooms));
+	}
+
+	[HarmonyPrefix, HarmonyPatch("CreateObjects")]
+	private static void StartBatch(out CreationBudget __state)
+	{
+		__state = batch;
+		batch = default;
+		if (!Settings.Ready) return;
+		if (!Settings.Dedicated && (!Player.m_localPlayer || Player.m_localPlayer.IsTeleporting())) return;
+		batch = new CreationBudget(Rules.Creation.Value, Rules.CreationLimit.Value);
+	}
+
+	[HarmonyFinalizer, HarmonyPatch("CreateObjects")]
+	private static void FinishBatch(CreationBudget __state) => batch = __state;
+
+	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("CreateObject")]
+	private static void StartObject(ZDO zdo)
+	{
+		if (!batch.Active) return;
+		if (batch.Waiting) batch.Start(Stopwatch.GetTimestamp());
+		// Preserve the game's type/distance ordering. Finish the critical run
+		// even when expensive, without raising the original count ceiling.
+		batch.Protected = zdo != null && (zdo.Type == ZDO.ObjectType.Prioritized || zdo.m_tempSortValue <= 16f * 16f);
+	}
+
+	private static int Limit(int original) => batch.Quota(original, false);
+	private static int LimitDistant(int original) => batch.Quota(original, true);
+
+	// Lower the quota only after a successful creation, using the game's own
+	// loop exits. Returning null from CreateObject would delete valid server ZDOs.
+	private static bool ApplyLimit(List<CodeInstruction> code, bool distant)
+	{
+		int write = code.FindIndex(op => op.opcode == OpCodes.Stind_I4);
+		if (write < 3 || write + 5 >= code.Count || code.FindLastIndex(op => op.opcode == OpCodes.Stind_I4) != write ||
+			code[write - 2].opcode != OpCodes.Ldc_I4_1 || code[write - 1].opcode != OpCodes.Add ||
+			code[write + 1].opcode != OpCodes.Ldarg_3 || code[write + 2].opcode != OpCodes.Ldind_I4 ||
+			code[write + 3].opcode != (distant ? OpCodes.Ldarg_2 : OpCodes.Ldloc_1) ||
+			!Compare(code[write + 4], distant) || code[write + 5].opcode.FlowControl != FlowControl.Branch) return false;
+		if (distant && (code[0].opcode != OpCodes.Ldarg_3 || code[1].opcode != OpCodes.Ldind_I4 ||
+			code[2].opcode != OpCodes.Ldarg_2 || !Compare(code[3], true))) return false;
+		var limit = QueryHooks.Unique(typeof(SceneCreation), distant ? nameof(LimitDistant) : nameof(Limit));
+		code.Insert(write + 4, new CodeInstruction(OpCodes.Call, limit));
+		if (distant) code.Insert(3, new CodeInstruction(OpCodes.Call, limit));
+		return true;
+
+		static bool Compare(CodeInstruction op, bool inclusive) =>
+			op.labels.Count == 0 && op.blocks.Count == 0 && (inclusive
+				? op.opcode == OpCodes.Ble || op.opcode == OpCodes.Ble_S
+				: op.opcode == OpCodes.Blt || op.opcode == OpCodes.Blt_S);
+	}
+
 	private static bool Created(ZDO data)
 	{
 		if (data.Created) return true;
@@ -42,22 +102,28 @@ internal static class SceneCreation
 	private static IEnumerable<CodeInstruction> Near(IEnumerable<CodeInstruction> instructions)
 	{
 		var code = new List<CodeInstruction>(Protect(instructions));
+		nearLimit = ApplyLimit(code, false);
 		for (int i = 1; i + 1 < code.Count; ++i)
 		{
 			if (!code[i].LoadsConstant(100) || code[i + 1].opcode != OpCodes.Div ||
 				code[i - 1].operand is not System.Reflection.MethodInfo { Name: "get_Count" }) continue;
 			code[i].opcode = OpCodes.Call;
-			code[i].operand = AccessTools.Method(typeof(SceneCreation), nameof(Divisor));
+			code[i].operand = QueryHooks.Unique(typeof(SceneCreation), nameof(Divisor));
 			break;
 		}
 		return code;
 	}
 
 	[HarmonyTranspiler, HarmonyPatch("CreateDistantObjects")]
-	private static IEnumerable<CodeInstruction> Distant(IEnumerable<CodeInstruction> instructions) => Protect(instructions);
+	private static IEnumerable<CodeInstruction> Distant(IEnumerable<CodeInstruction> instructions)
+	{
+		var code = new List<CodeInstruction>(Protect(instructions));
+		distantLimit = ApplyLimit(code, true);
+		return code;
+	}
 
 	private static IEnumerable<CodeInstruction> Protect(IEnumerable<CodeInstruction> instructions) =>
-		instructions.MethodReplacer(AccessTools.PropertyGetter(typeof(ZDO), "Created"), AccessTools.Method(typeof(SceneCreation), nameof(Created)));
+		instructions.MethodReplacer(QueryHooks.Unique(typeof(ZDO), "get_Created"), QueryHooks.Unique(typeof(SceneCreation), nameof(Created)));
 }
 
 // Preserve unresolved location records separately. The game continues to parse its own

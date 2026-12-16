@@ -85,7 +85,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.0.36";
+	public const string PluginVersion = "48.0.41";
 
 	internal static ModLog Log;
 
@@ -584,6 +584,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	private void Update()
 	{
+		using var frameTrace = FrameTrace.Measure(Phase.AllInOneUpdate);
 		Settings.PollServerConfig();
 		PerformanceMetrics.Poll();
 		CommunityPatch.ZdoWrites.Poll();
@@ -606,6 +607,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			CommunityPatch.WorldBudget.Poll();
 			return;
 		}
+		using var clientTrace = FrameTrace.Measure(Phase.ClientTick);
 		Loc.Poll();
 		Display.DisplayModule.Tick();
 		if (!Settings.Ready) return;
@@ -632,6 +634,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	private void LateUpdate()
 	{
+		using var frameTrace = FrameTrace.Measure(Phase.AllInOneLateUpdate);
 		var net = ZNet.instance;
 		if (net && !net.HaveStopped && Settings.Ready)
 		{

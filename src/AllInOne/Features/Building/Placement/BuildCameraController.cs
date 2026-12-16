@@ -713,6 +713,7 @@ namespace BuildingPlacement
 
 		private static void Prefix(float dt, GameCamera __instance, ref bool __runOriginal)
 		{
+			using var frameTrace = global::AllInOne.FrameTrace.Measure(global::AllInOne.Phase.BuildCamera);
 			if (!Utils.InBuildMode())
 			{
 				_nextPickupScan = 0f;

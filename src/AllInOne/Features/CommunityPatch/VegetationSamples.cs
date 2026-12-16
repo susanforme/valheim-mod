@@ -10,16 +10,18 @@ namespace AllInOne.CommunityPatch;
 [HarmonyPatch(typeof(ZoneSystem), "PlaceVegetation")]
 internal static class VegetationSamples
 {
-	private static bool patched, compatible;
-	internal static void Reset() => compatible = false;
+	private static bool patched, compatible, fastBounds;
+	internal static void Reset() => compatible = fastBounds = false;
 
 	internal static void Check()
 	{
 		var inside = QueryHooks.Unique(typeof(ZoneSystem), "InsideClearArea");
 		// A runtime accumulating floats at single precision needs the original LINQ path.
 		compatible = patched && new List<float> { 1e8f, 1f, -1e8f }.Average() == 1f / 3f &&
-			inside?.GetMethodBody()?.GetILAsByteArray().Length == 154 && QueryHooks.Exclusive(inside) &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZoneSystem), "PlaceVegetation"));
+		// DreadRifts and ImmersiveTrader can add exclusions even to an empty area list.
+		// Their decisions are independent of the numeric samples accumulated above.
+		fastBounds = compatible && inside?.GetMethodBody()?.GetILAsByteArray().Length == 154 && QueryHooks.Exclusive(inside);
 		if (!compatible) QueryHooks.Warn(typeof(ZoneSystem), "PlaceVegetation");
 	}
 
@@ -75,7 +77,7 @@ internal static class VegetationSamples
 
 	internal static bool Blocked(ZoneSystem world, List<ZoneSystem.ClearArea> areas, Vector3 point, ref Batch batch)
 	{
-		if (!batch.Use() || areas.Count > 1) return world.InsideClearArea(areas, point);
+		if (!fastBounds || !batch.Use() || areas.Count > 1) return world.InsideClearArea(areas, point);
 		if (areas.Count == 0) return false;
 		// ClearArea's center and radius are readonly. Check identity for a replaced entry.
 		var area = areas[0];

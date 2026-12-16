@@ -95,6 +95,7 @@ internal static class WorldSpawns
 
 	private static void Prefix(SpawnSystem __instance)
 	{
+		using var trace = new FrameTrace.SpawnTimer(Phase.WorldSpawnRules);
 		if (!Settings.Ready || !ZNetScene.instance) return;
 		if (!additions || scene != ZNetScene.instance)
 		{

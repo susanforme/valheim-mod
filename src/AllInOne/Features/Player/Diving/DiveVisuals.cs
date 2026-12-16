@@ -20,6 +20,7 @@ internal static class DiveVisuals
 	[HarmonyPatch(typeof(GameCamera), "UpdateCamera"), HarmonyPrefix, HarmonyPriority(Priority.Last)]
 	private static void UpdateCamera(GameCamera __instance, Camera ___m_camera)
 	{
+		using var frameTrace = global::AllInOne.FrameTrace.Measure(global::AllInOne.Phase.DiveCamera);
 		var player = Player.m_localPlayer;
 		var environment = EnvMan.instance ? EnvMan.instance.GetCurrentEnvironment() : null;
 		if (!Settings.Ready || !player || !___m_camera || environment == null || BuildCamera.IsActive)

@@ -1,0 +1,111 @@
+using System.Reflection;
+using AllInOne.CommunityPatch;
+using HarmonyLib;
+using UnityEngine;
+
+static class TerrainCompatibilityChecks
+{
+    static void Require(bool ok, string message)
+    {
+        if (!ok) throw new Exception(message);
+    }
+
+    static Patch Hook(Type type, string method, string owner) =>
+        new(type.GetMethod(method, BindingFlags.NonPublic | BindingFlags.Static), 0, owner, 400, [], [], false);
+
+    internal static TraderTerrain Islands()
+    {
+        var height = QueryHooks.Unique(typeof(WorldGenerator), "GetBiomeHeight");
+        var hook = Hook(typeof(HypnoCode.Sea.SeaTerrainPatches.BiomeHeight), "Postfix", ModHooks.Trader);
+        var hooks = new Patches([], [hook], [], [], []);
+        TraderTerrain trader = null;
+        Require(!TraderTerrain.Compatible(height, new Patches([hook], [], [], [], []), ref trader) &&
+            !TraderTerrain.Compatible(QueryHooks.Unique(typeof(WorldGenerator), "GetTerrainDelta"), hooks, ref trader),
+            "Unknown terrain rewrite accepted");
+        Require(TraderTerrain.Compatible(height, hooks, ref trader), "Trader terrain adapter missing");
+        HypnoCode.Sea.SeaTerrain.Table = [new() { X = 138, Z = 70, Reach = 10 }];
+        Require(!trader.Outside(Vector3.zero, 64, 2) && trader.Outside(Vector3.zero, 32, 2), "Island boundary");
+        HypnoCode.Sea.SeaTerrain.Table = [new() { X = -32, Z = -8, Reach = 5 }];
+        Require(!trader.Unchanged() && !trader.Outside(new(-64, 0, -64), 32, 2), "Replaced island table");
+        HypnoCode.Sea.SeaTerrain.Bypass = true;
+        Require(!trader.Outside(Vector3.zero, 32, 2), "Thread-local bypass");
+        HypnoCode.Sea.SeaTerrain.Bypass = false;
+        HypnoCode.Sea.LabWorld.On = true;
+        Require(!trader.Outside(Vector3.zero, 32, 2), "Trader test world");
+        HypnoCode.Sea.LabWorld.On = false;
+        HypnoCode.Sea.SeaTerrain.Table = [new() { X = 0, Z = 0, Reach = 8 }];
+        return trader;
+    }
+
+    internal static void SeasonsOnCaller(Heightmap tile, WorldGenerator gen, Vector3 origin)
+    {
+        const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
+        const string seasons = "shudnal.Seasons";
+        var color = typeof(Seasons.Heightmap_GetBiomeColor_TerrainColor);
+        var edge = Hook(typeof(Seasons.Heightmap_GetBiomeColor_BiomesEdgeFix), "Postfix", seasons);
+        Require(TerrainMeshJobs.SeasonColors(new Patches([Hook(color, "Prefix", seasons)],
+            [Hook(color, "Postfix", seasons)], [], [], []), false, out _), "Season palette rejected");
+        Require(!TerrainMeshJobs.SeasonColors(new Patches([], [edge, edge], [], [], []), true, out _) &&
+            !TerrainMeshJobs.SeasonColors(new Patches([], [edge], [edge], [], []), true, out _),
+            "Unexpected color hooks must keep original loop");
+        Require(TerrainMeshJobs.SeasonColors(new Patches([], [edge], [], [], []), true, out var callback) &&
+            callback != null, "Season edge callback missing");
+        var active = typeof(TerrainMeshJobs).GetField("edge", hidden);
+        active.SetValue(null, callback);
+        int caller = Environment.CurrentManagedThreadId;
+        tile.m_width = 64;
+        tile.m_isDistantLod = false;
+        LoadingChecks.Original(tile, gen, origin);
+        var raw = Heightmap.s_tempColors.ToArray();
+        foreach (float factor in new[] { 0.25f, 0.75f, 0f })
+        {
+            int calls = 0;
+            Seasons.Heightmap_GetBiomeColor_BiomesEdgeFix.Apply = (Heightmap h, float x, float y, ref Color value) =>
+            {
+                int i = calls++;
+                Require(ReferenceEquals(tile, h) && caller == Environment.CurrentManagedThreadId &&
+                    x == DUtils.SmoothStep(0, 1, (i % 65) / 64f) && y == DUtils.SmoothStep(0, 1, (i / 65) / 64f),
+                    "Wrong thread, tile or season blend weights");
+                value = Color.Lerp(value, new Color(x, y, 1, 0), factor);
+            };
+            LoadingChecks.Patched(tile, gen, origin);
+            Require(calls == raw.Length, "Skipped seasonal color on a cache hit");
+            for (int i = 0; i < raw.Length; ++i)
+            {
+                float x = DUtils.SmoothStep(0, 1, (i % 65) / 64f);
+                float y = DUtils.SmoothStep(0, 1, (i / 65) / 64f);
+                Color32 expected = Color.Lerp(raw[i], new Color(x, y, 1, 0), factor);
+                Require(expected.Equals(Heightmap.s_tempColors[i]), "Stale seasonal color");
+            }
+        }
+        active.SetValue(null, null);
+        Seasons.Heightmap_GetBiomeColor_BiomesEdgeFix.Apply = null;
+        System.Console.WriteLine("Season edge callback: three palettes on one cached tile, 12675 caller-thread samples.");
+    }
+}
+
+namespace HypnoCode.Sea
+{
+    class SeaTerrainPatches { internal class BiomeHeight { static void Postfix() {} } }
+    class TerrainSite { internal float X, Z, Reach; }
+    static class SeaTerrain
+    {
+        internal static TerrainSite[] Table { get; set; } = [];
+        internal static bool Bypass { get; set; }
+    }
+    static class LabWorld { internal static bool On { get; set; } }
+}
+
+namespace Seasons
+{
+    static class Heightmap_GetBiomeColor_TerrainColor
+    {
+        static void Prefix() {}
+        static void Postfix() {}
+    }
+    static class Heightmap_GetBiomeColor_BiomesEdgeFix
+    {
+        internal static VertexGrid.EdgeColor Apply;
+        static void Postfix(Heightmap tile, float ix, float iy, ref Color color) => Apply(tile, ix, iy, ref color);
+    }
+}

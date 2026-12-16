@@ -24,7 +24,7 @@ internal static class BiomeMap
 		return CompatibleSamplers(generate);
 	}
 
-	internal static bool CompatibleSamplers(MethodBase generate)
+	internal static bool CompatibleSamplers(MethodBase generate, Func<MethodBase, Patches, bool> reviewed = null)
 	{
 		foreach (var method in Harmony.GetAllPatchedMethods())
 		{
@@ -34,7 +34,11 @@ internal static class BiomeMap
 			var patches = Harmony.GetPatchInfo(method);
 			if (patches == null) continue;
 			foreach (var owner in patches.Owners)
-				if (owner != AllInOnePlugin.PluginGuid) return false;
+			{
+				if (owner == AllInOnePlugin.PluginGuid) continue;
+				if (reviewed == null || !reviewed(method, patches)) return false;
+				break;
+			}
 		}
 		return true;
 	}

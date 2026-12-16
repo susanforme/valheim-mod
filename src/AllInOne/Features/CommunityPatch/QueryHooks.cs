@@ -75,6 +75,20 @@ internal static class QueryHooks
 		return true;
 	}
 
+	// These prefixes run before the original body. They can cancel the call or
+	// clean up snow visuals, but never change the loops and subscriptions we edit.
+	internal static bool SupportPrefix(string target, string owner, MethodInfo method)
+	{
+		var type = method?.DeclaringType;
+		if (type == null || method.Name != "Prefix") return false;
+		if (target == "UpdateSupport")
+			return owner == ModHooks.Trader && type.FullName == "HypnoCode.Sea.SeaPiecePatches+NoCollapse" &&
+				ModHooks.Matches(owner, "1.6.9", type.Assembly);
+		return target == "OnDestroy" && owner == "shudnal.Seasons" &&
+			type.FullName is "Seasons.WearNTear_OnDestroy_SnowRuntime" or "Seasons.WearNTear_OnDestroy_PooledCaps" &&
+			ModHooks.Matches(owner, "1.11.0", type.Assembly);
+	}
+
 	internal static bool Compatible(Type type, params string[] methods)
 	{
 		foreach (string name in methods)
@@ -90,7 +104,8 @@ internal static class QueryHooks
 			foreach (var patch in patches.Transpilers)
 				if (patch.owner != AllInOnePlugin.PluginGuid) return false;
 			foreach (var patch in patches.Prefixes)
-				if (patch.owner != AllInOnePlugin.PluginGuid) return false;
+				if (patch.owner != AllInOnePlugin.PluginGuid &&
+					(type != typeof(WearNTear) || !SupportPrefix(name, patch.owner, patch.PatchMethod))) return false;
 		}
 		return true;
 	}

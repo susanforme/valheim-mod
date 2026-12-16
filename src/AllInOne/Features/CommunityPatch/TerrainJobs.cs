@@ -13,9 +13,10 @@ namespace AllInOne.CommunityPatch;
 [HarmonyPatch(typeof(HeightmapBuilder), "Build")]
 internal static class TerrainJobs
 {
-	private sealed class Session(WorldGenerator source)
+	private sealed class Session(WorldGenerator source, TraderTerrain islands)
 	{
 		internal readonly WorldGenerator Source = source;
+		internal readonly TraderTerrain Islands = islands;
 		internal volatile bool Failed;
 		internal volatile bool Measure;
 		internal long Calls, Total, Peak, Points;
@@ -24,11 +25,13 @@ internal static class TerrainJobs
 	}
 
 	private static volatile Session current;
+	private static TraderTerrain trader;
 	private static bool patched, compatible;
 
 	internal static void Reset()
 	{
 		current = null;
+		trader = null;
 		compatible = false;
 	}
 
@@ -37,7 +40,8 @@ internal static class TerrainJobs
 		Reset();
 		if (CpuWork.Limit < 2) return;
 		var build = QueryHooks.Unique(typeof(HeightmapBuilder), "Build");
-		compatible = patched && build != null && BiomeMap.CompatibleSamplers(build);
+		compatible = patched && build != null && BiomeMap.CompatibleSamplers(build,
+			(method, patches) => TraderTerrain.Compatible(method, patches, ref trader));
 		if (!compatible) QueryHooks.Warn(typeof(HeightmapBuilder), "Build");
 	}
 
@@ -48,7 +52,7 @@ internal static class TerrainJobs
 		var source = WorldGenerator.instance;
 		if (source?.m_world == null || source.m_world.m_menu) { current = null; return; }
 		var session = current;
-		if (session == null || session.Source != source) current = new Session(source);
+		if (session == null || session.Source != source) current = new Session(source, trader);
 		else if (session.Failed)
 		{
 			Reset();
@@ -77,12 +81,15 @@ internal static class TerrainJobs
 			var source = session.Source;
 			var map = source.m_world.m_biomeData;
 			if (map != null && !map.IsReady) return false;
+			var islands = session.Islands;
+			if (islands != null && !islands.Outside(origin, data.m_width, data.m_scale)) return false;
 			ref var heights = ref (data.m_distantLod ? ref session.FarHeights : ref session.NearHeights);
 			var grid = new TerrainGrid(data.m_width, data.m_scale, origin, data.m_distantLod, a, b, c, d, ref heights);
 			var workers = BiomeMap.CreateWorkers(source, CpuWork.Limit);
 			try { CpuWork.Run(workers.Length, i => grid.Fill(workers[i], i, workers.Length)); }
 			finally { foreach (var worker in workers) worker.m_riverCacheLock.Dispose(); }
-			if (session != current || map != source.m_world.m_biomeData) return false;
+			if (session != current || map != source.m_world.m_biomeData ||
+				islands != null && !islands.Unchanged()) return false;
 			data.m_baseHeights = new List<float>(grid.Heights);
 			data.m_baseMask = grid.Masks;
 			if (start != 0)

@@ -105,9 +105,20 @@ static class GameCompatibility
             var args = apply.GetParameters().Select(p => p.ParameterType == typeof(ILGenerator) ? (object)il :
                 p.ParameterType == typeof(MethodBase) ? (object)method : code).ToArray();
             var result = ((IEnumerable<CodeInstruction>)apply.Invoke(null, args)).ToList();
-            foreach (var call in expected)
-                if (result.Count(op => op.operand is MethodInfo m && m.DeclaringType == type && m.Name == call) != 1)
-                    throw new Exception($"Missing or repeated {type}.{call} in {method}");
+            foreach (var call in expected.GroupBy(name => name))
+                if (result.Count(op => op.operand is MethodInfo m && m.DeclaringType == type && m.Name == call.Key) != call.Count())
+                    throw new Exception($"Missing or repeated {type}.{call.Key} in {method}");
+            if (type.Name == "SpawnTimings" && rewrite == "Logging")
+            {
+                int index = result.FindIndex(op => op.operand is MethodInfo m && m.DeclaringType == typeof(ZLog) && m.Name == "Log");
+                if (result.Count(op => op.operand is MethodInfo m && m.DeclaringType == typeof(ZLog) && m.Name == "Log") != 1 ||
+                    index < 2 || index + 2 >= result.Count ||
+                    result[index - 2].operand is not MethodInfo { Name: "LogStart" } ||
+                    result[index - 1].opcode != OpCodes.Stloc || result[index + 1].opcode != OpCodes.Ldloc ||
+                    !Equals(result[index - 1].operand, result[index + 1].operand) ||
+                    result[index + 2].operand is not MethodInfo { Name: "LogEnd" })
+                    throw new Exception("Spawn log must execute once between the paired timers.");
+            }
             foreach (var branch in result.Where(op => op.operand is Label))
                 if (result.Count(op => op.labels.Contains((Label)branch.operand)) != 1)
                     throw new Exception("Dangling branch in " + method);
@@ -117,8 +128,13 @@ static class GameCompatibility
         Verify(typeof(WearNTear), "Start", "CommunityPatch.SupportGroups", "Attach", "Add");
         Verify(typeof(WearNTear), "OnDestroy", "CommunityPatch.SupportGroups", "Detach", "Remove");
         Verify(typeof(Fermenter), "DelayedTap", "Stations.FermenterPatch", "DelayedTapTranspiler", "DepositToContainers");
+        Verify(typeof(SpawnSystem), "Spawn", "CommunityPatch.SpawnTimings", "Creation", "Create");
+        Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnTimings", "Logging", "LogStart", "LogEnd");
         Verify(typeof(SpawnSystem), "UpdateSpawnList", "CommunityPatch.SpawnQueries", "Rewrite", "Find", "Count");
         Verify(typeof(ZNetScene), "CreateDestroyObjects", "CommunityPatch.SceneQueries", "Transpiler", "Find");
+        Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "Near", "Limit", "Divisor");
+        Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "Distant", "LimitDistant", "LimitDistant");
+        Verify(typeof(ZoneSystem), "SpawnLocation", "CommunityPatch.WorldFrameTimings", "Items", "Instantiate");
         Verify(typeof(ZoneSystem), "PlaceVegetation", "CommunityPatch.VegetationSamples", "Transpiler", "Maximum", "Average", "Blocked");
         Verify(typeof(HeightmapBuilder), "Build", "CommunityPatch.TerrainJobs", "Transpiler", "Fill");
         Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "Collision", "Assign");

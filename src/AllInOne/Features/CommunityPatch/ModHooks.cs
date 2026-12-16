@@ -75,6 +75,7 @@ internal static class ModHooks
 			if (text?.IsStatic == true)
 				Hook(AccessTools.Inner(sector, "PatchMinimapSectorUpdate"), "Postfix", Type.EmptyTypes, nameof(Sector));
 		});
+		AttachPlugin(Levels, assembly => SpawnTimings.Attach(harmony, assembly));
 		AttachPlugin("Azumatt.HearthBelow", assembly =>
 		{
 			if (!Settings.Dedicated) DigPreview.Attach(harmony, assembly);

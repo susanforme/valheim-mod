@@ -91,6 +91,7 @@ internal static class Pheromones
 		private static void Prefix(ref List<Spawn> spawners, out List<Spawn> __state)
 		{
 			__state = null;
+			using var trace = new FrameTrace.SpawnTimer(Phase.SpawnAttract);
 			if (spawners == null || !Rules.Attraction.Active() || !ObjectDB.instance) return;
 			List<Spawn> adjusted = null;
 			foreach (var player in SpawnSystem.m_tempNearPlayers)

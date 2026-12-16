@@ -14,9 +14,205 @@ namespace AllInOne.CommunityPatch
             if (!ok) throw new Exception("Performance regression: " + name);
         }
 
+        static void RoomChecks()
+        {
+            var collapse = typeof(HypnoCode.Sea.SeaPiecePatches.NoCollapse).GetMethod("Prefix");
+            var snow = typeof(Seasons.WearNTear_OnDestroy_SnowRuntime).GetMethod("Prefix");
+            var caps = typeof(Seasons.WearNTear_OnDestroy_PooledCaps).GetMethod("Prefix");
+            Assert(QueryHooks.SupportPrefix("UpdateSupport", ModHooks.Trader, collapse) &&
+                QueryHooks.SupportPrefix("OnDestroy", "shudnal.Seasons", snow) &&
+                QueryHooks.SupportPrefix("OnDestroy", "shudnal.Seasons", caps) &&
+                !QueryHooks.SupportPrefix("Start", "shudnal.Seasons", snow) &&
+                !QueryHooks.SupportPrefix("UpdateSupport", "unknown", collapse), "restricted support compatibility");
+            Patch Hook(MethodInfo method, string owner) => new(method, 0, owner, 400, [], [], false);
+            var enter = Hook(typeof(SectorQueryCache).GetMethod("Prefix", Private), AllInOnePlugin.PluginGuid);
+            var save = Hook(typeof(SectorQueryCache).GetMethod("Postfix", Private), AllInOnePlugin.PluginGuid);
+            var rooms = Hook(typeof(HypnoCode.Dungeons.KeepRoomsAlive).GetMethod("Postfix"), ModHooks.Trader);
+            Assert(SectorQueryCache.SupportsRooms(new Patches([enter], [rooms, save], [], [], [])) &&
+                !SectorQueryCache.SupportsRooms(new Patches([enter], [rooms], [], [], [])) &&
+                !SectorQueryCache.SupportsRooms(new Patches([enter], [rooms, save], [rooms], [], [])) &&
+                !SectorQueryCache.SupportsRooms(new Patches([enter], [rooms, save, rooms], [], [], [])),
+                "unknown or incomplete sector hooks must use full queries");
+            SectorChanges.Rooms = true;
+            var cache = new SectorQueryCache();
+            var source = new ZDOMan { Room = new() };
+            List<ZDO> local = new(), far = new();
+            bool Read()
+            {
+                local.Clear();
+                far.Clear();
+                var hit = cache.Read(source, new(1), new(3), local, far);
+                Assert(far.SequenceEqual(source.Far) && local.SequenceEqual(source.Room == null ?
+                    source.Near : source.Near.Append(source.Room)), "room leaked between queries");
+                return hit;
+            }
+            Assert(!Read(), "first scan must execute");
+            source.Room = new();
+            Assert(Read(), "moved room should reuse the base scan");
+            source.Room = null;
+            Assert(Read() && source.Reads == 1 && source.Callbacks == 3, "run room hook on every hit");
+            SectorChanges.Changed();
+            Assert(!Read(), "room cache invalidation");
+            SectorChanges.Reset();
+            Assert(!SectorChanges.CanQuery, "no sector compatibility across sessions");
+        }
+
+        static void BudgetChecks()
+        {
+            long ms = System.Diagnostics.Stopwatch.Frequency / 1000;
+            var budget = new GenerationBudget();
+            budget.Begin(5, ms);
+            Assert(!budget.Exhausted(5, 4 * ms, 4) && budget.Exhausted(5, 5 * ms, 4),
+                "full placement must count before its proxy starts");
+            budget.Begin(5, 5 * ms);
+            budget.End(5, 7 * ms);
+            budget.End(5, 8 * ms);
+            Assert(!budget.Exhausted(5, 20 * ms, 8), "nested proxy double counted");
+            budget.Begin(5, 21 * ms);
+            budget.End(5, 22 * ms);
+            Assert(budget.Exhausted(5, 22 * ms, 8) && !budget.Exhausted(5, 22 * ms, 0) &&
+                !budget.Exhausted(6, 22 * ms, 4), "same-frame accumulation, disabled and new frame");
+            var batch = new CreationBudget(4);
+            Assert(batch.Waiting && batch.Limit(10, 50 * ms) == 10, "sorting spent object budget");
+            batch.Start(50 * ms);
+            batch.Start(53 * ms);
+            Assert(!batch.Waiting && batch.Limit(10, 54 * ms - 1) == 10 &&
+                batch.Limit(10, 54 * ms) == 0, "shared near and distant deadline");
+            batch = new CreationBudget(0);
+            batch.Start(50 * ms);
+            Assert(!batch.Waiting && batch.Limit(10, 60 * ms) == 10, "disabled creation budget");
+        }
+
+        static void MovementChecks()
+        {
+            var batch = new CreationBudget(4, 12);
+            batch.Start(10);
+            Assert(batch.Limit(24, 11) == 12 && batch.Limit(10, 11) == 10 &&
+                batch.Limit(20, 11, true) == 11, "shared scene ceiling and inclusive distant check");
+            batch.Protected = true;
+            Assert(batch.Limit(24, long.MaxValue) == 24 && batch.Limit(10, long.MaxValue, true) == 0,
+                "priority applies only in the sorted nearby loop");
+            batch = new CreationBudget(0, 1);
+            Assert(batch.Limit(10, 55) == 1 && batch.Limit(10, 55, true) == 0,
+                "count-only budget still permits a first distant object");
+            var tiles = new TileBudget();
+            int? a = null, b = null, c = null;
+            for (int frame = 15; frame <= 19; frame++)
+            {
+                Assert(tiles.Allow(frame, 1, false, ref a), "terrain budget did not reset");
+                Assert(tiles.Allow(frame, 1, false, ref b) == (frame == 19), "bounded queue retry");
+                Assert(tiles.Allow(frame, 1, true, ref c), "nearby tile throttled");
+            }
+            Assert(b == null && tiles.Allow(19, 0, false, ref b), "terrain wait cleanup and opt-out");
+            for (int i = 0; i < 72; ++i)
+            {
+                float center = (CompassRuler.Left(i * 5) + .25f) * CompassRuler.Width;
+                Assert(Math.Abs(center - i * 20) < .001 && CompassRuler.TickHeight(i) ==
+                    (i % 9 == 0 ? 9 : i % 3 == 0 ? 6 : 3), "compass mark alignment");
+            }
+            Assert(CompassRuler.Left(360) - CompassRuler.Left(0) == 1, "north seam");
+        }
+
+        static void SpawnTraceChecks()
+        {
+            var log = AllInOnePlugin.Log;
+            var disabled = new FrameTrace.SpawnTimer(Phase.Spawn);
+            Assert(disabled.Start < 0 && !FrameTrace.InSpawn, "disabled spawn recording");
+            Time.frameCount = 40;
+            int before = log.DebugCount;
+            log.DebugEnabled = true;
+            PerformanceMetrics.Poll();
+            var cycle = new FrameTrace.SpawnTimer(Phase.UpdateSpawning);
+            var scan = new FrameTrace.SpawnTimer(Phase.SpawnSectors);
+            scan.Finish(out _, 407, true);
+            var outer = new FrameTrace.SpawnTimer(Phase.Spawn);
+            Assert(FrameTrace.InSpawn, "missing spawn scope");
+            var nested = new FrameTrace.SpawnTimer(Phase.Spawn);
+            GC.Collect(0);
+            nested.Finish(out _, prefab: "nested");
+            Assert(FrameTrace.InSpawn, "lost outer scope");
+            using (new FrameTrace.SpawnTimer(Phase.SpawnInstantiate))
+            using (new FrameTrace.SpawnTimer(Phase.CllcAwake)) { }
+            outer.Finish(out _, prefab: "outer");
+            Assert(!FrameTrace.InSpawn, "spawn scope leaked");
+            cycle.Dispose();
+            Assert(before == log.DebugCount, "logging inside spawn timer");
+            Time.frameCount++;
+            PerformanceMetrics.Poll();
+            string line = log.Debug.Last();
+            Assert(log.DebugCount == before + 1 && line.Contains("frame=40") && line.Contains("nested") &&
+                line.Contains("GC0") && line.Contains("outer") && line.Contains("CllcAwake") && line.Contains("SpawnInstantiate") &&
+                line.Contains(Loc.T("CommunityPatch.spawn.cacheFrame", 407, 1)), "per-creature trace and query hits");
+            for (int i = 0; i < 10; i++) new FrameTrace.SpawnTimer(Phase.Spawn).Finish(out _, prefab: "test" + i);
+            Time.frameCount++;
+            PerformanceMetrics.Poll();
+            Assert(log.Debug.Last().Contains(Loc.T("CommunityPatch.spawn.omitted", 2)) &&
+                !log.Debug.Last().Contains("test9"), "bound detail per frame");
+            new FrameTrace.SpawnTimer(Phase.SpawnHumanoidStart).Dispose();
+            FrameTrace.Peak(Phase.SpawnHumanoidStart, "test", origin: 41);
+            Time.frameCount++;
+            PerformanceMetrics.Poll();
+            Assert(log.Debug.Last().Contains(Loc.T("CommunityPatch.spawn.origin", 41)),
+                "deferred Start needs its source frame");
+            log.DebugEnabled = false;
+            PerformanceMetrics.Poll();
+            Time.frameCount = 0;
+        }
+
+        static void TraceChecks()
+        {
+            var log = AllInOnePlugin.Log;
+            int previous = log.DebugCount;
+            long ms = System.Diagnostics.Stopwatch.Frequency / 1000;
+            Assert(FrameTrace.Begin() == 0, "timing while disabled");
+            log.DebugEnabled = true;
+            Time.frameCount = 70;
+            PerformanceMetrics.Poll();
+            Time.unscaledDeltaTime = .01f;
+            Assert(FrameTrace.Record(Phase.SpawnLocation, 101, 3 * ms), "first location");
+            FrameTrace.Peak(Phase.SpawnLocation, "WoodHouse11", -3, 7, "Full");
+            Assert(!FrameTrace.Record(Phase.SpawnLocation, 102, 2 * ms), "smaller sample replaced peak");
+            Time.frameCount++;
+            FrameTrace.DeferTile();
+            FrameTrace.Record(Phase.UpdateCamera, 103, ms);
+            FrameTrace.Record(Phase.CreateObjectsSorted, 104, ms);
+            FrameTrace.Backlog(Phase.CreateObjectsSorted, 372);
+            FrameTrace.Record(Phase.Regenerate, 105, ms);
+            FrameTrace.Terrain(874, -3, 1, "Poke(2)", ms);
+            FrameTrace.Terrain(874, -3, 1, "Poke(2)", ms);
+            PerformanceMetrics.Poll();
+            PerformanceMetrics.Poll();
+            Assert(log.DebugCount == previous + 1 && log.Debug.Last().Contains("frame=70") &&
+                log.Debug.Last().Contains("SpawnLocation ×2") && log.Debug.Last().Contains("QPC=101") &&
+                log.Debug.Last().Contains("(-3,7) Full WoodHouse11") && !log.Debug.Last().Contains("UpdateCamera"),
+                "inclusive stage threshold and previous frame isolation");
+            Time.frameCount++;
+            Time.unscaledDeltaTime = .05f;
+            PerformanceMetrics.Poll();
+            Assert(log.DebugCount == previous + 2 && log.Debug.Last().Contains("UpdateCamera") &&
+                log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.deferredTiles", 1)) &&
+                log.Debug.Last().Contains("Poke(2) ×2") && log.Debug.Last().Contains("372"),
+                "slow interval must preserve fast stages");
+            FrameTrace.Record(Phase.CreateObjects, 104, 12 * ms);
+            log.DebugEnabled = false;
+            PerformanceMetrics.Poll();
+            Time.frameCount++;
+            log.DebugEnabled = true;
+            PerformanceMetrics.Poll();
+            Assert(log.DebugCount == previous + 2, "stale frame after toggling diagnostics");
+            Time.unscaledDeltaTime = 0;
+            Time.frameCount = 0;
+            log.DebugEnabled = false;
+            PerformanceMetrics.Poll();
+        }
+
         public static void Run()
         {
             PerformanceMetrics.Reset();
+            BudgetChecks();
+            MovementChecks();
+            SpawnTraceChecks();
+            TraceChecks();
             var log = AllInOnePlugin.Log;
             var warnings = new List<string>();
             var onWarning = log.OnWarning;
@@ -74,6 +270,7 @@ namespace AllInOne.CommunityPatch
             Assert(!Read(-1, 3), "switch server");
             cache.Clear();
             Assert(!Read(-1, 3), "disconnect");
+            RoomChecks();
 
             var find = typeof(ZDOMan).GetMethod("FindSectorObjects")!;
             var count = typeof(SpawnSystem).GetMethod("GetNrOfZDOInstances")!;
@@ -106,24 +303,24 @@ namespace AllInOne.CommunityPatch
             }
             int Count(bool events) => (int)typeof(SpawnQueries).GetMethod("Count", Private)!
                 .Invoke(null, [new GameObject(), near, events])!;
-            SpawnCall("Enter", -1L);
+            SpawnCall("Enter", default(FrameTrace.SpawnTimer));
             int before = source.Reads;
             Scan();
             Scan();
             Assert(source.Reads == before + 1 && Count(false) == 2 && Count(false) == 2 &&
                 Count(true) == 1 && SpawnSystem.Counts == 2, "event and ordinary spawn counts");
-            SpawnCall("BeforeSpawn", 0L);
+            SpawnCall("BeforeSpawn", default(FrameTrace.SpawnTimer));
             Scan();
             Assert(source.Reads == before + 2, "spawn invalidation");
-            SpawnCall("AfterSpawn", 0L, new SpawnSystem.SpawnData());
+            SpawnCall("AfterSpawn", default(FrameTrace.SpawnTimer), new SpawnSystem.SpawnData());
             int calls = SpawnSystem.Counts;
             Count(false); Count(false);
             Assert(SpawnSystem.Counts == calls + 2, "postfix must discard nested queries");
-            SpawnCall("Leave", -1L);
+            SpawnCall("Leave", new FrameTrace.SpawnTimer(Phase.UpdateSpawning));
             Scan();
             Assert(source.Reads == before + 3, "outside spawning scope");
             SectorChanges.Ready = false;
-            SpawnCall("Enter", -1L);
+            SpawnCall("Enter", default(FrameTrace.SpawnTimer));
             Scan();
             calls = SpawnSystem.Counts;
             Assert(Count(false) == 2 && Count(false) == 2 && SpawnSystem.Counts == calls + 1, "count-only reuse");
@@ -140,13 +337,24 @@ namespace AllInOne.CommunityPatch
             Count(false); Count(false);
             Assert(SpawnSystem.Counts == calls + 2, "disabled by server");
             Rules.SpawnQueries.Value = true;
-            SpawnCall("Leave", -1L);
+            SpawnCall("Leave", new FrameTrace.SpawnTimer(Phase.UpdateSpawning));
+            SectorChanges.Rooms = true;
+            SpawnCall("Enter", default(FrameTrace.SpawnTimer));
+            before = source.Reads;
+            source.Room = new();
+            Scan();
+            Assert(Count(false) == 4, "spawn scan must include trader room");
+            source.Room = null;
+            Scan();
+            Assert(Count(false) == 3 && source.Reads == before + 1, "cached sector must recount after room removal");
+            SpawnCall("Leave", new FrameTrace.SpawnTimer(Phase.UpdateSpawning));
+            SectorChanges.Reset();
             previous = log.DebugCount;
             SpawnQueries.Report();
             Assert(log.DebugCount == previous, "unexpected spawn diagnostics outside debug mode");
             log.DebugEnabled = true;
             PerformanceMetrics.Poll();
-            object[] state = [0L];
+            object[] state = [default(FrameTrace.SpawnTimer)];
             SpawnCall("Enter", state);
             var start = state[0];
             SpawnCall("BeforeSpawn", state);
@@ -212,19 +420,26 @@ namespace AllInOne.CommunityPatch
         }
     }
 
-    readonly record struct Vector2s(int X);
+    readonly record struct Vector2s(int X) { public int x => X; public int y => 0; }
     readonly record struct SimulationDistance(int Near);
     class ZDO { public bool Distant { get; set; } }
     class ZNetScene {}
     class ZDOMan
     {
         public readonly List<ZDO> Near = [new(), new()], Far = [new()];
-        public int Reads;
+        public int Reads, Callbacks;
+        public ZDO Room;
         public void FindSectorObjects(Vector2s zone, SimulationDistance distance, List<ZDO> local, List<ZDO> far)
         {
-            Reads++;
-            local.AddRange(Near);
-            far?.AddRange(Far);
+            if (SectorQueryCache.Prefix(local, far, out var state))
+            {
+                Reads++;
+                local.AddRange(Near);
+                far?.AddRange(Far);
+            }
+            SectorQueryCache.Postfix(local, far, state);
+            Callbacks++;
+            if (Room != null) local.Add(Room);
         }
     }
     class GameObject
@@ -243,12 +458,17 @@ namespace AllInOne.CommunityPatch
             return events ? 1 : objects.Count;
         }
     }
+    static class SpawnTimings
+    {
+        internal static void Report() { }
+        internal static void Reset() { }
+    }
     static class ModHooks
     {
         public const string Levels = "org.bepinex.plugins.creaturelevelcontrol", Trader = "p0kahontazz.immersivetrader";
         public static string Version = "5.0.7";
         public static bool Matches(string guid, string version, Assembly assembly) =>
-            assembly == typeof(ModHooks).Assembly && version == (guid == Levels ? Version : "1.6.9");
+            assembly == typeof(ModHooks).Assembly && version == (guid == Levels ? Version : guid == Trader ? "1.6.9" : "1.11.0");
     }
     class Heightmap
     {
@@ -264,7 +484,7 @@ namespace AllInOne.CommunityPatch
         public static (float Value, int Other) DisplayBudget = (2, 0);
     }
 }
-namespace AllInOne { static class Settings { public static bool Ready => true; } }
+namespace AllInOne { static class Settings { public static bool Ready => true; public static bool Dedicated { get; set; } } }
 namespace CreatureLevelControl
 {
     class CreatureLevelControl
@@ -272,7 +492,17 @@ namespace CreatureLevelControl
         public class PatchSpawnLevelSpawnSystem { public static void Prefix() {} public static void Transpiler() {} }
     }
 }
-namespace HypnoCode.Sea { class SeaLabPatches { public class NoCreatures { public static void Prefix() {} } } }
+namespace HypnoCode.Sea
+{
+    class SeaLabPatches { public class NoCreatures { public static void Prefix() {} } }
+    class SeaPiecePatches { public class NoCollapse { public static bool Prefix() => true; } }
+}
+namespace HypnoCode.Dungeons { class KeepRoomsAlive { public static void Postfix() {} } }
+namespace Seasons
+{
+    class WearNTear_OnDestroy_SnowRuntime { public static void Prefix() {} }
+    class WearNTear_OnDestroy_PooledCaps { public static void Prefix() {} }
+}
 namespace AllInOne.CommunityPatch.Client
 {
     static class BuildingBatch { public static string Trace = ""; public static void Tick(long until) => Trace += "B"; }

@@ -13,7 +13,7 @@ internal static class Rules
 	internal static ConfigEntry<bool> Stamina, Icons, Items, Amount, Discovery, Spawners, Patrol,
 		StandEffects, StandSlots, Cloth, Unlock, Grid, Sleep, Dirty, Rotation, Duplicate, Evict,
 		Repellent, Attraction, Aspects, Paint, Compiler, Lookups, Unload, Water, Tabs, Bed, Map, Trigger, Graphics, Projectile, Orphans, PortalDelay;
-	internal static ConfigEntry<int> Grass, Lod, Sweep, Zones, Cooldown, Locations, UnloadLimit, Burst;
+	internal static ConfigEntry<int> Grass, Lod, Sweep, Zones, Cooldown, Locations, UnloadLimit, Burst, Creation, CreationLimit, QueuedTiles;
 	internal static ConfigEntry<float> MaxDelay, Flicker, BossRange;
 	internal static ConfigEntry<float> Retention;
 
@@ -112,6 +112,9 @@ internal static class Rules
 			ExtensionSettings.Bind("CommunityPatch", performance, key, value, new AcceptableValueRange<int>(min, max), local);
 		UnloadLimit = Budget("Object Unload Frame Budget", 250, 0, 20000);
 		Burst = Budget("Spawn Burst Divisor", 100, 10, 2000);
+		Creation = Budget("Scene Creation Budget", 4, 0, 50);
+		CreationLimit = Budget("Scene Creation Limit", 12, 0, 100);
+		QueuedTiles = Budget("Queued Terrain Rebuild Budget", 1, 0, 16);
 		Grass = Budget("Grass Rebuild Budget", 8, 1, 64, local: true);
 		Lod = Budget("Distant Terrain Rebuild Budget", 3, 1, 9, local: true);
 		Sweep = Budget("Object Unload Sweep Interval", 100, 0, 1000);

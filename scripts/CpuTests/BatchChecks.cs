@@ -7,8 +7,8 @@ static class BatchChecks
 {
     internal static readonly Dictionary<Type, DynamicMethod> Getters = new();
     internal static Func<Vector2s, Vector3, SimulationDistance, float, bool> Area;
-    static void Enable(Type patch) =>
-        patch.GetField("compatible", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, true);
+    static void Enable(Type patch, string field = "compatible") =>
+        patch.GetField(field, BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, true);
     static void Assert(bool ok, string detail)
     {
         if (!ok) throw new Exception(detail);
@@ -160,6 +160,11 @@ static class BatchChecks
         Assert(batch.Count == items.Count && !batch.Original, "Missing running statistics");
         var world = (ZoneSystem)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ZoneSystem));
         var areas = new List<ZoneSystem.ClearArea>();
+        areas.Add(new(Vector3.zero, 10));
+        Assert(VegetationSamples.Blocked(world, areas, Vector3.zero, ref batch) && batch.Area == null,
+            "A patched clear area must bypass the bounds cache without disabling statistics");
+        areas.Clear();
+        Enable(typeof(VegetationSamples), "fastBounds");
         int bounds = 0;
         for (int step = 0; step < 4; ++step)
         {
@@ -175,6 +180,7 @@ static class BatchChecks
                 ++bounds;
             }
         }
+        Assert(batch.Area != null, "Unmodified clear areas should still use the bounds cache");
         System.Console.WriteLine($"Vegetation: {checks} bit-identical max/mean pairs, {bounds} clear area checks.");
         var samples = Enumerable.Range(0, 512).Select(_ => rng.NextSingle()).ToArray();
         float Measure(bool fast)

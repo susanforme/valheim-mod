@@ -126,7 +126,7 @@ class Localization
 }
 namespace UnityEngine
 {
-    static class Time { public static int frameCount; public static float unscaledTime; }
+    static class Time { public static int frameCount; public static float unscaledTime, unscaledDeltaTime; }
     static class PlayerPrefs
     {
         public static int Reads;

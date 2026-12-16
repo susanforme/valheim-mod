@@ -32,9 +32,11 @@ internal static class Session
 		CommunityPatch.SupportPairs.Check();
 		CommunityPatch.TerrainJobs.Check();
 		CommunityPatch.TerrainMeshJobs.Check();
+		CommunityPatch.TerrainRebuilds.Check();
 		CommunityPatch.WorldLoading.Check();
 		CommunityPatch.SectorChanges.Check();
 		CommunityPatch.SceneQueries.Check();
+		CommunityPatch.SceneCreation.Report();
 		CommunityPatch.SpawnQueries.Check();
 		CommunityPatch.SupportGroups.Check();
 		if (!Settings.Dedicated) CraftFromContainers.CheckCountPatches();
@@ -127,7 +129,10 @@ internal static class Session
 		CommunityPatch.SupportPairs.Reset();
 		CommunityPatch.TerrainJobs.Reset();
 		CommunityPatch.TerrainMeshJobs.Reset();
+		CommunityPatch.TerrainRebuilds.Reset();
 		CommunityPatch.WorldLoading.Reset();
+		CommunityPatch.SectorChanges.Reset();
+		CommunityPatch.WorldBudget.Reset();
 		CommunityPatch.SceneQueries.Clear();
 		CommunityPatch.SpawnQueries.Clear();
 		PerformanceMetrics.Reset();

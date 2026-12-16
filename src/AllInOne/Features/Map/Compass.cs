@@ -31,6 +31,12 @@ internal static class Compass
 	}
 	private static readonly string[] Directions = { "Compass.N", "Compass.NE", "Compass.E", "Compass.SE", "Compass.S", "Compass.SW", "Compass.W", "Compass.NW" };
 	private static GUIStyle label;
+	private static Texture2D ruler;
+	private static readonly GUIContent[] Titles = new GUIContent[8];
+	private static readonly HashSet<string> Prepared = new(StringComparer.Ordinal);
+	private static string language, focusName, focusText;
+	private static float focusDistance;
+	private static bool warmTitles;
 	private static float combatUntil, refresh;
 	private static bool hidden;
 	private static Player player => MapDomain.Viewer;
@@ -106,7 +112,8 @@ internal static class Compass
 		internal float Angle, Distance, Size;
 		internal Color Tint;
 		internal string Name;
-		internal Sprite Icon;
+		internal Texture2D Texture;
+		internal Rect UV;
 	}
 
 	internal static void Tick()
@@ -132,6 +139,7 @@ internal static class Compass
 		if (Access.Death(map) != null && !Access.Pins(map).Contains(Access.Death(map))) Add(Access.Death(map), pos);
 		if (dynamicHud.Value) PortalPins.Collect(pos);
 		Marks.Sort((a,b) => b.Distance.CompareTo(a.Distance));
+		PrepareText();
 	}
 
 	private static void Add(Minimap.PinData pin, Vector3 pos)
@@ -150,8 +158,73 @@ internal static class Compass
 		name = Localization.instance.Localize(name ?? "").RemoveRichTextTags();
 		if (IgnoreNames.Matches(name)) return;
 		float ratio = FullSize.Matches(type) || FullSize.Matches(name) ? 1 : Mathf.Lerp(1, smallest.Value, distance / max.Value);
-		Marks.Add(new Mark { Angle = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg, Distance = distance,
-			Name = name, Icon = icon, Tint = tint, Size = ratio * size.Value * 26f });
+		var mark = new Mark { Angle = Mathf.Atan2(delta.x, delta.z) * Mathf.Rad2Deg, Distance = distance,
+			Name = name, Tint = tint, Size = ratio * size.Value * 26f };
+		// Resolve atlas coordinates on the existing pin refresh, outside OnGUI.
+		if (icon && (!icon.packed || icon.packingMode != SpritePackingMode.Tight) && icon.texture)
+		{
+			var texture = icon.texture;
+			var r = icon.textureRect;
+			float w = texture.width, h = texture.height;
+			mark.Texture = texture;
+			mark.UV = new Rect(r.x / w, r.y / h, r.width / w, r.height / h);
+		}
+		Marks.Add(mark);
+	}
+
+	private static Texture2D Ruler()
+	{
+		if (ruler) return ruler;
+		const int width = CompassRuler.Width, height = CompassRuler.Height;
+		// Transparent white padding avoids dark edges and vertical wrapping.
+		var pixels = new Color32[width * (height + 2)];
+		for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color32(255, 255, 255, 0);
+		for (int i = 0; i < 72; ++i)
+			for (int row = 0; row < CompassRuler.TickHeight(i); ++row)
+				pixels[(row + 1) * width + i * 20] = new Color32(255, 255, 255, 255);
+		ruler = new Texture2D(width, height + 2, TextureFormat.RGBA32, false)
+		{
+			hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear
+		};
+		ruler.SetPixels32(pixels);
+		ruler.Apply(false, true);
+		return ruler;
+	}
+
+	private static void Style(int fontSize)
+	{
+		var source = GameplayWindows.LabelStyle;
+		if (label != null && label.font == source.font && label.fontSize == fontSize && language == Loc.CurrentLanguage) return;
+		label = new GUIStyle(source) { alignment = TextAnchor.MiddleCenter, richText = false, fontSize = fontSize };
+		language = Loc.CurrentLanguage;
+		for (int i = 0; i < Titles.Length; ++i) Titles[i] = new GUIContent(Loc.T(Directions[i]));
+		focusName = focusText = null;
+		warmTitles = true;
+		Prepared.Clear();
+	}
+
+	// Bound glyph work to a single request per pin refresh. Dynamic fonts can
+	// evict glyphs, so normal GUI.Label rendering remains the source of truth.
+	private static void PrepareText()
+	{
+		if (label == null || !label.font || !label.font.dynamic || language != Loc.CurrentLanguage) return;
+		using var trace = FrameTrace.Measure(Phase.CompassGlyphs);
+		if (warmTitles)
+		{
+			warmTitles = false;
+			string text = Loc.T("Compass.m", "0123456789", 0);
+			foreach (var title in Titles) text += title.text;
+			label.font.RequestCharactersInTexture(text, label.fontSize, label.fontStyle);
+			return;
+		}
+		if (!fullNames.Value || Prepared.Count >= 128 || Time.unscaledDeltaTime > .016f) return;
+		for (int i = Marks.Count - 1; i >= 0; --i)
+		{
+			string text = Marks[i].Name;
+			if (string.IsNullOrEmpty(text) || text.Length > 48 || !Prepared.Add(text)) continue;
+			label.font.RequestCharactersInTexture(text, label.fontSize, label.fontStyle);
+			break;
+		}
 	}
 
 	internal static void Draw()
@@ -159,6 +232,7 @@ internal static class Compass
 		if (Event.current.type != EventType.Repaint || !Enabled || !visible.Value || !player || !map || hidden ||
 			!Hud.instance || Hud.IsUserHidden() || (hideMap.Value && map.m_mode == Minimap.MapMode.Large) ||
 			(hideCombat.Value && Time.time < combatUntil) || player.IsDead()) return;
+		using var trace = FrameTrace.Measure(Phase.CompassDraw);
 		var cam = Utils.GetMainCamera();
 		if (!cam) return;
 		float heading = (facePlayer.Value ? player.transform : cam.transform).eulerAngles.y;
@@ -167,52 +241,58 @@ internal static class Compass
 		if (AllInOnePlugin.ShowClock.Value && Mathf.Abs(AllInOnePlugin.ClockX.Value - .5f) < .25f && AllInOnePlugin.ClockY.Value == 0)
 			top = Mathf.Max(top, 6f + .28f * AllInOnePlugin.ClockSize.Value);
 		float x = UiScale.Width / 2, y = Mathf.Min(UiScale.Height - 68*s, top + 26*s);
-		GameplayWindows.EnsureStyles();
-		if (label == null || label.font != GameplayWindows.LabelStyle.font)
-			label = new GUIStyle(GameplayWindows.LabelStyle) { alignment = TextAnchor.MiddleCenter, richText = false };
-		label.fontSize = Mathf.RoundToInt(17*s);
+		Style(Mathf.RoundToInt(17*s));
 		var old = GUI.color;
 		try
 		{
-			GameplayWindows.Panel(new Rect(x-380*s,y-29*s,760*s,58*s), .82f);
-			GUI.color = ink.Value;
-			GUI.DrawTexture(new Rect(x-360*s,y+13*s,720*s,s), Texture2D.whiteTexture);
-			for (int i = 0; i < 72; ++i)
+			using (FrameTrace.Measure(Phase.CompassScale))
 			{
-				float angle = Mathf.DeltaAngle(heading, i*5f);
-				if (Mathf.Abs(angle) > 90) continue;
-				float u = x + angle*4*s;
-				float height = i%9 == 0 ? 9 : i%3 == 0 ? 6 : 3;
-				GUI.DrawTexture(new Rect(u,y+(13-height)*s,s,height*s),Texture2D.whiteTexture);
-				if (i%9 == 0) GUI.Label(new Rect(u-32*s,y-20*s,64*s,24*s),Loc.T(Directions[i/9]),label);
+				GameplayWindows.Panel(new Rect(x-380*s,y-29*s,760*s,58*s), .82f);
+				GUI.color = ink.Value;
+				GUI.DrawTexture(new Rect(x-360*s,y+13*s,720*s,s), Texture2D.whiteTexture);
+				GUI.DrawTextureWithTexCoords(new Rect(x-360*s,y+4*s,720*s,9*s), Ruler(),
+					new Rect(CompassRuler.Left(heading), 1f/11f, .5f, 9f/11f));
 			}
-			if (centerMark.Value)
+			using (FrameTrace.Measure(Phase.CompassTitles))
 			{
-				GUI.color = needle.Value;
-				GUI.DrawTexture(new Rect(x-s,y+3*s,2*s,18*s),Texture2D.whiteTexture);
+				for (int i = 0; i < Titles.Length; ++i)
+				{
+					float angle = Mathf.DeltaAngle(heading, i*45f);
+					if (Mathf.Abs(angle) > 90) continue;
+					GUI.Label(new Rect(x + angle*4*s-32*s,y-20*s,64*s,24*s), Titles[i], label);
+				}
+				if (centerMark.Value)
+				{
+					GUI.color = needle.Value;
+					GUI.DrawTexture(new Rect(x-s,y+3*s,2*s,18*s),Texture2D.whiteTexture);
+				}
 			}
 			float nearest = 6;
 			Mark focus = default;
-			foreach (var mark in Marks)
+			using (FrameTrace.Measure(Phase.CompassIcons))
 			{
-				float angle = Mathf.DeltaAngle(heading, mark.Angle);
-				if (Mathf.Abs(angle) > 90) continue;
-				float u = x+angle*4*s, d = mark.Size*s;
-				GUI.color = mark.Tint;
-				var icon = mark.Icon;
-				if (icon && icon.texture && (!icon.packed || icon.packingMode != SpritePackingMode.Tight))
+				foreach (var mark in Marks)
 				{
-					var r = icon.textureRect;
-					float w = icon.texture.width, h = icon.texture.height;
-					GUI.DrawTextureWithTexCoords(new Rect(u-d/2,y+24*s-d/2,d,d),icon.texture,new Rect(r.x/w,r.y/h,r.width/w,r.height/h));
+					float angle = Mathf.DeltaAngle(heading, mark.Angle);
+					if (Mathf.Abs(angle) > 90) continue;
+					float u = x+angle*4*s, d = mark.Size*s;
+					GUI.color = mark.Tint;
+					if (mark.Texture) GUI.DrawTextureWithTexCoords(new Rect(u-d/2,y+24*s-d/2,d,d), mark.Texture, mark.UV);
+					else GUI.Label(new Rect(u-12*s,y+11*s,24*s,26*s),"◆",label);
+					if (Mathf.Abs(angle) <= nearest) { nearest = Mathf.Abs(angle); focus = mark; }
 				}
-				else GUI.Label(new Rect(u-12*s,y+11*s,24*s,26*s),"◆",label);
-				if (Mathf.Abs(angle) <= nearest) { nearest = Mathf.Abs(angle); focus = mark; }
 			}
 			if (fullNames.Value && !string.IsNullOrEmpty(focus.Name))
 			{
+				using var focusTrace = FrameTrace.Measure(Phase.CompassFocus);
+				if (focus.Name != focusName || focus.Distance != focusDistance)
+				{
+					focusName = focus.Name;
+					focusDistance = focus.Distance;
+					focusText = Loc.T("Compass.m", focusName, focusDistance);
+				}
 				GUI.color = Color.white;
-				GUI.Label(new Rect(x-170*s,y+38*s,340*s,26*s),Loc.T("Compass.m", focus.Name, focus.Distance),label);
+				GUI.Label(new Rect(x-170*s,y+38*s,340*s,26*s), focusText, label);
 			}
 		}
 		finally { GUI.color = old; }
@@ -221,6 +301,11 @@ internal static class Compass
 	internal static void Reset()
 	{
 		Marks.Clear();
+		Prepared.Clear();
+		if (ruler) UnityEngine.Object.Destroy(ruler);
+		ruler = null;
+		label = null;
+		language = focusName = focusText = null;
 		refresh = combatUntil = 0;
 		hidden = false;
 	}

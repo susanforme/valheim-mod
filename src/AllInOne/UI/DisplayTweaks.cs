@@ -154,6 +154,7 @@ internal static class Patch_GameCamera_UpdateCamera_Display
 {
 	private static void Prefix(GameCamera __instance)
 	{
+		using var frameTrace = global::AllInOne.FrameTrace.Measure(global::AllInOne.Phase.DisplayCamera);
 		DisplayTweaks.ApplyCamera(__instance);
 	}
 }

@@ -375,6 +375,7 @@ internal class ToolComponentBase : MonoBehaviour
 	[HarmonyPostfix]
 	private static void GameCamera_UpdateCamera_Postfix(GameCamera __instance)
 	{
+		using var frameTrace = global::AllInOne.FrameTrace.Measure(global::AllInOne.Phase.BlueprintCamera);
 		if (TryGetActive(out var _))
 		{
 			__instance.transform.position += new Vector3(0f, CameraOffset, 0f);
