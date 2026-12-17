@@ -77,7 +77,7 @@ AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟
 
 ## 通用超分辨率与帧生成
 
-从 v1.0.61 起，可在 Windows 安装器的「选择 MOD」页勾选 [Valheim Universal Upscaler 3.0.30](https://www.nexusmods.com/valheim/mods/3432)（作者 kewb）。这是客户端选装项，默认安装和手动 ZIP 不包含它。单机玩家、房主和加入者可各自选择画面设置，专服无需安装。请勿与旧版 Upscaler、OptiScaler 或其他接管 `dxgi.dll` 的插件混装。
+从 v1.0.62 起，Windows 安装器默认勾选 [Valheim Universal Upscaler 3.0.30](https://www.nexusmods.com/valheim/mods/3432)（作者 kewb），可在「选择 MOD」页取消勾选。静默安装和手动 ZIP 也包含它。单机玩家、房主和加入者可各自选择画面设置，专服无需安装。已有旧版 Upscaler、OptiScaler 或其他接管 `dxgi.dll` 的插件时，请取消勾选，避免混装。
 
 - **首次使用**　安装器按 Normal 版原有目录部署插件和图形运行库。支持 Windows 10/11 x64，可沿用 DirectX 11。需要 DirectX 12 时才添加 Steam 启动参数 `-force-d3d12`。
 - **画面设置**　进入世界后按 F3 选择超分辨率技术和画质模式，按 F7 对比开关前后的画面。启用帧生成或 HDR、更换帧生成后端后需重启。F3 和 F7 也用于 AllInOne 的手动吸附和蓝图复制，可在 F1 中改绑 AllInOne 的快捷键。

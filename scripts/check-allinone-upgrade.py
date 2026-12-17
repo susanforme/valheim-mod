@@ -96,6 +96,11 @@ def check_archive(file, expected):
         require(len(names) == len(set(names)), "Duplicate file")
         folders = {n.split("/")[2] for n in names if n.startswith("BepInEx/plugins/")}
         expected.discard("denikson-BepInExPack_Valheim")
+        if "kewb-Valheim_Universal_Upscaler" in expected:
+            expected.remove("kewb-Valheim_Universal_Upscaler")
+            expected.add("ValheimUpscalerLight")
+            for path in ("BepInEx/plugins/ValheimUpscalerLight/ValheimUpscaler.Light.dll", "dxgi.dll"):
+                require(path in names, f"Missing upscaler file: {path}")
         require(folders == expected, f"Unexpected or missing plugin folders: {folders ^ expected}")
         for name in ("AllInOne", "ValheimCN"):
             compiled = ROOT / "src" / name / "bin" / "Release" / "net48" / (name + ".dll")
