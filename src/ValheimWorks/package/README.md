@@ -4,7 +4,7 @@
 
 ## 安装
 
-整合包 v1.0.65 已包含 ValheimWorks 1.1.0，无需重复安装。独立使用时，先安装 BepInExPack Valheim 5.4.2360、Jötunn 2.30.3、YamlDotNet 16.3.1 和 ValheimCommon 1.0.3，把 ValheimWorks.dll 放入 `BepInEx/plugins/Anonymous-ValheimWorks/` 并重启。开房时房主与所有加入者、专服与所有客户端都需要同版设备模组及依赖。使用联动时各端同步升级 AllInOne 主插件和预加载器至 48.1.18。
+整合包 v1.0.66 已包含 ValheimWorks 1.1.1，无需重复安装。独立使用时，先安装 BepInExPack Valheim 5.4.2360、Jötunn 2.30.3、YamlDotNet 16.3.1 和 ValheimCommon 1.0.3，把 ValheimWorks.dll 放入 `BepInEx/plugins/Anonymous-ValheimWorks/` 并重启。开房时房主与所有加入者、专服与所有客户端都需要同版设备模组及依赖。使用联动时各端同步升级 AllInOne 主插件和预加载器至 48.1.18。
 
 先备份世界和角色。移除模组前，在仍装有设备模组时拆除全部工坊设备、收好物品并保存世界，再让各端一起卸载。缺少设备模组时保存原世界可能丢失建筑。
 
@@ -14,13 +14,13 @@
 
 | 设备 | 解锁 | 建造 | 容量 | 默认每批 |
 | --- | --- | --- | --- | --- |
-| 青铜铸造炉 | 铜锭和锡锭 | 石头 40 | 铜锭 40、锡锭 20 | 10 秒 |
+| 青铜铸造炉 | 铜锭和锡锭 | 石头 40、青铜锭 2 | 铜锭 40、锡锭 20 | 10 秒 |
 | 酿酒锅 | 任一种蜜酒基底的全部原料 | 木材 10、铜 6、锡 5、石头 6 | 10 组 | 15 秒 |
 | 和面机 | 大麦面粉 | 木材 10、细木 5、铁 4 | 大麦面粉 100 | 10 秒 |
 | 食品预加工台 | 任一种可加工食品的全部原料 | 细木 10、铁 5、碎皮 4、燧石 2 | 20 组 | 8 秒 |
 | 鱼肉加工台 | 任一种可加工鱼类 | 木材 10、燧石 4、碎皮 4 | 20 条鱼 | 5 秒 |
 
-- **青铜铸造炉**左铜右锡，按互动键添加，长按连续投料。每 2 铜锭加 1 锡锭铸成 1 青铜，无需木炭。
+- **青铜铸造炉**的吊锅和转轴需要 2 块青铜锭，可先在原版锻造台制作。建好后左铜右锡，按互动键添加，长按连续投料。每 2 铜锭加 1 锡锭铸成 1 青铜，无需木炭。
 - **酿酒锅、食品预加工台**首次互动打开配方轮盘，只展示已发现材料的配方。选好后按互动键投入一整组，长按连续投入，缺任何材料都不扣。按住辅助放置键再互动可换配方，先前投入的批次照原配方完成。酿酒锅制作发酵前的基底，仍需发酵桶。食品台按原版石炉对应的半成品配方制作，面包面团由和面机负责。
 - **和面机**每次投入 10 份大麦面粉，产出 2 份面包面团。
 - **鱼肉加工台**点击或长按只使用品质 1 的鱼。加工更高品质时，将鱼放在快捷栏，对准加工台按相应快捷键。每次加工一条，生鱼肉数量取决于原版鱼种和品质。
@@ -41,6 +41,6 @@ F1 的生产自动化中可搜索设备名。按设备模式默认搜索 5 米�
 
 Install BepInExPack Valheim 5.4.2360, Jötunn 2.30.3, YamlDotNet 16.3.1 and ValheimCommon 1.0.3. Place ValheimWorks.dll in `BepInEx/plugins/Anonymous-ValheimWorks/` and restart. All peers and the server need matching versions. Back up the world and dismantle all devices before uninstalling.
 
-Use the hammer's Crafting tab. The stone foundry costs 40 stone. Feed copper on the left and tin on the right. Two copper and one tin make one bronze. At the mead kettle and food prep table, choose a known recipe on the wheel. Use loads a complete batch. Hold the alternate placement key and press Use to change recipes. Previous orders retain their recipes. Ferment the bases or bake the food as usual. The kneader makes two bread dough from ten barley flour. Regular fish table interaction accepts quality 1 only. Aim at it and use a hotbar slot to process a specific higher-quality fish.
+Use the hammer's Crafting tab. The stone foundry costs 40 stone and 2 bronze. Craft the first two bars at the forge. Feed copper on the left and tin on the right. Two copper and one tin make one bronze. At the mead kettle and food prep table, choose a known recipe on the wheel. Use loads a complete batch. Hold the alternate placement key and press Use to change recipes. Previous orders retain their recipes. Ferment the bases or bake the food as usual. The kneader makes two bread dough from ten barley flour. Regular fish table interaction accepts quality 1 only. Aim at it and use a hotbar slot to process a specific higher-quality fish.
 
 Optional AllInOne 48.1.18 automation uses nearby permitted chests. Press U to pause an individual device. Product thresholds default to zero for unlimited production. A positive threshold checks the current chest stock plus one full batch. Other batches in progress can still finish. The fish table defaults to all species and a maximum quality of 1. Server settings prevail in multiplayer.

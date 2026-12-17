@@ -1,4 +1,8 @@
-# 整合包 v1.0.65 兼容检查
+# 整合包 v1.0.66 兼容检查
+
+ValheimWorks 更新到 1.1.1，各端需同步更新。青铜铸造炉建造成本改为 40 块石头和 2 块青铜锭，解锁条件和生产配比保持不变。AllInOne 主插件与预加载器沿用 48.1.18。
+
+## 整合包 v1.0.65 兼容检查
 
 本版默认安装 ValheimWorks 1.1.0。单机、房主、加入者和专服同步更新 ValheimWorks、AllInOne 48.1.18 主插件与预加载器。ValheimWorks 依赖 ValheimCommon 1.0.3、Jötunn 2.30.3 和 YamlDotNet 16.3.1。设备可独立使用。退出前先备份世界。如需移除 ValheimWorks，在仍安装它时拆除设备并收回物料。
 

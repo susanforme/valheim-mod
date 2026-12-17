@@ -46,7 +46,7 @@ internal static class Assets
         Hopper(root, "Tin", .91f);
         AddPiece(root, reference, "$vw_foundry", "$vw_description", "foundry.png",
             () => FoundryVisuals.Build(root, reference.GetComponent<Smelter>()),
-            new RequirementConfig("Stone", 40, 0, true));
+            new RequirementConfig("Stone", 40, 0, true), new RequirementConfig("Bronze", 2, 0, true));
         WorkshopAssets.Register();
         registered = true;
     }
