@@ -76,7 +76,7 @@ internal static class Session
 		if (pending.Packets.Count >= 256 || packet.Size() > 8 * 1024 * 1024 - pending.Bytes)
 		{
 			Early.Remove(rpc);
-			AllInOnePlugin.Log.LogError(Loc.T("Network.overflow"));
+			AllInOnePlugin.Log.LogError("Too much world data arrived before the connection was ready. Disconnected. Check both versions before reconnecting.");
 			rpc.GetSocket().Close();
 			return;
 		}

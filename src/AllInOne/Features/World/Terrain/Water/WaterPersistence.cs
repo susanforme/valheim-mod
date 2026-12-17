@@ -40,7 +40,7 @@ internal static partial class WaterSystem
 		{
 			UnityEngine.Object.Instantiate(prefab, new Vector3((float)b.Zx * 64f, ZoneSystem.instance.m_waterLevel, (float)b.Zz * 64f), Quaternion.identity);
 			Flush(b);
-			if (Logging) AllInOnePlugin.Log.LogInfo(Loc.T("drypits.recordCreated", b.Zx, b.Zz));
+			if (Logging) AllInOnePlugin.Log.LogInfo(string.Format("Saved a new water record for zone ({0}, {1}).", b.Zx, b.Zz));
 		}
 	}
 
@@ -111,7 +111,7 @@ internal static partial class WaterSystem
 		record.Damaged = zoneState == null;
 		if (record.Damaged)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("drypits.invalid", record.Zx, record.Zz));
+			AllInOnePlugin.Log.LogWarning(string.Format("Could not read the water record for zone ({0}, {1}). Its saved data will be preserved.", record.Zx, record.Zz));
 			return;
 		}
 		// Local writes update the revision in WaterRecord.Write. Every

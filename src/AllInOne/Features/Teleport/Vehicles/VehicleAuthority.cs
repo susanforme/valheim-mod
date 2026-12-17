@@ -75,7 +75,7 @@ internal static class VehicleAuthority
 	internal static void Request(ZDOID id, VehicleKind kind, CartTransitionKind transition, ZDOID puller)
 	{
 		try { Begin(id, kind, transition, puller); }
-		catch (Exception error) { AllInOnePlugin.Log.LogWarning(Loc.T("VehicleAuthority.Vehicle_stayed_behind", error.Message)); }
+		catch (Exception error) { AllInOnePlugin.Log.LogWarning(string.Format("Vehicle stayed behind · {0}", error.Message)); }
 	}
 
 	private static void Begin(ZDOID id, VehicleKind kind, CartTransitionKind transition, ZDOID puller)
@@ -194,7 +194,7 @@ internal static class VehicleAuthority
 				Reserve(peer.m_uid, user, player, id, kind, transition, source, puller, token));
 			rpc.Invoke(NetworkProtocol.VehicleTransfer, response);
 		}
-		catch (Exception ex) { AllInOnePlugin.Log.LogWarning(Loc.T("VehicleAuthority.Invalid_vehicle_travel_request") + ex.Message); }
+		catch (Exception ex) { AllInOnePlugin.Log.LogWarning("Invalid vehicle travel request " + ex.Message); }
 	}
 
 	private static bool Reserve(long sender, long user, ZDO player, ZDOID id, VehicleKind kind, CartTransitionKind transition,

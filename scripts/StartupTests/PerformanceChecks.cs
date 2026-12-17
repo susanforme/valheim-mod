@@ -224,17 +224,17 @@ namespace AllInOne.CommunityPatch
             string line = log.Debug.Last();
             Assert(log.DebugCount == before + 1 && line.Contains("frame=40") && line.Contains("nested") &&
                 line.Contains("GC0") && line.Contains("outer") && line.Contains("CllcAwake") && line.Contains("SpawnInstantiate") &&
-                line.Contains(Loc.T("CommunityPatch.spawn.cacheFrame", 407, 1)), "per-creature trace and query hits");
+                line.Contains(" entries 407, cache hits 1"), "per-creature trace and query hits");
             for (int i = 0; i < 10; i++) new FrameTrace.SpawnTimer(Phase.Spawn).Finish(out _, prefab: "test" + i);
             Time.frameCount++;
             PerformanceMetrics.Poll();
-            Assert(log.Debug.Last().Contains(Loc.T("CommunityPatch.spawn.omitted", 2)) &&
+            Assert(log.Debug.Last().Contains(" | 2 additional spawn calls in totals only") &&
                 !log.Debug.Last().Contains("test9"), "bound detail per frame");
             new FrameTrace.SpawnTimer(Phase.SpawnHumanoidStart).Dispose();
             FrameTrace.Peak(Phase.SpawnHumanoidStart, "test", origin: 41);
             Time.frameCount++;
             PerformanceMetrics.Poll();
-            Assert(log.Debug.Last().Contains(Loc.T("CommunityPatch.spawn.origin", 41)),
+            Assert(log.Debug.Last().Contains(" source frame 41"),
                 "deferred Start needs its source frame");
             log.DebugEnabled = false;
             PerformanceMetrics.Poll();
@@ -251,24 +251,39 @@ namespace AllInOne.CommunityPatch
             Assert(proxy.BeforeAwake == -1 && proxy.AfterAwake == -1, "unrelated Awake leaked into clone");
             var samples = new FrameTrace.Sample[Enum.GetValues<Phase>().Length];
             int baseline = log.DebugCount;
-            CrossingTrace.Observe(1, -5, 0);
+            long step = Stopwatch.Frequency / 1000;
+            void Sample(int frame, int start, int split)
+            {
+                samples[(int)Phase.PerformanceLog].Start = step * start;
+                samples[(int)Phase.AllInOneLateUpdate].Start = step * (start + split);
+                CrossingTrace.Accumulate(frame, .1f, samples, step * (start + 100), frame == 3);
+            }
+            for (int frame = -3; frame <= 1; ++frame)
+            {
+                CrossingTrace.Observe(frame, -5, 0);
+                Sample(frame, (frame + 4) * 100, frame == -3 ? 80 : 20);
+            }
             CrossingTrace.Observe(2, -4, 0);
             for (int frame = 2; frame < 14; ++frame)
             {
                 CrossingTrace.Observe(frame, -4, 0);
                 samples[(int)Phase.NearObject].Calls = frame == 8 ? 3 : 0;
                 samples[(int)Phase.DistantObject].Calls = frame == 2 ? 2 : 0;
-                CrossingTrace.Accumulate(frame, .1f, samples);
+                samples[(int)Phase.Regenerate].Calls = frame == 2 || frame == 8 ? 2 : 0;
+                Sample(frame, (frame + 4) * 100, 30);
             }
-            Assert(log.DebugCount == baseline + 3 && log.Debug[baseline].Contains("(-4,0)") &&
+            Assert(log.DebugCount == baseline + 4 && log.Debug[baseline].Contains("(-4,0)") &&
                 log.Debug[baseline].Contains("0–400 ms") && log.Debug[baseline+2].Contains("800–1200 ms") &&
                 log.Debug[baseline].Contains((-1d).ToString("F1") + " ms") &&
                 log.Debug[baseline+1].Contains(600d.ToString("F1") + " ms"),
                 "crossing windows did not align to the first frame");
+            Assert(log.Debug.Last().StartsWith("Crossing split at frame 2 ") &&
+                log.Debug.Last().Contains($"Before 4 frames {20d:F2}/{80d:F2} ms, after 4 frames {30d:F2}/{70d:F2} ms") &&
+                log.Debug.Last().Contains("terrain yields=1, distant overlaps=1, multiple rebuilds=1"), "crossing baseline, phase split or overlapping work");
             CrossingTrace.Observe(14, -5, 0);
             CrossingTrace.Reset();
-            CrossingTrace.Accumulate(14, .5f, samples);
-            Assert(log.DebugCount == baseline + 3, "incomplete window survived exit");
+            Sample(14, 1800, 30);
+            Assert(log.DebugCount == baseline + 4, "incomplete window survived exit");
             int previous = log.DebugCount;
             long ms = System.Diagnostics.Stopwatch.Frequency / 1000;
             Assert(FrameTrace.Begin() == 0, "timing while disabled");
@@ -310,15 +325,15 @@ namespace AllInOne.CommunityPatch
             Assert(log.DebugCount == previous + 2 && log.Debug.Last().Contains("UpdateCamera") &&
                 log.Debug.Last().Contains("ProxyInstantiate") && log.Debug.Last().Contains("TraceFormat") &&
                 log.Debug.Last().Contains("TraceWrite") &&
-                log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.budget", 2d, 1d)) &&
-                log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.deferredTiles", 1)) &&
+                log.Debug.Last().Contains(string.Format(" shared work {0:F2}/{1:F2} ms", 2d, 1d)) &&
+                log.Debug.Last().Contains(" | deferred terrain tiles 1") &&
                 log.Debug.Last().Contains("Poke(2) ×2") && log.Debug.Last().Contains("372") &&
-                log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.creation", Phase.NearObject, 0d,
+                log.Debug.Last().Contains(string.Format(" | {0} peak breakdown (ms) GetPrefab={1:F3} Instantiate={2:F3} Awake (including patches) ZNetView={3:F3} TreeBase={4:F3} Piece={5:F3} WearNTear={6:F3} StaticPhysics={7:F3}", Phase.NearObject, 0d,
                     ms * 1000d / Stopwatch.Frequency, 0d, (ms / 2) * 1000d / Stopwatch.Frequency, 0d, 0d, 0d)),
                 "slow interval must preserve fast stages");
             FrameTrace.ReportIntervals();
             Assert(log.DebugCount == previous + 3 && log.Debug.Last().Contains(
-                Loc.T("CommunityPatch.perf.intervals", 2, 50d, 50d, 1, 1)), "summary counted duplicate polls");
+                string.Format("Frame intervals over {0} frames, approximate P99 {1:F2} ms, peak {2:F2} ms, {3} above 25 ms, {4} over the shared work budget", 2, 50d, 50d, 1, 1)), "summary counted duplicate polls");
             previous++;
             FrameTrace.Record(Phase.CreateObjects, 104, 12 * ms);
             log.DebugEnabled = false;
@@ -327,6 +342,21 @@ namespace AllInOne.CommunityPatch
             log.DebugEnabled = true;
             PerformanceMetrics.Poll();
             Assert(log.DebugCount == previous + 2, "stale frame after toggling diagnostics");
+            // Exercise the production two-frame buffers after history wraps.
+            Time.unscaledDeltaTime = 1f / 64;
+            for (int i = 1; i <= 240; ++i)
+            {
+                Time.frameCount++;
+                Stopwatch.Now = i * Stopwatch.Frequency / 64;
+                PerformanceMetrics.Poll();
+                CrossingTrace.Observe(Time.frameCount, i < 160 ? 0 : 1, 0);
+                if (i == 160) FrameTrace.DeferDistantForTerrain();
+                FrameTrace.Record(Phase.AllInOneLateUpdate, Stopwatch.Now.Value + 3 * ms, 1);
+            }
+            Stopwatch.Now = null;
+            Assert(log.Debug.Last().StartsWith($"Crossing split at frame {Time.frameCount - 80} ") &&
+                log.Debug.Last().Contains($"Before 25 frames {3d:F2}/{12.625d:F2} ms, after 26 frames {3d:F2}/{12.625d:F2} ms") &&
+                log.Debug.Last().Contains("terrain yields=1, distant overlaps=0, multiple rebuilds=0"), "poll timestamps, wrapped history or per-frame yield reset");
             Time.unscaledDeltaTime = 0;
             Time.frameCount = 0;
             log.DebugEnabled = false;
@@ -409,7 +439,7 @@ namespace AllInOne.CommunityPatch
             Assert(!StreamingStats.First(Phase.NearObject, 7), "repeated prefab name lookup");
             StreamingStats.Report();
             StreamingStats.Report();
-            Assert(log.DebugCount == messages + 2 && log.Debug.Last() == Loc.T("CommunityPatch.perf.prefab",
+            Assert(log.DebugCount == messages + 2 && log.Debug.Last() == string.Format("Instantiate {0} {1} ×{2} total {3:F2} ms, mean {4:F3} ms, ≥4 ms ×{5}, ≥10 ms ×{6}. Peak {7:F3} ms at frame {8}, before first timed Awake {9:F3} ms, after last timed Awake {10:F3} ms.",
                 Phase.NearObject, "sample", 2, 16d, 8d, 2, 1, 11d, Time.frameCount, 0d, 0d),
                 "missing or duplicate prefab summary");
             log.DebugEnabled = false;
@@ -455,7 +485,7 @@ namespace AllInOne.CommunityPatch
             Time.unscaledTime += 31;
             PerformanceMetrics.Poll();
             Assert(log.DebugCount - previous == Enum.GetValues<WorkKind>().Length + 1 &&
-                log.Debug[previous].Contains(Loc.T("CommunityPatch.spawn.fallback")), "one status and one report per task");
+                log.Debug[previous].Contains("compatibility check failed, using original queries"), "one status and one report per task");
             log.DebugEnabled = false;
             PerformanceMetrics.Poll();
             Assert(!PerformanceMetrics.Enabled, "leaving debug stops timing work");
@@ -597,7 +627,7 @@ namespace AllInOne.CommunityPatch
             Assert(log.DebugCount == previous, "logging inside spawn");
             Time.unscaledTime += 31;
             PerformanceMetrics.Poll();
-            Assert(log.Debug[previous].Contains(Loc.T("CommunityPatch.spawn.countOnly")) &&
+            Assert(log.Debug[previous].Contains("running every sector query and reusing creature counts only within each result") &&
                 log.Debug[previous + 1].Contains("creature"), "missing mode or slowest spawn");
             previous = log.DebugCount;
             SpawnQueries.Report();

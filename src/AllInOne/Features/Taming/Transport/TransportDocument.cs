@@ -107,7 +107,7 @@ internal sealed class TransportDocument<T> where T : class, new()
 
 	internal void Commit(T candidate)
 	{
-		if (!CanCommit) throw new InvalidOperationException(Loc.T("TransportDocument.Rules_reloaded_Export_again"));
+		if (!CanCommit) throw new InvalidOperationException("Rules reloaded. Export again.");
 		validate(candidate);
 		Persist(serializer.Serialize(candidate));
 		Reflect(candidate);
@@ -169,7 +169,7 @@ internal sealed class TransportDocument<T> where T : class, new()
 		{
 			// The previous validated policy remains active on a malformed hot reload.
 			// An invalid first snapshot must never fall back to the single-player policy.
-			TransportModule.Log.LogError(Loc.T("TransportDocument.Invalid_travel_settings", (Valid ? Loc.T("TransportDocument.Keeping_previous_settings") : Loc.T("TransportDocument.Inactive")), Path.GetFileName(path), ex.Message));
+			TransportModule.Log.LogError(string.Format("Invalid travel settings, {0}. {1} · {2}", (Valid ? "Keeping previous settings" : "Inactive"), Path.GetFileName(path), ex.Message));
 			return false;
 		}
 	}

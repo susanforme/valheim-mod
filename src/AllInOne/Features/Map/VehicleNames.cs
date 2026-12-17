@@ -114,7 +114,7 @@ internal sealed class VehicleNames : TextReceiver
 			obj.Set(ZDOVars.s_tagauthor, author);
 			ZDOMan.instance.ForceSendZDO(target);
 		}
-		catch (Exception ex) { AllInOnePlugin.Log.LogWarning(Loc.T("VehicleNames.Invalid_vehicle_name_request") + ex.Message); }
+		catch (Exception ex) { AllInOnePlugin.Log.LogWarning("Invalid vehicle name request " + ex.Message); }
 	}
 
 	[HarmonyPatch]

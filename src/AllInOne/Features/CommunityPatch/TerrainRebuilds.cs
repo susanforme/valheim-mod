@@ -52,7 +52,7 @@ internal static class TerrainRebuilds
 		bool paint = __instance.m_regenRequest == Heightmap.RegenRequest.PaintOnly;
 		bool wait = Client.DisplayWork.WaitForPaint(now, paint, nearby, ref tile.Waiting);
 		bool run = !wait && budget.Allow(now, Rules.QueuedTiles, nearby, ref tile.Waiting,
-			!paint && !nearby && FrameBudget.RemainingMs <= 0);
+			!paint && !nearby && (RebuiltThisFrame || FrameBudget.RemainingMs <= 0));
 		tile.ChargeRebuild = run && !Settings.Dedicated && FrameBudget.Adaptive;
 		if (!run && PerformanceMetrics.Enabled) FrameTrace.DeferTile();
 		return run;

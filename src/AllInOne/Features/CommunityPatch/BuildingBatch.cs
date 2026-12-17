@@ -499,7 +499,7 @@ internal static class BuildingBatch
 		{
 			Reset();
 			failed = true;
-			AllInOnePlugin.Log.LogWarning(Loc.T("CommunityPatch.batch.fallback", e.Message));
+			AllInOnePlugin.Log.LogWarning(string.Format("Building batching stopped for this session. Restored original renderers. Reason: {0}", e.Message));
 		}
 	}
 }

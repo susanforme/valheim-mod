@@ -31,6 +31,13 @@ for (int i = 0; i < 8; i++)
     Check(costs.Delay(1, true, false, 8, 1, false, busy: true) == (i % 4 != 3), "house reservation starved a tree");
 Check(!costs.Delay(2, true, false, 8, 1, false, busy: true) &&
     !costs.Delay(1, true, false, 8, 1, true, busy: true), "retaining cheap or guaranteed distant work");
+// v1.0.62, frame 9864: three empty passes, then a full rebuild and Beech1.
+for (int i = 0; i < 3; ++i)
+    Check(costs.Delay(1, true, false, 16, 0, false) && !costs.YieldedToTerrain, "ordinary deferral");
+Check(costs.Delay(1, true, false, 8, 1, false, rebuilt: true) && costs.YieldedToTerrain, "avoid fourth-pass overlap");
+Check(!costs.Delay(1, true, false, 20, 0, false, rebuilt: true) && !costs.YieldedToTerrain, "continuous rebuilds starved distant work");
+Check(!costs.Delay(1, true, false, 20, 0, true, rebuilt: true) &&
+    !costs.Delay(2, true, false, 20, 0, false, rebuilt: true), "quota release or cheap work blocked by terrain");
 for (int i = 0; i < 8; i++) costs.Observe(1, 200);
 Check(!costs.Delay(1, true, true, 30, 0, false), "transient spike");
 costs.Observe(1, 4700);

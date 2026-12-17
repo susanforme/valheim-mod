@@ -73,7 +73,7 @@ internal static partial class TameManager
 			"drake" => DrakeEggPrefab, "chicken" => ChickenEggPrefab, "asksvin" => AsksvinEggPrefab,
 			_ => zns.GetPrefab(parts[0])
 		};
-		if (!source || !source.GetComponent<ItemDrop>()) throw new InvalidOperationException(Loc.T("Offspring.Egg_prefab_missing") + parts[0]);
+		if (!source || !source.GetComponent<ItemDrop>()) throw new InvalidOperationException("Egg prefab missing " + parts[0]);
 		var egg = Object.Instantiate(source, Root.transform);
 		egg.name = parent.name + "Egg_LMTY";
 		var data = egg.GetComponent<ItemDrop>().m_itemData;
@@ -102,7 +102,7 @@ internal static partial class TameManager
 			if (!Settings.Dedicated && options.Length > 1 && options[1].StartsWith("#"))
 			{
 				try { TintEgg(attach, data, kind, Utils.colFromHex(options[1])); }
-				catch (Exception error) { DBG.blogWarning(Loc.T("Offspring.Could_not_set_egg_appearance") + error.Message); }
+				catch (Exception error) { DBG.blogWarning("Could not set egg appearance: " + error.Message); }
 			}
 		}
 		Utils.addItemToODB(egg, ObjectDB.instance);

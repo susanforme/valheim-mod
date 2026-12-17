@@ -35,7 +35,7 @@ internal static class ZNetScene_IsAreaReady_Patch
 			if (!_warned)
 			{
 				_warned = true;
-				AllInOnePlugin.Log.LogWarning(Loc.T("cave.log.timeout", point));
+				AllInOnePlugin.Log.LogWarning(string.Format("Voxel ground at {0} never finished meshing; letting vanilla place the player on the surface", point));
 			}
 			return;
 		}

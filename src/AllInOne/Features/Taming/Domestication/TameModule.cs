@@ -70,7 +70,7 @@ internal static class TameModule
 		catch (Exception e)
 		{
 			payload = "";
-			AllInOnePlugin.Log.LogError(Loc.T("TameModule.Could_not_load_taming_list_List_blocked") + e.Message);
+			AllInOnePlugin.Log.LogError("Could not load taming list. List blocked: " + e.Message);
 		}
 		list = new CustomSyncedValue<string>(Settings.Sync, NetworkProtocol.TameList, payload);
 		list.ValueChanged += () =>
@@ -118,7 +118,7 @@ internal static class TameModule
 	private static void FailLoad(string reason)
 	{
 		failed = true;
-		AllInOnePlugin.Log.LogError(Loc.T("TameModule.Cannot_enable_taming_World_spawning_stopped") + reason);
+		AllInOnePlugin.Log.LogError("Cannot enable taming. World spawning stopped. " + reason);
 		if (ZNet.instance.IsServer() && list.Value.Length != 0) list.Value = "";
 		PrefabManager.ClearRecipe();
 		TameManager.Reset();
@@ -132,7 +132,7 @@ internal static class TameModule
 			if (!Settings.Dedicated && Game.instance)
 			{
 				leaving = true;
-				AllInOnePlugin.Log.LogError(Loc.T("TameModule.Taming_prefabs_unavailable_Leaving_without_saving_the"));
+				AllInOnePlugin.Log.LogError("Taming prefabs unavailable. Leaving without saving the world or character.");
 				Game.instance.Logout(save: false);
 			}
 			return;
@@ -146,15 +146,15 @@ internal static class TameModule
 			{
 				if (loadDeadline == 0) loadDeadline = Time.unscaledTime + 60f;
 				if (Time.unscaledTime >= loadDeadline)
-					FailLoad(Settings.Ready ? Loc.T("TameModule.Timed_out_waiting_for_raw_meat_or")
-						: Loc.T("TameModule.Server_settings_timed_out_Check_AllInOne_versions"));
+					FailLoad(Settings.Ready ? "Timed out waiting for raw meat or wolf prefabs. Check versions and conflicts."
+						: "Server settings timed out. Check AllInOne versions.");
 				return;
 			}
 			Reset();
 			scene = ZNetScene.instance;
 			try
 			{
-				if (Rules.Count == 0) throw new InvalidOperationException(Loc.T("TameModule.Invalid_taming_list_Check_creature_overrides_and"));
+				if (Rules.Count == 0) throw new InvalidOperationException("Invalid taming list. Check creature overrides and restart.");
 				PrefabManager.Initialize();
 				PrefabManager.RegisterStick();
 				TameManager.Install(scene);
@@ -162,7 +162,7 @@ internal static class TameModule
 				ObjectDB.instance.UpdateRegisters();
 				ready = true;
 				refreshRecipe = false;
-				AllInOnePlugin.Log.Debug?.Write(Loc.T("TameModule.Loaded_taming_rules", Rules.Count));
+				AllInOnePlugin.Log.Debug?.Write(string.Format("Loaded {0} taming rules", Rules.Count));
 			}
 			catch (Exception e)
 			{
@@ -216,5 +216,5 @@ internal static class TameModule
 
 internal static class DBG
 {
-	internal static void blogWarning(string message) => AllInOnePlugin.Log.LogWarning(Loc.T("TameModule.Creature_taming_2") + message);
+	internal static void blogWarning(string message) => AllInOnePlugin.Log.LogWarning("Creature taming " + message);
 }

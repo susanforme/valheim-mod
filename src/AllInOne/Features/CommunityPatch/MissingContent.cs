@@ -60,7 +60,7 @@ internal static class SceneCreation
 		scanCompatible = QueryHooks.Exclusive(typeof(ZNetScene).GetMethod("GetPrefab", new[] { typeof(int) })) &&
 			QueryHooks.Compatible(typeof(ZNetScene), "CreateObjectsSorted");
 		if (AllInOnePlugin.Log.DebugEnabled)
-			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sceneReport",
+			AllInOnePlugin.Log.LogDebug(string.Format("Scene hooks {0}",
 				$"Near={nearLimit} Distant={distantLimit} PredictNear={predictNear} PredictDistant={predictDistant} LocationInstantiate={WorldFrameTimings.ItemsPatched} " +
 				$"ProxyInstantiate={WorldFrameTimings.ProxyPatched} SectorTracking={SectorChanges.Tracking} " +
 				$"SceneQueries={SectorChanges.CanQuery} TraderRooms={SectorChanges.Rooms} AI={AiPerception.Compatible} " +
@@ -169,10 +169,11 @@ internal static class SceneCreation
 		bool forced = forcedDistant;
 		forcedDistant = false;
 		bool delay = costs.Delay(zdo.GetPrefab(), true, batch.Started, Time.unscaledDeltaTime * 1000d,
-			FrameBudget.RemainingMs, forced, FrameBudget.Busy || WorldBudget.HouseDue || TerrainRebuilds.RebuiltThisFrame);
+			FrameBudget.RemainingMs, forced, FrameBudget.Busy || WorldBudget.HouseDue, TerrainRebuilds.RebuiltThisFrame);
 		if (PerformanceMetrics.Enabled)
 		{
 			if (delay) StreamingStats.Deferred(true);
+			if (costs.YieldedToTerrain) FrameTrace.DeferDistantForTerrain();
 			if (forced) StreamingStats.Forced();
 		}
 		return delay;

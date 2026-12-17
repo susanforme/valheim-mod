@@ -59,6 +59,7 @@ internal static class FrameTrace
 		internal long BudgetTicks;
 		internal CreationTrace Near, Far, Proxy;
 		internal int TileCount, Deferred, CreatureCount, Current = -1;
+		internal bool DistantYield;
 		internal readonly Creature[] Creatures = new Creature[8];
 		internal readonly Tile[] Tiles = new Tile[24];
 		internal readonly Sample[] Samples = new Sample[Enum.GetValues(typeof(Phase)).Length];
@@ -69,6 +70,7 @@ internal static class FrameTrace
 			Array.Clear(Creatures, 0, Math.Min(CreatureCount, Creatures.Length));
 			Index = index;
 			TileCount = Deferred = CreatureCount = 0;
+			DistantYield = false;
 			BudgetMs = BudgetTicks = 0;
 			Near = Far = Proxy = default;
 			Current = -1;
@@ -275,6 +277,8 @@ internal static class FrameTrace
 		if (PerformanceMetrics.Enabled) CurrentFrame().Deferred++;
 	}
 
+	internal static void DeferDistantForTerrain() => CurrentFrame().DistantYield = true;
+
 	// Group repeated requests by tile and caller without retaining any Unity objects.
 	internal static void Terrain(int id, int x, int y, string source, long ticks)
 	{
@@ -295,12 +299,12 @@ internal static class FrameTrace
 	internal static void ReportIntervals()
 	{
 		if (intervals == null || intervals.Count == 0) return;
-		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.intervals", intervals.Count,
+		AllInOnePlugin.Log.LogDebug(string.Format("Frame intervals over {0} frames, approximate P99 {1:F2} ms, peak {2:F2} ms, {3} above 25 ms, {4} over the shared work budget", intervals.Count,
 			intervals.P99, intervals.Peak, intervals.Long, intervals.OverBudget));
 		intervals.Clear();
 	}
 
-	internal static void Poll(bool playing)
+	internal static void Poll(bool playing, long pollStart)
 	{
 		int index = Time.frameCount - 1;
 		var frame = Frames[index & 1];
@@ -310,7 +314,7 @@ internal static class FrameTrace
 		if (continuous && !Settings.Dedicated)
 		{
 			RenderTimings.Accumulate(index, frame.Samples);
-			CrossingTrace.Accumulate(index, Time.unscaledDeltaTime, frame.Samples);
+			CrossingTrace.Accumulate(index, Time.unscaledDeltaTime, frame.Samples, pollStart, frame.DistantYield);
 		}
 		frame.Index = -1;
 		double duration = Time.unscaledDeltaTime * 1000d;
@@ -329,11 +333,12 @@ internal static class FrameTrace
 		long format = Begin();
 		if (details == null || details.Capacity > 16384) details = new StringBuilder(2048);
 		else details.Clear();
-		details.AppendFormat(Loc.T("CommunityPatch.perf.frame"), index, duration, Stopwatch.Frequency, "", DateTime.Now, format);
-		string phaseFormat = Loc.T("CommunityPatch.perf.phase");
+		details.AppendFormat("Frame trace frame={0} logged at {1:HH:mm:ss.fff} QPC={2} interval {3:F2} ms, clock {4} Hz, inclusive timings",
+			index, DateTime.Now, format, duration, Stopwatch.Frequency);
+		const string phaseFormat = " | {0} ×{1} total {2:F2} ms peak {3:F2} ms start QPC={4}";
 		double ms = 1000d / Stopwatch.Frequency;
 		if (frame.BudgetMs > 0)
-			details.Append(Loc.T("CommunityPatch.perf.budget", frame.BudgetTicks * ms, frame.BudgetMs));
+			details.AppendFormat(" shared work {0:F2}/{1:F2} ms", frame.BudgetTicks * ms, frame.BudgetMs);
 		for (int i = 0; i < frame.Samples.Length; ++i)
 		{
 			ref var s = ref frame.Samples[i];
@@ -345,12 +350,12 @@ internal static class FrameTrace
 			phaseArgs[4] = s.Start;
 			details.AppendFormat(phaseFormat, phaseArgs);
 			if ((Phase)i is Phase.SpawnSectors or Phase.SpawnCount)
-				details.Append(Loc.T("CommunityPatch.spawn.cacheFrame", s.Inspected, s.Hits));
-			if (s.Collections > 0) details.Append(Loc.T("CommunityPatch.spawn.gc", s.Collections));
+				details.AppendFormat(" entries {0}, cache hits {1}", s.Inspected, s.Hits);
+			if (s.Collections > 0) details.AppendFormat(" GC0 count increased by {0}", s.Collections);
 			if ((Phase)i is Phase.CreateObjectsSorted or Phase.CreateDistantObjects)
-				details.Append(Loc.T("CommunityPatch.perf.pending", s.Pending));
-			if (s.Origin.HasValue) details.Append(Loc.T("CommunityPatch.spawn.origin", s.Origin.Value));
-			if (s.HasZone) details.Append(Loc.T("CommunityPatch.perf.zone", s.X, s.Y));
+				details.AppendFormat(" not created {0}", s.Pending);
+			if (s.Origin.HasValue) details.AppendFormat(" source frame {0}", s.Origin.Value);
+			if (s.HasZone) details.AppendFormat(" zone ({0},{1})", s.X, s.Y);
 			if (s.Mode != null) details.Append(' ').Append(s.Mode);
 			if (s.Prefab != null) details.Append(' ').Append(s.Prefab);
 		}
@@ -360,18 +365,18 @@ internal static class FrameTrace
 		for (int i = 0; i < frame.TileCount; ++i)
 		{
 			ref var tile = ref frame.Tiles[i];
-			details.Append(Loc.T("CommunityPatch.perf.tile", tile.Id, tile.X, tile.Y, tile.Source, tile.Calls, tile.Ticks * ms));
+			details.AppendFormat(" | Tile #{0} ({1},{2}) {3} ×{4} total {5:F2} ms", tile.Id, tile.X, tile.Y, tile.Source, tile.Calls, tile.Ticks * ms);
 		}
 		for (int i = 0; i < Math.Min(frame.CreatureCount, frame.Creatures.Length); ++i)
 		{
 			ref var c = ref frame.Creatures[i];
-			details.Append(Loc.T("CommunityPatch.spawn.creature", c.Prefab, c.Start, c.Total * ms, c.Instances,
-				c.Instantiate * ms, c.Awake * ms, c.Equip * ms, c.Effects * ms, c.Level * ms, c.Postfix * ms));
-			if (c.Collections > 0) details.Append(Loc.T("CommunityPatch.spawn.gc", c.Collections));
+			details.AppendFormat(" | Spawn detail {0} QPC={1} total {2:F3} ms, instantiate ×{3} {4:F3} ms, character initialization {5:F3} ms, equip {6:F3} ms, CLLC initialization {7:F3} ms, level {8:F3} ms, post-spawn {9:F3} ms", c.Prefab, c.Start, c.Total * ms, c.Instances,
+				c.Instantiate * ms, c.Awake * ms, c.Equip * ms, c.Effects * ms, c.Level * ms, c.Postfix * ms);
+			if (c.Collections > 0) details.AppendFormat(" GC0 count increased by {0}", c.Collections);
 		}
 		if (frame.CreatureCount > frame.Creatures.Length)
-			details.Append(Loc.T("CommunityPatch.spawn.omitted", frame.CreatureCount - frame.Creatures.Length));
-		if (frame.Deferred > 0) details.Append(Loc.T("CommunityPatch.perf.deferredTiles", frame.Deferred));
+			details.AppendFormat(" | {0} additional spawn calls in totals only", frame.CreatureCount - frame.Creatures.Length);
+		if (frame.Deferred > 0) details.AppendFormat(" | deferred terrain tiles {0}", frame.Deferred);
 		string message = details.ToString();
 		Record(Phase.TraceFormat, format);
 		using var write = Measure(Phase.TraceWrite);

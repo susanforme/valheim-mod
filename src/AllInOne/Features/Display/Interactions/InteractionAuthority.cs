@@ -130,7 +130,7 @@ internal static class InteractionAuthority
 			answer.Write(allowed);
 			rpc.Invoke(NetworkProtocol.LittleReply, answer);
 		}
-		catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("InteractionAuthority.Invalid_Little_UI_request") + e.Message); }
+		catch (Exception e) { AllInOnePlugin.Log.LogWarning("Invalid Little UI request " + e.Message); }
 	}
 
 	private static bool Approve(long sender, Operation operation, ZDO target, string before, string after)

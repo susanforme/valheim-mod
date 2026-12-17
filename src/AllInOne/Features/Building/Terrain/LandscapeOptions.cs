@@ -34,7 +34,7 @@ internal static partial class LandscapeSettings
 		}
 		catch (Exception ex)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("Settings.Could_not_read_legacy_Dirty_Hoe_settings") + ex.Message);
+			AllInOnePlugin.Log.LogWarning("Could not read legacy Dirty Hoe settings " + ex.Message);
 		}
 	}
 

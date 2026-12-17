@@ -64,7 +64,7 @@ internal static class BuildingDomain
 	}
 
 	private static void LogRefreshFailure(Exception error) =>
-		AllInOnePlugin.Log.LogWarning(Loc.T("MorePrefabs.Failed_to_refresh_snap_points_or_blueprints") + error);
+		AllInOnePlugin.Log.LogWarning("Failed to refresh snap points or blueprints. " + error);
 
 	private static void RefreshMenu()
 	{

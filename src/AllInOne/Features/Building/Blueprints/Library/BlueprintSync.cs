@@ -132,7 +132,7 @@ internal static class BlueprintSync
 				list.AddRange(Directory.EnumerateFiles(root, "*.vbuild", SearchOption.AllDirectories));
 			}
 		}
-		catch (Exception e) { Logger.LogWarning(Loc.T("BlueprintSync.Some_blueprints_could_not_be_read") + e.Message); }
+		catch (Exception e) { Logger.LogWarning("Some blueprints could not be read. " + e.Message); }
 		foreach (string item in list)
 		{
 			try

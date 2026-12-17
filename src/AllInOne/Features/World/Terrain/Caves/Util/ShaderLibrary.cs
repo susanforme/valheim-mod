@@ -72,10 +72,10 @@ internal static class ShaderLibrary
 			}
 			catch (Exception ex)
 			{
-				AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.shaders", assetBundle.name, ex.Message));
+				AllInOnePlugin.Log.Debug?.Write(string.Format("Skipped shaders in {0} ({1})", assetBundle.name, ex.Message));
 			}
 		}
-		AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.shaderCount", dictionary.Count));
+		AllInOnePlugin.Log.Debug?.Write(string.Format("Shader library built: {0} shaders", dictionary.Count));
 		_fromBundles = dictionary;
 		return dictionary;
 	}

@@ -66,7 +66,7 @@ internal static partial class ReclaimModule
 		}
 		catch (Exception ex)
 		{
-			Log.LogError(Loc.T("reclaim.rules.waiting", rulesPath, ex.Message));
+			Log.LogError(string.Format("Reclaim is waiting for a valid {0}: {1}", rulesPath, ex.Message));
 		}
 		if (Settings.Dedicated) return;
 		HasEpicLoot = EpicLoot.IsLoaded();
@@ -81,15 +81,15 @@ internal static partial class ReclaimModule
 	private static Root ParseRules(string content)
 	{
 		var result = new DeserializerBuilder().Build().Deserialize<Root>(content);
-		if (result == null) throw new InvalidDataException(Loc.T("reclaim.rules.empty"));
+		if (result == null) throw new InvalidDataException("Empty exclusion list");
 		result.Containers ??= new Dictionary<string, Exclusions>();
 		result.Groups ??= new Dictionary<string, List<string>>();
 		result.Reclaiming ??= new Reclaiming();
 		result.Inventory ??= new Exclusions();
 		if (result.Reclaiming.RecycleRates?.Values.Any(value => float.IsInfinity(value) || float.IsNaN(value)) == true)
-			throw new InvalidDataException(Loc.T("reclaim.rules.rate"));
+			throw new InvalidDataException("Invalid reclaim rate");
 		if (result.Groups.Values.Any(list => list == null) || result.Containers.Values.Any(entry => entry == null))
-			throw new InvalidDataException(Loc.T("reclaim.rules.group"));
+			throw new InvalidDataException("Empty group or container definition");
 		return result;
 	}
 
@@ -123,7 +123,7 @@ internal static partial class ReclaimModule
 		catch (Exception ex)
 		{
 			yamlData = new Root { Groups = new(), Containers = new(), Reclaiming = new(), Inventory = new() };
-			Log.LogError(Loc.T("reclaim.rules.invalid", ex.Message));
+			Log.LogError(string.Format("Invalid reclaim rules: {0}", ex.Message));
 		}
 	}
 
@@ -197,7 +197,7 @@ internal static partial class ReclaimModule
 		catch (Exception ex)
 		{
 			lastWrite = stamp;
-			Log.LogWarning(Loc.T("reclaim.rules.reload", rulesPath, ex.Message));
+			Log.LogWarning(string.Format("Could not reload {0}: {1}", rulesPath, ex.Message));
 		}
 	}
 

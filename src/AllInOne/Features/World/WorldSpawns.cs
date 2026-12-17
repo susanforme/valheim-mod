@@ -49,7 +49,7 @@ internal static class WorldSpawns
 			}
 			catch (Exception ex)
 			{
-				AllInOnePlugin.Log.LogError(Loc.T("spawns.readError", ex.Message));
+				AllInOnePlugin.Log.LogError(string.Format("Could not load a spawn rule. Check the parameters and creature mods. {0}", ex.Message));
 				initial = "";
 			}
 		}
@@ -140,7 +140,7 @@ internal static class WorldSpawns
 		try { rows = JObject.Parse(rules.Value); }
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogError(Loc.T("spawns.readError", error.Message));
+			AllInOnePlugin.Log.LogError(string.Format("Could not load a spawn rule. Check the parameters and creature mods. {0}", error.Message));
 			return;
 		}
 		foreach (var pair in rows.Properties())
@@ -179,7 +179,7 @@ internal static class WorldSpawns
 			}
 			catch (Exception error)
 			{
-				AllInOnePlugin.Log.LogError(Loc.T("spawns.readError", pair.Name + " / " + error.Message));
+				AllInOnePlugin.Log.LogError(string.Format("Could not load a spawn rule. Check the parameters and creature mods. {0}", pair.Name + " / " + error.Message));
 			}
 		}
 	}

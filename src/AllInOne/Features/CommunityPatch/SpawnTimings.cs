@@ -25,7 +25,7 @@ internal static class SpawnTimings
 	internal static void Report()
 	{
 		if (AllInOnePlugin.Log.DebugEnabled)
-			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.spawn.hooks", instantiate, message, effects, level, postfix));
+			AllInOnePlugin.Log.LogDebug(string.Format("Spawn timing hooks  instantiate={0} game spawn log={1} CLLC character initialization={2} CLLC level={3} CLLC post-spawn={4}", instantiate, message, effects, level, postfix));
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(SpawnSystem), "UpdateSpawnList")]

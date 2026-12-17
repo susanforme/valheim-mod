@@ -88,7 +88,7 @@ internal static partial class WaterSystem
 			worldAllowed = world != null && !world.m_menu && world.m_startingGlobalKeys?.Contains(SaveKeys.PlanetPrototype) != true;
 			if (Logging && world != null && !world.m_menu && !worldAllowed)
 			{
-				AllInOnePlugin.Log.LogInfo(Loc.T("drypits.planet"));
+				AllInOnePlugin.Log.LogInfo("Local water is inactive in this PlanetPrototype world.");
 			}
 		}
 		return worldAllowed;
@@ -355,6 +355,6 @@ internal static partial class WaterSystem
 		if (page.Custom == binding.WasCustom) return;
 		binding.WasCustom = page.Custom;
 		if (Logging)
-			AllInOnePlugin.Log.LogInfo(Loc.T("drypits.zoneChange", binding.Zx, binding.Zz, Yes(page.Custom), binding.View?.TriangleCount ?? 0));
+			AllInOnePlugin.Log.LogInfo(string.Format("Zone ({0}, {1}), local water {2}, surface triangles {3}.", binding.Zx, binding.Zz, page.Custom, binding.View?.TriangleCount ?? 0));
 	}
 }

@@ -23,7 +23,7 @@ internal static class QueryHooks
 		try
 		{
 			var message = key + " [" + Describe(type, name) + (detail == null ? "" : " | " + detail) + "]";
-			AllInOnePlugin.Log?.LogWarning(Loc.T("CommunityPatch.perf.fallback", message));
+			AllInOnePlugin.Log?.LogWarning(string.Format("A patch conflict or method change was detected. Keeping the existing behavior for {0}.", message));
 		}
 		catch (Exception) { /* Diagnostic failures must not interrupt world entry. */ }
 	}

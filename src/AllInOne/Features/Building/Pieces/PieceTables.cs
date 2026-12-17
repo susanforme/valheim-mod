@@ -511,7 +511,7 @@ namespace BuildingPieces.PieceManagement
 					if (!itemDrop)
 					{
 						config.ResourcesAvailable = false;
-						Log.LogWarning(Loc.T("PieceTables.Missing_resource_Building_paused", reqConfig.Item, config.Name));
+						Log.LogWarning(string.Format("Missing resource {0}. Building {1} paused.", reqConfig.Item, config.Name));
 						continue;
 					}
 					Piece.Requirement item = new Piece.Requirement

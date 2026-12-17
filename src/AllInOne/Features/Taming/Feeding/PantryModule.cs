@@ -136,7 +136,7 @@ internal static class PantryModule
 			{
 				if (Time.unscaledTime < meal.Deadline && (meal.Permit.Token != 0 || TryPrepareMeal(id, meal))) continue;
 			}
-			catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("PantryModule.Automatic_feeding_check_failed") + e.Message); }
+			catch (Exception e) { AllInOnePlugin.Log.LogWarning("Automatic feeding check failed " + e.Message); }
 			Pending.Remove(id);
 		}
 	}
@@ -241,7 +241,7 @@ internal static class PantryModule
 			if (!Pending.TryGetValue(id, out var meal) || meal.Permit.Token != token) continue;
 			Pending.Remove(id);
 			try { Commit(id, meal); }
-			catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("PantryModule.Automatic_feeding_check_failed") + e.Message); }
+			catch (Exception e) { AllInOnePlugin.Log.LogWarning("Automatic feeding check failed " + e.Message); }
 		}
 	}
 

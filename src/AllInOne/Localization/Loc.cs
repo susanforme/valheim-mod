@@ -51,7 +51,7 @@ internal static class Loc
 		try { return string.Format(T(key), args); }
 		catch (FormatException)
 		{
-			AllInOnePlugin.Log?.LogWarning(string.Format(English["loc.format"], key));
+			AllInOnePlugin.Log?.LogWarning(string.Format("Invalid translation format: {0}", key));
 			if (English.TryGetValue(key, out var fallback))
 				try { return string.Format(fallback, args); } catch (FormatException) { }
 			return key;
@@ -130,14 +130,14 @@ internal static class Loc
 						if (Placeholders(original).SequenceEqual(Placeholders(entry.Value)))
 							current[entry.Key] = entry.Value;
 						else
-							AllInOnePlugin.Log?.LogWarning(T("loc.format", entry.Key));
+							AllInOnePlugin.Log?.LogWarning(string.Format("Invalid translation format: {0}", entry.Key));
 					}
 				}
 			}
 		}
 		catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
 		{
-			AllInOnePlugin.Log?.LogWarning(T("loc.read", e.Message));
+			AllInOnePlugin.Log?.LogWarning(string.Format("Could not read language file: {0}", e.Message));
 		}
 
 		installed = game;

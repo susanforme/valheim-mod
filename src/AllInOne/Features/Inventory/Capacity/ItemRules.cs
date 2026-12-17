@@ -303,7 +303,7 @@ internal static class Patch_Inventory_AddItem_NoTruncate
 			code.Insert(i, loadInventory);
 			return code;
 		}
-		AllInOnePlugin.Log.LogWarning(Loc.T("inventory.rules.saveGuardUnavailable"));
+		AllInOnePlugin.Log.LogWarning("The game's inventory save-load signature changed. Preservation of stacks above the current limit could not be enabled.");
 		return code;
 	}
 }

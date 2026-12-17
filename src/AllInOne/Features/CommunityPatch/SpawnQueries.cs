@@ -33,20 +33,20 @@ internal static partial class SpawnQueries
 	internal static void Report()
 	{
 		if (!PerformanceMetrics.Enabled || !AllInOnePlugin.Log.DebugEnabled) return;
-		string mode = !Rules.SpawnQueries.Active() ? "CommunityPatch.spawn.disabled" :
-			!compatible ? "CommunityPatch.spawn.fallback" :
-			SectorChanges.CanQuery ? "CommunityPatch.spawn.full" : "CommunityPatch.spawn.countOnly";
+		string mode = !Rules.SpawnQueries.Active() ? "query reuse disabled by configuration" :
+			!compatible ? "compatibility check failed, using original queries" :
+			SectorChanges.CanQuery ? "reusing sector queries and creature counts" : "running every sector query and reusing creature counts only within each result";
 		if (mode != reportedMode)
 		{
 			reportedMode = mode;
-			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.spawn.status", Loc.T(mode), patched, SectorChanges.Tracking,
+			AllInOnePlugin.Log.LogDebug(string.Format("Spawn diagnostics, {0}. Query patch applied {1}, sector tracking available {2}. Methods and patch owners are {3} | {4} | {5} | {6} | {7} | {8} | {9}", mode, patched, SectorChanges.Tracking,
 				QueryHooks.Describe(typeof(SpawnSystem), "UpdateSpawning"), QueryHooks.Describe(typeof(SpawnSystem), "UpdateSpawnList"),
 				QueryHooks.Describe(typeof(SpawnSystem), "Spawn"), QueryHooks.Describe(typeof(SpawnSystem), "GetNrOfZDOInstances"),
 				QueryHooks.Describe(typeof(ZDOMan), "FindSectorObjects"), QueryHooks.Describe(typeof(ZDOMan), "FindObjects"),
 				QueryHooks.Describe(typeof(ZDOMan), "FindDistantObjects")));
 		}
 		if (peakPrefab != null)
-			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.spawn.peak", peakPrefab, peakFrame, peak * 1000d / Stopwatch.Frequency));
+			AllInOnePlugin.Log.LogDebug(string.Format("Slowest spawn call in this interval was {0} on frame {1}, taking {2:F2} ms including mod hooks.", peakPrefab, peakFrame, peak * 1000d / Stopwatch.Frequency));
 		peak = 0;
 		peakPrefab = null;
 	}

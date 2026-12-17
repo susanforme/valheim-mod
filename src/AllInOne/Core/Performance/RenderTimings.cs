@@ -64,7 +64,7 @@ internal static class RenderTimings
 			focused = foreground;
 			lastFrame = frame;
 			supported = foreground && FrameTimingManager.IsFeatureEnabled();
-			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.renderState", focused,
+			AllInOnePlugin.Log.LogDebug(string.Format("Rendering state  Focused={0}  VSync={1}  Target FPS={2}  Unity timing capture={3}", focused,
 				QualitySettings.vSyncCount, Application.targetFrameRate, supported));
 			return;
 		}
@@ -104,18 +104,18 @@ internal static class RenderTimings
 		if (interval < 10) return;
 		// Count actual foreground Unity intervals, independent of the GPU
 		// timing API, background windows and driver-generated frames.
-		var distribution = Loc.T("CommunityPatch.perf.frameDistribution", frame - frames, frame - 1,
+		var distribution = string.Format("Unity frames {0}–{1} P50/P95/P99 {2:F2}/{3:F2}/{4:F2} ms, peak {5:F2} ms at frame {6}. Frames over 25/50/100 ms {7}/{8}/{9}.", frame - frames, frame - 1,
 			intervals.Percentile(50), intervals.Percentile(95), intervals.P99, intervals.Peak,
 			peakFrame, intervals.Long, intervals.Over50, intervals.Over100);
-		string timings = samples > 0 ? Loc.T("CommunityPatch.perf.cpuTimes", samples,
+		string timings = samples > 0 ? string.Format("CPU samples {0}, average frame interval {1:F2} ms, main thread {2:F2} ms, render thread {3:F2} ms, main thread present wait {4:F2} ms. ", samples,
 			cpu / samples, main / samples, render / samples, wait / samples) : "";
-		string graphics = gpuSamples > 0 ? Loc.T("CommunityPatch.perf.gpuTime", gpuSamples, gpu / gpuSamples)
-			: Loc.T("CommunityPatch.perf.noGpuTime");
-		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.renderWindow", frames / interval,
+		string graphics = gpuSamples > 0 ? string.Format("Valid GPU samples {0}, average {1:F2} ms.", gpuSamples, gpu / gpuSamples)
+			: "GPU timing unavailable.";
+		AllInOnePlugin.Log.LogDebug(string.Format("Foreground frame rate  Unity averaged {0:F1} FPS, VSync={1}, target FPS={2}. {3}{4}", frames / interval,
 			QualitySettings.vSyncCount, Application.targetFrameRate, timings, graphics) + " " + distribution);
 		double ms = 1000d / (Stopwatch.Frequency * (double)frames);
 		int count = GC.CollectionCount(0);
-		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.loopTimes", DateTime.Now, frames, count - collections,
+		AllInOnePlugin.Log.LogDebug(string.Format("{0:HH:mm:ss.fff} over {1} foreground frames, GC0 delta {2}, mean time per frame (ms)  MonoFixed={3:F3}  MonoUpdate={4:F3}  MonoLate={5:F3}  ZoneUpdate={6:F3}  NetUpdate={7:F3}  ClutterLate={8:F3}  AutoPickup={9:F3}  AllInOneUpdate={10:F3}  AllInOneLateUpdate={11:F3}  BuildingWear={12:F3}  BaseAI={13:F3}  CharacterFixed={14:F3}  SyncFixed={15:F3}  EffectAreaFixed={16:F3}  InstanceDraw={17:F3}  Lights={18:F3}", DateTime.Now, frames, count - collections,
 			totals[0] * ms, totals[1] * ms, totals[2] * ms, totals[3] * ms, totals[4] * ms,
 			totals[5] * ms, totals[6] * ms, totals[7] * ms, totals[8] * ms, totals[9] * ms,
 			totals[10] * ms, totals[11] * ms, totals[12] * ms, totals[13] * ms, totals[14] * ms, totals[15] * ms));

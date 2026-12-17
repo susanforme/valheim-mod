@@ -61,7 +61,7 @@ internal static class WorldUpdates
 				i.opcode = OpCodes.Call;
 				i.operand = AccessTools.Method(typeof(WorldUpdates), nameof(Limit));
 			}
-		else AllInOnePlugin.Log.LogWarning(Loc.T("Network.pattern", "SendZDOs"));
+		else AllInOnePlugin.Log.LogWarning(string.Format("Game method {0} has changed. Skipping the corresponding network optimization.", "SendZDOs"));
 		return code;
 	}
 
@@ -156,7 +156,7 @@ internal static class WorldUpdates
 			code[i].operand = AccessTools.Method(typeof(WorldUpdates), nameof(SetDistance));
 			return code;
 		}
-		AllInOnePlugin.Log.LogWarning(Loc.T("Network.pattern", "ServerSortSendZDOS"));
+		AllInOnePlugin.Log.LogWarning(string.Format("Game method {0} has changed. Skipping the corresponding network optimization.", "ServerSortSendZDOS"));
 		return code;
 	}
 }

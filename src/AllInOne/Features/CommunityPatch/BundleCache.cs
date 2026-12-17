@@ -28,7 +28,7 @@ internal static class BundleCache
 			if (method.Name is not ("LoadFromFile" or "LoadFromMemory" or "LoadFromStream") ||
 				method.GetParameters().Length != 1 || method.ReturnType != typeof(AssetBundle)) continue;
 			try { harmony.Patch(method, prefix: new HarmonyMethod(typeof(BundleCache), nameof(Load)) { priority = Priority.Last }); }
-			catch (Exception ex) { AllInOnePlugin.Log.LogWarning(Loc.T("AllInOnePlugin.Patch_failed") + method.Name + " - " + ex.Message); }
+			catch (Exception ex) { AllInOnePlugin.Log.LogWarning("Patch failed: " + method.Name + " - " + ex.Message); }
 		}
 	}
 

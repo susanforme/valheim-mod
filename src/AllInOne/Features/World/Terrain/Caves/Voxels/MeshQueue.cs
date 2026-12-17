@@ -406,7 +406,7 @@ internal partial class VoxelZone
 		Rescue.EjectBuried(SourceHeightmap.transform.position, _zoneSize);
 		VoxelWorld.NotifyNeighbors(SourceHeightmap);
 		DistantLod.RefreshAt(SourceHeightmap);
-		if (_swapTimer.Active) AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.swap", new object[5]
+		if (_swapTimer.Active) AllInOnePlugin.Log.Debug?.Write(string.Format("Zone at {0} swapped to voxel: {1} chunk mesh(es), {2} ms meshing spread over {3} frame(s), {4} ms wall time", new object[5]
 		{
 			SourceHeightmap.transform.position,
 			_chunks.Count,

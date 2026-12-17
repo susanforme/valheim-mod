@@ -637,7 +637,7 @@ namespace ServerSync
 
 		private static void FailSync(Exception error)
 		{
-			AllInOne.AllInOnePlugin.Log.LogError(Loc.T("ServerSync.AllInOne_configuration_sync_failed") + error.Message);
+			AllInOne.AllInOnePlugin.Log.LogError("AllInOne configuration sync failed: " + error.Message);
 			var connection = serverRpc;
 			EndSession(false);
 			if (connection != null && connection.IsConnected()) connection.GetSocket().Close();
@@ -739,7 +739,7 @@ namespace ServerSync
 		}
 
 		private static InvalidDataException Mismatch() =>
-			new InvalidDataException(Loc.T("ServerSync.Server_and_client_AllInOne_settings_differ"));
+			new InvalidDataException("Server and client AllInOne settings differ.");
 
 		// Decode the entire packet before changing a single setting. The registry
 		// is updated by AddConfigEntry/AddCustomValue, never rebuilt on a delta.
@@ -1192,7 +1192,7 @@ namespace ServerSync
 
 		private string ErrorServer(ZRpc rpc)
 		{
-			return Loc.T("server.disconnect", rpc.GetSocket().GetHostName(), DisplayName, MinimumRequiredVersion);
+			return string.Format("Disconnecting {0}. Required version of {1}: {2}.", rpc.GetSocket().GetHostName(), DisplayName, MinimumRequiredVersion);
 		}
 
 		private string Error(ZRpc? rpc = null)

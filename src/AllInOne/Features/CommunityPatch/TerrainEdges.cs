@@ -198,7 +198,7 @@ internal static class TerrainEdges
 				tile.Failed = true;
 				tile.Skirt?.Destroy();
 				Release(tile);
-				if (!reported) AllInOnePlugin.Log.LogWarning(Loc.T("CommunityPatch.edges.fallback", e.Message));
+				if (!reported) AllInOnePlugin.Log.LogWarning(string.Format("Could not blend this terrain tile. Keeping its original appearance. Reason: {0}", e.Message));
 				reported = true;
 			}
 			if (PerformanceMetrics.Enabled) PerformanceMetrics.Count(WorkKind.Terrain, 1, pending: Work.Count);

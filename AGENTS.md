@@ -49,8 +49,10 @@
 ## 翻译
 
 - 翻译前查阅游戏 Wiki、[术语表](src/ValheimCN/GLOSSARY.md) 和已有中英文词库。同一概念沿用已有译名，避免同义词混用。移植 MOD 只保留中文和英文。
-- AllInOne 的界面、按钮、提示、配置名称与说明、枚举显示名、命令帮助及面向玩家的错误信息统一维护在 [zh.json](src/AllInOne/Localization/Translations/zh.json) 和 [en.json](src/AllInOne/Localization/Translations/en.json)。两份文件使用相同的稳定键，新增键按模块和用途命名。禁止在 C#、模块资源或整合包预设中硬编码文案、内置英文回退或另设词库。
-- 统一调用 [Loc.T](src/AllInOne/Localization/Loc.cs)，例如 `Loc.T("portal.Target")`、`Loc.T("blueprint.farthest", distance, limit)`。整句翻译，保留格式符、富文本标签和游戏占位符。枚举用 `[AllInOne.LocalizedDescription("…")]`。交给游戏解析的自定义 `$xxx` 在 JSON 中使用 `token.xxx`，由公共入口统一注册。原版词条直接复用原版 token。
+- 按实际读者决定是否翻译。仅供开发或运维使用的日志、性能诊断、内部异常等直接在代码中硬编码英文，不调用本地化接口，不建词条或单独词库。移除旧日志翻译时同步清理中英文词条、动态引用及测试。
+- 同一条消息既向玩家显示又写入日志时，优先选择更省空间的实现。可以直接复用已翻译的玩家消息写日志，避免重复保存英文文案。仅用于日志的附加诊断信息仍写英文。删除词条前先确认没有玩家可见的用途。
+- AllInOne 面向玩家的界面、按钮、提示、配置名称与说明、枚举显示名、命令帮助与回显、错误信息统一维护在 [zh.json](src/AllInOne/Localization/Translations/zh.json) 和 [en.json](src/AllInOne/Localization/Translations/en.json)。两份文件使用相同的稳定键，新增键按模块和用途命名。禁止在 C#、模块资源或整合包预设中硬编码玩家文案、内置英文回退或另设词库。
+- 玩家文案统一调用 [Loc.T](src/AllInOne/Localization/Loc.cs)，例如 `Loc.T("portal.Target")`、`Loc.T("blueprint.farthest", distance, limit)`。整句翻译，保留格式符、富文本标签和游戏占位符。枚举用 `[AllInOne.LocalizedDescription("…")]`。交给游戏解析的自定义 `$xxx` 在 JSON 中使用 `token.xxx`，由公共入口统一注册。原版词条直接复用原版 token。
 - 语言跟随每位玩家的 Valheim 设置。简繁中文共用 `zh`，其他语言回退到 `en`。服务端不要求界面或本地玩家。网络收发稳定标识和参数，客户端负责翻译。配置节、存储键、预制件 ID、协议、存档和玩法规则不能依赖译文。
 - 整合已有 MOD 时，把仍在使用的翻译从 ValheimCN 迁入上述两份 JSON，清理原专属词库、语言文件和补丁入口，保留其他 MOD 共用的逻辑。禁止让 AllInOne 依赖 ValheimCN 才能显示中文。
 - 修改后运行 `python3 scripts/check-allinone-localization.py`，检查键、占位符和代码引用，按上文构建并实测。额外检查动态拼接的键、中英文切换、未支持语言回退，以及不同语言客户端连接同一服务器时的显示和规则一致性。

@@ -176,7 +176,7 @@ internal sealed class TransportAdmin<T> where T : class, new()
 			reply.Write(result);
 			rpc.Invoke(channel, reply);
 		}
-		catch (Exception e) { TransportModule.Log.LogWarning(Loc.T("TransportAdmin.Rejected_draft", group) + e.Message); }
+		catch (Exception e) { TransportModule.Log.LogWarning($"Rejected draft {file}. {e.Message}"); }
 	}
 
 	private void Notice(string message)

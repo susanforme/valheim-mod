@@ -44,7 +44,7 @@ internal static class CarveData
 			int num = zPackage.ReadInt();
 			if (num > Version)
 			{
-				WarnOnce(bytes, Loc.T("cave.log.newer", num));
+				WarnOnce(bytes, string.Format("Unknown cave data version {0}. The zone is read-only until you update.", num));
 				return CarveDataState.Unreadable;
 			}
 			int num2 = zPackage.ReadInt();
@@ -59,7 +59,7 @@ internal static class CarveData
 		}
 		catch (Exception ex)
 		{
-			WarnOnce(bytes, Loc.T("cave.log.invalid", ex.Message));
+			WarnOnce(bytes, string.Format("Cannot read cave data ({0}). Original records retained.", ex.Message));
 			return CarveDataState.Unreadable;
 		}
 	}

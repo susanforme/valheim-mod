@@ -223,7 +223,7 @@ internal sealed partial class PinModule
 		}
 		_pinsLoadedFor = null;
 		_nextLoadRetry = Time.unscaledTime + LoadRetryInterval;
-		DebugLogger.Warning(Loc.T("PinInput.Could_not_read_pins_for_Retrying_in", playerName, LoadRetryInterval));
+		DebugLogger.Warning(string.Format("Could not read pins for {0}. Retrying in {1:0} seconds.", playerName, LoadRetryInterval));
 		Player.m_localPlayer?.Message(MessageHud.MessageType.TopLeft, Loc.T("PinInput.Cannot_read_pins_Saving_paused_until_retry"));
 	}
 

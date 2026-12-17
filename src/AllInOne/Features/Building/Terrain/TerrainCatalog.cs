@@ -135,7 +135,7 @@ internal static class TerrainCatalog
 				var source = table.m_pieces.Find(p => p && p.name == tool.Source);
 				if (!source || !source.GetComponent<TerrainOp>())
 				{
-					AllInOnePlugin.Log.LogWarning(Loc.T("TerrainCatalog.Missing_terrain_tool") + tool.Source);
+					AllInOnePlugin.Log.LogWarning("Missing terrain tool " + tool.Source);
 					continue;
 				}
 				if (!tool.Custom)

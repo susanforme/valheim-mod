@@ -40,12 +40,12 @@ internal static class SearicaRemoveCompat
 	{
 		if (!VoxelWorld.IsCarvedZoneAt(position))
 		{
-			AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.unchanged", position));
+			AllInOnePlugin.Log.Debug?.Write(string.Format("Remove-modifications at {0}: no voxel zone here, nothing of HearthBelow's to undo.", position));
 			return;
 		}
 		float num = SpotRadius();
 		int num2 = VoxelWorld.RestoreAt(position, num);
-		AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.undo", position, num, num2));
+		AllInOnePlugin.Log.Debug?.Write(string.Format("Remove-modifications at {0} r={1:0.0}: removed {2} carve(s).", position, num, num2));
 		if (num2 == 0)
 		{
 			Player.m_localPlayer?.Message(MessageHud.MessageType.Center, "$hearthbelow_spot_nothing");

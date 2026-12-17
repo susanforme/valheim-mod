@@ -42,7 +42,7 @@ internal static class ModHooks
 		{
 			if (!Chainloader.PluginInfos.TryGetValue(guid, out var info) || !info.Instance) return;
 			try { attach(info.Instance.GetType().Assembly); }
-			catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("AllInOnePlugin.Patch_failed") + guid + " - " + e.Message); }
+			catch (Exception e) { AllInOnePlugin.Log.LogWarning("Patch failed: " + guid + " - " + e.Message); }
 		}
 
 		void Hook(Type type, string method, Type[] parameters, string name, bool transpile = false)

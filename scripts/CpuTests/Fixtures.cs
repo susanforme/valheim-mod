@@ -30,14 +30,13 @@ static class AllInOnePlugin
         public void LogInfo(string msg) => Messages.Add(msg);
         public void LogWarning(string msg)
         {
-            if (!msg.StartsWith("CommunityPatch.zdo.unmatched") &&
-                msg != "CommunityPatch.perf.jobFailedDistantLod.Refresh" &&
-                msg != "CommunityPatch.perf.jobFailedVoxelZone.ReplayDensity") throw new Exception(msg);
+            if (!msg.StartsWith("Unrecognized ZDO setter,") &&
+                msg != "Parallel processing failed in DistantLod.Refresh. Continuing with the original serial calculation." &&
+                msg != "Parallel processing failed in VoxelZone.ReplayDensity. Continuing with the original serial calculation.") throw new Exception(msg);
             Messages.Add(msg);
         }
     }
 }
-static class Loc { public static string T(string msg, params object[] args) => msg + string.Join(" ", args); }
 enum WorkKind { Save, Grid, Navigation, Solid, Support, Zones, Locations, CollisionIndices }
 static class PerformanceMetrics
 {

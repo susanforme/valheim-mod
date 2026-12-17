@@ -173,7 +173,7 @@ internal static partial class VoxelWorld
 			return null;
 		}
 		Zones[heightmap] = voxelZone;
-		if (build.Active) AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.built", new object[5]
+		if (build.Active) AllInOnePlugin.Log.Debug?.Write(string.Format("Voxelized zone at {0}: grid {1}x{2}x{3}, data built in {4:F1} ms", new object[5]
 		{
 			heightmap.transform.position,
 			voxelZone.NX,

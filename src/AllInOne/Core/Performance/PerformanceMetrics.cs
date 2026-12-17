@@ -122,7 +122,7 @@ internal static class PerformanceMetrics
 			CommunityPatch.SpawnTimings.Report();
 		}
 		using var trace = FrameTrace.Measure(Phase.PerformanceLog);
-		FrameTrace.Poll(playing);
+		FrameTrace.Poll(playing, trace.Timer.Start);
 		if (now < next) return;
 		next = now + 30;
 		FrameTrace.ReportIntervals();
@@ -133,8 +133,8 @@ internal static class PerformanceMetrics
 		{
 			var s = Samples[i];
 			Samples[i] = default;
-			if (s.Calls > 0) AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sample",
-				Loc.T("CommunityPatch.perf." + (WorkKind)i), s.Calls, s.Total * ms, s.Peak * ms, s.Checked, s.Hits, s.Pending));
+			if (s.Calls > 0) AllInOnePlugin.Log.LogDebug(string.Format("{0} ran {1} times in {2:F2} ms total, peak {3:F2} ms, {4} checked, {5} hits, {6} pending.",
+				(WorkKind)i, s.Calls, s.Total * ms, s.Peak * ms, s.Checked, s.Hits, s.Pending));
 		}
 	}
 }

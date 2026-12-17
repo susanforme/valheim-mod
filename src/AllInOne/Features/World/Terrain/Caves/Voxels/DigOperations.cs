@@ -117,7 +117,7 @@ internal static partial class VoxelWorld
 			operation.Direction = pruneBox.extents;
 			ApplyPlayerOp(operation, null, playerChecks);
 		}
-		AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.prune", source.Point, samples, PruneBoxes.Count));
+		AllInOnePlugin.Log.Debug?.Write(string.Format("Prune at {0} dropped {1} sample(s) of unsupported rock as {2} carve(s).", source.Point, samples, PruneBoxes.Count));
 		return samples;
 	}
 
@@ -273,7 +273,7 @@ internal static partial class VoxelWorld
 			}
 			else
 			{
-				AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.extra", operation.Point, num * 1000f));
+				AllInOnePlugin.Log.Debug?.Write(string.Format("Carve at {0} changed nothing {1:F0} ms after one that did - extra op from the same swing?", operation.Point, num * 1000f));
 			}
 		}
 		return flag;

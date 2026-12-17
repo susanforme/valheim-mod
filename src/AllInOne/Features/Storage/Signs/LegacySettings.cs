@@ -29,7 +29,7 @@ internal static class LegacySettings
 			if (entries?.GetValue(old) is not IDictionary<ConfigDefinition, string> source ||
 				entries.GetValue(current) is not IDictionary<ConfigDefinition, string> target)
 			{
-				AllInOnePlugin.Log.LogWarning(Loc.T("LegacySettings.Cannot_read_old_settings_in", filename));
+				AllInOnePlugin.Log.LogWarning(string.Format("Cannot read old settings in {0}.", filename));
 				return;
 			}
 
@@ -45,7 +45,7 @@ internal static class LegacySettings
 					if (value is float number && (float.IsNaN(number) || float.IsInfinity(number))) throw new FormatException();
 					target.Add(id, TomlTypeConverter.ConvertToString(value, typeof(T)));
 				}
-				catch (Exception error) { AllInOnePlugin.Log.LogWarning(Loc.T("LegacySettings.Skipping_in", filename, key, error.Message)); }
+				catch (Exception error) { AllInOnePlugin.Log.LogWarning(string.Format("Skipping {1} in {0}. {2}", filename, key, error.Message)); }
 			}
 
 			if (useItem)
@@ -79,7 +79,7 @@ internal static class LegacySettings
 			Copy<KeyCode>("Input", "Search Result - Focus Camera Toggle", "Focus Camera Toggle");
 			Copy<bool>("Input", "Search Result - Focus Camera Default", "Focus Camera");
 		}
-		catch (Exception error) { AllInOnePlugin.Log.LogWarning(Loc.T("LegacySettings.Cannot_migrate", filename, error.Message)); }
+		catch (Exception error) { AllInOnePlugin.Log.LogWarning(string.Format("Cannot migrate {0}. {1}", filename, error.Message)); }
 	}
 
 	private static bool QuickSlotsConflict() => AllInOnePlugin.QuickSlotsEnabled?.Value == true &&

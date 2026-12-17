@@ -143,7 +143,7 @@ internal static partial class VoxelWorld
 				FailedAttempts[key] = attempts + 1;
 				return;
 			}
-			AllInOnePlugin.Log.LogWarning(Loc.T("cave.log.height", compiler.transform.position));
+			AllInOnePlugin.Log.LogWarning(string.Format("Giving up applying voxel data for zone at {0} (heightmap never became ready)", compiler.transform.position));
 		}
 		LastRev[key] = new RevisionStamp(data.m_uid, data.DataRevision);
 		FailedAttempts.Remove(key);
@@ -282,7 +282,7 @@ internal static partial class VoxelWorld
 			voxelZone.HoldDirtyChunks();
 		}
 		if (applied > 1 && replay.Active)
-			AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.replayed", Time.frameCount, applied, operations.Count,
+			AllInOnePlugin.Log.Debug?.Write(string.Format("Frame {0} replayed {1}/{2} saved digs at {3} in {4:F1} ms.", Time.frameCount, applied, operations.Count,
 				terrainCompiler.transform.position, replay.ElapsedMilliseconds));
 		return true;
 	}
@@ -342,7 +342,7 @@ internal static partial class VoxelWorld
 		}
 		if (zoneOps.Operations.Count >= CaveSettings.MaxOpsPerZone.Value)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("cave.log.limit"));
+			AllInOnePlugin.Log.LogWarning("Carve limit reached for this zone");
 			return false;
 		}
 		zoneOps.Keys.Add(operation.DedupKey);

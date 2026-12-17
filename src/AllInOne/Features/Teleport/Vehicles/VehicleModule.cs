@@ -67,7 +67,7 @@ internal static class VehicleModule
 		if (!pressed) return;
 		Settings.SelectTravel();
 		ConfigActions.ShowManager(true);
-		AllInOnePlugin.Log.Debug?.Write(Loc.T("VehicleModule.Travel_shortcut_window_open", shortcut.Value, ConfigActions.ManagerOpen));
+		AllInOnePlugin.Log.Debug?.Write(string.Format("Travel shortcut {0}, window open {1}.", shortcut.Value, ConfigActions.ManagerOpen));
 		welcome.Value = false;
 	}
 
@@ -84,6 +84,6 @@ internal static class VehicleModule
 	{
 		if (logged) return;
 		logged = true;
-		AllInOnePlugin.Log.LogWarning(Loc.T("VehicleModule.Portal_adjustment_failed", stage, error.Message));
+		AllInOnePlugin.Log.LogWarning(string.Format("Portal adjustment failed {0} · {1}", stage, error.Message));
 	}
 }

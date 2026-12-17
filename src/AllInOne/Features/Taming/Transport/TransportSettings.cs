@@ -14,7 +14,7 @@ internal static class TransportSettings
 {
 	internal static PlayerCreaturePreferences ParsePlayer(string yaml) =>
 		new DeserializerBuilder().Build().Deserialize<PlayerCreaturePreferences>(yaml)
-			?? throw new InvalidDataException(Loc.T("TransportSettings.Personal_rules_cannot_be_empty"));
+			?? throw new InvalidDataException("Personal rules cannot be empty.");
 
 	internal static void Register(TransportDocument<CreatureConfig> server, TransportDocument<PlayerCreaturePreferences> player,
 		out ConfigEntry<AllySelectionMode> mode)
@@ -47,7 +47,7 @@ internal static class TransportSettings
 		Mounts(player, x => x.Mounts);
 	}
 
-	private static float Positive(float v) => WorldRange.Positive(v) ? v : throw new InvalidDataException(Loc.T("TransportSettings.Enter_a_finite_positive_number"));
+	private static float Positive(float v) => WorldRange.Positive(v) ? v : throw new InvalidDataException("Enter a finite positive number.");
 
 	private static void Mounts<T>(TransportDocument<T> doc, Func<T, MountFilterConfig> get) where T : class, new()
 	{

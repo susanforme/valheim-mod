@@ -170,7 +170,7 @@ internal static class MoveAuthority
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogDebug(Loc.T("MoveAuthority.Invalid_move_request") + error.Message);
+			AllInOnePlugin.Log.LogDebug("Invalid move request " + error.Message);
 		}
 	}
 

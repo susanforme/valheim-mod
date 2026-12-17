@@ -47,7 +47,7 @@ internal static class NetworkSettings
 			if (Chainloader.PluginInfos.ContainsKey(id))
 			{
 				Compatible = false;
-				AllInOnePlugin.Log.LogWarning(Loc.T("Network.incompatible", id));
+				AllInOnePlugin.Log.LogWarning(string.Format("Detected {0}. Built-in network optimization is disabled here to avoid conflicts.", id));
 			}
 
 		OwnScheduler = true;
@@ -71,7 +71,7 @@ internal static class NetworkSettings
 				// ReturnToSender replaces the caller instead of patching the send method.
 				if (name == "Update" && owner != "redseiko.valheim.returntosender") continue;
 				if (name is "SendZDOToPeers2" or "Update") OwnScheduler = false;
-				AllInOnePlugin.Log.LogWarning(Loc.T("Network.overlap", name, owner));
+				AllInOnePlugin.Log.LogWarning(string.Format("Network method {0} is also patched by {1}. An overlapping scheduler takes precedence.", name, owner));
 			}
 		}
 	}

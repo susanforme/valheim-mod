@@ -148,7 +148,7 @@ static class MulticoreChecks
             int previous = log.Count;
             Clip(64, false, fault: fault);
             Clip(64, false);
-            Require(log.Count == previous + 1 && log[^1].EndsWith("DistantLod.Refresh"), "Failure latch");
+            Require(log.Count == previous + 1 && log[^1].Contains("DistantLod.Refresh"), "Failure latch");
             log.RemoveAt(previous);
             CaveWork.Reset();
             Clip(64, true);

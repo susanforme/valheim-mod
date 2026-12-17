@@ -64,7 +64,7 @@ internal static class EnvMan_GetEnvironmentOverride_Patch
 				return;
 			}
 		}
-		AllInOnePlugin.Log.LogWarning(Loc.T("cave.log.environment", text));
+		AllInOnePlugin.Log.LogWarning(string.Format("Unknown cave environment {0}. Try Crypt, SunkenCrypt, Caves or InfectedMine.", text));
 	}
 
 	internal static void Invalidate() => _nextCaveCheck = 0;

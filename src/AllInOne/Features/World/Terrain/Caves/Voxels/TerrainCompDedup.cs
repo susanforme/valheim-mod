@@ -31,7 +31,7 @@ internal static class TerrainCompDedup
 		TerrainComp.s_instances.Remove(obj);
 		obj.enabled = false;
 		if (!TryMerge(obj, winner)) return flag;
-		AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.log.duplicate", arriving.transform.position));
+		AllInOnePlugin.Log.Debug?.Write(string.Format("Culled a duplicate terrain compiler at {0}", arriving.transform.position));
 		return flag;
 	}
 

@@ -302,7 +302,7 @@ internal static class PortalMap
 		{
 			error = new AggregateException(error, ex);
 		}
-		AllInOnePlugin.Log?.LogError(Loc.T("portal.sessionFailed", error));
+		AllInOnePlugin.Log?.LogError(string.Format("Portal map disabled for this session. {0}", error));
 	}
 
 	private static void PollCore()

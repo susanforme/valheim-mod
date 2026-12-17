@@ -63,7 +63,7 @@ internal static partial class TameManager
 		while (undo.Count != 0)
 		{
 			try { undo.Pop()(); }
-			catch (Exception e) { DBG.blogWarning(Loc.T("TameManager.Could_not_restore_prefab") + e.Message); }
+			catch (Exception e) { DBG.blogWarning("Could not restore prefab: " + e.Message); }
 		}
 		TamedAttackVariants.Clear();
 		if (Root) Object.Destroy(Root);
@@ -99,7 +99,7 @@ internal static partial class TameManager
 			var prefab = scene.GetPrefab(rule.PrefabName);
 			if (!prefab || !prefab.TryGetComponent<Character>(out var character) || character is Player)
 			{
-				DBG.blogWarning(Loc.T("TameManager.Creature_not_found") + rule.PrefabName);
+				DBG.blogWarning("Creature not found " + rule.PrefabName);
 				continue;
 			}
 			if (rule.removeTameable)
@@ -137,7 +137,7 @@ internal static partial class TameManager
 			{
 				var item = ObjectDB.instance.GetItemPrefab(id);
 				if (item && item.TryGetComponent<ItemDrop>(out var food)) ai.m_consumeItems.Add(food);
-				else DBG.blogWarning(prefab.name + Loc.T("TameManager.No_valid_food_found") + id);
+				else DBG.blogWarning(prefab.name + " No valid food found " + id);
 			}
 			SetBreeding(prefab, rule);
 		}

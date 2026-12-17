@@ -69,7 +69,7 @@ internal static class BiomeMap
 		}
 		catch (Exception e)
 		{
-			if (!reported) AllInOnePlugin.Log.LogWarning(Loc.T("CommunityPatch.biomes.fallback", e.GetBaseException().Message));
+			if (!reported) AllInOnePlugin.Log.LogWarning(string.Format("Parallel biome generation failed. Using the original generator for this run. Reason: {0}", e.GetBaseException().Message));
 			reported = true;
 			return true;
 		}

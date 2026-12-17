@@ -59,10 +59,10 @@ internal struct CreationTrace
 	internal readonly void Append(StringBuilder text, Phase phase, double ms)
 	{
 		if (Session == 0) return;
-		text.Append(Loc.T("CommunityPatch.perf.creation", phase, Lookup * ms, Instantiate * ms,
-			View * ms, Tree * ms, Piece * ms, Wear * ms, Physics * ms));
-		if (cycles != 0) text.Append(Loc.T("CommunityPatch.perf.cycles", cycles));
+		text.AppendFormat(" | {0} peak breakdown (ms) GetPrefab={1:F3} Instantiate={2:F3} Awake (including patches) ZNetView={3:F3} TreeBase={4:F3} Piece={5:F3} WearNTear={6:F3} StaticPhysics={7:F3}", phase, Lookup * ms, Instantiate * ms,
+			View * ms, Tree * ms, Piece * ms, Wear * ms, Physics * ms);
+		if (cycles != 0) text.AppendFormat(" main thread CPU cycles={0}", cycles);
 		if (FirstAwake > 0 && BeforeAwake >= 0)
-			text.Append(Loc.T("CommunityPatch.perf.cloneWindow", phase, BeforeAwake * ms, AfterAwake * ms));
+			text.AppendFormat(" | {0} peak clone before first timed Awake {1:F3} ms, after last timed Awake {2:F3} ms", phase, BeforeAwake * ms, AfterAwake * ms);
 	}
 }

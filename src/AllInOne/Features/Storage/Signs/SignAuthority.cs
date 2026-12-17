@@ -114,7 +114,7 @@ internal static class SignAuthority
 			answer.Write(allowed);
 			rpc.Invoke(NetworkProtocol.SignReply, answer);
 		}
-		catch (Exception error) { AllInOnePlugin.Log.LogWarning(Loc.T("SignAuthority.Invalid_sign_or_item_request") + error.Message); }
+		catch (Exception error) { AllInOnePlugin.Log.LogWarning("Invalid sign or item request " + error.Message); }
 	}
 
 	private static bool Approve(long sender, ZDOID id, int hash, bool assign, bool quick, int expected)

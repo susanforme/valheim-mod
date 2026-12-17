@@ -174,7 +174,7 @@ static class WorldChecks
         var method = resolve.Invoke(null, args);
         for (int i = 0; i < 2; i++) report.Invoke(null, [method, args[1], args[2]]);
         var message = AllInOnePlugin.Log.Messages.Single();
-        Assert(message.Contains(supported ? "zdo.matched" : "zdo.unmatched") &&
+        Assert(message.StartsWith(supported ? "Matched the game" : "Unrecognized ZDO setter") &&
             message.Contains("InitAndSet") && message.Contains("ChangedSetter") && message.Contains("Boolean"),
             "Runtime method diagnostic missing or repeated");
         ZDOID.Reset();

@@ -13,7 +13,7 @@ internal static class WaterPatches
 	{
 		if (Time.realtimeSinceStartup < nextReport) return;
 		nextReport = Time.realtimeSinceStartup + 10f;
-		AllInOnePlugin.Log.LogError(Loc.T("drypits.error", where, error.Message));
+		AllInOnePlugin.Log.LogError(string.Format("Local water failed in {0}. {1}", where, error.Message));
 	}
 
 	// Capture after world generation and before player edits. The original

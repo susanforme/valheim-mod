@@ -46,7 +46,7 @@ internal static class LegacyModuleConfig
 		saved = Orphans?.GetValue(file) as IDictionary<ConfigDefinition, string>;
 		if (saved == null)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("LegacyModuleConfig.Could_not_import_settings_for_Keeping_pack",
+			AllInOnePlugin.Log.LogWarning(string.Format("Could not import settings for {0}. Keeping pack settings. {1}",
 				Path.GetFileName(file.ConfigFilePath), "ConfigFile.OrphanedEntries"));
 			return;
 		}
@@ -287,7 +287,7 @@ internal static class LegacyModuleConfig
 	}
 
 	private static void Failed(Source source, Exception error) =>
-		AllInOnePlugin.Log.LogWarning(Loc.T("LegacyModuleConfig.Could_not_import_settings_for_Keeping_pack",
+		AllInOnePlugin.Log.LogWarning(string.Format("Could not import settings for {0}. Keeping pack settings. {1}",
 			source.Name, error.GetType().Name));
 
 	internal static void Seed<T>(string section, string key, AcceptableValueBase range, ConfigDefinition target)
@@ -349,10 +349,10 @@ internal static class LegacyModuleConfig
 			// ConfigFile persists these unbound markers together with the bound values.
 			// A user's later deletion/reset of an individual key must not trigger import.
 			saved[source.Marker] = "1";
-			AllInOnePlugin.Log.LogInfo(Loc.T("LegacyModuleConfig.summary", source.Name,
+			AllInOnePlugin.Log.LogInfo(string.Format("Imported {1} settings from {0}, kept {2} existing settings and skipped {3} entries.", source.Name,
 				source.Imported, source.Kept, source.Skipped.Count));
 			if (source.Skipped.Count != 0)
-				AllInOnePlugin.Log.LogWarning(Loc.T("LegacyModuleConfig.skipped", source.Name, string.Join(", ", source.Skipped)));
+				AllInOnePlugin.Log.LogWarning(string.Format("Some entries in {0} were unrecognized, conflicted or invalid. Check the original file. {1}", source.Name, string.Join(", ", source.Skipped)));
 		}
 		files.Clear();
 		pending.Clear();

@@ -29,6 +29,9 @@ void Check(string language, string expected)
     using var reader = new StreamReader(Assembly.GetExecutingAssembly()
         .GetManifestResourceStream($"AllInOne.Localization.{expected}.json")!);
     var words = JObject.Parse(reader.ReadToEnd());
+    if (words.Properties().Any(p => p.Name.StartsWith("CommunityPatch.perf.") ||
+        p.Name.StartsWith("CommunityPatch.spawn.") || p.Name.StartsWith("CommunityPatch.zdo.") ||
+        p.Name.StartsWith("cave.log."))) throw new Exception("Internal diagnostics in player translations");
     foreach (var key in new[] { "production.ranges.name", "production.ranges.help", "config.Bindings.AreaRepairRadius.help" })
         if (words[key] == null || Loc.T(key) != (string)words[key])
             throw new Exception($"{language} lost the range setting {key}");
@@ -39,16 +42,6 @@ void Check(string language, string expected)
         throw new Exception($"{language} lost the compact ship durability row");
     if (Loc.T("sailing.kmh", 2.5f / 1.9438445f * 3.6f) != $"{4.63f:0.0} km/h")
         throw new Exception($"{language} lost the compact ship speed unit");
-    foreach (var metric in Enum.GetNames<WorkKind>())
-    {
-        string key = "CommunityPatch.perf." + metric;
-        if (words[key] == null || Loc.T(key) != (string)words[key]) throw new Exception("Missing metric " + key);
-    }
-    foreach (var mode in new[] { "full", "countOnly", "fallback", "disabled" })
-    {
-        var key = "CommunityPatch.spawn." + mode;
-        if (words[key] == null || Loc.T(key) != (string)words[key]) throw new Exception("Missing spawn mode " + key);
-    }
     if (tabCaption != (string)words["Plugin.VNEI"] ||
         Loc.T("LittleUISettings.Midnight_Early_Morning_Before_Dawn_Dawn_Morning").Split(',').Length != 12)
         throw new Exception($"{language} did not refresh the encyclopedia or clock");

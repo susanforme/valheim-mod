@@ -99,7 +99,7 @@ internal static class ChestTransfers
 				}
 				catch (Exception error)
 				{
-					AllInOnePlugin.Log.LogWarning(Loc.T("ChestTransfers.Cannot_read_pending_chest_transfers") + error.Message);
+					AllInOnePlugin.Log.LogWarning("Cannot read pending chest transfers " + error.Message);
 					Notice(Loc.T("ChestTransfers.Cannot_read_chest_transfers_Check_item_mods"));
 				}
 			}

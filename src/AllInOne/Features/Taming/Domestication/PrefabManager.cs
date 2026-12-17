@@ -20,7 +20,7 @@ internal static class PrefabManager
 		stream.CopyTo(buffer);
 		assets = AssetBundle.LoadFromMemory(buffer.ToArray());
 		stick = assets.LoadAsset<GameObject>("assets/lmty/lmty_tamingtool.prefab");
-		if (!stick) throw new System.InvalidOperationException(Loc.T("PrefabManager.Taming_wand_prefab_missing"));
+		if (!stick) throw new System.InvalidOperationException("Taming wand prefab missing");
 		stick.name = "LMTY_TamingTool";
 		stick.GetComponent<ItemDrop>().m_itemData.m_shared.m_name = "$aio_taming_wand";
 		stick.GetComponent<ItemDrop>().m_itemData.m_shared.m_description = "$aio_taming_wand_desc";
@@ -39,7 +39,7 @@ internal static class PrefabManager
 		ClearRecipe();
 		if (!TameModule.useTamingTool.Value) return;
 		currentRecipe = ResetRecipe(TameModule.TamingTool_Recipe.Value, TameModule.TamingTool_Station.Value, stick.name);
-		if (!currentRecipe) DBG.blogWarning(Loc.T("PrefabManager.Invalid_wand_recipe_or_station_Crafting_disabled"));
+		if (!currentRecipe) DBG.blogWarning("Invalid wand recipe or station. Crafting disabled");
 	}
 
 	internal static void ClearRecipe()
@@ -178,7 +178,7 @@ internal static class PrefabManager
 		}
 		catch
 		{
-			DBG.blogWarning(Loc.T("PrefabManager.Shader_repair_failed") + shaderName);
+			DBG.blogWarning("Shader repair failed " + shaderName);
 			if (ShaderDict.TryGetValue("Standard", out var value3))
 			{
 				return value3;
@@ -191,7 +191,7 @@ internal static class PrefabManager
 				ShaderDict.Add(shaderName, shader);
 				return shader;
 			}
-			DBG.blogWarning(Loc.T("PrefabManager.Fallback_shader_failed_to_load") + shaderName);
+			DBG.blogWarning("Fallback shader failed to load " + shaderName);
 		}
 		if ((shader != null) & !ShaderDict.ContainsKey(shaderName))
 		{

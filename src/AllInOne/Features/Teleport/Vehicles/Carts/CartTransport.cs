@@ -589,12 +589,12 @@ internal static class CartTransport
 		failureReason = "";
 		if (cart == null)
 		{
-			failureReason = Loc.T("CartTransport.Cart_reference_missing");
+			failureReason = "Cart reference missing.";
 			return false;
 		}
 		if (!HasVerticalClearance(cart, targetPosition, rotation, CartsModule.Policy, out var availableHeight, out var cartHeight, CartTransitionKind.Portal, useDetachedForwardOffset: true))
 		{
-			failureReason = Loc.T("CartTransport.Insufficient_vertical_clearance_at_Required_height_m", targetPosition, cartHeight, availableHeight);
+			failureReason = string.Format("Insufficient vertical clearance at {0}. Required height: {1:0.##}m, Available: {2:0.##}m.", targetPosition, cartHeight, availableHeight);
 			return false;
 		}
 		Vector3 vector = targetPosition + rotation * Vector3.forward * GetDetachedForwardOffset(cart, rotation, CartsModule.Policy);
@@ -621,7 +621,7 @@ internal static class CartTransport
 				{
 					if (!(collider2 == null) && !collider2.isTrigger && CollidersOverlapAtPose(collider, firstPosition, firstRotation, collider2))
 					{
-						failureReason = Loc.T("CartTransport.Destination_is_obstructed_by_another_stationary_cart", instance.m_nview?.GetZDO(), instance.transform.position);
+						failureReason = string.Format("Destination is obstructed by another stationary cart ({0}) at {1}.", instance.m_nview?.GetZDO(), instance.transform.position);
 						return false;
 					}
 				}

@@ -208,7 +208,7 @@ internal sealed class PeerChannel<T> : IPeerChannel where T : new()
 		catch (Exception error)
 		{
 			if (retryAt == 0) retryAt = Time.unscaledTime + 1;
-			AllInOnePlugin.Log.LogWarning(Loc.T("Network.peerRegistrationFailed", name, error.Message));
+			AllInOnePlugin.Log.LogWarning(string.Format("Failed to register network channel {0}. Will retry. {1}", name, error.Message));
 		}
 	}
 
@@ -219,7 +219,7 @@ internal sealed class PeerChannel<T> : IPeerChannel where T : new()
 		try { disconnected?.Invoke(state); }
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("Network.peerDisconnectFailed", name, error.Message));
+			AllInOnePlugin.Log.LogWarning(string.Format("Could not fully clear state for disconnected channel {0}. {1}", name, error.Message));
 		}
 	}
 

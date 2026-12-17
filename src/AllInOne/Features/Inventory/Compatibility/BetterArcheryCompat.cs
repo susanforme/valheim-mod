@@ -51,7 +51,7 @@ public static class BetterArcheryCompat
 		if (betterArcheryPlugin != null && baEnableQuiver != null && baEnableQuiver.Value)
 		{
 			CompatibilityHelper.Override(baEnableQuiver, false);
-			SlotSettings.LogWarning(Loc.T("BetterArcheryCompat.Disabled_the_separate_BetterArchery_quiver_to_avoid", betterArcheryPlugin.Metadata.Version));
+			SlotSettings.LogWarning(string.Format("Disabled the separate BetterArchery {0} quiver to avoid Extra Slots conflicts.", betterArcheryPlugin.Metadata.Version));
 		}
 	}
 }

@@ -225,7 +225,7 @@ internal static partial class LogisticsWorld
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("logistics.error", error.Message));
+			AllInOnePlugin.Log.LogWarning(string.Format("Storage operation failed: {0}", error.Message));
 		}
 	}
 }

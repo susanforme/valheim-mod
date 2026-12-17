@@ -20,7 +20,7 @@ internal class ZDOChanger : MonoBehaviour
 		}
 		if (!ZNetScene.instance.GetPrefab(newName.GetStableHashCode()))
 		{
-			DBG.blogWarning(Loc.T("ZDOChanger.Prefab_not_found") + newName);
+			DBG.blogWarning("Prefab not found " + newName);
 			return;
 		}
 		base.gameObject.name = newName + "(Clone)";

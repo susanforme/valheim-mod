@@ -405,7 +405,7 @@ internal class DataPersistence
 		}
 		catch (Exception error)
 		{
-			DebugLogger.Error(Loc.T("DataPersistence.Could_not_open_recipe_pin_file"), error);
+			DebugLogger.Error("Could not open recipe pin file", error);
 			return null;
 		}
 	}

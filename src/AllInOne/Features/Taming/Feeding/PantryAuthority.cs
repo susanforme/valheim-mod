@@ -61,7 +61,7 @@ internal static class PantryAuthority
 			reply.Write(Grant(peer.m_uid, animal, chest, food));
 			rpc.Invoke(NetworkProtocol.PantryFeed, reply);
 		}
-		catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("PantryAuthority.Automatic_feeding_request_failed") + e.Message); }
+		catch (Exception e) { AllInOnePlugin.Log.LogWarning("Automatic feeding request failed " + e.Message); }
 	}
 
 	private static bool Grant(long sender, ZDOID animalId, ZDOID chestId, int food)

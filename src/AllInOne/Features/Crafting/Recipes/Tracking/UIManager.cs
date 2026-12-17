@@ -1486,7 +1486,7 @@ internal class UIManager
 		}
 		catch (Exception error)
 		{
-			DebugLogger.Warning(Loc.T("UIManager.Could_not_load_a_Chinese_font") + error.Message);
+			DebugLogger.Warning("Could not load a Chinese font. " + error.Message);
 		}
 		return _chineseFont ? _chineseFont : fonts.Length > 0 ? fonts[0] : null;
 	}

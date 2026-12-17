@@ -67,7 +67,7 @@ internal static class SyncMovedPiece
 				MoveBounds(area, c.bounds, "burnCloseToArea", "s_BurningAreas");
 			}
 		}
-		catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("SyncMovedPiece.Refresh_after_move_failed") + e.Message); }
+		catch (Exception e) { AllInOnePlugin.Log.LogWarning("Refresh after move failed " + e.Message); }
 	}
 
 	private static void MoveBounds(EffectArea area, Bounds current, string member, string registry)

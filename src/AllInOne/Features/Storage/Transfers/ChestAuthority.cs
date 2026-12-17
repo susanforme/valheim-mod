@@ -232,7 +232,7 @@ internal static class ChestAuthority
 			});
 			Send(owner, approval);
 		}
-		catch (Exception e) { AllInOnePlugin.Log.LogWarning(Loc.T("ChestAuthority.Shared_chest_request_failed") + e.Message); }
+		catch (Exception e) { AllInOnePlugin.Log.LogWarning("Shared chest request failed " + e.Message); }
 	}
 
 	private static ChestOrder ReadOrder(ZPackage packet)
@@ -249,7 +249,7 @@ internal static class ChestAuthority
 		if (order.Warehouse && Time.unscaledTime >= nextDiagnostic)
 		{
 			nextDiagnostic = Time.unscaledTime + 1f;
-			AllInOnePlugin.Log.LogWarning(Loc.T("logistics.transferRejected", order.Kind, zdo.m_uid, stage));
+			AllInOnePlugin.Log.LogWarning(string.Format("Nearby storage transfer rejected. Action {0}, container {1}, check {2}.", order.Kind, zdo.m_uid, stage));
 		}
 		return false;
 	}

@@ -57,7 +57,7 @@ internal static class FloraResources
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("FloraResources.Could_not_read_plant_resources_Keeping_active") + error.Message);
+			AllInOnePlugin.Log.LogWarning("Could not read plant resources. Keeping active rules. " + error.Message);
 		}
 	}
 
@@ -73,7 +73,7 @@ internal static class FloraResources
 			var entry = JsonUtility.FromJson<ExtraResource>(text);
 			if (entry.prefabName?.StartsWith("PE_Fake", StringComparison.Ordinal) == true) continue;
 			if (!entry.IsValid() || !seen.Add(entry.prefabName))
-				throw new InvalidDataException(Loc.T("FloraResources.Invalid_or_duplicate_prefab_name_or_invalid") + entry.prefabName);
+				throw new InvalidDataException("Invalid or duplicate prefab name or invalid quantity " + entry.prefabName);
 			entry.pieceName ??= entry.prefabName;
 			entry.pieceDescription ??= "";
 			entries.Add(entry);

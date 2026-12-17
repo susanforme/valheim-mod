@@ -93,7 +93,7 @@ internal static class Settings
 		}
 		catch (Exception error)
 		{
-			warning = Loc.T("config.schema.preset", Path.GetFileName(path), error.Message);
+			warning = string.Format("Cannot load pack preset {0}. Retaining the built-in default. {1}", Path.GetFileName(path), error.Message);
 			return null;
 		}
 	}
@@ -140,7 +140,7 @@ internal static class Settings
 		if (registrations != null)
 		{
 			if (registrations.TryGetValue(target, out var previous) && previous != (section, key))
-				throw new InvalidOperationException(Loc.T("config.schema.duplicate", previous, (section, key), target));
+				throw new InvalidOperationException(string.Format("Configuration conflict. Both {0} and {1} map to {2}.", previous, (section, key), target));
 			registrations[target] = (section, key);
 		}
 		string scope = synced ? Loc.T("Settings.Server_controlled_in_multiplayer") : Loc.T("Settings.Local_only");
@@ -155,7 +155,7 @@ internal static class Settings
 			}
 			catch (Exception error)
 			{
-				AllInOnePlugin.Log.LogWarning(Loc.T("config.schema.preset", target, error.Message));
+				AllInOnePlugin.Log.LogWarning(string.Format("Cannot load pack preset {0}. Retaining the built-in default. {1}", target, error.Message));
 			}
 		}
 		LegacyModuleConfig.Seed<T>(section, key, range, target);
@@ -195,11 +195,11 @@ internal static class Settings
 			File.SaveOnConfigSet = false;
 			File.Reload();
 			lastWrite = stamp;
-			AllInOnePlugin.Log.LogInfo(Loc.T("Settings.Reloaded_AllInOne_server_settings"));
+			AllInOnePlugin.Log.LogInfo("Reloaded AllInOne server settings.");
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("Settings.Could_not_reload_AllInOne_server_settings") + error.Message);
+			AllInOnePlugin.Log.LogWarning("Could not reload AllInOne server settings: " + error.Message);
 		}
 		finally { File.SaveOnConfigSet = true; }
 	}

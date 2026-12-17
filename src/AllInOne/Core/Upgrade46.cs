@@ -15,7 +15,7 @@ internal static class Upgrade46
 			key => __instance.TryGetUniqueKeyValue(key, out var value) ? value : null,
 			(key, value) => __instance.AddUniqueKeyValue(key, value));
 		if (!SaveProgress.Import(__instance.m_customData))
-			AllInOnePlugin.Log.LogWarning(Loc.T("extensions.invalidSkills"));
+			AllInOnePlugin.Log.LogWarning("Some old skill records could not be imported. The original values were kept.");
 	}
 
 	// Only the current owner may migrate networked flags. Store a negative result

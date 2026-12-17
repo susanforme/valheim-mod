@@ -47,7 +47,7 @@ internal sealed partial class TameRules
 	{
 		var result = Defaults();
 		var entries = JsonConvert.DeserializeObject<Dictionary<string,Dictionary<string,string>>>(overrides)
-			?? throw new InvalidDataException(Loc.T("TameRules.Taming_rules_must_be_a_JSON_object"));
+			?? throw new InvalidDataException("Taming rules must be a JSON object");
 		if (entries.TryGetValue("*", out var common))
 			foreach (var rule in result.Values) rule.Apply(common);
 		foreach (var pair in entries)
@@ -70,12 +70,12 @@ internal sealed partial class TameRules
 			{
 				var parts = offer.Split(':');
 				if (parts.Length != 2 || !int.TryParse(parts[1], out int count) || count < 1)
-					throw new InvalidDataException(rule.PrefabName + Loc.T("TameRules.Invalid_recruitment_count"));
+					throw new InvalidDataException(rule.PrefabName + " Invalid recruitment count");
 				rule.Trades.Add(parts[0].Trim(), count);
 			}
 			if (rule.egg.Length > 0) ValidateEgg(rule.egg);
 			if (rule.size <= 0 || rule.consumeSearchInterval <= 0 || rule.maxCreatures < 0 || rule.pregnancyChance > 100)
-				throw new InvalidDataException(rule.PrefabName + Loc.T("TameRules.Invalid_taming_parameters"));
+				throw new InvalidDataException(rule.PrefabName + " Invalid taming parameters");
 		}
 		return result;
 	}
@@ -84,12 +84,12 @@ internal sealed partial class TameRules
 	{
 		if (!egg.Contains("(")) return;
 		var parts = egg.TrimEnd(')').Split('(');
-		if (parts.Length != 2 || !egg.EndsWith(")")) throw new InvalidDataException(Loc.T("TameRules.Invalid_egg_format") + egg);
+		if (parts.Length != 2 || !egg.EndsWith(")")) throw new InvalidDataException("Invalid egg format " + egg);
 		var options = parts[1].Split(':');
 		static bool Positive(string input) => float.TryParse(input, NumberStyles.Float, CultureInfo.InvariantCulture,
 			out float value) && WorldRange.Positive(value);
 		if (options.Length > 3 || !Positive(options[0]) || (options.Length == 3 && !Positive(options[2])))
-			throw new InvalidDataException(Loc.T("TameRules.Invalid_hatch_time_or_egg_size") + egg);
+			throw new InvalidDataException("Invalid hatch time or egg size " + egg);
 	}
 
 	private void Apply(Dictionary<string,string> fields)
@@ -97,10 +97,10 @@ internal sealed partial class TameRules
 		foreach (var field in fields)
 		{
 			var prop = typeof(TameRules).GetProperty(field.Key, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
-			if (prop == null || prop.Name == nameof(PrefabName)) throw new InvalidDataException(Loc.T("TameRules.Unknown_taming_parameter") + field.Key);
+			if (prop == null || prop.Name == nameof(PrefabName)) throw new InvalidDataException("Unknown taming parameter " + field.Key);
 			var value = Convert.ChangeType(field.Value?.Trim() ?? "", prop.PropertyType, CultureInfo.InvariantCulture);
 			if (value is float n && (!WorldRange.Finite(n) || n < 0))
-				throw new InvalidDataException(field.Key + Loc.T("TameRules.Invalid_value"));
+				throw new InvalidDataException(field.Key + " Invalid value");
 			prop.SetValue(this, value);
 		}
 	}

@@ -53,7 +53,7 @@ internal static class ResourceTurn
 	}
 
 	internal static void Flush() => Batch.Flush(
-		static error => AllInOnePlugin.Log.LogWarning(Loc.T("resources.operationFailed", error)), Active);
+		static error => AllInOnePlugin.Log.LogWarning(string.Format("Station automation failed. {0}", error)), Active);
 
 	internal static void Reset() => Batch.Reset();
 }

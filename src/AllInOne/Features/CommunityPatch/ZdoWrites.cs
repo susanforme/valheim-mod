@@ -133,7 +133,9 @@ internal static class ZdoWrites
 				}
 				catch (Exception e) { detail = e.GetType().Name; }
 			}
-			var info = Loc.T(setter == null ? "CommunityPatch.zdo.unmatched" : "CommunityPatch.zdo.matched",
+			var info = string.Format(setter == null
+				? "Unrecognized ZDO setter, retaining the original write path [ZDOHelper.{0} IL={1}] [Call target={2}] [BinarySearchDictionary Candidates={3}]"
+				: "Matched the game’s ZDO setter [ZDOHelper.{0} IL={1}] [Call target={2}] [BinarySearchDictionary Candidates={3}]",
 				helper?.ToString() ?? "∅", body == null ? "∅" : BitConverter.ToString(body),
 				detail ?? "∅", string.Join(" | ", methods));
 			if (setter == null) AllInOnePlugin.Log.LogWarning(info);

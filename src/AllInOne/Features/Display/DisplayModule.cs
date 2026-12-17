@@ -244,10 +244,10 @@ public partial class DisplayModule : MonoBehaviour
 			{
 				if (AllInOne.UiImages.LoadImage(tex, File.ReadAllBytes(path))) return true;
 			}
-			catch (IOException e) { LogWarning(Loc.T("MyLittleUI.Could_not_load_weather_icons_Using_built") + e.Message); }
+			catch (IOException e) { LogWarning("Could not load weather icons. Using built-in icons. " + e.Message); }
 		}
 		using Stream stream = typeof(DisplayModule).Assembly.GetManifestResourceStream("MyLittleUI.Assets." + filename);
-		if (stream == null) { LogWarning(Loc.T("MyLittleUI.Missing_built_in_weather_icon") + filename); return false; }
+		if (stream == null) { LogWarning("Missing built-in weather icon " + filename); return false; }
 		using var reader = new BinaryReader(stream);
 		tex.name = Path.GetFileNameWithoutExtension(filename);
 		return AllInOne.UiImages.LoadImage(tex, reader.ReadBytes((int)stream.Length));

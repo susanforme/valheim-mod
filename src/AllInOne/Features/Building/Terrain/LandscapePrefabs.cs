@@ -42,7 +42,7 @@ internal class AddPrefabs
 		foreach (Action add in new Action[] { AddRamp, AddTerrace, AddRoad, AddWall, AddMoat, AddRiver })
 		{
 			try { add(); }
-			catch (Exception error) { AllInOnePlugin.Log.LogError(Loc.T("AddPrefabs.Failed_to_load_Dirty_Hoe_component", add.Method.Name, error)); }
+			catch (Exception error) { AllInOnePlugin.Log.LogError(string.Format("Failed to load Dirty Hoe component {0}. {1}", add.Method.Name, error)); }
 		}
 		AddResetTerrain();
 		AddPaintDirt();

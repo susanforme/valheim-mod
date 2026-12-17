@@ -73,7 +73,7 @@ internal static class HammerTables
 		catch (Exception error)
 		{
 			Restore();
-			AllInOnePlugin.Log.LogError(Loc.T("HammerTables.Hammer_integration_failed_Restored_original_tables", error));
+			AllInOnePlugin.Log.LogError(string.Format("Hammer integration failed. Restored original tables. {0}", error));
 		}
 		BuildingCatalog.TablesChanged();
 	}

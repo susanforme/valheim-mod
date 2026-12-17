@@ -58,7 +58,7 @@ internal static class PartyLookup
 			var clock = AllInOnePlugin.Log.DebugEnabled ? System.Diagnostics.Stopwatch.StartNew() : null;
 			var manager = lookup.Invoke(null, null);
 			if (clock != null)
-				AllInOnePlugin.Log.Debug?.Write(Loc.T("CommunityPatch.perf.party", clock.Elapsed.TotalMilliseconds,
+				AllInOnePlugin.Log.Debug?.Write(string.Format("PlayFab manager prefetch took {0:F2} ms, completed {1}.", clock.Elapsed.TotalMilliseconds,
 					ReferenceEquals(manager, __instance)));
 		}
 		catch (Exception error) { QueryHooks.Warn(__instance.GetType(), "Get", error.GetType().Name); }

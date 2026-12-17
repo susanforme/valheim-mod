@@ -86,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.15";
+	public const string PluginVersion = "48.1.16";
 
 	internal static ModLog Log;
 
@@ -539,7 +539,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		SkillFeatures.PatchDiagnostics.Report(Log);
 		CommunityPatch.ModHooks.Attach(_harmony);
 		CommunityPatch.StreamingDiagnostics.Sync(Log.DebugEnabled);
-		Log.LogInfo(Loc.T("AllInOnePlugin.v_loaded", PluginName, PluginVersion, (Settings.Dedicated ? Loc.T("AllInOnePlugin.server") : Loc.T("AllInOnePlugin.player"))));
+		Log.LogInfo(string.Format("{0} v{1} loaded ({2}).", PluginName, PluginVersion, (Settings.Dedicated ? "server" : "player")));
 	}
 
 	private void Start()
@@ -583,12 +583,12 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			catch (Exception ex)
 			{
 				num++;
-				Log.LogWarning(Loc.T("AllInOnePlugin.Patch_failed") + type.Name + " - " + ex);
+				Log.LogWarning("Patch failed: " + type.Name + " - " + ex);
 			}
 		}
 		if (num > 0)
 		{
-			Log.LogWarning(num + Loc.T("AllInOnePlugin.patches_failed_Only_those_features_are_off"));
+			Log.LogWarning(num + " patches failed. Only those features are off, the rest works.");
 		}
 	}
 

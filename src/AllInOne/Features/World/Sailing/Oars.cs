@@ -74,7 +74,7 @@ internal static class Oars
 				bundle = AssetBundle.LoadFromMemory(buffer.ToArray());
 			}
 		}
-		if (!bundle) AllInOnePlugin.Log.LogWarning(Loc.T("sailing.assetFailed"));
+		if (!bundle) AllInOnePlugin.Log.LogWarning("The oar models and rowing animations could not be loaded.");
 		else if (!Settings.Dedicated)
 		{
 			stroke = bundle.LoadAsset<AnimationClip>("row_stroke");
@@ -101,7 +101,7 @@ internal static class Oars
 		};
 		if (sprite) config.Icons = new[] { sprite };
 		var item = new CustomItem(prefab, "Club", config);
-		if (!item.ItemPrefab) { AllInOnePlugin.Log.LogWarning(Loc.T("sailing.itemFailed", prefab)); return; }
+		if (!item.ItemPrefab) { AllInOnePlugin.Log.LogWarning(string.Format("Could not register rowing item {0}.", prefab)); return; }
 		var shared = item.ItemDrop.m_itemData.m_shared;
 		shared.m_maxQuality = 1;
 		shared.m_useDurability = false;
@@ -112,7 +112,7 @@ internal static class Oars
 		shared.m_blockPower = shared.m_blockPowerPerLevel = 0;
 		shared.m_deflectionForce = shared.m_deflectionForcePerLevel = 0;
 		ApplyModel(prefab, item.ItemPrefab);
-		if (!ItemManager.Instance.AddItem(item)) AllInOnePlugin.Log.LogWarning(Loc.T("sailing.itemFailed", prefab));
+		if (!ItemManager.Instance.AddItem(item)) AllInOnePlugin.Log.LogWarning(string.Format("Could not register rowing item {0}.", prefab));
 	}
 
 	private static void ApplyModel(string name, GameObject item)

@@ -47,7 +47,7 @@ internal static class LegacyTransportConfig
 			if (property?.GetValue(original) is not IDictionary<ConfigDefinition, string> source ||
 				property.GetValue(file) is not IDictionary<ConfigDefinition, string> target)
 			{
-				AllInOnePlugin.Log.LogWarning(Loc.T("LegacyTransportConfig.Unbound_settings_unreadable_Skipping", name));
+				AllInOnePlugin.Log.LogWarning(string.Format("Unbound settings unreadable. Skipping {0}.", name));
 				return;
 			}
 			int count = target.Count;
@@ -55,11 +55,11 @@ internal static class LegacyTransportConfig
 			// Force Server Config and the retired panel's appearance have no per-module equivalent.
 			values.Copy<bool>("General", "Enable Mod");
 			map(values);
-			if (target.Count > count) AllInOnePlugin.Log.LogInfo(Loc.T("LegacyTransportConfig.Migrated_settings_from", name, target.Count - count));
+			if (target.Count > count) AllInOnePlugin.Log.LogInfo(string.Format("Migrated {1} settings from {0}.", name, target.Count - count));
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("LegacyTransportConfig.Cannot_migrate", name, error.Message));
+			AllInOnePlugin.Log.LogWarning(string.Format("Cannot migrate {0} · {1}", name, error.Message));
 		}
 	}
 
@@ -75,12 +75,12 @@ internal static class LegacyTransportConfig
 			{
 				object value = TomlTypeConverter.ConvertToValue(raw, typeof(T));
 				if (value is float number && (!WorldRange.Finite(number)))
-					throw new FormatException(Loc.T("LegacyTransportConfig.Value_must_be_finite"));
+					throw new FormatException("Value must be finite.");
 				if (value is KeyboardShortcut shortcut)
 				{
 					if (shortcut.MainKey == KeyCode.None && raw.Length != 0 &&
 						!string.Equals(raw, "None", StringComparison.OrdinalIgnoreCase))
-						throw new FormatException(Loc.T("LegacyTransportConfig.Invalid_shortcut"));
+						throw new FormatException("Invalid shortcut.");
 					// Early versions serialized the stock modifier as the main key.
 					if (main != KeyCode.None && shortcut.MainKey == KeyCode.LeftShift &&
 						shortcut.Modifiers.SequenceEqual(new[] { main }))
@@ -90,7 +90,7 @@ internal static class LegacyTransportConfig
 			}
 			catch (Exception error)
 			{
-				AllInOnePlugin.Log.LogWarning(Loc.T("LegacyTransportConfig.Skipping", name, section, key, error.Message));
+				AllInOnePlugin.Log.LogWarning(string.Format("Skipping {0} [{1}] {2} · {3}", name, section, key, error.Message));
 			}
 		}
 	}

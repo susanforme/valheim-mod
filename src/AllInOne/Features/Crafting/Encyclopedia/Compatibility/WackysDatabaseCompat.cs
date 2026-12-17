@@ -29,7 +29,7 @@ public static class WackysDatabaseCompat
 			else
 			{
 				WackyMoleDatabaseLoaded = false;
-				Log.LogWarning(Loc.T("WackysDatabaseCompat.WackysDatabase_recipes_missing_Check_the_version"));
+				Log.LogWarning("WackysDatabase recipes missing. Check the version.");
 			}
 		}
 	}

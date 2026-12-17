@@ -126,7 +126,7 @@ internal static class MenuModule
 		catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
 		{
 			changed = false;
-			AllInOnePlugin.Log.LogWarning(Loc.T("MenuModule.Could_not_read_build_counts") + e.Message);
+			AllInOnePlugin.Log.LogWarning("Could not read build counts. " + e.Message);
 		}
 	}
 
@@ -202,7 +202,7 @@ internal static class MenuModule
 		if (!ui.m_tabHandler || ui.m_pieceLists.Count == 0 || ui.m_pieceLists.Count != ui.m_tabHandler.m_tabs.Count ||
 			ui.m_tabButtons.Count != ui.m_pieceLists.Count || ui.m_pieceLists[0] is not ByUsagePieceList byUsage)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("MenuModule.Another_mod_changed_the_tabs_Existing_tabs"));
+			AllInOnePlugin.Log.LogWarning("Another mod changed the tabs. Existing tabs were kept.");
 			return;
 		}
 		ui.m_pieceLists[0] = new PieceList(Filter.Usage, byUsage);

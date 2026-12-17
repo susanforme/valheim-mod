@@ -119,7 +119,7 @@ internal static class ArcheryRecipes
 			}
 			catch (Exception error)
 			{
-				AllInOnePlugin.Log.LogError(Loc.T("archery.recipeError", error.Message));
+				AllInOnePlugin.Log.LogError(string.Format("Could not load archery recipes. Crafting these items is paused. {0}", error.Message));
 				initial = "";
 			}
 		}
@@ -151,7 +151,7 @@ internal static class ArcheryRecipes
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogError(Loc.T("archery.recipeError", error.Message));
+			AllInOnePlugin.Log.LogError(string.Format("Could not load archery recipes. Crafting these items is paused. {0}", error.Message));
 			return new Combat.RecipesConfig();
 		}
 	}

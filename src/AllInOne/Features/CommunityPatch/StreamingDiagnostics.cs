@@ -42,7 +42,7 @@ internal static class StreamingDiagnostics
 			try { hooks.CreateClassProcessor(type).Patch(); }
 			catch (Exception error)
 			{
-				AllInOnePlugin.Log.LogWarning(Loc.T("AllInOnePlugin.Patch_failed") + type.Name + " - " + error);
+				AllInOnePlugin.Log.LogWarning("Patch failed: " + type.Name + " - " + error);
 			}
 		}
 		Attach(typeof(WorldFrameTimings));
@@ -51,7 +51,7 @@ internal static class StreamingDiagnostics
 		PartyLookup.Trace(hooks);
 		foreach (var type in new[] { typeof(ZNetView), typeof(Piece), typeof(TreeBase), typeof(WearNTear),
 			typeof(StaticPhysics), typeof(Location), typeof(RenderGroupSubscriber) })
-			AllInOnePlugin.Log.Debug?.Write(Loc.T("CommunityPatch.perf.hooks",
+			AllInOnePlugin.Log.Debug?.Write(string.Format("Streaming diagnostics hooks {0}",
 				QueryHooks.Describe(type, type == typeof(RenderGroupSubscriber) ? "OnEnable" : "Awake")));
 	}
 }

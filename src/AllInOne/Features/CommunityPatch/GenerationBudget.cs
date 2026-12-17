@@ -132,6 +132,7 @@ internal sealed class PrefabCosts
 {
 	private readonly System.Collections.Generic.Dictionary<int, double> milliseconds = new();
 	private int waits;
+	internal bool YieldedToTerrain => waits == 4;
 
 	internal void Reset()
 	{
@@ -157,16 +158,19 @@ internal sealed class PrefabCosts
 	// Preserve near order: the first eligible object can always progress.
 	// Distant work can wait on slow frames, but never indefinitely. The
 	// vanilla entry quota has already been checked, including DistantTurn.
-	internal bool Delay(int id, bool distant, bool started, double interval, double remaining, bool forced, bool busy = false)
+	internal bool Delay(int id, bool distant, bool started, double interval, double remaining, bool forced,
+		bool busy = false, bool rebuilt = false)
 	{
 		if (!milliseconds.TryGetValue(id, out double cost) || forced ||
-			(!started || remaining >= cost) && (!distant || !busy && remaining > 0 && interval + cost < 1000d / 60))
+			(!started || remaining >= cost) && (!distant || !busy && !rebuilt && remaining > 0 && interval + cost < 1000d / 60))
 		{
 			if (distant) waits = 0;
 			return false;
 		}
 		if (!distant) return started;
-		if (++waits <= 3) return true;
+		// The fourth pass often coincides with SpawnZone enabling a heightmap.
+		// Give that rebuild one pass of its own. The next eligible pass must run.
+		if (++waits <= (rebuilt ? 4 : 3)) return true;
 		waits = 0;
 		return false;
 	}

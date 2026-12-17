@@ -76,6 +76,6 @@ internal static class SteamLimits
 	{
 		if (warned) return;
 		warned = true;
-		AllInOnePlugin.Log.LogWarning(Loc.T("Network.steamFailed"));
+		AllInOnePlugin.Log.LogWarning("Steam could not apply all connection settings. Check the current connection and Steam logs.");
 	}
 }

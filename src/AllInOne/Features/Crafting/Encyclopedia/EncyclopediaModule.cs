@@ -41,7 +41,7 @@ internal static class EncyclopediaModule
 		if (Settings.Dedicated) return;
 		if (Chainloader.PluginInfos.ContainsKey(Plugin.ModGuid))
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("EncyclopediaModule.Standalone_VNEI_detected_Remove_it_and_restart"));
+			AllInOnePlugin.Log.LogWarning("Standalone VNEI detected. Remove it and restart to avoid duplicate registration.");
 			return;
 		}
 		Plugin.RegisterClient();
@@ -60,7 +60,7 @@ internal static class EncyclopediaModule
 		}
 		catch (Exception error)
 		{
-			AllInOnePlugin.Log.LogError(Loc.T("EncyclopediaModule.Could_not_read_the_blacklist_Encyclopedia_paused") + error.Message);
+			AllInOnePlugin.Log.LogError("Could not read the blacklist. Encyclopedia paused. " + error.Message);
 			return "\n";
 		}
 	}
@@ -94,7 +94,7 @@ internal static class EncyclopediaModule
 			filtered = Plugin.useBlacklist.Value;
 			if (fileContents == "\n")
 			{
-				AllInOnePlugin.Log.LogError(Loc.T("EncyclopediaModule.Encyclopedia_unavailable_Check_the_server_blacklist"));
+				AllInOnePlugin.Log.LogError("Encyclopedia unavailable. Check the server blacklist.");
 				return;
 			}
 			Plugin.LoadBlacklist(fileContents);
@@ -133,7 +133,7 @@ internal static class EncyclopediaModule
 		{
 			clientFailed = true;
 			Close();
-			AllInOnePlugin.Log.LogError(Loc.T("EncyclopediaModule.Encyclopedia_failed_to_load_Check_versions_and") + error);
+			AllInOnePlugin.Log.LogError("Encyclopedia failed to load. Check versions and dependencies. " + error);
 		}
 	}
 

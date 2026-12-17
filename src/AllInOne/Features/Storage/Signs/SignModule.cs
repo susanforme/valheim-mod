@@ -142,7 +142,7 @@ internal static class SignModule
 			var resource = ObjectDB.instance.GetItemPrefab(pair[0].Trim())?.GetComponent<ItemDrop>();
 			if (pair.Length != 2 || !resource || !int.TryParse(pair[1], out var amount) || amount < 1 || amount > 9999)
 			{
-				AllInOnePlugin.Log.LogWarning(Loc.T("SignModule.Invalid_sign_costs_Keeping_original_recipe", spec));
+				AllInOnePlugin.Log.LogWarning(string.Format("Invalid sign costs. Keeping original recipe. {0}", spec));
 				return;
 			}
 			result.Add(new Piece.Requirement { m_resItem = resource, m_amount = amount, m_recover = true });
@@ -151,7 +151,7 @@ internal static class SignModule
 		var table = key == "None" ? null : scene.GetPrefab(key)?.GetComponent<CraftingStation>();
 		if (result.Count == 0 || key != "None" && !table)
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("SignModule.Invalid_sign_station_or_materials_Keeping_original"));
+			AllInOnePlugin.Log.LogWarning("Invalid sign station or materials. Keeping original recipe.");
 			return;
 		}
 		sign.m_resources = result.ToArray();

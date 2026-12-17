@@ -297,7 +297,7 @@ namespace AllInOne.CommunityPatch
 				var types = new HashSet<string>();
 				foreach (var script in scripts)
 					if (script && types.Count < 32) types.Add(script.GetType().FullName);
-				AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.components", Time.frameCount, name,
+				AllInOnePlugin.Log.LogDebug(string.Format("Frame {0} prefab {1} has {2} direct children and {3} scripts including inactive children. Up to 32 script types follow {4}", Time.frameCount, name,
 					prefab.transform.childCount, scripts.Count, string.Join(", ", types)));
 			}
 			catch (System.Exception e) { AllInOnePlugin.Log.LogDebug(e.GetType().FullName); }

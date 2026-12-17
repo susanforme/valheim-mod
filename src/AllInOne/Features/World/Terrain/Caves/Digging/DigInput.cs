@@ -184,10 +184,10 @@ internal static partial class DigHud
 		{
 			Object.Destroy(gameObject);
 			_projectorFailed = true;
-			AllInOnePlugin.Log.LogWarning(Loc.T("cave.preview.noMaterial"));
+			AllInOnePlugin.Log.LogWarning("No usable line material found - the dig preview is off for this session.");
 			return false;
 		}
-		AllInOnePlugin.Log.Debug?.Write(Loc.T("cave.preview.material", _projectorSource));
+		AllInOnePlugin.Log.Debug?.Write(string.Format("Dig preview material from {0}", _projectorSource));
 		_projector = digProjector;
 		return true;
 	}

@@ -131,7 +131,7 @@ internal static class Config
 			var property = typeof(ConfigFile).GetProperty("OrphanedEntries", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
 			if (property?.GetValue(old) is not IDictionary<ConfigDefinition, string> source ||
 				property.GetValue(AllInOne.Settings.File) is not IDictionary<ConfigDefinition, string> target)
-				throw new InvalidOperationException(Loc.T("Config.Could_not_read_legacy_setting"));
+				throw new InvalidOperationException("Could not read legacy setting.");
 			foreach (var entry in source)
 			{
 				if (entry.Key.Section is not ("Server Settings" or "Blueprints" or "Directories" or "Keybindings" or "Plans" or "Visual")) continue;
@@ -139,7 +139,7 @@ internal static class Config
 				if (!target.ContainsKey(key)) target.Add(key, entry.Value);
 			}
 		}
-		catch (Exception e) { AllInOne.AllInOnePlugin.Log.LogWarning(Loc.T("Config.PlanBuild_settings_import_failed", e.Message)); }
+		catch (Exception e) { AllInOne.AllInOnePlugin.Log.LogWarning(string.Format("PlanBuild settings import failed. {0}", e.Message)); }
 	}
 
 	internal static void Init()

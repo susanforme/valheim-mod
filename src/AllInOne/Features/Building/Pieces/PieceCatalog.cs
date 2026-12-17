@@ -131,7 +131,7 @@ internal static class PieceCatalog
 		catch (Exception ex)
 		{
 			valid = false;
-			Log.LogError(Loc.T("MorePrefabs.Build_pieces_failed_to_load_Building_paused") + ex);
+			Log.LogError("Build pieces failed to load. Building paused. " + ex);
 		}
 	}
 

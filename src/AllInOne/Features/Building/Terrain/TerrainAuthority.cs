@@ -70,7 +70,7 @@ internal static class TerrainAuthority
 	{
 		if (route.Expires < now || !route.Action.Valid())
 		{
-			AllInOnePlugin.Log.LogWarning(Loc.T("TerrainAuthority.Area_owner_did_not_confirm_Retries_stopped"));
+			AllInOnePlugin.Log.LogWarning("Area owner did not confirm. Retries stopped.");
 			return true;
 		}
 		return !route.Sent && Send(route);

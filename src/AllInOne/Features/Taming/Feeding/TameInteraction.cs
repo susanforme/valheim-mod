@@ -169,7 +169,7 @@ internal static class TameInteraction
 			response.Write(packet.Size() == packet.GetPos() && Grant(peer.m_uid,ZDOMan.instance.GetZDO(peer.m_characterID),target,item,feed,count));
 			rpc.Invoke(NetworkProtocol.TameReply,response);
 		}
-		catch (Exception e) { DBG.blogWarning(Loc.T("TameInteraction.Invalid_taming_request") + e.Message); }
+		catch (Exception e) { DBG.blogWarning("Invalid taming request: " + e.Message); }
 	}
 
 	private static void Reply(ZRpc rpc, ZPackage packet)

@@ -87,7 +87,7 @@ internal static class Utils
 		}
 		catch
 		{
-			DBG.blogWarning(Loc.T("Utils.Invalid_egg_color_format"));
+			DBG.blogWarning("Invalid egg color format");
 			return Color.white;
 		}
 	}
