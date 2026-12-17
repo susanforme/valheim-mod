@@ -273,7 +273,7 @@ static class GameCompatibility
                 int i = result.FindIndex(op => op.operand is MethodInfo { Name: "Instantiate" } m &&
                     m.DeclaringType?.FullName == "SoftReferenceableAssets.SoftReferenceUtility");
                 if (i < 2 || i + 7 >= result.Count || method.GetParameters()[0].ParameterType != typeof(ZoneSystem.ZoneLocation) ||
-                    result[i - 2].operand is not MethodInfo { Name: "Begin" } || result[i - 1].opcode != OpCodes.Stloc ||
+                    result[i - 2].operand is not MethodInfo { Name: "BeginClone" } || result[i - 1].opcode != OpCodes.Stloc ||
                     result[i + 1].opcode != OpCodes.Ldloc || !Equals(result[i - 1].operand, result[i + 1].operand) ||
                     result[i + 2].opcode != OpCodes.Ldarg_1 || result[i + 3].operand is not MethodInfo { Name: "EndClone" } ||
                     result[i + 6].opcode != OpCodes.Ldc_I4_1 || result[i + 7].operand is not MethodInfo { Name: "ActivateProxy" } ||
@@ -348,7 +348,7 @@ static class GameCompatibility
         Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "AllInOne_Near", "Limit", "Divisor", "NearCreated", "DelayNear");
         Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "AllInOne_Distant", "LimitDistant", "LimitDistant", "DelayDistant");
         Verify(typeof(ZoneSystem), "SpawnLocation", "CommunityPatch.WorldFrameTimings", "AllInOne_Items",
-            "Instantiate", "EndClone", "ActivateProxy");
+            "Instantiate", "BeginClone", "EndClone", "ActivateProxy");
         Verify(typeof(ZoneSystem), "PlaceVegetation", "CommunityPatch.VegetationSamples", "Transpiler", "Maximum", "Average", "Blocked");
         Verify(typeof(HeightmapBuilder), "Build", "CommunityPatch.TerrainJobs", "Transpiler", "Fill");
         Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "AllInOne_Collision", "Assign", "AllInOne_TryIndices");

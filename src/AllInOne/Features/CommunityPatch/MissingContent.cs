@@ -35,6 +35,8 @@ internal static class SceneCreation
 	private static int? createdFrame;
 	internal static bool CreatedThisFrame => createdFrame == Time.frameCount;
 	internal static bool InBatch => batch.Active;
+	// Divisor runs only after the game has rebuilt the temporary near list.
+	internal static bool NearListReady => batch.NearListReady;
 	private static bool nearLimit, distantLimit, predictNear, predictDistant;
 	private static ScenePacingHint hint;
 	private static bool intervalPatched, scanCompatible;
@@ -167,7 +169,7 @@ internal static class SceneCreation
 		bool forced = forcedDistant;
 		forcedDistant = false;
 		bool delay = costs.Delay(zdo.GetPrefab(), true, batch.Started, Time.unscaledDeltaTime * 1000d,
-			FrameBudget.RemainingMs, forced);
+			FrameBudget.RemainingMs, forced, FrameBudget.Busy || WorldBudget.HouseDue || TerrainRebuilds.RebuiltThisFrame);
 		if (PerformanceMetrics.Enabled)
 		{
 			if (delay) StreamingStats.Deferred(true);
@@ -249,6 +251,7 @@ internal static class SceneCreation
 
 	private static int Divisor(int candidates)
 	{
+		batch.NearListReady = true;
 		batch.Candidates = candidates;
 		return 100;
 	}

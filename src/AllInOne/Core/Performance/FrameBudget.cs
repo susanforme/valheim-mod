@@ -82,6 +82,9 @@ internal struct FrameBudget
 	}
 
 	internal static bool Adaptive => allowance > 0;
+	// The first fast frame after a hitch can still have a depleted budget.
+	// Only discretionary heavy work yields during recovery.
+	internal static bool Busy => Adaptive && allowance < cadence * .10;
 	// A scene pass only runs every few frames. For a large, progressing queue
 	// let it use a little more of this frame's ceiling, without feeding that
 	// temporary allowance back into the pacing controller or other modules.

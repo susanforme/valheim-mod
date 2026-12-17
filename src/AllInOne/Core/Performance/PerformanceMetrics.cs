@@ -73,6 +73,7 @@ internal static class PerformanceMetrics
 	{
 		if (!Enabled) return;
 		ref var sample = ref Samples[(int)kind];
+		if (kind == WorkKind.Grid) CrossingTrace.Builds((int)calls, total);
 		sample.Calls += calls;
 		sample.Total += total;
 		sample.Peak = Math.Max(sample.Peak, peak);

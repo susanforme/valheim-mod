@@ -4,6 +4,15 @@ internal static class LocationLeadTests
 {
 	internal static void Run()
 	{
+		var edge = new BoundaryLead();
+		if (edge.Approach(-294, 8, -320, 0, 64, out _, out _) ||
+			edge.Approach(-294, 8, -320, 0, 64, out _, out _) ||
+			!edge.Approach(-293, 8, -320, 0, 64, out int dx, out int dz) || dx != 1 || dz != 0 ||
+			edge.Approach(-294, 8, -320, 0, 64, out _, out _) ||
+			edge.Approach(10, 10, 0, 0, 64, out _, out _) ||
+			!edge.Approach(10, -21, 0, 0, 64, out dx, out dz) || dx != 0 || dz != -1 ||
+			edge.Approach(10, -21.1f, 0, 0, 64, out _, out _))
+			throw new Exception("Approaching, leaving, stationary and teleport boundary predictions");
 		var scan = new LocationLead();
 		var visited = new HashSet<(int, int)>();
 		int previous = -1;

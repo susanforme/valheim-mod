@@ -8,6 +8,23 @@ namespace AllInOne.CommunityPatch;
 // Use the game's interpolation functions and keep the horizontal/vertical order.
 internal sealed class TerrainGrid
 {
+	// Scratch belongs to one session under CpuWork's exclusive reservation.
+	// Masks and published lists always belong to the individual tile.
+	internal sealed class Scratch
+	{
+		internal readonly float[] Heights, X, Z, Weight;
+		internal Scratch(int width)
+		{
+			int length = width + 1;
+			Heights = new float[length * length];
+			X = new float[length];
+			Z = new float[length];
+			Weight = new float[length];
+			for (int i = 0; i < length; ++i)
+				Weight[i] = DUtils.SmoothStep(0f, 1f, (float)((double)i / width));
+		}
+	}
+
 	internal readonly float[] Heights;
 	internal readonly Color[] Masks;
 	private readonly float[] x, z, weight;
@@ -16,11 +33,11 @@ internal sealed class TerrainGrid
 	private readonly int side;
 
 	internal TerrainGrid(int width, float scale, Vector3 origin, bool distant, Biome a, Biome b, Biome c, Biome d,
-		ref float[] scratch)
+		ref Scratch scratch)
 	{
 		side = width + 1;
-		if (scratch == null || scratch.Length != side * side) scratch = new float[side * side];
-		Heights = scratch;
+		if (scratch == null || scratch.X.Length != side) scratch = new Scratch(width);
+		Heights = scratch.Heights;
 		Masks = new Color[side * side];
 		this.distant = distant;
 		this.a = a;
@@ -28,15 +45,14 @@ internal sealed class TerrainGrid
 		this.c = c;
 		this.d = d;
 		uniform = a == b && a == c && a == d;
-		x = new float[side];
-		z = new float[side];
-		weight = new float[side];
+		x = scratch.X;
+		z = scratch.Z;
+		weight = scratch.Weight;
 		for (int i = 0; i < side; i++)
 		{
 			double step = (double)i * scale;
 			x[i] = (float)(origin.x + step);
 			z[i] = (float)(origin.z + step);
-			weight[i] = DUtils.SmoothStep(0f, 1f, (float)((double)i / width));
 		}
 	}
 

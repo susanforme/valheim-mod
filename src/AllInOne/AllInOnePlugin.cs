@@ -86,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.14";
+	public const string PluginVersion = "48.1.15";
 
 	internal static ModLog Log;
 
@@ -599,7 +599,16 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		Settings.PollServerConfig();
 		bool playing = CommunityPatch.WorldBudget.BeginFrame();
 		PerformanceMetrics.Poll(playing);
-		if (PerformanceMetrics.Enabled && !Settings.Dedicated) RenderTimings.Poll(playing);
+		if (PerformanceMetrics.Enabled && !Settings.Dedicated)
+		{
+			RenderTimings.Poll(playing);
+			if (playing && Application.isFocused)
+			{
+				var zone = ZoneSystem.GetZone(ZNet.instance.GetReferencePosition());
+				CrossingTrace.Observe(Time.frameCount, zone.x, zone.y);
+			}
+			else CrossingTrace.Reset();
+		}
 		CommunityPatch.ZdoWrites.Poll();
 		CommunityPatch.ZdoReads.Poll();
 		CommunityPatch.TerrainJobs.Poll();

@@ -1,5 +1,40 @@
 namespace AllInOne.CommunityPatch;
 
+// The normal scan finishes once per zone. A player can turn back after the
+// ten-second lease expired. Revisit just the incoming row while approaching it.
+internal struct BoundaryLead
+{
+	private float x, z;
+	private bool sampled;
+
+	internal bool Approach(float px, float pz, float centerX, float centerZ, float size, out int dx, out int dz)
+	{
+		dx = dz = 0;
+		if (!sampled)
+		{
+			sampled = true;
+			x = px;
+			z = pz;
+			return false;
+		}
+		float vx = px - x, vz = pz - z;
+		if (vx * vx + vz * vz < .0625f) return false;
+		x = px;
+		z = pz;
+		if (!(size > 0) || vx * vx + vz * vz > size * size / 4) return false;
+		float ax = px - centerX, az = pz - centerZ;
+		float threshold = size * .3125f;
+		if (ax * vx > 0 && System.Math.Abs(ax) >= threshold) dx = ax > 0 ? 1 : -1;
+		if (az * vz > 0 && System.Math.Abs(az) >= threshold) dz = az > 0 ? 1 : -1;
+		if (dx != 0 && dz != 0)
+		{
+			if (System.Math.Abs(ax) >= System.Math.Abs(az)) dz = 0;
+			else dx = 0;
+		}
+		return dx != 0 || dz != 0;
+	}
+}
+
 // A bounded scan of the near cells and the next ring, nearest first. Each
 // player advances independently and gets a fresh pass when changing zones.
 internal struct LocationLead

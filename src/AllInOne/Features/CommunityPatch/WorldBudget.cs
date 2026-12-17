@@ -17,6 +17,8 @@ internal static class WorldBudget
 	private static FrameBudget locations;
 	private static ProxyPacing proxies;
 	private static float lastSweep, nextPrune;
+	private static int? houseWaiting;
+	internal static bool HouseDue => houseWaiting.HasValue && unchecked((uint)(Time.frameCount - houseWaiting.Value)) <= 1;
 
 	internal static bool BeginFrame()
 	{
@@ -34,6 +36,7 @@ internal static class WorldBudget
 		pending = new();
 		locations = default;
 		proxies = default;
+		houseWaiting = null;
 		FrameBudget.Reset();
 		SceneCleanup.Reset();
 		LocationWarmup.Reset();
@@ -113,12 +116,16 @@ internal static class WorldBudget
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
-	private static void AllInOne_Begin(ZoneSystem __instance, int hash, out bool __state)
+	private static void AllInOne_Begin(ZoneSystem __instance, int hash, Vector3 __2, out bool __state)
 	{
 		__state = Settings.Ready && Rules.Locations > 0;
 		if (!__state) return;
 		BeginLocation();
-		if (LocationWarmup.Large(__instance.GetLocation(hash))) proxies.Charge(Time.frameCount);
+		var location = __instance.GetLocation(hash);
+		if (!LocationWarmup.Large(location)) return;
+		proxies.Charge(Time.frameCount);
+		if (!Settings.Dedicated && LocationLead.HeavyHouse(location.m_prefabName ?? location.m_name))
+			LocationWarmup.Remember(__instance, __2, hash);
 	}
 
 	[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
@@ -154,9 +161,13 @@ internal static class WorldBudget
 		__result = proxies.Delay(frame, immediate > 0, placing > 0, LocationWarmup.Large(location),
 			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations), ref wait.First,
 			house && (SceneCreation.InBatch || SceneCreation.CreatedThisFrame),
-			house && Time.unscaledDeltaTime > 1f / 60f);
+			house && (Time.unscaledDeltaTime > 1f / 60f || FrameBudget.Busy || TerrainRebuilds.RebuiltThisFrame));
 		if (!__result) pending.Remove(current);
-		else if (house && PerformanceMetrics.Enabled) StreamingStats.House();
+		else if (house)
+		{
+			houseWaiting = frame;
+			if (PerformanceMetrics.Enabled) StreamingStats.House();
+		}
 	}
 
 	internal static bool Sweep()

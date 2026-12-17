@@ -244,6 +244,31 @@ namespace AllInOne.CommunityPatch
         static void TraceChecks()
         {
             var log = AllInOnePlugin.Log;
+            var proxy = new CreationTrace { FirstAwake = 110, LastAwake = 175 };
+            proxy.SetWindow(100, 200);
+            Assert(proxy.BeforeAwake == 10 && proxy.AfterAwake == 25, "proxy clone boundaries");
+            proxy.SetWindow(125, 180);
+            Assert(proxy.BeforeAwake == -1 && proxy.AfterAwake == -1, "unrelated Awake leaked into clone");
+            var samples = new FrameTrace.Sample[Enum.GetValues<Phase>().Length];
+            int baseline = log.DebugCount;
+            CrossingTrace.Observe(1, -5, 0);
+            CrossingTrace.Observe(2, -4, 0);
+            for (int frame = 2; frame < 14; ++frame)
+            {
+                CrossingTrace.Observe(frame, -4, 0);
+                samples[(int)Phase.NearObject].Calls = frame == 8 ? 3 : 0;
+                samples[(int)Phase.DistantObject].Calls = frame == 2 ? 2 : 0;
+                CrossingTrace.Accumulate(frame, .1f, samples);
+            }
+            Assert(log.DebugCount == baseline + 3 && log.Debug[baseline].Contains("(-4,0)") &&
+                log.Debug[baseline].Contains("0–400 ms") && log.Debug[baseline+2].Contains("800–1200 ms") &&
+                log.Debug[baseline].Contains((-1d).ToString("F1") + " ms") &&
+                log.Debug[baseline+1].Contains(600d.ToString("F1") + " ms"),
+                "crossing windows did not align to the first frame");
+            CrossingTrace.Observe(14, -5, 0);
+            CrossingTrace.Reset();
+            CrossingTrace.Accumulate(14, .5f, samples);
+            Assert(log.DebugCount == baseline + 3, "incomplete window survived exit");
             int previous = log.DebugCount;
             long ms = System.Diagnostics.Stopwatch.Frequency / 1000;
             Assert(FrameTrace.Begin() == 0, "timing while disabled");
@@ -257,6 +282,9 @@ namespace AllInOne.CommunityPatch
             Time.frameCount++;
             FrameTrace.DeferTile();
             FrameTrace.Record(Phase.UpdateCamera, 103, ms);
+            var house = CreationTrace.Begin();
+            house.Instantiate = 17 * ms;
+            Assert(house.Finish(Phase.ProxyInstantiate, house.Instantiate), "proxy peak");
             FrameTrace.Record(Phase.CreateObjectsSorted, 104, ms);
             FrameTrace.Backlog(Phase.CreateObjectsSorted, 372);
             var create = CreationTrace.Begin();
@@ -280,6 +308,8 @@ namespace AllInOne.CommunityPatch
             Time.unscaledDeltaTime = .05f;
             PerformanceMetrics.Poll();
             Assert(log.DebugCount == previous + 2 && log.Debug.Last().Contains("UpdateCamera") &&
+                log.Debug.Last().Contains("ProxyInstantiate") && log.Debug.Last().Contains("TraceFormat") &&
+                log.Debug.Last().Contains("TraceWrite") &&
                 log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.budget", 2d, 1d)) &&
                 log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.deferredTiles", 1)) &&
                 log.Debug.Last().Contains("Poke(2) ×2") && log.Debug.Last().Contains("372") &&

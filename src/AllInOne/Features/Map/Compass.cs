@@ -228,30 +228,39 @@ internal static class Compass
 		if (warmTitles)
 		{
 			warmTitles = false;
-			string text = Loc.T("Compass.m", "0123456789", 0);
+			string text = Loc.T("Compass.m", "0123456789", 0) + fallbackIcon.text;
 			foreach (var title in Titles) text += title.text;
 			label.font.RequestCharactersInTexture(text, label.fontSize, label.fontStyle);
 			return;
 		}
-		if (!fullNames.Value || Prepared.Count >= 128 || Marks.Count == 0 || Time.unscaledDeltaTime > .020f || FrameBudget.RemainingMs <= 0) return;
+		if (!fullNames.Value || Prepared.Count >= 128 || Marks.Count == 0 || Time.unscaledDeltaTime > .020f ||
+			FrameBudget.Busy || FrameBudget.RemainingMs <= 0) return;
 		var cam = Utils.GetMainCamera();
 		if (!cam) return;
 		float heading = (facePlayer.Value ? player.transform : cam.transform).eulerAngles.y;
 		// A fast turn can cover many pins between refreshes. Warm the next
 		// likely focus first, using distance only to break ties.
-		float best = float.MaxValue;
-		string next = null;
+		float best = float.MaxValue, other = float.MaxValue;
+		string next = null, second = null;
 		for (int i = Marks.Count - 1; i >= 0; --i)
 		{
 			string text = Marks[i].Name;
 			if (string.IsNullOrEmpty(text) || text.Length > 48 || Prepared.Contains(text)) continue;
 			float angle = Mathf.Abs(Mathf.DeltaAngle(heading, Marks[i].Angle));
-			if (angle >= best) continue;
+			if (angle >= other || text == next) continue;
+			if (angle >= best) { other = angle; second = text; continue; }
+			other = best;
+			second = next;
 			best = angle;
 			next = text;
 		}
 		if (next == null) return;
 		Prepared.Add(next);
+		if (second != null && Prepared.Count < 128 && next.Length + second.Length <= 48)
+		{
+			Prepared.Add(second);
+			next += second;
+		}
 		label.font.RequestCharactersInTexture(next, label.fontSize, label.fontStyle);
 	}
 

@@ -50,11 +50,11 @@ static class AdaptiveBudgetChecks
             Check(FrameBudget.CreationMs(true, 4) == 0, "catch-up restarted an exhausted budget");
             FrameBudget.Advance(++Time.frameCount, 40, 4, false);
             double reduced = FrameBudget.RemainingMs;
-            Check(reduced > 0 && reduced < .5, "reduce on a hitch");
+            Check(reduced > 0 && reduced < .5 && FrameBudget.Busy, "reduce on a hitch");
             FrameBudget.Advance(++Time.frameCount, 5, 4, false);
             Check(FrameBudget.RemainingMs > reduced && FrameBudget.RemainingMs < .6, "recover gradually");
             for (int i = 0; i < 300; ++i) FrameBudget.Advance(++Time.frameCount, 5, 4, false);
-            Check(Near(FrameBudget.RemainingMs, .8), "return to steady cadence");
+            Check(Near(FrameBudget.RemainingMs, .8) && !FrameBudget.Busy, "return to steady cadence");
             int before = Stopwatch.Reads;
             using (new FrameTrace.Budgeted(Phase.SpawnZone))
             {

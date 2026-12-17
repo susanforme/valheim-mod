@@ -13,14 +13,15 @@ internal enum Phase
 	SnapPoints, RecipeCache, RecipeFilter, ShipMapInject, ShipMapSave, TransportCapture, TransportArrival,
 	Regenerate, RebuildCollisionMesh, RebuildRenderMesh, CompassDraw, CompassScale, CompassTitles,
 	CompassIcons, CompassFocus, CompassGlyphs, CompassFormat, CompassLabel, PartyLookup, PartyUpdate,
-	RenderEnable, LocationAwake, CaveRemesh, PrefabInspect,
+	RenderEnable, LocationAwake, CaveRemesh, PrefabInspect, EffectCreate, TerrainSync,
 	UpdateSpawning, WorldSpawnRules, GetPlayersInZone, UpdateSpawnList, SpawnAttract, SpawnSectors,
 	SpawnCount, FindBaseSpawnPoint, IsSpawnPointGood, HaveInstanceInRange, SpawnLog, Spawn,
 	SpawnInstantiate, SpawnCharacterAwake, SpawnHumanoidAwake, SpawnBaseAIAwake, SpawnEquipItem,
 	SpawnSetLevel, SpawnHumanoidStart, SpawnStartEquip, CllcAwake, CllcLevel, CllcPostfix, UpdateCamera, DisplayCamera, BuildCamera, BlueprintCamera, ArcheryCamera,
 	DiveCamera, AllInOneUpdate, ClientTick, AllInOneLateUpdate, PerformanceLog,
 	MonoFixed, MonoUpdate, MonoLate, ZoneUpdate, NetUpdate, ClutterLate, AutoPickup,
-	BuildingWear, BaseAI, CharacterFixed, SyncFixed, EffectAreaFixed, InstanceDraw, Lights
+	BuildingWear, BaseAI, CharacterFixed, SyncFixed, EffectAreaFixed, InstanceDraw, Lights,
+	TraceFormat, TraceWrite
 }
 
 // Main thread only. Unity reports the interval for frame N at the start of N+1.
@@ -56,7 +57,7 @@ internal static class FrameTrace
 		internal int Index = -1;
 		internal double BudgetMs;
 		internal long BudgetTicks;
-		internal CreationTrace Near, Far;
+		internal CreationTrace Near, Far, Proxy;
 		internal int TileCount, Deferred, CreatureCount, Current = -1;
 		internal readonly Creature[] Creatures = new Creature[8];
 		internal readonly Tile[] Tiles = new Tile[24];
@@ -69,7 +70,7 @@ internal static class FrameTrace
 			Index = index;
 			TileCount = Deferred = CreatureCount = 0;
 			BudgetMs = BudgetTicks = 0;
-			Near = Far = default;
+			Near = Far = Proxy = default;
 			Current = -1;
 		}
 	}
@@ -77,11 +78,13 @@ internal static class FrameTrace
 	private static readonly Frame[] Frames = { new(), new() };
 	private static FrameIntervals intervals;
 	private static StringBuilder details;
+	private static readonly object[] phaseArgs = new object[5];
 	private static readonly string[] PhaseNames = Enum.GetNames(typeof(Phase));
 	private static int? playingFrame;
 	internal static void Reset()
 	{
 		playingFrame = null;
+		CrossingTrace.Reset();
 		details = null;
 		intervals?.Clear();
 		foreach (var frame in Frames) frame.Clear(-1);
@@ -259,6 +262,7 @@ internal static class FrameTrace
 		var frame = CurrentFrame();
 		if (phase == Phase.NearObject) frame.Near = peak;
 		else if (phase == Phase.DistantObject) frame.Far = peak;
+		else if (phase == Phase.ProxyInstantiate) frame.Proxy = peak;
 	}
 
 	internal static void Backlog(Phase phase, int pending)
@@ -303,7 +307,11 @@ internal static class FrameTrace
 		bool continuous = playing && playingFrame == index;
 		playingFrame = playing ? Time.frameCount : null;
 		if (index < 0 || frame.Index != index) return;
-		if (continuous && !Settings.Dedicated) RenderTimings.Accumulate(index, frame.Samples);
+		if (continuous && !Settings.Dedicated)
+		{
+			RenderTimings.Accumulate(index, frame.Samples);
+			CrossingTrace.Accumulate(index, Time.unscaledDeltaTime, frame.Samples);
+		}
 		frame.Index = -1;
 		double duration = Time.unscaledDeltaTime * 1000d;
 		if (continuous)
@@ -318,8 +326,11 @@ internal static class FrameTrace
 			report = frame.Samples[i].Total >= threshold;
 		if (!report || !AllInOnePlugin.Log.DebugEnabled) return;
 
+		long format = Begin();
 		if (details == null || details.Capacity > 16384) details = new StringBuilder(2048);
 		else details.Clear();
+		details.AppendFormat(Loc.T("CommunityPatch.perf.frame"), index, duration, Stopwatch.Frequency, "", DateTime.Now, format);
+		string phaseFormat = Loc.T("CommunityPatch.perf.phase");
 		double ms = 1000d / Stopwatch.Frequency;
 		if (frame.BudgetMs > 0)
 			details.Append(Loc.T("CommunityPatch.perf.budget", frame.BudgetTicks * ms, frame.BudgetMs));
@@ -327,7 +338,12 @@ internal static class FrameTrace
 		{
 			ref var s = ref frame.Samples[i];
 			if (s.Calls == 0) continue;
-			details.AppendFormat(Loc.T("CommunityPatch.perf.phase"), PhaseNames[i], s.Calls, s.Total * ms, s.Peak * ms, s.Start);
+			phaseArgs[0] = PhaseNames[i];
+			phaseArgs[1] = s.Calls;
+			phaseArgs[2] = s.Total * ms;
+			phaseArgs[3] = s.Peak == s.Total ? phaseArgs[2] : s.Peak * ms;
+			phaseArgs[4] = s.Start;
+			details.AppendFormat(phaseFormat, phaseArgs);
 			if ((Phase)i is Phase.SpawnSectors or Phase.SpawnCount)
 				details.Append(Loc.T("CommunityPatch.spawn.cacheFrame", s.Inspected, s.Hits));
 			if (s.Collections > 0) details.Append(Loc.T("CommunityPatch.spawn.gc", s.Collections));
@@ -340,6 +356,7 @@ internal static class FrameTrace
 		}
 		frame.Near.Append(details, Phase.NearObject, ms);
 		frame.Far.Append(details, Phase.DistantObject, ms);
+		frame.Proxy.Append(details, Phase.ProxyInstantiate, ms);
 		for (int i = 0; i < frame.TileCount; ++i)
 		{
 			ref var tile = ref frame.Tiles[i];
@@ -355,6 +372,9 @@ internal static class FrameTrace
 		if (frame.CreatureCount > frame.Creatures.Length)
 			details.Append(Loc.T("CommunityPatch.spawn.omitted", frame.CreatureCount - frame.Creatures.Length));
 		if (frame.Deferred > 0) details.Append(Loc.T("CommunityPatch.perf.deferredTiles", frame.Deferred));
-		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.frame", index, duration, Stopwatch.Frequency, details, DateTime.Now, Stopwatch.GetTimestamp()));
+		string message = details.ToString();
+		Record(Phase.TraceFormat, format);
+		using var write = Measure(Phase.TraceWrite);
+		AllInOnePlugin.Log.LogDebug(message);
 	}
 }

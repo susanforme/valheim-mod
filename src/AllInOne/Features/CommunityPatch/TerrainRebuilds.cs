@@ -18,11 +18,14 @@ internal static class TerrainRebuilds
 	private static ConditionalWeakTable<Heightmap, Tile> tiles = new();
 	private static TileBudget budget;
 	private static bool compatible;
+	private static int? rebuilt;
+	internal static bool RebuiltThisFrame => rebuilt == Time.frameCount;
 
 	internal static void Reset()
 	{
 		tiles = new();
 		budget = default;
+		rebuilt = null;
 		compatible = false;
 	}
 
@@ -92,8 +95,10 @@ internal static class TerrainRebuilds
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("Regenerate")]
-	private static void Start(Heightmap __instance, out Rebuild __state)
+	private static void AllInOne_StartRebuild(Heightmap __instance, out Rebuild __state)
 	{
+		if (FrameBudget.Adaptive && __instance.m_regenRequest != Heightmap.RegenRequest.PaintOnly)
+			rebuilt = Time.frameCount;
 		__state = new Rebuild { Timer = PerformanceMetrics.Start() };
 		if (tiles.TryGetValue(__instance, out var tile))
 		{

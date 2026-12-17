@@ -8,6 +8,7 @@ namespace AllInOne.CommunityPatch;
 internal static class StreamingDiagnostics
 {
 	private static Harmony hooks;
+	internal static int MainThread { get; private set; }
 	internal static volatile bool Refresh;
 
 	internal static void Poll()
@@ -34,6 +35,7 @@ internal static class StreamingDiagnostics
 			WorldFrameTimings.Reset();
 			return;
 		}
+		MainThread = Environment.CurrentManagedThreadId;
 		hooks = new Harmony(QueryHooks.TimingOwner);
 		void Attach(Type type)
 		{

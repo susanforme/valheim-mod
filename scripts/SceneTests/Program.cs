@@ -27,6 +27,10 @@ Check(!costs.Delay(1, true, false, 8, .8, false), "spare frame time");
 for (int i = 0; i < 8; i++)
     Check(costs.Delay(1, true, false, 14, .8, false) == (i % 4 != 3), "bounded distant wait");
 Check(!costs.Delay(1, true, true, 30, 0, true), "quota fairness must survive prediction");
+for (int i = 0; i < 8; i++)
+    Check(costs.Delay(1, true, false, 8, 1, false, busy: true) == (i % 4 != 3), "house reservation starved a tree");
+Check(!costs.Delay(2, true, false, 8, 1, false, busy: true) &&
+    !costs.Delay(1, true, false, 8, 1, true, busy: true), "retaining cheap or guaranteed distant work");
 for (int i = 0; i < 8; i++) costs.Observe(1, 200);
 Check(!costs.Delay(1, true, true, 30, 0, false), "transient spike");
 costs.Observe(1, 4700);

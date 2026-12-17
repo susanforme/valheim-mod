@@ -21,7 +21,7 @@ internal struct CreationTrace
 	[DllImport("kernel32.dll")]
 	private static extern bool QueryThreadCycleTime(IntPtr thread, out ulong value);
 
-	private static ulong ReadCycles()
+	internal static ulong ReadCycles()
 	{
 		if (!supported) return 0;
 		try
@@ -40,9 +40,16 @@ internal struct CreationTrace
 		return new CreationTrace { Session = session, cycles = ReadCycles(), Start = Stopwatch.GetTimestamp() };
 	}
 
-	internal bool Finish(Phase phase)
+	internal void SetWindow(long start, long end)
 	{
-		if (Session == 0 || Session != PerformanceMetrics.Session || !FrameTrace.Record(phase, Start)) return false;
+		bool timed = FirstAwake >= start && LastAwake >= FirstAwake && LastAwake <= end;
+		BeforeAwake = timed ? FirstAwake - start : -1;
+		AfterAwake = timed ? end - LastAwake : -1;
+	}
+
+	internal bool Finish(Phase phase, long elapsed = -1)
+	{
+		if (Session == 0 || Session != PerformanceMetrics.Session || !FrameTrace.Record(phase, Start, elapsed)) return false;
 		ulong end = cycles == 0 ? 0 : ReadCycles();
 		cycles = end > cycles ? end - cycles : 0;
 		FrameTrace.Creation(phase, this);

@@ -41,6 +41,7 @@ internal struct CreationBudget(int milliseconds, int count = 0)
 	private long deadline;
 	internal long PassStart { get; set; }
 	internal int Candidates { get; set; }
+	internal bool NearListReady;
 	internal int Created { get; set; }
 	internal bool Protected;
 	internal bool Active => duration > 0 || maximum > 0;
@@ -156,10 +157,10 @@ internal sealed class PrefabCosts
 	// Preserve near order: the first eligible object can always progress.
 	// Distant work can wait on slow frames, but never indefinitely. The
 	// vanilla entry quota has already been checked, including DistantTurn.
-	internal bool Delay(int id, bool distant, bool started, double interval, double remaining, bool forced)
+	internal bool Delay(int id, bool distant, bool started, double interval, double remaining, bool forced, bool busy = false)
 	{
 		if (!milliseconds.TryGetValue(id, out double cost) || forced ||
-			(!started || remaining >= cost) && (!distant || remaining > 0 && interval + cost < 1000d / 60))
+			(!started || remaining >= cost) && (!distant || !busy && remaining > 0 && interval + cost < 1000d / 60))
 		{
 			if (distant) waits = 0;
 			return false;

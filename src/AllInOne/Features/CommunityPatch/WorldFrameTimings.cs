@@ -55,13 +55,16 @@ namespace AllInOne.CommunityPatch
 			Zone(Phase.PlaceVegetation, __state, zoneID, mode);
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "SpawnLocation")]
-		private static void AllInOne_StartLocation(out long __state) => __state = FrameTrace.Begin();
+		private static void AllInOne_StartLocation(out (long, CreationTrace) __state) => __state = (FrameTrace.Begin(), Current);
+
+		[HarmonyFinalizer, HarmonyPatch(typeof(ZoneSystem), "SpawnLocation")]
+		private static void AllInOne_RestoreTrace((long, CreationTrace) __state) => Current = __state.Item2;
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "SpawnLocation")]
-		private static void AllInOne_EndLocation(long __state, ZoneSystem.ZoneLocation location, Vector3 pos, ZoneSystem.SpawnMode mode)
+		private static void AllInOne_EndLocation((long, CreationTrace) __state, ZoneSystem.ZoneLocation location, Vector3 pos, ZoneSystem.SpawnMode mode)
 		{
 			var phase = mode == ZoneSystem.SpawnMode.Client ? Phase.SpawnProxyLocation : Phase.SpawnLocation;
-			if (!FrameTrace.Record(phase, __state)) return;
+			if (!FrameTrace.Record(phase, __state.Item1)) return;
 			var zone = ZoneSystem.GetZone(pos);
 			FrameTrace.Peak(phase, location?.m_prefabName ?? location?.m_name, zone.x, zone.y, Mode(mode));
 		}
@@ -88,22 +91,35 @@ namespace AllInOne.CommunityPatch
 				return code;
 			code[index + 4].opcode = OpCodes.Call;
 			code[index + 4].operand = QueryHooks.Unique(typeof(WorldFrameTimings), nameof(ActivateProxy));
-			var start = generator.DeclareLocal(typeof(long));
+			var start = generator.DeclareLocal(typeof(CreationTrace));
 			code.InsertRange(index + 1, new[] {
 				new CodeInstruction(OpCodes.Ldloc, start), new CodeInstruction(OpCodes.Ldarg_1),
 				new CodeInstruction(OpCodes.Call, QueryHooks.Unique(typeof(WorldFrameTimings), nameof(EndClone)))
 			});
 			code.InsertRange(index, new[] {
-				new CodeInstruction(OpCodes.Call, QueryHooks.Unique(typeof(FrameTrace), nameof(FrameTrace.Begin))),
+				new CodeInstruction(OpCodes.Call, QueryHooks.Unique(typeof(WorldFrameTimings), nameof(BeginClone))),
 				new CodeInstruction(OpCodes.Stloc, start)
 			});
 			ProxyPatched = true;
 			return code;
 		}
 
-		private static void EndClone(long start, ZoneSystem.ZoneLocation location)
+		private static CreationTrace BeginClone()
 		{
-			if (FrameTrace.Record(Phase.ProxyInstantiate, start))
+			var previous = Current;
+			Current = CreationTrace.Begin();
+			return previous;
+		}
+
+		private static void EndClone(CreationTrace previous, ZoneSystem.ZoneLocation location)
+		{
+			var trace = Current;
+			Current = previous;
+			if (trace.Session == 0) return;
+			long end = Stopwatch.GetTimestamp();
+			trace.Instantiate = end - trace.Start;
+			trace.SetWindow(trace.Start, end);
+			if (trace.Finish(Phase.ProxyInstantiate, trace.Instantiate))
 			{
 				if (location.m_prefab.IsLoaded && location.m_prefab.Asset)
 					Inspect(location.m_prefab.Asset, location.m_prefabName ?? location.m_name);
@@ -144,6 +160,25 @@ namespace AllInOne.CommunityPatch
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZNetScene), "RemoveObjects")]
 		private static void AllInOne_EndRemove(FrameTrace.Scope __state) => __state.Dispose();
+
+		[HarmonyPrefix, HarmonyPatch(typeof(EffectList), "Create")]
+		private static void AllInOne_StartEffect(out long __state) =>
+			__state = System.Environment.CurrentManagedThreadId == StreamingDiagnostics.MainThread ? FrameTrace.Begin() : 0;
+
+		[HarmonyPostfix, HarmonyPatch(typeof(EffectList), "Create")]
+		private static void AllInOne_EndEffect(long __state, GameObject[] __result)
+		{
+			if (!FrameTrace.Record(Phase.EffectCreate, __state) || __result == null || __result.Length == 0 ||
+				Stopwatch.GetTimestamp() - __state < FrameBudget.Ticks(4)) return;
+			if (__result[0]) FrameTrace.Peak(Phase.EffectCreate, __result[0].name);
+		}
+
+		[HarmonyPrefix, HarmonyPatch(typeof(HeightmapBuilder), "RequestTerrainSync")]
+		private static void AllInOne_StartSync(out long __state) =>
+			__state = System.Environment.CurrentManagedThreadId == StreamingDiagnostics.MainThread ? FrameTrace.Begin() : 0;
+
+		[HarmonyPostfix, HarmonyPatch(typeof(HeightmapBuilder), "RequestTerrainSync")]
+		private static void AllInOne_EndSync(long __state) => FrameTrace.Record(Phase.TerrainSync, __state);
 
 		private static Phase objectPhase;
 
@@ -278,9 +313,7 @@ namespace AllInOne.CommunityPatch
 			Current.Instantiate += end - start;
 			if (Current.Session == PerformanceMetrics.Session)
 			{
-				bool timed = Current.FirstAwake >= start && Current.LastAwake <= end;
-				Current.BeforeAwake = timed ? Current.FirstAwake - start : -1;
-				Current.AfterAwake = timed ? end - Current.LastAwake : -1;
+				Current.SetWindow(start, end);
 				string name = StreamingStats.First(objectPhase, Current.Hash) ? prefab.name : null;
 				var inspect = StreamingStats.Clone(objectPhase, Current.Hash, name, end - start,
 					Current.BeforeAwake, Current.AfterAwake);

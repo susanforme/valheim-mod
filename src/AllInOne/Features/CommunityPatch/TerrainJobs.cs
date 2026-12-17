@@ -20,7 +20,7 @@ internal static class TerrainJobs
 		internal int MetricsSession = PerformanceMetrics.Session;
 		internal long Calls, Total, Peak, Points;
 		// CpuWork grants exclusive use. Each tile gets its own List copy and mask.
-		internal float[] NearHeights, FarHeights;
+		internal TerrainGrid.Scratch Near, Far;
 	}
 
 	private static volatile Session current;
@@ -84,8 +84,8 @@ internal static class TerrainJobs
 			if (map != null && !map.IsReady) return false;
 			var islands = session.Islands;
 			if (islands != null && !islands.Outside(origin, data.m_width, data.m_scale)) return false;
-			ref var heights = ref (data.m_distantLod ? ref session.FarHeights : ref session.NearHeights);
-			var grid = new TerrainGrid(data.m_width, data.m_scale, origin, data.m_distantLod, a, b, c, d, ref heights);
+			ref var scratch = ref (data.m_distantLod ? ref session.Far : ref session.Near);
+			var grid = new TerrainGrid(data.m_width, data.m_scale, origin, data.m_distantLod, a, b, c, d, ref scratch);
 			var workers = BiomeMap.CreateWorkers(source, CpuWork.Limit);
 			try { CpuWork.Run(workers.Length, i => grid.Fill(workers[i], i, workers.Length)); }
 			finally { foreach (var worker in workers) worker.m_riverCacheLock.Dispose(); }
