@@ -6,6 +6,7 @@ using HarmonyLib;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using ValheimCommon.Performance;
 
 namespace Warrior_Glory;
 
@@ -47,19 +48,10 @@ public static class WarriorTechniqueSystem
 		public bool ProgressGranted;
 	}
 
-	private sealed class UiPresetDef
-	{
-		public float PosX;
-		public float PosY;
-		public float IconScale;
-		public float TextOffsetX;
-		public float TextOffsetY;
-		public int TextFontSize;
-		public string TextColor;
-	}
-
 	private sealed class SlotRefs
 	{
+		public EquipmentHudPreset? AppliedPreset;
+		public readonly ProgressText Progress = new();
 		public RectTransform Root;
 		public Image Icon;
 		public GameObject CooldownObject;
@@ -1325,9 +1317,9 @@ public static class WarriorTechniqueSystem
 		return null;
 	}
 
-	private static UiPresetDef BuildUiPreset()
+	private static EquipmentHudPreset BuildUiPreset()
 	{
-		return new UiPresetDef
+		return new EquipmentHudPreset
 		{
 			PosX = WarriorTechniqueSystemConfigs.GetUiPosX(),
 			PosY = WarriorTechniqueSystemConfigs.GetUiPosY(),
@@ -1438,6 +1430,7 @@ public static class WarriorTechniqueSystem
 		}
 		if (!_rootObject.activeSelf)
 		{
+			if (_techniqueSlot != null) _techniqueSlot.AppliedPreset = null;
 			_rootObject.SetActive(value: true);
 		}
 		if (!WarriorTechniqueSystemConfigs.IsCustomUiEnabled())
@@ -1466,10 +1459,10 @@ public static class WarriorTechniqueSystem
 	{
 		if (_techniqueSlot != null)
 		{
-			UiPresetDef preset = BuildUiPreset();
+			EquipmentHudPreset preset = BuildUiPreset();
 			ApplyPreset(_techniqueSlot, preset);
 			Sprite techniqueSprite = GetTechniqueSprite(data.TechniqueType, data.IsReady);
-			string text = (data.IsReady ? Localize("$ready_DO") : $"{data.CurrentProgress}/{data.MaxProgress}");
+			string text = data.IsReady ? Localize("$ready_DO") : _techniqueSlot.Progress.Format(data.CurrentProgress, data.MaxProgress);
 			SetSlotVisible(_techniqueSlot, visible: true);
 			if (_techniqueSlot.Icon != null && _lastUiSprite != techniqueSprite)
 			{
@@ -1489,9 +1482,9 @@ public static class WarriorTechniqueSystem
 		}
 	}
 
-	private static void ApplyPreset(SlotRefs slot, UiPresetDef preset)
+	private static void ApplyPreset(SlotRefs slot, EquipmentHudPreset preset)
 	{
-		if (slot != null && !(slot.Root == null) && preset != null)
+		if (slot != null && !(slot.Root == null) && slot.AppliedPreset != preset)
 		{
 			slot.Root.anchorMin = new Vector2(0f, 0f);
 			slot.Root.anchorMax = new Vector2(0f, 0f);
@@ -1519,6 +1512,7 @@ public static class WarriorTechniqueSystem
 			{
 				slot.CooldownObject.SetActive(value: false);
 			}
+			slot.AppliedPreset = preset;
 		}
 	}
 
@@ -1539,6 +1533,7 @@ public static class WarriorTechniqueSystem
 	{
 		if (!(slot?.Root == null) && slot.Root.gameObject.activeSelf != visible)
 		{
+			if (!visible) slot.AppliedPreset = null;
 			slot.Root.gameObject.SetActive(visible);
 		}
 	}

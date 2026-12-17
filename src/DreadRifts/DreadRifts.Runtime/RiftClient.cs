@@ -44,6 +44,8 @@ internal sealed class RiftClient
 	private float nextRestedCheck;
 	internal ShopQuote ShopOffer;
 	private readonly Dictionary<long, ArenaRescueMarker> rescueMarkers = new Dictionary<long, ArenaRescueMarker>();
+	private readonly List<Member> rescueTargets = new();
+	private readonly List<long> expiredMarkers = new();
 	private float nextRescueCheck;
 	private float nextPerkHeal;
 	private RiftRequest pendingPurchase;
@@ -148,19 +150,20 @@ internal sealed class RiftClient
 		}
 	}
 
-	public Member Own => Run?.Members.FirstOrDefault((Member x) => x.PlayerId == PlayerId);
-	public long ServerNow => RiftWire.Now + clockOffset;
-	public bool InTrial
+	public Member Own
 	{
 		get
 		{
-			if (Own != null)
-			{
-				return Own.Present;
-			}
-			return false;
+			var members = Run?.Members;
+			if (members == null || members.Count == 0) return null;
+			long playerId = PlayerId;
+			foreach (var member in members)
+				if (member.PlayerId == playerId) return member;
+			return null;
 		}
 	}
+	public long ServerNow => RiftWire.Now + clockOffset;
+	public bool InTrial => Own?.Present == true;
 
 	public bool BetweenLevels
 	{
@@ -349,25 +352,7 @@ internal sealed class RiftClient
 		if (Time.unscaledTime >= nextRescueCheck)
 		{
 			nextRescueCheck = Time.unscaledTime + 0.2f;
-			Member[] array = ((InTrial && Run.Phase == RunPhase.Combat && !Own.Dead) ? Run.Members.Where((Member m) => m.PlayerId != PlayerId && m.Dead && m.Connected && m.Present && m.DeathPosition != null && m.RespawnAtMs > ServerNow).ToArray() : new Member[0]);
-			KeyValuePair<long, ArenaRescueMarker>[] array2 = rescueMarkers.ToArray();
-			for (int num = 0; num < array2.Length; num++)
-			{
-				KeyValuePair<long, ArenaRescueMarker> pair = array2[num];
-				if (!array.Any((Member m) => m.PlayerId == pair.Key && m.DeathSerial == pair.Value.Member.DeathSerial))
-				{
-					UnityEngine.Object.Destroy(pair.Value.gameObject);
-					rescueMarkers.Remove(pair.Key);
-				}
-			}
-			Member[] array3 = array;
-			foreach (Member member in array3)
-			{
-				if (!rescueMarkers.ContainsKey(member.PlayerId))
-				{
-					rescueMarkers[member.PlayerId] = ArenaRescueMarker.Create(member, Run.Id);
-				}
-			}
+			RefreshRescueMarkers();
 		}
 		if (!(Time.unscaledTime >= nextPerkHeal))
 		{
@@ -381,6 +366,50 @@ internal sealed class RiftClient
 			{
 				player.Heal((float)num2 * 3f);
 			}
+		}
+	}
+
+	private void RefreshRescueMarkers()
+	{
+		var own = Own;
+		bool active = own != null && own.Present && !own.Dead && Run.Phase == RunPhase.Combat;
+		if (!active && rescueMarkers.Count == 0) return;
+		try
+		{
+			if (active)
+			{
+				long now = ServerNow;
+				foreach (var member in Run.Members)
+					if (member.PlayerId != own.PlayerId && member.Dead && member.Connected && member.Present &&
+						member.DeathPosition != null && member.RespawnAtMs > now)
+						rescueTargets.Add(member);
+			}
+
+			foreach (var pair in rescueMarkers)
+			{
+				bool keep = false;
+				foreach (var member in rescueTargets)
+					if (member.PlayerId == pair.Key && member.DeathSerial == pair.Value.Member.DeathSerial)
+					{
+						keep = true;
+						break;
+					}
+				if (!keep) expiredMarkers.Add(pair.Key);
+			}
+			foreach (long id in expiredMarkers)
+			{
+				var marker = rescueMarkers[id];
+				if (marker) UnityEngine.Object.Destroy(marker.gameObject);
+				rescueMarkers.Remove(id);
+			}
+			foreach (var member in rescueTargets)
+				if (!rescueMarkers.ContainsKey(member.PlayerId))
+					rescueMarkers[member.PlayerId] = ArenaRescueMarker.Create(member, Run.Id);
+		}
+		finally
+		{
+			rescueTargets.Clear();
+			expiredMarkers.Clear();
 		}
 	}
 
@@ -1737,7 +1766,7 @@ internal sealed class RiftClient
 		}
 		else
 		{
-			if (QuickBatchAwaitingReceipts || pendingProfileSaves.Count == 0 || Time.frameCount < profileSaveFrame || Time.unscaledTime < nextTransferSave || (chest != null && pendingPurchase == null && pendingProfileSaves.Count < 24 && Time.unscaledTime < transferBatchIdle && Time.unscaledTime - transferBatchStarted < 3f))
+			if (pendingProfileSaves.Count == 0 || QuickBatchAwaitingReceipts || Time.frameCount < profileSaveFrame || Time.unscaledTime < nextTransferSave || (chest != null && pendingPurchase == null && pendingProfileSaves.Count < 24 && Time.unscaledTime < transferBatchIdle && Time.unscaledTime - transferBatchStarted < 3f))
 			{
 				return;
 			}

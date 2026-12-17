@@ -10,14 +10,14 @@ using UnityEngine;
 namespace DreadRifts;
 
 [BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
-[BepInPlugin("ketanol.dreadrifts", "DreadRifts", "0.1.24")]
+[BepInPlugin("ketanol.dreadrifts", "DreadRifts", "0.1.25")]
 [BepInDependency("com.jotunn.jotunn", BepInDependency.DependencyFlags.HardDependency)]
 [BepInDependency("randyknapp.mods.epicloot", BepInDependency.DependencyFlags.SoftDependency)]
 [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Patch)]
 public sealed class Plugin : BaseUnityPlugin
 {
 	public const string Guid = "ketanol.dreadrifts";
-	public const string Version = "0.1.24";
+	public const string Version = "0.1.25";
 	public const string DisplayName = "DreadRifts";
 	internal static Plugin Instance;
 	internal RiftServer Server;
@@ -35,10 +35,12 @@ public sealed class Plugin : BaseUnityPlugin
 		Wire = new RiftWire();
 		Server = new RiftServer(this);
 		Client = new RiftClient(this);
+		RiftLocalization.Invalidate();
+		Localization.OnLanguageChange += RiftLocalization.Invalidate;
 		PrefabManager.OnVanillaPrefabsAvailable += RiftAssets.Register;
 		harmony = new Harmony("ketanol.dreadrifts");
 		harmony.PatchAll(typeof(Plugin).Assembly);
-		Logger.LogInfo("DreadRifts local build 0.1.24");
+		Logger.LogInfo("DreadRifts local build 0.1.25");
 	}
 
 	private void Update()
@@ -82,6 +84,7 @@ public sealed class Plugin : BaseUnityPlugin
 
 	private void OnDestroy()
 	{
+		Localization.OnLanguageChange -= RiftLocalization.Invalidate;
 		PrefabManager.OnVanillaPrefabsAvailable -= RiftAssets.Register;
 		Client?.Reset();
 		Server?.Reset();

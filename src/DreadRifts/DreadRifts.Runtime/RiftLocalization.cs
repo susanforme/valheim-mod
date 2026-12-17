@@ -22,9 +22,17 @@ internal static class RiftLocalization
 
 	private static readonly TokenCatalog Catalog = new(typeof(Plugin).Assembly, "dr_");
 	private static bool? lastChinese;
+	private static float nextCheck;
+
+	internal static void Invalidate() => nextCheck = 0;
 
 	internal static bool Tick()
 	{
+		// SetLanguage notifies immediately. Also detect direct preference writes
+		// without asking PlatformPrefs for a fresh string on every UI update.
+		float now = UnityEngine.Time.unscaledTime;
+		if (now < nextCheck) return false;
+		nextCheck = now + 1f;
 		bool current = Language.Chinese;
 		if (lastChinese == current) return false;
 		lastChinese = current;

@@ -109,6 +109,7 @@ internal sealed class RiftServer
 			return;
 		}
 		nextBallistaTick = Time.unscaledTime + 0.5f;
+		if (world.Runs.Count == 0 && ballistaObjects.Count == 0) return;
 		RunState[] source = world.Runs.Where((RunState r) => r.HasCheckpoint && r.Members.Any((Member m) => m.Present && m.Connected)).ToArray();
 		HashSet<string> hashSet = new HashSet<string>();
 		for (int num = ballistaObjects.Count - 1; num >= 0; num--)

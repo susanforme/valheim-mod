@@ -215,10 +215,11 @@ public static class OffhandAttack
 	[HarmonyPatch(typeof(Humanoid), "GetCurrentWeapon")]
 	private static class Humanoid_GetCurrentWeapon_OffhandReload_Patch
 	{
-		private static void Postfix(Humanoid __instance, ref ItemDrop.ItemData __result)
+		[HarmonyPostfix]
+		private static void Warrior_Glory_RedirectReloadWeapon(Humanoid __instance, ref ItemDrop.ItemData __result)
 		{
 			EnsureSharedSystemInitialized();
-			if (IsSystemOwner() && _redirectReloadWeaponLookup && !(__instance == null) && !(__instance != Player.m_localPlayer) && _redirectedReloadWeapon != null)
+			if (_redirectReloadWeaponLookup && _redirectedReloadWeapon != null && __instance != null && __instance == Player.m_localPlayer && IsSystemOwner())
 			{
 				__result = _redirectedReloadWeapon;
 			}
@@ -388,10 +389,11 @@ public static class OffhandAttack
 	[HarmonyPatch(typeof(Humanoid), "CustomFixedUpdate")]
 	private static class Humanoid_CustomFixedUpdate_OffhandUpdate_Patch
 	{
-		private static void Postfix(Humanoid __instance, float fixedDeltaTime)
+		[HarmonyPostfix]
+		private static void Warrior_Glory_UpdateLocalOffhand(Humanoid __instance, float fixedDeltaTime)
 		{
 			EnsureSharedSystemInitialized();
-			if (IsSystemOwner() && !(__instance == null) && __instance is Player player && !(Player.m_localPlayer != player))
+			if (__instance is Player player && player != null && player == Player.m_localPlayer && IsSystemOwner())
 			{
 				UpdateOffhandAttack(player, fixedDeltaTime);
 			}

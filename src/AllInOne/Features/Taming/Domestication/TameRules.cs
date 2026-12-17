@@ -32,12 +32,21 @@ internal sealed partial class TameRules
 	public string egg { get; set; } = "";
 	public string offspringName { get; set; } = "";
 	public string offspringPrefab { get; set; } = "";
-	public string requiredWorldKeys { get; set; } = "";
+	private string worldKeys = "";
+	public string requiredWorldKeys
+	{
+		get => worldKeys;
+		set
+		{
+			worldKeys = value ?? "";
+			Keys = worldKeys.Length == 0 ? Array.Empty<string>() : Split(worldKeys.Replace(':', ',')).ToArray();
+		}
+	}
 	public string trade { get; set; } = "";
 	public bool removeTameable { get; set; }
 
 	internal IEnumerable<string> Foods => Split(consumeItems);
-	internal IEnumerable<string> Keys => Split(requiredWorldKeys.Replace(':', ','));
+	internal string[] Keys { get; private set; } = Array.Empty<string>();
 	internal Dictionary<string,int> Trades { get; private set; }
 
 	private static IEnumerable<string> Split(string csv) =>

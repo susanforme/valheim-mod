@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using BepInEx.Logging;
 using HarmonyLib;
@@ -34,7 +35,8 @@ internal static class BodyTrailSystem
 		internal int LeftItemHash;
 		internal int RightItemHash;
 		internal int CurrentSourceHash;
-		internal string CurrentPrefabName;
+		internal int? CheckedFrame;
+		internal List<MeleeWeaponTrail> Trails;
 		internal BodyTrailDef CurrentDef;
 		internal GameObject InstanceA;
 		internal GameObject InstanceB;
@@ -43,14 +45,17 @@ internal static class BodyTrailSystem
 	[HarmonyPatch(typeof(VisEquipment), "SetLeftHandEquipped")]
 	private static class VisEquipment_SetLeftHandEquipped_BodyTrail_Patch
 	{
-		private static void Postfix(VisEquipment __instance, int hash, int variant)
+		[HarmonyPostfix]
+		private static void Hunter_Legacy_LeftBodyTrail(VisEquipment __instance, int hash, int variant)
 		{
 			try
 			{
 				if (!(__instance == null))
 				{
-					States.GetOrCreateValue(__instance).LeftItemHash = hash;
-					RefreshBodyTrail(__instance, "LeftItemChanged");
+					var state = States.GetOrCreateValue(__instance);
+					if (state.LeftItemHash != hash) state.CheckedFrame = null;
+					state.LeftItemHash = hash;
+					RefreshBodyTrail(__instance, state);
 				}
 			}
 			catch (Exception ex)
@@ -63,14 +68,17 @@ internal static class BodyTrailSystem
 	[HarmonyPatch(typeof(VisEquipment), "SetRightHandEquipped")]
 	private static class VisEquipment_SetRightHandEquipped_BodyTrail_Patch
 	{
-		private static void Postfix(VisEquipment __instance, int hash)
+		[HarmonyPostfix]
+		private static void Hunter_Legacy_RightBodyTrail(VisEquipment __instance, int hash)
 		{
 			try
 			{
 				if (!(__instance == null))
 				{
-					States.GetOrCreateValue(__instance).RightItemHash = hash;
-					RefreshBodyTrail(__instance, "RightItemChanged");
+					var state = States.GetOrCreateValue(__instance);
+					if (state.RightItemHash != hash) state.CheckedFrame = null;
+					state.RightItemHash = hash;
+					RefreshBodyTrail(__instance, state);
 				}
 			}
 			catch (Exception ex)
@@ -142,8 +150,9 @@ internal static class BodyTrailSystem
 		return TryGetDef(CleanPrefabName(itemPrefab.name), out def);
 	}
 
-	private static bool TryResolveCurrentDefinition(State state, out int sourceHash, out GameObject itemPrefab, out BodyTrailDef def)
+	private static bool TryResolveCurrentDefinition(State state, out bool resolved, out int sourceHash, out GameObject itemPrefab, out BodyTrailDef def)
 	{
+		resolved = true;
 		sourceHash = 0;
 		itemPrefab = null;
 		def = null;
@@ -156,11 +165,13 @@ internal static class BodyTrailSystem
 			sourceHash = state.LeftItemHash;
 			return true;
 		}
+		resolved = state.LeftItemHash == 0 || itemPrefab != null;
 		if (TryResolveDef(state.RightItemHash, out itemPrefab, out def))
 		{
 			sourceHash = state.RightItemHash;
 			return true;
 		}
+		resolved &= state.RightItemHash == 0 || itemPrefab != null;
 		return false;
 	}
 
@@ -173,29 +184,35 @@ internal static class BodyTrailSystem
 		return prefabName.Replace("(Clone)", "").Trim();
 	}
 
-	private static void RefreshBodyTrail(VisEquipment visEquipment, string reason)
+	private static void RefreshBodyTrail(VisEquipment visEquipment, State state)
 	{
 		if (visEquipment == null)
 		{
 			return;
 		}
-		State orCreateValue = States.GetOrCreateValue(visEquipment);
 		if (visEquipment.m_isArmorStand)
 		{
-			ClearBodyTrail(visEquipment, orCreateValue, "ArmorStand");
+			ClearBodyTrail(state);
 			return;
 		}
-		if (!TryResolveCurrentDefinition(orCreateValue, out var sourceHash, out var itemPrefab, out var def))
+		// VisEquipment calls both setters in the same update, even on a no-op.
+		// Never skip a retry when a bone, prefab or trail was missing.
+		int frame = Time.frameCount;
+		if (state.CheckedFrame == frame && (state.CurrentDef == null ||
+			TargetRuntimeStateIsComplete(state, state.CurrentDef.Target))) return;
+		if (!TryResolveCurrentDefinition(state, out var resolved, out var sourceHash, out var itemPrefab, out var def))
 		{
-			ClearBodyTrail(visEquipment, orCreateValue, "NoMatchingDefinition");
+			ClearBodyTrail(state);
+			if (resolved) state.CheckedFrame = frame;
 			return;
 		}
-		string text = CleanPrefabName(itemPrefab.name);
-		if (orCreateValue.CurrentSourceHash == sourceHash && orCreateValue.CurrentDef == def && orCreateValue.InstanceA != null && TargetRuntimeStateIsComplete(orCreateValue, def.Target))
+		string text = def.PrefabName;
+		if (state.CurrentSourceHash == sourceHash && state.CurrentDef == def && TargetRuntimeStateIsComplete(state, def.Target))
 		{
+			if (resolved) state.CheckedFrame = frame;
 			return;
 		}
-		ClearBodyTrail(visEquipment, orCreateValue, reason);
+		ClearBodyTrail(state);
 		Transform transform = itemPrefab.transform.Find("attach_trail_body");
 		if (transform == null)
 		{
@@ -213,41 +230,38 @@ internal static class BodyTrailSystem
 			LogWarning("Visual", "Animator is not Humanoid | prefab=" + text + " | character=" + GetCharacterName(visEquipment));
 			return;
 		}
-		orCreateValue.CurrentSourceHash = sourceHash;
-		orCreateValue.CurrentPrefabName = text;
-		orCreateValue.CurrentDef = def;
+		state.CurrentSourceHash = sourceHash;
+		state.CurrentDef = def;
 		switch (def.Target)
 		{
 		case BodyTrailTarget.LeftFoot:
-			orCreateValue.InstanceA = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.LeftFoot, "LeftFoot");
+			state.InstanceA = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.LeftFoot, "LeftFoot");
 			break;
 		case BodyTrailTarget.RightFoot:
-			orCreateValue.InstanceA = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.RightFoot, "RightFoot");
+			state.InstanceA = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.RightFoot, "RightFoot");
 			break;
 		case BodyTrailTarget.BothFeet:
-			orCreateValue.InstanceA = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.LeftFoot, "LeftFoot");
-			orCreateValue.InstanceB = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.RightFoot, "RightFoot");
+			state.InstanceA = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.LeftFoot, "LeftFoot");
+			state.InstanceB = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.RightFoot, "RightFoot");
 			break;
 		case BodyTrailTarget.LeftHand:
-			orCreateValue.InstanceA = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.LeftHand, "LeftHand");
+			state.InstanceA = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.LeftHand, "LeftHand");
 			break;
 		case BodyTrailTarget.RightHand:
-			orCreateValue.InstanceA = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.RightHand, "RightHand");
+			state.InstanceA = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.RightHand, "RightHand");
 			break;
 		case BodyTrailTarget.BothHands:
-			orCreateValue.InstanceA = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.LeftHand, "LeftHand");
-			orCreateValue.InstanceB = CreateBodyTrailInstance(visEquipment, animator, transform, text, HumanBodyBones.RightHand, "RightHand");
+			state.InstanceA = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.LeftHand, "LeftHand");
+			state.InstanceB = CreateBodyTrailInstance(state, visEquipment, animator, transform, text, HumanBodyBones.RightHand, "RightHand");
 			break;
 		}
-		if (orCreateValue.InstanceA == null && orCreateValue.InstanceB == null)
+		if (state.InstanceA == null && state.InstanceB == null)
 		{
-			orCreateValue.CurrentSourceHash = 0;
-			orCreateValue.CurrentPrefabName = null;
-			orCreateValue.CurrentDef = null;
+			state.CurrentSourceHash = 0;
+			state.CurrentDef = null;
 			return;
 		}
-		int num = CountTrails(orCreateValue);
-		LogInfo("Visual", "Body trail ready | prefab=" + text + " | target=" + def.Target.ToString() + " | trails=" + num + " | character=" + GetCharacterName(visEquipment));
+		if (resolved) state.CheckedFrame = frame;
 	}
 
 	private static bool TargetRuntimeStateIsComplete(State state, BodyTrailTarget target)
@@ -267,7 +281,7 @@ internal static class BodyTrailSystem
 		return state.InstanceA != null;
 	}
 
-	private static GameObject CreateBodyTrailInstance(VisEquipment visEquipment, Animator animator, Transform sourceAttach, string prefabName, HumanBodyBones bone, string boneLabel)
+	private static GameObject CreateBodyTrailInstance(State state, VisEquipment visEquipment, Animator animator, Transform sourceAttach, string prefabName, HumanBodyBones bone, string boneLabel)
 	{
 		Transform boneTransform = animator.GetBoneTransform(bone);
 		if (boneTransform == null)
@@ -295,16 +309,8 @@ internal static class BodyTrailSystem
 		gameObject.transform.localPosition = Vector3.zero;
 		gameObject.transform.localRotation = Quaternion.identity;
 		DisableColliders(gameObject);
-		MeleeWeaponTrail[] componentsInChildren = gameObject.GetComponentsInChildren<MeleeWeaponTrail>(includeInactive: true);
-		foreach (MeleeWeaponTrail meleeWeaponTrail in componentsInChildren)
-		{
-			if (meleeWeaponTrail != null)
-			{
-				meleeWeaponTrail.Emit = false;
-			}
-		}
+		SetInstanceTrails(state, gameObject, enabled: false);
 		gameObject.SetActive(value: true);
-		LogInfo("Visual", "Body trail instance created | prefab=" + prefabName + " | bone=" + boneLabel + " | trails=" + componentsInChildren.Length + " | character=" + GetCharacterName(visEquipment));
 		return gameObject;
 	}
 
@@ -353,89 +359,43 @@ internal static class BodyTrailSystem
 				collider.enabled = false;
 			}
 		}
-		if (componentsInChildren.Length != 0)
-		{
-			LogInfo("Visual", "Body trail colliders disabled | instance=" + instance.name + " | count=" + componentsInChildren.Length);
-		}
 	}
 
 	private static void SetBodyTrails(VisEquipment visEquipment, bool enabled)
 	{
-		if (!(visEquipment == null) && States.TryGetValue(visEquipment, out var value) && value.CurrentDef != null)
-		{
-			int num = 0;
-			num += SetInstanceTrails(value.InstanceA, enabled);
-			num += SetInstanceTrails(value.InstanceB, enabled);
-			if (num > 0)
-			{
-				LogInfo("Trail", "Body trails updated | prefab=" + (value.CurrentPrefabName ?? "none") + " | target=" + value.CurrentDef.Target.ToString() + " | enabled=" + enabled + " | count=" + num + " | character=" + GetCharacterName(visEquipment));
-			}
-		}
+		if (visEquipment == null || !States.TryGetValue(visEquipment, out var state) || state.CurrentDef == null) return;
+		SetInstanceTrails(state, state.InstanceA, enabled);
+		SetInstanceTrails(state, state.InstanceB, enabled);
 	}
 
-	private static int SetInstanceTrails(GameObject instance, bool enabled)
+	private static void SetInstanceTrails(State state, GameObject instance, bool enabled)
 	{
-		if (instance == null)
-		{
-			return 0;
-		}
-		MeleeWeaponTrail[] componentsInChildren = instance.GetComponentsInChildren<MeleeWeaponTrail>(includeInactive: true);
-		int num = 0;
-		foreach (MeleeWeaponTrail meleeWeaponTrail in componentsInChildren)
-		{
-			if (!(meleeWeaponTrail == null))
-			{
-				meleeWeaponTrail.Emit = enabled;
-				num++;
-			}
-		}
-		return num;
+		if (instance == null) return;
+		// Keep dynamically added and inactive trails visible to the next toggle.
+		var trails = state.Trails ??= new List<MeleeWeaponTrail>();
+		instance.GetComponentsInChildren(true, trails);
+		foreach (var trail in trails)
+			if (trail != null) trail.Emit = enabled;
+		trails.Clear();
 	}
 
-	private static int CountTrails(State state)
+	private static void ClearBodyTrail(State state)
 	{
-		if (state == null)
-		{
-			return 0;
-		}
-		int num = 0;
 		if (state.InstanceA != null)
 		{
-			num += state.InstanceA.GetComponentsInChildren<MeleeWeaponTrail>(includeInactive: true).Length;
+			SetInstanceTrails(state, state.InstanceA, enabled: false);
+			UnityEngine.Object.Destroy(state.InstanceA);
 		}
 		if (state.InstanceB != null)
 		{
-			num += state.InstanceB.GetComponentsInChildren<MeleeWeaponTrail>(includeInactive: true).Length;
+			SetInstanceTrails(state, state.InstanceB, enabled: false);
+			UnityEngine.Object.Destroy(state.InstanceB);
 		}
-		return num;
-	}
-
-	private static void ClearBodyTrail(VisEquipment visEquipment, State state, string reason)
-	{
-		if (state != null)
-		{
-			bool num = state.InstanceA != null || state.InstanceB != null;
-			string text = state.CurrentPrefabName ?? "none";
-			if (state.InstanceA != null)
-			{
-				SetInstanceTrails(state.InstanceA, enabled: false);
-				UnityEngine.Object.Destroy(state.InstanceA);
-			}
-			if (state.InstanceB != null)
-			{
-				SetInstanceTrails(state.InstanceB, enabled: false);
-				UnityEngine.Object.Destroy(state.InstanceB);
-			}
-			state.InstanceA = null;
-			state.InstanceB = null;
-			state.CurrentSourceHash = 0;
-			state.CurrentPrefabName = null;
-			state.CurrentDef = null;
-			if (num)
-			{
-				LogInfo("Visual", "Body trail destroyed | prefab=" + text + " | reason=" + reason + " | character=" + GetCharacterName(visEquipment));
-			}
-		}
+		state.CheckedFrame = null;
+		state.InstanceA = null;
+		state.InstanceB = null;
+		state.CurrentSourceHash = 0;
+		state.CurrentDef = null;
 	}
 
 	private static string GetCharacterName(VisEquipment visEquipment)
@@ -450,10 +410,6 @@ internal static class BodyTrailSystem
 			return visEquipment.gameObject.name;
 		}
 		return root.name;
-	}
-
-	private static void LogInfo(string section, string message)
-	{
 	}
 
 	private static void LogWarning(string section, string message)

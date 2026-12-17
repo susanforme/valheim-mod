@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using BepInEx;
 using HarmonyLib;
@@ -35,7 +36,9 @@ internal static class JotunnLocalizationTakeover
 
 	private static Type _tLM;
 
-	private static FieldInfo _fLocalizations;
+	private static Func<IEnumerable> _readLocalizations;
+
+	private static readonly ValheimCommon.Performance.DictionaryChanges LocalizationChanges = new(trackReplacements: true);
 
 	private static FieldInfo _fTranslations;
 
@@ -227,63 +230,17 @@ internal static class JotunnLocalizationTakeover
 		}
 		try
 		{
-			Type type = _tLM ?? AccessTools.TypeByName("Jotunn.Managers.LocalizationManager");
-			if (type == null)
-			{
-				return null;
-			}
-			object obj = null;
-			try
-			{
-				PropertyInfo propertyInfo = AccessTools.Property(type, "Instance");
-				if (propertyInfo != null)
-				{
-					obj = propertyInfo.GetValue(null, null);
-				}
-			}
-			catch
-			{
-			}
-			if (obj == null)
-			{
-				return null;
-			}
-			if (_fLocalizations == null)
-			{
-				_fLocalizations = AccessTools.Field(type, "Localizations");
-			}
-			if (_fLocalizations == null)
-			{
-				return null;
-			}
-			if (!(_fLocalizations.GetValue(obj) is IEnumerable enumerable))
-			{
-				return null;
-			}
+			var source = GetLocalizations();
+			if (source == null) return null;
 			HashSet<string> hashSet = new HashSet<string>(StringComparer.Ordinal);
-			foreach (object item in enumerable)
+			foreach (var localization in LocalizationValues(source))
 			{
-				if (item == null)
-				{
-					continue;
-				}
-				object obj3 = item;
-				Type type2 = item.GetType();
-				PropertyInfo propertyInfo2 = (type2.IsGenericType ? type2.GetProperty("Value") : null);
-				if (propertyInfo2 != null)
-				{
-					obj3 = propertyInfo2.GetValue(item, null);
-				}
-				if (obj3 == null)
-				{
-					continue;
-				}
-				Dictionary<string, string> dictionary = Table(obj3, "English");
+				Dictionary<string, string> dictionary = Table(localization, "English");
 				if (dictionary == null)
 				{
-					foreach (string item2 in LanguagesOf(obj3))
+					foreach (string item2 in LanguagesOf(localization))
 					{
-						dictionary = Table(obj3, item2);
+						dictionary = Table(localization, item2);
 						if (dictionary != null)
 						{
 							break;
@@ -509,71 +466,64 @@ internal static class JotunnLocalizationTakeover
 		}
 	}
 
+	private static IEnumerable GetLocalizations()
+	{
+		if (_readLocalizations != null) return _readLocalizations();
+		var type = _tLM ??= AccessTools.TypeByName("Jotunn.Managers.LocalizationManager");
+		if (type == null) return null;
+		var instance = AccessTools.Property(type, "Instance");
+		var field = AccessTools.Field(type, "Localizations");
+		if (instance == null || field == null) return null;
+
+		// Bind the access, not the singleton or its table. Either can be replaced.
+		try
+		{
+			var manager = Expression.Property(null, instance);
+			var table = Expression.Field(manager, field);
+			_readLocalizations = Expression.Lambda<Func<IEnumerable>>(table).Compile();
+		}
+		catch (Exception)
+		{
+			_readLocalizations = () => field.GetValue(instance.GetValue(null, null)) as IEnumerable;
+		}
+		return _readLocalizations();
+	}
+
+	private static IEnumerable<object> LocalizationValues(IEnumerable source)
+	{
+		if (source is IDictionary dictionary)
+		{
+			foreach (object value in dictionary.Values)
+				if (value != null) yield return value;
+			yield break;
+		}
+
+		// Keep the previous compatibility path for other Jotunn collection types.
+		foreach (object item in source)
+		{
+			if (item == null) continue;
+			var type = item.GetType();
+			var property = type.IsGenericType ? type.GetProperty("Value") : null;
+			var value = property == null ? item : property.GetValue(item, null);
+			if (value != null) yield return value;
+		}
+	}
+
 	private static void SweepLocalizations()
 	{
 		try
 		{
-			Type type = _tLM ?? AccessTools.TypeByName("Jotunn.Managers.LocalizationManager");
-			if (type == null)
+			var source = GetLocalizations();
+			if (source == null || LocalizationChanges.Unchanged(source)) return;
+			foreach (var localization in LocalizationValues(source))
 			{
-				return;
+				int i = 0;
+				while (i < Registered.Count && !ReferenceEquals(Registered[i], localization)) i++;
+				if (i < Registered.Count) continue;
+				Registered.Add(localization);
+				_dirty = true;
 			}
-			if (_fLocalizations == null)
-			{
-				_fLocalizations = AccessTools.Field(type, "Localizations");
-			}
-			if (_fLocalizations == null)
-			{
-				return;
-			}
-			object obj = null;
-			try
-			{
-				PropertyInfo propertyInfo = AccessTools.Property(type, "Instance");
-				if (propertyInfo != null)
-				{
-					obj = propertyInfo.GetValue(null, null);
-				}
-			}
-			catch
-			{
-			}
-			if (obj == null || !(_fLocalizations.GetValue(obj) is IEnumerable enumerable))
-			{
-				return;
-			}
-			foreach (object item in enumerable)
-			{
-				if (item == null)
-				{
-					continue;
-				}
-				object obj3 = item;
-				Type type2 = item.GetType();
-				PropertyInfo propertyInfo2 = (type2.IsGenericType ? type2.GetProperty("Value") : null);
-				if (propertyInfo2 != null)
-				{
-					obj3 = propertyInfo2.GetValue(item, null);
-				}
-				if (obj3 == null)
-				{
-					continue;
-				}
-				bool flag = false;
-				for (int i = 0; i < Registered.Count; i++)
-				{
-					if (Registered[i] == obj3)
-					{
-						flag = true;
-						break;
-					}
-				}
-				if (!flag)
-				{
-					Registered.Add(obj3);
-					_dirty = true;
-				}
-			}
+			LocalizationChanges.Scanned(source);
 		}
 		catch
 		{

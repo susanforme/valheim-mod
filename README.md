@@ -65,9 +65,9 @@ ValheimCN 的 `assets/` 嵌入插件 DLL，汉化词典直接从 DLL 加载。�
 pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 ```
 
-## 沉浸式商人
+## 旧版沉浸式商人迁移
 
-[ImmersiveTrader](src/ImmersiveTrader/package/README.md) 从整合包 v1.0.54 起改为可单独构建，不随整合包安装。中英文词库内嵌，公共资源读取和语言判断复用 ValheimCommon。构建前可用 `python3 scripts/check-immersivetrader-localization.py` 校验译文，单独打包使用 `pwsh -File scripts/build.ps1 -Mode BuildMod -Project ImmersiveTrader`。
+整合包从 v1.0.54 起移除了沉浸式商人，仓库已停止提供该 MOD 的独立构建。
 
 从旧版升级时，安装器会移除清单内的商人 DLL。手动覆盖安装的玩家需要先移出 `BepInEx/plugins/Hypnogoogic-ImmersiveTrader/`，并检查其他目录有无 `ImmersiveTrader.dll` 副本。房主、加入者及专服需同步移除。请先备份角色、世界和 `BepInEx/data/ImmersiveTrader/`，商人专属地点和物品在缺少插件时可能无法加载。
 

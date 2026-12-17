@@ -146,7 +146,7 @@ internal sealed class PrefabCosts
 		double sample = System.Math.Min(16, elapsed * (1000d / Stopwatch.Frequency));
 		bool known = milliseconds.TryGetValue(id, out double previous);
 		if (known) sample = .75 * previous + .25 * sample;
-		if (sample < 2)
+		if (sample < 1)
 		{
 			if (known) milliseconds.Remove(id);
 			return;
@@ -161,7 +161,18 @@ internal sealed class PrefabCosts
 	internal bool Delay(int id, bool distant, bool started, double interval, double remaining, bool forced,
 		bool busy = false, bool rebuilt = false)
 	{
-		if (!milliseconds.TryGetValue(id, out double cost) || forced ||
+		bool known = milliseconds.TryGetValue(id, out double cost);
+		// Distant clones around 1 ms can spend most of that inside
+		// ParticleSystemRenderer.AwakeFromLoad. Yield at most once for
+		// this tier, and never change the near-object policy for it.
+		if (known && cost < 2)
+		{
+			if (!distant) return false;
+			bool collision = rebuilt || interval + cost >= 1000d / 60 || started && remaining < cost;
+			waits = !forced && waits == 0 && collision ? 1 : 0;
+			return waits != 0;
+		}
+		if (!known || forced ||
 			(!started || remaining >= cost) && (!distant || !busy && !rebuilt && remaining > 0 && interval + cost < 1000d / 60))
 		{
 			if (distant) waits = 0;

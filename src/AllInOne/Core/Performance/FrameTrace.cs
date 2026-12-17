@@ -267,6 +267,13 @@ internal static class FrameTrace
 		else if (phase == Phase.ProxyInstantiate) frame.Proxy = peak;
 	}
 
+	internal static void SceneRemovals(int queued, int pending)
+	{
+		ref var sample = ref CurrentFrame().Samples[(int)Phase.RemoveObjects];
+		sample.Inspected += queued;
+		sample.Pending = pending;
+	}
+
 	internal static void Backlog(Phase phase, int pending)
 	{
 		if (PerformanceMetrics.Enabled) Frames[Time.frameCount & 1].Samples[(int)phase].Pending = pending;
@@ -354,6 +361,8 @@ internal static class FrameTrace
 			if (s.Collections > 0) details.AppendFormat(" GC0 count increased by {0}", s.Collections);
 			if ((Phase)i is Phase.CreateObjectsSorted or Phase.CreateDistantObjects)
 				details.AppendFormat(" not created {0}", s.Pending);
+			if ((Phase)i == Phase.RemoveObjects && (s.Inspected > 0 || s.Pending > 0))
+				details.AppendFormat(" Destroy queued {0}, candidates remaining {1}", s.Inspected, s.Pending);
 			if (s.Origin.HasValue) details.AppendFormat(" source frame {0}", s.Origin.Value);
 			if (s.HasZone) details.AppendFormat(" zone ({0},{1})", s.X, s.Y);
 			if (s.Mode != null) details.Append(' ').Append(s.Mode);

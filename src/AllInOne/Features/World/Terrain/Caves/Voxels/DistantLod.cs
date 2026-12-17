@@ -139,7 +139,7 @@ internal static class DistantLod
 		}
 		Vector3 vector = Eye(Player.m_localPlayer);
 		bool flag = Utils.DistanceXZ(vector, _lastStripEye) > RestripStep;
-		if (!flag && Scratch.SetEquals(Stripped))
+		if (!flag && SameZones())
 		{
 			return;
 		}
@@ -162,7 +162,16 @@ internal static class DistantLod
 			}
 		}
 		Stripped.Clear();
-		Stripped.UnionWith(Scratch);
+		foreach (var zone in Scratch) Stripped.Add(zone);
+	}
+
+	// Both sets use the same comparer. Mono's SetEquals boxes the enumerator.
+	private static bool SameZones()
+	{
+		if (Scratch.Count != Stripped.Count) return false;
+		foreach (var zone in Scratch)
+			if (!Stripped.Contains(zone)) return false;
+		return true;
 	}
 
 	private static float CollectStrippable(HashSet<Vector2Int> into)

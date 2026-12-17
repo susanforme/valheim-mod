@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using HarmonyLib;
 using UnityEngine;
+using ValheimCommon.Performance;
 public static class ExtraStats
 {
 	private static class DevLog
@@ -60,7 +61,8 @@ public static class ExtraStats
 	[HarmonyPatch(typeof(Player), "GetTotalFoodValue")]
 	public static class Player_GetTotalFoodValue_ExtraStatsPatch
 	{
-		private static void Postfix(Player __instance, ref float hp, ref float stamina, ref float eitr)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_FoodBonuses(Player __instance, ref float hp, ref float stamina, ref float eitr)
 		{
 			if (__instance == null)
 			{
@@ -74,18 +76,17 @@ public static class ExtraStats
 				Inventory inventory = __instance.GetInventory();
 				if (inventory != null)
 				{
-					foreach (ItemDrop.ItemData equippedItem in inventory.GetEquippedItems())
+					foreach (ItemDrop.ItemData equippedItem in inventory.GetAllItems())
 					{
-						if (equippedItem != null && !(equippedItem.m_dropPrefab == null))
+						if (equippedItem != null && equippedItem.m_equipped && !(equippedItem.m_dropPrefab == null))
 						{
-							string name = equippedItem.m_dropPrefab.name;
+							string name = EquipmentNames.Read(equippedItem.m_dropPrefab);
 							GetItemDropBonusesForPrefab(name, out var extraHp, out var extraStamina, out var extraEitr, out var _, out var _);
 							if (extraHp != 0f || extraStamina != 0f || extraEitr != 0f)
 							{
 								num += extraHp;
 								num2 += extraStamina;
 								num3 += extraEitr;
-								DLogFood($"ItemDrop matched for food stats: {name} → +HP {extraHp}, +Stamina {extraStamina}, +Eitr {extraEitr}");
 							}
 						}
 					}
@@ -103,8 +104,6 @@ public static class ExtraStats
 								num += extraHp2;
 								num2 += extraStamina2;
 								num3 += extraEitr2;
-								string prefabName = Utils.GetPrefabName(name2);
-								DLogFood($"StatusEffect matched for food stats: {name2} (clean={prefabName}) → +HP {extraHp2}, +Stamina {extraStamina2}, +Eitr {extraEitr2}");
 							}
 						}
 					}
@@ -116,7 +115,6 @@ public static class ExtraStats
 			}
 			if (num != 0f || num2 != 0f || num3 != 0f)
 			{
-				DLogFood($"Total food bonuses applied to player: +HP {num}, +Stamina {num2}, +Eitr {num3}");
 				hp += num;
 				stamina += num2;
 				eitr += num3;
@@ -282,15 +280,17 @@ public static class ExtraStats
 	public static class Humanoid_StartAttack_AttackSpeedPatch
 	{
 		[HarmonyPostfix]
-		private static void Postfix(Humanoid __instance, Character target, bool secondaryAttack, ref bool __result)
+		private static void Magic_Supremacy_StartAttack(Humanoid __instance, Character target, bool secondaryAttack, ref bool __result)
 		{
 			EnsureAttackInit();
 			if (!__result)
 			{
 				return;
 			}
+			float num = HasStat(ExtraStatType.AttackSpeed) ? ComputeTotalAttackSpeedPercentForHumanoid(__instance) : 0f;
+			// A prior attack may still need its speed restored after a rule change.
+			if (num == 0f && !_attackState.TryGetValue(__instance, out _)) return;
 			HumanoidState attackState = GetAttackState(__instance);
-			float num = ComputeTotalAttackSpeedPercentForHumanoid(__instance);
 			if (num == 0f)
 			{
 				attackState.DesiredSpeed = 1f;
@@ -350,7 +350,7 @@ public static class ExtraStats
 	public static class Humanoid_UpdateAttack_AttackSpeedDtPatch
 	{
 		[HarmonyPrefix]
-		private static void Prefix(Humanoid __instance, ref float dt)
+		private static void Magic_Supremacy_UpdateAttack(Humanoid __instance, ref float dt)
 		{
 			try
 			{
@@ -359,8 +359,7 @@ public static class ExtraStats
 				{
 					return;
 				}
-				HumanoidState attackState = GetAttackState(__instance);
-				if (attackState.ActiveAttackDepth > 0)
+				if (_attackState.TryGetValue(__instance, out var attackState) && attackState.ActiveAttackDepth > 0)
 				{
 					float activeAttackMul = attackState.ActiveAttackMul;
 					if (!(activeAttackMul <= 0f) && !float.IsNaN(activeAttackMul) && !float.IsInfinity(activeAttackMul))
@@ -380,11 +379,17 @@ public static class ExtraStats
 	public static class Humanoid_CustomFixedUpdate_AttackSpeedPatch
 	{
 		[HarmonyPostfix]
-		private static void Postfix(Humanoid __instance, float fixedDeltaTime)
+		private static void Magic_Supremacy_MaintainAttackSpeed(Humanoid __instance, float fixedDeltaTime)
 		{
 			EnsureAttackInit();
-			HumanoidState attackState = GetAttackState(__instance);
+			// Preserve attack transitions even when the previous attack had
+			// no bonus. Only a never-attacking, idle character needs no state.
 			bool flag = __instance.InAttack();
+			if (!_attackState.TryGetValue(__instance, out var attackState))
+			{
+				if (!flag) return;
+				attackState = GetAttackState(__instance);
+			}
 			if (flag)
 			{
 				if (attackState.HasDesiredSpeed)
@@ -452,7 +457,7 @@ public static class ExtraStats
 	public static class Character_FreezeFrame_AttackSpeedScalePatch
 	{
 		[HarmonyPrefix]
-		private static void Prefix(Character __instance, ref float duration)
+		private static void Magic_Supremacy_ScaleFreezeFrame(Character __instance, ref float duration)
 		{
 			try
 			{
@@ -466,8 +471,7 @@ public static class ExtraStats
 				{
 					return;
 				}
-				HumanoidState attackState = GetAttackState(humanoid);
-				if (!attackState.HasDesiredSpeed)
+				if (!_attackState.TryGetValue(humanoid, out var attackState) || !attackState.HasDesiredSpeed)
 				{
 					return;
 				}
@@ -494,7 +498,7 @@ public static class ExtraStats
 	public static class CharacterAnimEvent_UpdateFreezeFrame_ReapplySpeedPatch
 	{
 		[HarmonyPostfix]
-		private static void Postfix(CharacterAnimEvent __instance, float dt)
+		private static void Magic_Supremacy_ReapplyAttackSpeed(CharacterAnimEvent __instance, float dt)
 		{
 			try
 			{
@@ -504,9 +508,8 @@ public static class ExtraStats
 					return;
 				}
 				Humanoid humanoid = __instance.GetComponentInParent<Character>() as Humanoid;
-				if (!(humanoid == null))
+				if (humanoid != null && _attackState.TryGetValue(humanoid, out var attackState))
 				{
-					HumanoidState attackState = GetAttackState(humanoid);
 					if (attackState.HasDesiredSpeed && (attackState.ActiveAttackDepth > 0 || humanoid.InAttack()))
 					{
 						ApplyAnimSpeed(humanoid, attackState, attackState.DesiredSpeed);
@@ -665,10 +668,6 @@ public static class ExtraStats
 	{
 	}
 
-	private static void DLogFood(string msg)
-	{
-	}
-
 	private static void GetItemDropBonusesForPrefab(string prefabName, out float extraHp, out float extraStamina, out float extraEitr, out float extraAttackSpeedPercent, out float displayAttackSpeedPercent, out bool wetImmune)
 	{
 		extraHp = 0f;
@@ -810,9 +809,18 @@ public static class ExtraStats
 		return stringBuilder.ToString();
 	}
 
+	// External integrations can edit this list. Check the current rules
+	// before walking equipment and fetching native names for a missing stat.
+	private static bool HasStat(ExtraStatType type)
+	{
+		foreach (var entry in ExtraStatsConfig)
+			if (entry != null && entry.StatType == type) return true;
+		return false;
+	}
+
 	private static bool HasWetImmune(Character c)
 	{
-		if (c == null)
+		if (c == null || !HasStat(ExtraStatType.WetImmune))
 		{
 			return false;
 		}
@@ -824,13 +832,11 @@ public static class ExtraStats
 				Inventory inventory = player.GetInventory();
 				if (inventory != null)
 				{
-					List<ItemDrop.ItemData> equippedItems = inventory.GetEquippedItems();
-					for (int i = 0; i < equippedItems.Count; i++)
+					foreach (ItemDrop.ItemData itemData in inventory.GetAllItems())
 					{
-						ItemDrop.ItemData itemData = equippedItems[i];
-						if (itemData != null && !(itemData.m_dropPrefab == null))
+						if (itemData != null && itemData.m_equipped && !(itemData.m_dropPrefab == null))
 						{
-							string name = itemData.m_dropPrefab.name;
+							string name = EquipmentNames.Read(itemData.m_dropPrefab);
 							GetItemDropBonusesForPrefab(name, out var _, out var _, out var _, out var _, out var _, out var wetImmune);
 							if (wetImmune)
 							{
@@ -905,7 +911,7 @@ public static class ExtraStats
 		if (!(h == null))
 		{
 			EnsureAttackInit();
-			HumanoidState attackState = GetAttackState(h);
+			if (!_attackState.TryGetValue(h, out var attackState)) return;
 			ApplyAnimSpeed(h, attackState, 1f);
 			attackState.HasDesiredSpeed = false;
 			attackState.DesiredSpeed = 1f;
@@ -930,13 +936,11 @@ public static class ExtraStats
 				Inventory inventory = player.GetInventory();
 				if (inventory != null)
 				{
-					List<ItemDrop.ItemData> equippedItems = inventory.GetEquippedItems();
-					for (int i = 0; i < equippedItems.Count; i++)
+					foreach (ItemDrop.ItemData itemData in inventory.GetAllItems())
 					{
-						ItemDrop.ItemData itemData = equippedItems[i];
-						if (itemData != null && !(itemData.m_dropPrefab == null))
+						if (itemData != null && itemData.m_equipped && !(itemData.m_dropPrefab == null))
 						{
-							string name = itemData.m_dropPrefab.name;
+							string name = EquipmentNames.Read(itemData.m_dropPrefab);
 							GetItemDropBonusesForPrefab(name, out var _, out var _, out var _, out var extraAttackSpeedPercent, out var _, out var _);
 							if (extraAttackSpeedPercent != 0f)
 							{

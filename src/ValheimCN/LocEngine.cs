@@ -240,7 +240,7 @@ internal static class LocEngine
 
 	internal static int CfgEpoch;
 
-	private static readonly Dictionary<string, string> AnchorOwnerCache = new Dictionary<string, string>(StringComparer.Ordinal);
+	private static readonly Dictionary<(string Text, int Host, bool HasHost), string> AnchorOwnerCache = new();
 
 	private const int AnchorOwnerCacheCap = 16384;
 
@@ -3203,20 +3203,20 @@ internal static class LocEngine
 		{
 			return null;
 		}
-		string text2 = CacheKey(text, host);
-		if (text2 != null && AnchorOwnerCache.TryGetValue(text2, out var value) && value.Length > 0)
+		var key = CacheKey(text, host);
+		if (AnchorOwnerCache.TryGetValue(key, out var value) && value.Length > 0)
 		{
 			return value;
 		}
 		string text3 = OwnerLedger.OwnerOfText(text);
 		if (text3 != null)
 		{
-			return Remember(text2, text, host, text3);
+			return Remember(key, text3);
 		}
 		text3 = WalkEmittingMod();
 		if (text3 != null)
 		{
-			return Remember(text2, text, host, text3);
+			return Remember(key, text3);
 		}
 		if (host != null)
 		{
@@ -3225,7 +3225,7 @@ internal static class LocEngine
 				text3 = OwnerLedger.GuidOfHost(host);
 				if (text3 != null)
 				{
-					return Remember(text2, text, host, text3);
+					return Remember(key, text3);
 				}
 			}
 			catch (Exception)
@@ -3258,39 +3258,22 @@ internal static class LocEngine
 		return null;
 	}
 
-	private static string CacheKey(string text, Component host)
+	// Keep host identity separate. A label may itself contain the old separator.
+	private static (string Text, int Host, bool HasHost) CacheKey(string text, Component host)
 	{
-		if (host == null)
+		if (host != null)
 		{
-			return text;
+			try { return (text, host.GetInstanceID(), true); }
+			catch (Exception) { }
 		}
-		int instanceID;
-		try
-		{
-			instanceID = host.GetInstanceID();
-		}
-		catch (Exception)
-		{
-			return text;
-		}
-		return text + "\u0001" + instanceID;
+		return (text, 0, false);
 	}
 
-	private static string Remember(string key, string text, Component host, string guid)
+	private static string Remember((string Text, int Host, bool HasHost) key, string guid)
 	{
-		if (string.IsNullOrEmpty(guid))
-		{
-			return guid;
-		}
-		if (AnchorOwnerCache.Count >= 16384)
-		{
-			AnchorOwnerCache.Clear();
-		}
-		string text2 = key ?? CacheKey(text, host);
-		if (text2 != null)
-		{
-			AnchorOwnerCache[text2] = guid;
-		}
+		if (string.IsNullOrEmpty(guid)) return guid;
+		if (AnchorOwnerCache.Count >= 16384) AnchorOwnerCache.Clear();
+		AnchorOwnerCache[key] = guid;
 		return guid;
 	}
 

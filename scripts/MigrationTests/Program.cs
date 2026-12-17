@@ -254,6 +254,13 @@ Equal(2.25f, Import("Tame - General", "TamedFedMultiplier", 4f), "taming multipl
 var overrides = Import("Tame - General", "Creature Overrides", "{}");
 Equal(true, overrides.Contains("Wolf,Boar"), "shared rules stored and synchronized only once");
 var animals = AllInOne.Domestication.TameRules.Parse(overrides);
+var keysRule = AllInOne.Domestication.TameRules.Parse("""{"*":{"requiredWorldKeys":"one :two, ,three"},"Wolf":{"requiredWorldKeys":"four"}}""");
+Equal("one,two,three", string.Join(",", keysRule["Boar"].Keys), "mixed separators and empty keys");
+Equal("four", string.Join(",", keysRule["Wolf"].Keys), "species override replaces parsed keys");
+var parsed = keysRule["Wolf"].Keys;
+Equal(true, ReferenceEquals(parsed, keysRule["Wolf"].Keys), "no repeated parsing");
+keysRule["Wolf"].requiredWorldKeys = "";
+Equal(0, keysRule["Wolf"].Keys.Length, "resetting requirements");
 Equal(200f, animals["Wolf"].tamingTime, "taming default");
 Equal(4f, animals["Boar"].size, "later group wins");
 Equal("DeerMeat", animals["Boar"].consumeItems, "species override");

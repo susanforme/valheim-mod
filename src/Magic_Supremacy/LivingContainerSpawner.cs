@@ -19,7 +19,6 @@ public static class LivingContainerSpawner
 		public const bool Perf = true;
 		public const bool Watcher = true;
 		public const bool WatcherVerbose = false;
-		public const bool StateReset = true;
 	}
 
 	private class LivingContainerDef
@@ -369,7 +368,6 @@ public static class LivingContainerSpawner
 	private const int OriginMaxAttempts = 3;
 	private const int OriginPickGuard = 16;
 	private const int MaxCatchupChecksPerTick_PerDef = 2;
-	private const float WorldCountRescanInterval_Seconds = 90f;
 	private const float ServerStartupGrace_Seconds = 10f;
 	private const float MaxAllowedWaterDepth_Center = 0.08f;
 	private const float MaxAllowedWaterDepth_Side = 0.12f;
@@ -379,14 +377,14 @@ public static class LivingContainerSpawner
 	private const float MistlandsHeadroomRadius = 0.45f;
 	private const float MistlandsCeilingCheckStart = 0.15f;
 	private const float DedNoGroundLogInterval_Seconds = 15f;
-	private const string ZdoKey_Killed = "MS_Riko_Killed";
 	private const string ZdoKey_SpawnTime = "MS_Riko_SpawnTime";
 	private const string ZdoKey_LastSeenTime = "MS_Riko_LastSeenTime";
 	private const string ZdoKey_DestroyAt = "MS_Riko_DestroyAt";
 	private const string ZdoKey_VfxPlayed = "MS_Riko_VfxPlayed";
 	private const string ZdoKey_FinalDestroyCounted = "MS_Riko_FinalDestroyCounted";
 	private static readonly Dictionary<string, LivingContainerDef> DefByPrefab = new Dictionary<string, LivingContainerDef>(StringComparer.OrdinalIgnoreCase);
-	private static readonly Dictionary<string, int> WorldCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+	private static readonly RikoWorldIndex Rikos = new();
+	private static readonly List<ZDO> WorldMatches = new();
 	private static float[] WorldChecks;
 	private static float LastWorldUpdate;
 	private static float NextSeenUpdateTime;
@@ -394,10 +392,6 @@ public static class LivingContainerSpawner
 	private static float NextLoadedDestroyCheckTime;
 	private static float NextTtlScanTime;
 	private static float NextConfigRefreshTime;
-	private static float NextWorldCountRescanTime;
-	private static readonly Dictionary<string, float> NextAuthoritativeCountCheckTime = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
-	private const float AuthoritativeCountRefreshInterval_Seconds = 20f;
-	private static bool WorldCountCacheInitialized;
 	private static readonly List<Vector3> OriginPositions = new List<Vector3>(32);
 	private static readonly FieldInfo ZNetPeer_m_refPos_Field = AccessTools.Field(typeof(ZNetPeer), "m_refPos");
 	private static readonly Dictionary<ZDOID, ZNetView> LoadedRikos = new Dictionary<ZDOID, ZNetView>(256);
@@ -405,7 +399,6 @@ public static class LivingContainerSpawner
 	private static List<ZDOID> _registrySweepKeys;
 	private static bool PurgeInProgress;
 	private static int PurgePrefabIndex;
-	private static int PurgeSectorIndex;
 	private static readonly List<ZDO> PurgeZdos = new List<ZDO>(256);
 	private static float ServerWorldEnterTime = -1f;
 	private static bool ServerGraceLogged;
@@ -416,7 +409,6 @@ public static class LivingContainerSpawner
 	private static float _dedNextHeartbeatTime;
 	private static bool _emptyWatcherInProgress;
 	private static int _emptyWatcherPrefabIndex;
-	private static int _emptyWatcherSectorIndex;
 	private static readonly List<ZDO> _emptyWatcherZdos = new List<ZDO>(256);
 	private static float _emptyWatcherNextRunTime;
 	private static int _hashInUse;
@@ -469,10 +461,6 @@ public static class LivingContainerSpawner
 	{
 	}
 
-	private static void LogReset(string msg)
-	{
-	}
-
 	private static void RegisterLoadedRiko(ZDOID uid, ZNetView nv, string prefab)
 	{
 		if (!(nv == null))
@@ -500,28 +488,20 @@ public static class LivingContainerSpawner
 
 	[HarmonyPostfix]
 	[HarmonyPatch(typeof(ZNet), "Awake")]
-	private static void ZNet_Awake_Postfix()
+	private static void Magic_Supremacy_WorldStarted() => ResetRuntimeState_Server();
+
+	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "OnDestroy")]
+	private static void Magic_Supremacy_WorldEnded(ZNet __instance)
 	{
-		try
-		{
-			if (!(ZNet.instance == null) && ZNet.instance.IsServer())
-			{
-				ResetRuntimeState_Server("ZNet.Awake");
-			}
-		}
-		catch
-		{
-		}
+		if (ZNet.instance == __instance) ResetRuntimeState_Server();
 	}
 
-	private static void ResetRuntimeState_Server(string reason)
+	private static void ResetRuntimeState_Server()
 	{
 		WorldChecks = null;
 		LastWorldUpdate = 0f;
-		WorldCounts.Clear();
-		WorldCountCacheInitialized = false;
-		NextWorldCountRescanTime = 0f;
-		NextAuthoritativeCountCheckTime.Clear();
+		Rikos.Reset();
+		WorldMatches.Clear();
 		LoadedRikos.Clear();
 		LoadedRegistryInvalidSweeps = 0;
 		NextSeenUpdateTime = 0f;
@@ -531,11 +511,9 @@ public static class LivingContainerSpawner
 		NextConfigRefreshTime = 0f;
 		PurgeInProgress = false;
 		PurgePrefabIndex = 0;
-		PurgeSectorIndex = 0;
 		PurgeZdos.Clear();
 		_emptyWatcherInProgress = false;
 		_emptyWatcherPrefabIndex = 0;
-		_emptyWatcherSectorIndex = 0;
 		_emptyWatcherZdos.Clear();
 		_emptyWatcherNextRunTime = 0f;
 		_itemsCache.Clear();
@@ -548,15 +526,29 @@ public static class LivingContainerSpawner
 		_dedLastPeers = -999;
 		_dedLastOriginPos = -999;
 		_dedNextHeartbeatTime = 0f;
-		LogReset($"server RuntimeState RESET reason={reason} time={ServerWorldEnterTime:0.00} session={ZDOMan.GetSessionID()}");
+	}
+
+	// Local creation sets the prefab explicitly. Network updates deserialize
+	// the field directly and may never create a view on a dedicated server.
+	[HarmonyPostfix, HarmonyPatch(typeof(ZDO), "SetPrefab")]
+	private static void Magic_Supremacy_PrefabAssigned(ZDO __instance) => Rikos.Observe(__instance);
+
+	[HarmonyPostfix, HarmonyPatch(typeof(ZDO), "Deserialize")]
+	private static void Magic_Supremacy_PrefabReceived(ZDO __instance) => Rikos.Observe(__instance);
+
+	[HarmonyPostfix, HarmonyPatch(typeof(ZDOMan), "AddToSector")]
+	private static void Magic_Supremacy_SectorChanged(ZDO __0)
+	{
+		if (Rikos.Scanning) Rikos.Observe(__0);
 	}
 
 	[HarmonyPatch(typeof(ZoneSystem), "Update")]
 	[HarmonyPostfix]
-	private static void ZoneSystem_Update_Postfix()
+	private static void Magic_Supremacy_UpdateRikos()
 	{
 		if (!LivingContainerConfig.IsRikoEnabled() || ZNet.instance == null || !ZNet.instance.IsServer() || ZNetScene.instance == null || ZDOMan.instance == null || ObjectDB.instance == null)
 		{
+			if (Rikos.Active) Rikos.Reset();
 			return;
 		}
 		if (ServerWorldEnterTime < 0f)
@@ -581,9 +573,13 @@ public static class LivingContainerSpawner
 		LogDedicatedStateIfNeeded(allPlayers);
 		UpdateLastSeenForLoadedRikos();
 		ProcessLoadedDestroyDueFast();
-		ProcessScheduledDestroyForLoadedRikos();
-		TryRunEmptyWatcher_Server();
-		TryPurgeExpiredOrKilledRikoZDOs();
+		bool indexed = Rikos.Advance(ZDOMan.instance, Time.time);
+		if (indexed)
+		{
+			ProcessScheduledDestroyForLoadedRikos();
+			TryRunEmptyWatcher_Server();
+			TryPurgeExpiredOrKilledRikoZDOs();
+		}
 		if (OriginPositions.Count == 0)
 		{
 			return;
@@ -593,18 +589,16 @@ public static class LivingContainerSpawner
 		{
 			LastWorldUpdate = time;
 			EnsureWorldChecksInitialized();
-			EnsureWorldCounts_Cached(initial: true);
 			LogTimers($"server WorldTimers INIT sinceEnter={num:0.00} note=FirstWorldTick");
 			return;
 		}
 		float num2 = time - LastWorldUpdate;
-		if (num2 < 5f)
+		if (!indexed || num2 < 5f)
 		{
 			return;
 		}
 		LastWorldUpdate = time;
 		EnsureWorldChecksInitialized();
-		EnsureWorldCounts_Cached(initial: false);
 		LogTimers($"server WorldTick sinceEnter={num:0.00} delta={num2:0.00} origins={OriginPositions.Count}");
 		for (int i = 0; i < Defs.Length; i++)
 		{
@@ -849,7 +843,7 @@ public static class LivingContainerSpawner
 			LogSpawn($"server TrySpawn FAIL chance prefab={def.Prefab} rnd={value:0.000} chance={def.SpawnChance:0.000}");
 			return false;
 		}
-		int authoritativeAliveCountForPrefab = GetAuthoritativeAliveCountForPrefab(def.Prefab);
+		int authoritativeAliveCountForPrefab = Rikos.Alive(def.Prefab, WorldMatches);
 		if (authoritativeAliveCountForPrefab >= def.MaxInWorld)
 		{
 			LogSpawn($"server TrySpawn FAIL maxInWorld prefab={def.Prefab} count={authoritativeAliveCountForPrefab} max={def.MaxInWorld}");
@@ -958,9 +952,7 @@ public static class LivingContainerSpawner
 				{
 				}
 			}
-			WorldCounts[def.Prefab] = ((!WorldCounts.TryGetValue(def.Prefab, out var value2)) ? 1 : (value2 + 1));
-			string text = ((zDO != null) ? zDO.m_uid.ToString() : "null");
-			LogSpawn($"server TrySpawn SUCCESS prefab={def.Prefab} uid={text} pos=({spawnPos.x:0.0},{spawnPos.y:0.0},{spawnPos.z:0.0}) attempt={i + 1} worldCount={WorldCounts[def.Prefab]}");
+			Rikos.Observe(zDO);
 			LogSpawn($"server TrySpawn SUMMARY prefab={def.Prefab} attempts={num} " + $"groundFail={num2} biomeFail={num3} waterFail={num4} deepWaterFail={num5} oceanFail={num6} lavaFail={num7} altitudeFail={num8} overlapFail={num9} mistBlockedFail={num10} instFail={num11}");
 			return true;
 		}
@@ -1286,205 +1278,7 @@ public static class LivingContainerSpawner
 		return num >= 5;
 	}
 
-	private static bool HasAnyKnownRikoInWorld()
-	{
-		if (LoadedRikos.Count > 0)
-		{
-			return true;
-		}
-		foreach (KeyValuePair<string, int> worldCount in WorldCounts)
-		{
-			if (worldCount.Value > 0)
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
-	private static void EnsureWorldCounts_Cached(bool initial)
-	{
-		float time = Time.time;
-		if (!WorldCountCacheInitialized)
-		{
-			RescanWorldCounts_GlobalZdo("init");
-			WorldCountCacheInitialized = true;
-			NextWorldCountRescanTime = time + 90f;
-		}
-		else if (!initial && !(time < NextWorldCountRescanTime))
-		{
-			RescanWorldCounts_GlobalZdo("timer");
-			NextWorldCountRescanTime = time + 90f;
-		}
-	}
-
-	private static void RescanWorldCounts_GlobalZdo(string reason)
-	{
-		WorldCounts.Clear();
-		if (ZDOMan.instance == null)
-		{
-			return;
-		}
-		int num = 0;
-		int num2 = 0;
-		for (int i = 0; i < Defs.Length; i++)
-		{
-			LivingContainerDef livingContainerDef = Defs[i];
-			if (livingContainerDef == null || string.IsNullOrEmpty(livingContainerDef.Prefab))
-			{
-				continue;
-			}
-			int index = 0;
-			PurgeZdos.Clear();
-			bool flag = false;
-			int num3 = 0;
-			try
-			{
-				while (!flag && num3 < 10000)
-				{
-					flag = ZDOMan.instance.GetAllZDOsWithPrefabIterative(livingContainerDef.Prefab, PurgeZdos, ref index);
-					num3++;
-				}
-			}
-			catch
-			{
-				EnsureWorldCounts_LoadedFallback();
-				PurgeZdos.Clear();
-				LogPerf("WorldCounts RESCAN_FALLBACK reason=" + reason + " note=iterativeFailed");
-				return;
-			}
-			int num4 = 0;
-			for (int j = 0; j < PurgeZdos.Count; j++)
-			{
-				ZDO zDO = PurgeZdos[j];
-				if (zDO != null)
-				{
-					int num5 = 0;
-					try
-					{
-						num5 = zDO.GetInt("MS_Riko_Killed");
-					}
-					catch
-					{
-					}
-					if (num5 != 1)
-					{
-						num4++;
-					}
-				}
-			}
-			WorldCounts[livingContainerDef.Prefab] = num4;
-			num++;
-			num2 += PurgeZdos.Count;
-		}
-		PurgeZdos.Clear();
-		LogPerf($"WorldCounts RESCAN_OK reason={reason} prefabs={num} scannedZdos={num2}");
-	}
-
-	private static void EnsureWorldCounts_LoadedFallback()
-	{
-		WorldCounts.Clear();
-		foreach (KeyValuePair<ZDOID, ZNetView> loadedRiko in LoadedRikos)
-		{
-			ZNetView value = loadedRiko.Value;
-			if (value == null || !value.IsValid())
-			{
-				continue;
-			}
-			string prefabName = Utils.GetPrefabName(value.gameObject.name);
-			if (!DefByPrefab.ContainsKey(prefabName))
-			{
-				continue;
-			}
-			ZDO zDO = null;
-			try
-			{
-				zDO = value.GetZDO();
-			}
-			catch
-			{
-			}
-			if (zDO != null)
-			{
-				int num = 0;
-				try
-				{
-					num = zDO.GetInt("MS_Riko_Killed");
-				}
-				catch
-				{
-				}
-				if (num == 1)
-				{
-					continue;
-				}
-			}
-			WorldCounts[prefabName] = ((!WorldCounts.TryGetValue(prefabName, out var value2)) ? 1 : (value2 + 1));
-		}
-	}
-
-	private static int GetAuthoritativeAliveCountForPrefab(string prefabName)
-	{
-		if (string.IsNullOrEmpty(prefabName))
-		{
-			return 0;
-		}
-		int num = (WorldCounts.TryGetValue(prefabName, out var value) ? value : 0);
-		if (ZDOMan.instance == null)
-		{
-			return num;
-		}
-		float time = Time.time;
-		if (NextAuthoritativeCountCheckTime.TryGetValue(prefabName, out var value2) && time < value2)
-		{
-			return num;
-		}
-		int index = 0;
-		PurgeZdos.Clear();
-		bool flag = false;
-		int num2 = 0;
-		try
-		{
-			while (!flag && num2 < 10000)
-			{
-				flag = ZDOMan.instance.GetAllZDOsWithPrefabIterative(prefabName, PurgeZdos, ref index);
-				num2++;
-			}
-		}
-		catch
-		{
-			NextAuthoritativeCountCheckTime[prefabName] = time + 20f;
-			int num3 = num;
-			LogPerf($"WorldCounts AUTHORITATIVE_FALLBACK prefab={prefabName} cached={num3} note=iterativeFailed");
-			PurgeZdos.Clear();
-			return num3;
-		}
-		int num4 = 0;
-		for (int i = 0; i < PurgeZdos.Count; i++)
-		{
-			ZDO zDO = PurgeZdos[i];
-			if (zDO != null)
-			{
-				int num5 = 0;
-				try
-				{
-					num5 = zDO.GetInt("MS_Riko_Killed");
-				}
-				catch
-				{
-				}
-				if (num5 != 1)
-				{
-					num4++;
-				}
-			}
-		}
-		PurgeZdos.Clear();
-		WorldCounts[prefabName] = num4;
-		NextAuthoritativeCountCheckTime[prefabName] = time + 20f;
-		LogPerf($"WorldCounts AUTHORITATIVE prefab={prefabName} count={num4}");
-		return num4;
-	}
+	private static bool HasAnyKnownRikoInWorld() => LoadedRikos.Count > 0 || Rikos.HasCandidates;
 
 	private static void SweepRegistryInvalidEntriesIfNeeded()
 	{
@@ -1739,28 +1533,12 @@ public static class LivingContainerSpawner
 			{
 				continue;
 			}
-			int index = 0;
-			PurgeZdos.Clear();
-			bool flag = false;
-			int num4 = 0;
-			try
-			{
-				while (!flag && num4 < 10000)
-				{
-					flag = ZDOMan.instance.GetAllZDOsWithPrefabIterative(livingContainerDef.Prefab, PurgeZdos, ref index);
-					num4++;
-				}
-			}
-			catch
-			{
-				PurgeZdos.Clear();
-				continue;
-			}
+			Rikos.Collect(livingContainerDef.Prefab, WorldMatches);
 			num++;
-			num2 += PurgeZdos.Count;
-			for (int j = 0; j < PurgeZdos.Count; j++)
+			num2 += WorldMatches.Count;
+			for (int j = 0; j < WorldMatches.Count; j++)
 			{
-				ZDO zDO = PurgeZdos[j];
+				ZDO zDO = WorldMatches[j];
 				if (zDO == null)
 				{
 					continue;
@@ -1794,7 +1572,7 @@ public static class LivingContainerSpawner
 					}
 				}
 			}
-			PurgeZdos.Clear();
+			WorldMatches.Clear();
 		}
 		LogPerf($"DestroyScan tick interval={20f:0.0} " + $"prefabs={num} scannedZdos={num2} dueKilled={num3}");
 	}
@@ -1817,7 +1595,6 @@ public static class LivingContainerSpawner
 		{
 			_emptyWatcherInProgress = true;
 			_emptyWatcherPrefabIndex = 0;
-			_emptyWatcherSectorIndex = 0;
 			_emptyWatcherZdos.Clear();
 			_emptyWatcherNextRunTime = time + 30f;
 		}
@@ -1837,21 +1614,7 @@ public static class LivingContainerSpawner
 			_emptyWatcherInProgress = false;
 			return;
 		}
-		bool allZDOsWithPrefabIterative;
-		try
-		{
-			allZDOsWithPrefabIterative = ZDOMan.instance.GetAllZDOsWithPrefabIterative(text, _emptyWatcherZdos, ref _emptyWatcherSectorIndex);
-		}
-		catch
-		{
-			_emptyWatcherInProgress = false;
-			_emptyWatcherZdos.Clear();
-			return;
-		}
-		if (!allZDOsWithPrefabIterative)
-		{
-			return;
-		}
+		Rikos.Collect(text, _emptyWatcherZdos);
 		int num = 0;
 		int num2 = 0;
 		int num3 = 0;
@@ -1968,7 +1731,6 @@ public static class LivingContainerSpawner
 		}
 		LogWatcher($"server EmptyWatcher SUMMARY prefab={text} scanned={num} skippedKilled={num2} skippedInUse={num3} skippedNotEmpty={num4} " + $"markedKilled={num5} immediateLoaded={num6} immediateZdo={num7} cacheSize={_itemsCache.Count}");
 		_emptyWatcherPrefabIndex++;
-		_emptyWatcherSectorIndex = 0;
 		_emptyWatcherZdos.Clear();
 		if (_emptyWatcherPrefabIndex >= Defs.Length)
 		{
@@ -2336,31 +2098,18 @@ public static class LivingContainerSpawner
 		return flag;
 	}
 
-	private static bool TryDecrementWorldCountOnFinalDestroy(ZDO zdo, string prefab, string reason)
+	private static void MarkFinalDestroy(ZDO zdo)
 	{
-		if (zdo == null || string.IsNullOrEmpty(prefab))
-		{
-			return false;
-		}
+		// Preserve the existing save marker. Counts are read from live IDs.
 		try
 		{
-			if (zdo.GetInt("MS_Riko_FinalDestroyCounted") == 1)
-			{
-				return false;
-			}
-			zdo.Set("MS_Riko_FinalDestroyCounted", 1);
+			if (zdo.GetInt(ZdoKey_FinalDestroyCounted) != 1)
+				zdo.Set(ZdoKey_FinalDestroyCounted, 1);
 		}
-		catch
+		catch (Exception error)
 		{
+			Magic_SupremacyPlugin.Magic_SupremacyLogger.LogWarning("Failed to persist Riko destruction marker: " + error.Message);
 		}
-		if (!WorldCounts.TryGetValue(prefab, out var value))
-		{
-			return false;
-		}
-		int num = Mathf.Max(0, value - 1);
-		WorldCounts[prefab] = num;
-		LogPerf($"WorldCounts FINAL_DEC prefab={prefab} {value}->{num} reason={reason} uid={zdo.m_uid}");
-		return true;
 	}
 
 	private static void TriggerLoadedRikoVanishWithFx(ZNetView nv, string prefabName, string reason)
@@ -2409,7 +2158,7 @@ public static class LivingContainerSpawner
 		}
 		try
 		{
-			TryDecrementWorldCountOnFinalDestroy(zDO, prefabName, "LoadedDestroy(" + reason + ")");
+			MarkFinalDestroy(zDO);
 			nv.Destroy();
 			LogLife(string.Format("server LoadedDestroy OK prefab={0} uid={1} playFx={2} reason={3}", prefabName, (zDO != null) ? zDO.m_uid.ToString() : "null", playFx, reason));
 		}
@@ -2448,7 +2197,7 @@ public static class LivingContainerSpawner
 		{
 			if (zdo.IsOwner())
 			{
-				TryDecrementWorldCountOnFinalDestroy(zdo, prefabName, "DestroyZDO(" + reason + ")");
+				MarkFinalDestroy(zdo);
 				ZDOMan.instance.DestroyZDO(zdo);
 				LogLife($"server Enqueued DestroyZDO reason={reason} uid={zdo.m_uid}");
 			}
@@ -2479,7 +2228,6 @@ public static class LivingContainerSpawner
 			NextTtlScanTime = time + 45f;
 			PurgeInProgress = true;
 			PurgePrefabIndex = 0;
-			PurgeSectorIndex = 0;
 			PurgeZdos.Clear();
 		}
 		string text = null;
@@ -2498,20 +2246,7 @@ public static class LivingContainerSpawner
 			PurgeInProgress = false;
 			return;
 		}
-		bool allZDOsWithPrefabIterative;
-		try
-		{
-			allZDOsWithPrefabIterative = ZDOMan.instance.GetAllZDOsWithPrefabIterative(text, PurgeZdos, ref PurgeSectorIndex);
-		}
-		catch
-		{
-			PurgeInProgress = false;
-			return;
-		}
-		if (!allZDOsWithPrefabIterative)
-		{
-			return;
-		}
+		Rikos.Collect(text, PurgeZdos);
 		long nowSeconds = GetNowSeconds();
 		long num = 1200L;
 		long num2 = 120L;
@@ -2617,7 +2352,6 @@ public static class LivingContainerSpawner
 			ForceDestroyZDO_AndEnqueue(zDO, text, "TTL expired");
 		}
 		PurgePrefabIndex++;
-		PurgeSectorIndex = 0;
 		PurgeZdos.Clear();
 		if (PurgePrefabIndex >= Defs.Length)
 		{
@@ -3015,6 +2749,7 @@ public static class LivingContainerSpawner
 			{
 				ApplyConfig(livingContainerDef);
 				DefByPrefab[livingContainerDef.Prefab] = livingContainerDef;
+				Rikos.Register(livingContainerDef.Prefab);
 			}
 		}
 	}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using ValheimCommon.Performance;
 
 namespace Warrior_Glory;
 
@@ -407,12 +408,10 @@ public static class PlayerAnimationSystem
 	[HarmonyPatch(typeof(Player), "FixedUpdate")]
 	private static class Player_FixedUpdate_PlayerAnimationSystem_Patch
 	{
-		private static void Postfix(Player __instance)
+		[HarmonyPostfix]
+		private static void Warrior_Glory_UpdatePlayerAnimation(Player __instance)
 		{
-			if (IsSystemOwner())
-			{
-				UpdatePlayer(__instance);
-			}
+			UpdatePlayer(__instance);
 		}
 	}
 
@@ -453,7 +452,8 @@ public static class PlayerAnimationSystem
 	[HarmonyPatch(typeof(CharacterAnimEvent), "OnAnimatorIK")]
 	private static class CharacterAnimEvent_OnAnimatorIK_PlayerAnimationSystem_Patch
 	{
-		private static void Prefix(CharacterAnimEvent __instance)
+		[HarmonyPrefix]
+		private static void Warrior_Glory_OnAnimatorIKAnimation(CharacterAnimEvent __instance)
 		{
 			if (!IsSystemOwner())
 			{
@@ -465,7 +465,7 @@ public static class PlayerAnimationSystem
 				{
 					return;
 				}
-				Player componentInParent = __instance.GetComponentInParent<Player>();
+				Player componentInParent = CharacterVisuals.ResolveEventPlayer(__instance);
 				if (!(componentInParent == null))
 				{
 					PlayerAnimatorState stateForPlayer = GetStateForPlayer(componentInParent);
@@ -485,7 +485,8 @@ public static class PlayerAnimationSystem
 	[HarmonyPatch(typeof(CharacterAnimEvent), "UpdateFreezeFrame")]
 	private static class CharacterAnimEvent_UpdateFreezeFrame_PlayerAnimationSystem_Patch
 	{
-		private static void Postfix(CharacterAnimEvent __instance, float dt)
+		[HarmonyPostfix]
+		private static void Warrior_Glory_UpdateFreezeFrameAnimation(CharacterAnimEvent __instance, float dt)
 		{
 			if (!IsSystemOwner())
 			{
@@ -497,7 +498,7 @@ public static class PlayerAnimationSystem
 				{
 					return;
 				}
-				Player componentInParent = __instance.GetComponentInParent<Player>();
+				Player componentInParent = CharacterVisuals.ResolveEventPlayer(__instance);
 				if (!(componentInParent == null))
 				{
 					PlayerAnimatorState stateForPlayer = GetStateForPlayer(componentInParent);
@@ -807,13 +808,22 @@ public static class PlayerAnimationSystem
 		}
 	}
 
+	private static readonly DictionaryChanges ProfileChanges = new();
+
 	private static void SyncSharedProfilesIntoLocalRegistry()
 	{
 		if (!IsSystemOwner())
 		{
 			return;
 		}
-		foreach (KeyValuePair<string, Dictionary<string, object>> item in GetSharedProfileRegistry())
+		ImportPendingProfiles();
+	}
+
+	private static void ImportPendingProfiles()
+	{
+		var registry = GetSharedProfileRegistry();
+		if (ProfileChanges.Unchanged(registry)) return;
+		foreach (var item in registry)
 		{
 			if (!s_importedSharedProfileIds.Contains(item.Key))
 			{
@@ -821,6 +831,7 @@ public static class PlayerAnimationSystem
 				s_importedSharedProfileIds.Add(item.Key);
 			}
 		}
+		ProfileChanges.Scanned(registry);
 	}
 
 	private static void ImportSharedProfile(string sharedProfileId, Dictionary<string, object> snapshot)
@@ -1273,9 +1284,8 @@ public static class PlayerAnimationSystem
 			}
 			return;
 		}
-		SyncSharedProfilesIntoLocalRegistry();
 		UpdatePlayer(player);
-		Animator componentInChildren = player.GetComponentInChildren<Animator>();
+		Animator componentInChildren = CharacterVisuals.ResolveAnimator(player);
 		if (componentInChildren != null)
 		{
 			componentInChildren.Update(0f);
@@ -1315,8 +1325,8 @@ public static class PlayerAnimationSystem
 		{
 			return;
 		}
-		SyncSharedProfilesIntoLocalRegistry();
-		Animator componentInChildren = player.GetComponentInChildren<Animator>();
+		ImportPendingProfiles();
+		Animator componentInChildren = CharacterVisuals.ResolveAnimator(player);
 		if (componentInChildren == null || componentInChildren.runtimeAnimatorController == null)
 		{
 			return;

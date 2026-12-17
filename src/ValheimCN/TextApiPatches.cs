@@ -273,18 +273,16 @@ internal static class TextApiPatches
 		}
 	}
 
+	private static readonly ConditionalWeakTable<MethodBase, string> Faces = new();
+
 	internal static string FaceOf(MethodBase m)
 	{
-		if (m == null || m.DeclaringType == null)
+		if (m == null || m.DeclaringType == null) return null;
+		return Faces.GetValue(m, static method =>
 		{
-			return null;
-		}
-		string name = m.DeclaringType.Name;
-		if (string.IsNullOrEmpty(name))
-		{
-			return null;
-		}
-		return "api:" + name + "." + m.Name;
+			string name = method.DeclaringType.Name;
+			return string.IsNullOrEmpty(name) ? null : "api:" + name + "." + method.Name;
+		});
 	}
 
 	private static Type FindGameType(string name)

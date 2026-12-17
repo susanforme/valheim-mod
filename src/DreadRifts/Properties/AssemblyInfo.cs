@@ -4,9 +4,9 @@ using System.Runtime.CompilerServices;
 using System.Runtime.Versioning;
 [assembly: AssemblyCompany("Ketanol")]
 [assembly: AssemblyConfiguration("Release")]
-[assembly: AssemblyFileVersion("0.1.24.0")]
-[assembly: AssemblyInformationalVersion("0.1.24")]
+[assembly: AssemblyFileVersion("0.1.25.0")]
+[assembly: AssemblyInformationalVersion("0.1.25")]
 [assembly: AssemblyProduct("DreadRifts")]
 [assembly: AssemblyTitle("DreadRifts")]
 [assembly: InternalsVisibleTo("DreadRifts.RuntimeProbe")]
-[assembly: AssemblyVersion("0.1.24.0")]
+[assembly: AssemblyVersion("0.1.25.0")]

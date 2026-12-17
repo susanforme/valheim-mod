@@ -9,8 +9,13 @@ namespace AllInOne
         internal static int Reads;
         internal static long GetTimestamp() { Reads++; return Now; }
     }
-    static class PerformanceMetrics { internal static bool Enabled => false; }
-    static class FrameTrace { internal static void Budget(double allowance, long ticks) => throw new Exception(); }
+    static class PerformanceMetrics { internal static bool Enabled; }
+    static class FrameTrace
+    {
+        internal static (int, int) Last;
+        internal static void SceneRemovals(int queued, int pending) => Last = (queued, pending);
+        internal static void Budget(double allowance, long ticks) => throw new Exception();
+    }
     static class Settings { internal static bool Dedicated, Ready = true; }
 }
 
@@ -21,6 +26,7 @@ namespace AllInOne.CommunityPatch
     {
         internal sealed class BudgetBool { internal bool Value = true; }
         internal static int Removal, UnloadLimit;
+        internal static int Sweep = 100;
         internal static class Orphans { internal static bool Active() => true; }
     }
     static class WorldBudget { internal static bool Scan = true; internal static bool Sweep() => Scan; }

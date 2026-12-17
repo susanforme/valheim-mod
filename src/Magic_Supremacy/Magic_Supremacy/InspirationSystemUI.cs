@@ -4,6 +4,7 @@ using HarmonyLib;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using ValheimCommon.Performance;
 
 namespace Magic_Supremacy;
 
@@ -27,19 +28,12 @@ public static class InspirationSystemUI
 		Points
 	}
 
-	private sealed class UiPresetDef
-	{
-		public float PosX;
-		public float PosY;
-		public float IconScale;
-		public float TextOffsetX;
-		public float TextOffsetY;
-		public int TextFontSize;
-		public string TextColor;
-	}
-
 	private sealed class SlotRefs
 	{
+		public string RawMode;
+		public InspirationProgressTextMode Mode;
+		public EquipmentHudPreset? AppliedPreset;
+		public readonly ProgressText Progress = new();
 		public RectTransform Root;
 		public Image MaxIcon;
 		public Image ActiveIcon;
@@ -118,10 +112,6 @@ public static class InspirationSystemUI
 	}
 
 	private static void LogBuild(string msg)
-	{
-	}
-
-	private static void LogUpdate(string msg)
 	{
 	}
 
@@ -242,9 +232,9 @@ public static class InspirationSystemUI
 		return null;
 	}
 
-	private static UiPresetDef BuildInspirationPreset()
+	private static EquipmentHudPreset BuildInspirationPreset()
 	{
-		return new UiPresetDef
+		return new EquipmentHudPreset
 		{
 			PosX = InspirationSystemConfigs.GetUiPosX(),
 			PosY = InspirationSystemConfigs.GetUiPosY(),
@@ -367,6 +357,7 @@ public static class InspirationSystemUI
 		}
 		if (!_rootObject.activeSelf)
 		{
+			if (_inspirationSlot != null) _inspirationSlot.AppliedPreset = null;
 			_rootObject.SetActive(value: true);
 		}
 		if (!IsCustomUiEnabled())
@@ -391,17 +382,16 @@ public static class InspirationSystemUI
 		{
 			return;
 		}
-		UiPresetDef preset = BuildInspirationPreset();
-		ApplyPreset(_inspirationSlot, preset);
 		if (!InspirationSystem.TryGetUIData(player, out var data))
 		{
 			SetSlotVisible(_inspirationSlot, visible: false);
 			_lastInspirationVisible = false;
 			return;
 		}
+		ApplyPreset(_inspirationSlot, BuildInspirationPreset());
 		Sprite inspirationMaxSprite = GetInspirationMaxSprite(data.MaxPoints);
 		Sprite inspirationActiveSprite = GetInspirationActiveSprite(data.CurrentPoints);
-		string text = BuildInspirationDisplayText(data);
+		string text = BuildInspirationDisplayText(_inspirationSlot, data);
 		SetSlotVisible(_inspirationSlot, visible: true);
 		if (_inspirationSlot.MaxIcon != null && _lastInspirationMaxSprite != inspirationMaxSprite)
 		{
@@ -431,47 +421,27 @@ public static class InspirationSystemUI
 			}
 		}
 		_lastInspirationVisible = true;
-		LogUpdate($"Inspiration UI updated. Points={data.CurrentPoints}/{data.MaxPoints}, Text='{text}'");
 	}
 
-	private static string BuildInspirationDisplayText(InspirationSystem.InspirationUIData data)
+	private static string BuildInspirationDisplayText(SlotRefs slot, InspirationSystem.InspirationUIData data)
 	{
-		InspirationProgressTextMode inspirationProgressTextMode = ParseProgressTextMode(InspirationSystemConfigs.GetUiProgressTextMode());
-		bool flag = data.MaxPoints > 0 && data.CurrentPoints >= data.MaxPoints;
-		switch (inspirationProgressTextMode)
+		string raw = InspirationSystemConfigs.GetUiProgressTextMode();
+		if (raw != slot.RawMode)
 		{
-		case InspirationProgressTextMode.Percent:
-		{
-			if (flag)
-			{
-				return "100%";
-			}
-			int num4 = Mathf.Clamp(Mathf.RoundToInt(data.ProgressNormalized * 100f), 0, 100);
-			return $"{num4}%";
+			slot.Mode = ParseProgressTextMode(raw);
+			slot.RawMode = raw;
 		}
-		case InspirationProgressTextMode.Fraction:
+		bool full = data.MaxPoints > 0 && data.CurrentPoints >= data.MaxPoints;
+		switch (slot.Mode)
 		{
-			if (flag)
-			{
-				return "100/100";
-			}
-			int num2 = Mathf.FloorToInt(data.Progress);
-			int num3 = Mathf.RoundToInt(data.ProgressMax);
-			return $"{num2}/{num3}";
-		}
 		case InspirationProgressTextMode.Hidden:
 			return string.Empty;
 		case InspirationProgressTextMode.Points:
-			return $"{data.CurrentPoints}/{data.MaxPoints}";
+			return slot.Progress.Format(data.CurrentPoints, data.MaxPoints);
+		case InspirationProgressTextMode.Fraction:
+			return full ? "100/100" : slot.Progress.Format(Mathf.FloorToInt(data.Progress), Mathf.RoundToInt(data.ProgressMax));
 		default:
-		{
-			if (flag)
-			{
-				return "100%";
-			}
-			int num = Mathf.Clamp(Mathf.RoundToInt(data.ProgressNormalized * 100f), 0, 100);
-			return $"{num}%";
-		}
+			return full ? "100%" : slot.Progress.Format(Mathf.Clamp(Mathf.RoundToInt(data.ProgressNormalized * 100f), 0, 100));
 		}
 	}
 
@@ -503,9 +473,9 @@ public static class InspirationSystemUI
 		return InspirationProgressTextMode.Percent;
 	}
 
-	private static void ApplyPreset(SlotRefs slot, UiPresetDef preset)
+	private static void ApplyPreset(SlotRefs slot, EquipmentHudPreset preset)
 	{
-		if (slot != null && !(slot.Root == null) && preset != null)
+		if (slot != null && !(slot.Root == null) && slot.AppliedPreset != preset)
 		{
 			slot.Root.anchorMin = new Vector2(0f, 0f);
 			slot.Root.anchorMax = new Vector2(0f, 0f);
@@ -537,6 +507,7 @@ public static class InspirationSystemUI
 			{
 				slot.CooldownObject.SetActive(value: false);
 			}
+			slot.AppliedPreset = preset;
 		}
 	}
 
@@ -573,6 +544,7 @@ public static class InspirationSystemUI
 	{
 		if (!(slot?.Root == null) && slot.Root.gameObject.activeSelf != visible)
 		{
+			if (!visible) slot.AppliedPreset = null;
 			slot.Root.gameObject.SetActive(visible);
 		}
 	}

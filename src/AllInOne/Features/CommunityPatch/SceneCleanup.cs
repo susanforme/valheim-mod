@@ -81,6 +81,15 @@ internal static class SceneCleanup
 						Stale.Add(new Candidate(pair.Key, pair.Value));
 			}
 
+			// The native DelayedDestroyCallback runs outside our stopwatch.
+			// Spread a normal client sweep over its nominal scene ticks. Keep
+			// the full rate when a backlog already exceeds a complete sweep.
+			if (limit > 0 && !Settings.Dedicated && Stale.Count <= limit)
+			{
+				int passes = Math.Max(1, (int)Math.Round(Rules.Sweep / (1000d * ScenePacingHint.Normal)));
+				limit = (limit + passes - 1) / passes;
+			}
+
 			// A large backlog may coexist with continuous creation. Reserve a
 			// small slice for it within the local limit, never a second full budget.
 			long deadline = 0;
@@ -89,11 +98,12 @@ internal static class SceneCleanup
 				double floor = Stale.Count - cursor >= 256 ? .25 : 0;
 				deadline = work.Start + FrameBudget.Ticks(Math.Min(ms, Math.Max(floor, remaining)));
 			}
+			int queued = 0;
 			while (cursor < Stale.Count)
 			{
 				var candidate = Stale[cursor];
 				Stale[cursor++] = default;
-				if (!Remove(__instance, candidate))
+				if (!Remove(__instance, candidate, ref queued))
 				{
 					if (ms > 0 && (cursor & 31) == 0 && !FrameBudget.Available(deadline)) break;
 					continue;
@@ -102,6 +112,7 @@ internal static class SceneCleanup
 				// final release, so a separate count cap is still necessary.
 				if (limit > 0 && --limit == 0 || ms > 0 && !FrameBudget.Available(deadline)) break;
 			}
+			if (PerformanceMetrics.Enabled) FrameTrace.SceneRemovals(queued, Stale.Count - cursor);
 			if (cursor == Stale.Count) Clear();
 			return false;
 		}
@@ -112,7 +123,7 @@ internal static class SceneCleanup
 		}
 	}
 
-	private static bool Remove(ZNetScene world, Candidate candidate)
+	private static bool Remove(ZNetScene world, Candidate candidate, ref int queued)
 	{
 		var data = candidate.Data;
 		if (data.m_uid != candidate.Id || !world.m_instances.TryGetValue(data, out var view) ||
@@ -126,11 +137,16 @@ internal static class SceneCleanup
 			// An orphan cannot keep a live record permanently marked Created.
 			// Never destroy a view that has since been linked to another record.
 			if (data.IsValid()) data.Created = false;
-			if (view && linked == null) UnityEngine.Object.Destroy(view.gameObject);
+			if (view && linked == null)
+			{
+				UnityEngine.Object.Destroy(view.gameObject);
+				queued++;
+			}
 			return true;
 		}
 		view.ResetZDO();
 		UnityEngine.Object.Destroy(view.gameObject);
+		queued++;
 		if (data.IsValid() && !data.Persistent && data.IsOwner())
 		{
 			ZDOMan.instance.DestroyZDO(data);

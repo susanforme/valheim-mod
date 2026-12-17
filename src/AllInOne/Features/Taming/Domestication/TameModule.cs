@@ -1,7 +1,6 @@
 // LetMeTameYou 0.1.1 by Meldurson. Configuration and lifecycle use AllInOne.
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using BepInEx.Configuration;
 using HarmonyLib;
 using Newtonsoft.Json;
@@ -184,8 +183,11 @@ internal static class TameModule
 		if (!Rules.TryGetValue(prefab.name, out var rule)) return true;
 		if (rule.removeTameable) return false;
 		if (animal.GetBool(ZDOVars.s_tamed)) return true;
-		return (maxTamingLevel.Value < 0 || animal.GetInt(ZDOVars.s_level, 1) <= maxTamingLevel.Value) &&
-			rule.Keys.All(k => ZoneSystem.instance && ZoneSystem.instance.CheckKey(k));
+		if (maxTamingLevel.Value >= 0 && animal.GetInt(ZDOVars.s_level, 1) > maxTamingLevel.Value) return false;
+		// Only the configured names are cached. Progress can change between bites.
+		foreach (string key in rule.Keys)
+			if (!ZoneSystem.instance || !ZoneSystem.instance.CheckKey(key)) return false;
+		return true;
 	}
 
 	internal static float FedDuration(GameObject prefab, bool tamed)

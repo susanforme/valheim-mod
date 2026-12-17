@@ -371,7 +371,7 @@ public static class CustomSlotSystem
 	{
 		foreach (string sharedSlotId in GetSharedSlotRegistry().Keys)
 		{
-			if (!string.IsNullOrWhiteSpace(sharedSlotId) && !SlotDefinitions.Any((CustomSlotDefinition definition) => definition.SlotId == sharedSlotId))
+			if (!string.IsNullOrWhiteSpace(sharedSlotId) && FindRegisteredSlot(sharedSlotId) == null)
 			{
 				string slotId = sharedSlotId;
 				SlotDefinitions.Add(new CustomSlotDefinition
@@ -472,6 +472,12 @@ public static class CustomSlotSystem
 	private static CustomSlotDefinition GetDefinitionBySlotId(string slotId)
 	{
 		EnsureDefinitionsInitialized();
+		return FindRegisteredSlot(slotId);
+	}
+
+	// Registry synchronization must not recursively initialize the definitions.
+	private static CustomSlotDefinition FindRegisteredSlot(string slotId)
+	{
 		for (int i = 0; i < SlotDefinitions.Count; i++)
 		{
 			if (SlotDefinitions[i].SlotId == slotId)

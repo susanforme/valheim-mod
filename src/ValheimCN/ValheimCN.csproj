@@ -81,4 +81,8 @@
       <EmbeddedResource Include="$(ValheimCNAssetArchive)" LogicalName="ValheimCN.Assets.zip" />
     </ItemGroup>
   </Target>
+  <ItemGroup>
+    <!-- ValheimCN also ships standalone, without ValheimCommon or its game dependencies. -->
+    <Compile Include="../ValheimCommon/Performance/DictionaryChanges.cs" Link="DictionaryChanges.cs" />
+  </ItemGroup>
 </Project>

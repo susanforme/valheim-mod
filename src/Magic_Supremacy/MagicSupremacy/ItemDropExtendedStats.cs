@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Text;
 using HarmonyLib;
 using UnityEngine;
+using ValheimCommon.Performance;
 
 namespace MagicSupremacy;
 
@@ -69,7 +70,8 @@ public static class ItemDropExtendedStats
 	[HarmonyPatch(typeof(Skills), "GetSkillLevel")]
 	public static class Skills_GetSkillLevel_ItemDropExtendedStatsPatch
 	{
-		private static void Postfix(Skills __instance, Skills.SkillType skillType, ref float __result)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_SkillBonus(Skills __instance, Skills.SkillType skillType, ref float __result)
 		{
 			try
 			{
@@ -84,7 +86,6 @@ public static class ItemDropExtendedStats
 					if (equippedSkillBonus != 0f)
 					{
 						__result += equippedSkillBonus;
-						DLogSkill($"Applied item-based skill bonus to {skillType}: +{equippedSkillBonus}, result={__result}");
 					}
 				}
 			}
@@ -98,7 +99,8 @@ public static class ItemDropExtendedStats
 	[HarmonyPatch(typeof(Player), "GetMaxCarryWeight")]
 	public static class Player_GetMaxCarryWeight_ItemDropExtendedStatsPatch
 	{
-		private static void Postfix(Player __instance, ref float __result)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_CarryWeight(Player __instance, ref float __result)
 		{
 			try
 			{
@@ -114,7 +116,6 @@ public static class ItemDropExtendedStats
 					{
 						__result = 0f;
 					}
-					DLogCarry($"Applied item-based carry weight bonus: +{equippedBonusByType}, result={__result}");
 				}
 			}
 			catch (Exception ex)
@@ -127,7 +128,8 @@ public static class ItemDropExtendedStats
 	[HarmonyPatch(typeof(SEMan), "ModifyAdrenaline")]
 	public static class SEMan_ModifyAdrenaline_ItemDropExtendedStatsPatch
 	{
-		private static void Postfix(SEMan __instance, float baseValue, ref float use)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_Adrenaline(SEMan __instance, float baseValue, ref float use)
 		{
 			try
 			{
@@ -138,7 +140,6 @@ public static class ItemDropExtendedStats
 					if (equippedBonusByType != 0f)
 					{
 						use += baseValue * equippedBonusByType;
-						DLogAdrenaline($"Applied item-based adrenaline gain modifier: {equippedBonusByType * 100f:+0;-0}% baseValue={baseValue}, result={use}");
 					}
 				}
 			}
@@ -152,7 +153,8 @@ public static class ItemDropExtendedStats
 	[HarmonyPatch(typeof(SEMan), "ModifyWalkVelocity")]
 	public static class SEMan_ModifyWalkVelocity_ItemDropExtendedStatsPatch
 	{
-		private static void Postfix(SEMan __instance, ref Vector3 vel)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_WalkVelocity(SEMan __instance, ref Vector3 vel)
 		{
 			try
 			{
@@ -172,7 +174,8 @@ public static class ItemDropExtendedStats
 	[HarmonyPatch(typeof(SEMan), "ModifyFallDamage")]
 	public static class SEMan_ModifyFallDamage_ItemDropExtendedStatsPatch
 	{
-		private static void Postfix(SEMan __instance, float baseDamage, ref float damage)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_FallDamage(SEMan __instance, float baseDamage, ref float damage)
 		{
 			try
 			{
@@ -192,12 +195,14 @@ public static class ItemDropExtendedStats
 	[HarmonyPatch(typeof(SEMan), "ApplyStatusEffectJumpMods")]
 	public static class SEMan_ApplyStatusEffectJumpMods_ItemDropExtendedStatsPatch
 	{
-		private static void Prefix(ref Vector3 jump, out Vector3 __state)
+		[HarmonyPrefix]
+		private static void Magic_Supremacy_BeforeJump(ref Vector3 jump, out Vector3 __state)
 		{
 			__state = jump;
 		}
 
-		private static void Postfix(SEMan __instance, ref Vector3 jump, Vector3 __state)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_AfterJump(SEMan __instance, ref Vector3 jump, Vector3 __state)
 		{
 			try
 			{
@@ -210,7 +215,6 @@ public static class ItemDropExtendedStats
 						Vector3 vector = __state;
 						Vector3 vector2 = new Vector3(vector.x * equippedVectorBonusByType.x, vector.y * equippedVectorBonusByType.y, vector.z * equippedVectorBonusByType.z);
 						jump += vector2;
-						DLogJump($"Applied item-based jump modifier: modifier={equippedVectorBonusByType}, baseJump={vector}, extra={vector2}, result={jump}");
 					}
 				}
 			}
@@ -237,7 +241,8 @@ public static class ItemDropExtendedStats
 			});
 		}
 
-		private static void Postfix(ItemDrop.ItemData item, int qualityLevel, bool crafting, float worldLevel, int stackOverride, bool appending, ref string __result)
+		[HarmonyPostfix]
+		private static void Magic_Supremacy_Tooltip(ItemDrop.ItemData item, int qualityLevel, bool crafting, float worldLevel, int stackOverride, bool appending, ref string __result)
 		{
 			try
 			{
@@ -245,8 +250,6 @@ public static class ItemDropExtendedStats
 				{
 					return;
 				}
-				string name = item.m_dropPrefab.name;
-				DLogTooltip($"Static GetTooltip Postfix called for {name}, q={qualityLevel}, crafting={crafting}, worldLevel={worldLevel}, stackOverride={stackOverride}, appending={appending}");
 				string text = BuildExtendedTooltipBlock(item);
 				if (string.IsNullOrEmpty(text))
 				{
@@ -303,12 +306,10 @@ public static class ItemDropExtendedStats
 				}
 				if (num >= 0)
 				{
-					DLogTooltip("Inserting extended ItemDrop stats before special/effect section for " + name);
 					__result = __result.Insert(num, text);
 				}
 				else
 				{
-					DLogTooltip("No special/effect section found, appending extended ItemDrop stats at end for " + name);
 					__result += text;
 				}
 			}
@@ -342,34 +343,6 @@ public static class ItemDropExtendedStats
 	};
 	private static AccessTools.FieldRef<SEMan, Character> _semanCharacterRef;
 	private static bool _semanInit;
-	private static void DLogSkill(string msg)
-	{
-	}
-
-	private static void DLogCarry(string msg)
-	{
-	}
-
-	private static void DLogAdrenaline(string msg)
-	{
-	}
-
-	private static void DLogMaxFallSpeed(string msg)
-	{
-	}
-
-	private static void DLogFallDamage(string msg)
-	{
-	}
-
-	private static void DLogJump(string msg)
-	{
-	}
-
-	private static void DLogTooltip(string msg)
-	{
-	}
-
 	private static void LogError(string msg)
 	{
 	}
@@ -401,6 +374,25 @@ public static class ItemDropExtendedStats
 		}
 	}
 
+	// The public list can change at runtime. Check it before reading Unity
+	// prefab names, which allocate strings even when the stat has no entries.
+	private static bool HasStat(ExtendedStatType type)
+	{
+		foreach (var entry in ExtendedStatsConfig)
+			if (entry.StatType == type) return true;
+		return false;
+	}
+
+	private static bool HasSkillBonus(Skills.SkillType requested)
+	{
+		foreach (var entry in ExtendedStatsConfig)
+		{
+			if (entry.StatType != ExtendedStatType.SkillLevelBonus) continue;
+			if (entry.SkillType == Skills.SkillType.All || entry.SkillType == requested) return true;
+		}
+		return false;
+	}
+
 	private static float GetEquippedSkillBonus(Player player, Skills.SkillType requestedSkill)
 	{
 		if (player == null)
@@ -411,26 +403,25 @@ public static class ItemDropExtendedStats
 		try
 		{
 			Inventory inventory = player.GetInventory();
-			if (inventory == null)
+			if (inventory == null || !HasSkillBonus(requestedSkill))
 			{
 				return 0f;
 			}
-			List<ItemDrop.ItemData> equippedItems = inventory.GetEquippedItems();
-			for (int i = 0; i < equippedItems.Count; i++)
+			List<ItemDrop.ItemData> items = inventory.GetAllItems();
+			for (int i = 0; i < items.Count; i++)
 			{
-				ItemDrop.ItemData itemData = equippedItems[i];
-				if (itemData == null || itemData.m_dropPrefab == null)
+				ItemDrop.ItemData itemData = items[i];
+				if (itemData == null || !itemData.m_equipped || itemData.m_dropPrefab == null)
 				{
 					continue;
 				}
-				string name = itemData.m_dropPrefab.name;
+				string name = EquipmentNames.Read(itemData.m_dropPrefab);
 				for (int j = 0; j < ExtendedStatsConfig.Count; j++)
 				{
 					ExtendedStatEntry extendedStatEntry = ExtendedStatsConfig[j];
 					if (extendedStatEntry.StatType == ExtendedStatType.SkillLevelBonus && string.Equals(name, extendedStatEntry.PrefabName, StringComparison.OrdinalIgnoreCase) && (extendedStatEntry.SkillType == Skills.SkillType.All || extendedStatEntry.SkillType == requestedSkill))
 					{
 						num += extendedStatEntry.Value;
-						DLogSkill($"Matched {name} for {requestedSkill}: +{extendedStatEntry.Value}");
 					}
 				}
 			}
@@ -452,19 +443,19 @@ public static class ItemDropExtendedStats
 		try
 		{
 			Inventory inventory = player.GetInventory();
-			if (inventory == null)
+			if (inventory == null || !HasStat(statType))
 			{
 				return 0f;
 			}
-			List<ItemDrop.ItemData> equippedItems = inventory.GetEquippedItems();
-			for (int i = 0; i < equippedItems.Count; i++)
+			List<ItemDrop.ItemData> items = inventory.GetAllItems();
+			for (int i = 0; i < items.Count; i++)
 			{
-				ItemDrop.ItemData itemData = equippedItems[i];
-				if (itemData == null || itemData.m_dropPrefab == null)
+				ItemDrop.ItemData itemData = items[i];
+				if (itemData == null || !itemData.m_equipped || itemData.m_dropPrefab == null)
 				{
 					continue;
 				}
-				string name = itemData.m_dropPrefab.name;
+				string name = EquipmentNames.Read(itemData.m_dropPrefab);
 				for (int j = 0; j < ExtendedStatsConfig.Count; j++)
 				{
 					ExtendedStatEntry extendedStatEntry = ExtendedStatsConfig[j];
@@ -492,19 +483,19 @@ public static class ItemDropExtendedStats
 		try
 		{
 			Inventory inventory = player.GetInventory();
-			if (inventory == null)
+			if (inventory == null || !HasStat(statType))
 			{
 				return Vector3.zero;
 			}
-			List<ItemDrop.ItemData> equippedItems = inventory.GetEquippedItems();
-			for (int i = 0; i < equippedItems.Count; i++)
+			List<ItemDrop.ItemData> items = inventory.GetAllItems();
+			for (int i = 0; i < items.Count; i++)
 			{
-				ItemDrop.ItemData itemData = equippedItems[i];
-				if (itemData == null || itemData.m_dropPrefab == null)
+				ItemDrop.ItemData itemData = items[i];
+				if (itemData == null || !itemData.m_equipped || itemData.m_dropPrefab == null)
 				{
 					continue;
 				}
-				string name = itemData.m_dropPrefab.name;
+				string name = EquipmentNames.Read(itemData.m_dropPrefab);
 				for (int j = 0; j < ExtendedStatsConfig.Count; j++)
 				{
 					ExtendedStatEntry extendedStatEntry = ExtendedStatsConfig[j];
@@ -531,19 +522,19 @@ public static class ItemDropExtendedStats
 		try
 		{
 			Inventory inventory = player.GetInventory();
-			if (inventory == null)
+			if (inventory == null || !HasStat(ExtendedStatType.MaxFallSpeed))
 			{
 				return;
 			}
-			List<ItemDrop.ItemData> equippedItems = inventory.GetEquippedItems();
-			for (int i = 0; i < equippedItems.Count; i++)
+			List<ItemDrop.ItemData> items = inventory.GetAllItems();
+			for (int i = 0; i < items.Count; i++)
 			{
-				ItemDrop.ItemData itemData = equippedItems[i];
-				if (itemData == null || itemData.m_dropPrefab == null)
+				ItemDrop.ItemData itemData = items[i];
+				if (itemData == null || !itemData.m_equipped || itemData.m_dropPrefab == null)
 				{
 					continue;
 				}
-				string name = itemData.m_dropPrefab.name;
+				string name = EquipmentNames.Read(itemData.m_dropPrefab);
 				for (int j = 0; j < ExtendedStatsConfig.Count; j++)
 				{
 					ExtendedStatEntry extendedStatEntry = ExtendedStatsConfig[j];
@@ -553,7 +544,6 @@ public static class ItemDropExtendedStats
 						{
 							vel.y = 0f - extendedStatEntry.Value;
 						}
-						DLogMaxFallSpeed($"Matched {name}: limit={extendedStatEntry.Value}, velocityY={vel.y}");
 					}
 				}
 			}
@@ -577,22 +567,26 @@ public static class ItemDropExtendedStats
 			{
 				return;
 			}
-			List<ItemDrop.ItemData> equippedItems = inventory.GetEquippedItems();
-			for (int i = 0; i < equippedItems.Count; i++)
+			if (!HasStat(ExtendedStatType.FallDamageModifier))
 			{
-				ItemDrop.ItemData itemData = equippedItems[i];
-				if (itemData == null || itemData.m_dropPrefab == null)
+				if (damage < 0f) damage = 0f;
+				return;
+			}
+			List<ItemDrop.ItemData> items = inventory.GetAllItems();
+			for (int i = 0; i < items.Count; i++)
+			{
+				ItemDrop.ItemData itemData = items[i];
+				if (itemData == null || !itemData.m_equipped || itemData.m_dropPrefab == null)
 				{
 					continue;
 				}
-				string name = itemData.m_dropPrefab.name;
+				string name = EquipmentNames.Read(itemData.m_dropPrefab);
 				for (int j = 0; j < ExtendedStatsConfig.Count; j++)
 				{
 					ExtendedStatEntry extendedStatEntry = ExtendedStatsConfig[j];
 					if (extendedStatEntry.StatType == ExtendedStatType.FallDamageModifier && string.Equals(name, extendedStatEntry.PrefabName, StringComparison.OrdinalIgnoreCase))
 					{
 						damage += baseDamage * extendedStatEntry.Value;
-						DLogFallDamage($"Matched {name}: modifier={extendedStatEntry.Value * 100f:+0;-0}%, baseDamage={baseDamage}, result={damage}");
 					}
 				}
 			}
