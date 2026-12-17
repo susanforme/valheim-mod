@@ -55,6 +55,11 @@ internal static class ConfigLabels
 			"0. Menu" when key is "TopicFilter" or "LogLevel" => (All, Loc.T("ConfigLabels.00_Categories")),
 
 			"Resources" => (Containers, Loc.T("ConfigLabels.Shared_rules")),
+			"Production.Foundry" => (Production, Loc.T("works.group")),
+			"Production.MeadKettle" => (Production, Loc.T("works.kettle")),
+			"Production.DoughKneader" => (Production, Loc.T("works.kneader")),
+			"Production.FoodPrep" => (Production, Loc.T("works.prep")),
+			"Production.FishTable" => (Production, Loc.T("works.fish")),
 			"36. Production" => key switch
 			{
 				"PerStationAutomation" or "StationToggleKey" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Version>1.1.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Localization/Translations/*.json" LogicalName="ValheimWorks.Localization.%(Filename)%(Extension)" WithCulture="false" />
+    <PackageReference Include="JotunnLib" Version="2.30.3" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+  <Import Project="../ValheimCommon/Shared.targets" />
+</Project>

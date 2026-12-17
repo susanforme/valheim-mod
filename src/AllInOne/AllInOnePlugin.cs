@@ -8,6 +8,7 @@ using UnityEngine;
 namespace AllInOne;
 
 [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
+[BepInDependency("Anonymous.ValheimWorks", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(ConfigActions.ManagerGuid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("randyknapp.mods.epicloot", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("com.jotunn.jotunn", "2.30.3")]
@@ -86,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.17";
+	public const string PluginVersion = "48.1.18";
 
 	internal static ModLog Log;
 
@@ -509,6 +510,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		if (!Settings.Dedicated) CommunityPatch.Client.TerrainEdges.Configure();
 		CommunityPatch.BundleCache.Attach(_harmony);
 		BindProductionSettings();
+		WorksAutomation.Bind();
 		BindInventorySettings();
 		BindBuildingSettings();
 		BindCharacterSettings();
@@ -546,6 +548,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	{
 		// SetupLanguage may have run before our patches. Install tokens before UI built in Start.
 		if (!Settings.Dedicated) Loc.Poll();
+		WorksAutomation.Attach();
 		CraftingModule.Start(gameObject);
 		if (Settings.Dedicated) return;
 		QuickTeleport.QuickTeleportPlugin.CheckConflicts();
@@ -709,6 +712,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void OnDestroy()
 	{
 		CommunityPatch.StreamingDiagnostics.Sync(false);
+		WorksAutomation.Detach();
 		Networking.Session.Reset();
 		InventoryModule.Shutdown();
 		Sailing.SailingModule.Reset();

@@ -36,6 +36,11 @@ internal static class AutomationPreview
 			Fireplace => new(0xDE, 0xD6, 0xBF, 255),
 			_ => kind switch
 			{
+				"$vw_foundry" => new(0xE0, 0x93, 0x58, 255),
+				"$vw_kettle" => new(0xF4, 0xBC, 0x48, 255),
+				"$vw_kneader" => new(0xE8, 0xD4, 0xAC, 255),
+				"$vw_prep" => new(0xB2, 0xD5, 0x86, 255),
+				"$vw_fish" => new(0x6F, 0xCD, 0xDE, 255),
 				"$piece_charcoalkiln" => new(0xE8, 0x9B, 0x52, 255),
 				"$piece_smelter" => new(0xE8, 0xCC, 0x72, 255),
 				"$piece_blastfurnace" => new(0xD9, 0x78, 0x68, 255),

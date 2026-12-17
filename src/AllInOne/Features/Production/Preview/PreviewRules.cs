@@ -15,13 +15,15 @@ internal static class PreviewRules
 		if (piece.TryGetComponent(out Fireplace fire)) return fire;
 		if (piece.TryGetComponent(out Fermenter fermenter)) return fermenter;
 		if (piece.TryGetComponent(out Beehive hive)) return hive;
-		return piece.GetComponent<SapCollector>();
+		if (piece.TryGetComponent(out SapCollector sap)) return sap;
+		return WorksAutomation.Station(piece);
 	}
 
 	internal static float Radius(Component station, out Transform outlet)
 	{
 		outlet = null;
 		if (!Settings.Ready) return 0;
+		if (WorksAutomation.TryRange(station, out float radius)) return radius;
 		if (station is Fireplace fire && (fire.m_infiniteFuel || !fire.m_canRefill || !fire.m_fuelItem ||
 			AllInOnePlugin.InfiniteFireFuel.Value)) return 0;
 		if (!Settings.StationRules) return Shared(station) ? Production.Range : 0;

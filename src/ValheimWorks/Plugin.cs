@@ -1,0 +1,85 @@
+using System;
+using BepInEx;
+using BepInEx.Configuration;
+using HarmonyLib;
+using Jotunn.Managers;
+using Jotunn.Utils;
+using ServerSync;
+using UnityEngine;
+
+namespace ValheimWorks;
+
+[BepInPlugin(Id, "ValheimWorks", Release)]
+[BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
+[BepInDependency("com.jotunn.jotunn", "2.30.3")]
+[NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Patch)]
+public sealed class Plugin : BaseUnityPlugin
+{
+    public const string Id = "Anonymous.ValheimWorks", Release = "1.1.0";
+    internal const string Prefab = "VW_BronzeFoundry";
+    internal static readonly int Hash = Prefab.GetStableHashCode();
+    private readonly Harmony patches = new(Id);
+    private static ConfigEntry<int> duration;
+    private static readonly ConfigSync Sync = new(Id)
+    {
+        DisplayName = "ValheimWorks", CurrentVersion = Release, MinimumRequiredVersion = Release, ModRequired = true
+    };
+
+    internal static int Seconds => Mathf.Clamp(duration.Value, 1, 600);
+    internal static bool Ready => ZNet.instance && !ZNet.instance.HaveStopped && ZNetScene.instance &&
+        ObjectDB.instance && ZDOMan.instance != null && !ConfigSync.ProcessingServerUpdate &&
+        (ZNet.instance.IsServer() || (!Sync.IsSourceOfTruth && Sync.InitialSyncDone));
+
+    private void Awake()
+    {
+        Loc.Register();
+        WorkshopAssets.Bind(Config, Sync);
+        if (!GUIManager.IsHeadless()) gameObject.AddComponent<RecipeWheel>();
+        Sync.AddLockingConfigEntry(Config.Bind("General", "Locked", true,
+            Loc.Describe("config.general", "config.lock", "config.lock.help")));
+        duration = Config.Bind("Foundry", "SecondsPerBar", 10,
+            Loc.Describe("config.foundry", "config.duration", "config.duration.help", new AcceptableValueRange<int>(1, 600)));
+        Sync.AddConfigEntry(duration).SynchronizedConfig = true;
+        PrefabManager.OnVanillaPrefabsAvailable += Assets.Register;
+        patches.PatchAll(typeof(Plugin).Assembly);
+    }
+
+    private void OnDestroy()
+    {
+        PrefabManager.OnVanillaPrefabsAvailable -= Assets.Register;
+        patches.UnpatchSelf();
+        FeedProtocol.Reset();
+        WorkshopStation.Schedule = null;
+        WorkshopStation.Manual = null;
+        Foundry.Schedule = null;
+        Foundry.Manual = null;
+    }
+
+    // Optional integration. All arguments use framework/Unity types, no hard DLL dependency.
+    public static void ConnectV1(Func<Component, bool, bool> schedule, Action<Component> manual)
+    {
+        Foundry.Schedule = schedule;
+        Foundry.Manual = manual;
+    }
+
+    public static void ServiceV1(Component station,
+        Func<Component, int, int, int, bool, (bool Success, bool Marked)> exchange)
+    {
+        if (station is Foundry foundry && foundry) foundry.Service(exchange);
+    }
+
+    // Input is a complete recipe. Output is an exact amount already produced.
+    // A negative result leaves both inventories unchanged.
+    public static void ConnectV2(Func<Component, bool, bool> schedule, Action<Component> manual)
+    {
+        WorkshopStation.Schedule = schedule;
+        WorkshopStation.Manual = manual;
+    }
+
+    public static void ServiceV2(Component station,
+        Func<Component, (ItemDrop Product, int Amount, (ItemDrop Item, int Count)[] Inputs, int Quality)[],
+            int, bool, (int Index, bool Marked)> exchange)
+    {
+        if (station is WorkshopStation device && device) device.Service(exchange);
+    }
+}

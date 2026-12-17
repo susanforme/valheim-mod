@@ -6,7 +6,7 @@ using UnityEngine;
 namespace AllInOne;
 
 // One owner update, one candidate search. Access and ownership are never cached across writes.
-internal sealed class ProductionContainers
+internal sealed partial class ProductionContainers
 {
 	// Match Smelter.Spawn and Fermenter.DelayedTap. The queued ingredient
 	// is a bool, but the station itself uses CheatUtils' multi-state value.

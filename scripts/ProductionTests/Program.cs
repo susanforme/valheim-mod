@@ -6,6 +6,8 @@ static void Check(bool condition, string problem)
     if (!condition) throw new InvalidOperationException(problem);
 }
 
+FoundryChecks.Run(Check);
+WorkshopChecks.Run(Check);
 var kilnCircle = new RangeCircle(0, 0, 2, 0);
 var upstairs = new RangeCircle(0, 0, 2, 12);
 Check(upstairs.Floor == 12 && upstairs.Radius == kilnCircle.Radius, "Station elevation changed the radius.");

@@ -118,6 +118,7 @@ class ItemDrop : UnityEngine.Object
     public class ItemData
     {
         public UnityEngine.GameObject m_dropPrefab;
+        public int m_quality = 1;
         public bool m_cheated;
         public byte m_worldLevel;
         public ItemData m_shared => this;
