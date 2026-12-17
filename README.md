@@ -25,6 +25,7 @@ dist-mod/     独立 MOD ZIP
 - 项目 JSON 使用 `version` 和 `mods`。每个条目包含 `name`、`version`、`source`，可选 `enabled`。`defaultInstall: false` 将已启用的 MOD 放进安装器供选装，`installLabel` 可指定选装列表里的显示名称。Thunderstore 整合包的 `manifest.json` 也可直接作为输入，使用它的 `version_number` 和 `dependencies`。
 - Thunderstore 和 Hexium 条目的 `name` 使用 `团队-包名`，构建时按 `version` 下载。
 - `Local` 可以用 `path` 读取仓库里的 MOD 包目录或 ZIP，也可以用 `project` 指定单目标的 SDK 风格 `.csproj`。有 `project` 时，Workflow 会构建 Release 版 DLL，额外的翻译、配置等资源由仓库内的 `path` 提供。资源包里若有同名 DLL，构建时用新 DLL 替换打包暂存区里的那份。
+- 大型 ZIP 按原文件的字节顺序切分，`path` 指向 `.zip.001`，`parts` 填分卷总数，`sha256` 填原始 ZIP 的 SHA-256。构建脚本在临时目录按序合并并校验，缺卷或校验失败会终止构建。Valheim Universal Upscaler 3.0.30 Normal 使用 6 卷，每卷不超过 48 MiB。
 - `Url` 通过 `url` 下载可直接访问的 HTTPS ZIP，目录布局与 Thunderstore 包一致。可以加 `sha256` 锁定 ZIP 内容。输出清单记录来源域名和实际 ZIP 的 SHA-256。
 - 清单需列全希望安装的固定版本，包括依赖和 `denikson-BepInExPack_Valheim`。仓库里的示例只包含加载器。工作流按列出的版本构建，禁用条目只保留在输出清单中。
 
@@ -73,6 +74,14 @@ pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 ## 生物驯养
 
 AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟，野生时一餐维持 10 分钟，驯服后为 40 分钟。驯养规则和配方在 F1 的 AllInOne 中设置，联机时以服务器为准。首次启动时可导入原独立 MOD 的 `LetMeTameYou_*.yml`，导入后请在 AllInOne 中修改规则。详见[中文设置手册](docs/LetMeTameYou/README.md)。
+
+## 通用超分辨率与帧生成
+
+从 v1.0.61 起，可在 Windows 安装器的「选择 MOD」页勾选 [Valheim Universal Upscaler 3.0.30](https://www.nexusmods.com/valheim/mods/3432)（作者 kewb）。这是客户端选装项，默认安装和手动 ZIP 不包含它。单机玩家、房主和加入者可各自选择画面设置，专服无需安装。请勿与旧版 Upscaler、OptiScaler 或其他接管 `dxgi.dll` 的插件混装。
+
+- **首次使用**　安装器按 Normal 版原有目录部署插件和图形运行库。支持 Windows 10/11 x64，可沿用 DirectX 11。需要 DirectX 12 时才添加 Steam 启动参数 `-force-d3d12`。
+- **画面设置**　进入世界后按 F3 选择超分辨率技术和画质模式，按 F7 对比开关前后的画面。启用帧生成或 HDR、更换帧生成后端后需重启。F3 和 F7 也用于 AllInOne 的手动吸附和蓝图复制，可在 F1 中改绑 AllInOne 的快捷键。
+- **卸载**　重新运行安装器并取消勾选，会移除整合包安装的插件和未改动的图形运行库。已有同名文件内容不同时，安装器会提示先处理冲突。请检查文件来源并备份，避免覆盖其他插件的运行库。
 
 ## 随整合包分发配置
 

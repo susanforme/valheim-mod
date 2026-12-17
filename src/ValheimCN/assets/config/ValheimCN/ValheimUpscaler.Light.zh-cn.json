@@ -1,0 +1,2700 @@
+{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "dev.valheim.upscaler.light",
+    "targetName": "ValheimUpscaler.Light",
+    "targetVersion": "3.0.30",
+    "displayName": "Valheim Universal Upscaler - 通用超分辨率与帧生成",
+    "md5": "5353a1c4db1da811e66f75ec73f7d974",
+    "size": 602112
+  },
+  "objects": {
+    "config_section": {
+      "Latency": "低延迟",
+      "Frame Generation": "帧生成",
+      "FrameGeneration.Compatibility": "帧生成兼容性",
+      "FrameGeneration.Debug": "帧生成调试",
+      "HDR": "HDR 画面",
+      "Neural Rendering": "神经渲染",
+      "Neural Rendering Diagnostics": "神经渲染诊断",
+      "Performance Overlay": "性能监控",
+      "Upscaling": "超分辨率",
+      "Grass Fixes": "草地修复",
+      "Compatibility": "兼容性",
+      "Post Processing": "后处理",
+      "UI": "界面",
+      "Diagnostics": "诊断",
+      "Vulkan": "Vulkan 设置"
+    },
+    "config": {
+      "Latency::Streamline Host": {
+        "name": "Streamline 呈现支持",
+        "desc": {
+          "src": "Let Light add Frame Generation, low latency and HDR to the game's output. Applies at the next launch.",
+          "zh": "让 Light 为游戏画面提供帧生成、低延迟和 HDR。重启游戏后生效。"
+        }
+      },
+      "Latency::Reflex Mode": {
+        "name": "Reflex 模式",
+        "desc": {
+          "src": "NVIDIA Reflex Low Latency. On is the NVIDIA default. Frame Generation keeps it at least On.",
+          "zh": "NVIDIA Reflex 低延迟模式默认开启。使用帧生成时会保持开启。"
+        },
+        "value:Off": "关闭",
+        "value:On": "开启",
+        "value:OnBoost": "开启并加速"
+      },
+      "Latency::Frame Limit": {
+        "name": "帧率上限",
+        "desc": {
+          "src": "Frame rate limit in FPS through the active latency reducer (0 = off). NVIDIA Reflex and AMD Anti-Lag 2 limit rendered frames, so generated frames raise the displayed rate. With XeSS Frame Generation, Intel XeLL may count generated frames toward the limit.",
+          "zh": "通过当前低延迟技术限制帧率，0 为不限。Reflex 和 Anti-Lag 2 限制渲染帧率，生成帧可使显示帧率超过上限。XeLL 可能将 XeSS 生成帧计入上限。"
+        }
+      },
+      "Latency::Provider": {
+        "name": "低延迟技术",
+        "desc": {
+          "src": "Reduce the delay between your input and the displayed frame; Auto chooses a compatible reducer. Applies at the next launch. DLSS Frame Generation requires Reflex, XeSS Frame Generation requires XeLL, and FSR Frame Generation uses AMD Anti-Lag 2 on Auto.",
+          "zh": "降低从输入到画面显示的延迟。自动模式为 DLSS 选择 Reflex，为 XeSS 选择 XeLL，为 FSR 选择 AMD Anti-Lag 2。重启后生效。"
+        },
+        "value:Auto": "自动",
+        "value:AntiLag2": "Anti-Lag 2",
+        "value:Off": "关闭"
+      },
+      "Latency::AMD Anti-Lag 2": {
+        "name": "启用 AMD Anti-Lag 2",
+        "desc": {
+          "src": "Lower input delay with FSR Frame Generation. Applies immediately when Anti-Lag 2 is the active reducer. Requires a Radeon GPU and a compatible driver.",
+          "zh": "使用 FSR 帧生成时降低输入延迟。需要 Radeon 显卡和兼容驱动。当前使用 Anti-Lag 2 时立即生效。"
+        }
+      },
+      "Frame Generation::Enabled": {
+        "name": "启用帧生成",
+        "desc": {
+          "src": "Generate extra displayed frames for smoother movement. Attachment changes at the next launch; interpolation can toggle live when attached. DLSS uses native DLSS-G on RTX 40/50 or a user-supplied SM86/SM75 compatibility runtime on RTX 30/20; other backends have their own requirements.",
+          "zh": "在渲染帧之间插入额外画面，使运动更流畅。首次启用需重启游戏，加载后可实时开关插帧。"
+        }
+      },
+      "Frame Generation::Backend": {
+        "name": "帧生成技术",
+        "desc": {
+          "src": "Choose the Frame Generation method independently of the upscaler: DLSS, FSR 3, FSR 4 or XeSS. Applies at the next launch on DirectX 11 or 12. FSR 4 requires Windows 11, Radeon RX 9000 or newer and a compatible driver; DLSS runs natively on RTX 40/50 or via a user-supplied SM86/SM75 compatibility runtime on RTX 30/20.",
+          "zh": "可独立选择 DLSS、FSR 3、FSR 4 或 XeSS。DX11 和 DX12 下重启生效。FSR 4 需 Windows 11、RX 9000 或更新的显卡及兼容驱动。RTX 40/50 原生支持 DLSS 帧生成，RTX 20/30 需另装兼容运行库。"
+        },
+        "value:FSR": "FSR 3",
+        "value:FSR4": "FSR 4",
+        "value:XeFG": "XeSS 帧生成"
+      },
+      "Frame Generation::Mode": {
+        "name": "帧生成模式",
+        "desc": {
+          "src": "Fixed generates a set number of frames; Dynamic lets DLSS choose to reach the target (needs Dynamic MFG support).",
+          "zh": "固定模式按指定倍数插帧。动态模式由 DLSS 根据目标帧率调整，需要支持动态多帧生成。"
+        },
+        "value:Fixed": "固定",
+        "value:Dynamic": "动态"
+      },
+      "Frame Generation::Generated Frames": {
+        "name": "每帧生成数",
+        "desc": {
+          "src": "Frames generated per rendered frame in Fixed mode: 1 = 2x, 2 = 3x (MFG), 3 = 4x (MFG), 4 = 5x (MFG), 5 = 6x (MFG). Used by DLSS (including dlssg_for_sm86 up to its INI MaxGeneratedFrames: 1..5 for DLSS, 1..3 for XeSS) and XeSS Frame Generation; FSR stays 2x.",
+          "zh": "固定模式下每个渲染帧后额外生成的帧数。1 至 5 对应 2 至 6 倍显示帧率，实际可用倍数取决于显卡、帧生成技术和运行库设置。"
+        }
+      },
+      "Frame Generation::Dynamic Target FPS": {
+        "name": "动态目标帧率",
+        "desc": {
+          "src": "Dynamic mode output target (0 = monitor refresh rate).",
+          "zh": "动态模式的目标显示帧率。0 表示使用显示器刷新率。"
+        }
+      },
+      "FrameGeneration.Compatibility::Enabled": {
+        "name": "启用 RTX 20/30 系列兼容模式",
+        "desc": {
+          "src": "Allow the RTX 30 (SM86) / RTX 20 (SM75) compatibility DLSS Frame Generation backend. Applies at the next launch. Nothing is bundled; without a user-supplied runtime, DLSS Frame Generation simply stays unavailable on those GPUs.",
+          "zh": "允许 RTX 30（SM86）和 RTX 20（SM75）使用 DLSS 帧生成。需自行提供兼容运行库，重启后生效。"
+        }
+      },
+      "FrameGeneration.Compatibility::RouteXeFG": {
+        "name": "通过 dlssg_for_sm86 使用 XeFG",
+        "desc": {
+          "src": "When dlssg_for_sm86 is detected on NVIDIA with Engine=XeSS and dlssg_sm86\\xefg\\xefg_kernels.dll, route the XeSS Frame Generation backend through Streamline for multi-frame generation (up to 4x) with NVIDIA Reflex. Turn off to use Intel's official libxess_fg.dll instead. Applies at the next launch.",
+          "zh": "在 NVIDIA 显卡上检测到 dlssg_for_sm86、Engine=XeSS 和 xefg_kernels.dll 时，通过 Streamline 启用最高 4 倍 XeSS 多帧生成和 Reflex。"
+        }
+      },
+      "FrameGeneration.Compatibility::KernelImage": {
+        "name": "兼容内核格式",
+        "desc": {
+          "src": "Kernel image policy for the RTX 20/30 compatibility backend. Auto uses Cubin on physically matching hardware and driver-JIT PTX otherwise; Cubin is refused outright on non-matching GPUs. Applies at the next launch.",
+          "zh": "自动模式在硬件匹配时使用 Cubin，否则由驱动即时编译 PTX。硬件不匹配时无法使用 Cubin。重启后生效。"
+        },
+        "value:Auto": "自动"
+      },
+      "FrameGeneration.Compatibility::SM86RuntimePath": {
+        "name": "SM86 运行库路径",
+        "desc": {
+          "src": "Optional path to a user-supplied Ampere (SM86) compatibility runtime (DLL or folder, absolute or relative to the game folder). Leave blank to auto-detect a compatibility version.dll/winmm.dll/dinput8.dll placed beside valheim.exe. Nothing is bundled or downloaded. Applies at the next launch.",
+          "zh": "指定 Ampere 兼容运行库 DLL 或文件夹，可使用绝对路径或相对游戏目录的路径。留空则在游戏根目录检测 version.dll、winmm.dll 或 dinput8.dll。需自行安装，重启后生效。"
+        }
+      },
+      "FrameGeneration.Compatibility::SM75RuntimePath": {
+        "name": "SM75 运行库路径",
+        "desc": {
+          "src": "Optional path to a user-supplied Turing (SM75) compatibility runtime (DLL or folder, absolute or relative to the game folder). Leave blank to auto-detect a compatibility proxy placed beside valheim.exe. Nothing is bundled or downloaded. Applies at the next launch.",
+          "zh": "指定 Turing 兼容运行库 DLL 或文件夹，可使用绝对路径或相对游戏目录的路径。留空则在游戏根目录检测 version.dll、winmm.dll 或 dinput8.dll。需自行安装，重启后生效。"
+        }
+      },
+      "FrameGeneration.Debug::BackendOverride": {
+        "name": "强制指定后端",
+        "desc": {
+          "src": "DEVELOPER ONLY. Auto routes from the physical GPU architecture. Forcing SM86 or SM75 on other hardware exercises routing and loading only; the physical adapter is never spoofed. Applies at the next launch.",
+          "zh": "仅供开发调试。自动模式按显卡架构选择。在其他显卡上强制选择 SM86 或 SM75 只测试加载流程，不会伪造显卡身份。重启后生效。"
+        },
+        "value:Auto": "自动",
+        "value:Disabled": "禁用",
+        "value:Native": "原生"
+      },
+      "HDR::Enable HDR Output": {
+        "name": "启用 HDR 输出",
+        "desc": {
+          "src": "EXPERIMENTAL. Presents HDR10/PQ through the Light dxgi.dll, with or without Frame Generation. Needs the Light dxgi.dll next to valheim.exe, Windows HDR on, and D3D11, D3D12 or Vulkan. Scene-referred HDR (Valheim's own light above SDR white, graded through its LUT) needs Pre-Post Upscaling; without it the finished SDR frame's highlights are expanded instead. Read before the swapchain exists: restart to apply.",
+          "zh": "实验性功能。通过 Light 的 dxgi.dll 输出 HDR10/PQ，可与帧生成一起使用。请先开启 Windows HDR，修改后重启游戏。"
+        }
+      },
+      "HDR::Safe Mode": {
+        "name": "安全模式",
+        "desc": {
+          "src": "Recovery switch that works without the game menu: true keeps the swapchain SDR and every HDR hook inert, whatever the other HDR settings say. Read at launch.",
+          "zh": "无法打开游戏菜单时，可在配置文件中开启此项，强制使用 SDR 并停用 HDR 处理。"
+        }
+      },
+      "HDR::Output Format": {
+        "name": "输出格式",
+        "desc": {
+          "src": "HDR10/PQ BT.2020 in 10 bits on D3D11, D3D12 and Vulkan. Required by NVIDIA DLSS Frame Generation. Older Auto/scRGB values migrate to HDR10. Restart to apply.",
+          "zh": "在 DirectX 11、DirectX 12 和 Vulkan 下使用 10 位 HDR10/PQ、BT.2020 色域。NVIDIA DLSS 帧生成需要此格式。"
+        },
+        "value:Auto": "自动"
+      },
+      "HDR::Preset": {
+        "name": "HDR 预设",
+        "desc": {
+          "src": "Apply a picture preset. RenoDX 3.0.0 presets also apply the add-on's calibration and Prism controls.",
+          "zh": "应用一组画面设置。RenoDX 3.0.0 预设还会应用其校准和 Prism 参数。"
+        },
+        "value:Custom": "自定义",
+        "value:NeutralHdr": "中性HDR",
+        "value:VanillaLikeHdr": "原版风格HDR",
+        "value:CinematicHdr": "电影HDR",
+        "value:VividHdr": "鲜艳HDR",
+        "value:FantasyHdr": "奇幻HDR",
+        "value:FilmicHdr": "胶片HDR",
+        "value:RenoDxRecommended": "RenoDX推荐"
+      },
+      "HDR::Peak Initialized From Display": {
+        "name": "已读取显示器峰值亮度",
+        "desc": {
+          "src": "Maintained automatically: set once Peak Brightness was taken from the display's reported maximum luminance on first HDR use. It is never taken again; use 'Use Detected Peak' instead.",
+          "zh": "首次从显示器读取峰值亮度后自动标记。"
+        }
+      },
+      "HDR::Peak Brightness": {
+        "name": "峰值亮度",
+        "desc": {
+          "src": "Display peak in nits. The brightest highlights reach this value; never below Paper White. Taken once from the display's metadata on first HDR use, then only by 'Use Detected Peak'.",
+          "zh": "显示器最亮高光的亮度，单位为尼特，不能低于参考白。首次启用 HDR 时自动读取，之后可手动选择使用检测值。"
+        }
+      },
+      "HDR::Paper White": {
+        "name": "参考白亮度",
+        "desc": {
+          "src": "Nits of scene reference white: where Valheim's normal (diffuse) image sits. Independent of peak.",
+          "zh": "场景中普通白色表面的亮度，单位为尼特。可独立于峰值亮度调整。"
+        }
+      },
+      "HDR::UI Brightness": {
+        "name": "界面亮度",
+        "desc": {
+          "src": "Nits of white HUD, menus and text. The UI is composited after the scene, so this is exact.",
+          "zh": "界面、菜单和文字的白色亮度，单位为尼特。界面在场景渲染后合成。"
+        }
+      },
+      "HDR::Min Brightness": {
+        "name": "最低亮度",
+        "desc": {
+          "src": "Black Floor in nits. 0 = true black; raise it if shadow detail is crushed on the display.",
+          "zh": "黑位亮度，单位为尼特。0 表示纯黑，暗部细节丢失时可适当提高。"
+        }
+      },
+      "HDR::Shadow Lift": {
+        "name": "暗部提亮",
+        "desc": {
+          "src": "Display-side toe lift below mid grey. 0 = off.",
+          "zh": "提升显示画面中低于中灰的暗部亮度。0 为关闭。"
+        }
+      },
+      "HDR::Display Contrast": {
+        "name": "显示对比度",
+        "desc": {
+          "src": "Power around paper white on the display-referred image. 1 = neutral.",
+          "zh": "以参考白为基准调整输出画面对比度。1 为原始值。"
+        }
+      },
+      "HDR::HDR Tone Mapping": {
+        "name": "HDR 色调映射",
+        "desc": {
+          "src": "Live A/B. Off shows Valheim's own SDR grade at Paper White through the same pipeline; on runs the HDR reconstruction and tone mapper.",
+          "zh": "可实时对比效果。关闭时按参考白亮度显示原版 SDR 调色。"
+        }
+      },
+      "HDR::Prism Tone Mapper": {
+        "name": "Prism 色调映射",
+        "desc": {
+          "src": "Use the Prism curve on the scene HDR path. Turn off to use Light's original HDR tone mapper.",
+          "zh": "在 HDR 场景中使用 Prism 曲线。关闭后使用 Light 原有的色调映射。"
+        }
+      },
+      "HDR::Tone Map Curve": {
+        "name": "色调映射曲线",
+        "desc": {
+          "src": "Recommended uses the authored contrast, flare and gray anchors. Custom uses the neutral curve and editable anchors.",
+          "zh": "推荐模式使用预设的对比度、暗部和中灰锚点。自定义模式可分别调整。"
+        },
+        "value:Recommended": "推荐",
+        "value:Custom": "自定义"
+      },
+      "HDR::Primary Matrix": {
+        "name": "基色矩阵",
+        "desc": {
+          "src": "Use the authored Valheim matrix or build one from Prism Controls.",
+          "zh": "使用预设色域或手动调整基色。"
+        },
+        "value:PrismControls": "Prism控制",
+        "value:Recommended": "推荐"
+      },
+      "HDR::Primary Mode": {
+        "name": "基色模式",
+        "desc": {
+          "src": "Working primaries. Custom enables temperature, tint, reach and rotation.",
+          "zh": "选择工作色域的基色。自定义模式可调整色温、色调、范围和旋转角度。"
+        },
+        "value:Custom": "自定义"
+      },
+      "HDR::White Temperature": {
+        "name": "白点色温",
+        "desc": {
+          "src": "Custom Prism white temperature in kelvin.",
+          "zh": "自定义 Prism 白点色温，单位为开尔文。"
+        }
+      },
+      "HDR::White Tint (Duv)": {
+        "name": "白点色调（Duv）",
+        "desc": {
+          "src": "White point offset from the Planckian locus.",
+          "zh": "白点相对黑体轨迹的偏移量。"
+        }
+      },
+      "HDR::Primary Strength": {
+        "name": "基色强度",
+        "desc": {
+          "src": "Amount of the custom primary transform.",
+          "zh": "自定义基色变换的应用程度。"
+        }
+      },
+      "HDR::Global Reach": {
+        "name": "全局范围",
+        "desc": {
+          "src": "Scale the distance of all primaries from white.",
+          "zh": "调整所有基色到白点的距离。"
+        }
+      },
+      "HDR::Global Rotation": {
+        "name": "全局旋转",
+        "desc": {
+          "src": "Rotate all primaries around white.",
+          "zh": "让所有基色绕白点旋转。"
+        }
+      },
+      "HDR::Red Reach": {
+        "name": "红色范围",
+        "desc": {
+          "src": "Scale the red primary's distance from white.",
+          "zh": "调整红色基色到白点的距离。"
+        }
+      },
+      "HDR::Red Rotation": {
+        "name": "红色旋转",
+        "desc": {
+          "src": "Rotate the red primary around white.",
+          "zh": "让红色基色绕白点旋转。"
+        }
+      },
+      "HDR::Green Reach": {
+        "name": "绿色范围",
+        "desc": {
+          "src": "Scale the green primary's distance from white.",
+          "zh": "调整绿色基色到白点的距离。"
+        }
+      },
+      "HDR::Green Rotation": {
+        "name": "绿色旋转",
+        "desc": {
+          "src": "Rotate the green primary around white.",
+          "zh": "让绿色基色绕白点旋转。"
+        }
+      },
+      "HDR::Blue Reach": {
+        "name": "蓝色范围",
+        "desc": {
+          "src": "Scale the blue primary's distance from white.",
+          "zh": "调整蓝色基色到白点的距离。"
+        }
+      },
+      "HDR::Blue Rotation": {
+        "name": "蓝色旋转",
+        "desc": {
+          "src": "Rotate the blue primary around white.",
+          "zh": "让蓝色基色绕白点旋转。"
+        }
+      },
+      "HDR::Exposure Multiplier": {
+        "name": "曝光倍率",
+        "desc": {
+          "src": "Linear scene exposure. 1 = unchanged.",
+          "zh": "线性调整场景曝光。1 为原始值。"
+        }
+      },
+      "HDR::Highlights": {
+        "name": "高光",
+        "desc": {
+          "src": "Scene contrast above mid grey (log slope). 1 = neutral; higher = brighter highlights.",
+          "zh": "调整中灰以上的对比度。1 为原始值，调高可提亮高光。"
+        }
+      },
+      "HDR::Shadows": {
+        "name": "阴影",
+        "desc": {
+          "src": "Scene shadows below mid grey. Above 1 lifts, below 1 deepens. 1 = neutral.",
+          "zh": "调整中灰以下的暗部。高于 1 时提亮，低于 1 时压暗。"
+        }
+      },
+      "HDR::Contrast": {
+        "name": "对比度",
+        "desc": {
+          "src": "Scene contrast around mid gray.",
+          "zh": "以中灰为基准调整场景对比度。"
+        }
+      },
+      "HDR::Highlight Contrast": {
+        "name": "高光对比度",
+        "desc": {
+          "src": "Prism contrast above mid gray.",
+          "zh": "调整 Prism 曲线中灰以上的对比度。"
+        }
+      },
+      "HDR::Shadow Contrast": {
+        "name": "阴影对比度",
+        "desc": {
+          "src": "Prism contrast below mid gray.",
+          "zh": "调整 Prism 曲线中灰以下的对比度。"
+        }
+      },
+      "HDR::Mid Gray In": {
+        "name": "输入中灰",
+        "desc": {
+          "src": "Scene-linear anchor of the Custom Prism curve.",
+          "zh": "自定义 Prism 曲线在场景线性空间中的中灰锚点。"
+        }
+      },
+      "HDR::Mid Gray Out": {
+        "name": "输出中灰",
+        "desc": {
+          "src": "Mapped anchor of the Custom Prism curve.",
+          "zh": "自定义 Prism 曲线映射后的中灰锚点。"
+        }
+      },
+      "HDR::Saturation": {
+        "name": "饱和度",
+        "desc": {
+          "src": "Overall saturation. 1 = vanilla.",
+          "zh": "整体色彩饱和度。1 为原版效果。"
+        }
+      },
+      "HDR::Highlight Saturation": {
+        "name": "高光饱和度",
+        "desc": {
+          "src": "Saturation of highlights above paper white. Below 1 whitens bright areas (sun, fire, sky).",
+          "zh": "调整亮部的色彩饱和度。"
+        }
+      },
+      "HDR::Highlight Rolloff": {
+        "name": "高光过渡",
+        "desc": {
+          "src": "Shoulder hardness above Highlight Start. Higher keeps highlights brighter until close to peak.",
+          "zh": "控制高光起点以上的曲线弯曲程度。值越高，高光越接近峰值时才开始变暗。"
+        }
+      },
+      "HDR::Hue Preservation": {
+        "name": "保留色相",
+        "desc": {
+          "src": "1 = highlights keep their hue as they brighten; 0 = channels roll off separately and shift toward white like an SDR tonemapper.",
+          "zh": "设为 1 时，高光接近峰值亮度时仍保持原有色相。"
+        }
+      },
+      "HDR::Blowout": {
+        "name": "高光褪色",
+        "desc": {
+          "src": "Path to white: desaturates highlights approaching peak.",
+          "zh": "降低接近峰值亮度的高光饱和度，使其逐渐变白。"
+        }
+      },
+      "HDR::Flare": {
+        "name": "暗部加深",
+        "desc": {
+          "src": "Toe flare: deepens the darkest tones. 0 = off.",
+          "zh": "压暗画面中最暗的区域。0 为关闭。"
+        }
+      },
+      "HDR::Highlight Start": {
+        "name": "高光起点",
+        "desc": {
+          "src": "Fraction of SDR white where the image departs from Valheim's tone curve toward the HDR peak. Below it the image is exactly vanilla.",
+          "zh": "以 SDR 白色亮度的比例指定高光处理的起点。"
+        }
+      },
+      "HDR::Enable Valheim Grading": {
+        "name": "启用原版调色",
+        "desc": {
+          "src": "Carry Valheim's color grade (biome tint, white balance, curves) into HDR. Off = neutral HDR tone map.",
+          "zh": "将英灵神殿的原版调色应用到 HDR 画面。"
+        }
+      },
+      "HDR::Grading Strength": {
+        "name": "调色强度",
+        "desc": {
+          "src": "Amount of Valheim's grade. 1 = vanilla.",
+          "zh": "调整原版调色的应用程度。1 为原版效果。"
+        }
+      },
+      "HDR::LUT Scaling": {
+        "name": "LUT 缩放",
+        "desc": {
+          "src": "Reduce the black offset introduced by Valheim's grade.",
+          "zh": "减少原版调色引入的黑位偏移。"
+        }
+      },
+      "HDR::LUT Scaling Target": {
+        "name": "LUT 缩放目标",
+        "desc": {
+          "src": "Prism LUT scaling uses the lowest channel for Hue Preserving or the highest for Perfect Black.",
+          "zh": "Prism 在保留色相时采用最低通道值，在纯黑模式下采用最高通道值。"
+        },
+        "value:HuePreserving": "保留色相",
+        "value:PerfectBlack": "纯黑"
+      },
+      "HDR::Highlight Grade Strength": {
+        "name": "高光调色强度",
+        "desc": {
+          "src": "Grade amount above Highlight Start, relative to Grading Strength.",
+          "zh": "高光起点以上区域的调色强度。"
+        }
+      },
+      "HDR::Blowout Restoration": {
+        "name": "恢复过曝色彩",
+        "desc": {
+          "src": "1 = read the grade's colour where Valheim's SDR LUT is not yet clipped, so bright highlights keep their graded colour instead of burning to white. 0 = follow the SDR LUT all the way.",
+          "zh": "设为 1 时从 SDR 查找表尚未截断的区域取色，避免高光变成纯白。0 为完全沿用 SDR 查找表。"
+        }
+      },
+      "HDR::Biome Grade Preservation": {
+        "name": "保留生物群系色彩",
+        "desc": {
+          "src": "Colour part of the grade (tint, hue shifts, saturation). 0 keeps only its brightness.",
+          "zh": "保留各生物群系的色调、色相偏移和饱和度。0 表示仅保留亮度。"
+        }
+      },
+      "HDR::Bloom Strength": {
+        "name": "泛光强度",
+        "desc": {
+          "src": "Scales Valheim's bloom. 1 = vanilla intensity.",
+          "zh": "调整原版泛光强度。1 为原版效果。"
+        }
+      },
+      "HDR::Bloom Threshold": {
+        "name": "泛光阈值",
+        "desc": {
+          "src": "Scales the bloom threshold. Above 1 only brighter HDR highlights bloom.",
+          "zh": "调高阈值后，只有更亮的 HDR 高光才会产生泛光。"
+        }
+      },
+      "HDR::Lens Dirt Strength": {
+        "name": "镜头污渍强度",
+        "desc": {
+          "src": "Scales lens dirt. It is bounded by bloom.",
+          "zh": "调整镜头污渍效果，实际强度受泛光限制。"
+        }
+      },
+      "HDR::Chromatic Aberration Strength": {
+        "name": "色差强度",
+        "desc": {
+          "src": "Scales chromatic aberration. 0 disables it. With Pre-Post Upscaling it runs after upscaling; motion vectors are untouched.",
+          "zh": "调整镜头色差强度。0 为关闭。"
+        }
+      },
+      "HDR::Sun Shaft Strength": {
+        "name": "阳光光束强度",
+        "desc": {
+          "src": "Scales sun shaft intensity.",
+          "zh": "调整阳光穿透场景时的光束强度。"
+        }
+      },
+      "HDR::Sun Shaft Highlight Limit": {
+        "name": "光束高光上限",
+        "desc": {
+          "src": "With HDR Sun Shafts: how far bright sky may drive the shaft mask, relative to vanilla's 8-bit ceiling (1). The mask follows the scene up to 1 and then approaches this limit smoothly. Higher = fuller shafts near the sun; Valheim's composite still adds at most 1.0 scene-linear per pixel.",
+          "zh": "开启 HDR 光束后，限制明亮天空对光束遮罩的影响。1 为原版 8 位上限，调高可增强亮部附近的光束。"
+        }
+      },
+      "HDR::SSAO Strength": {
+        "name": "环境光遮蔽强度",
+        "desc": {
+          "src": "Scales Valheim's ambient occlusion intensity.",
+          "zh": "调整原版屏幕空间环境光遮蔽（SSAO）的强度。"
+        }
+      },
+      "HDR::SSAO Filtering": {
+        "name": "环境光遮蔽滤波",
+        "desc": {
+          "src": "Amplify Occlusion temporal filter. Auto = off while Light reconstructs the frame, on otherwise.",
+          "zh": "控制 Amplify Occlusion 的时域滤波。自动模式在 Light 重建画面时关闭，其余时间开启。"
+        },
+        "value:Auto": "自动",
+        "value:On": "开启",
+        "value:Off": "关闭"
+      },
+      "HDR::Resource Promotion": {
+        "name": "提升渲染资源精度",
+        "desc": {
+          "src": "Replace Valheim's SDR grading LUT with the FP16 HDR LUT. Off = fall back to expanding the clamped SDR frame (no true scene HDR).",
+          "zh": "使用 FP16 HDR 调色查找表替代原版 SDR 查找表。关闭后仅扩展截断的 SDR 画面，无法保留真实场景的动态范围。"
+        }
+      },
+      "HDR::Strict Shader Matching": {
+        "name": "严格匹配着色器",
+        "desc": {
+          "src": "Only intercept passes whose shader names and LUT layout match exactly what this build expects. Off also accepts other PPv1 LUT sizes.",
+          "zh": "只接管着色器名称和查找表布局完全匹配的渲染步骤。关闭后也接受其他 PPv1 查找表尺寸。"
+        }
+      },
+      "HDR::HDR LUT Encoding": {
+        "name": "HDR 查找表编码",
+        "desc": {
+          "src": "Encoding between the HDR LUT and the final composite. Both are exact round trips.",
+          "zh": "选择 HDR 查找表与最终合成之间的编码方式。两种方式均可还原。"
+        },
+        "value:PerceptualPQ": "感知量化（PQ）",
+        "value:Logarithmic": "对数"
+      },
+      "HDR::HDR LUT Range": {
+        "name": "HDR 查找表范围",
+        "desc": {
+          "src": "Brightest scene value the grading LUT can represent, as a multiple of PPv1's ceiling (~58.8x scene white). 4 = ~235x. Higher keeps the sun and fire from flattening; it spreads the same grid over more range, so 1 is the finest in deep shadow.",
+          "zh": "指定调色查找表能够表示的最高场景亮度倍数。"
+        }
+      },
+      "HDR::Highlight Strength": {
+        "name": "高光强度",
+        "desc": {
+          "src": "Fallback path only (Resource Promotion off or unavailable): how far clamped SDR highlights are stretched toward peak.",
+          "zh": "仅在渲染资源精度提升关闭或不可用时生效。控制将 SDR 高光拉伸到峰值亮度的程度。"
+        }
+      },
+      "HDR::Debug View Mode": {
+        "name": "调试视图模式",
+        "desc": {
+          "src": "Pipeline stage to display. See the HDR tab.",
+          "zh": "选择要显示的渲染阶段。详见 HDR 选项卡。"
+        },
+        "value:Off": "关闭",
+        "value:OriginalHdrScene": "原始HDR场景",
+        "value:NeutralReference": "中性参考",
+        "value:ValheimGradedReference": "原版调色参考",
+        "value:ReconstructedHdr": "重建后的HDR",
+        "value:PostToneMap": "色调映射后",
+        "value:FinalOutput": "最终输出",
+        "value:LuminanceHeatmap": "亮度热力图",
+        "value:AbovePaperWhite": "高于参考白",
+        "value:AbovePeakBrightness": "超过峰值亮度",
+        "value:ClippedPixels": "被截断的像素",
+        "value:LutInput": "查找表输入",
+        "value:LutOutput": "查找表输出",
+        "value:Ssao": "环境光遮蔽"
+      },
+      "Neural Rendering::Enabled": {
+        "name": "启用神经渲染",
+        "desc": {
+          "src": "DLSS Neural Rendering [experimental]: NVIDIA's neural image model on the upscaled frame, before the HUD. NVIDIA RTX on DirectX 12 only; needs nvngx_dlssnr.dll in the game folder.",
+          "zh": "实验性 DLSS 神经渲染。在画面放大后、界面合成前运行。仅支持 DirectX 12 下的 NVIDIA RTX 显卡，需在游戏目录放置 nvngx_dlssnr.dll。"
+        }
+      },
+      "Neural Rendering::Placement": {
+        "name": "处理时机",
+        "desc": {
+          "src": "After upscaling: right after reconstruction and sharpening. With Pre-Post Upscaling on that is the linear HDR frame before Valheim's post-processing. After post-processing: the finished frame after every image effect (bloom, grading, sun shafts, depth of field), before the HUD and frame generation. With Pre-Post Upscaling off both are the same point.",
+          "zh": "可在重建和锐化之后，或全部后处理完成后运行。开启后处理前超分辨率时，前者处理的是线性 HDR 画面。"
+        },
+        "value:AfterUpscaling": "超分辨率处理后",
+        "value:AfterPostProcessing": "后处理后"
+      },
+      "Neural Rendering::Intensity": {
+        "name": "渲染强度",
+        "desc": {
+          "src": "DLSSNR.Intensity. Changing it recreates the model.",
+          "zh": "调整 DLSS 神经渲染强度。修改后会重建模型。"
+        }
+      },
+      "Neural Rendering::Local Tone": {
+        "name": "局部色调",
+        "desc": {
+          "src": "DLSSNR.LocalToneStrength. Changing it recreates the model.",
+          "zh": "调整模型的局部色调强度。修改后会重建模型。"
+        }
+      },
+      "Neural Rendering::Local Structure": {
+        "name": "局部结构",
+        "desc": {
+          "src": "DLSSNR.LocalStructureStrength. Changing it recreates the model.",
+          "zh": "调整模型对局部结构的增强程度。修改后会重建模型。"
+        }
+      },
+      "Neural Rendering::Skin Structure Auto": {
+        "name": "自动调整皮肤细节",
+        "desc": {
+          "src": "Pass -1 to DLSSNR.SkinStructureStrength so detected skin follows Local Structure.",
+          "zh": "向模型传入 -1，由模型自动决定皮肤细节强度。"
+        }
+      },
+      "Neural Rendering::Skin Structure": {
+        "name": "皮肤细节",
+        "desc": {
+          "src": "Manual DLSSNR.SkinStructureStrength, used when Skin Structure Auto is off.",
+          "zh": "手动调整皮肤细节强度。关闭自动调整后生效。"
+        }
+      },
+      "Neural Rendering::Auto Skin Mask": {
+        "name": "自动识别皮肤",
+        "desc": {
+          "src": "Let the model find skin regions itself.",
+          "zh": "让模型自动查找皮肤区域。"
+        }
+      },
+      "Neural Rendering::Style": {
+        "name": "画面风格",
+        "desc": {
+          "src": "DLSSNR.Style: 0 = default, 1 = natural, 2 = cinematic. Only 0 is verified; read when the model is built.",
+          "zh": "0 为默认，1 为自然，2 为电影。仅默认值经过验证，创建模型时读取。"
+        }
+      },
+      "Neural Rendering::Model Preset": {
+        "name": "模型预设",
+        "desc": {
+          "src": "DLSSNR.Hint.Render.Preset. Preset 1 is the only value verified on the current runtime; a change rebuilds the model.",
+          "zh": "当前运行库仅验证了预设 1。修改后会重建模型。"
+        }
+      },
+      "Neural Rendering::Perf Quality": {
+        "name": "性能与质量",
+        "desc": {
+          "src": "Creation-time PerfQualityValue. The runtime accepts 0, 1, 2, 4 and 5 (3 is rejected).",
+          "zh": "创建模型时使用的性能和质量参数。运行库支持 0、1、2、4 和 5，不接受 3。"
+        }
+      },
+      "Neural Rendering::UI Correction": {
+        "name": "界面校正",
+        "desc": {
+          "src": "DLSSNR.UICorrection request. Stays inactive until the runtime reports UI, UI alpha and backbuffer inputs as available; Light supplies none of them yet.",
+          "zh": "请求模型校正界面。需要提供界面、界面透明度和后缓冲区输入，当前 Light 尚未提供，暂不生效。"
+        }
+      },
+      "Neural Rendering::Detail Strength": {
+        "name": "细节强度",
+        "desc": {
+          "src": "How far the frame moves toward the model's picture: 0 = the game's frame, 1 = the model's; above 1 amplifies the model's luminance change (still bounded by the highlight guard).",
+          "zh": "0 使用原始画面，1 使用模型结果。高于 1 时放大亮度变化，仍受高光保护限制。"
+        }
+      },
+      "Neural Rendering::Colour Strength": {
+        "name": "色彩强度",
+        "desc": {
+          "src": "0 keeps the game's hue, 1 takes the model's colour; above 1 increases OkLab chroma and rolls off at the gamut edge.",
+          "zh": "0 保留游戏色相，1 使用模型色彩。超过 1 时增强 OkLab 色度，接近色域边缘时逐渐减弱。"
+        }
+      },
+      "Neural Rendering::Highlight Guard": {
+        "name": "高光保护",
+        "desc": {
+          "src": "The most the pass may multiply or divide a pixel's luminance by.",
+          "zh": "限制单个像素亮度可放大或缩小的最大倍数。"
+        }
+      },
+      "Neural Rendering::White Point": {
+        "name": "白点",
+        "desc": {
+          "src": "Linear value the encode maps to display white. 1 for a finished, tonemapped frame; higher shows the model a darker picture with more highlight room (linear HDR / HDR output).",
+          "zh": "映射为显示白色的线性亮度。色调映射后的画面选 1，调高可在 HDR 画面中为高光保留更多空间。"
+        }
+      },
+      "Neural Rendering::Proxy": {
+        "name": "模型输入映射",
+        "desc": {
+          "src": "The picture the model is shown and how its answer comes back. Knee: soft knee above 0.75. Neutwo: unclipped peak-channel curve. Hybrid: identity below 0.75, Neutwo above. Composed rescales the model's answer onto the frame; Replace uses its answer directly through the curve's exact inverse.",
+          "zh": "控制模型输入和结果还原方式。Knee 在 0.75 以上平滑压缩，Neutwo 按最亮通道映射，混合模式仅在 0.75 以上使用 Neutwo。"
+        },
+        "value:KneeComposed": "平滑压缩合成",
+        "value:NeutwoComposed": "Neutwo 合成",
+        "value:NeutwoReplace": "Neutwo 替换",
+        "value:HybridComposed": "混合合成",
+        "value:HybridReplace": "混合替换"
+      },
+      "Neural Rendering::Apply Model": {
+        "name": "应用模型结果",
+        "desc": {
+          "src": "Off shows the clean frame while the pass keeps running, for A/B with Hold Frame.",
+          "zh": "关闭后仍运行模型，但显示原始画面，可配合冻结画面对比效果。"
+        }
+      },
+      "Neural Rendering::Model Resolution": {
+        "name": "模型分辨率",
+        "desc": {
+          "src": "Fraction of the frame's resolution the model works at. Cost scales with its square. Above 1 the model supersamples and its answer is averaged back down.",
+          "zh": "模型处理分辨率相对于画面的比例。开销随比例的平方增长。高于 1 时先超采样再缩小。"
+        }
+      },
+      "Neural Rendering::Residual Transfer": {
+        "name": "残差传递",
+        "desc": {
+          "src": "Below 100% model resolution: Classic composes the enlarged answer directly; Matched residual carries up only the model's difference onto the frame's full-resolution proxy.",
+          "zh": "模型分辨率低于 100% 时，经典模式直接合成放大后的结果，匹配残差模式只将模型产生的变化叠加到全分辨率画面。"
+        },
+        "value:Classic": "经典",
+        "value:MatchedResidual": "匹配残差"
+      },
+      "Neural Rendering::Downscaler": {
+        "name": "缩小滤镜",
+        "desc": {
+          "src": "Above 100% model resolution: the filter that averages the model's answer back to the frame.",
+          "zh": "模型分辨率高于 100% 时，将结果缩回原画面尺寸所用的滤镜。"
+        },
+        "value:Bilinear": "双线性",
+        "value:Area": "区域平均"
+      },
+      "Neural Rendering::Passes": {
+        "name": "处理次数",
+        "desc": {
+          "src": "Model evaluations per frame, each on the previous answer. 1 is what the model was trained for; cost is linear.",
+          "zh": "每帧运行模型的次数，每次以上次结果为输入。模型按单次处理训练，开销随次数线性增长。"
+        }
+      },
+      "Neural Rendering::Compare": {
+        "name": "对比模式",
+        "desc": {
+          "src": "Show the pass against the original frame: side by side, or a wipe.",
+          "zh": "对比处理前后的画面。"
+        },
+        "value:Off": "关闭",
+        "value:SideBySide": "并排对比",
+        "value:Wipe": "滑动对比"
+      },
+      "Neural Rendering::Compare Split": {
+        "name": "分界位置",
+        "desc": {
+          "src": "Wipe position.",
+          "zh": "调整对比画面分界线的位置。"
+        }
+      },
+      "Neural Rendering::Compare Zoom": {
+        "name": "对比缩放",
+        "desc": {
+          "src": "Side by side: 1 fits the whole frame with bars, 2 fills each half and crops the sides.",
+          "zh": "并排对比时，1 显示完整画面并保留黑边，2 填满两侧并裁切边缘。"
+        }
+      },
+      "Neural Rendering::Compare Swap": {
+        "name": "交换两侧",
+        "desc": {
+          "src": "Put the edited frame on the other side.",
+          "zh": "交换原始画面和处理后画面的位置。"
+        }
+      },
+      "Neural Rendering::Compare Labels": {
+        "name": "显示对比标签",
+        "desc": {
+          "src": "Draw Original / Neural Rendering labels on the two sides.",
+          "zh": "显示原始画面和神经渲染标签。"
+        }
+      },
+      "Neural Rendering::Label Size": {
+        "name": "标签大小",
+        "desc": {
+          "src": "Comparison label size.",
+          "zh": "设置对比标签的字号。"
+        }
+      },
+      "Neural Rendering::Auto Capture": {
+        "name": "自动截取画面",
+        "desc": {
+          "src": "Write one matched before / model input / model output / after set per session when the pass first runs, to BepInEx\\ValheimUpscalerCaptures.",
+          "zh": "每次启动后首次运行时，将处理前画面、模型输入、模型输出和处理后画面保存到 BepInEx\\ValheimUpscalerCaptures。"
+        }
+      },
+      "Neural Rendering::Toggle Key": {
+        "name": "神经渲染快捷键",
+        "desc": {
+          "src": "Toggles Neural Rendering in game. None = no key.",
+          "zh": "在游戏中开关神经渲染。选择无可取消绑定。"
+        },
+        "value:None": "无"
+      },
+      "Neural Rendering::Debug View": {
+        "name": "调试视图",
+        "desc": {
+          "src": "Normal result, the proxy the model sees, or the model's raw output. '-> screen' views replace the frame.",
+          "zh": "查看正常结果、模型输入或中间处理结果。"
+        },
+        "value:Normal": "正常",
+        "value:Proxy": "模型输入",
+        "value:RawNROutput": "原始神经渲染输出",
+        "value:Difference": "差异",
+        "value:SignedDifference": "带符号差异",
+        "value:DirectNROutput": "直接显示神经渲染输出",
+        "value:DirectProxy": "直接显示模型输入"
+      },
+      "Neural Rendering Diagnostics::Depth Convention": {
+        "name": "深度约定",
+        "desc": {
+          "src": "Which depth convention the model is told the guide uses. Auto follows the renderer (reversed-Z).",
+          "zh": "告诉模型如何解释深度数据。自动模式沿用渲染器的反向 Z 设置。"
+        },
+        "value:Auto": "自动",
+        "value:Normal": "正常",
+        "value:Inverted": "反向"
+      },
+      "Neural Rendering Diagnostics::Motion Vector Scale X": {
+        "name": "水平运动矢量倍率",
+        "desc": {
+          "src": "Multiplier on Light's display-pixel motion-vector X scale.",
+          "zh": "调整传给模型的水平运动矢量倍率。"
+        }
+      },
+      "Neural Rendering Diagnostics::Motion Vector Scale Y": {
+        "name": "垂直运动矢量倍率",
+        "desc": {
+          "src": "Multiplier on Light's display-pixel motion-vector Y scale.",
+          "zh": "调整传给模型的垂直运动矢量倍率。"
+        }
+      },
+      "Neural Rendering Diagnostics::Invert Motion Vector X": {
+        "name": "反转水平运动矢量",
+        "desc": {
+          "src": "Pass DLSS.Indicator.Invert.X.Axis to Neural Rendering.",
+          "zh": "要求 DLSS 反转运动矢量的 X 分量。"
+        }
+      },
+      "Neural Rendering Diagnostics::Invert Motion Vector Y": {
+        "name": "反转垂直运动矢量",
+        "desc": {
+          "src": "Pass DLSS.Indicator.Invert.Y.Axis to Neural Rendering.",
+          "zh": "要求 DLSS 反转运动矢量的 Y 分量。"
+        }
+      },
+      "Neural Rendering Diagnostics::Image Statistics": {
+        "name": "图像统计",
+        "desc": {
+          "src": "Every 30th frame, measures the model input, output and the composite written back, and logs a verdict on change plus a summary every 10 s to vup_light_nr.log.",
+          "zh": "每 30 帧检测模型输入、输出和合成结果，每 10 秒将变化判断和摘要写入 vup_light_nr.log。"
+        }
+      },
+      "Neural Rendering Diagnostics::Exaggerate": {
+        "name": "放大效果",
+        "desc": {
+          "src": "Diagnostic: forces every model strength and the transfer/colour strength to 2 and disables the auto mask.",
+          "zh": "诊断用。将模型、传递和色彩强度强制设为 2，并关闭自动遮罩。"
+        }
+      },
+      "Neural Rendering Diagnostics::Full White Control Mask": {
+        "name": "全白控制遮罩",
+        "desc": {
+          "src": "Diagnostic: binds a DLSSNR.ControlMask filled with 1.",
+          "zh": "诊断用。将神经渲染控制遮罩的所有值设为 1。"
+        }
+      },
+      "Performance Overlay::Show Base FPS": {
+        "name": "显示基础帧率",
+        "desc": {
+          "src": "Show the rendered base frame rate.",
+          "zh": "显示实际渲染帧率，不计入生成帧。"
+        }
+      },
+      "Performance Overlay::Show Generated FPS": {
+        "name": "显示插帧后帧率",
+        "desc": {
+          "src": "Show the displayed frame rate including generated frames.",
+          "zh": "显示包含生成帧的输出帧率。"
+        }
+      },
+      "Performance Overlay::Show 1% Low FPS": {
+        "name": "显示 1% 低帧率",
+        "desc": {
+          "src": "Show the 1% low frame rate over recent frames to spot stutters.",
+          "zh": "显示最慢 1% 帧的帧率指标。"
+        }
+      },
+      "Performance Overlay::Show 0.1% Low FPS": {
+        "name": "显示 0.1% 低帧率",
+        "desc": {
+          "src": "Show the 0.1% low frame rate over recent frames to catch brief hitches.",
+          "zh": "显示最慢 0.1% 帧的帧率指标。"
+        }
+      },
+      "Performance Overlay::Show Frame Time": {
+        "name": "显示帧耗时",
+        "desc": {
+          "src": "Show average rendered frame time in milliseconds.",
+          "zh": "显示每个渲染帧的平均耗时。"
+        }
+      },
+      "Performance Overlay::Show Upscaler": {
+        "name": "显示超分辨率技术",
+        "desc": {
+          "src": "Show the active upscaling backend and quality mode.",
+          "zh": "显示正在使用的超分辨率技术。"
+        }
+      },
+      "Performance Overlay::Show Resolution": {
+        "name": "显示分辨率",
+        "desc": {
+          "src": "Show render and display resolution.",
+          "zh": "显示内部渲染分辨率和输出分辨率。"
+        }
+      },
+      "Performance Overlay::Show Reconstruction GPU Time": {
+        "name": "显示 GPU 重建耗时",
+        "desc": {
+          "src": "Show upscaler GPU reconstruction time in milliseconds. Enables GPU timing only while shown.",
+          "zh": "显示 GPU 重建画面所需的时间。"
+        }
+      },
+      "Performance Overlay::Show Frame Generation": {
+        "name": "显示帧生成",
+        "desc": {
+          "src": "Show the active Frame Generation backend and multiplier.",
+          "zh": "显示当前帧生成技术和状态。"
+        }
+      },
+      "Performance Overlay::Show Latency Reducer": {
+        "name": "显示低延迟技术",
+        "desc": {
+          "src": "Show the active latency reducer (Reflex, Anti-Lag 2 or XeLL) and applied frame cap.",
+          "zh": "显示当前使用的低延迟技术。"
+        }
+      },
+      "Performance Overlay::Show HDR": {
+        "name": "显示 HDR 状态",
+        "desc": {
+          "src": "Show the active HDR output state.",
+          "zh": "显示当前 HDR 输出状态。"
+        }
+      },
+      "Performance Overlay::Hide Inactive Items": {
+        "name": "隐藏未启用项",
+        "desc": {
+          "src": "Omit overlay modules that are currently Off or unavailable (such as Generated FPS when Frame Generation is off).",
+          "zh": "隐藏当前未启用的性能监控项目。"
+        }
+      },
+      "Performance Overlay::Compact Values": {
+        "name": "精简显示",
+        "desc": {
+          "src": "Hide full metric labels for a smaller overlay (e.g. 92 | 184 | DLSS (Quality) | DLSS-G 2x).",
+          "zh": "隐藏完整指标名称以节省空间。"
+        }
+      },
+      "Performance Overlay::Color-Coded Values": {
+        "name": "按状态着色",
+        "desc": {
+          "src": "Tint FPS, timings and feature states by performance and health status.",
+          "zh": "按帧率、耗时和功能状态给数值着色。"
+        }
+      },
+      "Performance Overlay::Position": {
+        "name": "位置",
+        "desc": {
+          "src": "Screen corner where the performance overlay is anchored.",
+          "zh": "选择性能监控面板所在的屏幕角落。"
+        },
+        "value:TopLeft": "左上角",
+        "value:TopRight": "右上角",
+        "value:BottomLeft": "左下角",
+        "value:BottomRight": "右下角"
+      },
+      "Performance Overlay::Layout": {
+        "name": "布局",
+        "desc": {
+          "src": "Single line bar or stacked vertical list.",
+          "zh": "选择单行横排或多行纵排。"
+        },
+        "value:Horizontal": "横排",
+        "value:Vertical": "竖排"
+      },
+      "Performance Overlay::Scale": {
+        "name": "显示比例",
+        "desc": {
+          "src": "Size of the performance overlay on top of the 1080p-relative base scale.",
+          "zh": "在以 1080p 为基准的缩放基础上调整性能面板大小。"
+        }
+      },
+      "Performance Overlay::Background Opacity": {
+        "name": "背景不透明度",
+        "desc": {
+          "src": "Opacity of the dark backdrop behind the overlay. 0% removes the backdrop.",
+          "zh": "调整性能面板深色背景的不透明度。"
+        }
+      },
+      "Performance Overlay::Refresh Interval": {
+        "name": "刷新间隔",
+        "desc": {
+          "src": "How often the overlay updates in seconds.",
+          "zh": "性能面板的更新间隔，单位为秒。"
+        }
+      },
+      "Upscaling::Enabled": {
+        "name": "启用超分辨率"
+      },
+      "Upscaling::Backend": {
+        "name": "超分辨率技术",
+        "desc": {
+          "src": "DLSS, FSR31, FSR4 or XeSS. DirectX 11 and 12; FSR4 requires a supported AMD GPU/driver.",
+          "zh": "可选 DLSS、FSR 3.1、FSR 4 或 XeSS。支持 DirectX 11 和 12。FSR 4 需要兼容的 AMD 显卡和驱动。"
+        },
+        "value:FSR31": "FSR 3.1",
+        "value:FSR4": "FSR 4"
+      },
+      "Upscaling::Direct NGX Inline Recording": {
+        "name": "直接记录 NGX 指令",
+        "desc": {
+          "src": "DirectX 12: record NGX DLSS directly into Unity's active command list (no mid-frame flush or separate queue submission). Off uses Unity's ExecuteCommandList path for A/B comparison.",
+          "zh": "在 DX12 下将 DLSS 指令直接写入 Unity 当前命令列表，避免帧内刷新或单独提交。关闭后使用 Unity 的 ExecuteCommandList 路径以便对比。"
+        }
+      },
+      "Upscaling::DLSS Render Preset": {
+        "name": "DLSS 渲染预设",
+        "desc": {
+          "src": "DLSS Super Resolution / DLAA render preset. PresetL/PresetM = DLSS 4.5 Gen-2 Transformer (best on FP8-capable RTX 40/50); PresetJ/PresetK = Gen-1 Transformer (default on RTX 20/30); PresetE/PresetF = CNN (fastest); RuntimeDefault = let nvngx_dlss.dll choose. Ignored if DLSS falls back to Unity's built-in path.",
+          "zh": "选择 DLSS 超分辨率或 DLAA 模型。L/M 为第二代 Transformer，适合支持 FP8 的 RTX 40/50。J/K 为第一代 Transformer，默认用于 RTX 20/30。E/F 为 CNN 模型。"
+        },
+        "value:RuntimeDefault": "运行库默认值",
+        "value:PresetE": "预设 E",
+        "value:PresetF": "预设 F",
+        "value:PresetJ": "预设 J",
+        "value:PresetK": "预设 K",
+        "value:PresetL": "预设 L",
+        "value:PresetM": "预设 M"
+      },
+      "Upscaling::Quality": {
+        "name": "画质模式",
+        "desc": {
+          "src": "Render size. Native = full resolution (DLAA with DLSS, native AA with FSR). FollowGame = Valheim's own render-scale setting. Custom = Custom Render Scale.",
+          "zh": "原生模式使用完整分辨率，DLSS 使用 DLAA，FSR 使用原生抗锯齿。跟随游戏时采用游戏的渲染比例，自定义时使用下方设置。"
+        },
+        "value:UltraPerformance": "超级性能",
+        "value:Performance": "性能",
+        "value:Balanced": "均衡",
+        "value:Quality": "质量",
+        "value:Native": "原生",
+        "value:FollowGame": "跟随游戏",
+        "value:Custom": "自定义"
+      },
+      "Upscaling::Custom Render Scale": {
+        "name": "自定义渲染比例",
+        "desc": {
+          "src": "Render height as a fraction of the display height when Quality = Custom. 1.00 = full resolution (DLAA / native AA).",
+          "zh": "自定义模式下，渲染高度与屏幕高度的比例。1.00 表示完整分辨率，使用 DLAA 或原生抗锯齿。"
+        }
+      },
+      "Upscaling::Placement": {
+        "name": "超分辨率处理时机",
+        "value:BeforePostProcessing": "后处理前",
+        "value:AfterPostProcessing": "后处理后"
+      },
+      "Upscaling::Sharpness": {
+        "name": "锐化强度",
+        "desc": {
+          "src": "Post-reconstruction sharpening, 0.00 = off up to 1.00 = strongest, in 0.01 steps. DLSS and XeSS use contrast-adaptive sharpening on DirectX 11 and 12. FSR 3.1/4 use RCAS.",
+          "zh": "重建后锐化。0 为关闭，1 为最强，步长 0.01。在 DX11 和 DX12 下，DLSS 和 XeSS 使用对比度自适应锐化，FSR 3.1 和 4 使用 RCAS。"
+        }
+      },
+      "Upscaling::Texture LOD bias": {
+        "name": "纹理细节层级偏移",
+        "desc": {
+          "src": "Sample textures at the detail level of the display resolution while upscaling (negative mip bias, log2(render/display); FSR one more mip). Off = textures as blurry as the render resolution.",
+          "zh": "按显示分辨率选择纹理细节，避免低分辨率渲染时纹理模糊。FSR 会额外提高一级细节。"
+        }
+      },
+      "Upscaling::Texture LOD bias limit": {
+        "name": "纹理细节偏移上限",
+        "desc": {
+          "src": "Most negative bias allowed; 0 = no limit (vendor formula). A stronger bias costs texture bandwidth in the whole scene pass.",
+          "zh": "限制负偏移幅度。0 表示沿用厂商算法，不设上限。更大的偏移会增加场景纹理带宽开销。"
+        }
+      },
+      "Upscaling::Texture LOD bias: foliage detail": {
+        "name": "植被纹理细节",
+        "desc": {
+          "src": "Share of the texture LOD bias given to alpha-tested grass, leaves and ground plants (Custom/Grass, Custom/Vegetation, Custom/Clutter and similar foliage shaders, every texture of the material). 0 = their authored mip level (steadiest, the default); 1 = the same bias as everything else (sharpest, most sparkle in motion). FSR's extra negative mip is never applied to foliage.",
+          "zh": "设置草、树叶和地被植物应用纹理偏移的比例。0 保留原始细节，调高后更清晰，但移动时可能闪烁。"
+        }
+      },
+      "Upscaling::Texture LOD bias: keep water detail": {
+        "name": "保留水面纹理细节",
+        "desc": {
+          "src": "Leave water surface textures (Custom/*Water* shaders) at their authored mip level: their scrolling normal and foam maps alias and shimmer under a negative bias.",
+          "zh": "保留水面纹理的原有细节层级，减少闪烁。"
+        }
+      },
+      "Upscaling::FSR transparency mask": {
+        "name": "FSR 透明效果遮罩",
+        "desc": {
+          "src": "FSR 3.1/4 with Pre-Post Upscaling on DirectX 11/12: copy the scene before transparent effects and let AMD's reactive-mask generator mark particles, smoke, fire and other blended effects, reducing their ghosting and smearing. Costs one render-resolution copy and a small compute pass per frame.",
+          "zh": "DX11/12 下使用 FSR 3.1 或 4 且在后处理前重建画面时，标记粒子、烟雾和火焰以减少拖影。每帧额外复制一次画面并执行少量计算。"
+        }
+      },
+      "Grass Fixes::Enabled": {
+        "name": "启用草地修复",
+        "desc": {
+          "src": "Allow the selected grass fixes to run. Off uses Valheim's grass motion and Light's regular texture LOD bias.",
+          "zh": "统一开关已选择的草地修复。关闭时沿用原版行为。"
+        }
+      },
+      "Grass Fixes::Grass motion vectors": {
+        "name": "草地运动矢量",
+        "desc": {
+          "src": "Add wind sway and player movement through grass to the motion vectors used by upscaling, Frame Generation and Neural Rendering on DirectX 11 and 12.",
+          "zh": "将风吹和人物移动造成的草地摆动计入运动矢量，减少闪烁和拖影。"
+        }
+      },
+      "Grass Fixes::Inline recording": {
+        "name": "内联记录指令",
+        "desc": {
+          "src": "DirectX 12: record the grass motion pass into Unity's own command list, as inline DLSS does, instead of a separate submission that forces a mid-frame flush every frame. Falls back automatically if Unity refuses.",
+          "zh": "在 DirectX 12 下记录草地运动指令，避免在一帧中途刷新命令队列。"
+        }
+      },
+      "Grass Fixes::Keep grass texture detail": {
+        "name": "保留草地纹理细节",
+        "desc": {
+          "src": "Keep grass textures at their authored mip levels when Texture LOD bias is on.",
+          "zh": "维持草地原有的纹理细节层级，减少细微纹理闪烁。"
+        }
+      },
+      "Grass Fixes::Grass reactive mask": {
+        "name": "草地响应遮罩",
+        "desc": {
+          "src": "Give grass pixels more weight from the current frame during reconstruction. Pauses Grass motion vectors and Keep grass texture detail while enabled.",
+          "zh": "重建草地像素时增加当前帧权重，减少拖影。"
+        }
+      },
+      "Compatibility::Copy depth and motion": {
+        "name": "复制深度和运动数据",
+        "desc": {
+          "src": "DLSS: force compatibility copies; missing or incompatible live bindings use copies automatically. FSR 3.1/4 currently always copies depth and motion to compatible owned textures.",
+          "zh": "强制 DLSS 使用兼容副本。无法直接使用输入时会自动复制。FSR 3.1 和 4 总是复制深度和运动数据。"
+        }
+      },
+      "Compatibility::Remove unused depth normals": {
+        "name": "移除未使用的深度法线",
+        "desc": {
+          "src": "Opt in only after checking other mods. Keep enabled consumers of depth-normals on the normal path.",
+          "zh": "请先确认其他 MOD 不依赖深度法线再启用。仍有功能使用时保留常规渲染路径。"
+        }
+      },
+      "Post Processing::Keep bloom at render resolution": {
+        "name": "按渲染分辨率计算泛光"
+      },
+      "Post Processing::Share game exposure": {
+        "name": "共享游戏曝光",
+        "desc": {
+          "src": "In Pre-Post linear HDR mode, tell reconstruction the exposure PPv1 will apply to the frame (eye adaptation when active, otherwise colour-grading postExposure = 2x on stock Valheim). Off (default) enables internal HDR auto-exposure across Direct NGX DLSS, FSR and XeSS (Unity DLSS fallback uses unit exposure). Direct NGX DLSS Presets L and M always use internal HDR auto-exposure per NVIDIA NGX. In post-tonemap LDR mode, auto-exposure and game exposure are not used.",
+          "zh": "在后处理前处理线性 HDR 画面时，使用游戏的曝光参数。默认关闭，DLSS、FSR 和 XeSS 使用内部 HDR 自动曝光。"
+        }
+      },
+      "Compatibility::Invert motion Y": {
+        "name": "反转运动矢量 Y 轴"
+      },
+      "Compatibility::Jitter Sign Mode": {
+        "name": "抖动方向",
+        "desc": {
+          "src": "Reported jitter convention. -1=Automatic (X-/Y- for DLSS and FSR, matching the projection and motion-vector space). 0=X+/Y+, 1=X-/Y+, 2=X+/Y-, 3=X-/Y-. A wrong sign makes the whole image shake while standing still.",
+          "zh": "−1 自动，0 为 X+/Y+，1 为 X−/Y+，2 为 X+/Y−，3 为 X−/Y−。方向错误会导致静止时画面抖动。"
+        }
+      },
+      "Compatibility::Projection jitter": {
+        "name": "投影抖动",
+        "desc": {
+          "src": "Temporal subpixel sampling. Disable only for an A/B diagnostic; changing it resets reconstruction history.",
+          "zh": "启用时域亚像素采样。仅在对比诊断时关闭，修改后重置重建历史。"
+        }
+      },
+      "Compatibility::HDValheimTextures compatibility": {
+        "name": "兼容高清纹理包",
+        "desc": {
+          "src": "Optimize HDValheimTextures (WillyBach's HD texture pack) across DirectX 12, DirectX 11 and Vulkan: fixes the DX12 loose-PNG decoder, skips reading discarded top BC3 mips from disk, uses a reused zero-allocation read buffer, drops leftover CPU texture copies, cleans up replaced cache entries, and fits the pack into GPU VRAM. Restart required.",
+          "zh": "优化 HDValheimTextures 在 DX11、DX12 和 Vulkan 下的加载，修复 DX12 的 PNG 解码问题并减少不必要的纹理读取。"
+        }
+      },
+      "Compatibility::HDValheimTextures max texture size": {
+        "name": "高清纹理最大尺寸",
+        "desc": {
+          "src": "Maximum texture dimension for HDValheimTextures. Auto scans the pack headers once and picks the highest uniform power-of-two cap that fits in your GPU's VRAM (preventing Vulkan OOM and Windows shared-RAM paging). Off leaves texture resolution uncapped. Restart required.",
+          "zh": "自动模式扫描纹理包并根据显存选择合适的最大边长。关闭后不限制纹理尺寸。重启后生效。"
+        },
+        "value:Auto": "自动",
+        "value:Off": "关闭",
+        "value:Max4096": "最大 4096",
+        "value:Max2048": "最大 2048",
+        "value:Max1024": "最大 1024",
+        "value:Max512": "最大 512",
+        "value:Max256": "最大 256"
+      },
+      "Compatibility::HDValheimTextures VRAM budget (MB)": {
+        "name": "高清纹理显存预算（MiB）",
+        "desc": {
+          "src": "VRAM budget in MiB for HDValheimTextures. 0 = automatic (reserves 3.5 GiB + 10% headroom for the game and upscaler), -1 = no budget limit, >0 = explicit budget in MiB. Restart required.",
+          "zh": "0 自动，为游戏和超分辨率预留 3.5 GiB 及 10% 余量。−1 不限制，正数指定预算，单位为 MiB。重启后生效。"
+        }
+      },
+      "UI::Scale": {
+        "name": "界面缩放",
+        "desc": {
+          "src": "Size of the Upscaler Manager panel (F3), on top of the 1080p-relative base scale.",
+          "zh": "在以 1080p 为基准的缩放基础上调整超分辨率设置面板的大小。"
+        }
+      },
+      "UI::MenuWidth": {
+        "name": "菜单宽度",
+        "desc": {
+          "src": "Width of the Upscaler Manager panel. Drag the panel's bottom-right corner to change it.",
+          "zh": "拖动面板右下角可调整宽度。"
+        }
+      },
+      "UI::MenuHeight": {
+        "name": "菜单高度",
+        "desc": {
+          "src": "Height of the Upscaler Manager panel. Drag the panel's bottom-right corner to change it.",
+          "zh": "拖动面板右下角可调整高度。"
+        }
+      },
+      "UI::MenuCollapsedGroups": {
+        "name": "已折叠菜单组",
+        "desc": {
+          "src": "Menu groups the user collapsed (menu state, edited by the panel).",
+          "zh": "记录已折叠的菜单组，由面板自动维护。"
+        }
+      },
+      "UI::Menu Key": {
+        "name": "菜单快捷键",
+        "desc": {
+          "src": "Key that opens and closes the Upscaler Manager panel.",
+          "zh": "打开或关闭超分辨率设置面板的按键。"
+        },
+        "value:None": "无"
+      },
+      "Diagnostics::Performance Overlay": {
+        "name": "性能监控面板",
+        "desc": {
+          "src": "Show a modular performance overlay with selectable FPS, frame timing, resolution and active backend metrics. Configure which items appear and how the overlay is laid out under [Performance Overlay].",
+          "zh": "显示可自定义的帧率、帧耗时、分辨率和当前渲染技术。可在性能监控分组中选择项目和布局。"
+        }
+      },
+      "Vulkan::Layer": {
+        "name": "启用 Vulkan 层",
+        "desc": {
+          "src": "Vulkan launches (-force-vulkan): Light's dxgi.dll registers itself as a Vulkan layer for this process only and enables what DLSS, FSR, XeSS, Streamline and HDR10 need when Unity creates its device. false = pure pass-through (Light then upscales with bilinear only on Vulkan). Restart to apply.",
+          "zh": "以 -force-vulkan 启动时，仅在游戏进程中加载 Light 的 Vulkan 层，为图形功能提供支持。关闭后 Vulkan 仅使用双线性缩放。重启后生效。"
+        }
+      },
+      "HDR::Provider": {
+        "name": "HDR 处理方式",
+        "desc": {
+          "src": "Auto configures the cooperating RenoDX bridge, or chains Light when ReShade already owns dxgi.dll. Stock RenoDX beside Light requires Provider = RenoDX to hand over HDR (Frame Generation unavailable). A cooperating addon with the versioned bridge is required for simultaneous DLSS Frame Generation. Its proxy chain is configured automatically. Light/RenoDX force a provider for recovery. Restart to apply.",
+          "zh": "自动模式配置兼容的 RenoDX 桥接。普通 RenoDX 需手动选择 RenoDX，此时无法使用帧生成。同时使用 DLSS 帧生成需要兼容桥接插件。重启后生效。"
+        },
+        "value:Auto": "自动"
+      },
+      "HDR::HDR Sun Shafts": {
+        "name": "HDR 阳光光束",
+        "desc": {
+          "src": "Render the sun shaft mask and blur in FP16 instead of 8-bit, soft-limited by Sun Shaft Highlight Limit: no banding, and HDR sky no longer clips the mask to a flat plateau. One extra small compute pass per frame while sun shafts render. Off = Valheim's 8-bit buffers.",
+          "zh": "以 FP16 处理光束遮罩和模糊，减少色带和高光截断。渲染时每帧增加一次小规模计算。关闭后使用原版 8 位缓冲区。"
+        }
+      },
+      "HDR::Highlight Safety Clamp": {
+        "name": "高光安全限制",
+        "desc": {
+          "src": "Pull chroma toward luminance where a channel would exceed peak, instead of clipping that channel.",
+          "zh": "当某个颜色通道将超过峰值时降低色度，避免直接截断。"
+        }
+      },
+      "HDR::Preserve Negative Values": {
+        "name": "保留负值",
+        "desc": {
+          "src": "Keep colours outside BT.709 (inside BT.2020) that grading or saturation produce.",
+          "zh": "保留调色或饱和度调整产生的超出 BT.709 但仍在 BT.2020 内的颜色。"
+        }
+      }
+    }
+  },
+  "strings": {
+    "Let Light add Frame Generation, low latency and HDR to the game's output. Applies at the next launch.": "让 Light 为游戏画面提供帧生成、低延迟和 HDR。重启游戏后生效。",
+    "Streamline Host": "Streamline 呈现支持",
+    "NVIDIA Reflex Low Latency. On is the NVIDIA default. Frame Generation keeps it at least On.": "NVIDIA Reflex 低延迟模式默认开启。使用帧生成时会保持开启。",
+    "Reflex Mode": "Reflex 模式",
+    "Frame rate limit in FPS through the active latency reducer (0 = off). NVIDIA Reflex and AMD Anti-Lag 2 limit rendered frames, so generated frames raise the displayed rate. With XeSS Frame Generation, Intel XeLL may count generated frames toward the limit.": "通过当前低延迟技术限制帧率，0 为不限。Reflex 和 Anti-Lag 2 限制渲染帧率，生成帧可使显示帧率超过上限。XeLL 可能将 XeSS 生成帧计入上限。",
+    "Frame Limit": "帧率上限",
+    "Reduce the delay between your input and the displayed frame; Auto chooses a compatible reducer. Applies at the next launch. DLSS Frame Generation requires Reflex, XeSS Frame Generation requires XeLL, and FSR Frame Generation uses AMD Anti-Lag 2 on Auto.": "降低从输入到画面显示的延迟。自动模式为 DLSS 选择 Reflex，为 XeSS 选择 XeLL，为 FSR 选择 AMD Anti-Lag 2。重启后生效。",
+    "Provider": "提供程序",
+    "Lower input delay with FSR Frame Generation. Applies immediately when Anti-Lag 2 is the active reducer. Requires a Radeon GPU and a compatible driver.": "使用 FSR 帧生成时降低输入延迟。需要 Radeon 显卡和兼容驱动。当前使用 Anti-Lag 2 时立即生效。",
+    "AMD Anti-Lag 2": "启用 AMD Anti-Lag 2",
+    "Generate extra displayed frames for smoother movement. Attachment changes at the next launch; interpolation can toggle live when attached. DLSS uses native DLSS-G on RTX 40/50 or a user-supplied SM86/SM75 compatibility runtime on RTX 30/20; other backends have their own requirements.": "在渲染帧之间插入额外画面，使运动更流畅。首次启用需重启游戏，加载后可实时开关插帧。",
+    "Enabled": "已启用",
+    "Choose the Frame Generation method independently of the upscaler: DLSS, FSR 3, FSR 4 or XeSS. Applies at the next launch on DirectX 11 or 12. FSR 4 requires Windows 11, Radeon RX 9000 or newer and a compatible driver; DLSS runs natively on RTX 40/50 or via a user-supplied SM86/SM75 compatibility runtime on RTX 30/20.": "可独立选择 DLSS、FSR 3、FSR 4 或 XeSS。DX11 和 DX12 下重启生效。FSR 4 需 Windows 11、RX 9000 或更新的显卡及兼容驱动。RTX 40/50 原生支持 DLSS 帧生成，RTX 20/30 需另装兼容运行库。",
+    "Backend": "渲染技术",
+    "Fixed generates a set number of frames; Dynamic lets DLSS choose to reach the target (needs Dynamic MFG support).": "固定模式按指定倍数插帧。动态模式由 DLSS 根据目标帧率调整，需要支持动态多帧生成。",
+    "Mode": "模式",
+    "Frames generated per rendered frame in Fixed mode: 1 = 2x, 2 = 3x (MFG), 3 = 4x (MFG), 4 = 5x (MFG), 5 = 6x (MFG). Used by DLSS (including dlssg_for_sm86 up to its INI MaxGeneratedFrames: 1..5 for DLSS, 1..3 for XeSS) and XeSS Frame Generation; FSR stays 2x.": "固定模式下每个渲染帧后额外生成的帧数。1 至 5 对应 2 至 6 倍显示帧率，实际可用倍数取决于显卡、帧生成技术和运行库设置。",
+    "Generated Frames": "每帧生成数",
+    "Dynamic mode output target (0 = monitor refresh rate).": "动态模式的目标显示帧率。0 表示使用显示器刷新率。",
+    "Dynamic Target FPS": "动态目标帧率",
+    "Allow the RTX 30 (SM86) / RTX 20 (SM75) compatibility DLSS Frame Generation backend. Applies at the next launch. Nothing is bundled; without a user-supplied runtime, DLSS Frame Generation simply stays unavailable on those GPUs.": "允许 RTX 30（SM86）和 RTX 20（SM75）使用 DLSS 帧生成。需自行提供兼容运行库，重启后生效。",
+    "When dlssg_for_sm86 is detected on NVIDIA with Engine=XeSS and dlssg_sm86\\xefg\\xefg_kernels.dll, route the XeSS Frame Generation backend through Streamline for multi-frame generation (up to 4x) with NVIDIA Reflex. Turn off to use Intel's official libxess_fg.dll instead. Applies at the next launch.": "在 NVIDIA 显卡上检测到 dlssg_for_sm86、Engine=XeSS 和 xefg_kernels.dll 时，通过 Streamline 启用最高 4 倍 XeSS 多帧生成和 Reflex。",
+    "RouteXeFG": "通过 dlssg_for_sm86 使用 XeFG",
+    "Kernel image policy for the RTX 20/30 compatibility backend. Auto uses Cubin on physically matching hardware and driver-JIT PTX otherwise; Cubin is refused outright on non-matching GPUs. Applies at the next launch.": "自动模式在硬件匹配时使用 Cubin，否则由驱动即时编译 PTX。硬件不匹配时无法使用 Cubin。重启后生效。",
+    "KernelImage": "兼容内核格式",
+    "Optional path to a user-supplied Ampere (SM86) compatibility runtime (DLL or folder, absolute or relative to the game folder). Leave blank to auto-detect a compatibility version.dll/winmm.dll/dinput8.dll placed beside valheim.exe. Nothing is bundled or downloaded. Applies at the next launch.": "指定 Ampere 兼容运行库 DLL 或文件夹，可使用绝对路径或相对游戏目录的路径。留空则在游戏根目录检测 version.dll、winmm.dll 或 dinput8.dll。需自行安装，重启后生效。",
+    "SM86RuntimePath": "SM86 运行库路径",
+    "Optional path to a user-supplied Turing (SM75) compatibility runtime (DLL or folder, absolute or relative to the game folder). Leave blank to auto-detect a compatibility proxy placed beside valheim.exe. Nothing is bundled or downloaded. Applies at the next launch.": "指定 Turing 兼容运行库 DLL 或文件夹，可使用绝对路径或相对游戏目录的路径。留空则在游戏根目录检测 version.dll、winmm.dll 或 dinput8.dll。需自行安装，重启后生效。",
+    "SM75RuntimePath": "SM75 运行库路径",
+    "DEVELOPER ONLY. Auto routes from the physical GPU architecture. Forcing SM86 or SM75 on other hardware exercises routing and loading only; the physical adapter is never spoofed. Applies at the next launch.": "仅供开发调试。自动模式按显卡架构选择。在其他显卡上强制选择 SM86 或 SM75 只测试加载流程，不会伪造显卡身份。重启后生效。",
+    "BackendOverride": "强制指定后端",
+    "EXPERIMENTAL. Presents HDR10/PQ through the Light dxgi.dll, with or without Frame Generation. Needs the Light dxgi.dll next to valheim.exe, Windows HDR on, and D3D11, D3D12 or Vulkan. Scene-referred HDR (Valheim's own light above SDR white, graded through its LUT) needs Pre-Post Upscaling; without it the finished SDR frame's highlights are expanded instead. Read before the swapchain exists: restart to apply.": "实验性功能。通过 Light 的 dxgi.dll 输出 HDR10/PQ，可与帧生成一起使用。请先开启 Windows HDR，修改后重启游戏。",
+    "Enable HDR Output": "启用 HDR 输出",
+    "Recovery switch that works without the game menu: true keeps the swapchain SDR and every HDR hook inert, whatever the other HDR settings say. Read at launch.": "无法打开游戏菜单时，可在配置文件中开启此项，强制使用 SDR 并停用 HDR 处理。",
+    "Safe Mode": "安全模式",
+    "HDR10/PQ BT.2020 in 10 bits on D3D11, D3D12 and Vulkan. Required by NVIDIA DLSS Frame Generation. Older Auto/scRGB values migrate to HDR10. Restart to apply.": "在 DirectX 11、DirectX 12 和 Vulkan 下使用 10 位 HDR10/PQ、BT.2020 色域。NVIDIA DLSS 帧生成需要此格式。",
+    "Output Format": "输出格式",
+    "Apply a picture preset. RenoDX 3.0.0 presets also apply the add-on's calibration and Prism controls.": "应用一组画面设置。RenoDX 3.0.0 预设还会应用其校准和 Prism 参数。",
+    "Preset": "预设",
+    "Maintained automatically: set once Peak Brightness was taken from the display's reported maximum luminance on first HDR use. It is never taken again; use 'Use Detected Peak' instead.": "首次从显示器读取峰值亮度后自动标记。",
+    "Peak Initialized From Display": "已读取显示器峰值亮度",
+    "Display peak in nits. The brightest highlights reach this value; never below Paper White. Taken once from the display's metadata on first HDR use, then only by 'Use Detected Peak'.": "显示器最亮高光的亮度，单位为尼特，不能低于参考白。首次启用 HDR 时自动读取，之后可手动选择使用检测值。",
+    "Peak Brightness": "峰值亮度",
+    "Nits of scene reference white: where Valheim's normal (diffuse) image sits. Independent of peak.": "场景中普通白色表面的亮度，单位为尼特。可独立于峰值亮度调整。",
+    "Paper White": "参考白亮度",
+    "Nits of white HUD, menus and text. The UI is composited after the scene, so this is exact.": "界面、菜单和文字的白色亮度，单位为尼特。界面在场景渲染后合成。",
+    "UI Brightness": "界面亮度",
+    "Black Floor in nits. 0 = true black; raise it if shadow detail is crushed on the display.": "黑位亮度，单位为尼特。0 表示纯黑，暗部细节丢失时可适当提高。",
+    "Min Brightness": "最低亮度",
+    "Display-side toe lift below mid grey. 0 = off.": "提升显示画面中低于中灰的暗部亮度。0 为关闭。",
+    "Shadow Lift": "暗部提亮",
+    "Power around paper white on the display-referred image. 1 = neutral.": "以参考白为基准调整输出画面对比度。1 为原始值。",
+    "Display Contrast": "显示对比度",
+    "Live A/B. Off shows Valheim's own SDR grade at Paper White through the same pipeline; on runs the HDR reconstruction and tone mapper.": "可实时对比效果。关闭时按参考白亮度显示原版 SDR 调色。",
+    "HDR Tone Mapping": "HDR 色调映射",
+    "Use the Prism curve on the scene HDR path. Turn off to use Light's original HDR tone mapper.": "在 HDR 场景中使用 Prism 曲线。关闭后使用 Light 原有的色调映射。",
+    "Prism Tone Mapper": "Prism 色调映射",
+    "Recommended uses the authored contrast, flare and gray anchors. Custom uses the neutral curve and editable anchors.": "推荐模式使用预设的对比度、暗部和中灰锚点。自定义模式可分别调整。",
+    "Tone Map Curve": "色调映射曲线",
+    "Use the authored Valheim matrix or build one from Prism Controls.": "使用预设色域或手动调整基色。",
+    "Primary Matrix": "基色矩阵",
+    "Working primaries. Custom enables temperature, tint, reach and rotation.": "选择工作色域的基色。自定义模式可调整色温、色调、范围和旋转角度。",
+    "Primary Mode": "基色模式",
+    "Custom Prism white temperature in kelvin.": "自定义 Prism 白点色温，单位为开尔文。",
+    "White Temperature": "白点色温",
+    "White point offset from the Planckian locus.": "白点相对黑体轨迹的偏移量。",
+    "White Tint (Duv)": "白点色调（Duv）",
+    "Amount of the custom primary transform.": "自定义基色变换的应用程度。",
+    "Primary Strength": "基色强度",
+    "Scale the distance of all primaries from white.": "调整所有基色到白点的距离。",
+    "Global Reach": "全局范围",
+    "Rotate all primaries around white.": "让所有基色绕白点旋转。",
+    "Global Rotation": "全局旋转",
+    "Scale the red primary's distance from white.": "调整红色基色到白点的距离。",
+    "Red Reach": "红色范围",
+    "Rotate the red primary around white.": "让红色基色绕白点旋转。",
+    "Red Rotation": "红色旋转",
+    "Scale the green primary's distance from white.": "调整绿色基色到白点的距离。",
+    "Green Reach": "绿色范围",
+    "Rotate the green primary around white.": "让绿色基色绕白点旋转。",
+    "Green Rotation": "绿色旋转",
+    "Scale the blue primary's distance from white.": "调整蓝色基色到白点的距离。",
+    "Blue Reach": "蓝色范围",
+    "Rotate the blue primary around white.": "让蓝色基色绕白点旋转。",
+    "Blue Rotation": "蓝色旋转",
+    "Linear scene exposure. 1 = unchanged.": "线性调整场景曝光。1 为原始值。",
+    "Exposure Multiplier": "曝光倍率",
+    "Scene contrast above mid grey (log slope). 1 = neutral; higher = brighter highlights.": "调整中灰以上的对比度。1 为原始值，调高可提亮高光。",
+    "Highlights": "高光",
+    "Scene shadows below mid grey. Above 1 lifts, below 1 deepens. 1 = neutral.": "调整中灰以下的暗部。高于 1 时提亮，低于 1 时压暗。",
+    "Shadows": "阴影",
+    "Scene contrast around mid gray.": "以中灰为基准调整场景对比度。",
+    "Contrast": "对比度",
+    "Prism contrast above mid gray.": "调整 Prism 曲线中灰以上的对比度。",
+    "Highlight Contrast": "高光对比度",
+    "Prism contrast below mid gray.": "调整 Prism 曲线中灰以下的对比度。",
+    "Shadow Contrast": "阴影对比度",
+    "Scene-linear anchor of the Custom Prism curve.": "自定义 Prism 曲线在场景线性空间中的中灰锚点。",
+    "Mid Gray In": "输入中灰",
+    "Mapped anchor of the Custom Prism curve.": "自定义 Prism 曲线映射后的中灰锚点。",
+    "Mid Gray Out": "输出中灰",
+    "Overall saturation. 1 = vanilla.": "整体色彩饱和度。1 为原版效果。",
+    "Saturation": "饱和度",
+    "Saturation of highlights above paper white. Below 1 whitens bright areas (sun, fire, sky).": "调整亮部的色彩饱和度。",
+    "Highlight Saturation": "高光饱和度",
+    "Shoulder hardness above Highlight Start. Higher keeps highlights brighter until close to peak.": "控制高光起点以上的曲线弯曲程度。值越高，高光越接近峰值时才开始变暗。",
+    "Highlight Rolloff": "高光过渡",
+    "1 = highlights keep their hue as they brighten; 0 = channels roll off separately and shift toward white like an SDR tonemapper.": "设为 1 时，高光接近峰值亮度时仍保持原有色相。",
+    "Hue Preservation": "保留色相",
+    "Path to white: desaturates highlights approaching peak.": "降低接近峰值亮度的高光饱和度，使其逐渐变白。",
+    "Blowout": "高光褪色",
+    "Toe flare: deepens the darkest tones. 0 = off.": "压暗画面中最暗的区域。0 为关闭。",
+    "Flare": "暗部加深",
+    "Fraction of SDR white where the image departs from Valheim's tone curve toward the HDR peak. Below it the image is exactly vanilla.": "以 SDR 白色亮度的比例指定高光处理的起点。",
+    "Highlight Start": "高光起点",
+    "Carry Valheim's color grade (biome tint, white balance, curves) into HDR. Off = neutral HDR tone map.": "将英灵神殿的原版调色应用到 HDR 画面。",
+    "Enable Valheim Grading": "启用原版调色",
+    "Amount of Valheim's grade. 1 = vanilla.": "调整原版调色的应用程度。1 为原版效果。",
+    "Grading Strength": "调色强度",
+    "Reduce the black offset introduced by Valheim's grade.": "减少原版调色引入的黑位偏移。",
+    "LUT Scaling": "LUT 缩放",
+    "Prism LUT scaling uses the lowest channel for Hue Preserving or the highest for Perfect Black.": "Prism 在保留色相时采用最低通道值，在纯黑模式下采用最高通道值。",
+    "LUT Scaling Target": "LUT 缩放目标",
+    "Grade amount above Highlight Start, relative to Grading Strength.": "高光起点以上区域的调色强度。",
+    "Highlight Grade Strength": "高光调色强度",
+    "1 = read the grade's colour where Valheim's SDR LUT is not yet clipped, so bright highlights keep their graded colour instead of burning to white. 0 = follow the SDR LUT all the way.": "设为 1 时从 SDR 查找表尚未截断的区域取色，避免高光变成纯白。0 为完全沿用 SDR 查找表。",
+    "Blowout Restoration": "恢复过曝色彩",
+    "Colour part of the grade (tint, hue shifts, saturation). 0 keeps only its brightness.": "保留各生物群系的色调、色相偏移和饱和度。0 表示仅保留亮度。",
+    "Biome Grade Preservation": "保留生物群系色彩",
+    "Scales Valheim's bloom. 1 = vanilla intensity.": "调整原版泛光强度。1 为原版效果。",
+    "Bloom Strength": "泛光强度",
+    "Scales the bloom threshold. Above 1 only brighter HDR highlights bloom.": "调高阈值后，只有更亮的 HDR 高光才会产生泛光。",
+    "Bloom Threshold": "泛光阈值",
+    "Scales lens dirt. It is bounded by bloom.": "调整镜头污渍效果，实际强度受泛光限制。",
+    "Lens Dirt Strength": "镜头污渍强度",
+    "Scales chromatic aberration. 0 disables it. With Pre-Post Upscaling it runs after upscaling; motion vectors are untouched.": "调整镜头色差强度。0 为关闭。",
+    "Chromatic Aberration Strength": "色差强度",
+    "Scales sun shaft intensity.": "调整阳光穿透场景时的光束强度。",
+    "Sun Shaft Strength": "阳光光束强度",
+    "With HDR Sun Shafts: how far bright sky may drive the shaft mask, relative to vanilla's 8-bit ceiling (1). The mask follows the scene up to 1 and then approaches this limit smoothly. Higher = fuller shafts near the sun; Valheim's composite still adds at most 1.0 scene-linear per pixel.": "开启 HDR 光束后，限制明亮天空对光束遮罩的影响。1 为原版 8 位上限，调高可增强亮部附近的光束。",
+    "Sun Shaft Highlight Limit": "光束高光上限",
+    "Scales Valheim's ambient occlusion intensity.": "调整原版屏幕空间环境光遮蔽（SSAO）的强度。",
+    "SSAO Strength": "环境光遮蔽强度",
+    "Amplify Occlusion temporal filter. Auto = off while Light reconstructs the frame, on otherwise.": "控制 Amplify Occlusion 的时域滤波。自动模式在 Light 重建画面时关闭，其余时间开启。",
+    "SSAO Filtering": "环境光遮蔽滤波",
+    "Replace Valheim's SDR grading LUT with the FP16 HDR LUT. Off = fall back to expanding the clamped SDR frame (no true scene HDR).": "使用 FP16 HDR 调色查找表替代原版 SDR 查找表。关闭后仅扩展截断的 SDR 画面，无法保留真实场景的动态范围。",
+    "Resource Promotion": "提升渲染资源精度",
+    "Only intercept passes whose shader names and LUT layout match exactly what this build expects. Off also accepts other PPv1 LUT sizes.": "只接管着色器名称和查找表布局完全匹配的渲染步骤。关闭后也接受其他 PPv1 查找表尺寸。",
+    "Strict Shader Matching": "严格匹配着色器",
+    "Encoding between the HDR LUT and the final composite. Both are exact round trips.": "选择 HDR 查找表与最终合成之间的编码方式。两种方式均可还原。",
+    "HDR LUT Encoding": "HDR 查找表编码",
+    "Brightest scene value the grading LUT can represent, as a multiple of PPv1's ceiling (~58.8x scene white). 4 = ~235x. Higher keeps the sun and fire from flattening; it spreads the same grid over more range, so 1 is the finest in deep shadow.": "指定调色查找表能够表示的最高场景亮度倍数。",
+    "HDR LUT Range": "HDR 查找表范围",
+    "Fallback path only (Resource Promotion off or unavailable): how far clamped SDR highlights are stretched toward peak.": "仅在渲染资源精度提升关闭或不可用时生效。控制将 SDR 高光拉伸到峰值亮度的程度。",
+    "Highlight Strength": "高光强度",
+    "Pipeline stage to display. See the HDR tab.": "选择要显示的渲染阶段。详见 HDR 选项卡。",
+    "Debug View Mode": "调试视图模式",
+    "DLSS Neural Rendering [experimental]: NVIDIA's neural image model on the upscaled frame, before the HUD. NVIDIA RTX on DirectX 12 only; needs nvngx_dlssnr.dll in the game folder.": "实验性 DLSS 神经渲染。在画面放大后、界面合成前运行。仅支持 DirectX 12 下的 NVIDIA RTX 显卡，需在游戏目录放置 nvngx_dlssnr.dll。",
+    "After upscaling: right after reconstruction and sharpening. With Pre-Post Upscaling on that is the linear HDR frame before Valheim's post-processing. After post-processing: the finished frame after every image effect (bloom, grading, sun shafts, depth of field), before the HUD and frame generation. With Pre-Post Upscaling off both are the same point.": "可在重建和锐化之后，或全部后处理完成后运行。开启后处理前超分辨率时，前者处理的是线性 HDR 画面。",
+    "Placement": "处理时机",
+    "DLSSNR.Intensity. Changing it recreates the model.": "调整 DLSS 神经渲染强度。修改后会重建模型。",
+    "Intensity": "渲染强度",
+    "DLSSNR.LocalToneStrength. Changing it recreates the model.": "调整模型的局部色调强度。修改后会重建模型。",
+    "Local Tone": "局部色调",
+    "DLSSNR.LocalStructureStrength. Changing it recreates the model.": "调整模型对局部结构的增强程度。修改后会重建模型。",
+    "Local Structure": "局部结构",
+    "Pass -1 to DLSSNR.SkinStructureStrength so detected skin follows Local Structure.": "向模型传入 -1，由模型自动决定皮肤细节强度。",
+    "Skin Structure Auto": "自动调整皮肤细节",
+    "Manual DLSSNR.SkinStructureStrength, used when Skin Structure Auto is off.": "手动调整皮肤细节强度。关闭自动调整后生效。",
+    "Skin Structure": "皮肤细节",
+    "Let the model find skin regions itself.": "让模型自动查找皮肤区域。",
+    "Auto Skin Mask": "自动识别皮肤",
+    "DLSSNR.Style: 0 = default, 1 = natural, 2 = cinematic. Only 0 is verified; read when the model is built.": "0 为默认，1 为自然，2 为电影。仅默认值经过验证，创建模型时读取。",
+    "Style": "画面风格",
+    "DLSSNR.Hint.Render.Preset. Preset 1 is the only value verified on the current runtime; a change rebuilds the model.": "当前运行库仅验证了预设 1。修改后会重建模型。",
+    "Model Preset": "模型预设",
+    "Creation-time PerfQualityValue. The runtime accepts 0, 1, 2, 4 and 5 (3 is rejected).": "创建模型时使用的性能和质量参数。运行库支持 0、1、2、4 和 5，不接受 3。",
+    "Perf Quality": "性能与质量",
+    "DLSSNR.UICorrection request. Stays inactive until the runtime reports UI, UI alpha and backbuffer inputs as available; Light supplies none of them yet.": "请求模型校正界面。需要提供界面、界面透明度和后缓冲区输入，当前 Light 尚未提供，暂不生效。",
+    "UI Correction": "界面校正",
+    "How far the frame moves toward the model's picture: 0 = the game's frame, 1 = the model's; above 1 amplifies the model's luminance change (still bounded by the highlight guard).": "0 使用原始画面，1 使用模型结果。高于 1 时放大亮度变化，仍受高光保护限制。",
+    "Detail Strength": "细节强度",
+    "0 keeps the game's hue, 1 takes the model's colour; above 1 increases OkLab chroma and rolls off at the gamut edge.": "0 保留游戏色相，1 使用模型色彩。超过 1 时增强 OkLab 色度，接近色域边缘时逐渐减弱。",
+    "Colour Strength": "色彩强度",
+    "The most the pass may multiply or divide a pixel's luminance by.": "限制单个像素亮度可放大或缩小的最大倍数。",
+    "Highlight Guard": "高光保护",
+    "Linear value the encode maps to display white. 1 for a finished, tonemapped frame; higher shows the model a darker picture with more highlight room (linear HDR / HDR output).": "映射为显示白色的线性亮度。色调映射后的画面选 1，调高可在 HDR 画面中为高光保留更多空间。",
+    "White Point": "白点",
+    "The picture the model is shown and how its answer comes back. Knee: soft knee above 0.75. Neutwo: unclipped peak-channel curve. Hybrid: identity below 0.75, Neutwo above. Composed rescales the model's answer onto the frame; Replace uses its answer directly through the curve's exact inverse.": "控制模型输入和结果还原方式。Knee 在 0.75 以上平滑压缩，Neutwo 按最亮通道映射，混合模式仅在 0.75 以上使用 Neutwo。",
+    "Proxy": "模型输入",
+    "Off shows the clean frame while the pass keeps running, for A/B with Hold Frame.": "关闭后仍运行模型，但显示原始画面，可配合冻结画面对比效果。",
+    "Apply Model": "应用模型结果",
+    "Fraction of the frame's resolution the model works at. Cost scales with its square. Above 1 the model supersamples and its answer is averaged back down.": "模型处理分辨率相对于画面的比例。开销随比例的平方增长。高于 1 时先超采样再缩小。",
+    "Model Resolution": "模型分辨率",
+    "Below 100% model resolution: Classic composes the enlarged answer directly; Matched residual carries up only the model's difference onto the frame's full-resolution proxy.": "模型分辨率低于 100% 时，经典模式直接合成放大后的结果，匹配残差模式只将模型产生的变化叠加到全分辨率画面。",
+    "Residual Transfer": "残差传递",
+    "Above 100% model resolution: the filter that averages the model's answer back to the frame.": "模型分辨率高于 100% 时，将结果缩回原画面尺寸所用的滤镜。",
+    "Downscaler": "缩小滤镜",
+    "Model evaluations per frame, each on the previous answer. 1 is what the model was trained for; cost is linear.": "每帧运行模型的次数，每次以上次结果为输入。模型按单次处理训练，开销随次数线性增长。",
+    "Passes": "处理次数",
+    "Show the pass against the original frame: side by side, or a wipe.": "对比处理前后的画面。",
+    "Compare": "对比模式",
+    "Wipe position.": "调整对比画面分界线的位置。",
+    "Compare Split": "分界位置",
+    "Side by side: 1 fits the whole frame with bars, 2 fills each half and crops the sides.": "并排对比时，1 显示完整画面并保留黑边，2 填满两侧并裁切边缘。",
+    "Compare Zoom": "对比缩放",
+    "Put the edited frame on the other side.": "交换原始画面和处理后画面的位置。",
+    "Compare Swap": "交换两侧",
+    "Draw Original / Neural Rendering labels on the two sides.": "显示原始画面和神经渲染标签。",
+    "Compare Labels": "显示对比标签",
+    "Comparison label size.": "设置对比标签的字号。",
+    "Label Size": "标签大小",
+    "Write one matched before / model input / model output / after set per session when the pass first runs, to BepInEx\\ValheimUpscalerCaptures.": "每次启动后首次运行时，将处理前画面、模型输入、模型输出和处理后画面保存到 BepInEx\\ValheimUpscalerCaptures。",
+    "Auto Capture": "自动截取画面",
+    "Toggles Neural Rendering in game. None = no key.": "在游戏中开关神经渲染。选择无可取消绑定。",
+    "Toggle Key": "神经渲染快捷键",
+    "Normal result, the proxy the model sees, or the model's raw output. '-> screen' views replace the frame.": "查看正常结果、模型输入或中间处理结果。",
+    "Debug View": "调试视图",
+    "Which depth convention the model is told the guide uses. Auto follows the renderer (reversed-Z).": "告诉模型如何解释深度数据。自动模式沿用渲染器的反向 Z 设置。",
+    "Depth Convention": "深度约定",
+    "Multiplier on Light's display-pixel motion-vector X scale.": "调整传给模型的水平运动矢量倍率。",
+    "Motion Vector Scale X": "水平运动矢量倍率",
+    "Multiplier on Light's display-pixel motion-vector Y scale.": "调整传给模型的垂直运动矢量倍率。",
+    "Motion Vector Scale Y": "垂直运动矢量倍率",
+    "Pass DLSS.Indicator.Invert.X.Axis to Neural Rendering.": "要求 DLSS 反转运动矢量的 X 分量。",
+    "Invert Motion Vector X": "反转水平运动矢量",
+    "Pass DLSS.Indicator.Invert.Y.Axis to Neural Rendering.": "要求 DLSS 反转运动矢量的 Y 分量。",
+    "Invert Motion Vector Y": "反转垂直运动矢量",
+    "Every 30th frame, measures the model input, output and the composite written back, and logs a verdict on change plus a summary every 10 s to vup_light_nr.log.": "每 30 帧检测模型输入、输出和合成结果，每 10 秒将变化判断和摘要写入 vup_light_nr.log。",
+    "Image Statistics": "图像统计",
+    "Diagnostic: forces every model strength and the transfer/colour strength to 2 and disables the auto mask.": "诊断用。将模型、传递和色彩强度强制设为 2，并关闭自动遮罩。",
+    "Exaggerate": "放大效果",
+    "Diagnostic: binds a DLSSNR.ControlMask filled with 1.": "诊断用。将神经渲染控制遮罩的所有值设为 1。",
+    "Full White Control Mask": "全白控制遮罩",
+    "Show the rendered base frame rate.": "显示实际渲染帧率，不计入生成帧。",
+    "Show Base FPS": "显示基础帧率",
+    "Show the displayed frame rate including generated frames.": "显示包含生成帧的输出帧率。",
+    "Show Generated FPS": "显示插帧后帧率",
+    "Show the 1% low frame rate over recent frames to spot stutters.": "显示最慢 1% 帧的帧率指标。",
+    "Show 1% Low FPS": "显示 1% 低帧率",
+    "Show the 0.1% low frame rate over recent frames to catch brief hitches.": "显示最慢 0.1% 帧的帧率指标。",
+    "Show 0.1% Low FPS": "显示 0.1% 低帧率",
+    "Show average rendered frame time in milliseconds.": "显示每个渲染帧的平均耗时。",
+    "Show Frame Time": "显示帧耗时",
+    "Show the active upscaling backend and quality mode.": "显示正在使用的超分辨率技术。",
+    "Show Upscaler": "显示超分辨率技术",
+    "Show render and display resolution.": "显示内部渲染分辨率和输出分辨率。",
+    "Show Resolution": "显示分辨率",
+    "Show upscaler GPU reconstruction time in milliseconds. Enables GPU timing only while shown.": "显示 GPU 重建画面所需的时间。",
+    "Show Reconstruction GPU Time": "显示 GPU 重建耗时",
+    "Show the active Frame Generation backend and multiplier.": "显示当前帧生成技术和状态。",
+    "Show Frame Generation": "显示帧生成",
+    "Show the active latency reducer (Reflex, Anti-Lag 2 or XeLL) and applied frame cap.": "显示当前使用的低延迟技术。",
+    "Show Latency Reducer": "显示低延迟技术",
+    "Show the active HDR output state.": "显示当前 HDR 输出状态。",
+    "Show HDR": "显示 HDR 状态",
+    "Omit overlay modules that are currently Off or unavailable (such as Generated FPS when Frame Generation is off).": "隐藏当前未启用的性能监控项目。",
+    "Hide Inactive Items": "隐藏未启用项",
+    "Hide full metric labels for a smaller overlay (e.g. 92 | 184 | DLSS (Quality) | DLSS-G 2x).": "隐藏完整指标名称以节省空间。",
+    "Compact Values": "精简显示",
+    "Tint FPS, timings and feature states by performance and health status.": "按帧率、耗时和功能状态给数值着色。",
+    "Color-Coded Values": "按状态着色",
+    "Screen corner where the performance overlay is anchored.": "选择性能监控面板所在的屏幕角落。",
+    "Position": "位置",
+    "Single line bar or stacked vertical list.": "选择单行横排或多行纵排。",
+    "Layout": "布局",
+    "Size of the performance overlay on top of the 1080p-relative base scale.": "在以 1080p 为基准的缩放基础上调整性能面板大小。",
+    "Scale": "界面缩放",
+    "Opacity of the dark backdrop behind the overlay. 0% removes the backdrop.": "调整性能面板深色背景的不透明度。",
+    "Background Opacity": "背景不透明度",
+    "How often the overlay updates in seconds.": "性能面板的更新间隔，单位为秒。",
+    "Refresh Interval": "刷新间隔",
+    "DLSS, FSR31, FSR4 or XeSS. DirectX 11 and 12; FSR4 requires a supported AMD GPU/driver.": "可选 DLSS、FSR 3.1、FSR 4 或 XeSS。支持 DirectX 11 和 12。FSR 4 需要兼容的 AMD 显卡和驱动。",
+    "DirectX 12: record NGX DLSS directly into Unity's active command list (no mid-frame flush or separate queue submission). Off uses Unity's ExecuteCommandList path for A/B comparison.": "在 DX12 下将 DLSS 指令直接写入 Unity 当前命令列表，避免帧内刷新或单独提交。关闭后使用 Unity 的 ExecuteCommandList 路径以便对比。",
+    "Direct NGX Inline Recording": "直接记录 NGX 指令",
+    "DLSS Super Resolution / DLAA render preset. PresetL/PresetM = DLSS 4.5 Gen-2 Transformer (best on FP8-capable RTX 40/50); PresetJ/PresetK = Gen-1 Transformer (default on RTX 20/30); PresetE/PresetF = CNN (fastest); RuntimeDefault = let nvngx_dlss.dll choose. Ignored if DLSS falls back to Unity's built-in path.": "选择 DLSS 超分辨率或 DLAA 模型。L/M 为第二代 Transformer，适合支持 FP8 的 RTX 40/50。J/K 为第一代 Transformer，默认用于 RTX 20/30。E/F 为 CNN 模型。",
+    "DLSS Render Preset": "DLSS 渲染预设",
+    "Render size. Native = full resolution (DLAA with DLSS, native AA with FSR). FollowGame = Valheim's own render-scale setting. Custom = Custom Render Scale.": "原生模式使用完整分辨率，DLSS 使用 DLAA，FSR 使用原生抗锯齿。跟随游戏时采用游戏的渲染比例，自定义时使用下方设置。",
+    "Quality": "质量",
+    "Render height as a fraction of the display height when Quality = Custom. 1.00 = full resolution (DLAA / native AA).": "自定义模式下，渲染高度与屏幕高度的比例。1.00 表示完整分辨率，使用 DLAA 或原生抗锯齿。",
+    "Custom Render Scale": "自定义渲染比例",
+    "Post-reconstruction sharpening, 0.00 = off up to 1.00 = strongest, in 0.01 steps. DLSS and XeSS use contrast-adaptive sharpening on DirectX 11 and 12. FSR 3.1/4 use RCAS.": "重建后锐化。0 为关闭，1 为最强，步长 0.01。在 DX11 和 DX12 下，DLSS 和 XeSS 使用对比度自适应锐化，FSR 3.1 和 4 使用 RCAS。",
+    "Sharpness": "锐化强度",
+    "Sample textures at the detail level of the display resolution while upscaling (negative mip bias, log2(render/display); FSR one more mip). Off = textures as blurry as the render resolution.": "按显示分辨率选择纹理细节，避免低分辨率渲染时纹理模糊。FSR 会额外提高一级细节。",
+    "Texture LOD bias": "纹理细节层级偏移",
+    "Most negative bias allowed; 0 = no limit (vendor formula). A stronger bias costs texture bandwidth in the whole scene pass.": "限制负偏移幅度。0 表示沿用厂商算法，不设上限。更大的偏移会增加场景纹理带宽开销。",
+    "Texture LOD bias limit": "纹理细节偏移上限",
+    "Share of the texture LOD bias given to alpha-tested grass, leaves and ground plants (Custom/Grass, Custom/Vegetation, Custom/Clutter and similar foliage shaders, every texture of the material). 0 = their authored mip level (steadiest, the default); 1 = the same bias as everything else (sharpest, most sparkle in motion). FSR's extra negative mip is never applied to foliage.": "设置草、树叶和地被植物应用纹理偏移的比例。0 保留原始细节，调高后更清晰，但移动时可能闪烁。",
+    "Texture LOD bias: foliage detail": "植被纹理细节",
+    "Leave water surface textures (Custom/*Water* shaders) at their authored mip level: their scrolling normal and foam maps alias and shimmer under a negative bias.": "保留水面纹理的原有细节层级，减少闪烁。",
+    "Texture LOD bias: keep water detail": "保留水面纹理细节",
+    "FSR 3.1/4 with Pre-Post Upscaling on DirectX 11/12: copy the scene before transparent effects and let AMD's reactive-mask generator mark particles, smoke, fire and other blended effects, reducing their ghosting and smearing. Costs one render-resolution copy and a small compute pass per frame.": "DX11/12 下使用 FSR 3.1 或 4 且在后处理前重建画面时，标记粒子、烟雾和火焰以减少拖影。每帧额外复制一次画面并执行少量计算。",
+    "FSR transparency mask": "FSR 透明效果遮罩",
+    "Allow the selected grass fixes to run. Off uses Valheim's grass motion and Light's regular texture LOD bias.": "统一开关已选择的草地修复。关闭时沿用原版行为。",
+    "Add wind sway and player movement through grass to the motion vectors used by upscaling, Frame Generation and Neural Rendering on DirectX 11 and 12.": "将风吹和人物移动造成的草地摆动计入运动矢量，减少闪烁和拖影。",
+    "Grass motion vectors": "草地运动矢量",
+    "DirectX 12: record the grass motion pass into Unity's own command list, as inline DLSS does, instead of a separate submission that forces a mid-frame flush every frame. Falls back automatically if Unity refuses.": "在 DirectX 12 下记录草地运动指令，避免在一帧中途刷新命令队列。",
+    "Inline recording": "内联记录指令",
+    "Keep grass textures at their authored mip levels when Texture LOD bias is on.": "维持草地原有的纹理细节层级，减少细微纹理闪烁。",
+    "Keep grass texture detail": "保留草地纹理细节",
+    "Give grass pixels more weight from the current frame during reconstruction. Pauses Grass motion vectors and Keep grass texture detail while enabled.": "重建草地像素时增加当前帧权重，减少拖影。",
+    "Grass reactive mask": "草地响应遮罩",
+    "DLSS: force compatibility copies; missing or incompatible live bindings use copies automatically. FSR 3.1/4 currently always copies depth and motion to compatible owned textures.": "强制 DLSS 使用兼容副本。无法直接使用输入时会自动复制。FSR 3.1 和 4 总是复制深度和运动数据。",
+    "Copy depth and motion": "复制深度和运动数据",
+    "Opt in only after checking other mods. Keep enabled consumers of depth-normals on the normal path.": "请先确认其他 MOD 不依赖深度法线再启用。仍有功能使用时保留常规渲染路径。",
+    "Remove unused depth normals": "移除未使用的深度法线",
+    "Keep bloom at render resolution": "按渲染分辨率计算泛光",
+    "In Pre-Post linear HDR mode, tell reconstruction the exposure PPv1 will apply to the frame (eye adaptation when active, otherwise colour-grading postExposure = 2x on stock Valheim). Off (default) enables internal HDR auto-exposure across Direct NGX DLSS, FSR and XeSS (Unity DLSS fallback uses unit exposure). Direct NGX DLSS Presets L and M always use internal HDR auto-exposure per NVIDIA NGX. In post-tonemap LDR mode, auto-exposure and game exposure are not used.": "在后处理前处理线性 HDR 画面时，使用游戏的曝光参数。默认关闭，DLSS、FSR 和 XeSS 使用内部 HDR 自动曝光。",
+    "Share game exposure": "共享游戏曝光",
+    "Invert motion Y": "反转运动矢量 Y 轴",
+    "Reported jitter convention. -1=Automatic (X-/Y- for DLSS and FSR, matching the projection and motion-vector space). 0=X+/Y+, 1=X-/Y+, 2=X+/Y-, 3=X-/Y-. A wrong sign makes the whole image shake while standing still.": "−1 自动，0 为 X+/Y+，1 为 X−/Y+，2 为 X+/Y−，3 为 X−/Y−。方向错误会导致静止时画面抖动。",
+    "Jitter Sign Mode": "抖动方向",
+    "Temporal subpixel sampling. Disable only for an A/B diagnostic; changing it resets reconstruction history.": "启用时域亚像素采样。仅在对比诊断时关闭，修改后重置重建历史。",
+    "Projection jitter": "投影抖动",
+    "Optimize HDValheimTextures (WillyBach's HD texture pack) across DirectX 12, DirectX 11 and Vulkan: fixes the DX12 loose-PNG decoder, skips reading discarded top BC3 mips from disk, uses a reused zero-allocation read buffer, drops leftover CPU texture copies, cleans up replaced cache entries, and fits the pack into GPU VRAM. Restart required.": "优化 HDValheimTextures 在 DX11、DX12 和 Vulkan 下的加载，修复 DX12 的 PNG 解码问题并减少不必要的纹理读取。",
+    "HDValheimTextures compatibility": "兼容高清纹理包",
+    "Maximum texture dimension for HDValheimTextures. Auto scans the pack headers once and picks the highest uniform power-of-two cap that fits in your GPU's VRAM (preventing Vulkan OOM and Windows shared-RAM paging). Off leaves texture resolution uncapped. Restart required.": "自动模式扫描纹理包并根据显存选择合适的最大边长。关闭后不限制纹理尺寸。重启后生效。",
+    "HDValheimTextures max texture size": "高清纹理最大尺寸",
+    "VRAM budget in MiB for HDValheimTextures. 0 = automatic (reserves 3.5 GiB + 10% headroom for the game and upscaler), -1 = no budget limit, >0 = explicit budget in MiB. Restart required.": "0 自动，为游戏和超分辨率预留 3.5 GiB 及 10% 余量。−1 不限制，正数指定预算，单位为 MiB。重启后生效。",
+    "HDValheimTextures VRAM budget (MB)": "高清纹理显存预算（MiB）",
+    "Size of the Upscaler Manager panel (F3), on top of the 1080p-relative base scale.": "在以 1080p 为基准的缩放基础上调整超分辨率设置面板的大小。",
+    "Width of the Upscaler Manager panel. Drag the panel's bottom-right corner to change it.": "拖动面板右下角可调整宽度。",
+    "MenuWidth": "菜单宽度",
+    "Height of the Upscaler Manager panel. Drag the panel's bottom-right corner to change it.": "拖动面板右下角可调整高度。",
+    "MenuHeight": "菜单高度",
+    "Menu groups the user collapsed (menu state, edited by the panel).": "记录已折叠的菜单组，由面板自动维护。",
+    "MenuCollapsedGroups": "已折叠菜单组",
+    "Key that opens and closes the Upscaler Manager panel.": "打开或关闭超分辨率设置面板的按键。",
+    "Menu Key": "菜单快捷键",
+    "Show a modular performance overlay with selectable FPS, frame timing, resolution and active backend metrics. Configure which items appear and how the overlay is laid out under [Performance Overlay].": "显示可自定义的帧率、帧耗时、分辨率和当前渲染技术。可在性能监控分组中选择项目和布局。",
+    "Performance Overlay": "性能监控",
+    "Vulkan launches (-force-vulkan): Light's dxgi.dll registers itself as a Vulkan layer for this process only and enables what DLSS, FSR, XeSS, Streamline and HDR10 need when Unity creates its device. false = pure pass-through (Light then upscales with bilinear only on Vulkan). Restart to apply.": "以 -force-vulkan 启动时，仅在游戏进程中加载 Light 的 Vulkan 层，为图形功能提供支持。关闭后 Vulkan 仅使用双线性缩放。重启后生效。",
+    "Layer": "启用 Vulkan 层",
+    "Auto configures the cooperating RenoDX bridge, or chains Light when ReShade already owns dxgi.dll. Stock RenoDX beside Light requires Provider = RenoDX to hand over HDR (Frame Generation unavailable). A cooperating addon with the versioned bridge is required for simultaneous DLSS Frame Generation. Its proxy chain is configured automatically. Light/RenoDX force a provider for recovery. Restart to apply.": "自动模式配置兼容的 RenoDX 桥接。普通 RenoDX 需手动选择 RenoDX，此时无法使用帧生成。同时使用 DLSS 帧生成需要兼容桥接插件。重启后生效。",
+    "Render the sun shaft mask and blur in FP16 instead of 8-bit, soft-limited by Sun Shaft Highlight Limit: no banding, and HDR sky no longer clips the mask to a flat plateau. One extra small compute pass per frame while sun shafts render. Off = Valheim's 8-bit buffers.": "以 FP16 处理光束遮罩和模糊，减少色带和高光截断。渲染时每帧增加一次小规模计算。关闭后使用原版 8 位缓冲区。",
+    "HDR Sun Shafts": "HDR 阳光光束",
+    "Pull chroma toward luminance where a channel would exceed peak, instead of clipping that channel.": "当某个颜色通道将超过峰值时降低色度，避免直接截断。",
+    "Highlight Safety Clamp": "高光安全限制",
+    "Keep colours outside BT.709 (inside BT.2020) that grading or saturation produce.": "保留调色或饱和度调整产生的超出 BT.709 但仍在 BT.2020 内的颜色。",
+    "Preserve Negative Values": "保留负值",
+    "Upscaling": "超分辨率",
+    "Upscaler": "超分辨率技术",
+    "Choose the reconstruction method for your GPU.": "可选 DLSS、FSR 3.1、FSR 4 或 XeSS。支持 DirectX 11 和 12。FSR 4 需要兼容的 AMD 显卡和驱动。",
+    "Inline D3D12 recording": "直接记录 NGX 指令",
+    "Lower DLSS CPU overhead on DirectX 12.": "在 DX12 下将 DLSS 指令直接写入 Unity 当前命令列表，避免帧内刷新或单独提交。关闭后使用 Unity 的 ExecuteCommandList 路径以便对比。",
+    "DLSS render preset": "DLSS 渲染预设",
+    "Select the DLSS neural model; Preset L/M use DLSS 4.5 Gen-2 Transformer.": "选择 DLSS 超分辨率或 DLAA 模型。L/M 为第二代 Transformer，适合支持 FP8 的 RTX 40/50。J/K 为第一代 Transformer，默认用于 RTX 20/30。E/F 为 CNN 模型。",
+    "Image quality": "画质模式",
+    "Trade render detail for a higher base frame rate.": "原生模式使用完整分辨率，DLSS 使用 DLAA，FSR 使用原生抗锯齿。跟随游戏时采用游戏的渲染比例，自定义时使用下方设置。",
+    "Render scale": "渲染比例",
+    "Choose how many pixels the scene renders.": "自定义模式下，渲染高度与屏幕高度的比例。1.00 表示完整分辨率，使用 DLAA 或原生抗锯齿。",
+    "Make reconstructed edges and texture detail crisper.": "重建后锐化。0 为关闭，1 为最强，步长 0.01。在 DX11 和 DX12 下，DLSS 和 XeSS 使用对比度自适应锐化，FSR 3.1 和 4 使用 RCAS。",
+    "Texture detail": "纹理细节",
+    "Keep distant textures sharp while upscaling.": "按显示分辨率选择纹理细节，避免低分辨率渲染时纹理模糊。FSR 会额外提高一级细节。",
+    "Texture detail limit": "纹理细节偏移上限",
+    "Limit sharpening of distant textures; zero uses the default.": "限制负偏移幅度。0 表示沿用厂商算法，不设上限。更大的偏移会增加场景纹理带宽开销。",
+    "Foliage detail": "植被纹理细节",
+    "Zero keeps grass, leaves and ground plants steady; higher values sharpen them but sparkle in motion.": "设置草、树叶和地被植物应用纹理偏移的比例。0 保留原始细节，调高后更清晰，但移动时可能闪烁。",
+    "Keep water detail": "保留水面纹理细节",
+    "Reduce shimmer on water surfaces while upscaling.": "保留水面纹理的原有细节层级，减少闪烁。",
+    "Reduce ghosting on particles, smoke and fire with FSR.": "DX11/12 下使用 FSR 3.1 或 4 且在后处理前重建画面时，标记粒子、烟雾和火焰以减少拖影。每帧额外复制一次画面并执行少量计算。",
+    "Enable grass fixes": "启用草地修复",
+    "Switch the selected grass fixes on or off together.": "统一开关已选择的草地修复。关闭时沿用原版行为。",
+    "Reduce shimmer and trails on moving grass.": "将风吹和人物移动造成的草地摆动计入运动矢量，减少闪烁和拖影。",
+    "Run the grass motion pass without a mid-frame flush on DirectX 12.": "在 DirectX 12 下记录草地运动指令，避免在一帧中途刷新命令队列。",
+    "Reduce shimmer from very fine grass texture detail.": "维持草地原有的纹理细节层级，减少细微纹理闪烁。",
+    "Reduce trails by using more of the current frame for grass pixels.": "重建草地像素时增加当前帧权重，减少拖影。",
+    "Pre-Post Upscaling": "超分辨率处理时机",
+    "Bloom at render resolution": "按渲染分辨率计算泛光",
+    "Use the game's exposure instead of upscaler HDR auto-exposure.": "在后处理前处理线性 HDR 画面时，使用游戏的曝光参数。默认关闭，DLSS、FSR 和 XeSS 使用内部 HDR 自动曝光。",
+    "Presentation host": "Streamline 呈现支持",
+    "Lets Light add frame generation, Reflex and HDR to the game's output.": "让 Light 为游戏画面提供帧生成、低延迟和 HDR。重启游戏后生效。",
+    "Latency reducer": "低延迟技术",
+    "Reduce the delay between input and the displayed frame.": "降低从输入到画面显示的延迟。自动模式为 DLSS 选择 Reflex，为 XeSS 选择 XeLL，为 FSR 选择 AMD Anti-Lag 2。重启后生效。",
+    "Reflex mode": "Reflex 模式",
+    "Reduce input delay; Boost keeps GPU clocks higher.": "NVIDIA Reflex 低延迟模式默认开启。使用帧生成时会保持开启。",
+    "Anti-Lag 2": "启用 AMD Anti-Lag 2",
+    "Reduce input delay with FSR Frame Generation.": "使用 FSR 帧生成时降低输入延迟。需要 Radeon 显卡和兼容驱动。当前使用 Anti-Lag 2 时立即生效。",
+    "Frame limit": "帧率上限",
+    "Cap frame rate through the active latency reducer.": "通过当前低延迟技术限制帧率，0 为不限。Reflex 和 Anti-Lag 2 限制渲染帧率，生成帧可使显示帧率超过上限。XeLL 可能将 XeSS 生成帧计入上限。",
+    "Frame Generation attachment": "启用帧生成",
+    "Generate extra frames; toggle live when attached at launch.": "在渲染帧之间插入额外画面，使运动更流畅。首次启用需重启游戏，加载后可实时开关插帧。",
+    "Frame Generation backend": "帧生成技术",
+    "Choose how extra frames are generated, independently of upscaling.": "可独立选择 DLSS、FSR 3、FSR 4 或 XeSS。DX11 和 DX12 下重启生效。FSR 4 需 Windows 11、RX 9000 或更新的显卡及兼容驱动。RTX 40/50 原生支持 DLSS 帧生成，RTX 20/30 需另装兼容运行库。",
+    "Frame Generation mode": "帧生成模式",
+    "Use a fixed multiplier or a changing smoothness target.": "固定模式按指定倍数插帧。动态模式由 DLSS 根据目标帧率调整，需要支持动态多帧生成。",
+    "Generated frames": "每帧生成数",
+    "More smoothness, more latency; keep a healthy base frame rate.": "固定模式下每个渲染帧后额外生成的帧数。1 至 5 对应 2 至 6 倍显示帧率，实际可用倍数取决于显卡、帧生成技术和运行库设置。",
+    "Dynamic target": "动态目标帧率",
+    "Choose the displayed frame rate Dynamic mode aims for.": "动态模式的目标显示帧率。0 表示使用显示器刷新率。",
+    "RTX 20/30 compatibility": "启用 RTX 20/30 系列兼容模式",
+    "Use a user-supplied SM86/SM75 DLSS-G runtime on RTX 30/20 GPUs.": "允许 RTX 30（SM86）和 RTX 20（SM75）使用 DLSS 帧生成。需自行提供兼容运行库，重启后生效。",
+    "Route XeFG via dlssg_for_sm86": "通过 dlssg_for_sm86 使用 XeFG",
+    "Run XeSS-FG MFG (up to 4x, Reflex) through Streamline when dlssg_for_sm86 uses Engine=XeSS.": "在 NVIDIA 显卡上检测到 dlssg_for_sm86、Engine=XeSS 和 xefg_kernels.dll 时，通过 Streamline 启用最高 4 倍 XeSS 多帧生成和 Reflex。",
+    "Compatibility kernel image": "兼容内核格式",
+    "Auto uses Cubin on matching hardware and PTX otherwise.": "自动模式在硬件匹配时使用 Cubin，否则由驱动即时编译 PTX。硬件不匹配时无法使用 Cubin。重启后生效。",
+    "HDR output": "HDR 输出",
+    "Show brighter highlights and a wider range of light.": "实验性功能。通过 Light 的 dxgi.dll 输出 HDR10/PQ，可与帧生成一起使用。请先开启 Windows HDR，修改后重启游戏。",
+    "HDR provider": "HDR 处理方式",
+    "Choose whether Light or RenoDX controls HDR grading.": "自动模式配置兼容的 RenoDX 桥接。普通 RenoDX 需手动选择 RenoDX，此时无法使用帧生成。同时使用 DLSS 帧生成需要兼容桥接插件。重启后生效。",
+    "HDR Safe Mode": "安全模式",
+    "Keep Light HDR inactive for recovery.": "无法打开游戏菜单时，可在配置文件中开启此项，强制使用 SDR 并停用 HDR 处理。",
+    "HDR output format": "输出格式",
+    "Present HDR10 on a compatible display.": "在 DirectX 11、DirectX 12 和 Vulkan 下使用 10 位 HDR10/PQ、BT.2020 色域。NVIDIA DLSS 帧生成需要此格式。",
+    "Peak brightness": "峰值亮度",
+    "Match the brightest highlights to your display.": "显示器最亮高光的亮度，单位为尼特，不能低于参考白。首次启用 HDR 时自动读取，之后可手动选择使用检测值。",
+    "Game brightness": "参考白亮度",
+    "Set the brightness of ordinary white in the scene.": "场景中普通白色表面的亮度，单位为尼特。可独立于峰值亮度调整。",
+    "UI brightness": "界面亮度",
+    "Set the brightness of white HUD text and menus.": "界面、菜单和文字的白色亮度，单位为尼特。界面在场景渲染后合成。",
+    "Black level": "最低亮度",
+    "Lift the darkest output if shadow detail is crushed.": "黑位亮度，单位为尼特。0 表示纯黑，暗部细节丢失时可适当提高。",
+    "HDR preset": "HDR 预设",
+    "Start from a coordinated HDR picture style.": "应用一组画面设置。RenoDX 3.0.0 预设还会应用其校准和 Prism 参数。",
+    "Tone mapper": "HDR 色调映射",
+    "Choose how the scene maps to display brightness.": "可实时对比效果。关闭时按参考白亮度显示原版 SDR 调色。",
+    "Tone map curve": "色调映射曲线",
+    "Use the authored curve or edit the gray anchors.": "推荐模式使用预设的对比度、暗部和中灰锚点。自定义模式可分别调整。",
+    "Primary matrix": "基色矩阵",
+    "Choose the authored gamut or control its primaries.": "使用预设色域或手动调整基色。",
+    "Exposure": "曝光倍率",
+    "Brighten or darken the whole scene.": "线性调整场景曝光。1 为原始值。",
+    "Change separation between bright and dark scene tones.": "以中灰为基准调整场景对比度。",
+    "Change the intensity of scene colors.": "整体色彩饱和度。1 为原版效果。",
+    "Display contrast": "显示对比度",
+    "Adjust contrast around ordinary white on the display.": "以参考白为基准调整输出画面对比度。1 为原始值。",
+    "Brighten or darken sun, fire and other highlights.": "调整中灰以上的对比度。1 为原始值，调高可提亮高光。",
+    "Highlight contrast": "高光对比度",
+    "Adjust separation between bright tones.": "调整 Prism 曲线中灰以上的对比度。",
+    "Shadow contrast": "阴影对比度",
+    "Adjust separation between dark tones.": "调整 Prism 曲线中灰以下的对比度。",
+    "Highlight start": "高光起点",
+    "Choose where HDR highlights depart from the original grade.": "以 SDR 白色亮度的比例指定高光处理的起点。",
+    "Highlight rolloff": "高光过渡",
+    "Control how highlights approach the display peak.": "控制高光起点以上的曲线弯曲程度。值越高，高光越接近峰值时才开始变暗。",
+    "Highlight saturation": "高光饱和度",
+    "Keep or reduce color in bright highlights.": "调整亮部的色彩饱和度。",
+    "Hue preservation": "保留色相",
+    "Keep highlight colors stable as brightness rises.": "设为 1 时，高光接近峰值亮度时仍保持原有色相。",
+    "Adjust how much overexposure desaturates the scene.": "降低接近峰值亮度的高光饱和度，使其逐渐变白。",
+    "Lift or deepen shadow detail.": "调整中灰以下的暗部。高于 1 时提亮，低于 1 时压暗。",
+    "Shadow lift": "暗部提亮",
+    "Raise detail in the darkest visible tones.": "提升显示画面中低于中灰的暗部亮度。0 为关闭。",
+    "Compensate for visible flare in the darkest tones.": "压暗画面中最暗的区域。0 为关闭。",
+    "Valheim color grade": "启用原版调色",
+    "Keep Valheim's biome tint and color style in HDR.": "将英灵神殿的原版调色应用到 HDR 画面。",
+    "Grading strength": "调色强度",
+    "Blend between neutral HDR and Valheim's color grade.": "调整原版调色的应用程度。1 为原版效果。",
+    "Grade in highlights": "高光调色强度",
+    "Adjust how strongly the grade affects bright light.": "高光起点以上区域的调色强度。",
+    "Biome tint": "保留生物群系色彩",
+    "Keep the color character of each biome.": "保留各生物群系的色调、色相偏移和饱和度。0 表示仅保留亮度。",
+    "Highlight color restoration": "恢复过曝色彩",
+    "Restore graded color in very bright highlights.": "设为 1 时从 SDR 查找表尚未截断的区域取色，避免高光变成纯白。0 为完全沿用 SDR 查找表。",
+    "LUT scaling": "LUT 缩放",
+    "Remove lifted blacks introduced by the color grade.": "减少原版调色引入的黑位偏移。",
+    "Bloom": "泛光强度",
+    "Adjust the glow around bright objects.": "调整原版泛光强度。1 为原版效果。",
+    "Bloom threshold": "泛光阈值",
+    "Choose how bright light must be before it glows.": "调高阈值后，只有更亮的 HDR 高光才会产生泛光。",
+    "Lens dirt": "镜头污渍强度",
+    "Adjust the lens texture visible around bright light.": "调整镜头污渍效果，实际强度受泛光限制。",
+    "HDR sun shafts": "HDR 阳光光束",
+    "Smooth sun shafts and preserve bright sky detail.": "以 FP16 处理光束遮罩和模糊，减少色带和高光截断。渲染时每帧增加一次小规模计算。关闭后使用原版 8 位缓冲区。",
+    "Sun shafts": "阳光光束强度",
+    "Adjust the brightness of rays from the sun.": "调整阳光穿透场景时的光束强度。",
+    "Sun shaft highlight limit": "光束高光上限",
+    "Limit how strongly bright sky drives sun shafts.": "开启 HDR 光束后，限制明亮天空对光束遮罩的影响。1 为原版 8 位上限，调高可增强亮部附近的光束。",
+    "Chromatic aberration": "色差强度",
+    "Adjust colored fringes near the edge of the view.": "调整镜头色差强度。0 为关闭。",
+    "Ambient occlusion": "环境光遮蔽强度",
+    "Adjust shading where surfaces meet or block light.": "调整原版屏幕空间环境光遮蔽（SSAO）的强度。",
+    "Temporal filter": "环境光遮蔽滤波",
+    "Smooth ambient occlusion over time.": "控制 Amplify Occlusion 的时域滤波。自动模式在 Light 重建画面时关闭，其余时间开启。",
+    "HDR grading": "提升渲染资源精度",
+    "Preserve the scene's real bright light through color grading.": "使用 FP16 HDR 调色查找表替代原版 SDR 查找表。关闭后仅扩展截断的 SDR 画面，无法保留真实场景的动态范围。",
+    "Strict shader matching": "严格匹配着色器",
+    "Restrict HDR grading to recognized game effects.": "只接管着色器名称和查找表布局完全匹配的渲染步骤。关闭后也接受其他 PPv1 查找表尺寸。",
+    "Grading encoding": "HDR 查找表编码",
+    "Choose how intermediate HDR colors are represented.": "选择 HDR 查找表与最终合成之间的编码方式。两种方式均可还原。",
+    "Grading range": "HDR 查找表范围",
+    "Keep brighter lights distinct, with less precision in shadows.": "指定调色查找表能够表示的最高场景亮度倍数。",
+    "Peak safety clamp": "高光安全限制",
+    "Keep individual color channels within the display peak.": "当某个颜色通道将超过峰值时降低色度，避免直接截断。",
+    "Wide gamut colors": "保留负值",
+    "Preserve colors beyond the SDR color range.": "保留调色或饱和度调整产生的超出 BT.709 但仍在 BT.2020 内的颜色。",
+    "SDR highlight expansion": "高光强度",
+    "Stretch finished SDR highlights when scene HDR is unavailable.": "仅在渲染资源精度提升关闭或不可用时生效。控制将 SDR 高光拉伸到峰值亮度的程度。",
+    "HDR debug view": "调试视图模式",
+    "Inspect a stage of the HDR picture; the HUD stays visible.": "选择要显示的渲染阶段。详见 HDR 选项卡。",
+    "Performance overlay": "性能监控面板",
+    "Show a customizable overlay with selectable FPS, timing and backend metrics.": "显示可自定义的帧率、帧耗时、分辨率和当前渲染技术。可在性能监控分组中选择项目和布局。",
+    "Overlay: Base FPS": "显示基础帧率",
+    "Show rendered base frame rate.": "显示实际渲染帧率，不计入生成帧。",
+    "Overlay: Generated FPS": "显示插帧后帧率",
+    "Show displayed frame rate with generated frames.": "显示包含生成帧的输出帧率。",
+    "Overlay: 1% low FPS": "显示 1% 低帧率",
+    "Show 1% low frame rate over recent frames.": "显示最慢 1% 帧的帧率指标。",
+    "Overlay: 0.1% low FPS": "显示 0.1% 低帧率",
+    "Show 0.1% low frame rate over recent frames.": "显示最慢 0.1% 帧的帧率指标。",
+    "Overlay: Frame time": "显示帧耗时",
+    "Show average rendered frame time in ms.": "显示每个渲染帧的平均耗时。",
+    "Overlay: Upscaler": "显示超分辨率技术",
+    "Show active upscaler and quality mode.": "显示正在使用的超分辨率技术。",
+    "Overlay: Resolution": "显示分辨率",
+    "Overlay: Recon GPU time": "显示 GPU 重建耗时",
+    "Show upscaler GPU time in ms.": "显示 GPU 重建画面所需的时间。",
+    "Overlay: Frame Gen": "显示帧生成",
+    "Show active Frame Generation backend and multiplier.": "显示当前帧生成技术和状态。",
+    "Overlay: Latency": "显示低延迟技术",
+    "Show active latency reducer and frame cap.": "显示当前使用的低延迟技术。",
+    "Overlay: HDR": "显示 HDR 状态",
+    "Show active HDR output state.": "显示当前 HDR 输出状态。",
+    "Overlay: Hide inactive": "隐藏未启用项",
+    "Omit items that are currently Off or unavailable.": "隐藏当前未启用的性能监控项目。",
+    "Overlay: Compact values": "精简显示",
+    "Hide metric labels for a smaller overlay.": "隐藏完整指标名称以节省空间。",
+    "Overlay: Color-coded": "按状态着色",
+    "Tint values by performance and health status.": "按帧率、耗时和功能状态给数值着色。",
+    "Overlay position": "位置",
+    "Screen corner for the overlay.": "选择性能监控面板所在的屏幕角落。",
+    "Overlay layout": "布局",
+    "Overlay scale": "显示比例",
+    "Size of the performance overlay.": "在以 1080p 为基准的缩放基础上调整性能面板大小。",
+    "Overlay opacity": "背景不透明度",
+    "Backdrop opacity behind the overlay.": "调整性能面板深色背景的不透明度。",
+    "Overlay refresh": "刷新间隔",
+    "How often the overlay updates.": "性能面板的更新间隔，单位为秒。",
+    "Use compatible copies when live inputs do not work.": "强制 DLSS 使用兼容副本。无法直接使用输入时会自动复制。FSR 3.1 和 4 总是复制深度和运动数据。",
+    "Reduce camera work when no other mod needs depth normals.": "请先确认其他 MOD 不依赖深度法线再启用。仍有功能使用时保留常规渲染路径。",
+    "Accumulate fine detail from shifted samples over time.": "启用时域亚像素采样。仅在对比诊断时关闭，修改后重置重建历史。",
+    "Jitter sign": "抖动方向",
+    "Adjust the sample convention for input troubleshooting.": "−1 自动，0 为 X+/Y+，1 为 X−/Y+，2 为 X+/Y−，3 为 X−/Y−。方向错误会导致静止时画面抖动。",
+    "Fix DX12 PNG loading, skip unused disk reads and keep HD textures in VRAM.": "优化 HDValheimTextures 在 DX11、DX12 和 Vulkan 下的加载，修复 DX12 的 PNG 解码问题并减少不必要的纹理读取。",
+    "HDValheimTextures max size": "高清纹理最大尺寸",
+    "Auto picks the highest uniform texture size that fits in your GPU's VRAM.": "自动模式扫描纹理包并根据显存选择合适的最大边长。关闭后不限制纹理尺寸。重启后生效。",
+    "HDValheimTextures VRAM budget": "高清纹理显存预算（MiB）",
+    "0 = automatic VRAM headroom, -1 = unlimited, or set a custom MiB limit.": "0 自动，为游戏和超分辨率预留 3.5 GiB 及 10% 余量。−1 不限制，正数指定预算，单位为 MiB。重启后生效。",
+    "UI scale": "界面缩放",
+    "Change the size of this panel.": "在以 1080p 为基准的缩放基础上调整超分辨率设置面板的大小。",
+    "Menu key": "菜单快捷键",
+    "Key that opens and closes this panel.": "打开或关闭超分辨率设置面板的按键。",
+    "Auto": "自动",
+    "Disabled": "禁用",
+    "Native": "原生",
+    "Custom": "自定义",
+    "NeutralHdr": "中性HDR",
+    "VanillaLikeHdr": "原版风格HDR",
+    "CinematicHdr": "电影HDR",
+    "VividHdr": "鲜艳HDR",
+    "FantasyHdr": "奇幻HDR",
+    "FilmicHdr": "胶片HDR",
+    "RenoDxRecommended": "RenoDX推荐",
+    "Recommended": "推荐",
+    "PrismControls": "Prism控制",
+    "HuePreserving": "保留色相",
+    "PerfectBlack": "纯黑",
+    "PerceptualPQ": "感知量化（PQ）",
+    "Logarithmic": "对数",
+    "On": "开启",
+    "Off": "关闭",
+    "OriginalHdrScene": "原始HDR场景",
+    "NeutralReference": "中性参考",
+    "ValheimGradedReference": "原版调色参考",
+    "ReconstructedHdr": "重建后的HDR",
+    "PostToneMap": "色调映射后",
+    "FinalOutput": "最终输出",
+    "LuminanceHeatmap": "亮度热力图",
+    "AbovePaperWhite": "高于参考白",
+    "AbovePeakBrightness": "超过峰值亮度",
+    "ClippedPixels": "被截断的像素",
+    "LutInput": "查找表输入",
+    "LutOutput": "查找表输出",
+    "Ssao": "环境光遮蔽",
+    "OnBoost": "开启并加速",
+    "Fixed": "固定",
+    "Dynamic": "动态",
+    "FSR": "FSR 3",
+    "FSR4": "FSR 4",
+    "FSR31": "FSR 3.1",
+    "XeFG": "XeSS 帧生成",
+    "AntiLag2": "Anti-Lag 2",
+    "KneeComposed": "平滑压缩合成",
+    "NeutwoComposed": "Neutwo 合成",
+    "NeutwoReplace": "Neutwo 替换",
+    "HybridComposed": "混合合成",
+    "HybridReplace": "混合替换",
+    "SideBySide": "并排对比",
+    "Wipe": "滑动对比",
+    "Classic": "经典",
+    "MatchedResidual": "匹配残差",
+    "Bilinear": "双线性",
+    "Area": "区域平均",
+    "Normal": "正常",
+    "Inverted": "反向",
+    "RawNROutput": "原始神经渲染输出",
+    "Difference": "差异",
+    "SignedDifference": "带符号差异",
+    "DirectNROutput": "直接显示神经渲染输出",
+    "DirectProxy": "直接显示模型输入",
+    "AfterUpscaling": "超分辨率处理后",
+    "AfterPostProcessing": "后处理后",
+    "TopLeft": "左上角",
+    "TopRight": "右上角",
+    "BottomLeft": "左下角",
+    "BottomRight": "右下角",
+    "Horizontal": "横排",
+    "Vertical": "竖排",
+    "UltraPerformance": "超级性能",
+    "Performance": "性能",
+    "Balanced": "均衡",
+    "FollowGame": "跟随游戏",
+    "BeforePostProcessing": "后处理前",
+    "RuntimeDefault": "运行库默认值",
+    "None": "无",
+    "Max4096": "最大 4096",
+    "Max2048": "最大 2048",
+    "Max1024": "最大 1024",
+    "Max512": "最大 512",
+    "Max256": "最大 256",
+    "PresetE": "预设 E",
+    "PresetF": "预设 F",
+    "PresetJ": "预设 J",
+    "PresetK": "预设 K",
+    "PresetL": "预设 L",
+    "PresetM": "预设 M",
+    "Latency": "延迟",
+    "Frame Generation": "帧生成",
+    "FrameGeneration.Compatibility": "帧生成兼容性",
+    "FrameGeneration.Debug": "帧生成调试",
+    "HDR": "HDR 画面",
+    "Neural Rendering": "神经渲染",
+    "Neural Rendering Diagnostics": "神经渲染诊断",
+    "Grass Fixes": "草地修复",
+    "Compatibility": "兼容性",
+    "Post Processing": "后处理",
+    "UI": "界面",
+    "Diagnostics": "诊断",
+    "Vulkan": "Vulkan设置",
+    "Follow game settings": "跟随游戏设置",
+    "Native AA (DLAA / native AA)": "原生抗锯齿（DLAA / 原生 AA）",
+    "Ultra Performance": "超级性能",
+    "Runtime default": "运行库默认值",
+    "Preset E (CNN, fastest)": "预设 E（CNN，最快）",
+    "Preset F (CNN, fast)": "预设 F（CNN，快速）",
+    "Preset J (Transformer Gen 1)": "预设 J（第一代 Transformer）",
+    "Preset K (Transformer Gen 1)": "预设 K（第一代 Transformer）",
+    "Preset L (DLSS 4.5, RTX 40/50)": "预设 L（DLSS 4.5，RTX 40/50）",
+    "Preset M (DLSS 4.5, RTX 40/50)": "预设 M（DLSS 4.5，RTX 40/50）",
+    "ON": "开启",
+    "OFF": "关闭",
+    "Upscaler Manager": "超分辨率设置",
+    "Enable Upscaling (F7)": "启用超分辨率（F7）",
+    "Restart Valheim to apply": "重启英灵神殿后生效",
+    "Latency & Frame Gen": "低延迟与帧生成",
+    "Expand": "全部展开",
+    "Open every section in the panel.": "展开面板中的所有分组。",
+    "Collapse": "全部折叠",
+    "Close every section in the panel.": "折叠面板中的所有分组。",
+    "Unknown": "未知",
+    "unknown": "未知",
+    "NVIDIA DLSS requires an NVIDIA RTX GPU.": "NVIDIA DLSS 需要 NVIDIA RTX 显卡。",
+    "Advanced texture detail": "高级纹理细节",
+    "Texture Detail Limit": "纹理细节上限",
+    "Foliage Detail": "植被细节",
+    "Post-processing Placement": "后处理顺序",
+    "Enable performance overlay": "启用性能监控面板",
+    "Problems": "问题",
+    "Session health": "当前运行状态",
+    "FG report written to vup_light_host.log": "帧生成报告已写入 vup_light_host.log",
+    "Write FG validation report to log": "将帧生成验证报告写入日志",
+    "Status": "状态",
+    "Retry": "重试",
+    "Copy depth and motion (diagnostic)": "复制深度和运动数据（诊断）",
+    "Texture pack compatibility": "纹理包兼容性",
+    "Max texture size": "最大纹理尺寸",
+    "Installation files": "安装文件",
+    "installed - restart required": "已安装，需重启",
+    "ready": "就绪",
+    "needs attention": "需要检查",
+    "Payload": "运行库文件",
+    "Log files": "日志文件",
+    "Hotkeys": "快捷键",
+    "Press any key... (Esc)": "按任意键绑定（Esc 取消）",
+    "Reset": "重置",
+    "Reset menu key back to F3.": "将菜单快捷键重置为 F3。",
+    "  F7: Toggle upscaling (A/B vs vanilla)": "  F7　切换超分辨率，对比原版画面",
+    "On + Boost": "开启并加速",
+    "Intel XeSS Frame Generation": "Intel XeSS 帧生成",
+    "OK": "正常",
+    "resolution too low": "分辨率过低",
+    "Reflex not detected": "未检测到 Reflex",
+    "HDR format not supported": "不支持此 HDR 格式",
+    "common constants invalid": "公共常量无效",
+    "GetCurrentBackBufferIndex not called": "尚未调用 GetCurrentBackBufferIndex",
+    "Applied": "已应用",
+    "Applied limit": "当前帧率上限",
+    "Advanced": "高级设置",
+    "Frame Generation multiplier": "帧生成倍数",
+    "Frames": "帧数",
+    "Enable Frame Generation": "启用帧生成",
+    "HUD handling": "界面处理",
+    "Scene and HUD interpolated": "场景和界面一起插帧",
+    "HUD-less composition": "分离界面后合成",
+    "Unavailable (update the host)": "不可用（请更新呈现组件）",
+    "Running": "运行中",
+    "GPU architecture": "显卡架构",
+    "Compatibility runtime": "兼容运行库",
+    "Runtime engine": "运行库引擎",
+    "INI options": "INI 选项",
+    "Runtime path": "运行库路径",
+    "Enable RTX 20/30 compatibility": "启用 RTX 20/30 系列兼容模式",
+    "Route XeFG through dlssg_for_sm86": "通过 dlssg_for_sm86 使用 XeFG",
+    "Kernel image": "内核格式",
+    "dlssg_sm86.ini settings": "dlssg_sm86.ini 设置",
+    "Vanilla": "原版",
+    "Adjust HDR grading and effects in RenoDX.": "请在 RenoDX 中调整 HDR 调色和效果。",
+    "Output White": "输出白点",
+    "nits": "尼特",
+    "Overview": "概览",
+    "HDR Pipeline": "HDR 渲染流程",
+    "RenoDX-managed": "由 RenoDX 管理",
+    "Output Signal": "输出信号",
+    "HDR Provider": "HDR 处理方式",
+    "Automatic": "自动",
+    "Light HDR Safe Mode": "Light HDR 安全模式",
+    "RenoDX bridge": "RenoDX 桥接",
+    "unavailable": "不可用",
+    "Display Calibration": "显示器校准",
+    "Match Display": "匹配显示器",
+    "Game Brightness": "游戏亮度",
+    "Black Level": "黑位",
+    "HDR10 / PQ (BT.2020, 10 bit)": "HDR10 / PQ（BT.2020，10 位）",
+    "Tone Mapping": "色调映射",
+    "Tone Mapper": "色调映射方式",
+    "Fine Color Grading": "精细调色",
+    "Prism Primaries": "Prism 基色",
+    "Scene Grading": "场景调色",
+    "Use Valheim's Color Grade": "使用原版调色",
+    "Grade in Highlights": "高光调色",
+    "Biome Tint": "生物群系色调",
+    "Highlight Color Restoration": "恢复高光色彩",
+    "Perfect Black": "纯黑",
+    "Hue Preserving": "保留色相",
+    "Effects": "效果",
+    "Lens Dirt": "镜头污渍",
+    "Sun Shafts": "阳光光束",
+    "HDR Sun Shafts (FP16)": "HDR 阳光光束（FP16）",
+    "Lens": "镜头",
+    "Chromatic Aberration": "色差",
+    "Ambient Occlusion": "环境光遮蔽",
+    "Ambient Occlusion Strength": "环境光遮蔽强度",
+    "Temporal Filter": "时域滤波",
+    "Grading LUT": "调色查找表",
+    "HDR Grading": "HDR 调色",
+    "LUT Encoding": "查找表编码",
+    "LUT Range": "查找表范围",
+    "Gamut": "色域",
+    "Peak Safety Clamp": "峰值安全限制",
+    "Wide Gamut Colors": "广色域色彩",
+    "Fallback Path": "备用处理方式",
+    "SDR Highlight Expansion": "SDR 高光扩展",
+    "Pipeline Status": "渲染流程状态",
+    "Neutral": "中性",
+    "Vanilla-like": "原版风格",
+    "Cinematic": "电影",
+    "Vivid": "鲜艳",
+    "Fantasy HDR": "奇幻 HDR",
+    "Filmic HDR": "胶片 HDR",
+    "RenoDX 3.0.0 Recommended": "RenoDX 3.0.0 推荐",
+    "Prism Controls": "Prism 控制",
+    "scRGB (FP16 linear)": "scRGB（FP16 线性）",
+    "Perceptual (PQ)": "感知量化（PQ）",
+    "Auto (off while upscaling)": "自动（超分辨率开启时关闭）",
+    "Final Output": "最终输出",
+    "Luminance Heatmap (blue 1 nit -> red peak)": "亮度热力图（蓝色 1 尼特，红色峰值）",
+    "Above Paper White (orange)": "高于参考白（橙色）",
+    "LUT Output (Valheim's raw SDR table value)": "查找表输出（原版 SDR 表原始值）",
+    "SSAO (Amplify Occlusion debug output)": "SSAO（环境光遮蔽调试输出）",
+    "After upscaling": "超分辨率处理后",
+    "After post-processing (finished frame)": "后处理后（最终画面）",
+    "Default (standard)": "默认（标准）",
+    "Natural (unverified)": "自然（未验证）",
+    "Cinematic (unverified)": "电影（未验证）",
+    "Default": "默认",
+    "Preset 1": "预设 1",
+    "Preset 2": "预设 2",
+    "Preset 3": "预设 3",
+    "Knee + composed": "平滑压缩并合成",
+    "Neutwo + composed": "Neutwo 合成",
+    "Neutwo + replace": "Neutwo 替换",
+    "Hybrid + composed": "混合合成",
+    "Hybrid + replace": "混合替换",
+    "Side by side": "并排对比",
+    "Matched residual": "匹配残差",
+    "Auto (renderer)": "自动（跟随渲染器）",
+    "Force normal": "强制正向",
+    "Force inverted": "强制反向",
+    "Model input (in frame)": "模型输入（画面内）",
+    "Model output (in frame)": "模型输出（画面内）",
+    "Difference x16 -> screen": "显示 16 倍差异",
+    "Signed edit x20 -> screen": "显示 20 倍带符号变化",
+    "Model output -> screen": "直接显示模型输出",
+    "Model input -> screen": "直接显示模型输入",
+    "DLSS Neural Rendering [Experimental]": "DLSS 神经渲染（实验性）",
+    "Controls": "控制",
+    "Composition": "合成",
+    "Capture": "截图",
+    "Light is not running; see Diagnostics.": "Light 未运行，请查看诊断信息。",
+    "Developer": "开发者选项",
+    "Reset this tab to defaults": "将本页恢复为默认值",
+    "Click again to reset this tab": "再次点击以重置本页",
+    "Enable Neural Rendering": "启用神经渲染",
+    "Local Tone Strength": "局部色调强度",
+    "Local Structure Strength": "局部结构强度",
+    "Skin Structure Strength": "皮肤细节强度",
+    "Model Resolution (%)": "模型分辨率（%）",
+    "Transfer (below 100%)": "传递方式（低于 100%）",
+    "Downscaler (above 100%)": "缩小滤镜（高于 100%）",
+    "Wipe Position": "分界位置",
+    "Side-by-side Zoom": "并排缩放",
+    "Swap Sides": "交换两侧",
+    "Labels": "标签",
+    "Capture Before / After": "截取处理前后的画面",
+    "Auto Capture Once Per Session": "每次启动后自动截图一次",
+    "NR Perf Quality": "神经渲染性能与质量",
+    "Pass": "渲染步骤",
+    "Apply the Model": "应用模型结果",
+    "Hold Frame": "冻结画面",
+    "Reset Temporal History": "重置时域历史",
+    "Dump DLSS-NR Parameters": "导出 DLSS-NR 参数",
+    "Image diagnostics": "图像诊断",
+    "Starting...": "正在启动…",
+    "Off. Enable it above.": "已关闭，可在上方开启。",
+    "State": "状态",
+    "Requested": "已请求",
+    "Feature": "功能",
+    "Created": "已创建",
+    "Not created": "未创建",
+    " (direct runtime)": "（直接调用运行库）",
+    "Evaluation": "模型计算",
+    "Active": "已启用",
+    "Inactive": "未启用",
+    "Runtime": "运行库",
+    "nvngx_dlssnr.dll not found": "找不到 nvngx_dlssnr.dll",
+    "Frame": "画面",
+    "Encode / resolve": "编码与还原",
+    "Inactive (direct path)": "未启用（直接处理）",
+    "GPU cost": "GPU 耗时",
+    "NGX results": "NGX 结果",
+    "Image Statistics (A/B/C log)": "图像统计（A/B/C 日志）",
+    "Exaggerate (diagnostic)": "放大效果（诊断）",
+    "Full-White Control Mask (diagnostic)": "全白控制遮罩（诊断）",
+    "Node masks": "节点遮罩",
+    "Perf / preset / style": "性能 / 预设 / 风格",
+    "Restart required for frame generation.": "帧生成需重启游戏后生效。",
+    "Follow game": "跟随游戏",
+    "Native AA": "原生抗锯齿",
+    "Controlled by upscaler": "由超分辨率设置控制",
+    "Frame generation and low latency": "帧生成与低延迟",
+    "Frame generation": "帧生成",
+    "Low latency": "低延迟",
+    "Frame generation and latency modes": "帧生成与低延迟模式",
+    "Frame multiplier": "帧生成倍数",
+    "Frame generation and latency status": "帧生成与低延迟状态",
+    "Restart required for low latency.": "低延迟设置需重启游戏后生效。",
+    "Frame generation paused in menus.": "菜单中已暂停帧生成。",
+    "Frame generation waiting for gameplay.": "进入世界后开始帧生成。",
+    "Upscaling quality": "超分辨率画质",
+    "DLSS model": "DLSS 模型",
+    "Upscaler sharpness": "超分辨率锐化",
+    "Render resolution preview": "渲染分辨率预览",
+    "<size=85%>Controlled by upscaler</size>": "<size=85%>由超分辨率设置控制</size>",
+    "Game setting": "游戏设置",
+    "Render resolution": "渲染分辨率",
+    "Single line": "单行",
+    "Stacked": "纵向排列",
+    "Top-Left": "左上角",
+    "Top-Right": "右上角",
+    "Bottom-Left": "左下角",
+    "Bottom-Right": "右下角",
+    "Metrics": "监控指标",
+    "Minimal": "精简",
+    "Show Base FPS only.": "仅显示基础帧率。",
+    "Standard": "标准",
+    "Full": "完整",
+    "Enable every overlay metric.": "显示全部监控指标。",
+    "Base FPS": "基础帧率",
+    "1% low FPS": "1% 低帧率",
+    "Frame time (ms)": "帧耗时（毫秒）",
+    "Frame Gen": "帧生成",
+    "Generated FPS": "插帧后帧率",
+    "0.1% low FPS": "0.1% 低帧率",
+    "Recon GPU (ms)": "GPU 重建耗时（毫秒）",
+    "Resolution": "分辨率",
+    "Hide inactive items": "隐藏未启用项",
+    "Layout & appearance": "布局与外观",
+    "Compact values": "精简显示",
+    "Color-coded values": "按状态着色",
+    "Refresh": "刷新间隔",
+    "Background opacity": "背景不透明度",
+    "N/A": "不适用",
+    "BASE FPS": "基础帧率",
+    "GEN FPS": "插帧后帧率",
+    "1% LOW": "1% 低帧",
+    "0.1% LOW": "0.1% 低帧",
+    "FRAME": "帧耗时",
+    "UPSCALER": "超分辨率",
+    "RES": "分辨率",
+    "RECON": "重建",
+    "FG": "帧生成",
+    "LATENCY": "延迟",
+    "Restart required": "需要重启",
+    "Fault": "故障",
+    "Reflex + Boost": "Reflex 加速",
+    "Anti-Lag 2 (idle)": "Anti-Lag 2（空闲）",
+    "SDR Exp.": "SDR 扩展",
+    "Idle": "空闲",
+    "Display SDR": "显示器 SDR",
+    "XeSS-FG (compat)": "XeSS-FG（兼容）",
+    "DLSS-G (compat)": "DLSS-G（兼容）",
+    "XeSS (native AA)": "XeSS（原生抗锯齿）",
+    "FSR 4 (native AA)": "FSR 4（原生抗锯齿）",
+    "FSR 3.1 (native AA)": "FSR 3.1（原生抗锯齿）",
+    "Perf": "性能",
+    "Ultra Perf": "超级性能",
+    "Game": "游戏",
+    "Next launch": "下次启动",
+    "NVIDIA DLSS Multi Frame Generation": "NVIDIA DLSS 多帧生成",
+    "RTX 30 Compatibility": "RTX 30 系列兼容模式",
+    "RTX 20 Compatibility": "RTX 20 系列兼容模式",
+    "Unavailable": "不可用",
+    "Off (keeps SR / HUD only)": "关闭（仅保留超分辨率和界面）",
+    "Engine": "引擎",
+    "Max generated frames": "最大生成帧数",
+    "DLSS-G mode": "DLSS-G 模式",
+    "Quality (bit-exact, default)": "质量（逐位一致，默认）",
+    "Performance (INT8 sparse, lower VRAM)": "性能（稀疏 INT8，显存占用更低）",
+    "DLSS-G preset": "DLSS-G 预设",
+    "A (default)": "A（默认）",
+    "B (HUD-less + UI; no-op in Valheim)": "B（分离界面，在英灵神殿中无效）",
+    "C (FG Lite)": "C（轻量帧生成）",
+    "Kernel optimization": "内核优化",
+    "0 (reference)": "0（参考）",
+    "1 (bit-identical, default)": "1（逐位一致，默认）",
+    "2 (faster, lossy)": "2（更快，有损）",
+    "3 (fastest, lossy)": "3（最快，有损）",
+    "XeSS-FG mode": "XeSS-FG 模式",
+    "XeSS-FG flow resolution": "XeSS-FG 光流分辨率",
+    "Middle": "中",
+    "Coarse": "粗略",
+    "Fine": "精细",
+    "Middle (default)": "中（默认）",
+    "Coarse at 4K": "4K 下使用粗略模式",
+    "XeSS-FG HUD-less": "XeSS-FG 分离界面",
+    "Auto (full frame, same as Off)": "自动（完整画面，与关闭相同）",
+    "Off (full frame)": "关闭（完整画面）",
+    "Strict (exits if HUD-less missing)": "严格（缺少无界面画面时退出）",
+    "Upscaling tier": "超分辨率档位",
+    "Off (official FP16)": "关闭（官方 FP16）",
+    "Debug HUD": "调试面板",
+    "Off (default)": "关闭（默认）",
+    "Official FP16 A/B key": "官方 FP16 对比快捷键",
+    "Menu": "菜单",
+    "Quality Mode": "画质模式",
+    "Vulkan layer": "Vulkan 层",
+    "Restart": "重启",
+    "Live": "即时生效",
+    "Inputs": "输入数据",
+    "Depth inverted": "反向深度",
+    "MV scale": "运动矢量缩放",
+    "MV invert": "运动矢量反转",
+    "Scaling ratio": "缩放比例",
+    "Parameter overrides": "覆盖参数",
+    "Motion Vector Scale X multiplier": "水平运动矢量倍率",
+    "Motion Vector Scale Y multiplier": "垂直运动矢量倍率",
+    "Installation": "安装状态",
+    "Applied interval": "实际帧间隔",
+    "Backend unavailable": "后端不可用",
+    "Blocked": "已阻止",
+    "Copied": "已复制",
+    "Copy launch option": "复制启动参数",
+    "Disabled in settings.": "已在设置中关闭。",
+    "Enable presentation host": "启用呈现组件",
+    "Fence timeouts": "栅栏等待超时",
+    "Frames per render": "每次渲染输出帧数",
+    "GPU vendor could not be read": "无法识别显卡厂商",
+    "HDR grading failed": "HDR 调色失败",
+    "HDR output unavailable": "HDR 输出不可用",
+    "HUD-less": "不含界面",
+    "Hang dump": "无响应转储",
+    "A hang dump was written": "已保存无响应转储文件",
+    "Input gaps": "输入中断",
+    "Watchdog warnings": "超时监控警告",
+    "Inspect inputs": "检查输入数据",
+    "Interpolation failing": "插帧出错",
+    "Interpolation failures": "插帧失败次数",
+    "Last fault tick": "上次故障时间",
+    "NVIDIA DLSS (RTX 20 compat)": "NVIDIA DLSS（RTX 20 兼容）",
+    "NVIDIA DLSS (RTX 30 compat)": "NVIDIA DLSS（RTX 30 兼容）",
+    "Needs restart": "需要重启",
+    "No problems detected.": "未检测到问题。",
+    "Not started": "未启动",
+    "Off (not available on Vulkan)": "关闭（Vulkan 下不可用）",
+    "Open Diagnostics": "打开诊断",
+    "Open game folder": "打开游戏目录",
+    "Paused": "已暂停",
+    "Presentation host is off": "呈现组件已关闭",
+    "Probing the upscaler...": "正在检测超分辨率支持…",
+    "Ready": "就绪",
+    "RenoDX owns output": "由 RenoDX 控制输出",
+    "RenoDX setup could not finish": "未能完成 RenoDX 设置",
+    "Requested reducer unavailable": "所选低延迟技术不可用",
+    "Retry DLSS": "重试 DLSS",
+    "Retry Frame Generation": "重试帧生成",
+    "Retry upscaler": "重试超分辨率",
+    "Runtime files installed": "运行库文件已安装",
+    "SDR expansion": "SDR 扩展",
+    "Auto (fit to VRAM)": "自动（按显存调整）",
+    "Off (uncapped)": "关闭（不限制）",
+    "Fixed 2x": "固定 2 倍",
+    "Fixed 3x (MFG)": "固定 3 倍（多帧生成）",
+    "Fixed 4x (MFG)": "固定 4 倍（多帧生成）",
+    "Fixed 5x (MFG)": "固定 5 倍（多帧生成）",
+    "Fixed 6x (MFG)": "固定 6 倍（多帧生成）",
+    "BepInEx log": "BepInEx 日志",
+    "Neural Rendering / HDR passes": "神经渲染与 HDR 处理",
+    "Inactive (not upscaling, full resolution, or switched off).": "未启用（未放大画面、使用完整分辨率或已关闭）。",
+    "off": "关闭",
+    "Unity presentation (Vulkan)": "Unity 呈现（Vulkan）",
+    "not written yet": "尚未写入",
+    "DLSS Frame Generation requires an NVIDIA GPU.": "DLSS 帧生成需要 NVIDIA 显卡。",
+    "FSR 4 Frame Generation requires an AMD Radeon GPU.": "FSR 4 帧生成需要 AMD Radeon 显卡。",
+    "RTX 20 / 30 Compatibility": "RTX 20 / 30 系列兼容性",
+    "Rejected (Cubin requires matching hardware)": "已拒绝（Cubin 需要匹配的硬件）",
+    "XeSS-FG via Streamline": "通过 Streamline 使用 XeSS-FG",
+    "Deferred (Frame Generation is off this launch)": "已延后（本次启动未启用帧生成）",
+    "Disabled in config": "已在配置中关闭",
+    "Runtime not found": "未找到运行库",
+    "Pipeline": "渲染流程",
+    "Camera": "相机",
+    "not bound": "未绑定",
+    "Target render": "目标渲染分辨率",
+    "Last input": "上次输入",
+    "Depth / motion": "深度与运动数据",
+    "copied / copied": "复制 / 复制",
+    "live / live": "实时 / 实时",
+    "live / copied": "实时 / 复制",
+    "copied / live": "复制 / 实时",
+    "Reconstruction GPU": "GPU 重建耗时",
+    "Output check": "输出检查",
+    "before post processing": "后处理前",
+    "after post processing": "后处理后",
+    "Graphics API": "图形接口",
+    "Swapchain": "交换链",
+    "Encoding": "编码",
+    "Final composite": "最终合成",
+    "Failed (see Problems)": "失败（请查看问题列表）",
+    "Display": "显示器",
+    "Presentation effects": "呈现效果",
+    "Layer additions": "扩展数量",
+    "Pack loader": "纹理包加载器",
+    "HDValheimTextures not detected": "未检测到 HDValheimTextures",
+    "Applied cap": "当前尺寸上限",
+    "VRAM allowance": "显存预算",
+    "Loaded": "已加载",
+    "Saved": "已节省",
+    "HD footprint": "高清纹理占用",
+    "CPU copies freed": "已释放的 CPU 副本",
+    "Enable": "启用",
+    "Original": "原始画面",
+    "Starting Light...": "正在启动 Light…",
+    "Unavailable (update the presentation host)": "不可用（请更新呈现组件）",
+    "unknown error": "未知错误",
+    "Upscaling is off - the game controls rendering.": "超分辨率已关闭，由游戏控制渲染。",
+    "Stopped": "已停止",
+    "Waiting for a world camera": "等待世界相机",
+    "Waiting for a world camera.": "正在等待世界相机。",
+    "Waiting for render buffers": "等待渲染缓冲区",
+    "Off (Light presentation host not running)": "关闭（Light 呈现组件未运行）",
+    "RTX 20/30 compatibility is disabled in config.": "配置中已关闭 RTX 20/30 系列兼容模式。",
+    "Unsupported graphics API": "不支持当前图形接口",
+    "Light runtime files need attention": "请检查 Light 运行库文件",
+    "See Diagnostics > Installation files.": "请查看诊断页的安装文件分组。",
+    "Pick another upscaler on the Upscaling tab.": "请在超分辨率页选择其他技术。",
+    "Player's EngineDebug upscaler is active": "游戏的 EngineDebug 超分辨率已开启",
+    "Set the player's EngineDebug upscaler to Off.": "请关闭游戏的 EngineDebug 超分辨率。",
+    "Rendering at 100%: no upscaling gain": "以完整分辨率渲染，超分辨率不会提升性能",
+    "Select the Quality preset to render fewer pixels.": "选择质量预设可减少渲染像素数。",
+    "DLSS is running in limited mode": "DLSS 正以受限模式运行",
+    "Enable Presentation host and restart Valheim.": "启用呈现组件并重启英灵神殿。",
+    "Presentation host did not start": "呈现组件未启动",
+    "Frame Generation is not available on Vulkan": "使用 Vulkan 时无法启用帧生成",
+    "This launch supports upscaling and HDR only.": "本次启动仅支持超分辨率和 HDR。",
+    "RTX 20/30 compatibility runtime failed": "RTX 20/30 系列兼容运行库出错",
+    "RTX 20/30 compatibility is disabled": "RTX 20/30 系列兼容模式已关闭",
+    "dlssg_for_sm86 runtime folder is missing": "缺少 dlssg_for_sm86 运行库文件夹",
+    "dlssg_for_sm86 XeSS-FG kernels missing": "缺少 dlssg_for_sm86 的 XeSS-FG 内核",
+    "RTX 20 / 30 Compatibility (dlssg_for_sm86)": "RTX 20 / 30 系列兼容性（dlssg_for_sm86）",
+    "Compatibility Runtime (dlssg_for_sm86)": "兼容运行库（dlssg_for_sm86）",
+    "Off restores Valheim's own rendering. Light hands back the render scale, display and camera state.": "关闭后恢复原版渲染，渲染比例、画面显示和相机状态交回游戏控制。",
+    "DLSS needs RTX. XeSS needs an SM 6.4 GPU. All upscalers support DirectX 11 and 12. FSR 4 requires a supported AMD GPU/driver; it reports unavailable when unsupported. Switching resets history.": "DLSS 需要 RTX 显卡，XeSS 需要支持 SM 6.4 的显卡。所有模式均支持 DX11 和 DX12。FSR 4 需要兼容的 AMD 显卡及驱动。切换时会重置历史画面。",
+    "DLSS Render Preset is unavailable this session; see Diagnostics.": "本次游戏无法使用 DLSS 渲染预设，请查看诊断信息。",
+    "FSR 3.1/4 supports DirectX 11 and 12. FSR 4 requires a supported AMD GPU/driver.": "FSR 3.1 和 4 支持 DX11 和 DX12。FSR 4 需要兼容的 AMD 显卡和驱动。",
+    "Intel XeSS supports compatible Intel, NVIDIA and AMD GPUs (SM 6.4). Diagnostics reports dispatch failures.": "Intel XeSS 支持兼容 SM 6.4 的 Intel、NVIDIA 和 AMD 显卡。调用失败时请查看诊断信息。",
+    "Valheim's render scale decides the render size. At 100%, Light provides native anti-aliasing.": "跟随游戏渲染比例。设为 100% 时使用原生抗锯齿。",
+    "DLAA: DLSS runs at full display resolution as anti-aliasing only. No performance gain.": "DLAA 以完整显示分辨率运行 DLSS，仅用于抗锯齿，不提升性能。",
+    "Native-resolution temporal anti-aliasing. No performance gain.": "在原生分辨率下使用时域抗锯齿，不提升性能。",
+    "100% = full resolution (native anti-aliasing).": "100% 表示完整分辨率（原生抗锯齿）。",
+    "On upscales before bloom, exposure and tone mapping, so they run at display resolution. Off upscales the finished frame. Compare both; On can cost more.": "开启时先放大画面，让泛光、曝光和色调映射按显示分辨率运行，开销可能更高。关闭时放大已完成后处理的画面。",
+    "Motion blur is off while Pre-Post Upscaling is on.": "在后处理前开启超分辨率时，动态模糊会关闭。",
+    "Requires Pre-Post Upscaling on DirectX 11 or 12.": "需要使用 DX11 或 DX12，并在后处理前启用超分辨率。",
+    "Session health needs an updated presentation host.": "请更新呈现组件以查看本次运行状态。",
+    "Writes a Frame Generation report to vup_light_host.log for bug reports.": "将帧生成报告写入 vup_light_host.log，方便反馈问题。",
+    "Clear a stopped state and probe the backend again.": "清除停止状态，重新检测渲染技术。",
+    "Optional custom VRAM budget (MB) is in dev.valheim.upscaler.light.cfg under [Compatibility].": "可在 dev.valheim.upscaler.light.cfg 的 Compatibility 分组设置显存预算（MB）。",
+    "Light always logs startup, setting changes and failures. Attach these files to a bug report.": "Light 会记录启动、设置变更和错误。反馈问题时请附上这些日志。",
+    "Click, then press a key to rebind the Upscaler Manager menu hotkey. Esc cancels.": "点击后按下新按键即可更改菜单快捷键。按 Esc 取消。",
+    "Vulkan launch: Light upscales only. Latency reducers and Frame Generation are not available on Vulkan; remove -force-vulkan (or use -force-d3d12) to use them.": "使用 Vulkan 启动时仅提供超分辨率，不支持低延迟和帧生成。",
+    "Presentation host is off. Enable it under Advanced below and restart to use latency reduction or Frame Generation.": "呈现组件已关闭。请在下方高级设置中启用并重启游戏，以使用低延迟和帧生成。",
+    "XeSS-FG via dlssg_for_sm86 keeps Reflex at least On.": "通过 dlssg_for_sm86 使用 XeSS-FG 时，Reflex 至少保持开启。",
+    "DLSS Frame Generation keeps Reflex at least On.": "使用 DLSS 帧生成时，Reflex 至少保持开启。",
+    "Multi-frame options unlock once XeSS Frame Generation is attached.": "加载 XeSS 帧生成后即可使用多帧生成选项。",
+    "Multi-frame options appear once XeSS Frame Generation is attached (restart after selecting it).": "加载 XeSS 帧生成后显示多帧生成选项。启用后请重启游戏。",
+    "XeSS-FG reports 2x as the maximum on this GPU/driver.": "当前显卡和驱动下 XeSS-FG 最高支持 2 倍。",
+    "Radeon Anti-Lag in the AMD Software driver settings is the alternative on other setups.": "在其他硬件上可尝试在 AMD 驱动设置中开启 Radeon Anti-Lag。",
+    "DirectX 11 or 12, independent of the upscaler.": "支持 DX11 和 DX12，可独立于超分辨率技术选择。",
+    "Fixed 2x on DirectX 11 or 12, independent of the upscaler.": "支持 DX11 和 DX12，固定为 2 倍，可独立于超分辨率技术选择。",
+    "FSR4 FG requires Windows 11, Radeon RX 9000 or later and a compatible DX12 runtime/driver. Unsupported hardware is reported without falling back to FSR3.": "FSR 4 帧生成需要 Windows 11、Radeon RX 9000 或更新显卡及兼容的 DX12 运行库。",
+    "XeSS Frame Generation uses Intel XeLL to reduce input delay.": "XeSS 帧生成使用 Intel XeLL 降低输入延迟。",
+    "Running Intel XeSS-FG via dlssg_for_sm86 (CUDA, up to 4x, NVIDIA Reflex).": "正通过 dlssg_for_sm86 运行 Intel XeSS-FG（CUDA，最高 4 倍，使用 NVIDIA Reflex）。",
+    "Turn on Frame Generation to generate extra frames.": "开启帧生成以插入额外画面。",
+    "Interpolation is off; Frame Generation stays attached until the next launch.": "插帧已关闭。帧生成组件会保留至下次启动。",
+    "dlssg_for_sm86 Engine=XeSS supports up to 4x (set MaxGeneratedFrames=1..3 in dlssg_sm86.ini).": "使用 Engine=XeSS 时最高支持 4 倍，请在 dlssg_sm86.ini 中将 MaxGeneratedFrames 设为 1 至 3。",
+    "Raise MaxGeneratedFrames (1..5) in dlssg_sm86.ini, subject to Streamline plugin support.": "可在 dlssg_sm86.ini 中调高 MaxGeneratedFrames（1 至 5），实际取决于 Streamline 插件支持。",
+    "Multi Frame Generation needs an RTX 50 series GPU (or dlssg_for_sm86).": "多帧生成需要 RTX 50 系列显卡或 dlssg_for_sm86。",
+    "Dynamic MFG is not supported when dlssg_sm86.ini uses Engine=XeSS (Fixed 2x-4x only).": "使用 Engine=XeSS 时仅支持固定 2 至 4 倍，不支持动态多帧生成。",
+    "Dynamic MFG is not supported on this GPU, driver, or runtime.": "当前显卡、驱动或运行库不支持动态多帧生成。",
+    "Multi Frame Generation limit is set by dlssg_sm86.ini (MaxGeneratedFrames = 1..3 for 2x-4x with Engine=XeSS).": "XeSS 多帧生成上限由 dlssg_sm86.ini 中的 MaxGeneratedFrames 决定，1 至 3 对应 2 至 4 倍。",
+    "Multi Frame Generation limit is set by dlssg_sm86.ini (MaxGeneratedFrames = 1..5 for 2x-6x).": "多帧生成上限由 dlssg_sm86.ini 中的 MaxGeneratedFrames 决定，1 至 5 对应 2 至 6 倍。",
+    "Frame Generation pauses in menus, while loading, around window changes and when Light is not upscaling.": "菜单、加载和切换窗口等情况下会暂停帧生成。",
+    "VSync is ON in Valheim: turn VSync OFF (and use Reflex Frame Limit if needed) for smoother Frame Generation pacing and lower latency.": "游戏内垂直同步已开启。请关闭垂直同步，需要时改用 Reflex 限帧。",
+    "RTX 20/30 tip: keep VSync OFF, prefer 2x (1 generated frame) if VRAM or base FPS is tight, and use a CNN DLSS preset (E/F) if base FPS drops under Transformer.": "RTX 20/30 系列建议关闭垂直同步。显存不足或基础帧率偏低时优先选择 2 倍。",
+    "User-supplied runtime only: Light never bundles or downloads third-party runtimes. Place version.dll + dlssg_sm86.ini + dlssg_sm86\\ beside valheim.exe, or set SM86RuntimePath / SM75RuntimePath in dev.valheim.upscaler.light.cfg.": "兼容运行库需自行提供。Light 不附带也不会下载第三方兼容运行库。",
+    "dlssg_sm86.ini changed: restart Valheim to apply (the runtime reads it at startup).": "dlssg_sm86.ini 已更改。运行库在启动时读取设置，请重启游戏。",
+    "Edits only the changed key and keeps your comments; the original is saved once as dlssg_sm86.ini.vup-backup. Whether the upscaling tier speeds up Light's own DLSS is unverified (D3D12 only); compare with the A/B key and the debug HUD.": "只修改变更的键并保留注释。首次编辑时备份原文件。",
+    "Engine=XeSS disables frame generation when MaxGeneratedFrames > 3; pick 2x, 3x or 4x.": "使用 Engine=XeSS 时，MaxGeneratedFrames 超过 3 会停用帧生成。请选择 2、3 或 4 倍。",
+    "The cooperating addon must use the same white level. Frame Generation waits while they differ.": "协作插件必须使用相同的白色亮度。两者不一致时帧生成将等待。",
+    "The loaded RenoDX addon owns HDR grading for this launch.": "本次启动由已加载的 RenoDX 插件负责 HDR 调色。",
+    "Safe Mode is on: HDR stays inactive this launch. Turn it off under Advanced and restart.": "安全模式已开启，本次游戏不会启用 HDR。请在高级设置中关闭安全模式并重启。",
+    "Scene-referred HDR (Valheim's light above SDR white, through its own grade) needs Upscaling > Pre-Post Upscaling. Without it the finished SDR frame's highlights are expanded.": "要保留原版调色和超出 SDR 白色亮度的场景细节，请在后处理前开启超分辨率和 HDR 调色。",
+    "Windows HDR is on for this display. Tick Enable HDR Output above and restart Valheim to use it.": "此显示器已开启 Windows HDR。请勾选上方的 HDR 输出并重启游戏。",
+    "Settings below can be prepared now; they apply once HDR output runs.": "可以提前调整以下设置，启用 HDR 输出后生效。",
+    "Set Peak Brightness to the luminance the display reports (1000 nits when it reports none).": "使用显示器报告的峰值亮度。无法读取时使用 1000 尼特。",
+    "Choose RenoDX 3.0.0 Recommended to apply its full tuning to this profile.": "选择 RenoDX 3.0.0 推荐预设，将完整调校应用到当前配置。",
+    "Prism needs scene HDR. Enable Pre-Post Upscaling and HDR Grading.": "Prism 需要场景 HDR。请在后处理前启用超分辨率，并开启 HDR 调色。",
+    "Debug views replace the scene only; the HUD is unaffected. Isolate bloom and sun shafts by setting their strength to 0% and comparing.": "调试视图只替换场景，不影响游戏界面。可分别查看泛光等效果。",
+    "Details: vup_light_host.log (swapchain) and vup_light_nr.log (passes) in the game folder.": "详情请查看游戏目录中的 vup_light_host.log（交换链）和 vup_light_nr.log（渲染步骤）。",
+    "Original HDR Scene (linear, before grading)": "原始 HDR 场景（线性，调色前）",
+    "Neutral Reference (Valheim tone curve, no grade)": "中性参考（原版色调曲线，无调色）",
+    "Valheim Graded Reference (SDR LUT at the sampling point)": "原版调色参考（采样点的 SDR 查找表值）",
+    "Reconstructed HDR (grade applied, before display shaping)": "重建后的 HDR（已调色，显示调整前）",
+    "Post Tone Map (before safety clamp and black floor)": "色调映射后（峰值限制和黑位调整前）",
+    "Above Peak Brightness (magenta, before the safety clamp)": "超过峰值亮度（洋红色，安全限制前）",
+    "Clipped Pixels (magenta = past the LUT domain, red = SDR LUT clipped)": "截断像素（洋红色超出查找表范围，红色表示 SDR 查找表截断）",
+    "LUT Input (LogC of the grade sampling point)": "查找表输入（调色采样点的 LogC 值）",
+    "Needs an NVIDIA RTX GPU on DirectX 12 (launch with -force-d3d12).": "需要 NVIDIA RTX 显卡和 DirectX 12（启动参数 -force-d3d12）。",
+    "Placement needs Pre-Post Upscaling (Upscaling tab).": "请先在超分辨率页启用后处理前重建，才能选择处理时机。",
+    "Skin Structure: Auto / Follow Local Structure": "皮肤细节自动跟随局部结构",
+    "Custom control mask active; Auto Skin Mask is overridden off.": "自定义控制遮罩已启用，自动皮肤遮罩已停用。",
+    "Strength, style, preset and quality changes apply after a short pause.": "强度、风格、预设和质量变更将在短暂延迟后生效。",
+    "White point: raise it if bright areas look clipped with Pre-Post Upscaling or HDR output.": "在后处理前放大画面或启用 HDR 时，若亮部细节丢失，可调高白点。",
+    "Writes before, model input, model output and after as PNG to BepInEx\\ValheimUpscalerCaptures.": "将处理前画面、模型输入、模型输出和处理后画面保存为 PNG，目录为 BepInEx\\ValheimUpscalerCaptures。",
+    "Freezes the pass input so setting changes re-render the same frame. The picture stops moving until this is turned off.": "冻结输入画面，以便在同一帧上对比不同设置。",
+    "Neural Rendering could not start on this GPU or driver. See vup_light_nr.log.": "神经渲染无法在当前显卡或驱动上启动，请查看 vup_light_nr.log。",
+    "Neural Rendering is off for the rest of this session after repeated runtime failures. Upscaling is unaffected. Restart the game to try again.": "运行库连续出错，本次游戏已停用神经渲染。",
+    "In-frame views go through the normal path. '-> screen' views replace the frame at the pass.": "画面内视图沿用正常渲染流程，直接显示模式会替换整个画面。",
+    "Frame generation and low latency require DirectX 11 or 12.": "帧生成和低延迟需要 DirectX 11 或 12。",
+    "Enable the presentation host in F3 to use these settings.": "按 F3 启用呈现组件后即可使用这些设置。",
+    "Restart Valheim to load the presentation runtime.": "请重启英灵神殿以加载呈现运行库。",
+    "Restart required for frame generation and low latency.": "帧生成和低延迟需重启游戏后生效。",
+    "Frame generation turns off when you press OK.": "点击确定后关闭帧生成。",
+    "Frame generation is off. Restart to detach it.": "帧生成已关闭。重启游戏后卸载帧生成组件。",
+    "Frame generation needs DLSS, FSR, or XeSS upscaling.": "帧生成需要 DLSS、FSR 或 XeSS 超分辨率。",
+    "Apply your upscaling selection to enable frame generation.": "请先应用超分辨率设置，再启用帧生成。",
+    "Frame generation waiting for upscaling. See F3 for details.": "帧生成正在等待超分辨率生效。按 F3 查看详情。",
+    "Frame generation unavailable. See F3 for details.": "帧生成不可用。按 F3 查看详情。",
+    "Show Base FPS, Generated FPS, Upscaler and Frame Generation.": "显示基础帧率、插帧后帧率、超分辨率技术和帧生成。",
+    "Turn off all metrics so you can pick only the ones you want.": "关闭所有指标，方便逐项选择。",
+    "All overlay items are off; enable at least one above to display the overlay.": "当前未选择指标，请至少开启一项以显示性能面板。",
+    "[General] Enabled. Off keeps the runtime's upscaling tiers and debug HUD but provides no frame generation.": "关闭帧生成后保留运行库的超分辨率和调试面板。",
+    "[FrameGeneration] Engine. XeSS needs dlssg_sm86\\xefg\\xefg_kernels.dll and does not fall back to DLSS.": "选择帧生成引擎。XeSS 需要 dlssg_sm86\\xefg\\xefg_kernels.dll。",
+    "[FrameGeneration] MaxGeneratedFrames. XeSS-FG supports up to 4x; 5x/6x also need Streamline plugin support.": "设置最大生成帧数。XeSS-FG 最高支持 4 倍，5 倍和 6 倍需要相应的运行库支持。",
+    "[DLSSG] Mode. Quality is bit-exact FP16; Performance uses INT8 2:4 sparsity and lower VRAM.": "质量模式使用精确的 FP16，性能模式通过 INT8 稀疏计算降低显存占用。",
+    "[DLSSG] Preset. Preset B requires a separate UI alpha plane that Valheim does not supply (ineffective and uses extra VRAM); use A or C.": "预设 B 需要独立的界面透明度图层，英灵神殿未提供。",
+    "Performance (INT8 sparse + half-res, lower VRAM)": "性能（稀疏 INT8、半分辨率，更省显存）",
+    "[XeSSFG] Mode. Quality is bit-exact; Performance uses INT8 2:4 sparsity + half-res fast path and lower VRAM.": "质量模式保持逐位一致。性能模式使用稀疏 INT8 和半分辨率。",
+    "[XeSSFG] UseHudless. Auto and 0 interpolate the full frame; 1 exits with 0xE0D55001 if any frame lacks HUD-less.": "自动和关闭均对完整画面插帧。严格模式在缺少无界面画面时退出。",
+    "[SuperResolution] Mode. Auto-* only accelerates the Performance and Ultra Performance presets.": "自动模式仅加速性能和超级性能档位。",
+    "[Debug] DebugHud. Two-row overlay with SR/RR mode, GPU timings and frame-cadence pills.": "显示两行调试数据，包括超分辨率、光线重建模式和 GPU 耗时。",
+    "[Debug] ToggleOfficialKey. Switches to NVIDIA's official FP16 path live for comparison.": "实时切换到 NVIDIA 官方 FP16 处理方式以对比效果。",
+    "Enable Light's graphics features for Vulkan launches.": "以 -force-vulkan 启动时，仅在游戏进程中加载 Light 的 Vulkan 层，为图形功能提供支持。关闭后 Vulkan 仅使用双线性缩放。重启后生效。",
+    "▸  Latency": "▸  延迟",
+    "▾  Latency": "▾  延迟",
+    "▸  Frame Generation": "▸  帧生成",
+    "▾  Frame Generation": "▾  帧生成",
+    "▸  Advanced": "▸  高级设置",
+    "▾  Advanced": "▾  高级设置",
+    "▸  dlssg_sm86.ini settings": "▸  dlssg_sm86.ini 设置",
+    "▾  dlssg_sm86.ini settings": "▾  dlssg_sm86.ini 设置",
+    "▸  Overview": "▸  概览",
+    "▾  Overview": "▾  概览",
+    "▸  Display Calibration": "▸  显示器校准",
+    "▾  Display Calibration": "▾  显示器校准",
+    "▸  Tone Mapping": "▸  色调映射",
+    "▾  Tone Mapping": "▾  色调映射",
+    "▸  Fine Color Grading": "▸  精细调色",
+    "▾  Fine Color Grading": "▾  精细调色",
+    "▸  Prism Primaries": "▸  Prism 基色",
+    "▾  Prism Primaries": "▾  Prism 基色",
+    "▸  Scene Grading": "▸  场景调色",
+    "▾  Scene Grading": "▾  场景调色",
+    "▸  Effects": "▸  效果",
+    "▾  Effects": "▾  效果",
+    "▸  Diagnostics": "▸  诊断",
+    "▾  Diagnostics": "▾  诊断",
+    "▸  Upscaler": "▸  超分辨率技术",
+    "▾  Upscaler": "▾  超分辨率技术",
+    "▸  Quality": "▸  质量",
+    "▾  Quality": "▾  质量",
+    "▸  Advanced texture detail": "▸  高级纹理细节",
+    "▾  Advanced texture detail": "▾  高级纹理细节",
+    "▸  Post-processing Placement": "▸  后处理顺序",
+    "▾  Post-processing Placement": "▾  后处理顺序",
+    "▸  Problems": "▸  问题",
+    "▾  Problems": "▾  问题",
+    "▸  Session health": "▸  当前运行状态",
+    "▾  Session health": "▾  当前运行状态",
+    "▸  Status": "▸  状态",
+    "▾  Status": "▾  状态",
+    "▸  Inputs": "▸  输入数据",
+    "▾  Inputs": "▾  输入数据",
+    "▸  Texture pack compatibility": "▸  纹理包兼容性",
+    "▾  Texture pack compatibility": "▾  纹理包兼容性",
+    "▸  Installation files": "▸  安装文件",
+    "▾  Installation files": "▾  安装文件",
+    "▸  Log files": "▸  日志文件",
+    "▾  Log files": "▾  日志文件",
+    "▸  Hotkeys": "▸  快捷键",
+    "▾  Hotkeys": "▾  快捷键",
+    "▸  Controls": "▸  控制",
+    "▾  Controls": "▾  控制",
+    "▸  Composition": "▸  合成",
+    "▾  Composition": "▾  合成",
+    "▸  Model Resolution": "▸  模型分辨率",
+    "▾  Model Resolution": "▾  模型分辨率",
+    "▸  Compare": "▸  对比模式",
+    "▾  Compare": "▾  对比模式",
+    "▸  Capture": "▸  截图",
+    "▾  Capture": "▾  截图",
+    "▸  Developer": "▸  开发者选项",
+    "▾  Developer": "▾  开发者选项",
+    "▸  Metrics": "▸  监控指标",
+    "▾  Metrics": "▾  监控指标",
+    "▸  Layout & appearance": "▸  布局与外观",
+    "▾  Layout & appearance": "▾  布局与外观",
+    "▸  RTX 20 / 30 Compatibility (dlssg_for_sm86)": "▸  RTX 20 / 30 系列兼容性（dlssg_for_sm86）",
+    "▾  RTX 20 / 30 Compatibility (dlssg_for_sm86)": "▾  RTX 20 / 30 系列兼容性（dlssg_for_sm86）",
+    "▸  Compatibility Runtime (dlssg_for_sm86)": "▸  兼容运行库（dlssg_for_sm86）",
+    "▾  Compatibility Runtime (dlssg_for_sm86)": "▾  兼容运行库（dlssg_for_sm86）",
+    "▸  RTX 20 / 30 Compatibility": "▸  RTX 20 / 30 系列兼容性",
+    "▾  RTX 20 / 30 Compatibility": "▾  RTX 20 / 30 系列兼容性"
+  },
+  "patterns": [
+    {
+      "template": "Diagnostics ({0})",
+      "replacement": "诊断（{0}）"
+    },
+    {
+      "template": "Close menu ({0})",
+      "replacement": "关闭菜单（{0}）"
+    },
+    {
+      "template": "Hover any setting for details  ·  {0} to close",
+      "replacement": "将鼠标悬停在设置上查看详情  ·  按 {0} 关闭"
+    },
+    {
+      "template": "Back to the default: {0}",
+      "replacement": "恢复默认值：{0}"
+    },
+    {
+      "template": "Requires GPU/driver support up to {0}x.",
+      "replacement": "需要显卡和驱动支持最高 {0} 倍。"
+    },
+    {
+      "template": "  {0}: Toggle Neural Rendering",
+      "replacement": "  {0}　切换神经渲染"
+    },
+    {
+      "template": "Frame generation active · {0}",
+      "replacement": "帧生成已启用 · {0}"
+    },
+    {
+      "template": "Frame generation unavailable. {0}",
+      "replacement": "帧生成不可用。{0}"
+    },
+    {
+      "template": "Render resolution\n{0} → {1}×{2}",
+      "replacement": "渲染分辨率\n{0} → {1}×{2}"
+    },
+    {
+      "template": "Could not write dlssg_sm86.ini: {0}",
+      "replacement": "无法写入 dlssg_sm86.ini：{0}"
+    },
+    {
+      "template": "Reconstruction GPU time: {0} ms",
+      "replacement": "GPU 重建耗时：{0} 毫秒"
+    },
+    {
+      "template": "DLSS limits this ratio: rendering {0} lines ({1}).",
+      "replacement": "受 DLSS 比例限制，实际渲染 {0} 行（{1}）。"
+    },
+    {
+      "template": "GPU cost scales with (resolution)^2 x passes: about {0}x.",
+      "replacement": "GPU 开销随分辨率比例的平方和处理次数增加，约为 {0} 倍。"
+    },
+    {
+      "template": "Toggle key: {0} ([Neural Rendering] Toggle Key in the config).",
+      "replacement": "切换快捷键：{0}（配置中 Neural Rendering 分组的 Toggle Key）。"
+    },
+    {
+      "template": "Upscaling stopped: {0}",
+      "replacement": "超分辨率已停止：{0}"
+    },
+    {
+      "template": "Backend unavailable: {0}",
+      "replacement": "后端不可用：{0}"
+    },
+    {
+      "template": "Light did not start: {0}",
+      "replacement": "Light 未启动：{0}"
+    }
+  ]
+}

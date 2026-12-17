@@ -22,6 +22,54 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $loaderFiles = @('winhttp.dll', 'doorstop_config.ini', '.doorstop_version')
+# Only these files from the Normal distribution may live outside BepInEx.
+$upscalerMod = 'kewb-Valheim_Universal_Upscaler'
+$upscalerFiles = @(
+    'NVUnityPlugin.dll'
+    'amd_fidelityfx_denoiser_dx12.dll'
+    'amd_fidelityfx_framegeneration_dx12.dll'
+    'amd_fidelityfx_loader_dx12.dll'
+    'amd_fidelityfx_loader_vk.dll'
+    'amd_fidelityfx_upscaler_dx12.dll'
+    'amd_fidelityfx_upscaler_vk.dll'
+    'dxgi.dll'
+    'libxell.dll'
+    'libxess.dll'
+    'libxess_fg.dll'
+    'licenses/AMD-Anti-Lag-2/LICENSE.txt'
+    'licenses/AMD-FSR/3rdpartynotice.txt'
+    'licenses/AMD-FSR/Kits/FidelityFX/docs/license.txt'
+    'licenses/AMD-FSR/docs/license.txt'
+    'licenses/Intel-XeSS/LICENSE.txt'
+    'licenses/Intel-XeSS/third-party-programs.txt'
+    'licenses/Microsoft-Agility-SDK/LICENSE-CODE.txt'
+    'licenses/Microsoft-Agility-SDK/LICENSE.txt'
+    'licenses/NVIDIA-DLSS/nvngx_dlss.license.txt'
+    'licenses/NVIDIA-Reflex/reflex.license.txt'
+    'licenses/NVIDIA-Streamline/3rd-party-licenses.txt'
+    'licenses/NVIDIA-Streamline/license.txt'
+    'licenses/RenoDX-Prism/LICENSE.txt'
+    'nvngx_dlss.dll'
+    'nvngx_dlssd.dll'
+    'nvngx_dlssg.dll'
+    'valheim_Data/Plugins/x86_64/VupLightFSR.dll'
+    'valheim_Data/Plugins/x86_64/VupLightNR.dll'
+    'valheim_Data/Plugins/x86_64/VupLightXeSS.dll'
+    'vup_light_agility/D3D12Core.dll'
+    'vup_light_host.dll'
+    'vup_light_streamline/NvLowLatencyVk.dll'
+    'vup_light_streamline/nvngx_dlss.dll'
+    'vup_light_streamline/nvngx_dlssd.dll'
+    'vup_light_streamline/nvngx_dlssg.dll'
+    'vup_light_streamline/sl.common.dll'
+    'vup_light_streamline/sl.dlss.dll'
+    'vup_light_streamline/sl.dlss_d.dll'
+    'vup_light_streamline/sl.dlss_g.dll'
+    'vup_light_streamline/sl.interposer.dll'
+    'vup_light_streamline/sl.pcl.dll'
+    'vup_light_streamline/sl.reflex.dll'
+    'vup-light-installed.tsv'
+)
 $installedManifest = '.valheim-modpack/manifest.json'
 # Keep the old editable recipe until AllInOne has imported it on first launch.
 $configPathPattern = '^BepInEx/(?:config/|plugins/ishid4-BetterArchery/BetterArcheryRecipes\.json$)'
@@ -114,6 +162,20 @@ function Get-Hash([string]$Path) {
     } finally { $sha256.Dispose() }
 }
 
+function Join-SplitZip([string]$Root, $Mod, [string]$Destination) {
+    $prefix = $Mod.path.Substring(0, $Mod.path.Length - 3)
+    $output = [IO.File]::Create($Destination)
+    try {
+        for ($i = 1; $i -le $Mod.parts; $i++) {
+            $part = Get-SafePath $Root ($prefix + $i.ToString('000'))
+            if (![IO.File]::Exists($part)) { throw "Missing ZIP part: $part" }
+            $inputStream = [IO.File]::OpenRead($part)
+            try { $inputStream.CopyTo($output) } finally { $inputStream.Dispose() }
+        }
+    } finally { $output.Dispose() }
+    if ((Get-Hash $Destination) -ne $Mod.archiveSha256) { throw "Split ZIP SHA-256 mismatch for $($Mod.name)." }
+}
+
 function Get-ZipText($Zip, [string]$Name) {
     $entry = $Zip.GetEntry($Name)
     if (!$entry) { throw "压缩包内缺少文件：$Name" }
@@ -150,6 +212,11 @@ function Write-ZipEntry($Entry, [string]$Destination, [switch]$Overwrite, [strin
 
 function Get-InstallPath([string]$Name, [string]$Relative) {
     $parts = $Relative.Replace('\', '/').Split('/')
+    if ($Name -eq $upscalerMod) {
+        $path = $parts -join '/'
+        if ($path -in $upscalerFiles -or $path -like 'BepInEx/plugins/ValheimUpscalerLight/*') { return $path }
+        throw "Unexpected Valheim Universal Upscaler file: $path"
+    }
     $leaf = $parts[-1]
     if ($parts.Count -eq 1 -and $leaf -in @('manifest.json', 'icon.png', 'README.md', 'CHANGELOG.md')) { return }
     if ($Name -eq $loaderMod) {
@@ -179,6 +246,9 @@ function Get-InstallPath([string]$Name, [string]$Relative) {
 
 function Add-Package([string]$Path, $Mod, [string]$Payload, [string]$Assembly, [hashtable]$FileOwners, [string]$ProjectManifest) {
     $name = $Mod.name
+    if ($name -eq $upscalerMod -and $Mod.source -ne 'Local') {
+        throw 'Valheim Universal Upscaler requires a local Normal package.'
+    }
     $directory = $Path -and [IO.Directory]::Exists($Path)
     $assemblyName = [IO.Path]::GetFileName($Assembly)
     $assemblyTarget = $null
@@ -241,6 +311,11 @@ function Add-Package([string]$Path, $Mod, [string]$Payload, [string]$Assembly, [
                 Copy-PackFile $patcher $destination
                 $FileOwners[$patcherTarget] = $name
                 $count++
+            }
+        }
+        if ($name -eq $upscalerMod) {
+            foreach ($required in ($upscalerFiles + 'BepInEx/plugins/ValheimUpscalerLight/ValheimUpscaler.Light.dll')) {
+                if ($FileOwners[$required] -ne $name) { throw "Missing Valheim Universal Upscaler file: $required" }
             }
         }
         if (!$count) { throw "No installable files found for $Name." }
@@ -626,6 +701,13 @@ function Build-Modpack {
             if ($source -eq 'Local') {
                 if (!$entry.path -and !$entry.project) { throw "Missing repository path or project for $name." }
                 if ($entry.path) { $mod.path = $entry.path }
+                if ($entry.path -match '\.zip\.001$') {
+                    if ($entry.parts -notmatch '^[1-9][0-9]{0,2}$' -or $entry.sha256 -notmatch '^[a-fA-F0-9]{64}$') {
+                        throw "Split ZIP requires a part count and SHA-256 for $name."
+                    }
+                    $mod.parts = [int]$entry.parts
+                    $mod.archiveSha256 = $entry.sha256
+                }
                 if ($entry.project) { $mod.project = $entry.project }
                 $mod.commit = $commit
             }
@@ -648,7 +730,10 @@ function Build-Modpack {
             $assembly = $null
             $projectManifest = $null
             if ($mod.source -eq 'Local') {
-                if ($mod.path) {
+                if ($mod.parts) {
+                    $package = Join-Path $stage 'package.zip'
+                    Join-SplitZip $repo $mod $package
+                } elseif ($mod.path) {
                     $package = Get-SafePath $repo $mod.path
                     if (![IO.Directory]::Exists($package) -and ([IO.Path]::GetExtension($package) -ne '.zip' -or ![IO.File]::Exists($package))) {
                         throw "Local MOD must be an existing directory or .zip: $($mod.path)"
@@ -827,7 +912,7 @@ function Assert-GameClosed {
 }
 
 function Get-PayloadPath([string]$Root, [string]$Relative) {
-    if ($Relative -notmatch '^BepInEx/' -and $Relative -notin $loaderFiles) {
+    if ($Relative -notmatch '^BepInEx/' -and $Relative -notin $loaderFiles -and $Relative -notin $upscalerFiles) {
         throw "安装清单包含无效路径：$Relative"
     }
     Get-SafePath $Root $Relative
@@ -1032,6 +1117,11 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             else { $previous[$relative] = $path }
         }
         foreach ($file in $old.files) {
+            # A player may have replaced a shared runtime (e.g. dxgi.dll) with another mod's copy.
+            if ($file.path -in $upscalerFiles -and $previous.ContainsKey($file.path) -and
+                [IO.File]::Exists($previous[$file.path]) -and (Get-Hash $previous[$file.path]) -ne $file.sha256) {
+                $previous.Remove($file.path)
+            }
             if ($file.path -and $previousConfigs.ContainsKey($file.path) -and $file.sha256 -match '^[a-fA-F0-9]{64}$') {
                 $previousConfigs[$file.path] = $file.sha256
                 if ($Uninstall) { $previous[$file.path] = Get-PayloadPath $Game $file.path }
@@ -1148,7 +1238,7 @@ function Update-Game([bool]$Uninstall, [string]$Game, [string]$Work, [string]$Da
             if (!$replaceTree) { $pathsToSave += @($pending.Keys | Where-Object { $_ -match $configPathPattern }) }
             else { Get-TreeFiles $liveTree | Out-Null }
         } else {
-            $pathsToSave = $loaderFiles + $installedManifest
+            $pathsToSave = $loaderFiles + $installedManifest + @($affected | Where-Object { $_ -in $upscalerFiles })
         }
         foreach ($relative in $pathsToSave) {
             $path = Get-SafePath $Game $relative
