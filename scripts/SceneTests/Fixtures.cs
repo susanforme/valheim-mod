@@ -16,10 +16,11 @@ namespace AllInOne
 
 namespace AllInOne.CommunityPatch
 {
+    static class Performance { internal static readonly Rules.BudgetBool Preserve = new(); }
     static class Rules
     {
-        internal sealed class Budget { internal int Value; }
-        internal static readonly Budget Removal = new(), UnloadLimit = new();
+        internal sealed class BudgetBool { internal bool Value = true; }
+        internal static int Removal, UnloadLimit;
         internal static class Orphans { internal static bool Active() => true; }
     }
     static class WorldBudget { internal static bool Scan = true; internal static bool Sweep() => Scan; }
@@ -33,6 +34,7 @@ namespace HarmonyLib
     {
         public override string ToString() => target.Name + method;
     }
+    sealed class HarmonyPrefix : Attribute { }
     sealed class HarmonyPriority(int order) : Attribute
     {
         public override string ToString() => order.ToString();
@@ -54,7 +56,21 @@ namespace UnityEngine
     }
 }
 
-class ZNetScene { internal readonly Dictionary<ZDO, ZNetView> m_instances = new(); }
+class ZNet
+{
+    internal static readonly ZNet instance = new();
+    internal int Reads;
+    internal bool Server = true;
+    internal bool IsServer() { ++Reads; return Server; }
+    public static implicit operator bool(ZNet net) => net != null;
+}
+class ZNetScene
+{
+    internal static readonly ZNetScene instance = new();
+    internal int Reads, Known = 1;
+    internal bool GetPrefab(int key) { ++Reads; return key == Known; }
+    internal readonly Dictionary<ZDO, ZNetView> m_instances = new();
+}
 class Player
 {
     internal static Player m_localPlayer;
@@ -74,6 +90,8 @@ class ZNetView(ZDO obj)
 readonly record struct ZDOID(int Id);
 class ZDO(int id)
 {
+    internal int Prefab = 1;
+    internal int GetPrefab() => Prefab;
     internal ZDOID m_uid = new(id);
     internal bool Persistent = true, Owned, Created = true;
     internal bool IsValid() => true;

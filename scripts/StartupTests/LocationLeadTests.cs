@@ -18,6 +18,15 @@ internal static class LocationLeadTests
 			throw new Exception("Location scan restart");
 		var gate = new ProxyPacing();
 		int? wait = null;
+		foreach (string house in new[] { "WoodHouse2", "WoodHouse13" })
+		{
+			if (!LocationLead.Large(3, 0, false, house) || LocationLead.Large(3, 0, false, house + "_mod") ||
+				!gate.Delay(20, false, false, true, false, ref wait, houseInBatch: true) ||
+				!gate.Delay(20, false, false, true, false, ref wait) ||
+				gate.Delay(20, true, false, true, true, ref wait) ||
+				gate.Delay(21, false, false, true, false, ref wait) || wait != null)
+				throw new Exception("House should leave the creation frame without delaying explicit placement");
+		}
 		if (!LocationLead.Large(0, 5, false) || LocationLead.Large(3, 0, false) ||
 			gate.Delay(1, true, false, true, true, ref wait) || !gate.Delay(1, true, true, true, false, ref wait) ||
 			!gate.Delay(1, false, false, true, false, ref wait) || gate.Delay(2, false, false, true, false, ref wait))

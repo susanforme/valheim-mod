@@ -165,6 +165,22 @@ namespace AllInOne.CommunityPatch
                 Assert(tiles.Allow(frame, 1, true, ref c), "nearby tile throttled");
             }
             Assert(b == null && tiles.Allow(19, 0, false, ref b), "terrain wait cleanup and opt-out");
+            for (int frame = 20; frame <= 24; frame++)
+                Assert(tiles.Allow(frame, 1, false, ref a, busy: true) == (frame == 24), "busy tile retry");
+            Assert(tiles.Allow(24, 1, true, ref b, busy: true) && tiles.Allow(24, 0, false, ref c, busy: true),
+                "shared budget delayed nearby or opt-out tile");
+            var restores = new RestoreBudget();
+            Assert(restores.Allow(30, false, false, ref a) && !restores.Allow(30, false, false, ref b),
+                "two distant cave snapshots admitted together");
+            for (int frame = 30; frame < 34; ++frame)
+                Assert(!restores.Allow(frame, false, true, ref b) && !restores.Allow(frame, false, true, ref c),
+                    "busy cave restore ran early");
+            Assert(restores.Allow(34, false, true, ref b) && b == null && !restores.Allow(34, false, true, ref c) &&
+                restores.Allow(35, false, true, ref c) && c == null, "overdue restores bunched up or starved");
+            Assert(!restores.Allow(35, false, false, ref a) && restores.Allow(35, true, true, ref a) && a == null,
+                "approaching a waiting cave must bypass the gate");
+            restores = default;
+            Assert(restores.Allow(35, false, false, ref a), "cave slot survived reset");
             for (int i = 0; i < 72; ++i)
             {
                 float center = (CompassRuler.Left(i * 5) + .25f) * CompassRuler.Width;
@@ -243,6 +259,13 @@ namespace AllInOne.CommunityPatch
             FrameTrace.Record(Phase.UpdateCamera, 103, ms);
             FrameTrace.Record(Phase.CreateObjectsSorted, 104, ms);
             FrameTrace.Backlog(Phase.CreateObjectsSorted, 372);
+            var create = CreationTrace.Begin();
+            create.Start -= 2 * ms;
+            create.Instantiate = ms;
+            create.Tree = ms / 2;
+            Assert(create.Finish(Phase.NearObject), "near timing");
+            var cheap = CreationTrace.Begin();
+            Assert(!cheap.Finish(Phase.NearObject), "cheap object replaced the peak");
             FrameTrace.Budget(1, 2 * ms);
             FrameTrace.Record(Phase.Regenerate, 105, ms);
             FrameTrace.Terrain(874, -3, 1, "Poke(2)", ms);
@@ -259,7 +282,9 @@ namespace AllInOne.CommunityPatch
             Assert(log.DebugCount == previous + 2 && log.Debug.Last().Contains("UpdateCamera") &&
                 log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.budget", 2d, 1d)) &&
                 log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.deferredTiles", 1)) &&
-                log.Debug.Last().Contains("Poke(2) ×2") && log.Debug.Last().Contains("372"),
+                log.Debug.Last().Contains("Poke(2) ×2") && log.Debug.Last().Contains("372") &&
+                log.Debug.Last().Contains(Loc.T("CommunityPatch.perf.creation", Phase.NearObject, 0d,
+                    ms * 1000d / Stopwatch.Frequency, 0d, (ms / 2) * 1000d / Stopwatch.Frequency, 0d, 0d, 0d)),
                 "slow interval must preserve fast stages");
             FrameTrace.ReportIntervals();
             Assert(log.DebugCount == previous + 3 && log.Debug.Last().Contains(
@@ -629,7 +654,6 @@ namespace AllInOne.CommunityPatch
     static class Rules
     {
         public static Switch SpawnQueries = new(), SceneQueries = new(), SupportGroups = new();
-        public static (float Value, int Other) DisplayBudget = (2, 0);
     }
 }
 namespace AllInOne { static class Settings { public static bool Ready => true; public static bool Dedicated { get; set; } } }

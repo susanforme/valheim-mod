@@ -7,10 +7,10 @@ namespace AllInOne.CommunityPatch.Client;
 [HarmonyPatch(typeof(ClutterSystem), "GeneratePatches")]
 internal static class Grass
 {
-	[HarmonyPriority(Priority.Last)]
-	private static bool Prefix(ClutterSystem __instance, Vector3 center, bool rebuildAll)
+	[HarmonyPrefix, HarmonyPriority(Priority.Last)]
+	private static bool AllInOne_Grass(ClutterSystem __instance, Vector3 center, bool rebuildAll)
 	{
-		if (!Settings.Ready || __instance.m_menuHack || __instance.m_grassPatchSize <= 0) return true;
+		if (!Settings.Ready || !Rules.Visuals.Value || __instance.m_menuHack || __instance.m_grassPatchSize <= 0) return true;
 		bool adaptive = FrameBudget.Adaptive;
 		if (!adaptive && !rebuildAll) return true;
 		using FrameBudget.Slice? slice = adaptive ? FrameBudget.Enter() : null;
@@ -18,7 +18,7 @@ internal static class Grass
 		var origin = __instance.GetVegPatch(center);
 		float size = __instance.m_grassPatchSize;
 		int radius = Mathf.CeilToInt((__instance.m_distance - size / 2f) / size);
-		int remaining = rebuildAll ? Rules.Grass.Value : 1;
+		int remaining = rebuildAll ? Rules.Grass : 1;
 		if (adaptive) remaining = DisplayWork.GrassSlots(slice.Value, deadline, remaining);
 		// Continue visiting live patches after the budget runs out to refresh their lifetime.
 		void Visit(int x, int y)
@@ -43,10 +43,10 @@ internal static class Grass
 internal static class DistantTerrain
 {
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch("RebuildAllHeightmaps")]
-	private static bool Rebuild(TerrainLod __instance)
+	private static bool AllInOne_Rebuild(TerrainLod __instance)
 	{
-		int left = Rules.Lod.Value;
-		if (!Settings.Ready) return true;
+		int left = Rules.Lod;
+		if (!Settings.Ready || !Rules.Visuals.Value) return true;
 		using var slice = FrameBudget.Enter();
 		long deadline = DisplayWork.Deadline(slice);
 		bool started = false;
@@ -84,9 +84,9 @@ internal static class DistantLights
 	private static int frame = -1;
 
 	[HarmonyPrefix, HarmonyPatch("CustomUpdate")]
-	private static bool Visible(LightFlicker __instance)
+	private static bool AllInOne_Visible(LightFlicker __instance)
 	{
-		if (__instance.m_ttl > 0 || !Player.m_localPlayer) return true;
+		if (__instance.m_ttl > 0 || !Player.m_localPlayer || !Rules.Visuals.Value) return true;
 		if (!Samples.TryGetValue(__instance, out var sample))
 		{
 			Samples.Add(__instance, new Sample { Lod = __instance.GetComponent<LightLod>() });
@@ -95,7 +95,7 @@ internal static class DistantLights
 		int now = Time.frameCount;
 		if (sample.Next > now) return sample.Visible;
 		if (frame != now) { origin = Player.m_localPlayer.transform.position; frame = now; }
-		float distance = Rules.Flicker.Value;
+		float distance = Rules.Flicker;
 		if (sample.Lod && sample.Lod.m_lightLod) distance = Mathf.Max(distance, sample.Lod.m_lightDistance);
 		sample.Next = now + 10;
 		return sample.Visible = (__instance.transform.position - origin).sqrMagnitude <= distance * distance;

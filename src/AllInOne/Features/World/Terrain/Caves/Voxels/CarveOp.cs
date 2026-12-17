@@ -80,7 +80,7 @@ internal struct CarveOp
 		}
 	}
 
-	public bool IsCube => Shape == 1;
+	public readonly bool IsCube => Shape == 1;
 
 	public bool IsBox => Shape == 2;
 

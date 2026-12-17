@@ -13,8 +13,21 @@ internal static class Rules
 	internal static ConfigEntry<bool> Stamina, Icons, Items, Amount, Discovery, Spawners, Patrol,
 		StandEffects, StandSlots, Cloth, Unlock, Grid, Sleep, Dirty, Rotation, Duplicate, Evict,
 		Repellent, Attraction, Aspects, Paint, Compiler, Lookups, Unload, Water, Tabs, Bed, Map, Trigger, Graphics, Projectile, Orphans, PortalDelay;
-	internal static ConfigEntry<int> Grass, Lod, Sweep, Zones, Cooldown, Locations, UnloadLimit, Burst, Creation, CreationLimit, QueuedTiles;
-	internal static ConfigEntry<float> MaxDelay, Flicker, BossRange;
+	internal static ConfigEntry<bool> Scene, Generation, Simulation, Structures, Persistence, Visuals;
+	// The server synchronizes the feature switches. Tuning is identical in
+	// every copy of this version, including the headless build.
+	internal const int Grass = 8, Lod = 3, Zones = 30, Cooldown = 2;
+	internal const float MaxDelay = 12f, Flicker = 45f;
+	internal static float AdaptiveCeiling => Scene.Value || Generation.Value || TerrainJobs.Value ? 4f : 0f;
+	internal static int Creation => Scene.Value ? 4 : 0;
+	internal static int CreationLimit => Scene.Value ? 12 : 0;
+	internal static int Removal => Scene.Value ? 2 : 0;
+	internal static int UnloadLimit => Scene.Value ? 250 : 0;
+	internal static int Sweep => Scene.Value ? 100 : 0;
+	internal static int Locations => Generation.Value ? 4 : 0;
+	internal static int QueuedTiles => TerrainJobs.Value ? 1 : 0;
+
+	internal static ConfigEntry<float> BossRange;
 	internal static ConfigEntry<float> Retention;
 
 	internal static ConfigEntry<bool> SceneQueries, SpawnQueries, SupportGroups, TerrainJobs, SaveJobs;
@@ -22,8 +35,6 @@ internal static class Rules
 	internal static ConfigEntry<bool> MeshBake, VertexColors, WorldLoading;
 	internal static ConfigEntry<bool> FieldReads, ActiveAreas, MistQueries, VegetationSamples;
 	internal static ConfigEntry<bool> ZoneOccupancy, LocationZones, ZdoWrites;
-	internal static ConfigEntry<float> DisplayBudget, AdaptiveCeiling;
-	internal static ConfigEntry<int> Removal;
 	internal static ConfigEntry<bool> AiPerception;
 	internal static ConfigEntry<bool> Batch, HeightEdges, PaintEdges, Normals, Shore, Shine, ParallelMap;
 	internal static ConfigEntry<float> ShoreWidth, ForestWidth;
@@ -31,34 +42,29 @@ internal static class Rules
 
 	internal static void Initialize()
 	{
-		Performance.Initialize();
 		const string correctness = "Fixes - Correctness";
 		const string terrain = "Fixes - Terrain";
 		const string performance = "Fixes - Performance";
 		const string memory = "Fixes - Server Memory";
 		ConfigEntry<bool> Fix(string key, string group = correctness, bool enabled = true, bool local = false) =>
 			ExtensionSettings.Bind("CommunityPatch", group, key, enabled, local: local);
-		DisplayBudget = ExtensionSettings.Bind("CommunityPatch", "Client config", "Display work budget", 2f, new AcceptableValueRange<float>(0.25f, 10f), local: true);
-		MeshBake = Fix("Async terrain collision baking", performance);
-		VertexColors = Fix("Parallel terrain vertex colors", performance);
-		WorldLoading = Fix("Parallel world loading", performance);
-		VegetationSamples = Fix("Reuse vegetation samples", performance);
-		FieldReads = Fix("Reuse ZDO reads", performance);
-		ActiveAreas = Fix("Reuse active area bounds", performance);
-		MistQueries = Fix("Reuse mist positions", performance);
-		ZoneOccupancy = Fix("Index zone occupancy", performance);
-		LocationZones = Fix("Index location zones", performance);
-		ZdoWrites = Fix("Reuse ZDO field table", performance);
-		NavigationTiles = Fix("Merge path tile updates", performance);
-		AiPerception = Fix("Filter distant AI candidates", performance);
-		SolidHeights = Fix("Select collision height", performance);
-		SupportPairs = Fix("Prune support pairs", performance);
-		TerrainJobs = Fix("Parallel terrain sampling", performance);
-		SaveJobs = Fix("Parallel save snapshot", performance);
-		SceneQueries = Fix("Reuse scene sectors", performance);
-		SpawnQueries = Fix("Reuse spawn queries", performance);
-		SupportGroups = Fix("Group support callbacks", performance);
-		ParallelMap = ExtensionSettings.Bind("CommunityPatch", "Fixes", "Base game: biome map on all CPU cores", true);
+		Scene = Fix("Scene streaming", performance);
+		Generation = Fix("World generation", performance);
+		TerrainJobs = Fix("Terrain and caves", performance);
+		Simulation = Fix("World simulation", performance);
+		Structures = Fix("Building support", performance);
+		Persistence = Fix("World storage", performance);
+		Visuals = Fix("Display optimization", performance, local: true);
+		// Use the same entry for every sub-feature so live server changes
+		// reach all existing guards without copying or caching option values.
+		SceneQueries = ZoneOccupancy = Scene;
+		VegetationSamples = LocationZones = ParallelMap = Generation;
+		MeshBake = VertexColors = TerrainJobs;
+		FieldReads = ActiveAreas = MistQueries = ZdoWrites = NavigationTiles =
+			AiPerception = SolidHeights = SpawnQueries = Lookups = PortalDelay = Simulation;
+		SupportPairs = SupportGroups = Structures;
+		WorldLoading = SaveJobs = Unload = Persistence;
+		Performance.Initialize();
 		Batch = ExtensionSettings.Bind("CommunityPatch", "Client config", "Building Render Batching", true, local: true);
 		HeightEdges = Fix("Fix Terrain Height Seams", terrain, local: true);
 		PaintEdges = Fix("Fix Terrain Paint Seams", terrain, local: true);
@@ -103,30 +109,6 @@ internal static class Rules
 		Projectile = Fix("Fix Projectile Rotation Spam");
 		Orphans = Fix("Fix Object Unload Crash");
 		Tabs = Fix("Fix Build Menu Tab Keys", local: true);
-		Lookups = Fix("Index ObjectDB", performance);
-		PortalDelay = Fix("Fix Portal Destination Send Delay", performance);
-		Unload = Fix("Fix Hourly Server Freeze", performance);
-		MaxDelay = ExtensionSettings.Bind("CommunityPatch", performance, "Asset Unload Max Delay", 12f,
-			new AcceptableValueRange<float>(0f, 168f));
-		Flicker = ExtensionSettings.Bind("CommunityPatch", "Client config", "Light Flicker Distance", 45f,
-			new AcceptableValueRange<float>(10f, 200f), local: true);
-
-		ConfigEntry<int> Budget(string key, int value, int min, int max, bool local = false) =>
-			ExtensionSettings.Bind("CommunityPatch", performance, key, value, new AcceptableValueRange<int>(min, max), local);
-		UnloadLimit = Budget("Object Unload Frame Budget", 250, 0, 20000);
-		Removal = Budget("Object Unload Time Budget", 2, 0, 50);
-		AdaptiveCeiling = ExtensionSettings.Bind("CommunityPatch", performance, "Adaptive work ceiling", 4f,
-			new AcceptableValueRange<float>(0, 10));
-		Burst = Budget("Spawn Burst Divisor", 100, 10, 2000);
-		Creation = Budget("Scene Creation Budget", 4, 0, 50);
-		CreationLimit = Budget("Scene Creation Limit", 12, 0, 100);
-		QueuedTiles = Budget("Queued Terrain Rebuild Budget", 1, 0, 16);
-		Grass = Budget("Grass Rebuild Budget", 8, 1, 64, local: true);
-		Lod = Budget("Distant Terrain Rebuild Budget", 3, 1, 9, local: true);
-		Sweep = Budget("Object Unload Sweep Interval", 100, 0, 1000);
-		Zones = Budget("Zone Generation Frame Budget", 30, 10, 100);
-		Cooldown = Budget("Zone Generation Cooldown Ticks", 2, 0, 10);
-		Locations = Budget("Location Spawn Budget", 4, 0, 50);
 	}
 
 	internal static bool Active(this ConfigEntry<bool> rule) => rule.Value && Settings.Ready;

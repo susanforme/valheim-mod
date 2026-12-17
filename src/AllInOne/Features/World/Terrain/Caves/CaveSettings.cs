@@ -73,8 +73,8 @@ internal static class CaveSettings
 	internal static void Initialize()
 	{
 		// Keep the two existing file keys and sync scopes for upgrades.
-		ReusePreview = ExtensionSettings.Bind("CommunityPatch", "Fixes", "HearthBelow: reuse dig preview fit", true, local: true);
-		SkipIdle = ExtensionSettings.Bind("CommunityPatch", "Fixes", "HearthBelow: skip idle zone sorting", true);
+		ReusePreview = CommunityPatch.Rules.Visuals;
+		SkipIdle = CommunityPatch.Rules.TerrainJobs;
 		VoxelDigging = ExtensionSettings.Bind("HearthBelow", "2 - Digging", "Voxel Digging", Toggle.On);
 		DigMode = ExtensionSettings.Bind("HearthBelow", "2 - Digging", "Dig Mode", DigStyle.Gradual);
 		DigDepthPerHit = ExtensionSettings.Bind("HearthBelow", "2 - Digging", "Dig Depth Per Hit", 0.75f, new AcceptableValueRange<float>(0.25f, 2f));

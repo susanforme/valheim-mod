@@ -34,16 +34,20 @@ static class AdaptiveBudgetChecks
             Check(double.IsPositiveInfinity(FrameBudget.RemainingMs), "loading should retain module limits");
             FrameBudget.Advance(Time.frameCount, 5, 4, false);
             Check(Near(FrameBudget.RemainingMs, .8), "200 FPS allowance");
+            Check(Near(FrameBudget.CreationMs(false, 4), .8) && Near(FrameBudget.CreationMs(true, 4), 1.5)
+                && Near(FrameBudget.RemainingMs, .8), "creation headroom must not increase display or unloading time");
             using (var slice = FrameBudget.Enter())
             {
                 Stopwatch.Now += ms / 4;
                 FrameBudget.Advance(Time.frameCount, 50, 4, false);
                 Check(Near(FrameBudget.RemainingMs, .55), "two listen-server roles must share an allowance");
+                Check(Near(FrameBudget.CreationMs(true, 1), .75), "catch-up must respect the ceiling and previous work");
                 using var nested = FrameBudget.Enter();
                 Check(nested.Deadline(4) == ms + FrameBudget.Ticks(.8), "module limit ignored earlier work");
                 Stopwatch.Now += ms;
             }
             Check(FrameBudget.RemainingMs == 0, "unfinished work must not receive another slice");
+            Check(FrameBudget.CreationMs(true, 4) == 0, "catch-up restarted an exhausted budget");
             FrameBudget.Advance(++Time.frameCount, 40, 4, false);
             double reduced = FrameBudget.RemainingMs;
             Check(reduced > 0 && reduced < .5, "reduce on a hitch");

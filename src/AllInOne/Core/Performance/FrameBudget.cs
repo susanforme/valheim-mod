@@ -42,13 +42,13 @@ internal struct FrameBudget
 	// Shared by both roles of a listen server. Optional work checks the balance.
 	// Authoritative operations finish normally even when they overrun it.
 	internal static FrameBudget Shared;
-	private static double cadence, allowance;
+	private static double cadence, allowance, sceneAllowance;
 	private static int updated;
 
 	internal static void Reset()
 	{
 		Shared = default;
-		cadence = allowance = 0;
+		cadence = allowance = sceneAllowance = 0;
 		updated = -1;
 	}
 
@@ -60,11 +60,12 @@ internal struct FrameBudget
 	{
 		if (!(ceiling > 0 && ceiling <= 10))
 		{
-			cadence = allowance = 0;
+			cadence = allowance = sceneAllowance = 0;
 			return;
 		}
 		if (allowance > 0 && updated == frameIndex) return;
 		updated = frameIndex;
+		sceneAllowance = 0;
 		double fastest = dedicated ? 1000d / 60 : 1000d / 240;
 		const double slowest = 1000d / 30;
 		if (!(intervalMs > 0 && intervalMs < 250))
@@ -81,6 +82,18 @@ internal struct FrameBudget
 	}
 
 	internal static bool Adaptive => allowance > 0;
+	// A scene pass only runs every few frames. For a large, progressing queue
+	// let it use a little more of this frame's ceiling, without feeding that
+	// temporary allowance back into the pacing controller or other modules.
+	internal static double CreationMs(bool catchUp, double ceiling)
+	{
+		if (!Adaptive || !catchUp || !(ceiling > 0)) return RemainingMs;
+		double used = Shared.Used(Time.frameCount, Stopwatch.GetTimestamp()) * (1000d / Stopwatch.Frequency);
+		if (used >= allowance) return 0;
+		sceneAllowance = Math.Min(ceiling, Math.Max(allowance, 1.5));
+		return Math.Max(0, sceneAllowance - used);
+	}
+
 	internal static double RemainingMs => !Adaptive ? double.PositiveInfinity :
 		Math.Max(0, allowance - Shared.Used(Time.frameCount, Stopwatch.GetTimestamp()) * (1000d / Stopwatch.Frequency));
 
@@ -88,7 +101,7 @@ internal struct FrameBudget
 	{
 		Shared.End(now, ticks);
 		if (Adaptive && PerformanceMetrics.Enabled && Shared.depth == 0 && Shared.frame == now)
-			FrameTrace.Budget(allowance, Shared.spent);
+			FrameTrace.Budget(Math.Max(allowance, sceneAllowance), Shared.spent);
 	}
 
 	internal readonly struct Slice : IDisposable

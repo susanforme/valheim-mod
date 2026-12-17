@@ -1,4 +1,5 @@
 using AllInOne;
+using AllInOne.CommunityPatch;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 
@@ -134,6 +135,16 @@ LoggingEnabled = true
 Diagnostics = true
 [World.Patches.Fixes.Performance]
 PerformanceDiagnostics = true
+AdaptiveWorkCeiling = 1
+SceneCreationBudget = 22
+SceneStreaming = false
+WorldGeneration = true
+[World.Patches.ClientConfig]
+DisplayWorkBudget = 6
+BuildingRenderBatching = false
+[World.Patches.Fixes]
+BaseGameFloatingObjectsSentLessOften = false
+WorldKeepDataOfMissingMods = true
 [Storage.Stack.Debugging]
 ShowDebugLogs = Warning
 ResetAllFavoritingData = No
@@ -192,6 +203,25 @@ T Import<T>(string section, string key, T preset, AcceptableValueBase range = nu
     return file.Bind(dest, preset, new ConfigDescription("", range)).Value;
 }
 LegacyModuleConfig.Begin(file);
+ExtensionSettings.File = file;
+Rules.Initialize();
+Equal(7, ExtensionSettings.Switches.Count, "performance features only");
+Equal("DisplayOptimization", ExtensionSettings.Switches.Single(x => x.Value).Key, "only display is local");
+Equal(0, Rules.Creation, "saved group disabled");
+Equal(4, Rules.Locations, "world generation independent of scene streaming");
+Equal(false, Rules.Batch.Value, "preserve batching preference");
+Equal(true, Performance.Preserve.Value, "missing mod data protection independent of optimizations");
+Rules.Scene.Value = true;
+Equal(4, Rules.Creation, "ignore retired creation budget");
+Equal(12, Rules.CreationLimit, "standard creation limit");
+Equal(4f, Rules.AdaptiveCeiling, "ignore retired adaptive ceiling");
+Rules.TerrainJobs.Value = false;
+Equal(false, Rules.MeshBake.Active() || Rules.VertexColors.Active() || Rules.QueuedTiles != 0, "terrain group off");
+Rules.Generation.Value = false;
+Equal(0, Rules.Locations, "location warmup off");
+Rules.Scene.Value = false;
+Equal(0f, Rules.AdaptiveCeiling, "scheduling off");
+Equal(true, Rules.Simulation.Active() && Performance.Floating.Active(), "simulation remains independent");
 Equal("World.HearthBelow.DigControls", Settings.Definition("HearthBelow - 4 - Dig Controls", "Dig Preview").Section, "dig preview preset path");
 Equal(Switch.On, Import("HearthBelow - 4 - Dig Controls", "Dig Preview", Switch.Off), "dig preview overrides pack");
 Equal(96f, Import("HearthBelow - 2 - Digging", "Max Cave Depth", 128f), "preserve previously dug depth");
@@ -289,6 +319,8 @@ foreach (var option in new[] { "ShowQuickStackResultMessage = false", "ResourceC
     "DisplayTooltipHint = false", "EnableDynamicStatusText = false", "ShowStatusEffect = false",
     "TimeFormatGameAndRealTime = {1} {0}" })
     Equal(true, saved.Contains(option), "preserve display setting " + option);
+Equal(false, saved.Any(x => x.StartsWith("AdaptiveWorkCeiling =") || x.StartsWith("SceneCreationBudget =") ||
+    x.StartsWith("DisplayWorkBudget =") || x.StartsWith("BaseGameFloatingObjectsSentLessOften =")), "retired tuning keys removed");
 Equal(false, saved.Any(x => x.Contains("private-test-value")), "no orphans");
 Equal(false, saved.Any(x => x.Contains("EnableUnlockMessages")), "retired notification toggle removed");
 Equal(false, saved.Any(x => x.StartsWith("ShowCrewHud =") || x.StartsWith("ShowTailwindBadge =")), "retired ship HUD toggles removed");
@@ -374,8 +406,25 @@ sealed class Fixture : IDisposable
 namespace AllInOne
 {
     sealed class LocalizedDescriptionAttribute(string key) : System.ComponentModel.DescriptionAttribute(key);
+    static class ExtensionSettings
+    {
+        internal static ConfigFile File;
+        internal static readonly Dictionary<string, bool> Switches = new();
+        internal static ConfigEntry<T> Bind<T>(string module, string section, string key, T value,
+            AcceptableValueBase range = null, bool local = false)
+        {
+            var id = Settings.Definition(module + " - " + section, key);
+            if (id.Section == "World.Patches.Fixes.Performance")
+            {
+                if (typeof(T) != typeof(bool)) throw new Exception("Numeric performance setting " + id);
+                Switches.Add(id.Key, local);
+            }
+            return File.Bind(id, value, new ConfigDescription("", range));
+        }
+    }
     static class Settings
     {
+        public static bool Ready => true;
         public static ConfigDefinition Definition(string section, string key)
         {
             var id = ConfigSchema.Resolve(section, key);
@@ -397,4 +446,9 @@ namespace AllInOne
             public void LogWarning(string msg) => Warnings.Add(msg);
         }
     }
+}
+
+namespace AllInOne.CommunityPatch.Client
+{
+    static class Snow { internal static void Initialize() { } }
 }

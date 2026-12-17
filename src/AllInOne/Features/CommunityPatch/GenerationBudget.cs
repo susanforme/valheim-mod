@@ -2,6 +2,36 @@ using System.Diagnostics;
 
 namespace AllInOne.CommunityPatch;
 
+// An early scene pass is useful only if the last one actually made progress.
+// Keep the game's timer, list rebuild and ownership checks, never replay a ZDO.
+internal struct ScenePacingHint
+{
+	internal const float Normal = 1f / 30f;
+	internal const int Threshold = 128;
+	private double cost;
+	internal void Complete(int candidates, int created, long elapsed)
+	{
+		cost = created > 0 && candidates - created >= Threshold && elapsed > 0
+			? elapsed * (1000d / Stopwatch.Frequency) : 0;
+	}
+
+	internal bool Ready => cost > 0 && cost < 1000d / 60;
+	internal bool Fits(double intervalMs) =>
+		Ready && intervalMs > 0 && intervalMs + cost < 1000d / 60;
+
+	internal float Interval(double intervalMs)
+	{
+		// A single fast frame after a hitch is insufficient to resume catch-up.
+		// Require a fresh normal pass before accelerating again.
+		if (!(intervalMs > 0 && intervalMs < 1000d / 60)) cost = 0;
+		if (!Fits(intervalMs)) return Normal;
+		// Limit additional scene work to an estimated 80 ms per second of
+		// main-thread time. Cheap passes can run at 60 Hz. A 5 ms pass gets
+		// at most 16 extra opportunities, even on a very fast display.
+		return (float)(1d / System.Math.Min(60d, 30d + 80d / cost));
+	}
+}
+
 // Sorting large backlogs can itself take several milliseconds. Start at the
 // first eligible object so a long scan does not throttle every pass to one.
 internal struct CreationBudget(int milliseconds, int count = 0)
@@ -9,6 +39,9 @@ internal struct CreationBudget(int milliseconds, int count = 0)
 	private readonly long duration = FrameBudget.Ticks(milliseconds);
 	private readonly int maximum = count;
 	private long deadline;
+	internal long PassStart { get; set; }
+	internal int Candidates { get; set; }
+	internal int Created { get; set; }
 	internal bool Protected;
 	internal bool Active => duration > 0 || maximum > 0;
 
@@ -52,16 +85,36 @@ internal struct DistantTurn
 	}
 }
 
+internal struct RestoreBudget
+{
+	private int? last;
+
+	// Only cold, distant snapshots compete for a slot. Four busy frames
+	// unlock progress, but never flush the entire waiting group together.
+	internal bool Allow(int frame, bool nearby, bool busy, ref int? waiting)
+	{
+		if (!nearby && (last == frame || busy && (!waiting.HasValue || unchecked((uint)(frame - waiting.Value)) < 4)))
+		{
+			waiting ??= frame;
+			return false;
+		}
+		last = frame;
+		waiting = null;
+		return true;
+	}
+}
+
 // Only optional late updates enter this budget. The pending request remains
 // on the game's own tile until it runs or a synchronous rebuild supersedes it.
 internal struct TileBudget
 {
 	private int frame, used;
 
-	internal bool Allow(int now, int limit, bool urgent, ref int? firstWait)
+	internal bool Allow(int now, int limit, bool urgent, ref int? firstWait, bool busy = false)
 	{
 		if (frame != now) { frame = now; used = 0; }
-		if (limit <= 0 || urgent || used < limit || firstWait.HasValue && now - firstWait.Value >= 4)
+		if (limit <= 0 || urgent || (!busy && used < limit) ||
+			firstWait.HasValue && unchecked((uint)(now - firstWait.Value)) >= 4)
 		{
 			firstWait = null;
 			used++;

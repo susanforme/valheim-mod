@@ -34,6 +34,7 @@ internal static partial class VoxelWorld
 	private sealed class ZoneOps
 	{
 		public byte[]? Payload;
+		public int? Waiting;
 
 		public bool Unreadable;
 

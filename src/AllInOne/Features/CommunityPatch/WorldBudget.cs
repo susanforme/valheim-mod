@@ -23,7 +23,7 @@ internal static class WorldBudget
 		var world = ZNet.instance;
 		bool playing = world && !world.HaveStopped && ScenePacing.Limited;
 		FrameBudget.Advance(Time.frameCount, Time.unscaledDeltaTime * 1000d,
-			playing ? Rules.AdaptiveCeiling.Value : 0, Settings.Dedicated);
+			playing ? Rules.AdaptiveCeiling : 0, Settings.Dedicated);
 		return playing;
 	}
 
@@ -48,11 +48,11 @@ internal static class WorldBudget
 	private static bool AllInOne_Background(out long __state, ref bool __result)
 	{
 		__state = 0;
-		if (!Settings.Ready) return true;
+		if (!Rules.Generation.Active()) return true;
 		// A multiplayer tick may visit multiple peers. Give them the same decision.
 		int frame = Time.frameCount;
-		if (ghosts.Delay(frame, Time.unscaledDeltaTime * 1000f > Rules.Zones.Value,
-			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations.Value)))
+		if (ghosts.Delay(frame, Time.unscaledDeltaTime * 1000f > Rules.Zones,
+			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations)))
 		{
 			__result = false;
 			return false;
@@ -64,8 +64,8 @@ internal static class WorldBudget
 	[HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "CreateGhostZones")]
 	private static void AllInOne_Cost(long __state)
 	{
-		if (__state != 0 && Stopwatch.GetTimestamp() - __state > FrameBudget.Ticks(Rules.Zones.Value))
-			ghosts.Cooldown(Rules.Cooldown.Value);
+		if (__state != 0 && Stopwatch.GetTimestamp() - __state > FrameBudget.Ticks(Rules.Zones))
+			ghosts.Cooldown(Rules.Cooldown);
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(LocationProxy), "SetLocation")]
@@ -98,7 +98,7 @@ internal static class WorldBudget
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
 	private static void AllInOne_BeginPlacement(ZoneSystem.SpawnMode mode, out bool __state)
 	{
-		__state = Settings.Ready && Rules.Locations.Value > 0;
+		__state = Settings.Ready && Rules.Locations > 0;
 		if (!__state) return;
 		if (mode == ZoneSystem.SpawnMode.Full) ++placing;
 		BeginLocation();
@@ -115,7 +115,7 @@ internal static class WorldBudget
 	[HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "SpawnProxyLocation")]
 	private static void AllInOne_Begin(ZoneSystem __instance, int hash, out bool __state)
 	{
-		__state = Settings.Ready && Rules.Locations.Value > 0;
+		__state = Settings.Ready && Rules.Locations > 0;
 		if (!__state) return;
 		BeginLocation();
 		if (LocationWarmup.Large(__instance.GetLocation(hash))) proxies.Charge(Time.frameCount);
@@ -145,13 +145,14 @@ internal static class WorldBudget
 		// Only defer the proxy. LocationProxy marks its own ZDO as loading and
 		// retries on Update. Never interrupt the authoritative object loop or
 		// delay explicit SetLocation calls made outside a full world placement.
-		if (__result || !current || !ScenePacing.Limited || Rules.Locations.Value <= 0 || (immediate > 0 && placing == 0)) return;
+		if (__result || !current || !ScenePacing.Limited || Rules.Locations <= 0 || (immediate > 0 && placing == 0)) return;
 		var location = __instance.GetLocation(hash);
 		if (location == null) return;
 		int frame = Time.frameCount;
 		var wait = pending.GetOrCreateValue(current);
 		__result = proxies.Delay(frame, immediate > 0, placing > 0, LocationWarmup.Large(location),
-			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations.Value), ref wait.First);
+			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations), ref wait.First,
+			SceneCreation.InBatch && LocationLead.HeavyHouse(location.m_prefabName ?? location.m_name));
 		if (!__result) pending.Remove(current);
 	}
 
@@ -165,8 +166,8 @@ internal static class WorldBudget
 			nextPrune = now + 10;
 			ContainerScanner.Prune();
 		}
-		if (Rules.Sweep.Value == 0) return true;
-		if (now - lastSweep < Rules.Sweep.Value * 0.001f) return false;
+		if (Rules.Sweep == 0) return true;
+		if (now - lastSweep < Rules.Sweep * 0.001f) return false;
 		lastSweep = now;
 		return true;
 	}
@@ -176,7 +177,7 @@ internal static class WorldBudget
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(Game), "CollectResourcesCheckPeriodic")]
 	private static bool AllInOne_DeferCollection(Game __instance)
 	{
-		if (!Settings.Dedicated || !Rules.Unload.Value || !ZNet.instance ||
+		if (!Settings.Dedicated || !Rules.Unload.Active() || !ZNet.instance ||
 			(DateTime.Now - __instance.m_lastCollectResources).TotalSeconds < 3599) return true;
 		if (deferred >= 0) return false;
 		if (ZNet.instance.m_peers.Count == 0) return true;
@@ -199,8 +200,8 @@ internal static class WorldBudget
 		}
 		if (ZNet.instance.m_peers.Count != 0) empty = -1;
 		else if (empty < 0) empty = now;
-		float limit = Rules.MaxDelay.Value * 3600;
-		if (Rules.Unload.Value && (empty < 0 || now - empty < 120) && (limit == 0 || now - deferred < limit)) return;
+		float limit = Rules.MaxDelay * 3600;
+		if (Rules.Unload.Active() && (empty < 0 || now - empty < 120) && now - deferred < limit) return;
 		deferred = empty = -1;
 		game.CollectResources(displayMessage: true);
 	}

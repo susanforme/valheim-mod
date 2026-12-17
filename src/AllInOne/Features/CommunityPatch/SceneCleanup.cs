@@ -45,8 +45,8 @@ internal static class SceneCleanup
 		SceneCreation.Reset();
 	}
 
-	[HarmonyPriority(Priority.Last)]
-	internal static bool Prefix(ZNetScene __instance, List<ZDO> currentNearObjects, List<ZDO> currentDistantObjects, bool __runOriginal)
+	[HarmonyPrefix, HarmonyPriority(Priority.Last)]
+	internal static bool AllInOne_Remove(ZNetScene __instance, List<ZDO> currentNearObjects, List<ZDO> currentDistantObjects, bool __runOriginal)
 	{
 		if (!__runOriginal || draining) return false;
 		if (Stale.Count > 0 && !ReferenceEquals(scene, __instance)) Clear();
@@ -60,8 +60,8 @@ internal static class SceneCleanup
 		// The interval gates full scans only. Drain existing work every scene
 		// tick, so a queue cannot be starved by new objects or the sweep delay.
 		if (!sweep && limited && cursor == Stale.Count) return false;
-		int ms = limited ? Rules.Removal.Value : 0;
-		int limit = limited ? Rules.UnloadLimit.Value : 0;
+		int ms = limited ? Rules.Removal : 0;
+		int limit = limited ? Rules.UnloadLimit : 0;
 		double remaining = ms > 0 ? FrameBudget.RemainingMs : double.PositiveInfinity;
 		var work = ms > 0 ? FrameBudget.Enter() : default;
 		draining = true;

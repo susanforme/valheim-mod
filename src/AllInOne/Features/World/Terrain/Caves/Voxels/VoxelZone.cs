@@ -326,6 +326,7 @@ internal partial class VoxelZone
 		{
 			return;
 		}
+		using var trace = FrameTrace.Measure(Phase.CaveDensity);
 		float[] array = reusable ?? new float[NX * NY * NZ];
 		var timer = PerformanceMetrics.Start();
 		bool parallel = CaveWork.Fill(_heights, array, Origin.y, NY);

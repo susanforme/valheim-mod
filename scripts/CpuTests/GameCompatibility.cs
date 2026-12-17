@@ -242,9 +242,30 @@ static class GameCompatibility
             var (il, code) = Bindings.ReadBody(game, method, new DynamicMethod(name, typeof(void), Type.EmptyTypes));
             var type = plugin.GetType("AllInOne." + patch, true);
             var apply = type.GetMethod(rewrite, declared | BindingFlags.Static);
+            if (rewrite.StartsWith("AllInOne_") && !apply.IsDefined(typeof(HarmonyTranspiler)))
+                throw new Exception("Missing HarmonyTranspiler on " + apply);
             var args = apply.GetParameters().Select(p => p.ParameterType == typeof(ILGenerator) ? (object)il :
                 p.ParameterType == typeof(MethodBase) ? (object)method : code).ToArray();
             var result = ((IEnumerable<CodeInstruction>)apply.Invoke(null, args)).ToList();
+            if (rewrite == "AllInOne_Items")
+            {
+                int i = result.FindIndex(op => op.operand is MethodInfo { Name: "Instantiate" } m &&
+                    m.DeclaringType?.FullName == "SoftReferenceableAssets.SoftReferenceUtility");
+                if (i < 2 || i + 7 >= result.Count || method.GetParameters()[0].ParameterType != typeof(ZoneSystem.ZoneLocation) ||
+                    result[i - 2].operand is not MethodInfo { Name: "Begin" } || result[i - 1].opcode != OpCodes.Stloc ||
+                    result[i + 1].opcode != OpCodes.Ldloc || !Equals(result[i - 1].operand, result[i + 1].operand) ||
+                    result[i + 2].opcode != OpCodes.Ldarg_1 || result[i + 3].operand is not MethodInfo { Name: "EndClone" } ||
+                    result[i + 6].opcode != OpCodes.Ldc_I4_1 || result[i + 7].operand is not MethodInfo { Name: "ActivateProxy" } ||
+                    result.Count(op => op.operand is MethodInfo { Name: "SetActive" }) != 3)
+                    throw new Exception("Proxy timers must preserve the clone and all three template toggles.");
+            }
+            if (rewrite == "AllInOne_Near")
+            {
+                int divisor = result.FindIndex(op => op.operand is MethodInfo { Name: "Divisor" });
+                if (divisor < 2 || result[divisor - 2].operand is not MethodInfo { Name: "get_Count" } ||
+                    result[divisor - 1].opcode != OpCodes.Dup || result[divisor + 1].opcode != OpCodes.Div)
+                    throw new Exception("Near count not preserved for the game's burst calculation.");
+            }
             var callOwner = type.Name switch
             {
                 "Player_AutoPickup_PreventAutoPickupInExtraSlots" => plugin.GetType("AllInOne.InventoryFeatures.AutomaticPickup", true),
@@ -285,9 +306,18 @@ static class GameCompatibility
         Verify(typeof(BaseAI), "CanSenseTarget", "CommunityPatch.AiPerception", "AllInOne_SenseTranspiler", "Skip");
         Verify(typeof(Pathfinding), "GetPath", "CommunityPatch.PathTiles", "Transpiler", "Touch");
         Verify(typeof(ZNetScene), "CreateDestroyObjects", "CommunityPatch.SceneQueries", "Transpiler", "Find");
-        Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "AllInOne_Near", "Limit", "Divisor");
+        Verify(typeof(ZNetScene), "Update", "CommunityPatch.SceneCreation", "AllInOne_SceneInterval", "Interval");
+        Verify(typeof(ZNetScene), "CreateObject", "CommunityPatch.WorldFrameTimings", "AllInOne_ObjectCalls", "Lookup", "Clone");
+        var awake = plugin.GetType("AllInOne.CommunityPatch.SceneAwakeTimings", true)
+            .GetMethod("AllInOne_Components", declared | BindingFlags.Static);
+        var callbacks = ((IEnumerable<MethodBase>)awake.Invoke(null, null)).ToArray();
+        if (!awake.IsDefined(typeof(HarmonyTargetMethods)) || callbacks.Length != 5 ||
+            callbacks.Any(m => m.IsStatic || m.GetParameters().Length != 0 || m.Name != "Awake"))
+            throw new Exception("Expected five instance Awake targets for creation timing.");
+        Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "AllInOne_Near", "Limit", "Divisor", "NearCreated");
         Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "AllInOne_Distant", "LimitDistant", "LimitDistant");
-        Verify(typeof(ZoneSystem), "SpawnLocation", "CommunityPatch.WorldFrameTimings", "Items", "Instantiate");
+        Verify(typeof(ZoneSystem), "SpawnLocation", "CommunityPatch.WorldFrameTimings", "AllInOne_Items",
+            "Instantiate", "EndClone", "ActivateProxy");
         Verify(typeof(ZoneSystem), "PlaceVegetation", "CommunityPatch.VegetationSamples", "Transpiler", "Maximum", "Average", "Blocked");
         Verify(typeof(HeightmapBuilder), "Build", "CommunityPatch.TerrainJobs", "Transpiler", "Fill");
         Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "AllInOne_Collision", "Assign", "AllInOne_TryIndices");

@@ -18,6 +18,85 @@ for (int i = 0; i < 15; ++i)
 Check(!turn.Take(true, 11, 10, 0), "vanilla cap");
 Check(!turn.Take(false, 1, 10, 0), "empty distant list");
 
+var hint = new ScenePacingHint();
+hint.Complete(4986, 2, 5200);
+Check(hint.Fits(5.5) && !hint.Fits(12) && !hint.Fits(double.NaN), "catch-up must fit a short frame");
+Check(hint.Interval(5.5) > 1f / 46 && hint.Interval(5.5) < 1f / 45, "estimated CPU load guard");
+hint.Complete(5000, 1, 20000);
+Check(!hint.Ready, "a costly pass must not accelerate");
+hint.Complete(5000, 0, 250);
+Check(!hint.Ready, "unready zones must not trigger extra scans");
+hint.Complete(137, 10, 1000);
+Check(!hint.Ready, "small queue");
+hint.Complete(138, 10, 1000);
+Check(hint.Ready, "large queue");
+Check(hint.Interval(5) == 1f / 60 && hint.Interval(30) == ScenePacingHint.Normal &&
+    hint.Interval(5) == ScenePacingHint.Normal, "wait for normal pass after a hitch");
+
+// Deterministic load model, not an FPS measurement. Each third call is an
+// indivisible 4.7 ms object. The next frame includes this pass's actual cost.
+(int Count, int Passes, int PeakUs) Drain(bool accelerate, int baseUs)
+{
+    FrameBudget.Reset();
+    var pacing = new ScenePacingHint();
+    int total = 0, passes = 0, peak = 0, previous = baseUs, timer = 0;
+    for (int elapsed = 0; elapsed < 8_000_000; elapsed += previous)
+    {
+        FrameBudget.Advance(++Time.frameCount, previous / 1000d, 4, false);
+        timer += previous;
+        var interval = accelerate ? pacing.Interval(previous / 1000d) : ScenePacingHint.Normal;
+        bool boost = accelerate && pacing.Fits(previous / 1000d);
+        previous = baseUs;
+        if (timer < interval * 1_000_000) continue;
+        timer = 0;
+        passes++;
+        var work = new CreationBudget(4, 12);
+        work.Start(1, FrameBudget.CreationMs(boost, 4));
+        int spent = 0, count = 0;
+        do
+        {
+            spent += ++total % 3 == 0 ? 4700 : 180;
+            count++;
+        } while (count < work.Limit(40, spent + 1));
+        pacing.Complete(5000 - total + count, count, 900 + spent);
+        previous += 900 + spent;
+        peak = Math.Max(peak, previous);
+    }
+    FrameBudget.Reset();
+    return (total, passes, peak);
+}
+var normal = Drain(false, 5500);
+var faster = Drain(true, 5500);
+Check(faster.Count > normal.Count && faster.PeakUs <= normal.PeakUs &&
+    (faster.Passes - normal.Passes) * 5960 <= 640000, "bounded catch-up");
+Check(Drain(true, 18000) == Drain(false, 18000), "no extra load on slow frames");
+Console.WriteLine($"Synthetic 8 s near queue: {normal} -> {faster} (calls, passes, peak us)");
+
+var scan = new NearPrefabScan();
+var pending = new ZDO(1) { Created = false };
+for (int i = 0; i < 5000; i++)
+    Check(!scan.Skip(pending), "visible prefab filtered out");
+Check(ZNetScene.instance.Reads == 1 && ZNet.instance.Reads == 1, "repeated lookup inside one scan");
+pending.Prefab = 2;
+Check(scan.Skip(pending) && !pending.Created, "missing prefab must be preserved without claiming it");
+ZNetScene.instance.Known = 2;
+Check(!scan.Skip(pending), "do not cache missing prefabs");
+ZNetScene.instance.Known = 1;
+scan = default;
+Check(scan.Skip(pending), "no positive result across scans");
+pending.Persistent = false;
+Check(!scan.Skip(pending), "nonpersistent object");
+pending.Persistent = true;
+ZNet.instance.Server = false;
+scan = default;
+Check(!scan.Skip(pending), "client must not apply server-only preservation");
+ZNet.instance.Server = true;
+Performance.Preserve.Value = false;
+scan = default;
+Check(!scan.Skip(pending), "preservation disabled");
+pending.Created = true;
+Check(scan.Skip(pending), "already created");
+
 var scene = new ZNetScene();
 ZDO[] Fill(int count)
 {
@@ -28,12 +107,12 @@ ZDO[] Fill(int count)
 }
 void Sweep(List<ZDO> near = null, List<ZDO> distant = null)
 {
-    Check(!SceneCleanup.Prefix(scene, near ?? [], distant ?? [], true), "duplicate vanilla cleanup");
+    Check(!SceneCleanup.AllInOne_Remove(scene, near ?? [], distant ?? [], true), "duplicate vanilla cleanup");
     Time.frameCount += 256;
 }
 
 Settings.Dedicated = true;
-Rules.Removal.Value = 2;
+Rules.Removal = 2;
 var records = Fill(9);
 Sweep();
 Check(scene.m_instances.Count == 7, "headless time cap");
@@ -50,8 +129,8 @@ Sweep();
 Check(scene.m_instances.Count == 4, "backlog must drain between scans");
 
 WorldBudget.Scan = true;
-Rules.Removal.Value = 0;
-Rules.UnloadLimit.Value = 1;
+Rules.Removal = 0;
+Rules.UnloadLimit = 1;
 int reads = Stopwatch.Reads;
 Fill(5);
 Sweep();
@@ -77,8 +156,8 @@ Check(scene.m_instances.Count == 0, "loading bypass");
 
 Player.m_localPlayer = new();
 WorldBudget.Scan = true;
-Rules.Removal.Value = 4;
-Rules.UnloadLimit.Value = 0;
+Rules.Removal = 4;
+Rules.UnloadLimit = 0;
 FrameBudget.Advance(Time.frameCount, 10, 2, false);
 using (FrameBudget.Enter()) Stopwatch.Now += 3000;
 Fill(6);

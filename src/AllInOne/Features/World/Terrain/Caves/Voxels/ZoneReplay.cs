@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using AllInOne.CommunityPatch;
 using AllInOne.Terrain.Caves.Digging;
 using AllInOne.Terrain.Caves.Util;
 using UnityEngine;
@@ -112,6 +113,8 @@ internal static partial class VoxelWorld
 		return flag;
 	}
 
+	private static RestoreBudget restores;
+
 	internal static void PollComp(TerrainComp compiler)
 	{
 		if (!Settings.Ready) return;
@@ -122,8 +125,17 @@ internal static partial class VoxelWorld
 		if (LastRev.TryGetValue(key, out var previous) && previous.Uid == data.m_uid &&
 			previous.Revision == data.DataRevision) return;
 
+		var bytes = data.GetByteArray(CarveData.ZdoKey);
+		var cache = Cache(key);
+		// Return before decoding or acknowledging a revision. TerrainComp.Update
+		// will read the latest ZDO again, including any intervening removal.
+		if (cache.Payload == null && bytes?.Length > 8 && Rules.TerrainJobs.Active() && FrameBudget.Adaptive && ScenePacing.Limited &&
+			ZNet.instance && compiler.m_hmap && GetZone(compiler.m_hmap)?.Operations.Count is null or 0 &&
+			!restores.Allow(Time.frameCount, TerrainRebuilds.Nearby(compiler.m_hmap),
+				FrameBudget.RemainingMs <= 0, ref cache.Waiting)) return;
+		cache.Waiting = null;
 		SectorProbes.Remove(key);
-		if (!TryApplyData(compiler, key))
+		if (!TryApplyData(compiler, bytes, cache))
 		{
 			FailedAttempts.TryGetValue(key, out var attempts);
 			if (attempts < MaxApplyAttempts)
@@ -137,10 +149,8 @@ internal static partial class VoxelWorld
 		FailedAttempts.Remove(key);
 	}
 
-	private static bool TryApplyData(TerrainComp terrainCompiler, long zoneKey)
+	private static bool TryApplyData(TerrainComp terrainCompiler, byte[]? byteArray, ZoneOps zoneOps)
 	{
-		byte[] byteArray = terrainCompiler.m_nview.GetZDO().GetByteArray(CarveData.ZdoKey);
-		ZoneOps zoneOps = Cache(zoneKey);
 		if (SamePayload(zoneOps.Payload, byteArray))
 		{
 			return true;
@@ -175,7 +185,7 @@ internal static partial class VoxelWorld
 
 	private static bool ApplyData(TerrainComp terrainCompiler, byte[]? bytes, ZoneOps cache)
 	{
-		using var restore = FrameTrace.Measure(Phase.CaveRestore);
+		using var restore = new FrameTrace.Budgeted(Phase.CaveRestore);
 		Heightmap hmap = terrainCompiler.m_hmap;
 		if (hmap == null)
 		{

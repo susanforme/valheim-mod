@@ -72,7 +72,7 @@ internal static class ModHooks
 			if (sector == null) return;
 			text = AccessTools.DeclaredField(sector, "minimapSectorText");
 			if (text?.IsStatic == true)
-				Hook(AccessTools.Inner(sector, "PatchMinimapSectorUpdate"), "Postfix", Type.EmptyTypes, nameof(Sector));
+				Hook(AccessTools.Inner(sector, "PatchMinimapSectorUpdate"), "Postfix", Type.EmptyTypes, nameof(AllInOne_Sector));
 		});
 		AttachPlugin(Levels, assembly => SpawnTimings.Attach(harmony, assembly));
 	}
@@ -133,14 +133,15 @@ internal static class ModHooks
 		return true;
 	}
 
-	private static bool Sector()
+	[HarmonyPrefix]
+	private static bool AllInOne_Sector()
 	{
-		if (!Performance.Sector.Value || Performance.Refresh.Value <= 0) return true;
+		if (!Performance.Sector.Value) return true;
 		object current = text.GetValue(null);
 		float now = Time.unscaledTime;
 		if (current != null && current == label && now < nextText) return false;
 		label = current;
-		nextText = now + Performance.Refresh.Value;
+		nextText = now + Performance.Refresh;
 		return true;
 	}
 }

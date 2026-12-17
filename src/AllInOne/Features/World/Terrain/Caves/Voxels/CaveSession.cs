@@ -36,6 +36,7 @@ internal static partial class VoxelWorld
 		FailedAttempts.Clear();
 		SectorProbes.Clear();
 		OpCache.Clear();
+		restores = default;
 		_origin = 0;
 		LastSwingPrunedVolume = 0;
 		_lastEffectTime = -99;

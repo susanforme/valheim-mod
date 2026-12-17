@@ -48,20 +48,20 @@ internal partial class VoxelZone
 
 	private void CarveDensity(CarveOp operation, bool markDirty)
 	{
-		ApplyOpDensity(operation, 0, NX - 1, 0, NZ - 1, dryRun: false);
-		if (ComputeOpBounds(operation, 0, NX - 1, 0, NZ - 1, ownedOnly: true, out var minX, out var _, out var minZ, out var _, out var _, out var _))
+		// The ghost ring only receives dirty marks. Intersect the same bounds
+		// with the owned columns for density writes and low-edge propagation.
+		if (!ComputeOpBounds(operation, 0, NX - 1, 0, NZ - 1, false,
+			out int x, out int y, out int z, out int endX, out int endY, out int endZ)) return;
+		int firstX = Math.Max(x, 1), lastX = Math.Min(endX, _ownedMaximumX);
+		int firstZ = Math.Max(z, 1), lastZ = Math.Min(endZ, _ownedMaximumZ);
+		if (firstX <= lastX && firstZ <= lastZ)
 		{
-			WritesLowX |= minX <= 2;
-			WritesLowZ |= minZ <= 2;
+			ApplySamples(operation, firstX, y, firstZ, lastX, endY, lastZ, false);
+			WritesLowX |= firstX <= 2;
+			WritesLowZ |= firstZ <= 2;
 		}
-		if (ComputeOpBounds(operation, 0, NX - 1, 0, NZ - 1, ownedOnly: false, out var minX2, out var minY2, out var minZ2, out var maxX2, out var maxY2, out var maxZ2))
-		{
-			MarkSampleRange(_carvedChunks, minX2, minY2, minZ2, maxX2, maxY2, maxZ2);
-			if (markDirty)
-			{
-				MarkSampleRange(_dirty, minX2, minY2, minZ2, maxX2, maxY2, maxZ2);
-			}
-		}
+		MarkSampleRange(_carvedChunks, x, y, z, endX, endY, endZ);
+		if (markDirty) MarkSampleRange(_dirty, x, y, z, endX, endY, endZ);
 	}
 
 	internal static float OpExtentXZ(CarveOp operation)
@@ -126,6 +126,13 @@ internal partial class VoxelZone
 
 	private bool ApplyOpDensity(CarveOp operation, int minimumColumnX, int maximumColumnX, int minimumColumnZ, int maximumColumnZ, bool dryRun)
 	{
+		return ComputeOpBounds(operation, minimumColumnX, maximumColumnX, minimumColumnZ, maximumColumnZ, true,
+			out int x, out int y, out int z, out int endX, out int endY, out int endZ) &&
+			ApplySamples(operation, x, y, z, endX, endY, endZ, dryRun);
+	}
+
+	private bool ApplySamples(CarveOp operation, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, bool dryRun)
+	{
 		float radius = operation.Radius;
 		Vector3 vector = Vector3.down;
 		Vector3 rhs = Vector3.right;
@@ -141,10 +148,6 @@ internal partial class VoxelZone
 			rhs.Normalize();
 			rhs2 = Vector3.Cross(vector, rhs);
 		}
-		if (!ComputeOpBounds(operation, minimumColumnX, maximumColumnX, minimumColumnZ, maximumColumnZ, ownedOnly: true, out var minX, out var minY, out var minZ, out var maxX, out var maxY, out var maxZ))
-		{
-			return false;
-		}
 		int num = maxX - minX + 1;
 		if (operation.IsPlane)
 		{
@@ -156,6 +159,7 @@ internal partial class VoxelZone
 		for (int i = minY; i <= maxY; i++)
 		{
 			float num2 = Origin.y + (float)i * 1f;
+			if (isCarve && num2 < operation.FloorHeight) continue;
 			for (int j = minZ; j <= maxZ; j++)
 			{
 				float num3 = Origin.z + (float)j * HorizontalSpacing;
@@ -169,15 +173,14 @@ internal partial class VoxelZone
 					switch ((VoxelOpType)operation.Type)
 					{
 					case VoxelOpType.Carve:
-						if (!(num2 < operation.FloorHeight))
+					{
+						float num12 = (operation.IsBox ? BoxDistance(operation, num5, num2, num3) : (ShapeDistance(operation, num5, num2, num3) - radius));
+						if (num12 < num7)
 						{
-							float num12 = (operation.IsBox ? BoxDistance(operation, num5, num2, num3) : (ShapeDistance(operation, num5, num2, num3) - radius));
-							if (num12 < num7)
-							{
-								num8 = num12;
-							}
+							num8 = num12;
 						}
 						break;
+					}
 					case VoxelOpType.Fill:
 					{
 						float num20 = radius - ShapeDistance(operation, num5, num2, num3);
@@ -236,33 +239,32 @@ internal partial class VoxelZone
 						break;
 					}
 					case VoxelOpType.Scoop:
-						if (!(num2 < operation.FloorHeight))
+					{
+						Vector3 vector2 = new Vector3(num5, num2, num3) - operation.Point;
+						float num13 = Vector3.Dot(vector2, vector);
+						Vector3 lhs = vector2 - num13 * vector;
+						float num16;
+						if (operation.IsCube)
 						{
-							Vector3 vector2 = new Vector3(num5, num2, num3) - operation.Point;
-							float num13 = Vector3.Dot(vector2, vector);
-							Vector3 lhs = vector2 - num13 * vector;
-							float num16;
-							if (operation.IsCube)
-							{
-								float a = Mathf.Abs(Vector3.Dot(lhs, rhs));
-								float b = Mathf.Abs(Vector3.Dot(lhs, rhs2));
-								float num14 = Mathf.Abs(num13) / operation.Depth;
-								float num15 = Mathf.Max(a, b) / radius;
-								num16 = ((num14 >= num15) ? ((num14 - 1f) * operation.Depth) : ((num15 - 1f) * radius));
-							}
-							else
-							{
-								float num17 = num13 / operation.Depth;
-								float num18 = lhs.magnitude / radius;
-								float num19 = Mathf.Sqrt(num17 * num17 + num18 * num18);
-								num16 = ((num19 > 0.0001f) ? ((num19 - 1f) * vector2.magnitude / num19) : (0f - Mathf.Min(operation.Depth, radius)));
-							}
-							if (num16 < num7)
-							{
-								num8 = num16;
-							}
+							float a = Mathf.Abs(Vector3.Dot(lhs, rhs));
+							float b = Mathf.Abs(Vector3.Dot(lhs, rhs2));
+							float num14 = Mathf.Abs(num13) / operation.Depth;
+							float num15 = Mathf.Max(a, b) / radius;
+							num16 = ((num14 >= num15) ? ((num14 - 1f) * operation.Depth) : ((num15 - 1f) * radius));
+						}
+						else
+						{
+							float num17 = num13 / operation.Depth;
+							float num18 = lhs.magnitude / radius;
+							float num19 = Mathf.Sqrt(num17 * num17 + num18 * num18);
+							num16 = ((num19 > 0.0001f) ? ((num19 - 1f) * vector2.magnitude / num19) : (0f - Mathf.Min(operation.Depth, radius)));
+						}
+						if (num16 < num7)
+						{
+							num8 = num16;
 						}
 						break;
+					}
 					case VoxelOpType.Smooth:
 					{
 						int num9 = (j - minZ) * num + (k - minX);
@@ -431,7 +433,7 @@ internal partial class VoxelZone
 		_smoothFloors[columnIndex] = float.NaN;
 	}
 
-	private static float BoxDistance(CarveOp operation, float worldX, float worldY, float worldZ)
+	private static float BoxDistance(in CarveOp operation, float worldX, float worldY, float worldZ)
 	{
 		float a = Mathf.Abs(worldX - operation.Point.x) - operation.Direction.x;
 		float a2 = Mathf.Abs(worldY - operation.Point.y) - operation.Direction.y;
@@ -439,7 +441,7 @@ internal partial class VoxelZone
 		return Mathf.Max(a, Mathf.Max(a2, b));
 	}
 
-	private static float ShapeDistance(CarveOp operation, float worldX, float worldY, float worldZ)
+	private static float ShapeDistance(in CarveOp operation, float worldX, float worldY, float worldZ)
 	{
 		float num = worldX - operation.Point.x;
 		float num2 = worldY - operation.Point.y;

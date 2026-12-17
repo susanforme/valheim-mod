@@ -32,7 +32,15 @@ internal static class LocationWarmup
 	}
 
 	internal static bool Large(ZoneSystem.ZoneLocation location) => location != null &&
-		LocationLead.Large(location.m_exteriorRadius, location.m_interiorRadius, location.m_unique);
+		LocationLead.Large(location.m_exteriorRadius, location.m_interiorRadius, location.m_unique,
+			location.m_prefabName ?? location.m_name);
+
+	internal static bool Held(SoftReference<GameObject> prefab)
+	{
+		foreach (var lease in assets)
+			if (!lease.Room && lease.Asset.m_assetID == prefab.m_assetID) return true;
+		return false;
+	}
 
 	private static void Release(int index)
 	{
@@ -62,9 +70,9 @@ internal static class LocationWarmup
 	// Look only at the already sorted, still-pending scene list. Do not retain
 	// pooled ZDOs or modify the order, quota, Created flag or ownership.
 	[HarmonyPostfix, HarmonyPatch(typeof(ZNetScene), "CreateObjectsSorted")]
-	private static void Pending(ZNetScene __instance)
+	private static void AllInOne_Pending(ZNetScene __instance)
 	{
-		if (!world || unavailable || waitingHash != 0 || !Settings.Ready || Rules.Locations.Value <= 0 ||
+		if (!world || unavailable || waitingHash != 0 || !Settings.Ready || Rules.Locations <= 0 ||
 			!ZNet.instance || ZNet.instance.IsServer() || !world.m_locationProxyPrefab || FrameBudget.RemainingMs <= 0) return;
 		var waiting = __instance.m_tempCurrentObjects2;
 		if (waiting.Count == 0) return;
@@ -81,7 +89,7 @@ internal static class LocationWarmup
 	}
 
 	[HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "Update")]
-	private static void Tick(ZoneSystem __instance)
+	private static void AllInOne_Tick(ZoneSystem __instance)
 	{
 		if (!ReferenceEquals(world, __instance))
 		{
@@ -90,7 +98,7 @@ internal static class LocationWarmup
 		}
 		if (unavailable) return;
 		var net = ZNet.instance;
-		if (!Settings.Ready || Rules.Locations.Value <= 0 || !net || net.HaveStopped ||
+		if (!Settings.Ready || Rules.Locations <= 0 || !net || net.HaveStopped ||
 			ZNet.GetConnectionStatus() != ZNet.ConnectionStatus.Connected)
 		{
 			if (assets.Count != 0 || leads.Count != 0 || waitingHash != 0) Reset();

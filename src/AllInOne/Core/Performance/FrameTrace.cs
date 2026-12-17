@@ -7,9 +7,9 @@ namespace AllInOne;
 
 internal enum Phase
 {
-	SpawnZone, PlaceLocations, SpawnLocation, SpawnProxyLocation, LocationInstantiate, PlaceVegetation,
+	SpawnZone, PlaceLocations, SpawnLocation, SpawnProxyLocation, ProxyInstantiate, ProxyActivate, LocationInstantiate, PlaceVegetation,
 	CreateDestroyObjects, FindSectorObjects, CreateObjects, CreateObjectsSorted, CreateDistantObjects, NearObject, DistantObject, RemoveObjects,
-	CaveRestore, CaveDecode, CaveReplay, CaveNeighbors, CaveMesh, CaveChunk, CaveSurface, CaveClip, WaterFlow,
+	CaveRestore, CaveDecode, CaveReplay, CaveGrid, CaveDensity, CaveCarve, CaveNeighbors, CaveMesh, CaveChunk, CaveSurface, CaveClip, WaterFlow,
 	SnapPoints, RecipeCache, RecipeFilter, ShipMapInject, ShipMapSave, TransportCapture, TransportArrival,
 	Regenerate, RebuildCollisionMesh, RebuildRenderMesh, CompassDraw, CompassScale, CompassTitles,
 	CompassIcons, CompassFocus, CompassGlyphs,
@@ -55,6 +55,7 @@ internal static class FrameTrace
 		internal int Index = -1;
 		internal double BudgetMs;
 		internal long BudgetTicks;
+		internal CreationTrace Near, Far;
 		internal int TileCount, Deferred, CreatureCount, Current = -1;
 		internal readonly Creature[] Creatures = new Creature[8];
 		internal readonly Tile[] Tiles = new Tile[24];
@@ -67,6 +68,7 @@ internal static class FrameTrace
 			Index = index;
 			TileCount = Deferred = CreatureCount = 0;
 			BudgetMs = BudgetTicks = 0;
+			Near = Far = default;
 			Current = -1;
 		}
 	}
@@ -251,6 +253,13 @@ internal static class FrameTrace
 		s.Y = y;
 	}
 
+	internal static void Creation(Phase phase, CreationTrace peak)
+	{
+		var frame = CurrentFrame();
+		if (phase == Phase.NearObject) frame.Near = peak;
+		else if (phase == Phase.DistantObject) frame.Far = peak;
+	}
+
 	internal static void Backlog(Phase phase, int pending)
 	{
 		if (PerformanceMetrics.Enabled) Frames[Time.frameCount & 1].Samples[(int)phase].Pending = pending;
@@ -328,6 +337,8 @@ internal static class FrameTrace
 			if (s.Mode != null) details.Append(' ').Append(s.Mode);
 			if (s.Prefab != null) details.Append(' ').Append(s.Prefab);
 		}
+		frame.Near.Append(details, Phase.NearObject, ms);
+		frame.Far.Append(details, Phase.DistantObject, ms);
 		for (int i = 0; i < frame.TileCount; ++i)
 		{
 			ref var tile = ref frame.Tiles[i];

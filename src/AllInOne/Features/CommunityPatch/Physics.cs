@@ -62,12 +62,13 @@ internal static class RestingObjects
 	private static void Prefix(StaticPhysics __instance, float time, out bool __state) =>
 		__state = !__instance.m_falling && time > __instance.m_updateTime;
 
-	private static void Postfix(StaticPhysics __instance, float time, bool __state, bool __runOriginal)
+	[HarmonyPostfix]
+	private static void AllInOne_Resting(StaticPhysics __instance, float time, bool __state, bool __runOriginal)
 	{
 		if (!__state || !__runOriginal || __instance.m_falling || !Performance.Static.Active()) return;
-		float interval = Performance.Interval.Value;
+		float interval = Performance.Interval;
 		// Stable staggering avoids adding work to Unity's random stream.
-		if (interval > 0) __instance.m_updateTime = time + interval * (0.75f + (__instance.GetInstanceID() & 255) / 510f);
+		__instance.m_updateTime = time + interval * (0.75f + (__instance.GetInstanceID() & 255) / 510f);
 	}
 }
 
@@ -106,13 +107,14 @@ internal static class Drift
 	private sealed class Kind { internal bool Floating; }
 	private static readonly ConditionalWeakTable<ZSyncTransform, Kind> Kinds = new();
 
-	private static void Prefix(ZSyncTransform __instance)
+	[HarmonyPrefix]
+	private static void AllInOne_Drift(ZSyncTransform __instance)
 	{
 		var sync = __instance;
 		if (!sync.m_wasOwner || !sync.m_syncPosition || sync.m_characterParentSync || !sync.m_body ||
 			sync.m_character || sync.m_projectile || !Performance.Floating.Active()) return;
-		float step = Performance.Step.Value * 0.01f;
-		if (step <= 0 || !sync.m_nview || !sync.m_nview.IsValid() || !sync.m_nview.IsOwner()) return;
+		float step = Performance.Step * 0.01f;
+		if (!sync.m_nview || !sync.m_nview.IsValid() || !sync.m_nview.IsOwner()) return;
 		if (!Kinds.TryGetValue(sync, out var kind))
 		{
 			kind = new Kind { Floating = sync.GetComponent<Floating>() && !sync.GetComponent<Ship>() &&

@@ -36,25 +36,26 @@ internal static class TerrainRebuilds
 	// until the game runs CustomLateUpdate again. Further Pokes then coalesce.
 	// Direct edits, Poke(1), OnEnable and ForceGenerateAll never pass this gate.
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch("CustomLateUpdate")]
-	private static bool Queued(Heightmap __instance)
+	private static bool AllInOne_Queued(Heightmap __instance)
 	{
 		if (__instance.m_doLateUpdate != 2 || !compatible || !Settings.Ready ||
-			Rules.QueuedTiles.Value <= 0 || !ZNet.instance || __instance.IsDistantLod) return true;
+			Rules.QueuedTiles <= 0 || !ZNet.instance || __instance.IsDistantLod) return true;
 		if (!Settings.Dedicated && (!Player.m_localPlayer || Player.m_localPlayer.IsTeleporting())) return true;
 		var tile = tiles.GetOrCreateValue(__instance);
 		int now = Time.frameCount;
 		bool nearby = Nearby(__instance);
 		// Full regeneration also publishes collision and invalidates attached
 		// pieces. Only distant paint may wait on a client display preference.
-		bool wait = Client.DisplayWork.WaitForPaint(now, __instance.m_regenRequest == Heightmap.RegenRequest.PaintOnly,
-			nearby, ref tile.Waiting);
-		bool run = !wait && budget.Allow(now, Rules.QueuedTiles.Value, nearby, ref tile.Waiting);
+		bool paint = __instance.m_regenRequest == Heightmap.RegenRequest.PaintOnly;
+		bool wait = Client.DisplayWork.WaitForPaint(now, paint, nearby, ref tile.Waiting);
+		bool run = !wait && budget.Allow(now, Rules.QueuedTiles, nearby, ref tile.Waiting,
+			!paint && !nearby && FrameBudget.RemainingMs <= 0);
 		tile.ChargeRebuild = run && !Settings.Dedicated && FrameBudget.Adaptive;
 		if (!run && PerformanceMetrics.Enabled) FrameTrace.DeferTile();
 		return run;
 	}
 
-	private static bool Nearby(Heightmap map)
+	internal static bool Nearby(Heightmap map)
 	{
 		var center = map.transform.position;
 		float extent = map.m_width * map.m_scale * .5f + 16f;

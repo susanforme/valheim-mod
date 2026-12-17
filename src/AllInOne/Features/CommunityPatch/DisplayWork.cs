@@ -8,11 +8,7 @@ internal static class DisplayWork
 
 	internal static void Reset() => lastLod = lastGrass = -1;
 
-	internal static long Deadline(FrameBudget.Slice slice)
-	{
-		float ms = Rules.DisplayBudget.Value;
-		return slice.Deadline(ms >= .25f && ms <= 10f ? ms : 2);
-	}
+	internal static long Deadline(FrameBudget.Slice slice) => slice.Deadline(2);
 
 	// Test only at work-unit boundaries. An already published mesh or GPU
 	// request is indivisible and keeps its original cleanup path.

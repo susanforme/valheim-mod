@@ -85,6 +85,43 @@ internal static class LegacyModuleConfig
 		saved.Remove(new ConfigDefinition("Sailing.Upgrades.General", "LoggingEnabled"));
 		saved.Remove(new ConfigDefinition("Farming.Planting.General", "EnableDebugMessages"));
 		saved.Remove(new ConfigDefinition("World.Patches.Fixes.Performance", "PerformanceDiagnostics"));
+		// Remove only retired tuning keys. BepInEx otherwise persists every
+		// unbound value, including those that no longer appear in the menu.
+		foreach (var key in new[]
+		{
+			"CreatureLevelLootControlCopyTheMapOnlyWhenItsLevelCirclesAreShown",
+			"BaseGameDistanceCheckWithoutGarbage",
+			"BaseGameFreeUnusedPathFindingTilesSoonerNearTheLinkLimit",
+			"BaseGameThrottleStaticObjectGroundChecks", "BaseGameFloatingObjectsSentLessOften",
+			"BaseGameCreatureWalkAndTurnSpeedsSentLessOften", "BaseGameWorldSaveWithoutTheFullCopy",
+			"HearthBelowReuseDigPreviewFit", "ServerDevcommandsReusePermissionSectionName",
+			"JotunnReuseGamepadButtonNames", "CreatureLevelLootControlMinimapLevelTextAFewTimesPerSecond",
+			"CreatureLevelLootControlAskTheServerForTheTimeLessOften", "HearthBelowSkipIdleZoneSorting",
+			"BaseGameReadTheTranslationTableOnce", "BaseGameBiomeMapOnAllCPUCores"
+		}) saved.Remove(new ConfigDefinition("World.Patches.Fixes", key));
+		foreach (var key in new[]
+		{
+			"StaticObjectGroundCheckInterval", "FloatingObjectSyncStepCm"
+		}) saved.Remove(new ConfigDefinition("World.Patches.BaseGame", key));
+		saved.Remove(new ConfigDefinition("World.Patches.CreatureLevelLootControl", "MinimapLevelRefreshSeconds"));
+		foreach (var key in new[]
+		{
+			"AsyncTerrainCollisionBaking", "ParallelTerrainVertexColors", "ParallelWorldLoading",
+			"ReuseVegetationSamples", "ReuseZDOReads", "ReuseActiveAreaBounds", "ReuseMistPositions",
+			"IndexZoneOccupancy", "IndexLocationZones", "ReuseZDOFieldTable", "AdaptiveWorkCeiling",
+			"FilterDistantAICandidates", "ObjectUnloadTimeBudget", "MergePathTileUpdates",
+			"SelectCollisionHeight", "PruneSupportPairs", "ParallelTerrainSampling", "ParallelSaveSnapshot",
+			"ReuseSceneSectors", "ReuseSpawnQueries", "GroupSupportCallbacks", "IndexObjectDB",
+			"FixPortalDestinationSendDelay", "FixHourlyServerFreeze", "AssetUnloadMaxDelay",
+			"ObjectUnloadFrameBudget", "QueuedTerrainRebuildBudget", "SceneCreationLimit",
+			"SceneCreationBudget", "SpawnBurstDivisor", "GrassRebuildBudget", "DistantTerrainRebuildBudget",
+			"ObjectUnloadSweepInterval", "ZoneGenerationFrameBudget", "ZoneGenerationCooldownTicks",
+			"LocationSpawnBudget"
+		}) saved.Remove(new ConfigDefinition("World.Patches.Fixes.Performance", key));
+		foreach (var key in new[]
+		{
+			"DisplayWorkBudget", "LightFlickerDistance"
+		}) saved.Remove(new ConfigDefinition("World.Patches.ClientConfig", key));
 		saved.Remove(new ConfigDefinition("Network.General", "ReportPatchConflicts"));
 		saved.Remove(new ConfigDefinition("Taming.General", "DebugOutput"));
 		saved.Remove(new ConfigDefinition("Farming.Flora.General", "EnableDebugMessages"));

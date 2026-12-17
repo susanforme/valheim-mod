@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
@@ -31,23 +32,62 @@ internal static class OptionalPortTrader
 internal static class SceneCreation
 {
 	private static CreationBudget batch;
+	internal static bool InBatch => batch.Active;
 	private static bool nearLimit, distantLimit;
+	private static ScenePacingHint hint;
+	private static bool intervalPatched, scanCompatible;
 	private static DistantTurn distantTurn;
 	private static bool admitDistant;
 
 	internal static void Reset()
 	{
 		batch = default;
+		hint = default;
+		scanCompatible = false;
 		distantTurn = default;
 		admitDistant = false;
 	}
 
 	internal static void Report()
 	{
+		scanCompatible = QueryHooks.Exclusive(typeof(ZNetScene).GetMethod("GetPrefab", new[] { typeof(int) })) &&
+			QueryHooks.Compatible(typeof(ZNetScene), "CreateObjectsSorted");
 		if (AllInOnePlugin.Log.DebugEnabled)
-			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sceneHooks", nearLimit, distantLimit,
-				WorldFrameTimings.ItemsPatched, SectorChanges.Tracking, SectorChanges.CanQuery, SectorChanges.Rooms,
-				AiPerception.Compatible, TerrainMeshJobs.ColorsCompatible, TerrainMeshJobs.BakeCompatible));
+			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sceneReport",
+				$"Near={nearLimit} Distant={distantLimit} LocationInstantiate={WorldFrameTimings.ItemsPatched} " +
+				$"ProxyInstantiate={WorldFrameTimings.ProxyPatched} SectorTracking={SectorChanges.Tracking} " +
+				$"SceneQueries={SectorChanges.CanQuery} TraderRooms={SectorChanges.Rooms} AI={AiPerception.Compatible} " +
+				$"VertexColors={TerrainMeshJobs.ColorsCompatible} MeshBake={TerrainMeshJobs.BakeCompatible} " +
+				$"SceneCatchUp={intervalPatched} CreationTrace={WorldFrameTimings.ObjectPatched}"));
+	}
+
+	[HarmonyTranspiler, HarmonyPatch("Update")]
+	private static IEnumerable<CodeInstruction> AllInOne_SceneInterval(IEnumerable<CodeInstruction> instructions)
+	{
+		var code = new List<CodeInstruction>(instructions);
+		intervalPatched = false;
+		var timer = typeof(ZNetScene).GetField("m_createDestroyTimer", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+		var pass = QueryHooks.Unique(typeof(ZNetScene), "CreateDestroyObjects");
+		int index = code.FindIndex(op => op.opcode == OpCodes.Ldc_R4 && Equals(op.operand, ScenePacingHint.Normal));
+		if (index < 1 || index + 1 >= code.Count || timer == null || !code[index - 1].LoadsField(timer) ||
+			code[index + 1].opcode.FlowControl != FlowControl.Cond_Branch ||
+			pass == null || code.FindAll(op => op.Calls(pass)).Count != 1) return code;
+		code[index].opcode = OpCodes.Call;
+		code[index].operand = QueryHooks.Unique(typeof(SceneCreation), nameof(Interval));
+		intervalPatched = true;
+		return code;
+	}
+
+	private static float Interval()
+	{
+		if (!hint.Ready) return ScenePacingHint.Normal;
+		if (!ScenePacing.Limited || Rules.Creation <= 0 || !FrameBudget.Adaptive)
+		{
+			hint = default;
+			return ScenePacingHint.Normal;
+		}
+		float interval = hint.Interval(Time.unscaledDeltaTime * 1000d);
+		return interval < ScenePacingHint.Normal && FrameBudget.RemainingMs > 0 ? interval : ScenePacingHint.Normal;
 	}
 
 	[HarmonyPrefix, HarmonyPatch("CreateObjects")]
@@ -58,15 +98,22 @@ internal static class SceneCreation
 		if (!ScenePacing.Limited)
 		{
 			distantTurn = default;
+			hint = default;
 			return;
 		}
-		batch = new CreationBudget(Rules.Creation.Value, Rules.CreationLimit.Value);
+		batch = new CreationBudget(Rules.Creation, Rules.CreationLimit);
+		if (batch.Waiting && FrameBudget.Adaptive && nearLimit && distantLimit)
+			batch.PassStart = Stopwatch.GetTimestamp();
 	}
 
 	[HarmonyFinalizer, HarmonyPatch("CreateObjects")]
-	private static void AllInOne_FinishBatch(CreationBudget __state)
+	private static void AllInOne_FinishBatch(CreationBudget __state, Exception __exception)
 	{
-		if (batch.Started) FrameBudget.EndShared(Time.frameCount, Stopwatch.GetTimestamp());
+		long end = batch.Started ? Stopwatch.GetTimestamp() : 0;
+		if (batch.Started) FrameBudget.EndShared(Time.frameCount, end);
+		if (__exception == null && batch.PassStart > 0)
+			hint.Complete(batch.Candidates, batch.Created, end - batch.PassStart);
+		else hint = default;
 		batch = __state;
 	}
 
@@ -77,7 +124,9 @@ internal static class SceneCreation
 		if (batch.Waiting)
 		{
 			long start = Stopwatch.GetTimestamp();
-			batch.Start(start, FrameBudget.RemainingMs);
+			bool catchUp = batch.PassStart > 0 && batch.Candidates >= ScenePacingHint.Threshold &&
+				hint.Fits(Time.unscaledDeltaTime * 1000d);
+			batch.Start(start, FrameBudget.CreationMs(catchUp, Rules.AdaptiveCeiling));
 			FrameBudget.Shared.Begin(Time.frameCount, start);
 		}
 		// Preserve the game's type/distance ordering. Finish the critical run
@@ -86,7 +135,11 @@ internal static class SceneCreation
 			zdo.m_tempSortValue <= 16f * 16f);
 	}
 
-	private static int Limit(int original) => batch.Quota(original, false);
+	private static int Limit(int original)
+	{
+		++batch.Created;
+		return batch.Quota(original, false);
+	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch("CreateDistantObjects")]
 	private static void AllInOne_DistantStart(List<ZDO> __0, int __1, int __2)
@@ -132,19 +185,32 @@ internal static class SceneCreation
 		return prefab != 0 && !ZNetScene.instance.GetPrefab(prefab);
 	}
 
-	private static int Divisor() => ScenePacing.Limited ? Rules.Burst.Value : 100;
+	private static int Divisor(int candidates)
+	{
+		batch.Candidates = candidates;
+		return 100;
+	}
+
+	private static bool NearCreated(ZDO data, ref NearPrefabScan scan) =>
+		scanCompatible && batch.Active ? scan.Skip(data) : Created(data);
 
 	[HarmonyTranspiler, HarmonyPatch("CreateObjectsSorted")]
-	private static IEnumerable<CodeInstruction> AllInOne_Near(IEnumerable<CodeInstruction> instructions)
+	private static IEnumerable<CodeInstruction> AllInOne_Near(IEnumerable<CodeInstruction> instructions,
+		ILGenerator generator, MethodBase original)
 	{
-		var code = new List<CodeInstruction>(Protect(instructions));
+		var code = new List<CodeInstruction>(instructions);
+		if (original.GetMethodBody()?.InitLocals != true || !QueryHooks.WithCache<NearPrefabScan>(code, generator,
+			QueryHooks.Unique(typeof(ZDO), "get_Created"), QueryHooks.Unique(typeof(SceneCreation), nameof(NearCreated)), 1))
+			code = new List<CodeInstruction>(Protect(code));
 		nearLimit = ApplyLimit(code, false);
 		for (int i = 1; i + 1 < code.Count; ++i)
 		{
 			if (!code[i].LoadsConstant(100) || code[i + 1].opcode != OpCodes.Div ||
-				code[i - 1].operand is not System.Reflection.MethodInfo { Name: "get_Count" }) continue;
+				code[i - 1].operand is not System.Reflection.MethodInfo { Name: "get_Count" } ||
+				code[i].labels.Count != 0 || code[i].blocks.Count != 0) continue;
 			code[i].opcode = OpCodes.Call;
 			code[i].operand = QueryHooks.Unique(typeof(SceneCreation), nameof(Divisor));
+			code.Insert(i, new CodeInstruction(OpCodes.Dup));
 			break;
 		}
 		return code;

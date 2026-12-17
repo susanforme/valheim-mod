@@ -25,7 +25,7 @@ internal partial class VoxelZone
 		Root.transform.SetParent(heightmap.transform, worldPositionStays: false);
 		Root.layer = _layer;
 		Root.SetActive(value: false);
-		foreach (var op in Operations) CarveDensity(op, markDirty: false);
+		ReplayDensity();
 		MarkNeighborCarves(allowGrow: false);
 		_meshed.Clear();
 		MarkAllDirty();
@@ -124,6 +124,7 @@ internal partial class VoxelZone
 
 	private bool BuildData()
 	{
+		using var trace = FrameTrace.Measure(Phase.CaveGrid);
 		int num = SourceHeightmap.m_width + 1;
 		HorizontalSpacing = SourceHeightmap.m_scale;
 		NX = (NZ = num + 2);
@@ -405,10 +406,7 @@ internal partial class VoxelZone
 		{
 			return;
 		}
-		foreach (CarveOp operation in Operations)
-		{
-			CarveDensity(operation, markDirty: false);
-		}
+		ReplayDensity();
 		MarkNeighborCarves(allowGrow: false);
 		DropChunksOutsideGrid();
 		MarkAllDirty();
@@ -417,6 +415,13 @@ internal partial class VoxelZone
 			RemeshNow();
 			Rescue.EjectBuried(SourceHeightmap.transform.position, _zoneSize);
 		}
+	}
+
+	private void ReplayDensity()
+	{
+		if (Operations.Count == 0) return;
+		using var trace = FrameTrace.Measure(Phase.CaveCarve);
+		foreach (var op in Operations) CarveDensity(op, markDirty: false);
 	}
 
 	private void ReplaceOperations(List<CarveOp> operations)
