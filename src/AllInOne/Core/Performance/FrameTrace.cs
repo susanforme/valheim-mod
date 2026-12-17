@@ -17,14 +17,16 @@ internal enum Phase
 	SpawnCount, FindBaseSpawnPoint, IsSpawnPointGood, HaveInstanceInRange, SpawnLog, Spawn,
 	SpawnInstantiate, SpawnCharacterAwake, SpawnHumanoidAwake, SpawnBaseAIAwake, SpawnEquipItem,
 	SpawnSetLevel, SpawnHumanoidStart, SpawnStartEquip, CllcAwake, CllcLevel, CllcPostfix, UpdateCamera, DisplayCamera, BuildCamera, BlueprintCamera, ArcheryCamera,
-	DiveCamera, AllInOneUpdate, ClientTick, AllInOneLateUpdate, PerformanceLog
+	DiveCamera, AllInOneUpdate, ClientTick, AllInOneLateUpdate, PerformanceLog,
+	MonoFixed, MonoUpdate, MonoLate, ZoneUpdate, NetUpdate, ClutterLate, AutoPickup,
+	BuildingWear, BaseAI, CharacterFixed, SyncFixed, EffectAreaFixed, InstanceDraw, Lights
 }
 
 // Main thread only. Unity reports the interval for frame N at the start of N+1.
 // Other components can already have started recording N+1 before the plugin polls.
 internal static class FrameTrace
 {
-	private struct Sample
+	internal struct Sample
 	{
 		internal int Calls, X, Y, Pending, Collections, Inspected, Hits;
 		internal long Total, Peak, Start;
@@ -71,10 +73,13 @@ internal static class FrameTrace
 
 	private static readonly Frame[] Frames = { new(), new() };
 	private static FrameIntervals intervals;
+	private static StringBuilder details;
+	private static readonly string[] PhaseNames = Enum.GetNames(typeof(Phase));
 	private static int? playingFrame;
 	internal static void Reset()
 	{
 		playingFrame = null;
+		details = null;
 		intervals?.Clear();
 		foreach (var frame in Frames) frame.Clear(-1);
 	}
@@ -288,6 +293,7 @@ internal static class FrameTrace
 		bool continuous = playing && playingFrame == index;
 		playingFrame = playing ? Time.frameCount : null;
 		if (index < 0 || frame.Index != index) return;
+		if (continuous && !Settings.Dedicated) RenderTimings.Accumulate(index, frame.Samples);
 		frame.Index = -1;
 		double duration = Time.unscaledDeltaTime * 1000d;
 		if (continuous)
@@ -295,11 +301,15 @@ internal static class FrameTrace
 				frame.BudgetMs > 0 && frame.BudgetTicks > FrameBudget.Ticks(frame.BudgetMs));
 		bool report = frame.CreatureCount > 0 || frame.Samples[(int)Phase.SpawnHumanoidStart].Calls > 0 ||
 			!Settings.Dedicated && duration >= 25;
-		foreach (var sample in frame.Samples)
-			if (sample.Total >= Stopwatch.Frequency * 4 / 1000) report = true;
+		// The whole engine batches are included in slow traces and foreground
+		// averages. A busy but steady physics tick should not force a log line.
+		long threshold = Stopwatch.Frequency * 4 / 1000;
+		for (int i = 0; !report && i <= (int)Phase.PerformanceLog; ++i)
+			report = frame.Samples[i].Total >= threshold;
 		if (!report || !AllInOnePlugin.Log.DebugEnabled) return;
 
-		var details = new StringBuilder();
+		if (details == null || details.Capacity > 16384) details = new StringBuilder(2048);
+		else details.Clear();
 		double ms = 1000d / Stopwatch.Frequency;
 		if (frame.BudgetMs > 0)
 			details.Append(Loc.T("CommunityPatch.perf.budget", frame.BudgetTicks * ms, frame.BudgetMs));
@@ -307,7 +317,7 @@ internal static class FrameTrace
 		{
 			ref var s = ref frame.Samples[i];
 			if (s.Calls == 0) continue;
-			details.Append(Loc.T("CommunityPatch.perf.phase", (Phase)i, s.Calls, s.Total * ms, s.Peak * ms, s.Start));
+			details.AppendFormat(Loc.T("CommunityPatch.perf.phase"), PhaseNames[i], s.Calls, s.Total * ms, s.Peak * ms, s.Start);
 			if ((Phase)i is Phase.SpawnSectors or Phase.SpawnCount)
 				details.Append(Loc.T("CommunityPatch.spawn.cacheFrame", s.Inspected, s.Hits));
 			if (s.Collections > 0) details.Append(Loc.T("CommunityPatch.spawn.gc", s.Collections));

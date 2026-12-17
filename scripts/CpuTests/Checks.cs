@@ -21,6 +21,7 @@ static class Checks
         WorldChecks.Run();
         BatchChecks.Run();
         LoadingChecks.Run();
+        MulticoreChecks.Run();
         RenderChecks.Run();
         SimulationChecks.Run();
         Terrain(optimized);

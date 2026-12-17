@@ -89,11 +89,29 @@ static class Bindings
                 throw new Exception("World load hook mismatch " + method);
         }
         var collision = QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh");
-        var (_, fromCollision) = Read(collision, new DynamicMethod("collision", typeof(void), Type.EmptyTypes));
+        var collisionGrid = new DynamicMethod("collision", typeof(int[]), [typeof(int)], typeof(Bindings), true);
+        var (gridIL, fromCollision) = Read(collision, collisionGrid);
+        int startGrid = fromCollision.FindIndex(op => op.operand is FieldInfo { Name: "s_tempIndices" });
+        int setGrid = fromCollision.FindIndex(op => op.operand is MethodInfo { Name: "SetIndices" });
+        gridIL.Emit(OpCodes.Ldarg_0);
+        gridIL.Emit(OpCodes.Ldc_I4_1);
+        gridIL.Emit(OpCodes.Add);
+        gridIL.Emit(OpCodes.Stloc_0);
+        Emit(gridIL, fromCollision.GetRange(startGrid, setGrid - 6 - startGrid));
+        Emit(gridIL, fromCollision.GetRange(setGrid - 4, 2));
+        gridIL.Emit(OpCodes.Ret);
+        MulticoreChecks.OriginalIndices = collisionGrid.CreateDelegate<Func<int, int[]>>();
+        var changedGrid = fromCollision.Where(op => op.operand is not MethodInfo { Name: "ToArray" }).ToList();
+        if (Apply(typeof(TerrainMeshJobs), "AllInOne_Collision", changedGrid, collision)
+            .Any(op => op.operand is MethodInfo { Name: "AllInOne_TryIndices" }))
+            throw new Exception("Unexpected cache branch with modified collision loop");
         var bind = Apply(typeof(TerrainMeshJobs), "AllInOne_Collision", fromCollision, collision);
         int assign = bind.FindIndex(op => op.operand is MethodInfo { Name: "Assign" });
         if (assign <= 0 || bind[assign - 1].opcode != OpCodes.Ldarg_0 ||
-            bind.Count != fromCollision.Count + 1 || bind.Any(op => op.operand is MethodInfo { Name: "set_sharedMesh" }))
+            bind.Count != fromCollision.Count + 4 ||
+            bind[startGrid + 3].operand is not MethodInfo { Name: "AllInOne_TryIndices" } ||
+            bind[startGrid + 4].opcode != OpCodes.Brtrue || !Equals(bind[startGrid + 4].operand, bind[startGrid - 1].operand) ||
+            bind.Any(op => op.operand is MethodInfo { Name: "set_sharedMesh" }))
             throw new Exception("Unexpected collider handoff");
         Action<Heightmap, WorldGenerator, Vector3> VertexLoop(bool patch)
         {

@@ -8,19 +8,21 @@ namespace AllInOne.Terrain.Caves.Patches;
 [HarmonyPatch(typeof(StaticPhysics), "PushUp")]
 internal static class StaticPhysics_PushUp_Patch
 {
-	private static bool Prefix(StaticPhysics __instance)
+	[HarmonyPrefix]
+	private static bool AllInOne_CheckTerrain(StaticPhysics __instance)
 	{
 		Transform transform = __instance.transform;
 		Vector3 position = transform.position;
-		if (!VoxelWorld.TrySurfaceHeight(position, out var height) || position.y >= height - 0.35f)
+		var probe = new VoxelWorld.GroundProbe(position);
+		if (!probe.Surface(out var height) || position.y >= height - 0.35f)
 		{
 			return true;
 		}
-		if (VoxelWorld.IsGroundPendingAt(position))
+		if (probe.Pending)
 		{
 			return false;
 		}
-		if (!VoxelWorld.TrySampleSolid(position + Vector3.up * 0.3f, out var solid))
+		if (!probe.Solid(0.3f, out var solid))
 		{
 			return true;
 		}
@@ -28,7 +30,7 @@ internal static class StaticPhysics_PushUp_Patch
 		{
 			return false;
 		}
-		if (!VoxelWorld.TryRelocateOutOfSolid(position, 0.3f, 0.5f, out var target) || target.y >= height - 1f)
+		if (!probe.Lift(0.3f, 0.5f, out var target) || target.y >= height - 1f)
 		{
 			return true;
 		}

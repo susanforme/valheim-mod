@@ -158,12 +158,14 @@ internal static class PassThroughTamed
 			{
 				continue;
 			}
+			// Read the live pair each pass. Reactivation or another plugin may
+			// have restored collisions since the previous check.
+			var mine = Mine[j];
 			for (int k = 0; k < value.Length; k++)
 			{
-				if (value[k] != null)
-				{
-					Physics.IgnoreCollision(Mine[j], value[k], ignore);
-				}
+				var body = value[k];
+				if (body && (!ignore || !CommunityPatch.Client.BaseCompatibility.ReadPairs || !Physics.GetIgnoreCollision(mine, body)))
+					Physics.IgnoreCollision(mine, body, ignore);
 			}
 		}
 		return true;

@@ -85,7 +85,15 @@ static class LoadingChecks
         Compare(16, mixed, false);
         if (CpuWork.TryEnter())
         {
-            try { Compare(64, mixed, false); }
+            try
+            {
+                Compare(47, mixed, false);
+                Compare(47, mixed, true);
+                foreach (var field in new[] { "near", "far" })
+                    Assert(((VertexGrid)typeof(TerrainMeshJobs).GetField(field, Hidden).GetValue(null)).Width == 47,
+                        "Busy worker must still reuse the serial grid");
+                Assert(!CpuWork.TryEnter(), "Grid released another task's worker slot");
+            }
             finally { CpuWork.Leave(); }
         }
         System.Console.WriteLine($"Mesh: {cases} near/far grids, {vertices} bit-identical RGBA and UV pairs.");

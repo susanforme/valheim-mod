@@ -7,11 +7,12 @@ namespace AllInOne.Terrain.Caves.Patches;
 [HarmonyPatch(typeof(Fireplace), "CheckUnderTerrain")]
 internal static class Fireplace_CheckUnderTerrain_Patch
 {
-	private static bool Prefix(Fireplace __instance)
+	[HarmonyPrefix]
+	private static bool AllInOne_CheckTerrain(Fireplace __instance)
 	{
 		Vector3 position = __instance.transform.position;
-		VoxelZone zone = VoxelWorld.GetZone(Heightmap.FindHeightmap(position));
-		if (zone == null || !zone.IsActive)
+		VoxelZone zone = VoxelWorld.GetActiveZoneAt(position);
+		if (zone == null)
 		{
 			return true;
 		}

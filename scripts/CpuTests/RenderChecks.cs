@@ -1,3 +1,4 @@
+using AllInOne.CommunityPatch;
 using AllInOne.CommunityPatch.Client;
 using UnityEngine;
 
@@ -8,8 +9,83 @@ static class RenderChecks
         if (!ok) throw new Exception(message);
     }
 
+    static void VerifyOffsets()
+    {
+        var buffer = new BatchOffsets();
+        foreach (int count in new[] { 60000, 3, 16384, 32768, 49151, 60000 })
+        {
+            var original = Enumerable.Range(0, count).Select(i => new Vector2(i * .325f, -i * .15f)).ToList();
+            var working = new List<Vector2>(original);
+            var segments = new List<(int length, Vector2 delta)>();
+            buffer.Clear();
+            for (int start = 0; start < count;)
+            {
+                int length = Math.Min(count - start, (start % 2300) + 1193);
+                var delta = new Vector2(start / 13.37f, 1 - start / 285f);
+                segments.Add((length, delta));
+                buffer.Add(length, delta);
+                start += length;
+            }
+            void Original()
+            {
+                int at = 0;
+                foreach (var (length, delta) in segments)
+                {
+                    int end = at + length;
+                    for (; at < end; ++at) working[at] += delta;
+                }
+            }
+            Original();
+            var actual = buffer.Apply(original, out bool parallel);
+            Assert(parallel == (count >= 32768 && CpuWork.Limit > 1), "Batch scheduling");
+            Assert(working.SequenceEqual(actual.Take(count)), "UV offsets or stripe boundary");
+            if (CpuWork.TryEnter())
+            {
+                try
+                {
+                    Assert(buffer.Apply(original, out parallel).Take(count).SequenceEqual(working) && !parallel &&
+                        !CpuWork.TryEnter(), "Busy UV work must be serial");
+                }
+                finally { CpuWork.Leave(); }
+            }
+            if (count < 16384) continue;
+            void Batch() { for (int i = 0; i < 50; ++i) buffer.Apply(original, out _); }
+            Checks.Benchmark($"50 batch UVs {count}, old list", () =>
+            {
+                for (int i = 0; i < 50; ++i) Original();
+            }, Batch);
+            if (count >= 32768) Checks.Benchmark($"50 batch UVs {count}, serial array", () =>
+            {
+                Assert(CpuWork.TryEnter(), "Busy while benchmarking");
+                try { Batch(); }
+                finally { CpuWork.Leave(); }
+            }, Batch);
+        }
+    }
+
     internal static void Run()
     {
+        VerifyOffsets();
+        var index = new BatchIndex<int>();
+        int visits = 0;
+        for (int layer = 0; layer < 3; layer++)
+            for (int i = 0; i < 32; i++) index.Add(i);
+        for (int piece = 0; piece < 32; piece++)
+        {
+            int expected = piece + 64;
+            for (int at = index.Last(piece); at >= 0; at = index.Previous(at))
+            {
+                Assert(at == expected, "Mixed renderer owner or missing material slice");
+                expected -= 32;
+                visits++;
+            }
+            Assert(expected < 0, "Missing linked part");
+        }
+        Assert(visits == 96 && index.Last(32) == -1, "Extra renderer probes");
+        index.Clear();
+        index.Add(7);
+        Assert(index.Last(1) < 0 && index.Last(7) == 0 && index.Previous(0) < 0, "Stale part after Show");
+        System.Console.WriteLine($"Building health: 32 pieces x 3 material groups, 3072 -> {visits} renderer checks.");
         var vertices = new List<Vector3> { new(1, 2, 3) };
         var normals = new List<Vector3> { Vector3.up };
         var tangents = new List<Vector4> { new(1, 0, 0, -1) };

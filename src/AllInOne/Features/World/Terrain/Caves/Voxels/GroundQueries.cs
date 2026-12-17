@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using AllInOne.Terrain.Caves.Digging;
 using AllInOne.Terrain.Caves.Util;
 using UnityEngine;
 
@@ -9,24 +5,16 @@ namespace AllInOne.Terrain.Caves.Voxels;
 
 internal static partial class VoxelWorld
 {
-	public static bool SuppressGroundClamp(Vector3 position)
-	{
-		VoxelZone zone = GetZone(Heightmap.FindHeightmap(position));
-		if (zone != null && zone.HasCarvedGeometry)
-		{
-			return position.y > zone.Origin.y + 1f;
-		}
-		return false;
-	}
+	internal static bool DirectHeight;
 
-	public static bool IsGroundPendingAt(Vector3 position)
+	public static bool IsGroundPendingAt(Vector3 position) => new GroundProbe(position).Pending;
+
+	private static bool IsGroundPending(Vector3 position, Heightmap heightmap, VoxelZone zone)
 	{
-		Heightmap heightmap = Heightmap.FindHeightmap(position);
 		if (heightmap == null)
 		{
 			return HasVoxelDataInSector(position);
 		}
-		VoxelZone zone = GetZone(heightmap);
 		if (zone != null && zone.IsActive)
 		{
 			if (!zone.IsGroundMissingAt(position))
@@ -63,75 +51,35 @@ internal static partial class VoxelWorld
 		return HasVoxelDataInSector(position);
 	}
 
-	public static bool TrySampleSolid(Vector3 position, out bool solid)
-	{
-		solid = false;
-		return GetZone(Heightmap.FindHeightmap(position))?.TryGetSolid(position, out solid) ?? false;
-	}
-
-	public static bool TryRelocateOutOfSolid(Vector3 position, float probeUp, float headroom, out Vector3 target, bool anyHeight = false)
+	public static bool TryRelocateOutOfSolid(Vector3 position, float probeUp, float headroom, out Vector3 target)
 	{
 		target = position;
-		VoxelZone activeZoneAt = GetActiveZoneAt(position);
-		if (activeZoneAt == null || IsAwaitingSavedOps(activeZoneAt, position))
-		{
-			return false;
-		}
-		return activeZoneAt.TryLiftOutOfSolid(position, probeUp, headroom, out target, anyHeight);
+		return Zones.Count != 0 && new GroundProbe(position).Lift(probeUp, headroom, out target);
 	}
 
 	public static bool SuppressTerrainCheck(Vector3 position)
 	{
-		if (!SuppressGroundClamp(position))
-		{
-			return IsGroundPendingAt(position);
-		}
-		return true;
+		var probe = new GroundProbe(position);
+		return probe.SuppressClamp || probe.Pending;
 	}
 
-	public static bool TrySurfaceHeight(Vector3 position, out float height)
+	private static bool CarvedSurface(Vector3 position, out float height)
 	{
-		VoxelZone zone = GetZone(Heightmap.FindHeightmap(position));
-		if (zone != null && zone.TryVanillaSurfaceHeight(position.x, position.z, out height))
-		{
-			return true;
-		}
-		return Heightmap.GetHeight(position, out height);
+		height = 0f;
+		if (Zones.Count == 0) return false;
+		var probe = new GroundProbe(position);
+		return probe.Carved && probe.Surface(out height);
 	}
 
-	public static bool IsUndergroundAt(Vector3 position)
-	{
-		if (!IsCarvedZoneAt(position))
-		{
-			return false;
-		}
-		if (TrySurfaceHeight(position, out var height))
-		{
-			return position.y < height - 1f;
-		}
-		return false;
-	}
+	public static bool IsUndergroundAt(Vector3 position) =>
+		CarvedSurface(position, out var height) && position.y < height - 1f;
 
-	public static bool IsCarvedGroundAt(Vector3 position)
-	{
-		if (!IsCarvedZoneAt(position))
-		{
-			return false;
-		}
-		if (TrySurfaceHeight(position, out var height))
-		{
-			return position.y < height - 0.35f;
-		}
-		return false;
-	}
+	public static bool IsCarvedGroundAt(Vector3 position) =>
+		CarvedSurface(position, out var height) && position.y < height - 0.35f;
 
 	public static bool IsInCaveAt(Vector3 position, float minDepth = 1f)
 	{
-		if (!IsCarvedZoneAt(position))
-		{
-			return false;
-		}
-		if (!TrySurfaceHeight(position, out var height) || position.y > height - Mathf.Max(1f, minDepth))
+		if (!CarvedSurface(position, out var height) || position.y > height - Mathf.Max(1f, minDepth))
 		{
 			return false;
 		}

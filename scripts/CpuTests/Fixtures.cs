@@ -18,7 +18,7 @@ static class Rules
     internal static readonly Option AiPerception = new(), NavigationTiles = new(), SolidHeights = new(), SupportPairs = new();
     internal static readonly Option ParallelMap = new(), TerrainJobs = new(), SaveJobs = new();
 }
-class Option { public bool Active() => true; }
+class Option { public bool Enabled = true; public bool Active() => Enabled; }
 static class Performance { public static Option WorldSave = new(); }
 static class AllInOnePlugin
 {
@@ -30,13 +30,14 @@ static class AllInOnePlugin
         public void LogInfo(string msg) => Messages.Add(msg);
         public void LogWarning(string msg)
         {
-            if (!msg.StartsWith("CommunityPatch.zdo.unmatched")) throw new Exception(msg);
+            if (!msg.StartsWith("CommunityPatch.zdo.unmatched") &&
+                msg != "CommunityPatch.perf.jobFailedDistantLod.Refresh") throw new Exception(msg);
             Messages.Add(msg);
         }
     }
 }
 static class Loc { public static string T(string msg, params object[] args) => msg + string.Join(" ", args); }
-enum WorkKind { Save, Grid, Navigation, Solid, Support, Zones, Locations }
+enum WorkKind { Save, Grid, Navigation, Solid, Support, Zones, Locations, CollisionIndices }
 static class PerformanceMetrics
 {
     internal static long Tiles, Points;
@@ -44,6 +45,7 @@ static class PerformanceMetrics
     internal static bool Enabled => Session != 0;
     internal static (bool Active, int Session, long ElapsedTicks) Start() => (Enabled, Session, 1);
     internal static IDisposable Measure(WorkKind kind) => null;
+    internal static void Record(WorkKind kind, long ticks, int inspected, bool hit) {}
     internal static void Count(WorkKind kind, int count, int hits = 0) {}
     internal static void Merge(WorkKind kind, long calls, long total, long peak, long points) { Tiles += calls; Points += points; }
 }

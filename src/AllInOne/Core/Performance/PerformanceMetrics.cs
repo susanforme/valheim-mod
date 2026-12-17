@@ -6,7 +6,7 @@ namespace AllInOne;
 
 // Main thread only. Keep formatting and logging outside the measured hot paths.
 internal enum WorkKind { Containers, Materials, Ground, Buildings, Terrain, Scene, Spawn, Network, Grid, Save, Navigation, Solid, Support, Zones, Locations, SpawnCycle, SpawnPoint, SpawnCount, SpawnCreate,
-	InventoryGrid, RecipePanel, RecipeTooltip }
+	InventoryGrid, RecipePanel, RecipeTooltip, CaveDensity, CaveClip, CollisionIndices, BatchUV }
 
 internal static class PerformanceMetrics
 {
@@ -98,6 +98,7 @@ internal static class PerformanceMetrics
 		CommunityPatch.SpawnQueries.ResetDiagnostics();
 		CommunityPatch.SpawnTimings.Reset();
 		FrameTrace.Reset();
+		RenderTimings.Reset();
 		next = 0;
 	}
 

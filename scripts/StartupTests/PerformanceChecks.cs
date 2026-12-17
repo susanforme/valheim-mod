@@ -328,6 +328,7 @@ namespace AllInOne.CommunityPatch
         {
             PerformanceMetrics.Reset();
             DisabledChecks();
+            RenderTimingChecks.Run();
             BudgetChecks();
             SharedBudgetChecks();
             AdaptiveBudgetChecks.Run();

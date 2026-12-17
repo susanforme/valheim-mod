@@ -69,6 +69,7 @@ static class GameCompatibility
         CheckChestItems(assembly);
         CheckPickupReach(assembly);
         CheckHandledInteractions(assembly);
+        CheckBaseHooks(assembly);
         CheckRewrites(assembly);
     }
 
@@ -100,6 +101,28 @@ static class GameCompatibility
                     throw new Exception($"Already handled action overwritten by {hook}");
             }
         }
+    }
+
+    static void CheckBaseHooks(Assembly plugin)
+    {
+        const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        MethodInfo Method(string type, string name) => plugin.GetType("AllInOne." + type, true).GetMethod(name, flags);
+        var wear = Method("CommunityPatch.Client.BuildingBatch", "AllInOne_Health");
+        var rescue = Method("Terrain.Caves.Patches.Character_UnderWorldCheck_Patch", "AllInOne_CheckTerrain");
+        var ray = Method("Terrain.Caves.Patches.Player_PieceRayTest_Patch", "AllInOne_PieceRayTest");
+        if (!wear.GetCustomAttribute<HarmonyAfter>().info.after.Contains("shudnal.Seasons") ||
+            !rescue.GetCustomAttribute<HarmonyAfter>().info.after.Contains("server_devcommands") ||
+            !ray.GetCustomAttribute<HarmonyBefore>().info.before.Contains("Raelaziel.OdinArchitect") ||
+            ray.GetCustomAttribute<HarmonyPriority>().info.priority != Priority.High ||
+            !new[] { rescue, ray }.All(m => m.GetParameters().Any(p => p.Name == "__runOriginal")))
+            throw new Exception("Base compatibility ordering or cancellation guard missing");
+        if (rescue.Invoke(null, [null, false]) is not false)
+            throw new Exception("Cancelled terrain check should stay cancelled");
+        var targets = Method("CommunityPatch.BaseLoopTimings", "AllInOne_Batches");
+        var methods = ((IEnumerable<MethodBase>)targets.Invoke(null, null)).ToArray();
+        if (!targets.IsDefined(typeof(HarmonyTargetMethods)) || methods.Length != 3 ||
+            methods.Any(m => m.DeclaringType != typeof(MonoUpdatersExtra) || m.GetParameters()[2].ParameterType != typeof(string)))
+            throw new Exception("Batch timing scope binding changed");
     }
 
     static void CheckPickupReach(Assembly plugin)
@@ -267,7 +290,7 @@ static class GameCompatibility
         Verify(typeof(ZoneSystem), "SpawnLocation", "CommunityPatch.WorldFrameTimings", "Items", "Instantiate");
         Verify(typeof(ZoneSystem), "PlaceVegetation", "CommunityPatch.VegetationSamples", "Transpiler", "Maximum", "Average", "Blocked");
         Verify(typeof(HeightmapBuilder), "Build", "CommunityPatch.TerrainJobs", "Transpiler", "Fill");
-        Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "AllInOne_Collision", "Assign");
+        Verify(typeof(Heightmap), "RebuildCollisionMesh", "CommunityPatch.TerrainMeshJobs", "AllInOne_Collision", "Assign", "AllInOne_TryIndices");
         var meshJobs = plugin.GetType("AllInOne.CommunityPatch.TerrainMeshJobs", true);
         if (meshJobs.GetMethod("Prepare", declared | BindingFlags.Static | BindingFlags.Instance) != null)
             throw new Exception("HarmonyX would call Prepare before installing either mesh transpiler.");

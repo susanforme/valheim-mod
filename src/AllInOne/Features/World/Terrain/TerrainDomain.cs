@@ -59,6 +59,9 @@ internal static class TerrainDomain
 		if (ReferenceEquals(scene, current)) return;
 		if (!ReferenceEquals(scene, null)) ResetSession();
 		scene = current;
+		VoxelWorld.DirectHeight = CommunityPatch.QueryHooks.Exclusive(AccessTools.Method(typeof(Heightmap),
+			nameof(Heightmap.GetHeight), new[] { typeof(Vector3), typeof(float).MakeByRefType() })) &&
+			CommunityPatch.QueryHooks.Exclusive(AccessTools.Method(typeof(Heightmap), nameof(Heightmap.FindHeightmap), new[] { typeof(Vector3) }));
 		WaterRecord.RegisterPrefab(current);
 	}
 

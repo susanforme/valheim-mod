@@ -56,3 +56,5 @@ BitConverter.GetBytes(8).CopyTo(forged, forged.Length - 4);
 Require(BoundedCompression.GZip(forged, 1024) == null, "forged GZip length");
 Require(BoundedCompression.GZip(legacy[..^4], 1_000_008) == null, "truncated GZip footer");
 Console.WriteLine("Bounded cave decoding passed");
+
+GroundChecks.Run();

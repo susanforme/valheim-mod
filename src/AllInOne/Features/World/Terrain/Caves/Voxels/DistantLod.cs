@@ -200,7 +200,7 @@ internal static class DistantLod
 			{
 				continue;
 			}
-			Vector2Int item = ZoneKey(position.x, position.z, num2);
+			Vector2Int item = CaveWork.ZoneKey(position.x, position.z, num2);
 			into.Add(item);
 			if (value.Operations.Count == 0)
 			{
@@ -245,24 +245,12 @@ internal static class DistantLod
 		if (value.Count == 0) return;
 		StripVertices.Clear();
 		mesh.GetVertices(StripVertices);
-		Matrix4x4 toWorld = distantHeightmap.transform.localToWorldMatrix;
-		Vector3 vector = Eye(Player.m_localPlayer);
-		float num2 = StripReach();
-		float num3 = num2 * num2;
-		KeptTriangles.Clear();
-		for (int i = 0; i + 2 < value.Count; i += 3)
-		{
-			Vector3 position = (StripVertices[value[i]] + StripVertices[value[i + 1]] + StripVertices[value[i + 2]]) / 3f;
-			Vector3 vector2 = toWorld.MultiplyPoint3x4(position);
-			float num4 = vector2.x - vector.x;
-			float num5 = vector2.z - vector.z;
-			if (!(num4 * num4 + num5 * num5 < num3) || !Stripped.Contains(ZoneKey(vector2.x, vector2.z, num)))
-			{
-				KeptTriangles.Add(value[i]);
-				KeptTriangles.Add(value[i + 1]);
-				KeptTriangles.Add(value[i + 2]);
-			}
-		}
+		float reach = StripReach();
+		var clip = new CaveWork.Clip(value, StripVertices, Stripped, distantHeightmap.transform.localToWorldMatrix,
+			Eye(Player.m_localPlayer), reach * reach, num);
+		var timer = PerformanceMetrics.Start();
+		bool parallel = clip.Filter(KeptTriangles);
+		if (timer.Active) PerformanceMetrics.Record(WorkKind.CaveClip, timer.ElapsedTicks, value.Count / 3, parallel);
 		if (KeptTriangles.Count == value.Count)
 		{
 			if (mesh.GetIndexCount(0) != (uint)value.Count) mesh.SetTriangles(value, 0);
@@ -294,11 +282,6 @@ internal static class DistantLod
 			return player.transform.position;
 		}
 		return mainCamera.transform.position;
-	}
-
-	private static Vector2Int ZoneKey(float worldX, float worldZ, float zoneSize)
-	{
-		return new Vector2Int(Mathf.FloorToInt(worldX / zoneSize + 0.5f), Mathf.FloorToInt(worldZ / zoneSize + 0.5f));
 	}
 
 	internal static void Reset()

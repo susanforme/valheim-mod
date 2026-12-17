@@ -199,6 +199,7 @@ internal static partial class VoxelWorld
 
 	public static VoxelZone? GetActiveZoneAt(Vector3 position)
 	{
+		if (Zones.Count == 0) return null;
 		VoxelZone zone = GetZone(Heightmap.FindHeightmap(position));
 		if (zone == null || !zone.IsActive)
 		{

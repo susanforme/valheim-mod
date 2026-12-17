@@ -7,8 +7,10 @@ namespace AllInOne.Terrain.Caves.Patches;
 [HarmonyPatch(typeof(Character), "UpdateLava")]
 internal static class Character_UpdateLava_Patch
 {
-	private static bool Prefix(Character __instance, float dt)
+	[HarmonyPrefix]
+	private static bool AllInOne_CheckTerrain(Character __instance, float dt)
 	{
+		if (VoxelWorld.Zones.Count == 0) return true;
 		Vector3 position = __instance.transform.position;
 		if (!WorldGenerator.IsDeepnorth(position.x, position.z) && !WorldGenerator.IsAshlands(position.x, position.z))
 		{

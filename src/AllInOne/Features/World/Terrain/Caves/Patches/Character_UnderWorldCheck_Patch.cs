@@ -7,20 +7,22 @@ namespace AllInOne.Terrain.Caves.Patches;
 [HarmonyPatch(typeof(Character), "UnderWorldCheck")]
 internal static class Character_UnderWorldCheck_Patch
 {
-	private static bool Prefix(Character __instance)
+	[HarmonyPrefix, HarmonyAfter("server_devcommands")]
+	private static bool AllInOne_CheckTerrain(Character __instance, bool __runOriginal)
 	{
+		if (!__runOriginal) return false;
 		if (Rescue.IsNoClipping(__instance))
 		{
 			__instance.m_underWorldCheckTimer = 0f;
 			return false;
 		}
-		Vector3 position = __instance.transform.position;
-		if (VoxelWorld.IsGroundPendingAt(position))
+		var probe = new VoxelWorld.GroundProbe(__instance.transform.position);
+		if (probe.Pending)
 		{
 			__instance.m_underWorldCheckTimer = 0f;
 			return false;
 		}
-		if (!VoxelWorld.TrySampleSolid(position + Vector3.up, out var solid))
+		if (!probe.Solid(1f, out var solid))
 		{
 			return true;
 		}
@@ -29,7 +31,7 @@ internal static class Character_UnderWorldCheck_Patch
 			__instance.m_underWorldCheckTimer = 0f;
 			return false;
 		}
-		if (!VoxelWorld.TryRelocateOutOfSolid(position, 1f, 1.5f, out var target) && !VoxelWorld.TryRelocateOutOfSolid(position, 1f, 1.5f, out target, anyHeight: true))
+		if (!probe.Lift(1f, 1.5f, out var target) && !probe.Lift(1f, 1.5f, out target, anyHeight: true))
 		{
 			return true;
 		}

@@ -24,7 +24,8 @@ static class AiChecks
         {
             var target = origin + new Vector3(distance, 0, 0);
             float d = Vector3.Distance(target, origin);
-            bool outside = AiPerception.Outside(origin, target, hear, view);
+            bool outside = AiPerception.Outside(origin, target, hear, view, out bool beyond);
+            Assert(beyond == (d > hear), "Hearing boundary");
             Assert(outside == (d > hear && d > view), "Strict outer sensing bound");
             if (outside)
                 Assert(d > Mathf.Min(12f, hear) && d > view, "Interior target could still be sensed");
@@ -71,6 +72,9 @@ static class AiChecks
             Index("CanHearTarget") < Index("CanSeeTarget"), "Guard must leave passive and vanilla helper calls in order");
         Assert(guards[skip + 1].opcode == OpCodes.Brtrue &&
             guards[^2].labels.Contains((Label)guards[skip + 1].operand), "Skip must return false");
+        Assert(guards[skip + 3].opcode == OpCodes.Brtrue &&
+            guards[Index("CanSeeTarget") - 7].labels.Contains((Label)guards[skip + 3].operand),
+            "An inaudible target must still reach sight with its full argument list");
         foreach (var branch in guards.Where(i => i.operand is Label))
             Assert(guards.Count(i => i.labels.Contains((Label)branch.operand)) == 1, "Broken sensing branch");
     }

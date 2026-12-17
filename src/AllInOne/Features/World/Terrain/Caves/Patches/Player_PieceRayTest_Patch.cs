@@ -15,9 +15,10 @@ internal static class Player_PieceRayTest_Patch
 
 	private static readonly AccessTools.FieldRef<Player, GameObject> PlacementGhostRef = AccessTools.FieldRefAccess<Player, GameObject>("m_placementGhost");
 
-	private static void Postfix(Player __instance, bool water, ref bool __result, ref Vector3 point, ref Vector3 normal, ref Piece piece, ref Heightmap heightmap, ref Collider waterSurface)
+	[HarmonyPostfix, HarmonyPriority(Priority.High), HarmonyBefore("Raelaziel.OdinArchitect")]
+	private static void AllInOne_PieceRayTest(Player __instance, bool __runOriginal, bool water, ref bool __result, ref Vector3 point, ref Vector3 normal, ref Piece piece, ref Heightmap heightmap, ref Collider waterSurface)
 	{
-		if (__result)
+		if (!__runOriginal || __result || VoxelWorld.Zones.Count == 0)
 		{
 			return;
 		}

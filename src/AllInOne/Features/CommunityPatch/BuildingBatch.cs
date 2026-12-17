@@ -17,14 +17,16 @@ internal static class BuildingBatch
 		internal Vector3Int Key;
 		internal readonly HashSet<WearNTear> Pieces = new();
 		internal readonly List<Part> Hidden = new();
+		internal readonly BatchIndex<WearNTear> Parts = new();
 		internal readonly List<MeshFilter> Merged = new();
 		internal bool Queued, Resume;
 		internal float After;
 		internal int Slot, Sample, Vertices;
 	}
 
-	private struct Part(MeshRenderer renderer, MeshFilter filter, Mesh source, Material material, Matrix4x4 matrix, Vector2 uv)
+	private struct Part(WearNTear owner, MeshRenderer renderer, MeshFilter filter, Mesh source, Material material, Matrix4x4 matrix, Vector2 uv)
 	{
+		internal readonly WearNTear Owner = owner;
 		internal readonly MeshRenderer Renderer = renderer;
 		internal readonly MeshFilter Filter = filter;
 		internal readonly Mesh Source = source;
@@ -43,6 +45,7 @@ internal static class BuildingBatch
 	private static readonly Dictionary<(Material, int, ShadowCastingMode, bool, uint, LightProbeUsage, ReflectionProbeUsage), List<Part>> Groups = new();
 	private static readonly Stack<List<Part>> Pool = new();
 	private static readonly List<Vector2> UVs = new();
+	private static BatchOffsets offsetsBuffer;
 	private static readonly List<Material> Materials = new();
 	private static readonly List<MonoBehaviour> Scripts = new();
 	private static readonly int UV = Shader.PropertyToID("_UVOffset"), Ash = Shader.PropertyToID("_TakingAshlandsDamage"),
@@ -72,6 +75,7 @@ internal static class BuildingBatch
 			if (part.Renderer) part.Renderer.forceRenderingOff = false;
 		}
 		cell.Hidden.Clear();
+		cell.Parts.Clear();
 		foreach (var filter in cell.Merged)
 		{
 			if (!filter) continue;
@@ -101,6 +105,7 @@ internal static class BuildingBatch
 		Seasonal.Clear();
 		ClearGroups();
 		BuildingMeshes.Reset();
+		offsetsBuffer = null;
 		cursor = adopt = 0;
 	}
 
@@ -174,27 +179,41 @@ internal static class BuildingBatch
 	private static void SnowChanged(WearNTear __instance) => Weather(__instance);
 
 	[HarmonyPostfix, HarmonyPatch(typeof(WearNTear), "SetAshlandsMaterialValue")]
-	private static void AshChanged(WearNTear __instance)
+	private static void AllInOne_AshChanged(WearNTear __instance)
 	{
-		if (enabled && (__instance.m_ashMaterialValue > 0 || Seasonal.Contains(__instance))) Weather(__instance);
+		if (enabled && (__instance.m_ashMaterialValue > 0 || Seasonal.Count != 0 && Seasonal.Contains(__instance))) Weather(__instance);
 	}
 
 	private static void Weather(WearNTear piece)
 	{
-		if (!enabled || !Members.TryGetValue(piece, out var cell)) return;
-		if (piece.m_ashMaterialValue > 0 || piece.m_snowBuildup > 0.25f)
+		if (!enabled) return;
+		bool affected = piece.m_ashMaterialValue > 0 || piece.m_snowBuildup > 0.25f;
+		if ((!affected && Seasonal.Count == 0) || !Members.TryGetValue(piece, out var cell)) return;
+		if (affected)
 		{
 			if (Seasonal.Add(piece)) Refresh(cell);
 		}
 		else if (Seasonal.Remove(piece)) Queue(cell);
 	}
 
-	[HarmonyPostfix, HarmonyPatch(typeof(WearNTear), "SetHealthVisual")]
-	private static void Health(WearNTear __instance)
+	[HarmonyPostfix, HarmonyAfter("shudnal.Seasons"), HarmonyPatch(typeof(WearNTear), "SetHealthVisual")]
+	private static void AllInOne_Health(WearNTear __instance)
 	{
+		// SetHealthVisual only toggles this piece's children. A piece may span
+		// multiple materials or successive merge slices. Tick still checks
+		// unrelated external changes independently of health updates.
 		if (!enabled || !Members.TryGetValue(__instance, out var cell)) return;
-		foreach (var part in cell.Hidden)
-			if (!part.Renderer || !part.Renderer.gameObject.activeInHierarchy) { Refresh(cell); break; }
+		if (!BaseCompatibility.PieceOnly)
+		{
+			foreach (var hidden in cell.Hidden)
+				if (!hidden.Renderer || !hidden.Renderer.gameObject.activeInHierarchy) { Refresh(cell); break; }
+			return;
+		}
+		for (int at = cell.Parts.Last(__instance); at >= 0; at = cell.Parts.Previous(at))
+		{
+			var renderer = cell.Hidden[at].Renderer;
+			if (!renderer || !renderer.gameObject.activeInHierarchy) { Refresh(cell); return; }
+		}
 	}
 
 	[HarmonyPostfix, HarmonyPatch(typeof(MaterialMan.PropertyContainer), "UpdateBlock")]
@@ -257,7 +276,7 @@ internal static class BuildingBatch
 			var key = (material, r.gameObject.layer, r.shadowCastingMode, r.receiveShadows, r.renderingLayerMask, r.lightProbeUsage, r.reflectionProbeUsage);
 			if (!Groups.TryGetValue(key, out var parts))
 				Groups.Add(key, parts = Pool.Count > 0 ? Pool.Pop() : new List<Part>());
-			parts.Add(new Part(r, filter, source, material, matrix, uv));
+			parts.Add(new Part(piece, r, filter, source, material, matrix, uv));
 		}
 	}
 
@@ -369,14 +388,23 @@ internal static class BuildingBatch
 				if (UVs.Count != count) return;
 				var scale = material.mainTextureScale;
 				if (scale.x == 0 || scale.y == 0) return;
-				int start = 0;
+				var buffer = offsetsBuffer ??= new BatchOffsets();
+				buffer.Clear();
 				foreach (var part in parts)
 				{
 					var delta = new Vector2(part.Offset.x / scale.x, part.Offset.y / scale.y);
-					int end = start + part.Readable.vertexCount;
-					for (; start < end; ++start) UVs[start] += delta;
+					buffer.Add(part.Readable.vertexCount, delta);
 				}
-				mesh.SetUVs(0, UVs);
+				var timer = PerformanceMetrics.Start();
+				var coordinates = buffer.Apply(UVs, out bool parallel);
+				if (timer.Active) PerformanceMetrics.Record(WorkKind.BatchUV, timer.ElapsedTicks, count, parallel);
+				if (BaseCompatibility.UploadArray) mesh.SetUVs(0, coordinates, 0, count);
+				else
+				{
+					// Preserve any hook on the original list overload.
+					for (int i = 0; i < count; i++) UVs[i] = coordinates[i];
+					mesh.SetUVs(0, UVs);
+				}
 			}
 			mesh.RecalculateBounds();
 			mesh.UploadMeshData(true);
@@ -396,6 +424,7 @@ internal static class BuildingBatch
 			published = true;
 			foreach (var part in parts)
 			{
+				cell.Parts.Add(part.Owner);
 				cell.Hidden.Add(part);
 				Hidden.Add(part.Renderer, cell);
 				part.Renderer.forceRenderingOff = true;

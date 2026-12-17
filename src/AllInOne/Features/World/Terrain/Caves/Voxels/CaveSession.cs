@@ -18,11 +18,13 @@ internal static partial class VoxelWorld
 
 	internal static void Reset()
 	{
+		DirectHeight = false;
 		ResetNetwork();
 		foreach (var zone in Zones.Values) zone.Dispose(restoreHeightmap: true);
 		Zones.Clear();
 		VoxelZone.DestroyFinishedOrphans();
 		DistantLod.Reset();
+		CaveWork.Reset();
 		TerrainCompDedup.Reset();
 		CarveData.Reset();
 		TemporaryHeightmaps.Clear();

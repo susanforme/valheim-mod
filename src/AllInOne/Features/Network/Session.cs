@@ -40,7 +40,11 @@ internal static class Session
 		CommunityPatch.SceneCreation.Report();
 		CommunityPatch.SpawnQueries.Check();
 		CommunityPatch.SupportGroups.Check();
-		if (!Settings.Dedicated) CraftFromContainers.CheckCountPatches();
+		if (!Settings.Dedicated)
+		{
+			CommunityPatch.Client.BaseCompatibility.Check();
+			CraftFromContainers.CheckCountPatches();
+		}
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "OnDestroy")]
@@ -144,6 +148,7 @@ internal static class Session
 		SkillFeatures.SkillModule.ResetSession();
 		if (!Settings.Dedicated)
 		{
+			CommunityPatch.Client.BaseCompatibility.Reset();
 			AutomationPreview.Reset();
 			AreaRepairPreview.Reset();
 			Production.BeeSound.Reset();

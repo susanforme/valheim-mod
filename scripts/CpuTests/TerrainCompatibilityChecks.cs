@@ -52,6 +52,13 @@ static class TerrainCompatibilityChecks
         const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
         const string seasons = "shudnal.Seasons";
         const string collision = "RebuildCollisionMesh";
+        var health = Hook(typeof(Seasons.WearNTear_SetHealthVisual_UpdateCoverStatus), "Postfix", seasons);
+        var foreign = Hook(typeof(Seasons.WearNTear_SetHealthVisual_UpdateCoverStatus), "Postfix", "unknown");
+        Require(AllInOne.CommunityPatch.Client.BaseCompatibility.LocalHealth(new Patches([], [health], [], [], [])) &&
+            !AllInOne.CommunityPatch.Client.BaseCompatibility.LocalHealth(new Patches([health], [], [], [], [])) &&
+            !AllInOne.CommunityPatch.Client.BaseCompatibility.LocalHealth(new Patches([], [health, foreign], [], [], [])) &&
+            !AllInOne.CommunityPatch.Client.BaseCompatibility.LocalHealth(new Patches([], [], [health], [], [])),
+            "Only the reviewed health callback may narrow a renderer check");
         var snow = Hook(typeof(Seasons.Heightmap_Geometry_SnowCover), "Postfix", seasons);
         var bake = Hook(typeof(TerrainMeshJobs), "AllInOne_Collision", AllInOnePlugin.PluginGuid);
         var combined = new Patches([], [snow], [bake], [], []);
@@ -126,6 +133,10 @@ namespace HypnoCode.Sea
 
 namespace Seasons
 {
+    static class WearNTear_SetHealthVisual_UpdateCoverStatus
+    {
+        static void Postfix(WearNTear __instance) {}
+    }
     static class Heightmap_Geometry_SnowCover
     {
         static void Postfix(Heightmap __instance) {}

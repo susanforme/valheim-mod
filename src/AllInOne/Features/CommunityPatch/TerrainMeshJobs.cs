@@ -11,18 +11,20 @@ namespace AllInOne.CommunityPatch;
 [HarmonyPatch(typeof(Heightmap))]
 internal static class TerrainMeshJobs
 {
-	private static bool bakeHook, colorHook, bake, colors;
+	private static bool bakeHook, colorHook, bake, colors, cacheIndices;
 	internal static bool ColorsCompatible => colors;
 	internal static bool BakeCompatible => bake;
 	private static VertexGrid near, far;
+	private static int[] nearIndices, farIndices;
 	private static bool serialDistant;
 	private static VertexGrid.EdgeColor edge;
 
 	internal static void Reset()
 	{
-		bake = colors = serialDistant = false;
+		bake = colors = serialDistant = cacheIndices = false;
 		edge = null;
 		near = far = null;
+		nearIndices = farIndices = null;
 	}
 
 	// These outer hooks still execute in Harmony's original order. Only the
@@ -124,7 +126,15 @@ internal static class TerrainMeshJobs
 			QueryHooks.Warn(typeof(Heightmap), "RebuildCollisionMesh", collision);
 		else if (RejectedHook(QueryHooks.Unique(typeof(Heightmap), "Regenerate")) is { } regenerate)
 			QueryHooks.Warn(typeof(Heightmap), "Regenerate", regenerate);
-		else bake = true;
+		else
+		{
+			bake = true;
+			// A mod intercepting SetIndices may retain or modify the array.
+			// In that case let the game's original ToArray produce a fresh copy.
+			cacheIndices = true;
+			foreach (var method in typeof(Mesh).GetMethods(BindingFlags.Public | BindingFlags.Instance))
+				if (method.Name == "SetIndices" && !QueryHooks.Exclusive(method)) { cacheIndices = false; break; }
+		}
 	}
 
 	// The worker never owns a Unity object. Always join, even if preparing colors
@@ -189,10 +199,9 @@ internal static class TerrainMeshJobs
 			{
 				var map = source?.m_world?.m_biomeData;
 				if (map == null || !map.IsReady) return false;
-				if (!serialDistant && !CpuWork.TryEnter()) return false;
-				entered = !serialDistant;
+				entered = !serialDistant && CpuWork.TryEnter();
 				grid = Grid(ref far, width);
-				grid.Distant(source, origin, tile.m_scale, serialDistant ? 1 : CpuWork.Limit);
+				grid.Distant(source, origin, tile.m_scale, entered ? CpuWork.Limit : 1);
 				if (source.m_world.m_biomeData != map || !map.IsReady) return false;
 			}
 			else
@@ -201,10 +210,9 @@ internal static class TerrainMeshJobs
 				grid = near;
 				if (grid == null || grid.Width != width || !grid.Ready(palette))
 				{
-					if (!CpuWork.TryEnter()) return false;
-					entered = true;
+					entered = !palette.Uniform && CpuWork.TryEnter();
 					grid = Grid(ref near, width);
-					grid.Nearby(palette, CpuWork.Limit);
+					grid.Nearby(palette, entered ? CpuWork.Limit : 1);
 				}
 			}
 			output = edge != null && !tile.m_isDistantLod ? grid.SeasonColors(tile, edge) : grid.Colors;
@@ -223,6 +231,65 @@ internal static class TerrainMeshJobs
 		return true;
 	}
 
+	// Only connectivity is constant. Heights, bounds, colliders and all outer
+	// Harmony callbacks still run on each rebuild. Keep one width per LOD.
+	internal static int[] Indices(int width, bool distant)
+	{
+		ref var cached = ref (distant ? ref farIndices : ref nearIndices);
+		int size = width * width * 6;
+		if (cached?.Length == size) return cached;
+		var result = new int[size];
+		int side = width + 1, at = 0;
+		for (int z = 0; z < width; ++z)
+		for (int x = 0; x < width; ++x)
+		{
+			int a = z * side + x;
+			result[at++] = a;
+			result[at++] = a + side;
+			result[at++] = a + 1;
+			result[at++] = a + 1;
+			result[at++] = a + side;
+			result[at++] = a + side + 1;
+		}
+		return cached = result;
+	}
+
+	private static bool AllInOne_TryIndices(Heightmap tile)
+	{
+		if (!bake || !cacheIndices || !Eligible(tile) || !Rules.MeshBake.Active()) return false;
+		var timer = PerformanceMetrics.Start();
+		var previous = tile.m_isDistantLod ? farIndices : nearIndices;
+		var indices = Indices(tile.m_width, tile.m_isDistantLod);
+		Heightmap.s_tempIndices.AddRange(indices);
+		if (timer.Active) PerformanceMetrics.Record(WorkKind.CollisionIndices, timer.ElapsedTicks, indices.Length, previous == indices);
+		tile.m_collisionMesh.SetIndices(indices, MeshTopology.Triangles, 0);
+		return true;
+	}
+
+	private static void CacheIndices(List<CodeInstruction> code)
+	{
+		int start = code.FindIndex(op => op.operand is FieldInfo { Name: "s_tempIndices" });
+		int end = code.FindIndex(op => op.operand is MethodInfo { Name: "SetIndices" });
+		if (start < 1 || end < start + 22 || end + 1 >= code.Count ||
+			code[start - 1].opcode != OpCodes.Beq || code[start - 1].operand is not Label done ||
+			!code[end + 1].labels.Contains(done) || code[start + 1].operand is not MethodInfo { Name: "Clear" } ||
+			code[start + 2].opcode != OpCodes.Ldc_I4_0 || code[end - 3].operand is not MethodInfo { Name: "ToArray" } ||
+			code[end - 2].opcode != OpCodes.Ldc_I4_0 || code[end - 1].opcode != OpCodes.Ldc_I4_0) return;
+		int[] winding = { 10, 13, 11, 11, 13, 12 };
+		int count = 0;
+		for (int i = start + 2; i < end; ++i)
+		{
+			if (code[i].operand is not MethodInfo { Name: "Add" }) continue;
+			if (count >= winding.Length || code[i - 2].operand is not FieldInfo { Name: "s_tempIndices" } ||
+				code[i - 1].operand is not LocalVariableInfo local || local.LocalIndex != winding[count++]) return;
+		}
+		if (count != winding.Length) return;
+		code.InsertRange(start + 2, new CodeInstruction[] {
+			new(OpCodes.Ldarg_0), new(OpCodes.Call, QueryHooks.Unique(typeof(TerrainMeshJobs), nameof(AllInOne_TryIndices))),
+			new(OpCodes.Brtrue, done)
+		});
+	}
+
 	[HarmonyTranspiler, HarmonyPatch("RebuildCollisionMesh")]
 	private static IEnumerable<CodeInstruction> AllInOne_Collision(IEnumerable<CodeInstruction> instructions, MethodBase original)
 	{
@@ -236,6 +303,7 @@ internal static class TerrainMeshJobs
 			code[at - 3].operand is not FieldInfo { Name: "m_collider" }) return code;
 		code[at] = new CodeInstruction(OpCodes.Call, QueryHooks.Unique(typeof(TerrainMeshJobs), nameof(Assign)));
 		code.Insert(at, new CodeInstruction(OpCodes.Ldarg_0));
+		CacheIndices(code);
 		bakeHook = true;
 		return code;
 	}

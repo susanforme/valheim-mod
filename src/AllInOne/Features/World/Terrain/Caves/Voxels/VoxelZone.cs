@@ -327,19 +327,9 @@ internal partial class VoxelZone
 			return;
 		}
 		float[] array = reusable ?? new float[NX * NY * NZ];
-		for (int i = 0; i < NY; i++)
-		{
-			float num = Origin.y + (float)i * 1f;
-			for (int j = 0; j < NZ; j++)
-			{
-				int num2 = j * NX;
-				int num3 = (i * NZ + j) * NX;
-				for (int k = 0; k < NX; k++)
-				{
-					array[num3 + k] = Mathf.Clamp(_heights[num2 + k] - num, -8f, 8f);
-				}
-			}
-		}
+		var timer = PerformanceMetrics.Start();
+		bool parallel = CaveWork.Fill(_heights, array, Origin.y, NY);
+		if (timer.Active) PerformanceMetrics.Record(WorkKind.CaveDensity, timer.ElapsedTicks, array.Length, parallel);
 		Density = array;
 	}
 

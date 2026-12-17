@@ -51,18 +51,19 @@ internal static class Rescue
 		return true;
 	}
 
-	public static bool HandleTerrainCheck(Transform transform, Rigidbody? body, float probeUp, float headroom)
+	public static bool HandleTerrainCheck(Transform transform, Rigidbody? body, float probeUp, float headroom, bool floating = false)
 	{
 		Vector3 position = transform.position;
-		if (!VoxelWorld.TrySurfaceHeight(position, out var height) || position.y >= height - 0.35f)
+		var probe = new VoxelWorld.GroundProbe(position);
+		if (!probe.Surface(out var height) || position.y >= height - 0.35f || (floating && position.y - height >= -1f))
 		{
 			return false;
 		}
-		if (VoxelWorld.IsGroundPendingAt(position))
+		if (probe.Pending)
 		{
 			return true;
 		}
-		if (!VoxelWorld.TrySampleSolid(position + Vector3.up * probeUp, out var solid))
+		if (!probe.Solid(probeUp, out var solid))
 		{
 			return false;
 		}
@@ -70,7 +71,7 @@ internal static class Rescue
 		{
 			return true;
 		}
-		if (!VoxelWorld.TryRelocateOutOfSolid(position, probeUp, headroom, out var target))
+		if (!probe.Lift(probeUp, headroom, out var target))
 		{
 			return false;
 		}
