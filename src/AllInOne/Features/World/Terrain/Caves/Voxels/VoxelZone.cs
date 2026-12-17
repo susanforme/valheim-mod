@@ -101,9 +101,9 @@ internal partial class VoxelZone
 
 	private const float PlaneOpBand = 4.5f;
 
-	private static float[] _smoothTargets = Array.Empty<float>();
+	[ThreadStatic] private static float[] _smoothTargets;
 
-	private static float[] _smoothFloors = Array.Empty<float>();
+	[ThreadStatic] private static float[] _smoothFloors;
 
 	private const int PruneMaxSamples = 40000;
 
@@ -275,7 +275,7 @@ internal partial class VoxelZone
 	// A completed, untouched prewarm intentionally keeps the vanilla surface
 	// active until the first edit. It need not be sorted on every idle frame.
 	internal bool NeedsPump => _dirty.Count != 0 || _baking.Count != 0 ||
-		(_swapPending && (_frozenBodies.Count != 0 || HasCarvedGeometry));
+		(_swapPending && (previousChunks != null || _frozenBodies.Count != 0 || HasCarvedGeometry));
 
 	public int DirtyChunkCount => _dirty.Count;
 

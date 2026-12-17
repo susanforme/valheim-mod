@@ -36,6 +36,8 @@ internal static class ModHooks
 
 	internal static void Attach(Harmony harmony)
 	{
+		PartyLookup.Attach(harmony);
+
 		void AttachPlugin(string guid, Action<Assembly> attach)
 		{
 			if (!Chainloader.PluginInfos.TryGetValue(guid, out var info) || !info.Instance) return;

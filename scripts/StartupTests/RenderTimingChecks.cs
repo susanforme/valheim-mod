@@ -64,6 +64,8 @@ namespace AllInOne
                 }
             }
             Advance(41);
+            Check(log.Debug[^2].Contains(Loc.T("CommunityPatch.perf.frameDistribution", Time.frameCount - 40,
+                Time.frameCount - 1, 250d, 250d, 250d, 250d, Time.frameCount - 40, 40, 40, 40)), "frame distribution");
             Check(FrameTimingManager.Requests == 0 && log.DebugCount == before + 3 &&
                 log.Debug[^2].Contains(Loc.T("CommunityPatch.perf.noGpuTime")), "unsupported GPU timing");
             Application.isFocused = false;
@@ -89,6 +91,18 @@ namespace AllInOne
                 log.Debug.Last().Contains("MonoFixed=" + 1d.ToString("F3")) &&
                 log.Debug.Last().Contains("BaseAI=" + 5d.ToString("F3")) &&
                 log.Debug.Last().Contains("InstanceDraw=" + 2.5d.ToString("F3")), "stale, zero or repeated timings counted");
+            FrameTimingManager.Enabled = false;
+            RenderTimings.Reset();
+            Time.unscaledDeltaTime = .015625f;
+            Advance(601);
+            Time.unscaledDeltaTime = .03125f;
+            Advance(12);
+            Time.unscaledDeltaTime = .0625f;
+            Advance(2);
+            Time.unscaledDeltaTime = .125f;
+            Advance(1);
+            Check(log.Debug[^2].Contains(Loc.T("CommunityPatch.perf.frameDistribution", Time.frameCount - 615,
+                Time.frameCount - 1, 15.75d, 15.75d, 31.25d, 125d, Time.frameCount - 1, 15, 3, 1)), "mixed frame distribution");
             log.DebugEnabled = false;
             PerformanceMetrics.Poll();
             int messages = log.DebugCount;

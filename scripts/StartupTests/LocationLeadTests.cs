@@ -18,7 +18,7 @@ internal static class LocationLeadTests
 			throw new Exception("Location scan restart");
 		var gate = new ProxyPacing();
 		int? wait = null;
-		foreach (string house in new[] { "WoodHouse2", "WoodHouse13" })
+		foreach (string house in new[] { "WoodHouse2", "WoodHouse6", "WoodHouse7", "WoodHouse9", "WoodHouse13" })
 		{
 			if (!LocationLead.Large(3, 0, false, house) || LocationLead.Large(3, 0, false, house + "_mod") ||
 				!gate.Delay(20, false, false, true, false, ref wait, houseInBatch: true) ||
@@ -46,6 +46,9 @@ internal static class LocationLeadTests
 			!gate.Delay(5, false, false, true, true, ref second) ||
 			gate.Delay(6, false, false, true, true, ref second))
 			throw new Exception("Overdue proxy guarantee");
+		for (int frame = 30; frame <= 34; frame++)
+			if (gate.Delay(frame, false, false, true, false, ref wait, slowFrame: true) != (frame < 34))
+				throw new Exception("House starvation on a slow client");
 		var ghosts = new GhostPacing();
 		for (int i = 0; i <= 10; i++)
 			if (ghosts.Delay(i, false, true) != (i < 10) || ghosts.Delay(i, false, false) != (i < 10))

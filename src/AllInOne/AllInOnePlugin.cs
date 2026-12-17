@@ -86,7 +86,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.13";
+	public const string PluginVersion = "48.1.14";
 
 	internal static ModLog Log;
 
@@ -538,6 +538,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		PatchEach();
 		SkillFeatures.PatchDiagnostics.Report(Log);
 		CommunityPatch.ModHooks.Attach(_harmony);
+		CommunityPatch.StreamingDiagnostics.Sync(Log.DebugEnabled);
 		Log.LogInfo(Loc.T("AllInOnePlugin.v_loaded", PluginName, PluginVersion, (Settings.Dedicated ? Loc.T("AllInOnePlugin.server") : Loc.T("AllInOnePlugin.player"))));
 	}
 
@@ -572,7 +573,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		foreach (Type type in PatchOrder.ForRegistration(typesFromAssembly))
 		{
 			// These modules manage their own Harmony instances and registration order.
-			if (InventoryModule.OwnPatches(type) || BuildingDomain.OwnPatches(type)
+			if (CommunityPatch.StreamingDiagnostics.Owns(type) || InventoryModule.OwnPatches(type) || BuildingDomain.OwnPatches(type)
 				|| type.Namespace is "ServerSync" or "AllInOne.Angling.Framework"
 				|| (Settings.Dedicated && !ServerPatch(type))) continue;
 			try
@@ -594,6 +595,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	private void Update()
 	{
 		using var frameTrace = FrameTrace.Measure(Phase.AllInOneUpdate);
+		CommunityPatch.StreamingDiagnostics.Poll();
 		Settings.PollServerConfig();
 		bool playing = CommunityPatch.WorldBudget.BeginFrame();
 		PerformanceMetrics.Poll(playing);
@@ -697,6 +699,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	private void OnDestroy()
 	{
+		CommunityPatch.StreamingDiagnostics.Sync(false);
 		Networking.Session.Reset();
 		InventoryModule.Shutdown();
 		Sailing.SailingModule.Reset();

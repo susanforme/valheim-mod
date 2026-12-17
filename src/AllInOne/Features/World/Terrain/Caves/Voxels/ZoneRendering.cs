@@ -12,6 +12,7 @@ internal partial class VoxelZone
 {
 	public void SetOverworldVisible(bool visible)
 	{
+		if (previousRoot) previousRoot.SetActive(visible);
 		if (Root != null && !_swapPending)
 		{
 			Root.SetActive(visible);
@@ -20,6 +21,9 @@ internal partial class VoxelZone
 
 	public void SetChunksVisible(bool visible)
 	{
+		if (previousChunks != null)
+			foreach (var chunk in previousChunks)
+				if (chunk.Renderer) chunk.Renderer.enabled = visible;
 		foreach (MeshRenderer item in ChunkRenderers())
 		{
 			item.enabled = visible;
@@ -140,6 +144,7 @@ internal partial class VoxelZone
 
 	public void Dispose(bool restoreHeightmap)
 	{
+		ReleasePrevious();
 		UnfreezeLooseBodies();
 		foreach (KeyValuePair<Vector3Int, Chunk> chunk in _chunks)
 		{

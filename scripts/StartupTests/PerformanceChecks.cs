@@ -311,6 +311,8 @@ namespace AllInOne.CommunityPatch
             var pending = PerformanceMetrics.Start();
             var sample = PerformanceMetrics.Measure(WorkKind.Grid);
             var mesh = FrameTrace.Measure(Phase.CaveChunk);
+            StreamingStats.Clone(Phase.NearObject, 7, "pending", 1, -1, -1);
+            StreamingStats.Staged(100);
             Assert(pending.Active && pending.Start > 0, "debug clock not wired");
             log.DebugEnabled = false;
             PerformanceMetrics.Stop();
@@ -334,6 +336,30 @@ namespace AllInOne.CommunityPatch
             new FrameTrace.SpawnTimer(Phase.Spawn).Dispose();
             FrameTrace.DeferTile();
             FrameTrace.Terrain(1, 2, 3, "ignored", 4);
+            Assert(!StreamingStats.First(Phase.NearObject, 7), "requested prefab name while disabled");
+            StreamingStats.Clone(Phase.NearObject, 7, "disabled", 1, -1, -1);
+            StreamingStats.Deferred(true);
+            StreamingStats.Forced();
+            StreamingStats.House();
+            StreamingStats.Replay(500, true);
+            StreamingStats.Staged(10);
+            StreamingStats.Report();
+            static long DisabledAllocations()
+            {
+                long baseline = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 100000; i++)
+                {
+                    StreamingStats.Clone(Phase.NearObject, i, null, 1, -1, -1);
+                    StreamingStats.Deferred(true);
+                    StreamingStats.Replay(i, true);
+                    using var trace = FrameTrace.Measure(Phase.CompassFormat);
+                }
+                return GC.GetAllocatedBytesForCurrentThread() - baseline;
+            }
+            long cold = DisabledAllocations();
+            long allocated = DisabledAllocations();
+            Console.WriteLine($"Disabled streaming diagnostics: {cold} then {allocated} bytes.");
+            Assert(allocated == 0, "disabled streaming diagnostics allocated");
             PerformanceMetrics.Poll();
             Assert(Stopwatch.Reads == reads && log.DebugCount == messages, "disabled metrics read clock or wrote log");
             FrameBudget.Available(long.MaxValue);
@@ -345,6 +371,17 @@ namespace AllInOne.CommunityPatch
             mesh.Dispose();
             Assert(!pending.Active && pending.ElapsedTicks == 0 && Stopwatch.Reads == reads,
                 "re-enabled collection charged work from previous session");
+            messages = log.DebugCount;
+            StreamingStats.Report();
+            Assert(log.DebugCount == messages && StreamingStats.First(Phase.NearObject, 7), "stale streaming diagnostics");
+            StreamingStats.Clone(Phase.NearObject, 7, "sample", FrameBudget.Ticks(5), -1, -1);
+            StreamingStats.Clone(Phase.NearObject, 7, null, FrameBudget.Ticks(11), 0, 0);
+            Assert(!StreamingStats.First(Phase.NearObject, 7), "repeated prefab name lookup");
+            StreamingStats.Report();
+            StreamingStats.Report();
+            Assert(log.DebugCount == messages + 2 && log.Debug.Last() == Loc.T("CommunityPatch.perf.prefab",
+                Phase.NearObject, "sample", 2, 16d, 8d, 2, 1, 11d, Time.frameCount, 0d, 0d),
+                "missing or duplicate prefab summary");
             log.DebugEnabled = false;
             PerformanceMetrics.Poll();
         }

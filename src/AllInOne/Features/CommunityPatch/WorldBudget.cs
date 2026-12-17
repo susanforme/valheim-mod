@@ -150,10 +150,13 @@ internal static class WorldBudget
 		if (location == null) return;
 		int frame = Time.frameCount;
 		var wait = pending.GetOrCreateValue(current);
+		bool house = LocationLead.HeavyHouse(location.m_prefabName ?? location.m_name);
 		__result = proxies.Delay(frame, immediate > 0, placing > 0, LocationWarmup.Large(location),
 			FrameBudget.RemainingMs <= 0 || locations.Exhausted(frame, Stopwatch.GetTimestamp(), Rules.Locations), ref wait.First,
-			SceneCreation.InBatch && LocationLead.HeavyHouse(location.m_prefabName ?? location.m_name));
+			house && (SceneCreation.InBatch || SceneCreation.CreatedThisFrame),
+			house && Time.unscaledDeltaTime > 1f / 60f);
 		if (!__result) pending.Remove(current);
+		else if (house && PerformanceMetrics.Enabled) StreamingStats.House();
 	}
 
 	internal static bool Sweep()

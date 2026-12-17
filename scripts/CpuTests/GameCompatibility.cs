@@ -70,6 +70,21 @@ static class GameCompatibility
         CheckPickupReach(assembly);
         CheckHandledInteractions(assembly);
         CheckBaseHooks(assembly);
+        var party = Path.Combine(managed, "PlayFabParty.dll");
+        if (File.Exists(party))
+        {
+            using var sdk = ModuleDefinition.ReadModule(party);
+            var manager = sdk.GetType("PlayFab.Party.PlayFabMultiplayerManager");
+            var get = manager.Methods.Single(m => m.Name == "Get");
+            var token = manager.Methods.Single(m => m.Name == "UpdateEntityToken");
+            var start = manager.Methods.Single(m => m.Name == "Start");
+            var state = manager.Methods.Single(m => m.Name == "get_State");
+            if (!get.IsStatic || get.HasParameters || get.ReturnType.FullName != manager.FullName ||
+                token.IsStatic || token.Parameters.Count != 1 || token.Parameters[0].ParameterType.FullName != "System.String" ||
+                start.IsStatic || start.HasParameters || state.IsStatic || state.HasParameters ||
+                !state.ReturnType.Resolve().Fields.Any(f => f.Name == "Initialized"))
+                throw new Exception("Party lookup hook no longer matches the installed SDK.");
+        }
         CheckRewrites(assembly);
     }
 
@@ -107,6 +122,12 @@ static class GameCompatibility
     {
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
         MethodInfo Method(string type, string name) => plugin.GetType("AllInOne." + type, true).GetMethod(name, flags);
+        var owns = Method("CommunityPatch.StreamingDiagnostics", "Owns");
+        foreach (var (type, debugOnly) in new[] {
+            ("WorldFrameTimings", true), ("SceneAwakeTimings", true), ("Client.CloneCallbacks", true),
+            ("SpawnZoneBudget", false), ("SceneCreation", false), ("PartyLookup", false) })
+            if ((bool)owns.Invoke(null, new object[] { plugin.GetType("AllInOne.CommunityPatch." + type, true) }) != debugOnly)
+                throw new Exception("Incorrect registration scope for " + type);
         var wear = Method("CommunityPatch.Client.BuildingBatch", "AllInOne_Health");
         var rescue = Method("Terrain.Caves.Patches.Character_UnderWorldCheck_Patch", "AllInOne_CheckTerrain");
         var ray = Method("Terrain.Caves.Patches.Player_PieceRayTest_Patch", "AllInOne_PieceRayTest");
@@ -259,6 +280,16 @@ static class GameCompatibility
                     result.Count(op => op.operand is MethodInfo { Name: "SetActive" }) != 3)
                     throw new Exception("Proxy timers must preserve the clone and all three template toggles.");
             }
+            if (rewrite is "AllInOne_Near" or "AllInOne_Distant")
+            {
+                int i = result.FindIndex(op => op.operand is MethodInfo { Name: "CreateObject" });
+                if (i < 5 || result[i - 3].opcode != OpCodes.Brtrue ||
+                    result[i - 3].operand is not Label exit ||
+                    !result.Any(op => op.labels.Contains(exit) && (op.opcode == OpCodes.Leave || op.opcode == OpCodes.Leave_S)) ||
+                    result[i - 5].opcode != result[i - 1].opcode || !Equals(result[i - 5].operand, result[i - 1].operand) ||
+                    result.Count(op => op.operand is MethodInfo { Name: "CreateObject" }) != 1)
+                    throw new Exception("Prefab pacing must exit the loop without fabricating a failed creation.");
+            }
             if (rewrite == "AllInOne_Near")
             {
                 int divisor = result.FindIndex(op => op.operand is MethodInfo { Name: "Divisor" });
@@ -314,8 +345,8 @@ static class GameCompatibility
         if (!awake.IsDefined(typeof(HarmonyTargetMethods)) || callbacks.Length != 5 ||
             callbacks.Any(m => m.IsStatic || m.GetParameters().Length != 0 || m.Name != "Awake"))
             throw new Exception("Expected five instance Awake targets for creation timing.");
-        Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "AllInOne_Near", "Limit", "Divisor", "NearCreated");
-        Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "AllInOne_Distant", "LimitDistant", "LimitDistant");
+        Verify(typeof(ZNetScene), "CreateObjectsSorted", "CommunityPatch.SceneCreation", "AllInOne_Near", "Limit", "Divisor", "NearCreated", "DelayNear");
+        Verify(typeof(ZNetScene), "CreateDistantObjects", "CommunityPatch.SceneCreation", "AllInOne_Distant", "LimitDistant", "LimitDistant", "DelayDistant");
         Verify(typeof(ZoneSystem), "SpawnLocation", "CommunityPatch.WorldFrameTimings", "AllInOne_Items",
             "Instantiate", "EndClone", "ActivateProxy");
         Verify(typeof(ZoneSystem), "PlaceVegetation", "CommunityPatch.VegetationSamples", "Transpiler", "Maximum", "Average", "Blocked");

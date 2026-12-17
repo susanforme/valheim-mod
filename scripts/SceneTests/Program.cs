@@ -18,6 +18,21 @@ for (int i = 0; i < 15; ++i)
 Check(!turn.Take(true, 11, 10, 0), "vanilla cap");
 Check(!turn.Take(false, 1, 10, 0), "empty distant list");
 
+var costs = new PrefabCosts();
+costs.Observe(1, 4700);
+costs.Observe(2, 150);
+Check(!costs.Delay(1, false, false, 20, 0, false) && costs.Delay(1, false, true, 6, 1, false), "near progress and ordering");
+Check(!costs.Delay(2, true, true, 20, 0, false), "cheap distant work");
+Check(!costs.Delay(1, true, false, 8, .8, false), "spare frame time");
+for (int i = 0; i < 8; i++)
+    Check(costs.Delay(1, true, false, 14, .8, false) == (i % 4 != 3), "bounded distant wait");
+Check(!costs.Delay(1, true, true, 30, 0, true), "quota fairness must survive prediction");
+for (int i = 0; i < 8; i++) costs.Observe(1, 200);
+Check(!costs.Delay(1, true, true, 30, 0, false), "transient spike");
+costs.Observe(1, 4700);
+costs.Reset();
+Check(!costs.Delay(1, true, true, 30, 0, false), "no stale costs after world change");
+
 var hint = new ScenePacingHint();
 hint.Complete(4986, 2, 5200);
 Check(hint.Fits(5.5) && !hint.Fits(12) && !hint.Fits(double.NaN), "catch-up must fit a short frame");

@@ -3,6 +3,8 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <Voxels>../../src/AllInOne/Features/World/Terrain/Caves/Voxels</Voxels>
     <Patch>../../src/AllInOne/Features/CommunityPatch</Patch>
   </PropertyGroup>
   <ItemGroup>
@@ -19,6 +21,6 @@
     <Compile Include="$(Patch)/AiPerception.cs;$(Patch)/PathTiles.cs;$(Patch)/SupportPairs.cs;$(Patch)/SolidHeights.cs" />
     <Compile Include="$(Patch)/CpuWork.cs;$(Patch)/TerrainGrid.cs;$(Patch)/SavePerformance.cs;$(Patch)/BiomeMap.cs;$(Patch)/TerrainJobs.cs;$(Patch)/QueryHooks.cs;$(Patch)/LocalTransforms.cs" />
     <Compile Include="$(Patch)/TraderTerrain.cs" />
-    <Compile Include="../../src/AllInOne/Features/World/Terrain/Caves/Voxels/CaveWork.cs" />
+    <Compile Include="$(Voxels)/CaveWork.cs;$(Voxels)/CarveOp.cs;$(Voxels)/VoxelOpType.cs;$(Voxels)/DensityEdits.cs" />
   </ItemGroup>
 </Project>

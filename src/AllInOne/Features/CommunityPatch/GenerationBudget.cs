@@ -124,3 +124,49 @@ internal struct TileBudget
 		return false;
 	}
 }
+
+// Only the prefab hash survives a pass. A transient spike decays on subsequent
+// samples. Do not allocate entries for the long tail of cheap objects.
+internal sealed class PrefabCosts
+{
+	private readonly System.Collections.Generic.Dictionary<int, double> milliseconds = new();
+	private int waits;
+
+	internal void Reset()
+	{
+		milliseconds.Clear();
+		waits = 0;
+	}
+
+	internal void Observe(int id, long elapsed)
+	{
+		if (id == 0 || elapsed <= 0) return;
+		double sample = System.Math.Min(16, elapsed * (1000d / Stopwatch.Frequency));
+		bool known = milliseconds.TryGetValue(id, out double previous);
+		if (known) sample = .75 * previous + .25 * sample;
+		if (sample < 2)
+		{
+			if (known) milliseconds.Remove(id);
+			return;
+		}
+		if (!known && milliseconds.Count >= 256) milliseconds.Clear();
+		milliseconds[id] = sample;
+	}
+
+	// Preserve near order: the first eligible object can always progress.
+	// Distant work can wait on slow frames, but never indefinitely. The
+	// vanilla entry quota has already been checked, including DistantTurn.
+	internal bool Delay(int id, bool distant, bool started, double interval, double remaining, bool forced)
+	{
+		if (!milliseconds.TryGetValue(id, out double cost) || forced ||
+			(!started || remaining >= cost) && (!distant || remaining > 0 && interval + cost < 1000d / 60))
+		{
+			if (distant) waits = 0;
+			return false;
+		}
+		if (!distant) return started;
+		if (++waits <= 3) return true;
+		waits = 0;
+		return false;
+	}
+}

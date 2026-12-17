@@ -236,7 +236,8 @@ internal static partial class VoxelWorld
 		if (bulk)
 		{
 			if (seed) Rescue.EjectBuried(hmap.transform.position, hmap.m_width * hmap.m_scale);
-			else voxelZone.ResetOps(operations);
+			else voxelZone.ResetOps(operations, stage: Rules.TerrainJobs.Active() && FrameBudget.Adaptive &&
+				ScenePacing.Limited && ZNet.instance && !TerrainRebuilds.Nearby(hmap));
 			ReplayedOps.AddRange(voxelZone.Operations);
 			applied = ReplayedOps.Count;
 		}

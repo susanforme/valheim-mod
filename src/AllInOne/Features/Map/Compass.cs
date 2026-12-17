@@ -36,7 +36,7 @@ internal static class Compass
 	private static readonly HashSet<string> Prepared = new(StringComparer.Ordinal);
 	private static string language, focusName;
 	private static GUIContent focusText, fallbackIcon;
-	private static float focusDistance;
+	private static int focusDistance;
 	private static bool warmTitles;
 	private static float combatUntil, refresh;
 	private static bool hidden;
@@ -206,8 +206,9 @@ internal static class Compass
 	private static void Style(int fontSize)
 	{
 		var source = GameplayWindows.LabelStyle;
-		if (label != null && label.font == source.font && label.fontSize == fontSize && language == Loc.CurrentLanguage) return;
-		label = new GUIStyle(source) { alignment = TextAnchor.MiddleCenter, richText = false, fontSize = fontSize };
+		var font = source.font ? source.font : GUI.skin.font;
+		if (label != null && label.font == font && label.fontSize == fontSize && language == Loc.CurrentLanguage) return;
+		label = new GUIStyle(source) { font = font, alignment = TextAnchor.MiddleCenter, richText = false, fontSize = fontSize };
 		language = Loc.CurrentLanguage;
 		for (int i = 0; i < Titles.Length; ++i) Titles[i] = new GUIContent(Loc.T(Directions[i]));
 		// GUI.Label(string) rebuilds GUIContent.Temp's whitespace suffix on every repaint.
@@ -232,14 +233,26 @@ internal static class Compass
 			label.font.RequestCharactersInTexture(text, label.fontSize, label.fontStyle);
 			return;
 		}
-		if (!fullNames.Value || Prepared.Count >= 128 || Time.unscaledDeltaTime > .016f) return;
+		if (!fullNames.Value || Prepared.Count >= 128 || Marks.Count == 0 || Time.unscaledDeltaTime > .020f || FrameBudget.RemainingMs <= 0) return;
+		var cam = Utils.GetMainCamera();
+		if (!cam) return;
+		float heading = (facePlayer.Value ? player.transform : cam.transform).eulerAngles.y;
+		// A fast turn can cover many pins between refreshes. Warm the next
+		// likely focus first, using distance only to break ties.
+		float best = float.MaxValue;
+		string next = null;
 		for (int i = Marks.Count - 1; i >= 0; --i)
 		{
 			string text = Marks[i].Name;
-			if (string.IsNullOrEmpty(text) || text.Length > 48 || !Prepared.Add(text)) continue;
-			label.font.RequestCharactersInTexture(text, label.fontSize, label.fontStyle);
-			break;
+			if (string.IsNullOrEmpty(text) || text.Length > 48 || Prepared.Contains(text)) continue;
+			float angle = Mathf.Abs(Mathf.DeltaAngle(heading, Marks[i].Angle));
+			if (angle >= best) continue;
+			best = angle;
+			next = text;
 		}
+		if (next == null) return;
+		Prepared.Add(next);
+		label.font.RequestCharactersInTexture(next, label.fontSize, label.fontStyle);
 	}
 
 	internal static void Draw()
@@ -300,13 +313,16 @@ internal static class Compass
 			if (fullNames.Value && !string.IsNullOrEmpty(focus.Name))
 			{
 				using var focusTrace = FrameTrace.Measure(Phase.CompassFocus);
-				if (focus.Name != focusName || focus.Distance != focusDistance)
+				int meters = Mathf.FloorToInt(focus.Distance + .5f);
+				if (focus.Name != focusName || meters != focusDistance)
 				{
+					using var format = FrameTrace.Measure(Phase.CompassFormat);
 					focusName = focus.Name;
-					focusDistance = focus.Distance;
+					focusDistance = meters;
 					focusText.text = Loc.T("Compass.m", focusName, focusDistance);
 				}
 				GUI.color = Color.white;
+				using var draw = FrameTrace.Measure(Phase.CompassLabel);
 				GUI.Label(new Rect(x-170*s,y+38*s,340*s,26*s), focusText, label);
 			}
 		}

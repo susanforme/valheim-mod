@@ -8,6 +8,7 @@ namespace AllInOne.CommunityPatch;
 
 internal static class QueryHooks
 {
+	internal const string TimingOwner = AllInOnePlugin.PluginGuid + ".streaming-diagnostics";
 	private static readonly HashSet<string> Warned = new(StringComparer.Ordinal);
 	private const BindingFlags Declared = BindingFlags.DeclaredOnly | BindingFlags.Public |
 		BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
@@ -71,7 +72,7 @@ internal static class QueryHooks
 		var info = Harmony.GetPatchInfo(method);
 		if (info != null)
 			foreach (var owner in info.Owners)
-				if (owner != AllInOnePlugin.PluginGuid && owner != additionalOwner) return false;
+				if (owner != AllInOnePlugin.PluginGuid && owner != TimingOwner && owner != additionalOwner) return false;
 		return true;
 	}
 
@@ -110,7 +111,7 @@ internal static class QueryHooks
 			foreach (var patch in patches.Transpilers)
 				if (patch.owner != AllInOnePlugin.PluginGuid) return false;
 			foreach (var patch in patches.Prefixes)
-				if (patch.owner != AllInOnePlugin.PluginGuid &&
+				if (patch.owner != AllInOnePlugin.PluginGuid && patch.owner != TimingOwner &&
 					(type != typeof(WearNTear) || !SupportPrefix(name, patch.owner, patch.PatchMethod))) return false;
 		}
 		return true;

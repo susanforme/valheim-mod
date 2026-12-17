@@ -27,6 +27,7 @@ internal static class LocationWarmup
 		internal SoftReference<GameObject> Asset;
 		internal float ReleaseAt;
 		internal bool Room, Checked;
+		internal int ReadyFrame, ReadySession;
 		internal Room.Theme Themes;
 		internal int Index;
 	}
@@ -35,11 +36,16 @@ internal static class LocationWarmup
 		LocationLead.Large(location.m_exteriorRadius, location.m_interiorRadius, location.m_unique,
 			location.m_prefabName ?? location.m_name);
 
-	internal static bool Held(SoftReference<GameObject> prefab)
+	internal static string Status(SoftReference<GameObject> prefab)
 	{
 		foreach (var lease in assets)
-			if (!lease.Room && lease.Asset.m_assetID == prefab.m_assetID) return true;
-		return false;
+		{
+			if (lease.Room || lease.Asset.m_assetID != prefab.m_assetID) continue;
+			// First observed completion, in frames before the clone. No earlier
+			// observation means the lease alone cannot establish readiness.
+			return lease.ReadySession == PerformanceMetrics.Session ? $"leased readyFrames={Time.frameCount - lease.ReadyFrame}" : "leased";
+		}
+		return "unleased";
 	}
 
 	private static void Release(int index)
@@ -112,7 +118,15 @@ internal static class LocationWarmup
 		{
 			// Release even in a run of expensive frames.
 			for (int i = assets.Count - 1; i >= 0; --i)
-				if (assets[i].ReleaseAt <= now) Release(i);
+			{
+				var lease = assets[i];
+				if (lease.ReleaseAt <= now) Release(i);
+				else if (PerformanceMetrics.Enabled && !lease.Room && lease.ReadySession != PerformanceMetrics.Session && lease.Asset.IsLoaded)
+				{
+					lease.ReadyFrame = Time.frameCount;
+					lease.ReadySession = PerformanceMetrics.Session;
+				}
+			}
 			if (FrameBudget.RemainingMs <= 0) return;
 			if (!net.IsServer())
 			{

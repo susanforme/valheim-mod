@@ -67,6 +67,7 @@ internal static class Settings
 		logLevel.SettingChanged += (_, _) =>
 		{
 			if (!AllInOnePlugin.Log.DebugEnabled) PerformanceMetrics.Stop();
+			CommunityPatch.StreamingDiagnostics.Refresh = true;
 		};
 		if (warning != null) AllInOnePlugin.Log.LogWarning(warning);
 		LegacyModuleConfig.Begin(file);

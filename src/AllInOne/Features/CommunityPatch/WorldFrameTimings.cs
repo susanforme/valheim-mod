@@ -7,6 +7,20 @@ using UnityEngine;
 
 namespace AllInOne.CommunityPatch
 {
+	// This charge is needed even when all diagnostic hooks are detached.
+	[HarmonyPatch]
+	internal static class SpawnZoneBudget
+	{
+		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "SpawnZone")]
+		private static void AllInOne_StartZone(out FrameTrace.Budgeted __state) => __state = new(Phase.SpawnZone);
+
+		[HarmonyFinalizer, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "SpawnZone")]
+		private static void AllInOne_EndZone(FrameTrace.Budgeted __state, Vector2s zoneID, ZoneSystem.SpawnMode mode)
+		{
+			if (__state.Finish()) FrameTrace.Peak(Phase.SpawnZone, null, zoneID.x, zoneID.y, WorldFrameTimings.Mode(mode));
+		}
+	}
+
 	[HarmonyPatch]
 	internal static class WorldFrameTimings
 	{
@@ -19,41 +33,32 @@ namespace AllInOne.CommunityPatch
 				FrameTrace.Peak(phase, null, zone.x, zone.y, Mode(mode));
 		}
 
-		private static string Mode(ZoneSystem.SpawnMode mode) => mode switch
+		internal static string Mode(ZoneSystem.SpawnMode mode) => mode switch
 		{
 			ZoneSystem.SpawnMode.Full => nameof(ZoneSystem.SpawnMode.Full),
 			ZoneSystem.SpawnMode.Ghost => nameof(ZoneSystem.SpawnMode.Ghost),
 			_ => nameof(ZoneSystem.SpawnMode.Client)
 		};
 
-		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "SpawnZone")]
-		private static void StartZone(out FrameTrace.Budgeted __state) => __state = new(Phase.SpawnZone);
-
-		[HarmonyFinalizer, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "SpawnZone")]
-		private static void EndZone(FrameTrace.Budgeted __state, Vector2s zoneID, ZoneSystem.SpawnMode mode)
-		{
-			if (__state.Finish()) FrameTrace.Peak(Phase.SpawnZone, null, zoneID.x, zoneID.y, Mode(mode));
-		}
-
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
-		private static void StartLocations(out long __state) => __state = FrameTrace.Begin();
+		private static void AllInOne_StartLocations(out long __state) => __state = FrameTrace.Begin();
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "PlaceLocations")]
-		private static void EndLocations(long __state, Vector2s zoneID, ZoneSystem.SpawnMode mode) =>
+		private static void AllInOne_EndLocations(long __state, Vector2s zoneID, ZoneSystem.SpawnMode mode) =>
 			Zone(Phase.PlaceLocations, __state, zoneID, mode);
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "PlaceVegetation")]
-		private static void StartVegetation(out long __state) => __state = FrameTrace.Begin();
+		private static void AllInOne_StartVegetation(out long __state) => __state = FrameTrace.Begin();
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "PlaceVegetation")]
-		private static void EndVegetation(long __state, Vector2s zoneID, ZoneSystem.SpawnMode mode) =>
+		private static void AllInOne_EndVegetation(long __state, Vector2s zoneID, ZoneSystem.SpawnMode mode) =>
 			Zone(Phase.PlaceVegetation, __state, zoneID, mode);
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZoneSystem), "SpawnLocation")]
-		private static void StartLocation(out long __state) => __state = FrameTrace.Begin();
+		private static void AllInOne_StartLocation(out long __state) => __state = FrameTrace.Begin();
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZoneSystem), "SpawnLocation")]
-		private static void EndLocation(long __state, ZoneSystem.ZoneLocation location, Vector3 pos, ZoneSystem.SpawnMode mode)
+		private static void AllInOne_EndLocation(long __state, ZoneSystem.ZoneLocation location, Vector3 pos, ZoneSystem.SpawnMode mode)
 		{
 			var phase = mode == ZoneSystem.SpawnMode.Client ? Phase.SpawnProxyLocation : Phase.SpawnLocation;
 			if (!FrameTrace.Record(phase, __state)) return;
@@ -99,8 +104,12 @@ namespace AllInOne.CommunityPatch
 		private static void EndClone(long start, ZoneSystem.ZoneLocation location)
 		{
 			if (FrameTrace.Record(Phase.ProxyInstantiate, start))
+			{
+				if (location.m_prefab.IsLoaded && location.m_prefab.Asset)
+					Inspect(location.m_prefab.Asset, location.m_prefabName ?? location.m_name);
 				FrameTrace.Peak(Phase.ProxyInstantiate, location.m_prefabName ?? location.m_name,
-					mode: LocationWarmup.Held(location.m_prefab) ? "leased" : "unleased");
+					mode: LocationWarmup.Status(location.m_prefab));
+			}
 		}
 
 		private static void ActivateProxy(GameObject instance, bool active)
@@ -119,22 +128,22 @@ namespace AllInOne.CommunityPatch
 		}
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZNetScene), "CreateDestroyObjects")]
-		private static void StartScene(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.CreateDestroyObjects);
+		private static void AllInOne_StartScene(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.CreateDestroyObjects);
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZNetScene), "CreateDestroyObjects")]
-		private static void EndScene(FrameTrace.Scope __state) => __state.Dispose();
+		private static void AllInOne_EndScene(FrameTrace.Scope __state) => __state.Dispose();
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZNetScene), "CreateObjects")]
-		private static void StartCreate(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.CreateObjects);
+		private static void AllInOne_StartCreate(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.CreateObjects);
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZNetScene), "CreateObjects")]
-		private static void EndCreate(FrameTrace.Scope __state) => __state.Dispose();
+		private static void AllInOne_EndCreate(FrameTrace.Scope __state) => __state.Dispose();
 
 		[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(ZNetScene), "RemoveObjects")]
-		private static void StartRemove(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.RemoveObjects);
+		private static void AllInOne_StartRemove(out FrameTrace.Scope __state) => __state = FrameTrace.Measure(Phase.RemoveObjects);
 
 		[HarmonyPostfix, HarmonyPriority(Priority.Last), HarmonyPatch(typeof(ZNetScene), "RemoveObjects")]
-		private static void EndRemove(FrameTrace.Scope __state) => __state.Dispose();
+		private static void AllInOne_EndRemove(FrameTrace.Scope __state) => __state.Dispose();
 
 		private static Phase objectPhase;
 
@@ -157,16 +166,16 @@ namespace AllInOne.CommunityPatch
 		}
 
 		[HarmonyPrefix, HarmonyPatch(typeof(ZNetScene), "CreateObjectsSorted")]
-		private static void BeginNear(out (Phase, long) __state) => StartList(Phase.NearObject, out __state);
+		private static void AllInOne_BeginNear(out (Phase, long) __state) => StartList(Phase.NearObject, out __state);
 
 		[HarmonyFinalizer, HarmonyPatch(typeof(ZNetScene), "CreateObjectsSorted")]
-		private static void EndNear(List<ZDO> __0, (Phase, long) __state) => EndList(Phase.CreateObjectsSorted, __0, __state);
+		private static void AllInOne_EndNear(List<ZDO> __0, (Phase, long) __state) => EndList(Phase.CreateObjectsSorted, __0, __state);
 
 		[HarmonyPrefix, HarmonyPatch(typeof(ZNetScene), "CreateDistantObjects")]
-		private static void BeginFar(out (Phase, long) __state) => StartList(Phase.DistantObject, out __state);
+		private static void AllInOne_BeginFar(out (Phase, long) __state) => StartList(Phase.DistantObject, out __state);
 
 		[HarmonyFinalizer, HarmonyPatch(typeof(ZNetScene), "CreateDistantObjects")]
-		private static void EndFar(List<ZDO> __0, (Phase, long) __state) => EndList(Phase.CreateDistantObjects, __0, __state);
+		private static void AllInOne_EndFar(List<ZDO> __0, (Phase, long) __state) => EndList(Phase.CreateDistantObjects, __0, __state);
 
 		internal static bool ObjectPatched { get; private set; }
 		internal static CreationTrace Current;
@@ -203,10 +212,61 @@ namespace AllInOne.CommunityPatch
 		private static GameObject Lookup(ZNetScene scene, int id)
 		{
 			if (Current.Session == 0) return scene.GetPrefab(id);
+			Current.Hash = id;
 			long start = Stopwatch.GetTimestamp();
 			var result = scene.GetPrefab(id);
 			Current.Lookup += Stopwatch.GetTimestamp() - start;
 			return result;
+		}
+
+		private static readonly HashSet<string> inspected = new();
+		private static readonly List<MonoBehaviour> scripts = new();
+		private static readonly Queue<(GameObject Prefab, string Name)> pending = new();
+		private static int session;
+
+		private static void ResetInspections()
+		{
+			inspected.Clear();
+			scripts.Clear();
+			pending.Clear();
+			session = PerformanceMetrics.Session;
+		}
+
+		internal static void Reset()
+		{
+			ResetInspections();
+			Current = default;
+			objectPhase = default;
+			ItemsPatched = ProxyPatched = ObjectPatched = false;
+		}
+
+		// Keep hierarchy walks and log formatting outside the creation budget.
+		// Retain only prefab templates, never the scene instances or their ZDOs.
+		private static void Inspect(GameObject prefab, string name)
+		{
+			if (!PerformanceMetrics.Enabled) return;
+			if (session != PerformanceMetrics.Session) ResetInspections();
+			if (inspected.Count < 24 && inspected.Add(name)) pending.Enqueue((prefab, name));
+		}
+
+		internal static void InspectNext()
+		{
+			if (session != PerformanceMetrics.Session) ResetInspections();
+			if (!PerformanceMetrics.Enabled || pending.Count == 0 || FrameBudget.RemainingMs <= 0) return;
+			var (prefab, name) = pending.Dequeue();
+			if (!prefab) return;
+			using var timer = FrameTrace.Measure(Phase.PrefabInspect);
+			try
+			{
+				prefab.GetComponentsInChildren(true, scripts);
+				var types = new HashSet<string>();
+				foreach (var script in scripts)
+					if (script && types.Count < 32) types.Add(script.GetType().FullName);
+				AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.components", Time.frameCount, name,
+					prefab.transform.childCount, scripts.Count, string.Join(", ", types)));
+			}
+			catch (System.Exception e) { AllInOnePlugin.Log.LogDebug(e.GetType().FullName); }
+			finally { scripts.Clear(); }
 		}
 
 		private static GameObject Clone(GameObject prefab, Vector3 position, Quaternion rotation)
@@ -214,7 +274,18 @@ namespace AllInOne.CommunityPatch
 			if (Current.Session == 0) return Object.Instantiate(prefab, position, rotation);
 			long start = Stopwatch.GetTimestamp();
 			var result = Object.Instantiate(prefab, position, rotation);
-			Current.Instantiate += Stopwatch.GetTimestamp() - start;
+			long end = Stopwatch.GetTimestamp();
+			Current.Instantiate += end - start;
+			if (Current.Session == PerformanceMetrics.Session)
+			{
+				bool timed = Current.FirstAwake >= start && Current.LastAwake <= end;
+				Current.BeforeAwake = timed ? Current.FirstAwake - start : -1;
+				Current.AfterAwake = timed ? end - Current.LastAwake : -1;
+				string name = StreamingStats.First(objectPhase, Current.Hash) ? prefab.name : null;
+				var inspect = StreamingStats.Clone(objectPhase, Current.Hash, name, end - start,
+					Current.BeforeAwake, Current.AfterAwake);
+				if (inspect != null) Inspect(prefab, inspect);
+			}
 			return result;
 		}
 	}
@@ -237,8 +308,11 @@ namespace AllInOne.CommunityPatch
 		private static void AllInOne_EndAwake(Component __instance, long __state)
 		{
 			if (__state == 0) return;
-			long ticks = Stopwatch.GetTimestamp() - __state;
+			long end = Stopwatch.GetTimestamp();
+			long ticks = end - __state;
 			ref var trace = ref WorldFrameTimings.Current;
+			if (trace.FirstAwake == 0 || __state < trace.FirstAwake) trace.FirstAwake = __state;
+			trace.LastAwake = end;
 			switch (__instance)
 			{
 				case ZNetView: trace.View += ticks; break;
@@ -253,6 +327,24 @@ namespace AllInOne.CommunityPatch
 
 namespace AllInOne.CommunityPatch.Client
 {
+	[HarmonyPatch]
+	internal static class CloneCallbacks
+	{
+		[HarmonyPrefix, HarmonyPatch(typeof(RenderGroupSubscriber), "OnEnable")]
+		private static void AllInOne_RenderEnable(out FrameTrace.Scope __state) =>
+			__state = FrameTrace.Measure(Phase.RenderEnable);
+
+		[HarmonyPostfix, HarmonyPatch(typeof(RenderGroupSubscriber), "OnEnable")]
+		private static void AllInOne_RenderEnabled(FrameTrace.Scope __state) => __state.Dispose();
+
+		[HarmonyPrefix, HarmonyPatch(typeof(Location), "Awake")]
+		private static void AllInOne_LocationAwake(out FrameTrace.Scope __state) =>
+			__state = FrameTrace.Measure(Phase.LocationAwake);
+
+		[HarmonyPostfix, HarmonyPatch(typeof(Location), "Awake")]
+		private static void AllInOne_LocationReady(FrameTrace.Scope __state) => __state.Dispose();
+	}
+
 	[HarmonyPatch(typeof(GameCamera), "UpdateCamera")]
 	internal static class CameraTiming
 	{

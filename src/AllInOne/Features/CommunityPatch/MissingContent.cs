@@ -32,20 +32,25 @@ internal static class OptionalPortTrader
 internal static class SceneCreation
 {
 	private static CreationBudget batch;
+	private static int? createdFrame;
+	internal static bool CreatedThisFrame => createdFrame == Time.frameCount;
 	internal static bool InBatch => batch.Active;
-	private static bool nearLimit, distantLimit;
+	private static bool nearLimit, distantLimit, predictNear, predictDistant;
 	private static ScenePacingHint hint;
 	private static bool intervalPatched, scanCompatible;
 	private static DistantTurn distantTurn;
-	private static bool admitDistant;
+	private static bool admitDistant, forcedDistant;
+	private static readonly PrefabCosts costs = new();
 
 	internal static void Reset()
 	{
 		batch = default;
+		createdFrame = null;
 		hint = default;
 		scanCompatible = false;
 		distantTurn = default;
-		admitDistant = false;
+		admitDistant = forcedDistant = false;
+		costs.Reset();
 	}
 
 	internal static void Report()
@@ -54,7 +59,7 @@ internal static class SceneCreation
 			QueryHooks.Compatible(typeof(ZNetScene), "CreateObjectsSorted");
 		if (AllInOnePlugin.Log.DebugEnabled)
 			AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.sceneReport",
-				$"Near={nearLimit} Distant={distantLimit} LocationInstantiate={WorldFrameTimings.ItemsPatched} " +
+				$"Near={nearLimit} Distant={distantLimit} PredictNear={predictNear} PredictDistant={predictDistant} LocationInstantiate={WorldFrameTimings.ItemsPatched} " +
 				$"ProxyInstantiate={WorldFrameTimings.ProxyPatched} SectorTracking={SectorChanges.Tracking} " +
 				$"SceneQueries={SectorChanges.CanQuery} TraderRooms={SectorChanges.Rooms} AI={AiPerception.Compatible} " +
 				$"VertexColors={TerrainMeshJobs.ColorsCompatible} MeshBake={TerrainMeshJobs.BakeCompatible} " +
@@ -95,8 +100,9 @@ internal static class SceneCreation
 	{
 		__state = batch;
 		batch = default;
-		if (!ScenePacing.Limited)
+		if (!ScenePacing.Limited || Rules.Creation <= 0)
 		{
+			costs.Reset();
 			distantTurn = default;
 			hint = default;
 			return;
@@ -118,12 +124,15 @@ internal static class SceneCreation
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch("CreateObject")]
-	private static void AllInOne_StartObject(ZDO zdo)
+	private static void AllInOne_StartObject(ZDO zdo, out long __state)
 	{
+		__state = 0;
 		if (!batch.Active) return;
+		createdFrame = Time.frameCount;
+		if (FrameBudget.Adaptive && (predictNear || predictDistant)) __state = Stopwatch.GetTimestamp();
 		if (batch.Waiting)
 		{
-			long start = Stopwatch.GetTimestamp();
+			long start = __state != 0 ? __state : Stopwatch.GetTimestamp();
 			bool catchUp = batch.PassStart > 0 && batch.Candidates >= ScenePacingHint.Threshold &&
 				hint.Fits(Time.unscaledDeltaTime * 1000d);
 			batch.Start(start, FrameBudget.CreationMs(catchUp, Rules.AdaptiveCeiling));
@@ -131,8 +140,40 @@ internal static class SceneCreation
 		}
 		// Preserve the game's type/distance ordering. Finish the critical run
 		// even when expensive, without raising the original count ceiling.
-		batch.Protected = zdo != null && (zdo.Type is ZDO.ObjectType.Prioritized or ZDO.ObjectType.Terrain ||
-			zdo.m_tempSortValue <= 16f * 16f);
+		batch.Protected = zdo != null && Critical(zdo);
+	}
+
+	[HarmonyPostfix, HarmonyPatch("CreateObject")]
+	private static void AllInOne_TrackCost(ZDO zdo, GameObject __result, long __state)
+	{
+		if (__state != 0 && zdo != null && __result)
+			costs.Observe(zdo.GetPrefab(), Stopwatch.GetTimestamp() - __state);
+	}
+
+	private static bool Critical(ZDO zdo) => zdo.Type is ZDO.ObjectType.Prioritized or ZDO.ObjectType.Terrain ||
+		zdo.m_tempSortValue <= 16f * 16f;
+
+	private static bool DelayNear(ZDO zdo)
+	{
+		if (!batch.Started || !FrameBudget.Adaptive || Critical(zdo) || !costs.Delay(zdo.GetPrefab(), false, true, 0, FrameBudget.RemainingMs, false))
+			return false;
+		if (PerformanceMetrics.Enabled) StreamingStats.Deferred(false);
+		return true;
+	}
+
+	private static bool DelayDistant(ZDO zdo)
+	{
+		if (!batch.Active || !FrameBudget.Adaptive) return false;
+		bool forced = forcedDistant;
+		forcedDistant = false;
+		bool delay = costs.Delay(zdo.GetPrefab(), true, batch.Started, Time.unscaledDeltaTime * 1000d,
+			FrameBudget.RemainingMs, forced);
+		if (PerformanceMetrics.Enabled)
+		{
+			if (delay) StreamingStats.Deferred(true);
+			if (forced) StreamingStats.Forced();
+		}
+		return delay;
 	}
 
 	private static int Limit(int original)
@@ -144,7 +185,7 @@ internal static class SceneCreation
 	[HarmonyPrefix, HarmonyPriority(Priority.Last), HarmonyPatch("CreateDistantObjects")]
 	private static void AllInOne_DistantStart(List<ZDO> __0, int __1, int __2)
 	{
-		admitDistant = distantTurn.Take(batch.Active && distantLimit && __0.Count > 0, __2, __1, batch.Quota(__1, true));
+		forcedDistant = admitDistant = distantTurn.Take(batch.Active && distantLimit && __0.Count > 0, __2, __1, batch.Quota(__1, true));
 	}
 
 	private static int LimitDistant(int original)
@@ -156,8 +197,10 @@ internal static class SceneCreation
 
 	// Lower the quota only after a successful creation, using the game's own
 	// loop exits. Returning null from CreateObject would delete valid server ZDOs.
-	private static bool ApplyLimit(List<CodeInstruction> code, bool distant)
+	private static bool ApplyLimit(List<CodeInstruction> code, bool distant, ILGenerator generator)
 	{
+		ref bool predicted = ref (distant ? ref predictDistant : ref predictNear);
+		predicted = false;
 		int write = code.FindIndex(op => op.opcode == OpCodes.Stind_I4);
 		if (write < 3 || write + 5 >= code.Count || code.FindLastIndex(op => op.opcode == OpCodes.Stind_I4) != write ||
 			code[write - 2].opcode != OpCodes.Ldc_I4_1 || code[write - 1].opcode != OpCodes.Add ||
@@ -166,6 +209,25 @@ internal static class SceneCreation
 			!Compare(code[write + 4], distant) || code[write + 5].opcode.FlowControl != FlowControl.Branch) return false;
 		if (distant && (code[0].opcode != OpCodes.Ldarg_3 || code[1].opcode != OpCodes.Ldind_I4 ||
 			code[2].opcode != OpCodes.Ldarg_2 || !Compare(code[3], true))) return false;
+		// Branch to the original successful-loop exit, inside the same try.
+		// Never replace CreateObject or run its invalid-prefab destruction path.
+		var create = QueryHooks.Unique(typeof(ZNetScene), "CreateObject");
+		int call = create == null ? -1 : code.FindIndex(op => op.Calls(create));
+		if (call >= 2 && call < write && code.FindLastIndex(op => op.Calls(create)) == call &&
+			code[call - 2].opcode == OpCodes.Ldarg_0 && code[call - 1].IsLdloc() &&
+			code.GetRange(call - 2, 3).TrueForAll(op => op.labels.Count == 0 && op.blocks.Count == 0) &&
+			(code[write + 5].opcode == OpCodes.Leave || code[write + 5].opcode == OpCodes.Leave_S))
+		{
+			var exit = generator.DefineLabel();
+			code[write + 5].labels.Add(exit);
+			code.InsertRange(call - 2, new[] {
+				new CodeInstruction(code[call - 1]),
+				new CodeInstruction(OpCodes.Call, QueryHooks.Unique(typeof(SceneCreation), distant ? nameof(DelayDistant) : nameof(DelayNear))),
+				new CodeInstruction(OpCodes.Brtrue, exit)
+			});
+			predicted = true;
+			write += 3;
+		}
 		var limit = QueryHooks.Unique(typeof(SceneCreation), distant ? nameof(LimitDistant) : nameof(Limit));
 		code.Insert(write + 4, new CodeInstruction(OpCodes.Call, limit));
 		if (distant) code.Insert(3, new CodeInstruction(OpCodes.Call, limit));
@@ -202,7 +264,7 @@ internal static class SceneCreation
 		if (original.GetMethodBody()?.InitLocals != true || !QueryHooks.WithCache<NearPrefabScan>(code, generator,
 			QueryHooks.Unique(typeof(ZDO), "get_Created"), QueryHooks.Unique(typeof(SceneCreation), nameof(NearCreated)), 1))
 			code = new List<CodeInstruction>(Protect(code));
-		nearLimit = ApplyLimit(code, false);
+		nearLimit = ApplyLimit(code, false, generator);
 		for (int i = 1; i + 1 < code.Count; ++i)
 		{
 			if (!code[i].LoadsConstant(100) || code[i + 1].opcode != OpCodes.Div ||
@@ -217,10 +279,10 @@ internal static class SceneCreation
 	}
 
 	[HarmonyTranspiler, HarmonyPatch("CreateDistantObjects")]
-	private static IEnumerable<CodeInstruction> AllInOne_Distant(IEnumerable<CodeInstruction> instructions)
+	private static IEnumerable<CodeInstruction> AllInOne_Distant(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
 	{
 		var code = new List<CodeInstruction>(Protect(instructions));
-		distantLimit = ApplyLimit(code, true);
+		distantLimit = ApplyLimit(code, true, generator);
 		return code;
 	}
 

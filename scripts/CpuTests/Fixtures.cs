@@ -31,7 +31,8 @@ static class AllInOnePlugin
         public void LogWarning(string msg)
         {
             if (!msg.StartsWith("CommunityPatch.zdo.unmatched") &&
-                msg != "CommunityPatch.perf.jobFailedDistantLod.Refresh") throw new Exception(msg);
+                msg != "CommunityPatch.perf.jobFailedDistantLod.Refresh" &&
+                msg != "CommunityPatch.perf.jobFailedVoxelZone.ReplayDensity") throw new Exception(msg);
             Messages.Add(msg);
         }
     }

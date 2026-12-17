@@ -35,8 +35,8 @@ internal struct LocationLead
 		return true;
 	}
 
-	// The measured proxy cost of these two prefabs is not predicted by radius.
-	internal static bool HeavyHouse(string prefab) => prefab is "WoodHouse2" or "WoodHouse13";
+	// The measured proxy cost of these prefabs is not predicted by radius.
+	internal static bool HeavyHouse(string prefab) => prefab is "WoodHouse2" or "WoodHouse6" or "WoodHouse7" or "WoodHouse9" or "WoodHouse13";
 
 	internal static bool Large(float exterior, float interior, bool unique, string prefab = null) =>
 		unique || interior > 0 || exterior >= 12f || HeavyHouse(prefab);
@@ -48,13 +48,13 @@ internal struct ProxyPacing
 {
 	private int? lastHeavyFrame, lastPlacementFrame, guaranteedFrame;
 	internal bool Delay(int frame, bool explicitRequest, bool placing, bool large, bool exhausted, ref int? firstWait,
-		bool houseInBatch = false)
+		bool houseInBatch = false, bool slowFrame = false)
 	{
 		if (explicitRequest && !placing) return false;
 		if (placing) lastPlacementFrame = frame;
 		// Awake may be followed by Update in this same frame.
 		if (large && (placing || houseInBatch)) Charge(frame);
-		if (!exhausted && (!large || lastHeavyFrame != frame))
+		if (!exhausted && (!large || lastHeavyFrame != frame && !slowFrame))
 		{
 			firstWait = null;
 			return false;

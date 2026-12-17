@@ -98,6 +98,7 @@ internal static class PerformanceMetrics
 		CommunityPatch.SpawnQueries.ResetDiagnostics();
 		CommunityPatch.SpawnTimings.Reset();
 		FrameTrace.Reset();
+		StreamingStats.Reset();
 		RenderTimings.Reset();
 		next = 0;
 	}
@@ -124,6 +125,7 @@ internal static class PerformanceMetrics
 		if (now < next) return;
 		next = now + 30;
 		FrameTrace.ReportIntervals();
+		StreamingStats.Report();
 		if (Samples[(int)WorkKind.SpawnCycle].Calls > 0) CommunityPatch.SpawnQueries.Report();
 		double ms = 1000d / Stopwatch.Frequency;
 		for (int i = 0; i < Samples.Length; ++i)

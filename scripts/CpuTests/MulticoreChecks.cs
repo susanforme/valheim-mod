@@ -131,6 +131,7 @@ static class MulticoreChecks
             }, RunBatch);
         }
 
+        VoxelZone.CompareReplay();
         bool enabled = CpuWork.Limit > 1;
         Density(7, false);
         Density(31, enabled, true);

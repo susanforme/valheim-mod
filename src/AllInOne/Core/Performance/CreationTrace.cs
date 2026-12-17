@@ -9,8 +9,9 @@ namespace AllInOne;
 // from one prefab with the Instantiate duration of another in the same pass.
 internal struct CreationTrace
 {
+	internal long FirstAwake, LastAwake, BeforeAwake, AfterAwake;
 	internal long Start, Lookup, Instantiate, View, Tree, Piece, Wear, Physics;
-	internal int Session;
+	internal int Session, Hash;
 	private ulong cycles;
 	private static bool supported = Environment.OSVersion.Platform == PlatformID.Win32NT;
 
@@ -54,5 +55,7 @@ internal struct CreationTrace
 		text.Append(Loc.T("CommunityPatch.perf.creation", phase, Lookup * ms, Instantiate * ms,
 			View * ms, Tree * ms, Piece * ms, Wear * ms, Physics * ms));
 		if (cycles != 0) text.Append(Loc.T("CommunityPatch.perf.cycles", cycles));
+		if (FirstAwake > 0 && BeforeAwake >= 0)
+			text.Append(Loc.T("CommunityPatch.perf.cloneWindow", phase, BeforeAwake * ms, AfterAwake * ms));
 	}
 }

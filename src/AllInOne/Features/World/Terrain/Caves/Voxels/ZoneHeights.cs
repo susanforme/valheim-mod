@@ -21,21 +21,12 @@ internal partial class VoxelZone
 		{
 			return false;
 		}
-		Root = new GameObject("HearthBelow_Voxels");
-		Root.transform.SetParent(heightmap.transform, worldPositionStays: false);
-		Root.layer = _layer;
-		Root.SetActive(value: false);
+		CreateHiddenRoot();
 		ReplayDensity();
 		MarkNeighborCarves(allowGrow: false);
 		_meshed.Clear();
 		MarkAllDirty();
-		_swapPending = true;
-		_swapTimer = PerformanceMetrics.Start();
-		if (_swapTimer.Active)
-		{
-			_meshTicks = 0L;
-			_meshFrames = 0;
-		}
+		BeginSwap();
 		FreezeLooseBodies();
 		return true;
 	}
@@ -421,7 +412,10 @@ internal partial class VoxelZone
 	{
 		if (Operations.Count == 0) return;
 		using var trace = FrameTrace.Measure(Phase.CaveCarve);
-		foreach (var op in Operations) CarveDensity(op, markDirty: false);
+		bool threaded = ReplayStripes();
+		if (!threaded)
+			foreach (var op in Operations) CarveDensity(op, markDirty: false);
+		if (PerformanceMetrics.Enabled) StreamingStats.Replay(Operations.Count, threaded);
 	}
 
 	private void ReplaceOperations(List<CarveOp> operations)
@@ -437,13 +431,20 @@ internal partial class VoxelZone
 		}
 	}
 
-	public void ResetOps(List<CarveOp> operations)
+	public void ResetOps(List<CarveOp> operations, bool stage = false)
 	{
 		ReplaceOperations(operations);
 		float y = Origin.y;
 		ForceRebuild(remeshNow: false);
 		if (Origin.y != y && Root != null && !_swapPending)
 		{
+			// A deeper origin changes every vertical chunk key. Keep the
+			// complete old collider set live until its replacement is ready.
+			if (stage && _baking.Count == 0 && _chunks.Count != 0)
+			{
+				StageReplacement();
+				return;
+			}
 			RemeshNow();
 		}
 		Rescue.EjectBuried(SourceHeightmap.transform.position, _zoneSize);

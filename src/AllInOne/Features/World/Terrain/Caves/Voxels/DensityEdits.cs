@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Rendering;
+using AllInOne.CommunityPatch;
 
 namespace AllInOne.Terrain.Caves.Voxels;
 
@@ -46,7 +47,7 @@ internal partial class VoxelZone
 		return ApplyOpDensity(operation, 0, NX - 1, 0, NZ - 1, dryRun: true);
 	}
 
-	private void CarveDensity(CarveOp operation, bool markDirty)
+	private void CarveDensity(CarveOp operation, bool markDirty, List<ReplayRange> plan = null)
 	{
 		// The ghost ring only receives dirty marks. Intersect the same bounds
 		// with the owned columns for density writes and low-edge propagation.
@@ -56,12 +57,62 @@ internal partial class VoxelZone
 		int firstZ = Math.Max(z, 1), lastZ = Math.Min(endZ, _ownedMaximumZ);
 		if (firstX <= lastX && firstZ <= lastZ)
 		{
-			ApplySamples(operation, firstX, y, firstZ, lastX, endY, lastZ, false);
+			if (plan == null) ApplySamples(operation, firstX, y, firstZ, lastX, endY, lastZ, false);
+			else plan.Add(new ReplayRange(operation, firstX, y, firstZ, lastX, endY, lastZ));
 			WritesLowX |= firstX <= 2;
 			WritesLowZ |= firstZ <= 2;
 		}
 		MarkSampleRange(_carvedChunks, x, y, z, endX, endY, endZ);
 		if (markDirty) MarkSampleRange(_dirty, x, y, z, endX, endY, endZ);
+	}
+
+	// Each X/Z column depends only on its previous layers, including the
+	// floor search for smooth/raise. One worker owns every layer of a row
+	// for the entire replay, in save order. Only the main thread marks meshes.
+	private readonly struct ReplayRange(CarveOp op, int x, int y, int z, int endX, int endY, int endZ)
+	{
+		internal void Apply(VoxelZone zone, int worker, int stride)
+		{
+			int row = z + (worker + stride - z % stride) % stride;
+			if (row <= endZ) zone.ApplySamples(op, x, y, row, endX, endY, endZ, false, stride);
+		}
+	}
+
+	private bool ReplayStripes()
+	{
+		if (Operations.Count < 128 || CaveWork.ReplayFailed || !Rules.TerrainJobs.Active() || !CpuWork.TryEnter())
+			return false;
+		try
+		{
+			var plan = new List<ReplayRange>(Operations.Count);
+			foreach (var op in Operations) CarveDensity(op, false, plan);
+			if (plan.Count == 0) return true;
+			// Workers never allocate a grid or touch the shared column list.
+			bool sparse = Density == null;
+			EnsureDensity();
+			try
+			{
+				CpuWork.Run(CpuWork.Limit, worker =>
+				{
+					foreach (var range in plan) range.Apply(this, worker, CpuWork.Limit);
+				});
+			}
+			catch (Exception)
+			{
+				// Parallel.For has joined all stripes. Restore the pristine grid
+				// before reapplying the complete, potentially non-idempotent log.
+				CaveWork.ReplayFailed = true;
+				Density = null;
+				Array.Clear(_changes, 0, _changes.Length);
+				CpuWork.ReportFailure("VoxelZone.ReplayDensity");
+				return false;
+			}
+			for (int column = 0; column < _changes.Length; column++)
+				if (_changes[column]) _surfaceColumns.Add(column);
+			if (sparse && _surfaceColumns.Count == 0) Density = null;
+			return true;
+		}
+		finally { CpuWork.Leave(); }
 	}
 
 	internal static float OpExtentXZ(CarveOp operation)
@@ -131,7 +182,7 @@ internal partial class VoxelZone
 			ApplySamples(operation, x, y, z, endX, endY, endZ, dryRun);
 	}
 
-	private bool ApplySamples(CarveOp operation, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, bool dryRun)
+	private bool ApplySamples(CarveOp operation, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, bool dryRun, int stride = 1)
 	{
 		float radius = operation.Radius;
 		Vector3 vector = Vector3.down;
@@ -151,7 +202,7 @@ internal partial class VoxelZone
 		int num = maxX - minX + 1;
 		if (operation.IsPlane)
 		{
-			PrepareFloorColumns(operation, minX, maxX, minZ, maxZ, minY, maxY);
+			PrepareFloorColumns(operation, minX, maxX, minZ, maxZ, minY, maxY, stride);
 		}
 		bool isCarve = operation.IsCarve;
 		bool flag = false;
@@ -160,7 +211,7 @@ internal partial class VoxelZone
 		{
 			float num2 = Origin.y + (float)i * 1f;
 			if (isCarve && num2 < operation.FloorHeight) continue;
-			for (int j = minZ; j <= maxZ; j++)
+			for (int j = minZ; j <= maxZ; j += stride)
 			{
 				float num3 = Origin.z + (float)j * HorizontalSpacing;
 				int num4 = (i * NZ + j) * NX;
@@ -306,13 +357,13 @@ internal partial class VoxelZone
 					}
 					else
 					{
-						EnsureDensity();
+						if (stride == 1) EnsureDensity();
 						Density[num6] = num8;
 						int column = j * NX + k;
 						if (!_changes[column])
 						{
 							_changes[column] = true;
-							_surfaceColumns.Add(column);
+							if (stride == 1) _surfaceColumns.Add(column);
 						}
 					}
 				}
@@ -325,11 +376,11 @@ internal partial class VoxelZone
 		return flag;
 	}
 
-	private void PrepareFloorColumns(CarveOp operation, int minX, int maxX, int minZ, int maxZ, int minY, int maxY)
+	private void PrepareFloorColumns(CarveOp operation, int minX, int maxX, int minZ, int maxZ, int minY, int maxY, int stride)
 	{
 		int num = maxX - minX + 1;
 		int num2 = num * (maxZ - minZ + 1);
-		if (_smoothTargets.Length < num2)
+		if (_smoothTargets == null || _smoothTargets.Length < num2)
 		{
 			_smoothTargets = new float[num2];
 			_smoothFloors = new float[num2];
@@ -340,7 +391,7 @@ internal partial class VoxelZone
 		int num4 = Mathf.FloorToInt((operation.Point.z - Origin.z) / HorizontalSpacing + 0.5f);
 		float num5 = radius / HorizontalSpacing;
 		int num6 = Mathf.CeilToInt(num5);
-		for (int i = minZ; i <= maxZ; i++)
+		for (int i = minZ; i <= maxZ; i += stride)
 		{
 			for (int j = minX; j <= maxX; j++)
 			{

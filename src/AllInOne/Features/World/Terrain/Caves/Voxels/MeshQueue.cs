@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Rendering;
+using AllInOne.CommunityPatch;
 
 namespace AllInOne.Terrain.Caves.Voxels;
 
@@ -132,8 +133,53 @@ internal partial class VoxelZone
 		MarkAllDirty();
 	}
 
+	private GameObject? previousRoot;
+	private List<Chunk>? previousChunks;
+
+	private void StageReplacement()
+	{
+		previousRoot = Root;
+		previousChunks = new List<Chunk>(_chunks.Values);
+		_chunks.Clear();
+		_meshed.Clear();
+		CreateHiddenRoot();
+		BeginSwap();
+		if (_swapTimer.Active) StreamingStats.Staged(_dirty.Count);
+	}
+
+	private void CreateHiddenRoot()
+	{
+		Root = new GameObject("HearthBelow_Voxels");
+		Root.transform.SetParent(SourceHeightmap.transform, false);
+		Root.layer = _layer;
+		Root.SetActive(false);
+	}
+
+	private void BeginSwap()
+	{
+		_swapPending = true;
+		_swapTimer = PerformanceMetrics.Start();
+		_meshTicks = _meshFrames = 0;
+	}
+
+	private void ReleasePrevious()
+	{
+		if (previousChunks == null) return;
+		if (previousRoot) previousRoot.SetActive(false);
+		foreach (var chunk in previousChunks)
+		{
+			// Destroy is queued. Disable explicitly during this handoff.
+			if (chunk.Collider) chunk.Collider.enabled = false;
+			DestroyChunk(chunk);
+		}
+		if (previousRoot) UnityEngine.Object.Destroy(previousRoot);
+		previousRoot = null;
+		previousChunks = null;
+	}
+
 	private void RemeshNow()
 	{
+		using var trace = FrameTrace.Measure(Phase.CaveRemesh);
 		if (Root == null)
 		{
 			return;
@@ -224,7 +270,8 @@ internal partial class VoxelZone
 		long deadline = started + (_rush ? RushTicks : PumpTicks);
 		// Never make collision handoffs, a pending ground swap or a
 		// teleport wait for optional rendering work on a player host.
-		bool urgent = _rush || standing || _frozenBodies.Count != 0 || (_swapPending && HasCarvedGeometry);
+		bool urgent = _rush || standing || _frozenBodies.Count != 0 || (_swapPending && HasCarvedGeometry &&
+			(previousChunks == null || ZNet.instance && TerrainRebuilds.Nearby(SourceHeightmap)));
 		if (_dirty.Count > 0 && (first || FrameBudget.Available(deadline) && (urgent || FrameBudget.RemainingMs > 0)))
 		{
 			skipped = 0;
@@ -253,7 +300,7 @@ internal partial class VoxelZone
 		else skipped = _dirty.Count == 0 ? 0 : skipped + 1;
 		if (_swapPending && _dirty.Count == 0 && _baking.Count == 0)
 		{
-			if (!HasCarvedGeometry)
+			if (!HasCarvedGeometry && previousChunks == null)
 			{
 				UnfreezeLooseBodies();
 			}
@@ -353,6 +400,7 @@ internal partial class VoxelZone
 		{
 			SourceHeightmap.m_collider.enabled = false;
 		}
+		ReleasePrevious();
 		UnfreezeLooseBodies();
 		ResetGrassOverDigs();
 		Rescue.EjectBuried(SourceHeightmap.transform.position, _zoneSize);

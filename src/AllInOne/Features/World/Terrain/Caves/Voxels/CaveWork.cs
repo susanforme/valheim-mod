@@ -10,11 +10,12 @@ namespace AllInOne.Terrain.Caves.Voxels;
 internal static class CaveWork
 {
 	private static bool densityFailed, clippingFailed;
+	internal static bool ReplayFailed;
 	private static readonly List<int>[] stripes = new List<int>[CpuWork.Limit];
 
 	internal static void Reset()
 	{
-		densityFailed = clippingFailed = false;
+		ReplayFailed = densityFailed = clippingFailed = false;
 		Array.Clear(stripes, 0, stripes.Length);
 	}
 

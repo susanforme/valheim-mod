@@ -12,7 +12,8 @@ internal enum Phase
 	CaveRestore, CaveDecode, CaveReplay, CaveGrid, CaveDensity, CaveCarve, CaveNeighbors, CaveMesh, CaveChunk, CaveSurface, CaveClip, WaterFlow,
 	SnapPoints, RecipeCache, RecipeFilter, ShipMapInject, ShipMapSave, TransportCapture, TransportArrival,
 	Regenerate, RebuildCollisionMesh, RebuildRenderMesh, CompassDraw, CompassScale, CompassTitles,
-	CompassIcons, CompassFocus, CompassGlyphs,
+	CompassIcons, CompassFocus, CompassGlyphs, CompassFormat, CompassLabel, PartyLookup, PartyUpdate,
+	RenderEnable, LocationAwake, CaveRemesh, PrefabInspect,
 	UpdateSpawning, WorldSpawnRules, GetPlayersInZone, UpdateSpawnList, SpawnAttract, SpawnSectors,
 	SpawnCount, FindBaseSpawnPoint, IsSpawnPointGood, HaveInstanceInRange, SpawnLog, Spawn,
 	SpawnInstantiate, SpawnCharacterAwake, SpawnHumanoidAwake, SpawnBaseAIAwake, SpawnEquipItem,
@@ -308,7 +309,7 @@ internal static class FrameTrace
 		if (continuous)
 			(intervals ??= new FrameIntervals()).Add(Time.unscaledDeltaTime,
 				frame.BudgetMs > 0 && frame.BudgetTicks > FrameBudget.Ticks(frame.BudgetMs));
-		bool report = frame.CreatureCount > 0 || frame.Samples[(int)Phase.SpawnHumanoidStart].Calls > 0 ||
+		bool report = frame.Samples[(int)Phase.PartyUpdate].Calls > 0 || frame.CreatureCount > 0 || frame.Samples[(int)Phase.SpawnHumanoidStart].Calls > 0 ||
 			!Settings.Dedicated && duration >= 25;
 		// The whole engine batches are included in slow traces and foreground
 		// averages. A busy but steady physics tick should not force a log line.

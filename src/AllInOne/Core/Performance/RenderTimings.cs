@@ -15,6 +15,8 @@ internal static class RenderTimings
 	private static readonly long[] totals = new long[phases.Length];
 	private static int collections;
 	private static int frames, samples, gpuSamples, lastFrame;
+	private static FrameIntervals intervals;
+	private static int peakFrame;
 	private static double interval, cpu, main, render, wait, gpu;
 	private static ulong timestamp;
 	private static bool active, focused, supported;
@@ -23,6 +25,7 @@ internal static class RenderTimings
 	{
 		active = false;
 		timestamp = 0;
+		intervals = null;
 		ClearWindow();
 	}
 
@@ -30,6 +33,8 @@ internal static class RenderTimings
 	{
 		Array.Clear(totals, 0, totals.Length);
 		frames = samples = gpuSamples = 0;
+		intervals?.Clear();
+		peakFrame = 0;
 		interval = cpu = main = render = wait = gpu = 0;
 	}
 
@@ -65,9 +70,12 @@ internal static class RenderTimings
 		}
 		lastFrame = frame;
 		if (!focused) return;
-		double seconds = Time.unscaledDeltaTime;
-		if (!(seconds > 0 && seconds < double.PositiveInfinity)) return;
+		float seconds = Time.unscaledDeltaTime;
+		if (!(seconds > 0 && seconds < float.PositiveInfinity)) return;
 		interval += seconds;
+		intervals ??= new FrameIntervals();
+		if (seconds * 1000d > intervals.Peak) peakFrame = frame - 1;
+		intervals.Add(seconds, false);
 		// Discard stale data when returning to the foreground. Request one
 		// sample every eight frames, reading the previous request first.
 		if (++frames % 8 == 0 && supported)
@@ -94,12 +102,17 @@ internal static class RenderTimings
 			FrameTimingManager.CaptureFrameTimings();
 		}
 		if (interval < 10) return;
+		// Count actual foreground Unity intervals, independent of the GPU
+		// timing API, background windows and driver-generated frames.
+		var distribution = Loc.T("CommunityPatch.perf.frameDistribution", frame - frames, frame - 1,
+			intervals.Percentile(50), intervals.Percentile(95), intervals.P99, intervals.Peak,
+			peakFrame, intervals.Long, intervals.Over50, intervals.Over100);
 		string timings = samples > 0 ? Loc.T("CommunityPatch.perf.cpuTimes", samples,
 			cpu / samples, main / samples, render / samples, wait / samples) : "";
 		string graphics = gpuSamples > 0 ? Loc.T("CommunityPatch.perf.gpuTime", gpuSamples, gpu / gpuSamples)
 			: Loc.T("CommunityPatch.perf.noGpuTime");
 		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.renderWindow", frames / interval,
-			QualitySettings.vSyncCount, Application.targetFrameRate, timings, graphics));
+			QualitySettings.vSyncCount, Application.targetFrameRate, timings, graphics) + " " + distribution);
 		double ms = 1000d / (Stopwatch.Frequency * (double)frames);
 		int count = GC.CollectionCount(0);
 		AllInOnePlugin.Log.LogDebug(Loc.T("CommunityPatch.perf.loopTimes", DateTime.Now, frames, count - collections,
