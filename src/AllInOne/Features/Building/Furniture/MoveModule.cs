@@ -15,7 +15,7 @@ internal static class MoveModule
 	private static ConfigEntry<string> allowed, denied;
 	private static ConfigEntry<KeyCode> modifier, pickup;
 	private static ConfigEntry<int> carry, grip;
-	internal static bool Active => Settings.Ready && enabled?.Value == true;
+	internal static bool Active => StationGround.Ready && enabled?.Value == true;
 	internal static int Carry => carry.Value;
 	internal static int Grip => grip.Value;
 	internal static int Hammer => "Hammer".GetStableHashCode();
@@ -28,7 +28,7 @@ internal static class MoveModule
 		protect = Settings.Module(Section, "Provides Support Is Immovable", true, Group, Loc.T("MoveModule.Provides_Support_Is_Immovable"), Loc.T("config.MoveModule.Provides_Support_Is_Immovable.help"));
 		warning = Settings.Module(Section, "Provides Support Warning", false, Group, Loc.T("MoveModule.Provides_Support_Warning"), Loc.T("config.MoveModule.Provides_Support_Warning.help"), local: true);
 		allowed = Settings.Module(Section, "Allowed Prefabs", "piece_beehive,piece_birdnest", Group, Loc.T("MoveModule.Allowed_Prefabs"), Loc.T("config.MoveModule.Allowed_Prefabs.help"));
-		denied = Settings.Module(Section, "Denied Prefabs", "fire_pit,bonfire,hearth", Group, Loc.T("MoveModule.Denied_Prefabs"), Loc.T("config.MoveModule.Denied_Prefabs.help"));
+		denied = Settings.Module(Section, "Denied Prefabs", "", Group, Loc.T("MoveModule.Denied_Prefabs"), Loc.T("config.MoveModule.Denied_Prefabs.help"));
 		carry = Settings.Module(Section, "Max Carry Range", 35, Group, Loc.T("MoveModule.Max_Carry_Range"), Loc.T("config.MoveModule.Max_Carry_Range.help"), range: new AcceptableValueRange<int>(5, 50));
 		grip = Settings.Module(Section, "Max Grip Range", 5, Group, Loc.T("MoveModule.Max_Grip_Range"), Loc.T("config.MoveModule.Max_Grip_Range.help"), range: new AcceptableValueRange<int>(5, 50));
 		modifier = Settings.Module("Redecorate - Input", "Mode Select Modifier Key", KeyCode.LeftControl, Group, Loc.T("MoveModule.Input_Mode_Select_Modifier_Key"), Loc.T("config.MoveModule.Mode_Select_Modifier_Key.help"), local: true);
@@ -117,6 +117,8 @@ internal static class MoveModule
 	internal static bool CanCancel(Player player) => actor == player && state is State.Request or State.Moving;
 	internal static bool Heavy(Player player) => Active && actor == player && Preview && encumbered.Value;
 	internal static GameObject Preview => state is State.Moving or State.Placing ? prefab : null;
+
+	internal static GameObject MovingInstance => Preview && ZNetScene.instance ? ZNetScene.instance.FindInstance(id) : null;
 
 	private static void Reset(bool restore)
 	{
@@ -239,7 +241,7 @@ internal static class MoveModule
 internal static class MoveControls
 {
 	[HarmonyPrefix, HarmonyPatch(typeof(PieceTable), "GetSelectedPrefab")]
-	private static bool Select(PieceTable __instance, ref GameObject __result)
+	private static bool AllInOne_Select(PieceTable __instance, ref GameObject __result)
 	{
 		if (!MoveModule.Preview || !Player.m_localPlayer || __instance != Player.m_localPlayer.GetBuildTool()) return true;
 		__result = MoveModule.Preview;
@@ -247,16 +249,16 @@ internal static class MoveControls
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(Player), "UpdatePlacement"), HarmonyPriority(Priority.First)]
-	private static bool Placement(Player __instance, bool takeInput) => MoveModule.Input(__instance, takeInput);
+	private static bool AllInOne_Placement(Player __instance, bool takeInput) => MoveModule.Input(__instance, takeInput);
 
 	[HarmonyPostfix, HarmonyPatch(typeof(Player), "IsEncumbered")]
-	private static void Weight(Player __instance, ref bool __result)
+	private static void AllInOne_Weight(Player __instance, ref bool __result)
 	{
 		if (MoveModule.Heavy(__instance)) __result = true;
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(Player), "OnDamaged")]
-	private static void Damage(Player __instance)
+	private static void AllInOne_Damage(Player __instance)
 	{
 		if (MoveModule.CanCancel(__instance)) MoveModule.Cancel(Loc.T("MoveModule.Damage_taken_Move_canceled"));
 	}

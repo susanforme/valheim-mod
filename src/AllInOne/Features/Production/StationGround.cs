@@ -11,6 +11,7 @@ internal static class StationGround
 	internal static bool Ready => Settings.Ready && !ServerSync.ConfigSync.ProcessingServerUpdate;
 	internal static bool Enabled => Ready && AllInOnePlugin.ProductionGroundOnly?.Value == true;
 	private static ConditionalWeakTable<Piece, StationFooting> stations = new();
+	private static ConditionalWeakTable<Piece, StationFooting> chests = new();
 	private static readonly StationFooting Ordinary = new();
 	private static readonly List<MonoBehaviour> scripts = new();
 	private static readonly Dictionary<System.Type, bool> converters = new();
@@ -19,6 +20,7 @@ internal static class StationGround
 	internal static void Reset()
 	{
 		stations = new();
+		chests = new();
 		converters.Clear();
 		extra = null;
 	}
@@ -32,6 +34,22 @@ internal static class StationGround
 			stations.Add(piece, footing);
 		}
 		return footing == Ordinary ? null : footing;
+	}
+
+	// Floor chests share destination checks only during a move. They keep
+	// vanilla placement restrictions, weight and structural wear.
+	internal static StationFooting ForMove(Piece piece)
+	{
+		var station = For(piece);
+		if (station != null || !piece || piece.m_inCeilingOnly || piece.m_notOnFloor ||
+			!piece.TryGetComponent<Container>(out _)) return station;
+		return chests.GetValue(piece, static p => new StationFooting(p));
+	}
+
+	internal static void Moved(Piece piece)
+	{
+		stations.Remove(piece);
+		chests.Remove(piece);
 	}
 
 	private static bool IsStation(Piece piece)
@@ -92,7 +110,7 @@ internal static class StationGroundPlacement
 	{
 		internal Piece Piece;
 		internal StationFooting Footing;
-		internal bool NotOnWood, GroundOnly, GroundPiece;
+		internal bool Plan, NotOnWood, GroundOnly, GroundPiece, ClipGround, ClipEverything;
 	}
 
 	[HarmonyPrefix]
@@ -100,19 +118,38 @@ internal static class StationGroundPlacement
 	{
 		__state = default;
 		if (!___m_placementGhost || StationGround.Ready && !StationGround.Enabled ||
-			!___m_placementGhost.TryGetComponent(out Piece piece) || StationGround.For(piece) is not { } footing) return;
-		__state = new Preview { Piece = piece, Footing = footing, NotOnWood = piece.m_notOnWood, GroundOnly = piece.m_groundOnly, GroundPiece = piece.m_groundPiece };
+			!___m_placementGhost.TryGetComponent(out Piece piece)) return;
+		// PlanPiece.Awake removes itself from a hammer ghost. Resolve the
+		// original by its registered name and defer support to plan completion.
+		bool plan = PlanBuild.Plans.PlanDB.Instance.FindOriginalByPrefabName(___m_placementGhost.name, out var original);
+		var source = plan ? original : piece;
+		var station = StationGround.For(source);
+		var footing = station ?? (Furniture.MoveModule.Preview ? StationGround.ForMove(piece) : null);
+		if (footing == null) return;
+		__state = new Preview
+		{
+			Piece = piece, Footing = footing, Plan = plan, NotOnWood = piece.m_notOnWood,
+			GroundOnly = piece.m_groundOnly, GroundPiece = piece.m_groundPiece,
+			ClipGround = piece.m_clipGround, ClipEverything = piece.m_clipEverything
+		};
+		if (station == null) return;
 		// Suppress only the surface tests on the temporary ghost. Never promote Invalid
 		// to Valid: wards, biomes, required connections and all other vetoes still apply.
 		piece.m_notOnWood = piece.m_groundOnly = false;
-		if (Utils.GetPrefabName(piece.gameObject) == "fire_pit") piece.m_groundPiece = false;
+		if (Utils.GetPrefabName(source.gameObject) is "fire_pit" or "bonfire" or "hearth")
+		{
+			// Seat the stones at the terrain pivot on dirt, on their lower
+			// surface on a built floor. Never sink the ring into a wooden tile.
+			piece.m_groundPiece = piece.m_clipEverything = false;
+			piece.m_clipGround = true;
+		}
 	}
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last)]
 	private static void AllInOne_CheckGround(Preview __state, ref Player.PlacementStatus ___m_placementStatus)
 	{
 		if (!__state.Piece || ___m_placementStatus != Player.PlacementStatus.Valid) return;
-		if (StationGround.Enabled && __state.Footing.CanPlace(__state.Piece)) return;
+		if (StationGround.Enabled && (__state.Plan || __state.Footing.CanPlace(__state.Piece))) return;
 		___m_placementStatus = Player.PlacementStatus.Invalid;
 		__state.Piece.SetInvalidPlacementHeightlight(true);
 	}
@@ -124,6 +161,8 @@ internal static class StationGroundPlacement
 		__state.Piece.m_notOnWood = __state.NotOnWood;
 		__state.Piece.m_groundOnly = __state.GroundOnly;
 		__state.Piece.m_groundPiece = __state.GroundPiece;
+		__state.Piece.m_clipGround = __state.ClipGround;
+		__state.Piece.m_clipEverything = __state.ClipEverything;
 	}
 }
 

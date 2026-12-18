@@ -11,7 +11,7 @@ namespace HarmonyLib
     class HarmonyPostfix : Attribute {}
     class HarmonyPriority : Attribute { public HarmonyPriority(int priority) {} }
     class HarmonyAfter : Attribute { public HarmonyAfter(string id) {} }
-    static class Priority { public const int Last = 0; }
+    static class Priority { public const int Last = 0, First = 800; }
     static class AccessTools
     {
         public delegate F FieldRef<T,F>(T value);
@@ -45,8 +45,9 @@ namespace UnityEngine
         public Matrix worldToLocalMatrix => default;
         public Matrix localToWorldMatrix => default;
         public Vector3 up => new(0,1,0);
-        public int rotation => 0;
-        public Vector3 TransformPoint(Vector3 v) => v;
+        public Quaternion rotation = default;
+        public Vector3 lossyScale => Vector3.one;
+        public Vector3 TransformPoint(Vector3 v) => position + rotation * v;
         public Vector3 position = default;
         public static implicit operator bool(Object x) => x != null;
     }
@@ -67,13 +68,14 @@ class Player : UnityEngine.Object
 {
     public enum PlacementStatus { Valid, PrivateZone, Invalid }
     public static Player m_localPlayer = new();
+    public ZDOID GetZDOID() => new(8);
     public long GetPlayerID() => 42;
     public Player GetInventory() => this;
     public bool HaveItem(string name) => true;
     public bool TryGetComponent<T>(out T result) where T:class => (result = this as T) != null;
 }
 record struct ZDOID(int Value) { public bool IsNone() => Value == 0; }
-static class ZDOVars { public const int s_health = 1, s_playerID = 2, s_support = 3; }
+static class ZDOVars { public const int s_health = 1, s_playerID = 2, s_support = 3, s_rightItem = 4; }
 class ZDO(int id, long owner)
 {
     public readonly ZDOID m_uid = new(id);
@@ -83,6 +85,14 @@ class ZDO(int id, long owner)
     public float? Support;
     public float GetFloat(int key,float fallback=0) => key == ZDOVars.s_support ? Support ?? fallback : 100;
     public long GetLong(int key) => 42;
+    public long MoveMarker;
+    public int PositionWrites;
+    public long GetLong(string key) => MoveMarker;
+    public int GetInt(int key) => 42;
+    public void Set(string key,long value) => MoveMarker = value;
+    public void SetPosition(Vector3 value) { Position = value; PositionWrites++; }
+    public void SetRotation(Quaternion value) => Rotation = value;
+    public Quaternion Rotation;
     public Vector3 Position;
     public Vector3 GetPosition() => Position;
     public long GetOwner() => owner;
@@ -97,14 +107,24 @@ class ZDOMan
     public ZDO GetZDO(ZDOID id) => id == Furnace.m_uid ? Furnace : id == Character.m_uid ? Character : null;
     public void ForceSendZDO(ZDOID id) {}
 }
-class ZNetScene
+class ZNetScene : UnityEngine.Object
 {
     public static ZNetScene instance = new();
-    public Player GetPrefab(int id) => id == 8 ? Player.m_localPlayer : null;
+    private readonly GameObject character = new() { Actor = Player.m_localPlayer };
+    public GameObject Live;
+    public GameObject GetPrefab(int id) => id == 8 ? character : Live;
+    public GameObject FindInstance(ZDOID id) => Live;
 }
 class ZPackage : BinaryWriter
 {
     public ZPackage():base(new MemoryStream()) {}
+    public void SetPos(int pos) => BaseStream.Position = pos;
+    public int GetPos() => (int)BaseStream.Position;
+    public bool ReadBool() => new BinaryReader(BaseStream).ReadBoolean();
+    public Vector3 ReadVector3() { var r = new BinaryReader(BaseStream); return new(r.ReadSingle(), r.ReadSingle(), r.ReadSingle()); }
+    public Quaternion ReadQuaternion() => new(ReadInt());
+    public void Write(Vector3 value) { Write(value.x); Write(value.y); Write(value.z); }
+    public void Write(Quaternion value) => Write(value.Turns);
     public int Size() => (int)BaseStream.Length;
     public void Write(ZDOID id) { Write(1L); Write(id.Value); }
     public int ReadInt() => new BinaryReader(BaseStream).ReadInt32();
@@ -131,7 +151,7 @@ class ZNetPeer(long uid)
     public ZDOID m_characterID = new(8);
     public bool IsReady() => true;
 }
-class ZNet
+class ZNet : UnityEngine.Object
 {
     public static ZNet instance = new();
     public static long Local = 1;
@@ -140,6 +160,8 @@ class ZNet
     public List<ZNetPeer> Peers = [new(2),new(3)];
     public ZNetPeer Server = new(1);
     public List<ZNetPeer> GetPeers() => Peers;
+    public DateTime GetTime() => DateTime.UnixEpoch.AddSeconds(Time.unscaledTime);
+    public ZNetPeer GetPeer(ZRpc rpc) => Peers.FirstOrDefault(p => p.m_rpc == rpc);
     public ZNetPeer GetPeer(long uid) => Peers.FirstOrDefault(p => p.m_uid == uid);
     public ZNetPeer GetServerPeer() => Server;
 }

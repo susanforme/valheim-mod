@@ -18,9 +18,11 @@ internal static class SyncMovedPiece
 	private static readonly Func<Bed, bool> CurrentBed = AccessTools.MethodDelegate<Func<Bed, bool>>(AccessTools.Method(typeof(Bed), "IsCurrent"));
 	private static readonly Func<Bed, Vector3> Spawn = AccessTools.MethodDelegate<Func<Bed, Vector3>>(AccessTools.Method(typeof(Bed), "GetSpawnPoint"));
 
-	private static void Prefix(ZDO __instance, out long __state) => __state = __instance.GetLong(Key);
+	[HarmonyPrefix]
+	private static void AllInOne_BeforeMove(ZDO __instance, out long __state) => __state = __instance.GetLong(Key);
 
-	private static void Postfix(ZDO __instance, long __state)
+	[HarmonyPostfix]
+	private static void AllInOne_AfterMove(ZDO __instance, long __state)
 	{
 		long marker = __instance.GetLong(Key);
 		if (marker == 0 || marker == __state) return;
@@ -34,12 +36,13 @@ internal static class SyncMovedPiece
 	{
 		if (!ZNetScene.instance) return;
 		var go = ZNetScene.instance.FindInstance(record.m_uid);
-		if (!go || !go.TryGetComponent(out Piece _)) return;
+		if (!go || !go.TryGetComponent(out Piece piece)) return;
 		try
 		{
 			var bed = go.GetComponent<Bed>();
 			bool spawn = bed && !Settings.Dedicated && Game.instance && Player.m_localPlayer && CurrentBed(bed);
 			go.transform.SetPositionAndRotation(record.GetPosition(), record.GetRotation());
+			StationGround.Moved(piece);
 			ContainerScanner.Invalidate();
 			if (spawn) Game.instance.GetPlayerProfile().SetCustomSpawnPoint(Spawn(bed));
 			if (go.TryGetComponent(out WearNTear wear))

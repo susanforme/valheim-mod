@@ -64,12 +64,13 @@ static class StationGroundChecks
             Place(valid);
             Check(Physics.Samples.Count == 9 && Physics.Samples.Contains(new(layout.Feet.x,.22f,layout.Feet.y)),
                 "Wrong ground-only footprint for " + kind);
-            Physics.Missing = 9; Place(invalid); Physics.Missing = 0;
+            Physics.Missing = 9; Place(valid); Physics.Missing = 0;
+            Physics.Hole = p => p.x > .1f; Place(invalid); Physics.Hole = null;
         }
         ghost.Wear.Device.Feet = DeviceFootprint.Foundry.Feet;
         StationGround.Reset();
         Place(Player.PlacementStatus.PrivateZone, Player.PlacementStatus.PrivateZone);
-        for (int i=1; i<=9; i++) { Physics.Missing=i; Place(invalid); }
+        for (int i=1; i<=9; i++) { Physics.Missing=i; Place(i == 1 ? invalid : valid); }
         Physics.Missing=0;
         Physics.Slope=.6f; Place(invalid); Physics.Slope=1;
         Physics.Clipped=true; Place(invalid);
@@ -115,10 +116,10 @@ static class StationGroundChecks
             Check(StationGround.For(p).CanPlace(p) && Physics.Samples.Count == 9, "Missed " + type.GetType());
         }
         var fire = new GameObject { name = "fire_pit" };
-        fire.Piece.m_notOnWood = fire.Piece.m_groundOnly = fire.Piece.m_groundPiece = true;
+        fire.Piece.m_clipEverything = fire.Piece.m_notOnWood = fire.Piece.m_groundOnly = fire.Piece.m_groundPiece = true;
         object[] state = [fire, null];
         Patch(preview,"PrepareGround").Invoke(null,state);
-        Check(!fire.Piece.m_groundPiece && !fire.Piece.m_notOnWood, "Campfire still needs terrain");
+        Check(fire.Piece.m_clipGround && !fire.Piece.m_clipEverything && !fire.Piece.m_groundPiece && !fire.Piece.m_notOnWood, "Campfire still needs terrain");
         Physics.Samples.Clear();
         Check(StationGround.For(fire.Piece).CanPlace(fire.Piece) && Physics.Samples.Contains(new(.28f,.22f,.28f)),
             "Campfire used decorative colliders instead of its base");
@@ -126,7 +127,20 @@ static class StationGroundChecks
         Check(!StationGround.For(fire.Piece).CanPlace(fire.Piece), "Floating campfire");
         Physics.Missing = 0;
         Patch(preview,"RestoreGround").Invoke(null,[state[1]]);
-        Check(fire.Piece.m_groundPiece && fire.Piece.m_notOnWood && fire.Piece.m_groundOnly, "Campfire flags leaked");
+        Check(fire.Piece.m_groundPiece && fire.Piece.m_notOnWood && fire.Piece.m_groundOnly &&
+            !fire.Piece.m_clipGround && fire.Piece.m_clipEverything, "Campfire flags leaked");
+        var firePlan = new GameObject { name = "fire_pit_planned" };
+        firePlan.Piece.m_groundPiece = firePlan.Piece.m_notOnWood = true;
+        PlanBuild.Plans.PlanDB.Instance.Plans[firePlan.name] = fire.Piece;
+        object[] planState = [firePlan,null];
+        Patch(preview,"PrepareGround").Invoke(null,planState);
+        Check(!firePlan.Piece.m_groundPiece && firePlan.Piece.m_clipGround && !firePlan.Piece.m_notOnWood,
+            "Plan lost the original campfire placement mode");
+        Patch(preview,"RestoreGround").Invoke(null,[planState[1]]);
+        Check(firePlan.Piece.m_groundPiece && firePlan.Piece.m_notOnWood, "Plan flags leaked");
+        PlanBuild.Plans.PlanDB.Instance.Plans.Clear();
+        MoveChecks.Run();
+        MoveAuthorityChecks.Run();
         var custom = new GameObject { name="Mod_Mill" }.Piece;
         Check(StationGround.For(custom)==null, "Ordinary piece included");
         AllInOnePlugin.ProductionGroundPrefabs.Value = "Mod_Mill";

@@ -9,7 +9,9 @@ internal sealed class StationFooting
 	private static readonly int Obstacles = LayerMask.GetMask("piece", "static_solid", "Default", "Default_small");
 	private static readonly RaycastHit[] hits = new RaycastHit[16];
 	private static readonly Collider[] nearby = new Collider[64];
-	private readonly Vector3[] points;
+	private readonly Vector3[][] bases;
+	private readonly bool clipGround, clipEverything;
+	private readonly float bottom;
 	private readonly Collider[] solids;
 	private float missingSince = -1;
 	private ushort revision;
@@ -21,46 +23,55 @@ internal sealed class StationFooting
 	internal StationFooting(Piece piece, Piece template = null)
 	{
 		var body = new List<Collider>();
-		var bases = new List<Bounds>();
-		float bottom = float.PositiveInfinity;
+		var bounds = new List<Bounds>();
+		bottom = float.PositiveInfinity;
 		foreach (var c in piece.GetComponentsInChildren<Collider>(true))
 		{
 			if (!c.enabled || c.isTrigger || c.attachedRigidbody) continue;
-			if (!c.gameObject.activeSelf && c.gameObject != piece.gameObject) continue;
+			if (piece.gameObject.activeInHierarchy ? !c.gameObject.activeInHierarchy :
+				!c.gameObject.activeSelf && c.gameObject != piece.gameObject) continue;
 			body.Add(c);
 			if (!TryBounds(c, piece.transform, out var box)) continue;
-			bases.Add(box);
+			bounds.Add(box);
 			bottom = Mathf.Min(bottom, box.min.y);
 		}
 		solids = body.ToArray();
 		var source = template ? template : piece;
 		var feet = WorksAutomation.Footprint?.Invoke(source) ?? default;
-		var samples = new List<Vector3>();
-		// The campfire's decorative stones extend below the terrain pivot.
-		if (Utils.GetPrefabName(source.gameObject) == "fire_pit")
-			Grid(samples, Vector3.zero, .28f, .28f);
+		var grids = new List<Vector3[]>();
+		var prefab = Utils.GetPrefabName(source.gameObject);
+		bool fire = prefab is "fire_pit" or "bonfire" or "hearth";
+		clipGround = fire || source.m_clipGround;
+		clipEverything = !fire && source.m_clipEverything;
+		if (bounds.Count == 0) bottom = 0;
+		if (prefab == "fire_pit")
+			grids.Add(Grid(new Vector3(0, bottom, 0), .28f, .28f));
 		else if (feet.x > 0 && feet.y > 0)
-			Grid(samples, Vector3.zero, feet.x, feet.y);
+			grids.Add(Grid(Vector3.zero, feet.x, feet.y));
 		else
 		{
-			// Probe the feet, not the overhanging top or the empty space between legs.
-			foreach (var box in bases)
+			// Preserve each separate foot. An overhanging top cannot support a machine.
+			foreach (var box in bounds)
 			{
 				if (box.min.y > bottom + .08f) continue;
-				var center = new Vector3(box.center.x, source.m_clipEverything || source.m_clipGround ? 0 : bottom, box.center.z);
-				Grid(samples, center, box.extents.x * .8f, box.extents.z * .8f);
+				var center = new Vector3(box.center.x, bottom, box.center.z);
+				grids.Add(Grid(center, box.extents.x * .8f, box.extents.z * .8f));
 			}
-			if (samples.Count == 0) samples.Add(Vector3.zero);
+			if (grids.Count == 0) grids.Add(new[] { Vector3.zero });
 		}
-		points = samples.ToArray();
+		bases = grids.ToArray();
 	}
 
-	private static void Grid(List<Vector3> samples, Vector3 center, float x, float z)
+	private static Vector3[] Grid(Vector3 center, float x, float z)
 	{
 		int width = x > .16f ? 1 : 0, depth = z > .16f ? 1 : 0;
+		var samples = new Vector3[(2 * width + 1) * (2 * depth + 1)];
+		samples[0] = center;
+		int index = 1;
 		for (int i = -width; i <= width; i++)
 		for (int j = -depth; j <= depth; j++)
-			samples.Add(center + new Vector3(i * x, 0, j * z));
+			if (i != 0 || j != 0) samples[index++] = center + new Vector3(i * x, 0, j * z);
+		return samples;
 	}
 
 	// Local bounds keep the same footprint after snapping, rotation and save reload.
@@ -90,35 +101,57 @@ internal sealed class StationFooting
 		return true;
 	}
 
-	internal bool CanPlace(Piece piece)
+	// Project existing colliders into the proposed pose without moving a live
+	// network object. The owner repeats this test immediately before committing.
+	internal bool CanMoveTo(Piece piece, Vector3 target, Quaternion rotation)
 	{
 		var root = piece.transform;
-		if (root.up.y < .999f) return false;
-		foreach (var point in points)
-			if (!Grounded(root, point)) return false;
+		return Check(root, target, rotation * Quaternion.Inverse(root.rotation));
+	}
+
+	internal bool CanPlace(Piece piece) => Check(piece.transform, piece.transform.position, Quaternion.identity);
+
+	private bool Check(Transform root, Vector3 target, Quaternion delta)
+	{
+		if ((delta * root.up).y < .999f) return false;
+		var offset = target - delta * root.position;
+		foreach (var grid in bases)
+		{
+			// Keep the centre of every foot and at least seven of nine contacts.
+			// A missing strip, an entire leg or a centre over a hole still fails.
+			int allowance = grid.Length == 9 ? 2 : 0;
+			for (int i = 0; i < grid.Length; i++)
+			{
+				var contact = offset + delta * root.TransformPoint(grid[i]);
+				if (!Grounded(root, contact, target.y) && (i == 0 || --allowance < 0)) return false;
+			}
+		}
 
 		foreach (var c in solids)
 		{
 			if (!c || !c.enabled || !c.gameObject.activeInHierarchy) continue;
 			var bounds = c.bounds;
-			int count = Physics.OverlapBoxNonAlloc(bounds.center, bounds.extents, nearby,
-				Quaternion.identity, Obstacles, QueryTriggerInteraction.Ignore);
+			int count = Physics.OverlapBoxNonAlloc(offset + delta * bounds.center, bounds.extents, nearby,
+				delta, Obstacles, QueryTriggerInteraction.Ignore);
 			if (count == nearby.Length) return false;
 			for (int i = 0; i < count; i++)
 			{
 				var other = nearby[i];
 				if (other.transform.IsChildOf(root)) continue;
-				if (Physics.ComputePenetration(c, c.transform.position, c.transform.rotation, other,
-					other.transform.position, other.transform.rotation, out var direction, out var depth) &&
-					depth > (direction.y > .98f ? .08f : .025f))
-					return false;
+				if (!Physics.ComputePenetration(c, offset + delta * c.transform.position, delta * c.transform.rotation,
+					other, other.transform.position, other.transform.rotation, out var direction, out var depth)) continue;
+				// Allow slight trim overlap. Fixtures that deliberately embed their
+				// base in a floor may use their own inset, never a side-wall exemption.
+				float limit = direction.y > .98f ? .08f : .04f;
+				if (direction.y > .98f && clipEverything && bottom < 0)
+					limit += Mathf.Min(-bottom * root.lossyScale.y, .12f);
+				if (depth > limit) return false;
 			}
 		}
 		return true;
 	}
 
-	// A new placement needs the full footprint. For an existing station, only
-	// sustained loss of all ground contacts can trigger structural destruction.
+	// Only sustained loss of all contacts can destroy an existing station.
 	internal bool StillStanding(Piece piece, ushort ownerRevision)
 	{
 		if (revision != ownerRevision)
@@ -129,9 +162,11 @@ internal sealed class StationFooting
 		}
 		if (checkedFrame == Time.frameCount) return standing;
 		checkedFrame = Time.frameCount;
-		foreach (var point in points)
+		var root = piece.transform;
+		foreach (var grid in bases)
+		foreach (var point in grid)
 		{
-			if (!Grounded(piece.transform, point)) continue;
+			if (!Grounded(root, root.TransformPoint(point), root.position.y)) continue;
 			HadGround = true;
 			missingSince = -1;
 			return standing = true;
@@ -140,20 +175,26 @@ internal sealed class StationFooting
 		return standing = Time.time - missingSince < 3f;
 	}
 
-	private static bool Grounded(Transform root, Vector3 local)
+	private bool Grounded(Transform root, Vector3 contact, float pivot)
 	{
-		var origin = root.TransformPoint(local) + Vector3.up * .22f;
-		// A ray exactly on a mesh seam can miss both tiles. Require support
-		// on both sides of the seam so a single edge cannot bridge a hole.
-		if (Probe(root, origin, out bool missed)) return true;
+		// Vanilla seats the lowest collider on a floor, even for clipGround.
+		// On terrain it can instead embed the base at the prefab pivot. Cast
+		// across both planes, then test the gap to the applicable plane only.
+		bool embedded = clipGround || clipEverything;
+		float high = embedded ? Mathf.Max(contact.y, pivot) : contact.y;
+		float low = embedded ? Mathf.Min(contact.y, pivot) : contact.y;
+		var origin = new Vector3(contact.x, high + .22f, contact.z);
+		float reach = high - low + .34f;
+		if (Probe(root, origin, reach, contact.y, pivot, out bool missed)) return true;
 		if (!missed) return false;
-		return Probe(root, origin + new Vector3(.025f, 0, .025f), out _) &&
-			Probe(root, origin + new Vector3(-.025f, 0, -.025f), out _);
+		var seam = new Vector3(.025f, 0, .025f);
+		return Probe(root, origin + seam, reach, contact.y, pivot, out _) &&
+			Probe(root, origin - seam, reach, contact.y, pivot, out _);
 	}
 
-	private static bool Probe(Transform root, Vector3 origin, out bool missed)
+	private bool Probe(Transform root, Vector3 origin, float reach, float baseY, float pivot, out bool missed)
 	{
-		int count = Physics.RaycastNonAlloc(origin, Vector3.down, hits, .34f, Ground, QueryTriggerInteraction.Ignore);
+		int count = Physics.RaycastNonAlloc(origin, Vector3.down, hits, reach, Ground, QueryTriggerInteraction.Ignore);
 		float nearest = float.PositiveInfinity;
 		int index = -1;
 		for (int i = 0; i < count; i++)
@@ -165,9 +206,14 @@ internal sealed class StationFooting
 		missed = index < 0;
 		if (missed || hits[index].normal.y < .8f || hits[index].rigidbody) return false;
 		var surface = hits[index].collider;
+		float surfaceY = origin.y - nearest;
+		if (!Touches(baseY - surfaceY) && !((clipEverything || clipGround && surface.GetComponent<Heightmap>()) &&
+			Touches(pivot - surfaceY))) return false;
 		var floor = surface.GetComponentInParent<WearNTear>();
 		if (floor && !floor.m_supports) return false;
 		var piece = floor ? floor.m_piece : surface.GetComponentInParent<Piece>();
 		return !piece || !piece.TryGetComponent<PlanBuild.Plans.PlanPiece>(out _) && StationGround.For(piece) == null;
 	}
+
+	private static bool Touches(float gap) => gap >= -.221f && gap <= .121f;
 }

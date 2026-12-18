@@ -234,6 +234,10 @@ internal static class MoveAuthority
 		if (rotation.eulerAngles == Vector3.zero) lease.Expected |= long.MinValue;
 		lease.Until = Time.unscaledTime + 7;
 		if (record.IsOwner()) return Apply(lease, rotation, record.OwnerRevision);
+		// A headless server may only have the ZDO. The simulator must
+		// always have the live object and recheck before changing it.
+		var live = ZNetScene.instance.FindInstance(lease.Id);
+		if (live && !Destination(live, lease.To, rotation)) return false;
 		var owner = ZNet.instance.GetPeer(record.GetOwner());
 		if (owner == null || !owner.IsReady() || !Peers.ContainsKey(owner.m_rpc)) return false;
 		var p = Packet(Op.Apply, lease.Token, lease.Id);
@@ -250,6 +254,14 @@ internal static class MoveAuthority
 		return true;
 	}
 
+	private static bool Destination(GameObject live, Vector3 target, Quaternion rotation)
+	{
+		if (!StationGround.Ready || !live || !live.TryGetComponent(out Piece piece)) return false;
+		if (!StationGround.Enabled) return true;
+		var footing = StationGround.ForMove(piece);
+		return footing == null || footing.CanMoveTo(piece, target, rotation);
+	}
+
 	private static bool Apply(Lease lease, Quaternion rotation, int revision)
 	{
 		var record = ZDOMan.instance.GetZDO(lease.Id);
@@ -257,7 +269,7 @@ internal static class MoveAuthority
 			record.GetLong(SaveKeys.MovedFurniture) != lease.Previous || record.GetPosition() != lease.From ||
 			!MoveModule.Allowed(ZNetScene.instance.GetPrefab(record.GetPrefab()), record, lease.User, lease.Tool)) return false;
 		var live = ZNetScene.instance.FindInstance(lease.Id);
-		if ((!live && !ZNet.instance.IsServer()) || (live && !Available(live, lease.User)) ||
+		if (!Destination(live, lease.To, rotation) || !Available(live, lease.User) ||
 			!WardAccess.Allows(lease.From, lease.User) || !WardAccess.Allows(lease.To, lease.User) ||
 			Location.IsInsideNoBuildLocation(lease.From) || Location.IsInsideNoBuildLocation(lease.To)) return false;
 		record.SetPosition(lease.To);

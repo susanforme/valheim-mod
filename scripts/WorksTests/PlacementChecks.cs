@@ -109,7 +109,8 @@ class Piece : MonoBehaviour
     public MonoBehaviour[] Scripts = [];
     public bool TryGetComponent<T>(out T result) where T:class => (result=Scripts.OfType<T>().FirstOrDefault()) != null;
     public void GetComponentsInChildren(bool all,List<MonoBehaviour> list) { list.Clear(); list.AddRange(Scripts); }
-    public T[] GetComponentsInChildren<T>(bool all) => [(T)(object)new BoxCollider { center = new(0,.5f,0) }];
+    public Collider[] Body = [new BoxCollider { center = new(0,.5f,0) }];
+    public T[] GetComponentsInChildren<T>(bool all) => Body.Cast<T>().ToArray();
     public bool Red;
     public void SetInvalidPlacementHeightlight(bool invalid) => Red = invalid;
 }
@@ -146,22 +147,31 @@ namespace UnityEngine
     {
         public WearNTear Wear = new() { Device = new() };
         public Piece Piece = new();
+        public Player Actor;
+        public T[] GetComponentsInChildren<T>(bool all) => Piece.Scripts.OfType<T>().ToArray();
+        public int layer;
+        public void GetComponentsInChildren(bool all, List<Collider> list)
+        {
+            list.Clear();
+            list.AddRange(Piece.Body);
+        }
         public string name = "Test";
         public bool activeSelf = true, activeInHierarchy = true;
         public GameObject() { Piece.gameObject = this; Wear.m_piece = Piece; }
         public T GetComponent<T>() where T:class => Wear as T ?? Piece as T;
-        public bool TryGetComponent<T>(out T result) where T:class => (result = Piece as T) != null || Wear.TryGetComponent(out result);
+        public bool TryGetComponent<T>(out T result) where T:class => (result = Piece as T ?? Actor as T) != null || Wear.TryGetComponent(out result);
     }
     class BoxCollider : Collider
     {
         public Vector3 center = default, size = Vector3.one;
     }
     record struct Vector2(float x,float y);
-    static class LayerMask { public static int GetMask(params string[] names) => 1; }
+    static class LayerMask { public static int NameToLayer(string name) => 15; public static int GetMask(params string[] names) => 1; }
     enum QueryTriggerInteraction { Ignore }
     static class Mathf
     {
         public const float PI = MathF.PI;
+        public static float Abs(float n) => MathF.Abs(n);
         public static float Max(float a,float b) => MathF.Max(a,b);
         public static float Min(float a,float b) => MathF.Min(a,b);
         public static float Lerp(float a,float b,float t) => a+(b-a)*t;
@@ -181,6 +191,6 @@ namespace UnityEngine
             hit = new(new(),new(0,Slope,0),Moving);
             return Samples.Count != Missing && dir == Vector3.down && length > origin.y && length - origin.y <= .15f;
         }
-        public static bool CheckBox(Vector3 c,Vector3 e,int r,int mask,QueryTriggerInteraction query) => Clipped;
+        public static bool CheckBox(Vector3 c,Vector3 e,Quaternion r,int mask,QueryTriggerInteraction query) => Clipped;
     }
 }
