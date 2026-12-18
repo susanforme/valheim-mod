@@ -40,11 +40,10 @@
 
 ## 整合包预设差异
 
-[整合包清单](../../profiles/valheim.json) 在 `Anonymous.AllInOne.defaults.cfg` 中指定 69 项。生产速度保持 1 倍。下表只列与插件默认值不同的 40 项。修改本机已有设置请使用主配置文件。
+[整合包清单](../../profiles/valheim.json) 在 `Anonymous.AllInOne.defaults.cfg` 中指定 69 项。生产速度保持 1 倍。下表只列与插件默认值不同的 39 项。修改本机已有设置请使用主配置文件。
 
 | 配置名称 | 配置节与键 | 插件默认 | 整合包预设 |
 | --- | --- | --- | --- |
-| [日志级别](#g00-01) | `[Display.Menu]` `LogLevel` | 警告 `Warning` | 调试 `Debug` |
 | [木炭库存上限](#g01-09) | `[Production.Kiln]` `ProductThreshold` | `0` | `150` |
 | [火焰燃料永不耗尽](#g01-18) | `[Production]` `InfiniteFireFuel` | 关闭 | 开启 |
 | [生产容量倍率](#g01-18) | `[Production]` `ProductionCapacity` | `1` | `2` |

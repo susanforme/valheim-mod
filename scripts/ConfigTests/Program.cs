@@ -15,14 +15,18 @@ var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
 Require(defaults.GetProperty("Sailing").GetProperty("BoatSpeed").GetInt32() == 125, "Expected 1.25x ship speed.");
 Require(defaults.GetProperty("Sailing.Ships").GetProperty("MaxRowSpeedRatio").GetSingle() == 0, "Full sail must still allow extra crew thrust.");
 Require(defaults.GetProperty("World.HearthBelow.DigControls").GetProperty("DigPreview").GetString() == "Off", "Preserve disabled preview on clean installs.");
-Require(defaults.GetProperty("Display.Menu").GetProperty("LogLevel").GetString() == "Debug", "Expected AllInOne diagnostics on a fresh install.");
+Require(defaults.GetProperty("Display.Menu").GetProperty("LogLevel").GetString() == "Warning",
+	"Fresh installs must keep AllInOne warnings without enabling diagnostic sampling.");
 var loader = configs.GetProperty("BepInEx.cfg");
 var disk = loader.GetProperty("Logging.Disk");
-Require(disk.GetProperty("Enabled").GetBoolean() && disk.GetProperty("WriteUnityLog").GetBoolean(),
-	"Keep Unity spawn messages in the log alongside AllInOne timings.");
-Require(disk.GetProperty("LogLevels").GetString() == "Fatal, Error, Warning, Message, Info, Debug",
-	"Include debug timings without losing existing log levels.");
-Require(!loader.GetProperty("Logging.Console").TryGetProperty("LogLevels", out _), "Keep the default console filter.");
+Require(disk.GetProperty("WriteUnityLog").GetBoolean(), "Keep Unity warnings and errors in the log file.");
+foreach (var name in new[] { "Logging.Console", "Logging.Disk" })
+{
+	var output = loader.GetProperty(name);
+	Require(output.GetProperty("Enabled").GetBoolean() &&
+		output.GetProperty("LogLevels").GetString() == "Fatal, Error, Warning",
+		$"{name} must report warnings and errors only on a fresh install.");
+}
 Require(!defaults.GetProperty("Crafting.Encyclopedia").GetProperty("Enabled").GetBoolean(), "The item encyclopedia must be opt-in.");
 Require(defaults.GetProperty("Gathering.Angling.Minigame").GetProperty("Enabled").GetString() == "On", "Hooked should be enabled on a fresh install.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");

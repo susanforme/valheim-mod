@@ -1,4 +1,10 @@
-# 整合包 v1.0.67 · ValheimWorks 1.1.5 与 AllInOne 48.1.21
+# 整合包 v1.0.68 · 日志预设
+
+全新安装时，AllInOne 默认使用 `Warning`，关闭调试采样。BepInEx 控制台和文件只输出警告、错误和致命错误。模组版本和玩法设置与 v1.0.67 相同。
+
+普通升级保留已有主配置和改过的加载器配置。若仍在使用旧版调试预设，请在各客户端和专服的 `BepInEx/config` 下核对两份文件。将 `Anonymous.AllInOne.cfg` 的 `[Display.Menu]` 设为 `LogLevel = Warning`，并将 `BepInEx.cfg` 的 `[Logging.Console]` 和 `[Logging.Disk]` 均设为 `LogLevels = Fatal, Error, Warning`。修改加载器配置后重启游戏或专服。
+
+## 整合包 v1.0.67 · ValheimWorks 1.1.5 与 AllInOne 48.1.21
 
 五台设备的底座、碰撞、支撑和吸附采用同一占地。F4 网格吸附对齐旋转后的底角。升级保留原有设备坐标和库存，较宽的底座可能与相邻物件重叠。建议先备份世界并预留空间。
 
