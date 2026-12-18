@@ -1,5 +1,7 @@
 # Valheim 一键整合包
 
+[英灵工坊物品 ID 与生成命令](src/ValheimWorks/ItemIDs.md) · [设备解锁与操作](src/ValheimWorks/package/README.md#设备与操作)
+
 在 GitHub 仓库的 **Actions → 构建 Valheim 中文安装包 → Run workflow** 中选择分支，再在 `profile` 填写以下任一内容。工作流首次使用前需出现在默认分支。
 
 - 仓库内的 `.r2z` 或 `.json` 路径，例如 `profiles/valheim.json`。

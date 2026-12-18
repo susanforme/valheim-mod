@@ -1,6 +1,6 @@
 # ValheimWorks 开发
 
-[安装与玩法](package/README.md) · [English](package/README.md#english)
+[安装与玩法](package/README.md) · [物品 ID 与生成命令](ItemIDs.md) · [English](package/README.md#english)
 
 - `Devices/BronzeFoundry` 管理铸造炉资产、解锁、投料、计时和近远景。每台设备挂一个持久化 ZNetView。料槽、剩余成品、来源标记和起始时间共用一个 ZDO 长整数。中央料口复用 ManualInputs 整组取料，旧档单独投入的铜锡按下一组的缺口补齐。
 - `Core/DeviceFootprint.cs` 统一底座碰撞、周边每米一个原版吸附点和内缩 12 厘米的支撑采样范围。炉、锅和和面机均为 3×2 米，食品台为 2×1 米，鱼肉台为 2×2 米。
