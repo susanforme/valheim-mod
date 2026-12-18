@@ -46,17 +46,25 @@ internal static class EquipmentChecks
 		EquipmentDrop.EquipDelivered(player, next, original, slot, delivered);
 		if (player.Worn != next || bag.Source != delivered || bag.Head != next || player.Calls != 5)
 			throw new Exception("Chest replacement did not retain the old helmet in the bag.");
+		if (EquipmentDrop.TryRemove(player, next, 1, default, null)) throw new Exception("Occupied slot overwritten.");
+		bag.Source = null;
+		if (!EquipmentDrop.TryRemove(player, next, 1, default, null) || player.Worn != null ||
+			bag.Source != next || bag.Head != null) throw new Exception("Could not unequip into bag.");
 		Console.WriteLine("Immediate equipment drops, full bag replacement, rejection and delivery passed.");
 	}
 }
 
+public readonly record struct Vector2i(int x, int y);
 public sealed partial class Inventory
 {
 	public Item Source, Head;
+	public Item GetItemAt(int x, int y) => y == 0 ? Source : Head;
+	public bool ContainsItem(Item item) => item == Source || item == Head;
 }
 public sealed partial class Player
 {
 	public Item Worn;
+	public void UnequipItem(Item item, bool triggerEquipEffects) { if (Worn == item) Worn = null; }
 	public int Calls;
 	public bool m_isLoading, Dead;
 	public bool IsDead() => Dead;
@@ -79,6 +87,7 @@ namespace ExtraSlots
 {
 	static class ExtraSlots
 	{
+		public static bool IsAwaitingForSlotsUpdate() => false;
 		public static readonly System.Lazy<bool> customSlotItemsCanUseRegularEquipmentSlots = new(() => false);
 	}
 	static class Slots
@@ -90,6 +99,7 @@ namespace ExtraSlots
 		public static bool IsValidPlayer(Player player) => player == Player.m_localPlayer && AllInOne.Settings.Ready;
 		public class Slot
 		{
+			public Vector2i GridPosition => new(0, 1);
 			public bool Active = true;
 			public bool IsEquipmentSlot => true;
 			public bool IsCustomSlot => false;
@@ -105,6 +115,12 @@ namespace AllInOne.InventoryFeatures
 		static Inventory Bag => Slots.PlayerInventory;
 		public static IDisposable Batch() => null;
 		public static bool IsPlacementValid(Item item) => item == Bag.Head || item == Bag.Source;
+		public static bool Move(Item item, Vector2i pos)
+		{
+			if (Bag.Head != item || Bag.Source != null || pos.y != 0) return false;
+			(Bag.Source, Bag.Head) = (item, null);
+			return true;
+		}
 		public static bool MoveToSlot(Item item, Slots.Slot slot) => Swap(item, null);
 		public static bool Swap(Item item, Item resident)
 		{

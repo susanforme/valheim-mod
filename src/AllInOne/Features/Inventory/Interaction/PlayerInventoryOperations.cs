@@ -1326,9 +1326,9 @@ internal static class PlayerInventoryOperations
 		}
 		if (tryFindRegularInventorySlot)
 		{
-			for (int num = Slots.InventoryHeightPlayer - 1; num >= 0; num--)
+			for (int num = 0; num < Slots.InventoryHeightPlayer; num++)
 			{
-				for (int num2 = Slots.InventoryWidth - 1; num2 >= 0; num2--)
+				for (int num2 = 0; num2 < Slots.InventoryWidth; num2++)
 				{
 					if (playerInventory.GetItemAt(num2, num) == null)
 					{

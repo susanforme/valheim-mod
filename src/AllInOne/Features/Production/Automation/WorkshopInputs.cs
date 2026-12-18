@@ -18,9 +18,8 @@ internal sealed partial class ProductionContainers
         int reserve, bool perBox, ItemDrop bronze = null, int limit = 0)
     {
         if (copperCount is < 0 or > 2 || tinCount is < 0 or > 1 || copperCount + tinCount == 0 ||
-            !Fits(bronze, 1, limit) ||
-            copperCount > 0 && !CountStock(copper.m_itemData.m_shared.m_name, copperCount, estimate: true) ||
-            tinCount > 0 && !CountStock(tin.m_itemData.m_shared.m_name, tinCount, estimate: true)) return default;
+            !Fits(bronze, 1, limit)) return default;
+        // Load checks both exact prefab counts and reserves before requesting ownership.
         // A player may have supplied either or both of the first two ingots.
         (ItemDrop, int)[] inputs = copperCount == 0 ? [(tin, tinCount)] :
             tinCount == 0 ? [(copper, copperCount)] : [(copper, copperCount), (tin, tinCount)];

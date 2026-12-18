@@ -62,9 +62,12 @@ internal class PatchInventory
 	[HarmonyPatch("TopFirst")]
 	[HarmonyPrefix]
 	[HarmonyPriority(500)]
-	public static bool TopFirstPatch(ref bool __result)
+	public static bool AllInOne_TopFirst(Inventory __instance, ref bool __result)
 	{
-		if (AllInOne.Settings.Ready && StorageSettings.GeneralConfig.UseTopDownLogicForEverything.Value)
+		// Use the same policy for pickups, crafted items and warehouse delivery.
+		// The broader storage setting still controls containers.
+		if (AllInOne.Settings.Ready && (StorageSettings.GeneralConfig.UseTopDownLogicForEverything.Value ||
+			!__instance.m_temoraryInventory && Player.m_localPlayer && __instance == Player.m_localPlayer.GetInventory()))
 		{
 			__result = true;
 			return false;

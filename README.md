@@ -117,7 +117,7 @@ AllInOne 已内置 LetMeTameYou 的驯养规则。默认驯服时间为 3 分钟
 
 整合包只分发 `BepInEx/config/Anonymous.AllInOne.defaults.cfg` 作为初始预设。首次启动时，AllInOne 从原独立 MOD 导入有对应功能的设置，已有的 AllInOne 用户值优先，缺少的值使用预设或插件默认值。启动后请通过 F1 或 `BepInEx/config/Anonymous.AllInOne.cfg` 调整。未发布的 AllInOne 开发版不提供迁移。
 
-例如全新安装时，`[Resources]` 的 `RangeMeters` 为 25 米，`[Crafting.Containers]` 的 `RangeMeters` 为 0 表示继承公共范围，`[Production.Kiln]` 独立采用 2 米。若从独立 MOD 导入了自定义制作范围，该值将作为独立设置保留。联机时玩法配置以房主或专服为准。
+例如全新安装时，`[Resources]` 的 `RangeMeters` 为 25 米，`[Crafting.Containers]` 的 `RangeMeters` 为 0 表示继承公共范围，`[Production.Kiln]` 独立采用 5 米。若从独立 MOD 导入了自定义制作范围，该值将作为独立设置保留。联机时玩法配置以房主或专服为准。
 
 物品配方图鉴默认关闭，已有本机配置保留原值。单机和联机都可在 F1 → AllInOne → 03 背包与制作中搜索「启用物品配方图鉴」，每位玩家独立开关。
 

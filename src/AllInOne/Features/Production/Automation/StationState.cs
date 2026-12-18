@@ -16,11 +16,13 @@ internal static class StationState
 		WorldAccess.PlayerFor(sender, out long player, out var position) &&
 		WorldAccess.Within(position, station.GetPosition(), Reach) && WorldAccess.CanChange(station, player);
 
-	internal static bool Change(ZDO record, int ownerRevision, int expected)
+	internal static bool Change(ZDO record, int ownerRevision, int expected, string input = null)
 	{
 		if (!Settings.Ready || record == null || !record.IsValid() || !record.IsOwner() ||
 			record.OwnerRevision != ownerRevision || Revision(record) != expected) return false;
-		record.Set(Key, unchecked(expected + 1));
+		// A recipe change advances the revision without toggling its low (pause) bit.
+		if (input != null) record.Set(SaveKeys.StationInput, input);
+		record.Set(Key, unchecked(expected + (input == null ? 1 : 2)));
 		return true;
 	}
 }

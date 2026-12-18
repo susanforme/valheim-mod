@@ -215,6 +215,31 @@ internal class TrashModule
 		else TrashItem(gui, source, item, amount);
 	}
 
+	internal static void TrashSelection(InventoryGui gui, List<SelectedStack> stacks)
+	{
+		var player = Player.m_localPlayer;
+		if (!CanUse(gui, player) || !trashButton || !trashButton.isActiveAndEnabled ||
+			!StorageSettings.TrashConfig.EnableQuickTrash.Value || stacks.Count == 0) return;
+		var bag = player.GetInventory();
+		bool Valid(SelectedStack entry) => entry.Box is null && entry.Current(player) && !ProtectedBar(entry.Item) &&
+			!player.IsItemEquiped(entry.Item) && !UserConfig.GetPlayerConfig(player.GetPlayerID()).IsItemNameOrSlotFavorited(entry.Item);
+		if (!stacks.TrueForAll(Valid)) return;
+		handledFrame = Time.frameCount;
+		TrashDialog.Show(trashSprite, Loc.T("storage.trash.selection", stacks.Count), () =>
+		{
+			if (!Settings.Ready || !player || player != Player.m_localPlayer || player.IsDead() || player.IsTeleporting() ||
+				player.GetInventory() != bag || !gui || gui != InventoryGui.instance || !InventoryGui.IsVisible() || gui.m_dragItem != null ||
+				!StorageSettings.TrashConfig.EnableQuickTrash.Value || CompatibilitySupport.DisallowAllTrashCanFeatures() ||
+				!stacks.TrueForAll(Valid)) return;
+			foreach (var entry in stacks)
+			{
+				player.RemoveEquipAction(entry.Item);
+				bag.RemoveItem(entry.Item);
+			}
+			gui.UpdateCraftingPanel(false);
+		});
+	}
+
 	public static void AttemptQuickTrash()
 	{
 		var gui = InventoryGui.instance;

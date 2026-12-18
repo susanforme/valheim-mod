@@ -1,4 +1,12 @@
-# 整合包 v1.0.70 · 奥丁之马
+# 整合包 v1.0.71 · 建造、生产与种植
+
+升级前请备份世界、角色和配置。整合包已移除恐惧裂隙（DreadRifts），不会清理旧存档中的裂隙对象。手动覆盖安装时请检查旧插件是否仍在加载。房主、加入者和专服请一起更新 AllInOne 48.1.22 主插件及预加载器，重启后再进入世界。客户端汉化更新至 ValheimCN 1.3.42。
+
+新预设允许建造取用箱内最后一件材料，木炭窑范围为 5 米，启用传送门物品自由通行、载具随行、死亡保留装备槽物品和穿戴状态。已有配置优先，升级后请在单机、房主或专服上核对 [Profile](../../profiles/valheim.json) 和 `Anonymous.AllInOne.cfg`。自动冲刺开关由每位玩家单独控制，耐力消耗规则仍由房主或专服同步。
+
+批量种植的行列可分别设置，预设为 2 × 2。见 [PlantEverything 1.21.4 种植清单](PlantEverything.md) 和[操作说明](README.md)。本次只进行了离线检查，单机实机、玩家开房、双客户端专服和会话切换均未验证。
+
+## 整合包 v1.0.70 · 奥丁之马
 
 OdinHorse 1.9.5 的马匹基础奔跑速度从 12 提至 15 米/秒，基础耐力从 400 提至 480。按骑术固定 0 级、满耐力、平地直线且不跳跃估算，无星马一次冲刺可跑 4 分钟，距离从 2.4 公里增加到 3.6 公里。未骑乘的马奔跑时也会提速。玩家耐力沿用 v1.0.69 的预设。
 
@@ -93,7 +101,7 @@ macOS arm64、.NET 10 Release 下运行了 30 个离线测试项目。使用本�
 
 | 交互位置 | 兼容处理 |
 | --- | --- |
-| 建筑耐久与积雪 | 保留 DreadRifts 的两处建筑保护、内置防雨和 Seasons 1.11.0 的腐蚀、遮盖与积雪逻辑。合批外观检查排在 Seasons 的 SetHealthVisual 后处理之后。只识别内置变换访问优化、自身外观回调与该版本的遮盖回调。发现其他补丁时恢复整组检查。 |
+| 建筑耐久与积雪 | 保留内置防雨和 Seasons 1.11.0 的腐蚀、遮盖与积雪逻辑。合批外观检查排在 Seasons 的 SetHealthVisual 后处理之后。只识别内置变换访问优化、自身外观回调与该版本的遮盖回调。发现其他补丁时恢复整组检查。 |
 | AI 感知 | 保留 Seasons 的冰海蛇实例入口和 FindEnemy 后处理、内置驯养及 Server Devcommands 的权限检查。只在静态 CanSenseTarget 的被动规则之后改写分支。陌生辅助补丁或指令不匹配时保留原检查。 |
 | 碰撞与脱困 | Monstrum 可以重新启用碰撞。穿过驯养生物每轮读取实时状态，碰撞读写方法被接管时沿用原设置流程。Server Devcommands 取消 UnderWorldCheck 后，洞穴救援不会再次移动角色。 |
 | 建造与蓝图 | 洞穴射线补充尊重其他前缀的取消和已命中的结果。保留 Epic Loot 的临时距离和建造相机的距离调整。补充命中优先于蓝图悬停和 OdinArchitect 花盆后处理。 |
@@ -128,7 +136,7 @@ macOS arm64、.NET 10 Release，30 个离线测试项目通过。对照本机游
 | EpicLoot、OdinHorse、Armory | 骑乘与附魔加成仅在单次拾取中叠加。灵兽、鞍包处理过的操作不再触发额外驯养、手喂或命令。返料按实际扣料要求计算，排除幸运制作免耗项和容器扣料失败。保留品质筛选。 |
 | ValheimCN、Magic_Supremacy、Hunter_Legacy、Warrior_Glory、Warfare、Wizardry | 核对界面、装备外观和技能相关改写。物品栏、快捷栏、容器标题的三组指令改写分别按两种顺序组合检查。EpicLoot 镶嵌面板打开时会暂时隐藏非箱主容器，关闭面板可恢复，保留其原行为。 |
 | CreatureLevelAndLootControl、Monstrum、MonsterLabZ、SeaAnimals、AirAnimals | 核对生成与掉落入口。CLLC 5.0.7 的可选物品配置改写查找 8 参数的 AddItem，当前制作方法四处均为 10 参数。预设未启用该选项，未更改产量或掉落倍率。 |
-| More_World_Locations_AIO、DreadRifts、OreMines、Upgrade_World、ValheimWorldTools | 核对地点注册、区域查询和世界变更。保留裂隙的区域排除判定。 |
+| More_World_Locations_AIO、OreMines、Upgrade_World、ValheimWorldTools | 核对地点注册、区域查询和世界变更。 |
 | balrond_shipyard | 核对船只更新与四季、AllInOne 的改写位置，未发现需要覆盖的同一段指令。 |
 
 ### 验收范围

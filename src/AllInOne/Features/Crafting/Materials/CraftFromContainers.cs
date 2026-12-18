@@ -14,6 +14,7 @@ internal static partial class CraftFromContainers
 	private static readonly Dictionary<CraftingStation, GameObject> Connections = new();
 	private static readonly List<CraftingStation> Expired = new();
 	private static ZNetScene searchedScene;
+	private static ConfigEntry<ReserveMode> buildingReserve;
 
 	internal static bool HandlesFuel => Enabled && pullFuel.Value && AllowByKey();
 	internal static bool HandlesCooking => Enabled && pullCooking.Value && AllowByKey();
@@ -278,9 +279,10 @@ internal static partial class CraftFromContainers
 	})]
 	public static class HaveRequirements_Patch
 	{
-		public static void Postfix(Player __instance, ref bool __result, Piece piece, Player.RequirementMode mode, HashSet<string> ___m_knownMaterial, Dictionary<string, int> ___m_knownStations)
+		[HarmonyPostfix]
+		public static void AllInOne_BuildRequirements(Player __instance, ref bool __result, Piece piece, Player.RequirementMode mode, Dictionary<string, int> ___m_knownStations)
 		{
-			if (__result || skip || !UsesContainers(__instance) || mode == Player.RequirementMode.IsKnown) return;
+			if (__result || !UsesContainers(__instance) || mode == Player.RequirementMode.IsKnown || skip && mode != Player.RequirementMode.CanBuild) return;
 			if (piece.m_craftingStation)
 			{
 				if (mode == Player.RequirementMode.CanAlmostBuild)
@@ -298,7 +300,7 @@ internal static partial class CraftFromContainers
 				string name = requirement.m_resItem.m_itemData.m_shared.m_name;
 				int need = mode == Player.RequirementMode.CanAlmostBuild ? 1 : requirement.m_amount;
 				int missing = need - __instance.GetInventory().CountItems(name);
-				if (missing > 0 && Stored(boxes ??= GetNearbyContainers(__instance.transform.position), name, missing) < missing)
+				if (missing > 0 && Stored(boxes ??= GetNearbyContainers(__instance.transform.position), name, missing, building: true) < missing)
 					return;
 			}
 			__result = true;
@@ -375,9 +377,10 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(Player), "UpdatePlacement")]
 	public static class UpdatePlacement_Patch
 	{
-		public static bool Prefix(Player __instance, bool takeInput, float dt, PieceTable ___m_buildPieces, GameObject ___m_placementGhost)
+		[HarmonyPrefix]
+		public static bool AllInOne_PullForPlacement(Player __instance, bool takeInput, float dt, PieceTable ___m_buildPieces, GameObject ___m_placementGhost, bool __runOriginal)
 		{
-			if (!UsesContainers(__instance) || !CheckKeyHeld(pullItemsKey.Value) || !__instance.InPlaceMode() || !takeInput || Hud.IsPieceSelectionVisible())
+			if (!__runOriginal || !UsesContainers(__instance) || !CheckKeyHeld(pullItemsKey.Value) || !__instance.InPlaceMode() || !takeInput || Hud.IsPieceSelectionVisible())
 			{
 				return true;
 			}
@@ -534,6 +537,8 @@ internal static partial class CraftFromContainers
 		unFlashColor = Settings.Bind("Containers - General", "UnFlashColor", Color.white, Loc.T("CraftFromContainers.Un_Flash_Color"), Loc.T("config.CraftFromContainers.UnFlashColor.help"));
 		fuelDisallowTypes = Settings.Bind("Containers - General", "FuelDisallowTypes", "RoundLog,FineWood", Loc.T("CraftFromContainers.Fuel_Disallow_Types"), Loc.T("config.CraftFromContainers.FuelDisallowTypes.help"));
 		oreDisallowTypes = Settings.Bind("Containers - General", "OreDisallowTypes", "RoundLog,FineWood", Loc.T("CraftFromContainers.Ore_Disallow_Types"), Loc.T("config.CraftFromContainers.OreDisallowTypes.help"));
+		buildingReserve = Settings.Bind("Building.Materials", "LeaveOne", ReserveMode.Inherit,
+			Loc.T("building.reserve"), Loc.T("building.reserve.help"));
 		leaveOne = Settings.Bind("Containers - General", "LeaveOne", ReserveMode.Inherit, Loc.T("CraftFromContainers.Leave_One"), Loc.T("config.CraftFromContainers.LeaveOne.help"));
 		pullByDistance = Settings.Bind("Containers - General", "PullByDistance", false, Loc.T("CraftFromContainers.Pull_By_Distance"), Loc.T("config.CraftFromContainers.PullByDistance.help"));
 		showGhostConnections = Settings.Bind("Containers - Station Connections", "ShowConnections", false, Loc.T("CraftFromContainers.Show_Connections"), Loc.T("config.CraftFromContainers.ShowConnections.help"));

@@ -255,12 +255,13 @@ public class SmelterPatch
 			}
 		}
 
+		var selected = __instance.m_nview.GetZDO().GetString(SaveKeys.StationInput);
 		foreach (var box in sources.Boxes)
 		foreach (var recipe in __instance.m_conversion)
 		{
 			// A fuel request must never request a second handoff for ore.
 			if (!box || !box.m_nview || !box.m_nview.IsOwner()) break;
-			if (recipe == null || !recipe.m_from || DontProcessAllWoods(__instance, recipe)) continue;
+			if (recipe == null || !recipe.m_from || !string.IsNullOrEmpty(selected) && recipe.m_from.gameObject.name != selected || DontProcessAllWoods(__instance, recipe)) continue;
 			if (!sources.TryTake(box, recipe.m_from.m_itemData.m_shared.m_name, DeviceSupply.Reserve, out var cheated)) continue;
 			__instance.m_nview.InvokeRPC("RPC_AddOre", recipe.m_from.gameObject.name, cheated);
 			if (--room <= 0) return;

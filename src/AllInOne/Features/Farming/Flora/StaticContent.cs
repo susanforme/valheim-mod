@@ -103,7 +103,7 @@ internal static class StaticContent
 		};
 	}
 
-	internal static List<PieceDB> GeneratePieceRefs()
+	internal static List<PieceDB> BuiltInPieces(bool includeOptional = false)
 	{
 		bool enforceBiomes = StaticMembers.config.EnforceBiomes;
 		List<PieceDB> list = new List<PieceDB>(11)
@@ -122,6 +122,7 @@ internal static class StaticContent
 			new PieceDB
 			{
 				key = "BlueberryBush",
+				Resource = new KeyValuePair<string, int>("Blueberries", StaticMembers.config.BlueberryCost),
 				ResourceCost = StaticMembers.config.BlueberryCost,
 				resourceReturn = StaticMembers.config.BlueberryReturn,
 				respawnTime = StaticMembers.config.BlueberryRespawnTime,
@@ -229,7 +230,7 @@ internal static class StaticContent
 				extraDrops = true
 			}
 		};
-		if (StaticMembers.config.EnableMiscFlora)
+		if (includeOptional || StaticMembers.config.EnableMiscFlora)
 		{
 			list.AddRange(new PieceDB[11]
 			{
@@ -335,7 +336,7 @@ internal static class StaticContent
 				}
 			});
 		}
-		if (StaticMembers.config.EnableDebris)
+		if (includeOptional || StaticMembers.config.EnableDebris)
 		{
 			list.AddRange(new PieceDB[3]
 			{
@@ -372,6 +373,12 @@ internal static class StaticContent
 				}
 			});
 		}
+		return list;
+	}
+
+	internal static List<PieceDB> GeneratePieceRefs()
+	{
+		var list = BuiltInPieces();
 		if (StaticMembers.config.EnableExtraResources)
 		{
 			List<string> list2 = StaticMembers.layersForPieceRemoval.ToList();

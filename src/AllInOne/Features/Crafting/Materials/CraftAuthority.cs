@@ -33,7 +33,8 @@ internal static partial class CraftFromContainers
 		new(NetworkProtocol.CraftIntent, OnIntent, NetworkProtocol.CraftReply, OnReply);
 	private static ZNet session;
 	private static int nextSerial;
-	private static Order crafting, placing;
+	private static Order crafting, placing, handoff;
+	private static float nextAttempt;
 	private static bool holdTimer;
 	private static float transferDeadline, retryTransfer;
 
@@ -49,6 +50,15 @@ internal static partial class CraftFromContainers
 		session = net;
 		Channel.Activate();
 		if (planting != null && !planting.Current) planting = null;
+		if (handoff != null && (!handoff.SameGhost || !handoff.Permit.Waiting(Time.unscaledTime)))
+			handoff = null;
+		if (handoff != null && nextAttempt > 0f && Time.unscaledTime >= nextAttempt)
+		{
+			nextAttempt = 0f;
+			if (UsesContainers(handoff.Actor) &&
+				!handoff.Actor.IsDead() && handoff.Actor.TakeInput()) handoff.Actor.m_placePressedTime = Time.time;
+			else handoff = null;
+		}
 		if (net.IsServer() || crafting == null && placing == null) return;
 		var rpc = net.GetServerPeer()?.m_rpc;
 		if (rpc == null || !rpc.IsConnected() || !Channel.ContainsKey(rpc))
@@ -63,6 +73,8 @@ internal static partial class CraftFromContainers
 	private static void ResetAuthority()
 	{
 		session = null;
+		handoff = null;
+		nextAttempt = 0f;
 		planting = null;
 		Channel.Clear();
 		crafting = placing = null;
@@ -266,7 +278,7 @@ internal static partial class CraftFromContainers
 				if (inventory == null) return false;
 				stocks.Add(id, inventory);
 			}
-			if (GetPullAmount(inventory, cost.Item.m_name, amount, quality) != amount) return false;
+			if (GetPullAmount(inventory, cost.Item.m_name, amount, quality, building: level == 0) != amount) return false;
 		}
 		if (packet.GetPos() != packet.Size()) return false;
 		foreach (var id in stocks.Keys) ResourceTurn.Manual(ZDOMan.instance.GetZDO(id));

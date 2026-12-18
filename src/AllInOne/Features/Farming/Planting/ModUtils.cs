@@ -35,12 +35,12 @@ internal static class ModUtils
 
 	internal static bool HasGrowSpace(Plant plant, Vector3 position)
 	{
-		return !Physics.CheckSphere(position, plant.m_growRadius, PlantCollisionMask, QueryTriggerInteraction.UseGlobal);
+		return !Physics.CheckSphere(position, plant.m_growRadius, PlantCollisionMask, QueryTriggerInteraction.Ignore);
 	}
 
 	internal static bool PositionHasCollisions(Vector3 position)
 	{
-		return Physics.CheckCapsule(position, position + Vector3.up * 0.1f, Mathf.Epsilon, CollisionScanner.CollisionMask);
+		return Physics.CheckCapsule(position, position + Vector3.up * 0.1f, Mathf.Epsilon, PlantCollisionMask, QueryTriggerInteraction.Ignore);
 	}
 
 	internal static float GetPieceSpacing(GameObject ghost)

@@ -24,6 +24,23 @@ internal static class EquipmentDrop
 			TryEquip(player, delivered, delivered.m_stack, target, resident ?? delivered);
 	}
 
+	internal static bool TryRemove(Player player, Item item, int amount, Vector2i destination, Item resident)
+	{
+		if (!Ready(player) || SlotSettings.IsAwaitingForSlotsUpdate() || amount != item.m_stack ||
+			Slots.GetItemSlot(item) is not { IsEquipmentSlot: true } source ||
+			!player.GetInventory().ContainsItem(item) || player.GetInventory().GetItemAt(destination.x, destination.y) != resident) return false;
+		if (resident != null) return TryEquip(player, resident, resident.m_stack, source, item);
+		using (PlayerInventoryOperations.Batch())
+		{
+			if (!PlayerInventoryOperations.Move(item, destination)) return false;
+			player.RemoveEquipAction(item);
+			player.UnequipItem(item, triggerEquipEffects: false);
+			if (!player.IsItemEquiped(item)) return true;
+			PlayerInventoryOperations.Move(item, source.GridPosition);
+			return false;
+		}
+	}
+
 	internal static bool TryEquip(Player player, Item incoming, int amount, Slots.Slot target, Item resident)
 	{
 		if (!CanAccept(player, incoming, amount, target, resident) ||

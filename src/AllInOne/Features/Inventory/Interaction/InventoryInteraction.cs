@@ -15,6 +15,15 @@ namespace AllInOne.InventoryFeatures;
 
 public static class InventoryInteraction
 {
+	[HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.OnRightClickItem))]
+	private static class WornGear
+	{
+		[HarmonyPrefix, HarmonyPriority(Priority.First + 100)]
+		private static bool AllInOne_BlockUnequip(InventoryGui __instance, InventoryGrid grid, ItemDrop.ItemData item) =>
+			grid != __instance.m_playerGrid || item == null || !Player.m_localPlayer ||
+			!Slots.IsItemInEquipmentSlot(item) || !Player.m_localPlayer.IsItemEquiped(item);
+	}
+
 	[HarmonyPatch(typeof(Player), "Awake")]
 	private static class Player_Awake_SetInventoryHeight
 	{
@@ -229,8 +238,15 @@ public static class InventoryInteraction
 				__instance.m_height = Slots.InventoryHeightPlayer;
 				if (ManualPickup.TryFindSlot(__instance, out var cell))
 				{
-					// Keep the postfix's extra-slot fallback when the grid is full.
 					__result = cell;
+					return false;
+				}
+				// Crafted items and warehouse withdrawals use pickup's ordinary rows,
+				// locked-cell checks and hotbar fallback. Explicit drops keep their target.
+				if (Settings.Ready && Player.m_localPlayer && !Player.m_localPlayer.m_isLoading &&
+					__instance == Player.m_localPlayer.GetInventory())
+				{
+					__result = AutomaticPickup.FindSlot(__instance);
 					return false;
 				}
 			}
@@ -419,12 +435,15 @@ public static class InventoryInteraction
 	[HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.UpdateItemDrag))]
 	private static class ReleaseOverEquipmentSlot
 	{
-		private static void Postfix(InventoryGui __instance)
+		[HarmonyPostfix]
+		private static void AllInOne_ReleaseGear(InventoryGui __instance)
 		{
 			if (!__instance.m_dragGo || __instance.m_dragItem == null || !ZInput.IsMouseActive() ||
 				ZInput.IsTouchActive() || !ZInput.GetMouseButtonUp(0) || __instance.m_splitDialog.IsActive) return;
 			var grid = __instance.m_playerGrid;
-			if (GridHover.Cell(grid) is not Vector2i pos || Slots.GetSlotInGrid(pos) is not { IsEquipmentSlot: true, IsActive: true } ||
+			if (GridHover.Cell(grid) is not Vector2i pos ||
+				(Slots.GetSlotInGrid(pos) is not { IsEquipmentSlot: true, IsActive: true } &&
+				 !(__instance.m_dragInventory == grid.m_inventory && Slots.IsItemInEquipmentSlot(__instance.m_dragItem))) ||
 				(__instance.m_dragInventory == grid.m_inventory && __instance.m_dragItem.m_gridPos == pos)) return;
 			__instance.OnReleasedItem(grid, grid.m_inventory.GetItemAt(pos.x, pos.y), pos);
 		}
@@ -433,16 +452,20 @@ public static class InventoryInteraction
 	[HarmonyPatch(typeof(InventoryGui), "OnSelectedItem")]
 	public static class InventoryGui_OnSelectedItem_GetEquippedDragItem
 	{
-		public static bool Prefix(InventoryGui __instance, InventoryGrid grid, ItemDrop.ItemData item, Vector2i pos)
+		[HarmonyPrefix]
+		public static bool AllInOne_DropGear(InventoryGui __instance, InventoryGrid grid, ItemDrop.ItemData item, Vector2i pos)
 		{
 			if ((bool)Player.m_localPlayer && !Player.m_localPlayer.IsTeleporting() && (bool)__instance.m_dragGo && __instance.m_dragItem != null && __instance.m_dragInventory != null)
 			{
 				// Vanilla unequips both items before DropItem and re-equips the old
 				// resident afterwards. Handle deliberate gear drops before either step.
-				if (grid && grid.m_inventory == Slots.PlayerInventory &&
-					Slots.GetSlotInGrid(pos) is { IsEquipmentSlot: true } slot)
+				var slot = grid ? Slots.GetSlotInGrid(pos) : null;
+				bool leaving = grid && __instance.m_dragInventory == grid.m_inventory &&
+					Slots.IsItemInEquipmentSlot(__instance.m_dragItem) && pos.y >= 0 && pos.y < Slots.InventoryHeightPlayer;
+				if (grid && grid.m_inventory == Slots.PlayerInventory && (leaving || slot is { IsEquipmentSlot: true }))
 				{
-					if (DropEquipment(__instance, grid, slot, item))
+					if (leaving ? EquipmentDrop.TryRemove(Player.m_localPlayer, __instance.m_dragItem, __instance.m_dragAmount, pos, item)
+						: DropEquipment(__instance, grid, slot, item))
 					{
 						__instance.SetActiveGroup(grid.m_uiGroup, playSound: false);
 						__instance.m_moveItemEffects.Create(__instance.transform.position, Quaternion.identity);

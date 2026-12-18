@@ -19,7 +19,7 @@ def main():
     options = ["-c", "Release"]
     if args.no_restore:
         options.append("--no-restore")
-    for check in ("check-allinone-localization.py", "check-allinone-upgrade.py", "check-allinone-skills.py", "check-allinone-domains.py"):
+    for check in ("check-allinone-localization.py", "check-allinone-planting.py", "check-allinone-upgrade.py", "check-allinone-skills.py", "check-allinone-domains.py"):
         subprocess.run([sys.executable, str(SCRIPTS / check)], cwd=ROOT, check=True)
     subprocess.run(["dotnet", "build", "src/AllInOne/AllInOne.csproj", *options], cwd=ROOT, check=True)
 

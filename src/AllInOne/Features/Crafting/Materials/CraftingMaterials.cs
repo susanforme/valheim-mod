@@ -55,26 +55,27 @@ internal static partial class CraftFromContainers
 		return true;
 	}
 
-	internal static int GetPullAmount(Inventory inventory, string name, int wanted, int quality = -1)
+	internal static int GetPullAmount(Inventory inventory, string name, int wanted, int quality = -1, bool building = false)
 	{
 		int matching = inventory.CountItems(name, quality);
-		bool reserve = ResourceRules.CraftLeaveOne;
+		bool reserve = building && buildingReserve.Value != ReserveMode.Inherit
+			? buildingReserve.Value == ReserveMode.On : ResourceRules.CraftLeaveOne;
 		int total = reserve && quality >= 0 && matching > 0 ? inventory.CountItems(name) : matching;
 		return Math.Min(Math.Max(0, wanted), MaterialBudget.Available(total, matching, reserve));
 	}
 
-	internal static int Stored(List<Container> boxes, string name, int wanted, int quality = -1)
+	internal static int Stored(List<Container> boxes, string name, int wanted, int quality = -1, bool building = false)
 	{
 		int remaining = wanted;
 		foreach (var box in boxes)
 		{
-			remaining -= GetPullAmount(box.GetInventory(), name, remaining, quality);
+			remaining -= GetPullAmount(box.GetInventory(), name, remaining, quality, building);
 			if (remaining <= 0) break;
 		}
 		return wanted - remaining;
 	}
 
-	private readonly struct Source(Player player, Inventory inventory, Container box) : IMaterialSource
+	private readonly struct Source(Player player, Inventory inventory, Container box, bool building = false) : IMaterialSource
 	{
 		internal Container Box => box;
 		public object Identity => inventory;
@@ -82,7 +83,7 @@ internal static partial class CraftFromContainers
 		private bool Personal => ReferenceEquals(box, null);
 
 		public int Count(string name, int quality) => Personal ? inventory.CountItems(name, quality)
-			: GetPullAmount(inventory, name, int.MaxValue, quality);
+			: GetPullAmount(inventory, name, int.MaxValue, quality, building);
 
 		public bool Acquire() => Personal || TryAcquire(box, player.transform.position);
 
@@ -97,11 +98,11 @@ internal static partial class CraftFromContainers
 		}
 	}
 
-	private static List<Source> Sources(Player player, bool ordered)
+	private static List<Source> Sources(Player player, bool ordered, bool building = false)
 	{
 		var boxes = GetNearbyContainers(player.transform.position, ordered);
 		var sources = new List<Source>(boxes.Count + 1) { new(player, player.GetInventory(), null) };
-		foreach (var box in boxes) sources.Add(new Source(player, box.GetInventory(), box));
+		foreach (var box in boxes) sources.Add(new Source(player, box.GetInventory(), box, building));
 		return sources;
 	}
 
@@ -110,6 +111,28 @@ internal static partial class CraftFromContainers
 		using var context = CraftingContext.Enter();
 		if (player.GetInventory().CountItems(name, 1) >= needed) return 1;
 		return MaterialPlan<Source>.Tier(Sources(player, false), name, maxQuality, needed);
+	}
+
+	// Preview only. The placement path still validates and pays for each live position.
+	internal static int PlantingLimit(Player player, Piece.Requirement[] requirements, int limit)
+	{
+		using var context = CraftingContext.Enter();
+		var costs = new MaterialCosts();
+		foreach (var req in requirements)
+			if (req.m_resItem) costs.Add(req.m_resItem.m_itemData.m_shared.m_name, req.m_amount, 1);
+		if (costs.Invalid) return 0;
+		List<Container> boxes = null;
+		foreach (var pair in costs.Items)
+		{
+			int amount = pair.Value.Amount;
+			int have = player.GetInventory().CountItems(pair.Key);
+			int want = (int)Math.Min(int.MaxValue, (long)amount * limit);
+			if (have < want && UsesContainers(player))
+				have += Stored(boxes ??= GetNearbyContainers(player.transform.position), pair.Key, want - have, building: true);
+			limit = Math.Min(limit, have / amount);
+			if (limit == 0) break;
+		}
+		return limit;
 	}
 
 	private static bool UsesContainers(Player player) =>
@@ -130,7 +153,7 @@ internal static partial class CraftFromContainers
 			var item = req.m_resItem.m_itemData.m_shared;
 			plan.Require(item.m_name, (int)cost, level > 0 ? item.m_maxQuality : 1);
 		}
-		return plan.Prepare(Sources(player, true), quality);
+		return plan.Prepare(Sources(player, true, building: level == 0), quality);
 	}
 
 	// Direct grid placements must never borrow the root placement's authorized debit.
@@ -153,13 +176,15 @@ internal static partial class CraftFromContainers
 	private static class PreparePlacement
 	{
 		[HarmonyPriority(Priority.First + 50)]
-		private static bool Prefix(Player __instance, Piece piece, bool __runOriginal)
+		[HarmonyPrefix]
+		private static bool AllInOne_PreparePlacement(Player __instance, Piece piece, bool __runOriginal)
 		{
 			if (!__runOriginal || !UsesContainers(__instance) || !piece || __instance.m_noPlacementCost ||
 				ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey())) return true;
 			using var context = CraftingContext.Enter();
 			if (Prepare(__instance, piece.m_resources, 0, -1, 1, out var plan))
 			{
+				handoff = null;
 				if (Authorize(__instance, plan, null, piece, 0, 1))
 				{
 					placement = plan;
@@ -167,6 +192,16 @@ internal static partial class CraftFromContainers
 					return true;
 				}
 				if (placing != null) return false;
+			}
+			else if (plan.AwaitingHandoff && __instance.m_placementGhost)
+			{
+				if (handoff == null || !handoff.SameGhost)
+					handoff = new Order(0, __instance, piece, null);
+				if (handoff.Permit.Waiting(Time.unscaledTime))
+				{
+					nextAttempt = Time.unscaledTime + .15f;
+					return false;
+				}
 			}
 			__instance.Message(MessageHud.MessageType.Center, "$msg_missingrequirement");
 			return false;

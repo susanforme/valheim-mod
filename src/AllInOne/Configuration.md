@@ -2,7 +2,7 @@
 
 <a id="index"></a>
 
-适用版本 **48.1.21**。共 **2,990 项**，其中常规配置 2,935 项，另有 55 项取决于联动模组和资源。按配置节与键名去重，按 F1 中文分类排列。
+适用版本 **48.1.22**。共 **2,992 项**，其中常规配置 2,937 项，另有 55 项取决于联动模组和资源。按配置节与键名去重，按 F1 中文分类排列。
 
 在游戏里打开 **F1 → ConfigurationManager → AllInOne**，用「00 分类导航」筛选，或直接搜索中文名。编辑文件时，在 `BepInEx/config/Anonymous.AllInOne.cfg` 中查找表格上方的 `[配置节]`，再查第一列的键名。
 
@@ -13,18 +13,18 @@
 | F1 分类 | 配置数 | 服务器 | 本机 | 其中需联动 |
 | --- | --- | --- | --- | --- |
 | [00 分类导航](#t00) | 2 | 0 | 2 | 0 |
-| [01 生产自动化](#t01) | 112 | 108 | 4 | 30 |
+| [01 生产自动化](#t01) | 113 | 108 | 5 | 30 |
 | [02 容器取材](#t02) | 54 | 38 | 16 | 0 |
 | [03 背包与制作](#t03) | 852 | 517 | 335 | 25 |
-| [04 建造与蓝图](#t04) | 274 | 159 | 115 | 0 |
+| [04 建造与蓝图](#t04) | 275 | 160 | 115 | 0 |
 | [05 角色与技能](#t05) | 533 | 516 | 17 | 0 |
 | [06 装备与战斗](#t06) | 53 | 34 | 19 | 0 |
-| [07 移动与地表](#t07) | 84 | 69 | 15 | 0 |
+| [07 移动与地表](#t07) | 84 | 68 | 16 | 0 |
 | [08 地图与传送](#t08) | 305 | 193 | 112 | 0 |
 | [09 世界与采集](#t09) | 485 | 381 | 104 | 0 |
 | [10 界面与便利](#t10) | 227 | 15 | 212 | 0 |
 | [11 成就](#t11) | 9 | 7 | 2 | 0 |
-| **合计** | **2990** | **2037** | **953** | **55** |
+| **合计** | **2992** | **2037** | **955** | **55** |
 
 ## 如何读表
 
@@ -40,10 +40,18 @@
 
 ## 整合包预设差异
 
-[整合包清单](../../profiles/valheim.json) 在 `Anonymous.AllInOne.defaults.cfg` 中指定 69 项。生产速度保持 1 倍。下表只列与插件默认值不同的 39 项。修改本机已有设置请使用主配置文件。
+[整合包清单](../../profiles/valheim.json) 在 `Anonymous.AllInOne.defaults.cfg` 中指定 85 项。生产速度保持 1 倍。下表只列与插件默认值不同的 47 项。修改本机已有设置请使用主配置文件。
 
 | 配置名称 | 配置节与键 | 插件默认 | 整合包预设 |
 | --- | --- | --- | --- |
+| 炭窑搜索半径（米） | `[Production.Kiln]` `RangeMeters` | `2` | `5` |
+| 建造与种植保留最后一件 | `[Building.Materials]` `LeaveOne` | `Inherit` | `Off` |
+| 要求箱中已有同类物品 | `[Storage.Logistics]` `GroundCollectionRequiresAMatch` | 开启 | 关闭 |
+| 在装备槽保留物品 | `[Inventory.Slots.DeathTweaks]` `KeepItemsAtEquipmentSlots` | 关闭 | 开启 |
+| 保留装备状态 | `[Inventory.Slots.DeathTweaks]` `KeepEquippedState` | 关闭 | 开启 |
+| 传送门无限制 | `[Teleport.Portals]` `UnrestrictedPortals` | 关闭 | 开启 |
+| 应用传送门物品限制 | `[Teleport.Map]` `PortalMapRestrictItems` | 开启 | 关闭 |
+| 每帧种植数量 | `[Farming.Planting.Performance]` `BulkPlantingBatchSize` | `2` | `32` |
 | [木炭库存上限](#g01-09) | `[Production.Kiln]` `ProductThreshold` | `0` | `150` |
 | [火焰燃料永不耗尽](#g01-18) | `[Production]` `InfiniteFireFuel` | 关闭 | 开启 |
 | [生产容量倍率](#g01-18) | `[Production]` `ProductionCapacity` | `1` | `2` |
@@ -103,7 +111,7 @@
 
 ## 01 生产自动化
 
-共 112 项　[返回分类目录](#index)
+共 113 项　[返回分类目录](#index)
 
 [模式与通用规则](#g01-01) · [蜂箱](#g01-02) · [高炉](#g01-03) · [烹饪架](#g01-04) · [精炼炉](#g01-05) · [发酵桶](#g01-06)
 
@@ -122,6 +130,7 @@
 | 配置名称与键名 | 默认值 | 取值 | 联机 | 说明 |
 | --- | --- | --- | --- | --- |
 | 按设备独立配置<br>`PerStationAutomation` | 开启 | 开关 | 服务器 | 开启后分别设置炭窑、熔炉等设备。关闭后改用共享自动化规则，两套规则不会叠加。 |
+| 切换自动投料配方<br>`StationRecipeKey` | `U + LeftShift` | 快捷键 | 本机 | 对准多配方熔炉切换自动投料，已排队的原料不变。 |
 | 单台设备自动化切换键<br>`StationToggleKey` | `U` | 快捷键 | 本机 | 对准设备关闭或恢复这一台的自动化。按键由玩家设置，切换由服务器批准，状态随世界保存。 |
 
 `[Production.General]`
@@ -231,7 +240,7 @@
 | --- | --- | --- | --- | --- |
 | 启用炭窑自动化<br>`Enabled` | 开启 `On` | `On` / `Off` | 服务器 | 允许此类设备自动存取。关闭后仍可手动操作。 |
 | 进出料模式<br>`Automation` | 进料和出料 `Both` | 仅出料 `Deposit`<br>仅进料 `Fuel`<br>进料和出料 `Both` | 服务器 | Both 自动进料和出料，Fuel 只进料或补燃料，Deposit 只出料。 |
-| 炭窑搜索半径（米）<br>`RangeMeters` | `2` | 0～50 | 服务器 | 取木按窑体计算，存炭按窑体或出料口计算，只影响此类设备。整合包默认 2 米。设为 0 时继承共享取材半径。 |
+| 炭窑搜索半径（米）<br>`RangeMeters` | `2` | 0～50 | 服务器 | 取木按窑体计算，存炭按窑体或出料口计算，只影响此类设备。整合包默认 5 米。设为 0 时继承共享取材半径。 |
 | 忽略守护石检查<br>`IgnorePrivateAreaCheck` | 开启 `On` | `On` / `Off` | 服务器 | 开启后只跳过额外的区域检查。受守护石保护的箱子仍需通过权限检查。 |
 | 允许使用优质木材<br>`ProcessAllWoods` | 关闭 `Off` | `On` / `Off` | 服务器 | On 允许炭窑使用细木和圆木。Off 保留这些材料。 |
 | 木炭库存上限<br>`ProductThreshold` | `0`<br>整合包 `150` | 0～500 | 服务器 | 搜索范围内的箱子中木炭总数达到此值后停止自动投料，已入窑的木材会继续烧完。0 表示不限量。 |
@@ -461,7 +470,7 @@
 | 使用附近的箱子<br>`Enabled` | 开启 | 开关 | 服务器 | 附近箱子里的材料视同放在背包中。制作、建造、升级和修理都适用。 |
 | 容器取材半径（米）<br>`RangeMeters` | `0` | 0～200 | 服务器 | 制作和建造时查找可用箱子的半径。设为 0 时继承共享取材半径。 |
 | 显示 所需 / 拥有<br>`ShowHaveCount` | 关闭 | 开关 | 本机 | 在制作和建造菜单的每种材料旁显示所需数量和你拥有的数量（例如 10/50）。开启“从容器制作”时，附近箱子里的也会计入。 |
-| 每种材料保留一件<br>`LeaveOne` | 继承共享规则 `Inherit` | 继承共享规则 `Inherit`<br>保留一件 `On`<br>允许取完 `Off` | 服务器 | 制作和建造可继承共享规则，或独立指定是否在每个箱子中保留每种材料的最后一件。配方追踪使用相同的可用数量。 |
+| 每种材料保留一件<br>`LeaveOne` | 继承共享规则 `Inherit` | 继承共享规则 `Inherit`<br>保留一件 `On`<br>允许取完 `Off` | 服务器 | 制作可继承共享规则，或独立指定每箱每种材料是否保留一件。建造和种植另有保留设置。 |
 
 `[Crafting.Containers.General]`
 
@@ -634,7 +643,7 @@
 | 统一控制按钮<br>`OverrideButtonDisplay` | 按单项设置 `UseIndividualConfigOptions` | 禁用新增按钮 `DisableAllNewButtons`<br>按单项设置 `UseIndividualConfigOptions` | 本机 | DisableAllNewButtons 隐藏全部新增按钮，另一选项按各功能分别显示。 |
 | 统一保护快捷栏<br>`OverrideHotkeyBarBehavior` | 排除快捷栏 `NeverAffectHotkeyBar` | 排除快捷栏 `NeverAffectHotkeyBar`<br>按单项设置 `UseIndividualConfigOptions` | 服务器 | NeverAffectHotkeyBar 保护首行免受存入、整理、补货和丢弃影响。另一选项按各功能单独设置。 |
 | 统一控制快捷键<br>`OverrideKeybindBehavior` | 按单项设置 `UseIndividualConfigOptions` | 禁用新增快捷键 `DisableAllNewHotkeys`<br>按单项设置 `UseIndividualConfigOptions` | 本机 | DisableAllNewHotkeys 关闭收纳模块的操作快捷键，收藏修饰键仍可用。 |
-| 从上往下排列<br>`UseTopDownLogicForEverything` | 关闭 | 开关 | 服务器 | 从背包顶部开始放入物品。关闭时优先使用底部格子。 |
+| 从上往下排列<br>`UseTopDownLogicForEverything` | 关闭 | 开关 | 服务器 | 背包始终从上往下放入物品。开启后，箱子等容器也使用相同顺序。 |
 
 <a id="g03-03"></a>
 
@@ -2282,7 +2291,7 @@
 
 ## 04 建造与蓝图
 
-共 274 项　[返回分类目录](#index)
+共 275 项　[返回分类目录](#index)
 
 [建造与范围维修](#g04-01) · [蓝图](#g04-02) · [工作台范围与遮蔽](#g04-03) · [手动与网格吸附](#g04-04) · [额外吸附点](#g04-05) · [建造相机](#g04-06)
 
@@ -2299,6 +2308,12 @@
 <a id="g04-01"></a>
 
 ### 建造与范围维修
+
+`[Building.Materials]`
+
+| 配置名称与键名 | 默认值 | 取值 | 联机 | 说明 |
+| --- | --- | --- | --- | --- |
+| 建造与种植保留最后一件<br>`LeaveOne` | `Inherit` | `Inherit`、`On`、`Off` | 服务器 | 继承制作的保留规则，或单独指定每箱每种材料是否保留一件。 |
 
 `[Building]`
 
@@ -4134,8 +4149,8 @@
 
 | 配置名称与键名 | 默认值 | 取值 | 联机 | 说明 |
 | --- | --- | --- | --- | --- |
-| 始终奔跑<br>`AlwaysRunEnabled` | 关闭 | 开关 | 服务器 | 不用按住 Shift 也会奔跑。潜行和步行切换不受影响，切到步行仍然可以放慢速度。 |
-| 自动奔跑快捷键<br>`AlwaysRunKey` | `J` | 快捷键 | 本机 | 单机或房主可用此键切换自动奔跑，加入者使用服务器设置。 |
+| 始终奔跑<br>`AlwaysRunEnabled` | 关闭 | 开关 | 本机 | 移动时自动冲刺。耐力耗尽后恢复到 30% 再自动冲刺。手动冲刺、潜行和步行不受影响。 |
+| 自动奔跑快捷键<br>`AlwaysRunKey` | `J` | 快捷键 | 本机 | 切换自己的自动奔跑，冲刺仍按服务器规则消耗耐力。 |
 
 <a id="g07-06"></a>
 

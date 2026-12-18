@@ -20,7 +20,7 @@ internal static class AlwaysRun
 
 	internal static void HandleInput()
 	{
-		if (Settings.Remote) return;
+		if (Settings.Dedicated) return;
 		if (AllInOnePlugin.AlwaysRunKey != null)
 		{
 			Player localPlayer = Player.m_localPlayer;
@@ -37,9 +37,22 @@ internal static class AlwaysRun
 [HarmonyPatch(typeof(Player), "SetControls")]
 internal static class Patch_Player_SetControls_AlwaysRun
 {
-	private static void Prefix(Player __instance, Vector3 movedir, ref bool run)
+	private static Player actor;
+	private static SprintRecovery recovery;
+
+	[HarmonyPrefix]
+	private static void AllInOne_AlwaysRun(Player __instance, Vector3 movedir, ref bool run)
 	{
-		if (AlwaysRun.Active && (object)__instance == Player.m_localPlayer && !BuildCamera.IsActive && !(movedir == Vector3.zero) && !__instance.IsCrouching() && !__instance.IsWalking())
+		if (__instance != Player.m_localPlayer) return;
+		bool enabled = AlwaysRun.Active && Settings.Ready && !__instance.IsDead();
+		if (actor != __instance || !enabled)
+		{
+			actor = __instance;
+			recovery = default;
+			if (!enabled) return;
+		}
+		if (recovery.Ready(__instance.GetStamina(), __instance.GetMaxStamina()) && !run &&
+			!BuildCamera.IsActive && movedir != Vector3.zero && !__instance.IsCrouching() && !__instance.IsWalking())
 		{
 			run = true;
 		}

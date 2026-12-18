@@ -36,7 +36,10 @@ internal sealed class StationFooting
 		var source = template ? template : piece;
 		var feet = WorksAutomation.Footprint?.Invoke(source) ?? default;
 		var samples = new List<Vector3>();
-		if (feet.x > 0 && feet.y > 0)
+		// The campfire's decorative stones extend below the terrain pivot.
+		if (Utils.GetPrefabName(source.gameObject) == "fire_pit")
+			Grid(samples, Vector3.zero, .28f, .28f);
+		else if (feet.x > 0 && feet.y > 0)
 			Grid(samples, Vector3.zero, feet.x, feet.y);
 		else
 		{
@@ -106,7 +109,8 @@ internal sealed class StationFooting
 				var other = nearby[i];
 				if (other.transform.IsChildOf(root)) continue;
 				if (Physics.ComputePenetration(c, c.transform.position, c.transform.rotation, other,
-					other.transform.position, other.transform.rotation, out _, out var depth) && depth > .025f)
+					other.transform.position, other.transform.rotation, out var direction, out var depth) &&
+					depth > (direction.y > .98f ? .08f : .025f))
 					return false;
 			}
 		}
@@ -139,6 +143,16 @@ internal sealed class StationFooting
 	private static bool Grounded(Transform root, Vector3 local)
 	{
 		var origin = root.TransformPoint(local) + Vector3.up * .22f;
+		// A ray exactly on a mesh seam can miss both tiles. Require support
+		// on both sides of the seam so a single edge cannot bridge a hole.
+		if (Probe(root, origin, out bool missed)) return true;
+		if (!missed) return false;
+		return Probe(root, origin + new Vector3(.025f, 0, .025f), out _) &&
+			Probe(root, origin + new Vector3(-.025f, 0, -.025f), out _);
+	}
+
+	private static bool Probe(Transform root, Vector3 origin, out bool missed)
+	{
 		int count = Physics.RaycastNonAlloc(origin, Vector3.down, hits, .34f, Ground, QueryTriggerInteraction.Ignore);
 		float nearest = float.PositiveInfinity;
 		int index = -1;
@@ -148,7 +162,8 @@ internal sealed class StationFooting
 			index = i;
 			nearest = hits[i].distance;
 		}
-		if (index < 0 || hits[index].normal.y < .8f || hits[index].rigidbody) return false;
+		missed = index < 0;
+		if (missed || hits[index].normal.y < .8f || hits[index].rigidbody) return false;
 		var surface = hits[index].collider;
 		var floor = surface.GetComponentInParent<WearNTear>();
 		if (floor && !floor.m_supports) return false;

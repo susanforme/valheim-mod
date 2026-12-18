@@ -3,6 +3,7 @@ namespace AllInOne;
 // These names are persisted in player or world saves. Keep them independent of the UI name.
 internal static class SaveKeys
 {
+	internal const string StationInput = "AllInOne.Production.Input";
 	internal const string StationAutomation = "AllInOne.Production.AutomationRevision";
 	internal const string DryPitsRecord = "DryPits_WaterState";
 	internal const string DryPitsState = "drypits_state_v1";

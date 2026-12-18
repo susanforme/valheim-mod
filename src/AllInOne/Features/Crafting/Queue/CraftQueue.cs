@@ -203,7 +203,7 @@ namespace AllInOne.Recipes
 		private static int amount = 1;
 
 		internal static int SelectedAmount => InventoryGui.instance && DisplayQueue(InventoryGui.instance)
-			? global::AllInOne.Display.MultiCraft.SelectedAmount : Math.Max(1, amount);
+			? global::AllInOne.Display.MultiCraft.SelectedAmount : showPanel ? Math.Max(1, amount) : 1;
 
 		private static bool showPanel;
 

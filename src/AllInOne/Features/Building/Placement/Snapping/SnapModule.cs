@@ -836,6 +836,16 @@ namespace ExtraSnapsMadeEasy.Patches
 			var corner = feet.x > 0 && feet.y > 0
 				? root.rotation * new Vector3(-.5f * Mathf.Round(2 * feet.x), 0, -.5f * Mathf.Round(2 * feet.y))
 				: Vector3.zero;
+			if (corner != Vector3.zero && TryGetTargetPiece(player, piece, out var target) &&
+				(target.m_usage & Piece.UsageTagFlags.Floor) != 0 && target.transform.up.y > .999f)
+			{
+				var local = target.transform.InverseTransformPoint(position + corner);
+				local.x = local.x.RoundToNearest(CurrentGridPrecisionValue);
+				local.z = local.z.RoundToNearest(CurrentGridPrecisionValue);
+				var snapped = target.transform.TransformPoint(local) - corner;
+				root.position = new Vector3(snapped.x, position.y, snapped.z);
+				return;
+			}
 			position.x = (position.x + corner.x).RoundToNearest(CurrentGridPrecisionValue) - corner.x;
 			position.z = (position.z + corner.z).RoundToNearest(CurrentGridPrecisionValue) - corner.z;
 			root.position = position;

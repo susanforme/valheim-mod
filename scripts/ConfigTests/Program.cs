@@ -36,7 +36,17 @@ foreach (var name in new[] { "Logging.Console", "Logging.Disk" })
 Require(!defaults.GetProperty("Crafting.Encyclopedia").GetProperty("Enabled").GetBoolean(), "The item encyclopedia must be opt-in.");
 Require(defaults.GetProperty("Gathering.Angling.Minigame").GetProperty("Enabled").GetString() == "On", "Hooked should be enabled on a fresh install.");
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("RangeMeters").GetInt32() == 0, "Crafting should inherit the shared range on a fresh install");
-Require(defaults.GetProperty("Production.Kiln").GetProperty("RangeMeters").GetInt32() == 2, "Incorrect kiln range");
+Require(defaults.GetProperty("Production.Kiln").GetProperty("RangeMeters").GetInt32() == 5, "Incorrect kiln range");
+Require(defaults.GetProperty("Teleport.Portals").GetProperty("UnrestrictedPortals").GetBoolean() &&
+	!defaults.GetProperty("Teleport.Map").GetProperty("PortalMapRestrictItems").GetBoolean(), "Portal item restrictions");
+foreach (string vehicle in new[] { "Boats", "Carts" })
+{
+	var section = AllInOne.ConfigSchema.Resolve("Transport - Server " + vehicle, "Teleport.Portals.Enabled");
+	var rules = defaults.GetProperty(section.Section);
+	Require(rules.GetProperty("Enabled").GetBoolean() && rules.GetProperty(section.Key).GetBoolean(), "Vehicle travel");
+}
+foreach (var mod in profile.RootElement.GetProperty("mods").EnumerateArray())
+	Require(mod.GetProperty("name").GetString() != "Ketanol-DreadRifts", "Retired rift plugin");
 Require(defaults.GetProperty("Production.Kiln").GetProperty("ProductThreshold").GetInt32() == 150, "Pause kiln loading at 150 coal.");
 Require(defaults.GetProperty("Production").GetProperty("ProductionCapacity").GetSingle() == 2, "Double production capacity.");
 Require(defaults.GetProperty("Production").GetProperty("ProductionSpeed").GetSingle() == 1, "Keep normal production speed.");
@@ -76,6 +86,22 @@ Require(defaults.GetProperty("Resources").GetProperty("LeaveOne").GetBoolean(), 
 Require(defaults.GetProperty("Crafting.Containers").GetProperty("LeaveOne").GetString() == "Inherit", "Crafting reserve must inherit");
 Require(defaults.GetProperty("Production.General").GetProperty("LeaveOne").GetString() == "On", "Keep independent production reserve");
 var samples = new (string oldSection, string oldKey, string section, string key)[] {
+	("Logistics", "Ground collection requires a match", "Storage.Logistics", "GroundCollectionRequiresAMatch"),
+	("Building.Materials", "LeaveOne", "Building.Materials", "LeaveOne"),
+	("2. Portals", "UnrestrictedPortals", "Teleport.Portals", "UnrestrictedPortals"),
+	("28. Map Teleport", "PortalMapRestrictItems", "Teleport.Map", "PortalMapRestrictItems"),
+	("Transport - Server Carts", "Enabled", "Teleport.Transport.ServerCarts", "Enabled"),
+	("Transport - Server Carts", "Teleport.Portals.Enabled", "Teleport.Transport.ServerCarts", "TeleportPortalsEnabled"),
+	("Transport - Server Boats", "Enabled", "Teleport.Transport.ServerBoats", "Enabled"),
+	("Transport - Server Boats", "Teleport.Portals.Enabled", "Teleport.Transport.ServerBoats", "TeleportPortalsEnabled"),
+	("Flora - General", "EnableMiscFlora", "Farming.Flora.General", "EnableMiscFlora"),
+	("Flora - General", "EnableDebris", "Farming.Flora.General", "EnableDebris"),
+	("Flora - Berries", "BlueberryCost", "Farming.Flora.Berries", "BlueberryCost"),
+	("Planting - General", "Rows", "Farming.Planting.General", "Rows"),
+	("Planting - General", "Columns", "Farming.Planting.General", "Columns"),
+	("Planting - Performance", "BulkPlantingBatchSize", "Farming.Planting.Performance", "BulkPlantingBatchSize"),
+	("ExtraSlots - Extra slots - Death tweaks", "Keep items at equipment slots", "Inventory.Slots.DeathTweaks", "KeepItemsAtEquipmentSlots"),
+	("ExtraSlots - Extra slots - Death tweaks", "Keep equipped state", "Inventory.Slots.DeathTweaks", "KeepEquippedState"),
 	("34. Sailing", "BoatSpeed", "Sailing", "BoatSpeed"),
 	("Sailing - Ships", "MaxRowSpeedRatio", "Sailing.Ships", "MaxRowSpeedRatio"),
 	("0. Menu", "LogLevel", "Display.Menu", "LogLevel"),

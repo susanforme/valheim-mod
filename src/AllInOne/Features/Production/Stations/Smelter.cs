@@ -86,6 +86,7 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 		Vector3 position = s.transform.position;
 		int reserve = Production.Reserve;
 		int num2 = 0;
+		var selected = zdo.GetString(SaveKeys.StationInput);
 		foreach (Smelter.ItemConversion item in s.m_conversion)
 		{
 			if (item == null || item.m_from == null)
@@ -93,7 +94,7 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 				continue;
 			}
 			string name = item.m_from.gameObject.name;
-			if (!StationFeed.IsRareWoodPrefab(name))
+			if ((string.IsNullOrEmpty(selected) || selected == name) && !StationFeed.IsRareWoodPrefab(name))
 			{
 				string name2 = item.m_from.m_itemData.m_shared.m_name;
 				sources ??= Production.Inputs(s);

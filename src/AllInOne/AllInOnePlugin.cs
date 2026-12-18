@@ -87,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.21";
+	public const string PluginVersion = "48.1.22";
 
 	internal static ModLog Log;
 
@@ -123,7 +123,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	internal static ConfigEntry<float> BeehiveVolume;
 
-	internal static ConfigEntry<KeyboardShortcut> StationToggleKey;
+	internal static ConfigEntry<KeyboardShortcut> StationToggleKey, StationRecipeKey;
 
 	internal static ConfigEntry<bool> ShowAutomationRanges;
 

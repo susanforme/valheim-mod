@@ -152,7 +152,33 @@ internal static partial class NearbyStorageWindow
 	private static void FindSimilar(InventoryGrid _, Item item, Vector2i pos)
 	{
 		if (!Active || item == null || gui.m_dragItem != null) return;
+		if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+		{
+			if (!Ready || !ChestOrder.Valid(view, pos)) return;
+			var cell = cells[pos.y * Columns + pos.x];
+			if (cell.Origin == null || !cell.Current() || !LogisticsModule.Access(cell.Origin.Box, owner)) return;
+			var box = cell.Origin.Box;
+			var wear = box.GetComponentInParent<WearNTear>();
+			if (wear) wear.Highlight();
+			Notify(Loc.T("storage.locate", box.GetHoverName(), Mathf.RoundToInt(Vector3.Distance(owner.transform.position, box.transform.position))));
+			return;
+		}
 		FilterBy(item.m_dropPrefab ? item.m_dropPrefab.name : Loc.GameText(item.m_shared.m_name));
+	}
+
+	[HarmonyPrefix, HarmonyPriority(Priority.First + 50), HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.OnSplitOk))]
+	private static bool AllInOne_TakeSplit(InventoryGui __instance)
+	{
+		if (__instance != gui || dragSource == null || gui.m_splitInventory != dragSource) return true;
+		int amount = (int)gui.m_splitDialog.m_splitSlider.value;
+		var cell = picked;
+		bool valid = IsOpen && cell.Origin != null && cell.Current() && amount > 0 && amount <= cell.Count &&
+			ChestOrder.Equal(gui.m_splitItem, cell.Item) && LogisticsModule.Access(cell.Origin.Box, owner);
+		gui.OnSplitCancel();
+		picked = default;
+		if (valid && Ready) Submit(LogisticsModule.RequestTake(cell.Origin.Box, cell.Slot, amount));
+		else Notify(Loc.T("logistics.window.changed"));
+		return false;
 	}
 
 	private static void CancelDrag()
@@ -182,7 +208,7 @@ internal static partial class NearbyStorageWindow
 			Click(grid, view.GetItemAt(pos.x, pos.y), pos, InventoryGrid.Modifier.Select);
 		}
 		else if (fromBox && destinationGrid == gui.m_playerGrid && ChestOrder.Valid(owner.GetInventory(), pos))
-			Select(gui, destinationGrid, null, pos, InventoryGrid.Modifier.Select);
+			AllInOne_Select(gui, destinationGrid, null, pos, InventoryGrid.Modifier.Select);
 		else if (!fromBox && !showTools && hit == panel.gameObject &&
 			grid.m_gridRoot.rect.Contains(grid.m_gridRoot.InverseTransformPoint(ZInput.pointerPosition)))
 			StoreDrag();
@@ -284,7 +310,7 @@ internal static partial class NearbyStorageWindow
 	}
 
 	[HarmonyPrefix, HarmonyPriority(Priority.First), HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.OnSelectedItem))]
-	private static bool Select(InventoryGui __instance, InventoryGrid grid, Item item, Vector2i pos, InventoryGrid.Modifier mod)
+	private static bool AllInOne_Select(InventoryGui __instance, InventoryGrid grid, Item item, Vector2i pos, InventoryGrid.Modifier mod)
 	{
 		if (!IsOpen || __instance != gui) return true;
 		if (grid == NearbyStorageWindow.grid) { Click(grid, item, pos, mod); return false; }
@@ -306,7 +332,8 @@ internal static partial class NearbyStorageWindow
 			Notify(SlotLock.IsLocked(pos) ? Loc.T("slot_locked") : Loc.T("slot_unlocked"));
 			return false;
 		}
-		if (mod != InventoryGrid.Modifier.Move) return true;
+		// Epic Loot uses the same Ctrl-click for QuickSocket while its shard panel owns the bag.
+		if (mod != InventoryGrid.Modifier.Move || InventoryFeatures.EpicLootCompat.SocketsOpen) return true;
 		// With m_currentContainer == null vanilla Ctrl-click drops items on the ground.
 		if (Ready && item != null && ReferenceEquals(ChestOrder.At(owner.GetInventory(), pos), item))
 		{

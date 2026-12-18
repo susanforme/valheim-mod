@@ -54,13 +54,19 @@ internal static class PluginUtils
 		return true;
 	}
 
+	internal static PieceTable CultivatorTable()
+	{
+		var tool = ObjectDB.instance.GetItemPrefab("Cultivator");
+		return tool ? tool.GetComponent<ItemDrop>()?.m_itemData?.m_shared?.m_buildPieces : null;
+	}
+
 	internal static void RemoveFromCultivator(List<PrefabDB> prefabs)
 	{
 		if (HoldingCultivator)
 		{
 			SheatheCultivator();
 		}
-		PieceTable pieceTable = StaticMembers.prefabRefs["Cultivator"].GetComponent<ItemDrop>().m_itemData.m_shared.m_buildPieces;
+		PieceTable pieceTable = CultivatorTable();
 		prefabs.ForEach(delegate(PrefabDB x)
 		{
 			pieceTable.m_pieces.Remove(x.Prefab);

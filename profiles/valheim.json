@@ -1,5 +1,5 @@
 {
-  "version": "1.0.70",
+  "version": "1.0.71",
   "configs": {
     "BepInEx.cfg": {
       "Logging.Console": {
@@ -38,11 +38,15 @@
         "LeaveOne": "Inherit"
       },
       "Storage.Logistics": {
-        "CollectionDelay": 5
+        "CollectionDelay": 5,
+        "GroundCollectionRequiresAMatch": false
       },
       "Building": {
         "NoRainDamage": true,
         "ProductionGroundOnly": true
+      },
+      "Building.Materials": {
+        "LeaveOne": "Off"
       },
       "Building.Repair": {
         "RangeMeters": 15
@@ -77,7 +81,7 @@
         "LimitSlowdownRemovalToEquipmentAndConsumables": true
       },
       "Production.Kiln": {
-        "RangeMeters": 2,
+        "RangeMeters": 5,
         "ProductThreshold": 150
       },
       "Achievements.General": {
@@ -96,6 +100,20 @@
       "Taming.Pets": {
         "TamedBuildDamage": 0,
         "ShowTameInfo": true
+      },
+      "Farming.Flora.General": {
+        "EnableMiscFlora": true,
+        "EnableDebris": true
+      },
+      "Farming.Flora.Berries": {
+        "BlueberryCost": 5
+      },
+      "Farming.Planting.General": {
+        "Rows": 2,
+        "Columns": 2
+      },
+      "Farming.Planting.Performance": {
+        "BulkPlantingBatchSize": 32
       },
       "Farming": {
         "ShowRegrowTime": true
@@ -123,6 +141,20 @@
       "Movement": {
         "RunStaminaPercent": 50
       },
+      "Teleport.Portals": {
+        "UnrestrictedPortals": true
+      },
+      "Teleport.Map": {
+        "PortalMapRestrictItems": false
+      },
+      "Teleport.Transport.ServerCarts": {
+        "Enabled": true,
+        "TeleportPortalsEnabled": true
+      },
+      "Teleport.Transport.ServerBoats": {
+        "Enabled": true,
+        "TeleportPortalsEnabled": true
+      },
       "Sailing": {
         "BoatSpeed": 125
       },
@@ -140,6 +172,10 @@
         "StackSizeMultiplier": 3,
         "ItemWeightRules": true,
         "ItemWeightMultiplier": 0.5
+      },
+      "Inventory.Slots.DeathTweaks": {
+        "KeepItemsAtEquipmentSlots": true,
+        "KeepEquippedState": true
       },
       "Inventory.Slots": {
         "SlotsProgressionEnabled": false
@@ -886,7 +922,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "48.1.21",
+      "version": "48.1.22",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true
@@ -921,7 +957,7 @@
     },
     {
       "name": "Anonymous-ValheimCN",
-      "version": "1.3.41",
+      "version": "1.3.42",
       "installLabel": "简体中文汉化（ValheimCN）",
       "source": "Local",
       "project": "src/ValheimCN/ValheimCN.csproj",
@@ -1004,14 +1040,6 @@
       "source": "Local",
       "project": "src/Magic_Supremacy/Magic_Supremacy.csproj",
       "path": "src/Magic_Supremacy/assets",
-      "enabled": true
-    },
-    {
-      "name": "Ketanol-DreadRifts",
-      "installLabel": "恐惧裂隙（DreadRifts）",
-      "version": "0.1.25",
-      "source": "Local",
-      "project": "src/DreadRifts/DreadRifts.csproj",
       "enabled": true
     },
     {

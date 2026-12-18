@@ -9,6 +9,31 @@ static void Require(bool ok, string message)
 	if (!ok) throw new InvalidOperationException(message);
 }
 
+{
+    const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+    var patch = typeof(AllInOne.Recipes.NativeBatch);
+    var begin = patch.GetMethod("AllInOne_BeginBatch", flags).CreateDelegate<Func<InventoryGui, bool, bool>>();
+    var finish = patch.GetMethod("AllInOne_FinishBatch", flags).CreateDelegate<Action<InventoryGui, Exception>>();
+    var gui = InventoryGui.instance;
+    CraftQueue.SelectedAmount = 8;
+    Require(!begin(gui, true) && !gui.m_touchMultiCrafting, "Insufficient batch started");
+    CraftQueue.SelectedAmount = 7;
+    gui.m_selectedRecipe.Recipe.m_requireOnlyOneIngredient = true;
+    Require(!begin(gui, true), "Missing alternative ingredient");
+    gui.m_selectedRecipe.Recipe.m_requireOnlyOneIngredient = false;
+    Require(begin(gui, true) && gui.m_touchMultiCrafting && gui.m_multiCraftAmount == 7 &&
+        gui.m_multiCraftDuration == gui.m_craftDuration, "Seven runs did not share a single timer");
+    gui.m_craftTimer = 1;
+    gui.m_multiCrafting = gui.m_touchMultiCrafting;
+    gui.m_touchMultiCrafting = false;
+    finish(gui, null);
+    Require(!begin(gui, true) && gui.m_multiCraftAmount == 7, "Double click or permit wait lost batch");
+    gui.m_craftTimer = -1;
+    finish(gui, null);
+    Require(!gui.m_multiCrafting && gui.m_multiCraftAmount == 5 && gui.m_multiCraftDuration == 10 &&
+        CraftQueue.SelectedAmount == 1, "Batch state leaked into next recipe");
+}
+
 var open = typeof(StationSession).GetMethod("AllInOne_BeginInventory",
     System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).CreateDelegate<Action<int>>();
 var player = Player.m_localPlayer;

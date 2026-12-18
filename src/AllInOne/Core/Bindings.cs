@@ -12,6 +12,8 @@ public partial class AllInOnePlugin
 		ResourceRules.Bind();
 		StationToggleKey = Settings.Bind("36. Production", "StationToggleKey", new KeyboardShortcut(KeyCode.U),
 			Loc.T("production.toggle.name"), Loc.T("production.toggle.help"));
+		StationRecipeKey = Settings.Bind("36. Production", "StationRecipeKey", new KeyboardShortcut(KeyCode.U, KeyCode.LeftShift),
+			Loc.T("production.recipe.name"), Loc.T("production.recipe.help"));
 		Production.BindDevices();
 		BeehiveVolume = Settings.Bind("Automation - 03- Beehive", "BeehiveVolume", 0.35f,
 			Loc.T("production.beehive.volume.name"), Loc.T("production.beehive.volume.help"), new AcceptableValueRange<float>(0f, 1f));

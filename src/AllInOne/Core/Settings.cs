@@ -38,7 +38,7 @@ internal static class Settings
 		"DurabilityColors", "HotbarAmmoCount", "ShowClock", "ClockX", "ClockY", "ClockSize",
 		"UiScalePercent",
 		"NoDamageFlash", "CameraShakePercent", "CameraFov", "CameraMaxDistance", "PlayerNameplateDistance",
-		"FogDensity", "AutoPinPortals", "Reset Snaps On New Piece",
+		"AlwaysRunEnabled", "FogDensity", "AutoPinPortals", "Reset Snaps On New Piece",
 		"ShowProductionTime", "ShowAutomationRanges", "BeehiveVolume", "ShowRegrowTime", "ShowTameInfo", "SkipIntro",
 		"ShowConnections", "ConnectionStartOffset", "ConnectionRemoveDelay", "SwitchPrevent",
 		"Camera Move Speed Multiplier", "Camera Terrain Clearance", "Move With Respect To World"

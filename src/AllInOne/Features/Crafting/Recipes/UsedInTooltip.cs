@@ -49,7 +49,7 @@ internal static class UsedInTooltip
 				{
 					stringBuilder.Append(", ");
 				}
-				stringBuilder.Append(Names[j]);
+				stringBuilder.Append(Loc.GameText(Names[j]));
 			}
 			if (Names.Count > num2)
 			{

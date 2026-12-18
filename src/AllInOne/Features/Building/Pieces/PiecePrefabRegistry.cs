@@ -116,7 +116,9 @@ namespace BuildingPieces.PrefabManagement
 
 		internal static readonly Dictionary<string, GameObject> EligiblePrefabMap = new Dictionary<string, GameObject>();
 
-		private static readonly HashSet<string> IgnorePlantEverything = new HashSet<string> { "Pickable_Branch", "Pickable_Flint", "Pickable_Stone" };
+		// Flora can initialize after the building catalog on a joining client.
+		// Reserve its prefabs even before the cultivator table has been populated.
+		private static readonly HashSet<string> IgnorePlantEverything = new(StringComparer.Ordinal);
 
 		private static readonly HashSet<string> IgnoredPrefabs = new HashSet<string>
 		{
@@ -205,6 +207,11 @@ namespace BuildingPieces.PrefabManagement
 		private static void InitEligiblePrefabs()
 		{
 			Log.LogInfo("Initializing prefabs");
+			IgnorePlantEverything.Clear();
+			foreach (var plant in AllInOne.Flora.StaticContent.BuiltInPieces(includeOptional: true))
+				IgnorePlantEverything.Add(plant.key);
+			foreach (var plant in AllInOne.Flora.StaticMembers.deserializedExtraResources)
+				IgnorePlantEverything.Add(plant.prefabName);
 			HashSet<string> existingBuildablePrefabs = GetExistingBuildablePrefabs();
 			foreach (GameObject prefab in ZNetScene.instance.m_prefabs.ToArray())
 			{

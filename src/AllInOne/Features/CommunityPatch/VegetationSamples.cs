@@ -19,7 +19,7 @@ internal static class VegetationSamples
 		// A runtime accumulating floats at single precision needs the original LINQ path.
 		compatible = patched && new List<float> { 1e8f, 1f, -1e8f }.Average() == 1f / 3f &&
 			QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZoneSystem), "PlaceVegetation"));
-		// DreadRifts and ImmersiveTrader can add exclusions even to an empty area list.
+		// Other mods such as ImmersiveTrader can add exclusions even to an empty area list.
 		// Their decisions are independent of the numeric samples accumulated above.
 		fastBounds = compatible && inside?.GetMethodBody()?.GetILAsByteArray().Length == 154 && QueryHooks.Exclusive(inside);
 		if (!compatible) QueryHooks.Warn(typeof(ZoneSystem), "PlaceVegetation");

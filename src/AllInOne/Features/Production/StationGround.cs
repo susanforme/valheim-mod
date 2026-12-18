@@ -92,7 +92,7 @@ internal static class StationGroundPlacement
 	{
 		internal Piece Piece;
 		internal StationFooting Footing;
-		internal bool NotOnWood, GroundOnly;
+		internal bool NotOnWood, GroundOnly, GroundPiece;
 	}
 
 	[HarmonyPrefix]
@@ -101,10 +101,11 @@ internal static class StationGroundPlacement
 		__state = default;
 		if (!___m_placementGhost || StationGround.Ready && !StationGround.Enabled ||
 			!___m_placementGhost.TryGetComponent(out Piece piece) || StationGround.For(piece) is not { } footing) return;
-		__state = new Preview { Piece = piece, Footing = footing, NotOnWood = piece.m_notOnWood, GroundOnly = piece.m_groundOnly };
-		// Suppress only these two tests on the temporary ghost. Never promote Invalid
+		__state = new Preview { Piece = piece, Footing = footing, NotOnWood = piece.m_notOnWood, GroundOnly = piece.m_groundOnly, GroundPiece = piece.m_groundPiece };
+		// Suppress only the surface tests on the temporary ghost. Never promote Invalid
 		// to Valid: wards, biomes, required connections and all other vetoes still apply.
 		piece.m_notOnWood = piece.m_groundOnly = false;
+		if (Utils.GetPrefabName(piece.gameObject) == "fire_pit") piece.m_groundPiece = false;
 	}
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last)]
@@ -122,6 +123,7 @@ internal static class StationGroundPlacement
 		if (!__state.Piece) return;
 		__state.Piece.m_notOnWood = __state.NotOnWood;
 		__state.Piece.m_groundOnly = __state.GroundOnly;
+		__state.Piece.m_groundPiece = __state.GroundPiece;
 	}
 }
 

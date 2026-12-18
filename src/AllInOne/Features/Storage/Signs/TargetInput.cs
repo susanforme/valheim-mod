@@ -126,10 +126,13 @@ internal static class TargetInput
 	}
 
 	[HarmonyPostfix, HarmonyPatch(typeof(Hud), "UpdateCrosshair")]
-	private static void Hint(Hud __instance, Player player)
+	private static void AllInOne_TargetHint(Hud __instance, Player player)
 	{
 		if (!SignModule.QuickUse || player != Player.m_localPlayer || !player || !InventoryGui.IsVisible() ||
 			!__instance.m_hoverName || !InventoryGui.instance || InventoryGui.instance.IsContainerOpen() || !Hover(player)) return;
+		// Tab can leave a stale keyboard selection even when the cursor is elsewhere.
+		if (ZInput.IsGamepadActive() ? !ZInput.GetButton("JoyLTrigger") :
+			!SignModule.UseKey.Value.Modifiers.Any() || !SignModule.UseKey.Value.Modifiers.All(k => ZInput.GetKey(k))) return;
 		var item = Selected(InventoryGui.instance.m_playerGrid);
 		if (!item) return;
 		string key = ZInput.IsGamepadActive() ? "LT + X" : SignModule.UseKey.Value.ToString();

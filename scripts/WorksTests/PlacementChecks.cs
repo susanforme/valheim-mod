@@ -101,7 +101,7 @@ class Piece : MonoBehaviour
     public enum PieceCategory { Misc, Crafting, Furniture }
     public UsageTagFlags m_usage;
     public PieceCategory m_category;
-    public bool m_groundOnly, m_notOnWood;
+    public bool m_groundOnly, m_notOnWood, m_groundPiece;
     public bool m_repairPiece=false, m_removePiece=false, m_waterPiece=false, m_inCeilingOnly=false, m_notOnFloor=false, m_isUpgrade=false, m_clipEverything=false, m_clipGround=false;
     public bool Placed = true;
     public bool IsPlacedByPlayer() => Placed;

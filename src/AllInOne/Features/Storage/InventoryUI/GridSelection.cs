@@ -286,7 +286,9 @@ internal static class GridSelection
 	{
 		var hit = PointerTarget(gui, out var grid, out var slot);
 		Container box;
-		if (Supported(gui, grid))
+		bool trash = source == gui.m_playerGrid && hit && TrashModule.trashRoot && hit.transform.IsChildOf(TrashModule.trashRoot);
+		if (trash) box = null;
+		else if (Supported(gui, grid))
 		{
 			if (grid == source && Area.Selected.Contains(slot.y * source.m_width + slot.x)) return;
 			if (NearbyStorageWindow.IsStorageGrid(grid))
@@ -311,6 +313,12 @@ internal static class GridSelection
 				return;
 			}
 			list.Add(entry);
+		}
+		if (trash)
+		{
+			Clear();
+			TrashModule.TrashSelection(gui, list);
+			return;
 		}
 		if (!StorageTransfers.MoveSelection(player, list, box, slot,
 			NearbyStorageWindow.IsStorageGrid(source) || box && box != opened))

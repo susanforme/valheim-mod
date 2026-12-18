@@ -562,6 +562,9 @@ public static class TombStoneInteraction
 		}
 		Slots.SaveLastEquippedSlotsToItems();
 		Slots.SaveLastEquippedWeaponShieldToItems(player);
+		// KeepInventory already skips CreateTombStone. Leave the equipped instances
+		// in place instead of removing them and relying on a later reinsertion.
+		if (AllInOnePlugin.KeepInventory.Value && SlotSettings.keepOnDeathEquippedState.Value) return;
 		List<Slots.Slot> list = Slots.slots.Where(IsSlotToKeep).ToList();
 		if (list.Count == 0)
 		{

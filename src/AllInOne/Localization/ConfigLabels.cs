@@ -62,7 +62,7 @@ internal static class ConfigLabels
 			"Production.FishTable" => (Production, Loc.T("works.fish")),
 			"36. Production" => key switch
 			{
-				"PerStationAutomation" or "StationToggleKey" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),
+				"PerStationAutomation" or "StationToggleKey" or "StationRecipeKey" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),
 				"ProductionSpeed" or "ProductionCapacity" or "InfiniteFireFuel" or "ShowProductionTime" or "ShowAutomationRanges" => (Production, Loc.T("ConfigLabels.Rates_and_display")),
 				_ => (Production, Loc.T("ConfigLabels.Shared_rules"))
 			},
@@ -100,7 +100,7 @@ internal static class ConfigLabels
 			"6. Durability" or "24. Reforging" => (Inventory, Loc.T("ConfigLabels.Durability_repair_and_reforging")),
 			"26. Recycle" or "43. Crafting" => (Inventory, Loc.T("ConfigLabels.Crafting_and_dismantling")),
 
-			"19. Building" => (Building, Loc.T("ConfigLabels.Building_and_area_repair")),
+			"19. Building" or "Building.Materials" => (Building, Loc.T("ConfigLabels.Building_and_area_repair")),
 			"Snaps - 1 - Global" or "Snaps - 2 - Manual Snapping" => (Building, Loc.T("ConfigLabels.Manual_and_grid_snapping")),
 			"Snaps - 3 - Extra Snap Points" => (Building, Loc.T("ConfigLabels.Extra_snap_points")),
 			"Camera - General" or "Camera - Hotkeys" => (Building, Loc.T("ConfigLabels.Build_camera")),

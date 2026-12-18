@@ -61,6 +61,11 @@ Check(sources.Boxes.SequenceEqual([first, second]), "Must sort eligible chests b
 Check(sources.HasAtLeast("Wood", 3) && !sources.HasAtLeast("Wood", 4), "Total includes out-of-range stock.");
 Check(first.Saves == 0 && first.Loads == 0, "Reading stock must not claim, reload or save chests.");
 var other = new GameObject();
+var recipeStation = new ZDO();
+Check(StationState.Change(recipeStation, 0, 0, "CopperOre") && !StationState.Paused(recipeStation) &&
+    !StationState.Change(recipeStation, 0, 0, "TinOre") && recipeStation.GetString(SaveKeys.StationInput) == "CopperOre" &&
+    StationState.Change(recipeStation, 0, 2) && StationState.Change(recipeStation, 0, 3, "") && StationState.Paused(recipeStation),
+    "Recipe selection must preserve pause and reject stale requests.");
 Check(!StationState.Paused(station.View), "An old world should not need a migration.");
 Settings.Ready = false;
 Check(!StationState.Change(station.View, 0, 0), "State changed before rule sync.");

@@ -43,11 +43,42 @@ internal static class SceneCreation
 	private static DistantTurn distantTurn;
 	private static bool admitDistant, forcedDistant;
 	private static readonly PrefabCosts costs = new();
+	private static readonly HashSet<int> missing = new();
+
+	// Keep the original null return and ownership handling. Replace only the
+	// exact warning sequence, before it allocates a message on every retry.
+	[HarmonyTranspiler, HarmonyPatch("CreateObject")]
+	private static IEnumerable<CodeInstruction> AllInOne_MissingPrefab(IEnumerable<CodeInstruction> instructions)
+	{
+		var code = new List<CodeInstruction>(instructions);
+		int i = code.FindIndex(c => c.opcode == OpCodes.Ldstr && Equals(c.operand, "Missing prefab hash: "));
+		if (i < 0 || i + 4 >= code.Count || code[i + 1].opcode != OpCodes.Ldloc_0 ||
+			code[i + 2].operand is not MethodInfo { Name: "StringFromHash" } ||
+			code[i + 3].operand is not MethodInfo { Name: "Concat" } ||
+			code[i + 4].operand is not MethodInfo { Name: "LogWarning", DeclaringType: var owner } ||
+			owner != typeof(ZLog)) return code;
+		for (int j = i + 1; j <= i + 4; j++)
+			if (code[j].labels.Count != 0 || code[j].blocks.Count != 0) return code;
+		code[i].opcode = OpCodes.Ldarg_1;
+		code[i].operand = null;
+		code.RemoveRange(i + 1, 4);
+		code.Insert(i + 1, new CodeInstruction(OpCodes.Call, QueryHooks.Unique(typeof(SceneCreation), nameof(ReportMissing))));
+		return code;
+	}
+
+	private static void ReportMissing(ZDO zdo)
+	{
+		int hash = zdo.GetPrefab();
+		if (missing.Add(hash))
+			AllInOnePlugin.Log.LogWarning($"Missing prefab hash: {hash} ({hash.StringFromHash()}) ZDO={zdo.m_uid} position={zdo.GetPosition()} (once per scene)");
+	}
 
 	internal static void Reset()
 	{
 		batch = default;
 		createdFrame = null;
+		missing.Clear();
+		SmokeValidation.Reset();
 		hint = default;
 		scanCompatible = false;
 		distantTurn = default;

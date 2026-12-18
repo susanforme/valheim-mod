@@ -116,6 +116,20 @@ internal static class PluginInitUtils
 			StaticMembers.pieceRefs.Clear();
 		}
 		StaticMembers.pieceRefs = StaticContent.GeneratePieceRefs();
+		StaticMembers.pieceRefs.RemoveAll(entry =>
+		{
+			if (!StaticMembers.prefabRefs.TryGetValue(entry.key, out var prefab) || !prefab)
+			{
+				prefab = ZNetScene.instance.GetPrefab(entry.key);
+				if (prefab) StaticMembers.prefabRefs[entry.key] = prefab;
+			}
+			bool HasItem(string id) => ObjectDB.instance.GetItemPrefab(id)?.GetComponent<ItemDrop>();
+			if (prefab && (entry.Resources.Count > 0 ? entry.Resources.Keys.All(HasItem) :
+				prefab.TryGetComponent<Pickable>(out var pick) && pick.m_itemPrefab && HasItem(pick.m_itemPrefab.name)))
+				return false;
+			StaticMembers.Dbgl($"Skipping plant {entry.key}: prefab or ingredient missing.", true, LogLevel.Warning);
+			return true;
+		});
 	}
 
 	internal static void InitPieces()
@@ -128,6 +142,7 @@ internal static class PluginInitUtils
 				StaticMembers.Dbgl("Resource disabled: " + pdb.key + ", skipping.");
 				pdb.enabled = false;
 			}
+			pdb.Piece.m_enabled = pdb.enabled;
 			ItemDrop component = ObjectDB.instance.GetItemPrefab(pdb.Resource.Key).GetComponent<ItemDrop>();
 			if (pdb.Resources.Count > 0)
 			{
@@ -156,7 +171,10 @@ internal static class PluginInitUtils
 				};
 			}
 			if (!StaticMembers.isDedicatedServer)
-				pdb.Piece.m_icon = pdb.icon ? PluginUtils.CreateSprite(pdb.key + "PieceIcon.png", new Rect(0f, 0f, 64f, 64f)) : component.m_itemData.GetIcon();
+			{
+				var icon = pdb.icon ? PluginUtils.CreateSprite(pdb.key + "PieceIcon.png", new Rect(0f, 0f, 64f, 64f)) : null;
+				pdb.Piece.m_icon = icon ? icon : component.m_itemData.GetIcon();
+			}
 			pdb.Piece.m_placeEffect.m_effectPrefabs = new EffectList.EffectData[2]
 			{
 				new EffectList.EffectData
@@ -208,7 +226,7 @@ internal static class PluginInitUtils
 			{
 				component2.m_hideWhenPicked = ((pdb.respawnTime > 0) ? component2.gameObject : null);
 			}
-			if (pdb.extraDrops) component2.m_extraDrops.m_drops.Clear();
+			if (pdb.extraDrops) component2.m_extraDrops?.m_drops?.Clear();
 			if (StaticMembers.isDedicatedServer) continue;
 			Transform transform2 = pdb.Prefab.transform.Find("visual");
 			if (!transform2)
@@ -226,8 +244,10 @@ internal static class PluginInitUtils
 				if (!StaticMembers.piecesInitialized)
 				{
 					MeshRenderer component3 = transform3.GetComponent<MeshRenderer>();
-					MeshRenderer component4 = transform2.GetComponent<MeshRenderer>();
-					component3.sharedMaterials = ((pdb.key == "Pickable_Thistle") ? transform2.Find("default").GetComponent<MeshRenderer>().sharedMaterials : component4.sharedMaterials);
+					var source = pdb.key == "Pickable_Thistle" ? transform2.Find("default") : transform2;
+					if (!component3 || !source || !source.TryGetComponent<MeshRenderer>(out var component4) ||
+						component4.sharedMaterials.Length == 0) continue;
+					component3.sharedMaterials = component4.sharedMaterials;
 					if (pdb.key.Contains("Dandelion"))
 					{
 						Material material = component4.sharedMaterials[0];
@@ -265,8 +285,13 @@ internal static class PluginInitUtils
 		ModifyTreeDrops();
 		foreach (SaplingDB item in StaticContent.GenerateVanillaSaplingRefs().Concat(StaticMembers.saplingRefs))
 		{
-			Plant component = item.Prefab.GetComponent<Plant>();
-			Piece component2 = item.Prefab.GetComponent<Piece>();
+			if (!StaticMembers.prefabRefs.TryGetValue(item.key, out var sapling) || !sapling ||
+				!sapling.TryGetComponent<Plant>(out var component) || !sapling.TryGetComponent<Piece>(out var component2))
+			{
+				item.enabled = false;
+				StaticMembers.Dbgl($"Skipping unavailable sapling {item.key}", true, LogLevel.Warning);
+				continue;
+			}
 			component.m_growTime = (component.m_growTimeMax = item.growTime);
 			component.m_growRadius = item.growRadius;
 			component.m_minScale = item.minScale;
@@ -296,105 +321,18 @@ internal static class PluginInitUtils
 				StaticMembers.Dbgl("Resource disabled: " + item.key);
 				item.enabled = false;
 			}
+			component2.m_enabled = item.enabled;
 			if (StaticMembers.saplingsInitialized || StaticMembers.isDedicatedServer)
 			{
 				continue;
 			}
-			string[] array = new string[2] { "healthy", "unhealthy" };
-			Transform transform = StaticMembers.prefabRefs["Birch_Sapling"].transform.Find(array[0]);
-			AssetID.TryParse("f6de4704e075b4095ae641aed283b641", out AssetID result);
-			var softReference = new SoftReference<Shader>(result);
-			softReference.Load();
-			var shader = softReference.Asset;
-			if (item.source != "AshlandsTree3")
+			var icon = item.icon ? PluginUtils.CreateSprite(item.key + "PieceIcon.png", new Rect(0f, 0f, 64f, 64f)) : null;
+			component2.m_icon = icon ? icon : component2.m_resources[0].m_resItem.m_itemData.GetIcon();
+			try { InitSaplingVisuals(item, component2); }
+			catch (Exception ex)
 			{
-				string[] array2 = array;
-				foreach (string n in array2)
-				{
-					item.Prefab.transform.Find(n).GetComponent<MeshFilter>().mesh = transform.Find("Birch_Sapling").GetComponent<MeshFilter>().mesh;
-				}
+				StaticMembers.Dbgl($"Sapling visual setup failed for {item.key}: {ex}", true, LogLevel.Warning);
 			}
-			switch (item.source)
-			{
-			case "YggaShoot_small1":
-			{
-				string[] array7 = new string[6] { "birchleafs002", "birchleafs003", "birchleafs008", "birchleafs009", "birchleafs010", "birchleafs011" };
-				Material[] sharedMaterials3 = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("beech").GetComponent<MeshRenderer>().sharedMaterials[0] };
-				Material[] sharedMaterials4 = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("beech").GetComponent<MeshRenderer>().sharedMaterials[1] };
-				string[] array2 = array;
-				foreach (string n7 in array2)
-				{
-					item.Prefab.transform.Find(n7).GetComponent<MeshRenderer>().sharedMaterials = sharedMaterials4;
-				}
-				array2 = array7;
-				foreach (string n8 in array2)
-				{
-					string[] array6 = array;
-					foreach (string n9 in array6)
-					{
-						item.Prefab.transform.Find(n9).Find(n8).GetComponent<MeshFilter>()
-							.mesh = transform.Find(n8).GetComponent<MeshFilter>().mesh;
-						item.Prefab.transform.Find(n9).Find(n8).GetComponent<MeshRenderer>()
-							.sharedMaterials = sharedMaterials3;
-					}
-				}
-				break;
-			}
-			case "SwampTree1":
-			{
-				Material[] array4 = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("swamptree1").GetComponent<MeshRenderer>().sharedMaterials[0] };
-				array4[0].shader = shader;
-				string[] array2 = array;
-				foreach (string n3 in array2)
-				{
-					item.Prefab.transform.Find(n3).GetComponent<MeshRenderer>().sharedMaterials = array4;
-				}
-				break;
-			}
-			case "Birch1_aut":
-			{
-				string[] array5 = new string[6] { "birchleafs002", "birchleafs003", "birchleafs008", "birchleafs009", "birchleafs010", "birchleafs011" };
-				Material[] sharedMaterials = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("Lod0").GetComponent<MeshRenderer>().sharedMaterials[0] };
-				Material[] sharedMaterials2 = new Material[1] { transform.Find("Birch_Sapling").GetComponent<MeshRenderer>().sharedMaterials[0] };
-				string[] array2 = array;
-				foreach (string n4 in array2)
-				{
-					item.Prefab.transform.Find(n4).GetComponent<MeshRenderer>().sharedMaterials = sharedMaterials2;
-				}
-				array2 = array5;
-				foreach (string n5 in array2)
-				{
-					string[] array6 = array;
-					foreach (string n6 in array6)
-					{
-						item.Prefab.transform.Find(n6).Find(n5).GetComponent<MeshFilter>()
-							.mesh = transform.Find(n5).GetComponent<MeshFilter>().mesh;
-						item.Prefab.transform.Find(n6).Find(n5).GetComponent<MeshRenderer>()
-							.sharedMaterials = sharedMaterials;
-					}
-				}
-				break;
-			}
-			case "AshlandsTree3":
-			{
-				Transform transform2 = StaticMembers.prefabRefs[item.source].transform.Find("default");
-				MeshRenderer component3 = transform2.GetComponent<MeshRenderer>();
-				Material[] array3 = new Material[1] { component3.sharedMaterials[0] };
-				array3[0].shader = shader;
-				array3[0].SetTexture("_EmissionMap", component3.sharedMaterials[0].GetTexture("_EmissiveTex"));
-				string[] array2 = array;
-				foreach (string n2 in array2)
-				{
-					item.Prefab.transform.Find(n2).GetComponent<MeshFilter>().mesh = transform2.GetComponent<MeshFilter>().mesh;
-					item.Prefab.transform.Find(n2).GetComponent<MeshRenderer>().sharedMaterials = array3;
-				}
-				break;
-			}
-			}
-			component2.m_icon = (item.icon ? PluginUtils.CreateSprite(item.key + "PieceIcon.png", new Rect(0f, 0f, 64f, 64f)) : component2.m_resources[0].m_resItem.m_itemData.GetIcon());
-			component2.m_placeEffect.m_effectPrefabs[0].m_prefab = StaticMembers.prefabRefs["vfx_Place_wood_pole"];
-			component2.m_placeEffect.m_effectPrefabs[1].m_prefab = StaticMembers.prefabRefs["sfx_build_cultivator"];
-			item.Prefab.GetComponent<Destructible>().m_hitEffect.m_effectPrefabs = StaticMembers.prefabRefs["Birch_Sapling"].GetComponent<Destructible>().m_hitEffect.m_effectPrefabs;
 		}
 		StaticMembers.saplingsInitialized = true;
 		if (StaticMembers.moddedSaplingRefs.Count == 0)
@@ -421,6 +359,104 @@ internal static class PluginInitUtils
 			component5.m_tolerateHeat = moddedSaplingRef.tolerateHeat || !StaticMembers.config.PlantsRequireShielding;
 			component5.m_destroyIfCantGrow = (component4.m_groundOnly = !StaticMembers.config.PlaceAnywhere);
 		}
+	}
+
+	private static void InitSaplingVisuals(SaplingDB item, Piece component2)
+	{
+		string[] array = new string[2] { "healthy", "unhealthy" };
+		Transform transform = StaticMembers.prefabRefs["Birch_Sapling"].transform.Find(array[0]);
+		AssetID.TryParse("f6de4704e075b4095ae641aed283b641", out AssetID result);
+		var softReference = new SoftReference<Shader>(result);
+		softReference.Load();
+		var shader = softReference.Asset;
+		if (item.source != "AshlandsTree3")
+		{
+			string[] array2 = array;
+			foreach (string n in array2)
+			{
+				item.Prefab.transform.Find(n).GetComponent<MeshFilter>().mesh = transform.Find("Birch_Sapling").GetComponent<MeshFilter>().mesh;
+			}
+		}
+		switch (item.source)
+		{
+		case "YggaShoot_small1":
+		{
+			string[] array7 = new string[6] { "birchleafs002", "birchleafs003", "birchleafs008", "birchleafs009", "birchleafs010", "birchleafs011" };
+			Material[] sharedMaterials3 = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("beech").GetComponent<MeshRenderer>().sharedMaterials[0] };
+			Material[] sharedMaterials4 = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("beech").GetComponent<MeshRenderer>().sharedMaterials[1] };
+			string[] array2 = array;
+			foreach (string n7 in array2)
+			{
+				item.Prefab.transform.Find(n7).GetComponent<MeshRenderer>().sharedMaterials = sharedMaterials4;
+			}
+			array2 = array7;
+			foreach (string n8 in array2)
+			{
+				string[] array6 = array;
+				foreach (string n9 in array6)
+				{
+					item.Prefab.transform.Find(n9).Find(n8).GetComponent<MeshFilter>()
+						.mesh = transform.Find(n8).GetComponent<MeshFilter>().mesh;
+					item.Prefab.transform.Find(n9).Find(n8).GetComponent<MeshRenderer>()
+						.sharedMaterials = sharedMaterials3;
+				}
+			}
+			break;
+		}
+		case "SwampTree1":
+		{
+			Material[] array4 = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("swamptree1").GetComponent<MeshRenderer>().sharedMaterials[0] };
+			array4[0].shader = shader;
+			string[] array2 = array;
+			foreach (string n3 in array2)
+			{
+				item.Prefab.transform.Find(n3).GetComponent<MeshRenderer>().sharedMaterials = array4;
+			}
+			break;
+		}
+		case "Birch1_aut":
+		{
+			string[] array5 = new string[6] { "birchleafs002", "birchleafs003", "birchleafs008", "birchleafs009", "birchleafs010", "birchleafs011" };
+			Material[] sharedMaterials = new Material[1] { StaticMembers.prefabRefs[item.source].transform.Find("Lod0").GetComponent<MeshRenderer>().sharedMaterials[0] };
+			Material[] sharedMaterials2 = new Material[1] { transform.Find("Birch_Sapling").GetComponent<MeshRenderer>().sharedMaterials[0] };
+			string[] array2 = array;
+			foreach (string n4 in array2)
+			{
+				item.Prefab.transform.Find(n4).GetComponent<MeshRenderer>().sharedMaterials = sharedMaterials2;
+			}
+			array2 = array5;
+			foreach (string n5 in array2)
+			{
+				string[] array6 = array;
+				foreach (string n6 in array6)
+				{
+					item.Prefab.transform.Find(n6).Find(n5).GetComponent<MeshFilter>()
+						.mesh = transform.Find(n5).GetComponent<MeshFilter>().mesh;
+					item.Prefab.transform.Find(n6).Find(n5).GetComponent<MeshRenderer>()
+						.sharedMaterials = sharedMaterials;
+				}
+			}
+			break;
+		}
+		case "AshlandsTree3":
+		{
+			Transform transform2 = StaticMembers.prefabRefs[item.source].transform.Find("default");
+			MeshRenderer component3 = transform2.GetComponent<MeshRenderer>();
+			Material[] array3 = new Material[1] { component3.sharedMaterials[0] };
+			array3[0].shader = shader;
+			array3[0].SetTexture("_EmissionMap", component3.sharedMaterials[0].GetTexture("_EmissiveTex"));
+			string[] array2 = array;
+			foreach (string n2 in array2)
+			{
+				item.Prefab.transform.Find(n2).GetComponent<MeshFilter>().mesh = transform2.GetComponent<MeshFilter>().mesh;
+				item.Prefab.transform.Find(n2).GetComponent<MeshRenderer>().sharedMaterials = array3;
+			}
+			break;
+		}
+		}
+		component2.m_placeEffect.m_effectPrefabs[0].m_prefab = StaticMembers.prefabRefs["vfx_Place_wood_pole"];
+		component2.m_placeEffect.m_effectPrefabs[1].m_prefab = StaticMembers.prefabRefs["sfx_build_cultivator"];
+		item.Prefab.GetComponent<Destructible>().m_hitEffect.m_effectPrefabs = StaticMembers.prefabRefs["Birch_Sapling"].GetComponent<Destructible>().m_hitEffect.m_effectPrefabs;
 	}
 
 	// Never edit vanilla drop tables in place. Restore the exact references when
@@ -468,9 +504,14 @@ internal static class PluginInitUtils
 		bool enableCropOverrides = StaticMembers.config.EnableCropOverrides;
 		foreach (PrefabDB item in StaticContent.GenerateCropRefs())
 		{
-			Piece component = item.Prefab.GetComponent<Piece>();
-			Plant component2 = item.Prefab.GetComponent<Plant>();
-			Pickable component3 = component2.m_grownPrefabs[0].GetComponent<Pickable>();
+			if (!StaticMembers.prefabRefs.TryGetValue(item.key, out var crop) || !crop ||
+				!crop.TryGetComponent<Piece>(out var component) || component.m_resources is not { Length: > 0 } ||
+				!crop.TryGetComponent<Plant>(out var component2) || component2.m_grownPrefabs is not { Length: > 0 } ||
+				!component2.m_grownPrefabs[0] || !component2.m_grownPrefabs[0].TryGetComponent<Pickable>(out var component3))
+			{
+				StaticMembers.Dbgl($"Skipping unavailable crop {item.key}", true, LogLevel.Warning);
+				continue;
+			}
 			component.m_resources[0].m_amount = item.resourceCost;
 			component.m_primaryTarget = (component.m_randomTarget = StaticMembers.config.EnemiesTargetCrops);
 			component2.m_biome = item.biome;
@@ -528,10 +569,12 @@ internal static class PluginInitUtils
 	internal static void InitVines()
 	{
 		StaticMembers.Dbgl("InitVines");
-		Plant component = StaticMembers.prefabRefs["VineAsh_sapling"].GetComponent<Plant>();
-		Pickable component2 = StaticMembers.prefabRefs["VineAsh"].GetComponent<Pickable>();
+		if (!StaticMembers.prefabRefs.TryGetValue("VineAsh_sapling", out var vine) || !vine ||
+			!vine.TryGetComponent<Plant>(out var component) || !vine.TryGetComponent<Piece>(out var piece) ||
+			!StaticMembers.prefabRefs.TryGetValue("VineAsh", out var grown) || !grown ||
+			!grown.TryGetComponent<Pickable>(out var component2)) return;
 		component.m_biome = (StaticMembers.config.EnforceBiomesVanilla ? (Heightmap.Biome.Meadows | Heightmap.Biome.Swamp | Heightmap.Biome.BlackForest | Heightmap.Biome.Plains | Heightmap.Biome.AshLands | Heightmap.Biome.Ocean | Heightmap.Biome.Mistlands) : Heightmap.Biome.All);
-		component.m_needCultivatedGround = (StaticMembers.prefabRefs["VineAsh_sapling"].GetComponent<Piece>().m_cultivatedGroundOnly = !StaticMembers.config.EnableCropOverrides || StaticMembers.config.CropRequireCultivation);
+		component.m_needCultivatedGround = (piece.m_cultivatedGroundOnly = !StaticMembers.config.EnableCropOverrides || StaticMembers.config.CropRequireCultivation);
 		component.m_growTime = (StaticMembers.config.EnableVineOverrides ? StaticMembers.config.VinesGrowthTime : 200f);
 		component.m_growTimeMax = (StaticMembers.config.EnableVineOverrides ? StaticMembers.config.VinesGrowthTime : 300f);
 		component.m_attachDistance = (StaticMembers.config.EnableVineOverrides ? StaticMembers.config.VinesAttachDistance : 1.8f);
@@ -545,12 +588,12 @@ internal static class PluginInitUtils
 	internal static void InitCultivator()
 	{
 		StaticMembers.Dbgl("InitCultivator");
-		PieceTable buildPieces = StaticMembers.prefabRefs["Cultivator"].GetComponent<ItemDrop>().m_itemData.m_shared.m_buildPieces;
+		PieceTable buildPieces = PluginUtils.CultivatorTable();
 		for (int i = 0; i < StaticMembers.saplingRefs.Count; i++)
 		{
 			if (StaticMembers.saplingRefs[i].enabled && !buildPieces.m_pieces.Contains(StaticMembers.saplingRefs[i].Prefab))
 			{
-				buildPieces.m_pieces.Insert(18, StaticMembers.saplingRefs[i].Prefab);
+				buildPieces.m_pieces.Insert(Math.Min(18, buildPieces.m_pieces.Count), StaticMembers.saplingRefs[i].Prefab);
 			}
 		}
 		for (int j = 0; j < StaticMembers.pieceRefs.Count; j++)
@@ -560,7 +603,14 @@ internal static class PluginInitUtils
 				buildPieces.m_pieces.Add(StaticMembers.pieceRefs[j].Prefab);
 			}
 		}
+		// The former custom tinted vine was removed by PlantEverything. Keep
+		// the game's actual vine recipe when another table rebuild omitted it.
+		if (StaticMembers.prefabRefs.TryGetValue("VineAsh_sapling", out var vine) && vine &&
+			vine.TryGetComponent<Piece>(out var vinePiece) && vinePiece.m_enabled &&
+			!buildPieces.m_pieces.Any(p => p && p.name == vine.name))
+			buildPieces.m_pieces.Add(vine);
 		buildPieces.m_canRemovePieces = true;
+		BuildingCatalog.TablesChanged();
 	}
 
 	internal static void FullInit(ZNetScene instance)
@@ -571,9 +621,9 @@ internal static class PluginInitUtils
 		InitPieces();
 		InitSaplingRefs();
 		InitSaplings();
+		InitCultivator();
 		InitCrops();
 		InitVines();
-		InitCultivator();
 		for (int i = 0; i < StaticMembers.saplingRefs.Count; i++)
 		{
 			GameObject prefab = StaticMembers.saplingRefs[i].Prefab;

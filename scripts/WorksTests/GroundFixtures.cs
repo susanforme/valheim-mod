@@ -36,11 +36,12 @@ namespace UnityEngine
     record struct RaycastHit(Collider collider, float distance, Vector3 normal, bool rigidbody);
     static partial class Physics
     {
+        public static bool Seam, Upward;
         public static int RaycastNonAlloc(Vector3 pos, Vector3 down, RaycastHit[] hits, float range, int mask, QueryTriggerInteraction mode)
         {
             Samples.Add(pos);
             hits[0] = new(new BoxCollider(), pos.y, new(0,Slope,0), Moving);
-            return Missing < 0 || Samples.Count == Missing || pos.y > range ? 0 : 1;
+            return Missing < 0 || Samples.Count == Missing || !Seam && Samples.Count == Missing + 1 && Missing > 0 || pos.y > range ? 0 : 1;
         }
         public static int OverlapBoxNonAlloc(Vector3 center, Vector3 extents, Collider[] result, int rot, int mask, QueryTriggerInteraction mode)
         {
@@ -48,7 +49,7 @@ namespace UnityEngine
             return Clipped ? 1 : 0;
         }
         public static bool ComputePenetration(Collider a,Vector3 x,int r,Collider b,Vector3 y,int s,out Vector3 dir,out float depth)
-        { dir=default; depth=.05f; return true; }
+        { dir=Upward ? Vector3.up : default; depth=.05f; return true; }
     }
 }
 interface Interactable {}

@@ -43,9 +43,12 @@ internal static class ConfigEventHandlers
 
 	internal static void Apply(ZNetScene scene)
 	{
-		if (!Settings.Ready) return;
+		if (!Settings.Ready || !ObjectDB.instance) return;
+		// The live item can own a different table from the soft-reference asset.
+		// Wait until ObjectDB has registered the tool before initializing recipes.
 		if (initialized != scene)
 		{
+			if (!PluginUtils.CultivatorTable()) return;
 			PluginInitUtils.InitPrefabRefs();
 			PluginInitUtils.FullInit(scene);
 			initialized = scene;
@@ -67,8 +70,8 @@ internal static class ConfigEventHandlers
 			PluginInitUtils.InitSaplings();
 		}
 		else if ((changes & Change.Seeds) != 0) PluginInitUtils.ModifyTreeDrops();
+		if ((changes & (Change.Pieces | Change.Saplings)) != 0) PluginInitUtils.InitCultivator();
 		if ((changes & Change.Crops) != 0) PluginInitUtils.InitCrops();
 		if ((changes & Change.Vines) != 0) PluginInitUtils.InitVines();
-		if ((changes & (Change.Pieces | Change.Saplings)) != 0) PluginInitUtils.InitCultivator();
 	}
 }

@@ -164,6 +164,8 @@ class ZDO
     private readonly Dictionary<int, int> fields = new();
     public int GetInt(int key) => fields.GetValueOrDefault(key);
     public void Set(int key, int value) => fields[key] = value;
+    public string Input;
+    public void Set(string key, string value) => Input = value;
     public bool IsOwner() => Owner == 9;
     public float GetFloat(string key,float fallback)=>Health;
     public int GetPrefab()=>Prefab.GetStableHashCode();

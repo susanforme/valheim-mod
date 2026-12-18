@@ -10,6 +10,11 @@ static void Equal(float actual, float expected)
     if (Math.Abs(actual - expected) > .0001f) throw new Exception($"Expected {expected}, got {actual}");
 }
 
+var sprint = new SprintRecovery();
+if (!sprint.Ready(100, 100) || sprint.Ready(.5f, 100) || sprint.Ready(29, 100) ||
+    !sprint.Ready(30, 100) || !sprint.Ready(20, 100) || sprint.Ready(0, 100) ||
+    sprint.Ready(30, 200) || !sprint.Ready(60, 200)) throw new Exception("sprint recovery hysteresis");
+
 var inventory = new Inventory();
 var locked = new ItemDrop.ItemData { Locked = true };
 var spare = new ItemDrop.ItemData();

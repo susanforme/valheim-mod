@@ -28,7 +28,7 @@ internal static class MoveModule
 		protect = Settings.Module(Section, "Provides Support Is Immovable", true, Group, Loc.T("MoveModule.Provides_Support_Is_Immovable"), Loc.T("config.MoveModule.Provides_Support_Is_Immovable.help"));
 		warning = Settings.Module(Section, "Provides Support Warning", false, Group, Loc.T("MoveModule.Provides_Support_Warning"), Loc.T("config.MoveModule.Provides_Support_Warning.help"), local: true);
 		allowed = Settings.Module(Section, "Allowed Prefabs", "piece_beehive,piece_birdnest", Group, Loc.T("MoveModule.Allowed_Prefabs"), Loc.T("config.MoveModule.Allowed_Prefabs.help"));
-		denied = Settings.Module(Section, "Denied Prefabs", "fire_pit,bonfire,hearth,windmill", Group, Loc.T("MoveModule.Denied_Prefabs"), Loc.T("config.MoveModule.Denied_Prefabs.help"));
+		denied = Settings.Module(Section, "Denied Prefabs", "fire_pit,bonfire,hearth", Group, Loc.T("MoveModule.Denied_Prefabs"), Loc.T("config.MoveModule.Denied_Prefabs.help"));
 		carry = Settings.Module(Section, "Max Carry Range", 35, Group, Loc.T("MoveModule.Max_Carry_Range"), Loc.T("config.MoveModule.Max_Carry_Range.help"), range: new AcceptableValueRange<int>(5, 50));
 		grip = Settings.Module(Section, "Max Grip Range", 5, Group, Loc.T("MoveModule.Max_Grip_Range"), Loc.T("config.MoveModule.Max_Grip_Range.help"), range: new AcceptableValueRange<int>(5, 50));
 		modifier = Settings.Module("Redecorate - Input", "Mode Select Modifier Key", KeyCode.LeftControl, Group, Loc.T("MoveModule.Input_Mode_Select_Modifier_Key"), Loc.T("config.MoveModule.Mode_Select_Modifier_Key.help"), local: true);
@@ -84,7 +84,10 @@ internal static class MoveModule
 		if (prefab.GetComponent<Bed>() && owner != 0 && owner != user) return false;
 		if (prefab.GetComponentInChildren<Container>() is Container box &&
 			(record.GetInt(ZDOVars.s_inUse) != 0 || MultiUser.ChestRequests.Blocked(record) || !ContainerAccess.Allows(box, record, user))) return false;
-		if (Listed(allowed.Value, prefab.name)) return true;
+		// The lease moves the original ZDO, including its inventory and production queue.
+		// Never move a separate network object's inventory with its parent.
+		if (prefab.GetComponent<Container>() || StationGround.For(piece) != null ||
+			Listed(allowed.Value, prefab.name)) return true;
 		if (piece.m_category is Piece.PieceCategory.BuildingWorkbench or Piece.PieceCategory.BuildingStonecutter) return false;
 		if (piece.m_inCeilingOnly || (piece.m_usage & Piece.UsageTagFlags.Stacks) != 0) return true;
 		if (prefab.GetComponentInChildren<Aoe>() is Aoe hit && hit.m_useAttackSettings && !prefab.GetComponent<Fireplace>()) return false;

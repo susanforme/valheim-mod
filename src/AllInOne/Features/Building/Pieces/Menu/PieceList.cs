@@ -96,7 +96,14 @@ internal sealed class PieceList(Filter mode, ByUsagePieceList usage) : IPieceLis
 
 	private void AddCategory(string token, Piece piece, Dictionary<string, int> native)
 	{
-		string label = Localization.instance.Localize(token);
+		string label = token switch
+		{
+			"Planting" => Loc.T("token.jotunn_cat_planting"),
+			"Landscaping" => Loc.T("token.jotunn_cat_landscaping"),
+			"Paint" => Loc.T("token.jotunn_cat_paint"),
+			"Terrain" => Loc.T("token.jotunn_cat_terrain"),
+			_ => Localization.instance.Localize(token)
+		};
 		if (string.IsNullOrWhiteSpace(label)) return;
 		bool original = native.TryGetValue(label, out int id);
 		if (!original && !ids.TryGetValue(label, out id)) ids.Add(label, id = 100000 + ids.Count);

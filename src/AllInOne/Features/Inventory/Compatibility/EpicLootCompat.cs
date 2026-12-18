@@ -137,6 +137,8 @@ public static class EpicLootCompat
 	private static MethodInfo invalidatePlayerEffectCache;
 
 	private static MethodInfo getApiVersion;
+	private static Func<bool> socketsOpen;
+	internal static bool SocketsOpen => socketsOpen?.Invoke() == true;
 
 	public static void CheckForCompatibility()
 	{
@@ -147,6 +149,10 @@ public static class EpicLootCompat
 			{
 				assembly = Assembly.GetAssembly(epicLootPlugin.Instance.GetType());
 			}
+			if (assembly.GetType("EpicLoot.ShardStones.ShardUI")?.GetProperty("IsOpen",
+				BindingFlags.Public | BindingFlags.Static)?.GetMethod is { ReturnType: var result } getter &&
+				result == typeof(bool))
+				socketsOpen = (Func<bool>)getter.CreateDelegate(typeof(Func<bool>));
 			FindShowEquippedAndHotbarItemsInSacrificeTabConfig();
 			if (TryEnableApiCompatibility())
 			{
@@ -163,6 +169,7 @@ public static class EpicLootCompat
 
 	public static void UnregisterCompatibility()
 	{
+		socketsOpen = null;
 		if (compatibilityMode == CompatibilityMode.ApiV1)
 		{
 			UnregisterApiProvider(unregisterEquipmentProvider, equipmentProviderRegistered, "equipment provider");

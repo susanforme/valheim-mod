@@ -72,7 +72,10 @@ static class StationGroundChecks
         for (int i=1; i<=9; i++) { Physics.Missing=i; Place(invalid); }
         Physics.Missing=0;
         Physics.Slope=.6f; Place(invalid); Physics.Slope=1;
-        Physics.Clipped=true; Place(invalid); Physics.Clipped=false;
+        Physics.Clipped=true; Place(invalid);
+        Physics.Upward=true; Place(valid); Physics.Upward=Physics.Clipped=false;
+        Physics.Seam=true; Physics.Missing=3; Place(valid);
+        Physics.Seam=false; Physics.Missing=0;
         var floor = Physics.Floor;
         Physics.Floor = ghost.Wear; Place(invalid); Physics.Floor = floor;
         Check(Stands(0,false) && Stands(8,false), "Weak but complete floor broke a station");
@@ -111,6 +114,19 @@ static class StationGroundChecks
             Physics.Samples.Clear();
             Check(StationGround.For(p).CanPlace(p) && Physics.Samples.Count == 9, "Missed " + type.GetType());
         }
+        var fire = new GameObject { name = "fire_pit" };
+        fire.Piece.m_notOnWood = fire.Piece.m_groundOnly = fire.Piece.m_groundPiece = true;
+        object[] state = [fire, null];
+        Patch(preview,"PrepareGround").Invoke(null,state);
+        Check(!fire.Piece.m_groundPiece && !fire.Piece.m_notOnWood, "Campfire still needs terrain");
+        Physics.Samples.Clear();
+        Check(StationGround.For(fire.Piece).CanPlace(fire.Piece) && Physics.Samples.Contains(new(.28f,.22f,.28f)),
+            "Campfire used decorative colliders instead of its base");
+        Physics.Missing = -1;
+        Check(!StationGround.For(fire.Piece).CanPlace(fire.Piece), "Floating campfire");
+        Physics.Missing = 0;
+        Patch(preview,"RestoreGround").Invoke(null,[state[1]]);
+        Check(fire.Piece.m_groundPiece && fire.Piece.m_notOnWood && fire.Piece.m_groundOnly, "Campfire flags leaked");
         var custom = new GameObject { name="Mod_Mill" }.Piece;
         Check(StationGround.For(custom)==null, "Ordinary piece included");
         AllInOnePlugin.ProductionGroundPrefabs.Value = "Mod_Mill";

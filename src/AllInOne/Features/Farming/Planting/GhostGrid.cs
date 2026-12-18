@@ -251,25 +251,7 @@ internal static class GhostGrid
 		if (!player.HaveRequirements(piece, Player.RequirementMode.CanBuild)) return 0;
 		if (TotalCells == 1 || piece.m_resources.Length == 0) return TotalCells;
 
-		var original = piece.m_resources;
-		var scaled = new Piece.Requirement[original.Length];
-		for (int i = 0; i < scaled.Length; ++i)
-			scaled[i] = new Piece.Requirement { m_resItem = original[i].m_resItem };
-		try
-		{
-			piece.m_resources = scaled;
-			int low = 1, high = TotalCells;
-			while (low < high)
-			{
-				int count = low + (high - low + 1) / 2;
-				for (int i = 0; i < scaled.Length; ++i)
-					scaled[i].m_amount = (int)System.Math.Min(int.MaxValue, (long)original[i].m_amount * count);
-				if (player.HaveRequirements(piece, Player.RequirementMode.CanBuild)) low = count;
-				else high = count - 1;
-			}
-			return low;
-		}
-		finally { piece.m_resources = original; }
+		return CraftFromContainers.PlantingLimit(player, piece.m_resources, TotalCells);
 	}
 
 	private static void UpdateVisibility()

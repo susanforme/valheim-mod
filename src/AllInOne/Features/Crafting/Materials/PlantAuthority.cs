@@ -65,7 +65,7 @@ internal static partial class CraftFromContainers
 		foreach (var cost in costs.Items)
 			if (order.Actor.GetInventory().CountItems(cost.Key) < (long)cost.Value.Amount * count) needsBox = true;
 		if (!needsBox) return false;
-		var sources = Sources(order.Actor, true);
+		var sources = Sources(order.Actor, true, building: true);
 		foreach (var cost in costs.Items)
 		{
 			long total = 0;
@@ -108,7 +108,7 @@ internal static partial class CraftFromContainers
 		foreach (var box in order.Boxes)
 		{
 			if (!Usable(box, player.transform.position, player.GetPlayerID()) || !box.IsOwner()) return false;
-			sources.Add(new Source(player, box.GetInventory(), box));
+			sources.Add(new Source(player, box.GetInventory(), box, building: true));
 		}
 		if (!plan.Prepare(sources, -1)) return false;
 		order.Charges.Clear();
