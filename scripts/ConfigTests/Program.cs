@@ -32,6 +32,8 @@ Require(defaults.GetProperty("Production").GetProperty("ProductionCapacity").Get
 Require(defaults.GetProperty("Production").GetProperty("ProductionSpeed").GetSingle() == 1, "Keep normal production speed.");
 Require(defaults.GetProperty("Production").GetProperty("ShowProductionTime").GetBoolean(), "Show station timers.");
 Require(defaults.GetProperty("Building").GetProperty("NoRainDamage").GetBoolean(), "Protect buildings from rain.");
+Require(defaults.GetProperty("Building").GetProperty("ProductionGroundOnly").GetBoolean(), "Enable physical station footing in the pack.");
+Require(!defaults.GetProperty("Building").TryGetProperty("IgnoreStructuralIntegrity", out _), "Do not bypass support for ordinary buildings.");
 Require(defaults.GetProperty("Inventory").GetProperty("ShowChestSlots").GetBoolean(), "Show chest capacity.");
 Require(defaults.GetProperty("Inventory").GetProperty("ShowUsedIn").GetBoolean(), "Show known uses for materials.");
 Require(defaults.GetProperty("Loot").GetProperty("AutoPickupRange").GetSingle() == 4, "Expected a 4 m pickup radius.");
@@ -80,6 +82,7 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("4. Craft from Containers", "CraftRange", "Crafting.Containers", "RangeMeters"),
 	("19. Building", "AreaRepairRadius", "Building.Repair", "RangeMeters"),
 	("19. Building", "NoRainDamage", "Building", "NoRainDamage"),
+	("19. Building", "ProductionGroundOnly", "Building", "ProductionGroundOnly"),
 	("Logistics", "Collection delay", "Storage.Logistics", "CollectionDelay"),
 	("BuildMenu - Display", "Enable Recipe Pinning", "Building.Menu.Display", "EnableRecipePinning"),
 	("BuildMenu - Display", "Show Pin Indicator", "Building.Menu.Display", "ShowPinIndicator"),

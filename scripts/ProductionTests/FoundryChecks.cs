@@ -6,6 +6,19 @@ internal static class FoundryChecks
 {
     internal static void Run(Action<bool,string> check)
     {
+        // Every legacy hopper combination must either be full or accept exactly one more cast.
+        for (int c = 0; c <= Batch.CopperMax; c++)
+        for (int t = 0; t <= Batch.TinMax; t++)
+        {
+            var old = Batch.Read(new Batch { Copper = c, Tin = t, Started = 7 }.Pack());
+            var need = old.NextCharge;
+            int before = old.Available;
+            bool accepted = old.Add(need.Copper, need.Tin, false, 12);
+            check(accepted == (before < 20) && old.Available == before + (accepted ? 1 : 0), "Wrong charge capacity.");
+            if (accepted)
+                check(old.Started == (before == 0 ? 12 : 7) && need.Copper <= 2 && need.Tin <= 1 &&
+                    (c != 2*t || need == (2,1)), "Changed batch time or ignored existing ingots.");
+        }
         var batch = new Batch();
         check(batch.Add(1, 1, false, 1) && !batch.Working && batch.NeedCopper == 1 && batch.NeedTin == 0, "Manual input must count.");
         check(batch.Add(1, 0, true, 200) && batch.Started == 200, "Idle time credited.");

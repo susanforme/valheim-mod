@@ -783,7 +783,7 @@ namespace ExtraSnapsMadeEasy.Patches
 
 		private static void SnapToGrid(ref Player player)
 		{
-			if (!player || !player.m_placementGhost || !player.m_placementGhost.TryGetComponent<Piece>(out var _))
+			if (!player || !player.m_placementGhost || !player.m_placementGhost.TryGetComponent<Piece>(out var piece))
 			{
 				return;
 			}
@@ -828,10 +828,17 @@ namespace ExtraSnapsMadeEasy.Patches
 				player.Message(ExtraSnapsPlugin.Instance.NotificationType.Value, Loc.T("SnapModule.Grid_Precision", CurrentGridPrecisionValue));
 				InvokeOnGridPrecisionChanged();
 			}
-			Vector3 position = player.m_placementGhost.transform.position;
-			position.x = position.x.RoundToNearest(CurrentGridPrecisionValue);
-			position.z = position.z.RoundToNearest(CurrentGridPrecisionValue);
-			player.m_placementGhost.transform.position = position;
+			var root = piece.transform;
+			var position = root.position;
+			// Workshop probes sit 12 cm inside an integer footprint. Recover its
+			// full dimensions and round the rotated front corner instead of the pivot.
+			var feet = AllInOne.WorksAutomation.Footprint?.Invoke(piece) ?? default;
+			var corner = feet.x > 0 && feet.y > 0
+				? root.rotation * new Vector3(-.5f * Mathf.Round(2 * feet.x), 0, -.5f * Mathf.Round(2 * feet.y))
+				: Vector3.zero;
+			position.x = (position.x + corner.x).RoundToNearest(CurrentGridPrecisionValue) - corner.x;
+			position.z = (position.z + corner.z).RoundToNearest(CurrentGridPrecisionValue) - corner.z;
+			root.position = position;
 		}
 
 		private static void SnapManually(ref Player player)
@@ -1131,7 +1138,10 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 
 		private static NamedSnapPoint[] GetExtraSnapPointsFor(GameObject prefab)
 		{
-			if (!ExtraSnapsPlugin.Instance.Allows(prefab))
+			// The workshop supplies its entire perimeter. Adding an origin would
+			// allow odd-sized bases to drift half a tile off the surrounding floor.
+			if (!ExtraSnapsPlugin.Instance.Allows(prefab) ||
+				AllInOne.WorksAutomation.Footprint?.Invoke(prefab.transform).x > 0)
 			{
 				return Empty;
 			}

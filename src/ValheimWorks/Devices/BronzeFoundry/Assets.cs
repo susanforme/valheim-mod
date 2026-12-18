@@ -11,6 +11,19 @@ namespace ValheimWorks;
 internal static class Assets
 {
     internal static ItemDrop Copper, Tin, Bronze;
+    private static WorkRecipe charge;
+    private static (int Copper, int Tin) amounts;
+
+    internal static WorkRecipe Charge((int Copper, int Tin) need)
+    {
+        if (charge != null && amounts == need) return charge;
+        amounts = need;
+        var inputs = need.Copper == 0 ? new[] { (Tin, need.Tin) } :
+            need.Tin == 0 ? new[] { (Copper, need.Copper) } :
+            new[] { (Copper, need.Copper), (Tin, need.Tin) };
+        return charge = new WorkRecipe("Bronze", Bronze, 1, inputs, 0);
+    }
+
     private static bool registered;
     private static ObjectDB database;
 
@@ -20,10 +33,15 @@ internal static class Assets
         Copper = ObjectDB.instance.GetItemPrefab("Copper").GetComponent<ItemDrop>();
         Tin = ObjectDB.instance.GetItemPrefab("Tin").GetComponent<ItemDrop>();
         Bronze = ObjectDB.instance.GetItemPrefab("Bronze").GetComponent<ItemDrop>();
+        charge = null;
         database = ObjectDB.instance;
     }
 
-    internal static void LeaveWorld() => database = null;
+    internal static void LeaveWorld()
+    {
+        charge = null;
+        database = null;
+    }
 
     internal static void Register()
     {
@@ -34,16 +52,15 @@ internal static class Assets
         Bronze = manager.GetPrefab("Bronze").GetComponent<ItemDrop>();
         var reference = manager.GetPrefab("smelter");
         var root = CreatePiece(Plugin.Prefab, reference);
-        var masonry = root.GetComponent<WearNTear>();
-        masonry.m_materialType = WearNTear.MaterialType.Stone;
-        masonry.m_burnable = false;
         root.AddComponent<Foundry>();
         root.AddComponent<FoundryLabel>();
-        Box(root, new Vector3(0, .21f, 0), new Vector3(3f, .42f, 1.9f));
-        Box(root, new Vector3(0, 1.12f, .18f), new Vector3(2.48f, 1.45f, 1.02f));
-        Box(root, new Vector3(0, 2.24f, 0), new Vector3(2.93f, .72f, 1.85f));
-        Hopper(root, "Copper", -.91f);
-        Hopper(root, "Tin", .91f);
+        var body = Body(root, DeviceFootprint.Foundry, .36f);
+        Box(body, new Vector3(0, 1.11f, .08f), new Vector3(2.52f, 1.5f, 1.56f));
+        Box(body, new Vector3(0, 2.08f, .04f), new Vector3(2.16f, .44f, 1.62f));
+        Box(body, new Vector3(0, 2.49f, 0), new Vector3(1.36f, .38f, 1.7f));
+        for (int side = -1; side <= 1; side += 2)
+            Box(body, new Vector3(side * 1.12f, .62f, 0), new Vector3(.56f, .52f, 1.82f));
+        Hopper(root);
         AddPiece(root, reference, "$vw_foundry", "$vw_description", "foundry.png",
             () => FoundryVisuals.Build(root, reference.GetComponent<Smelter>()),
             new RequirementConfig("Stone", 40, 0, true), new RequirementConfig("Bronze", 2, 0, true));
@@ -63,10 +80,18 @@ internal static class Assets
         var piece = root.AddComponent<Piece>();
         piece.m_placeEffect = reference.GetComponent<Piece>().m_placeEffect;
         piece.m_noInWater = true;
+        piece.m_notOnTiltingSurface = true;
+        piece.m_noClipping = true;
         var wear = root.AddComponent<WearNTear>();
         var source = reference.GetComponent<WearNTear>();
         wear.m_health = source.m_health;
-        wear.m_materialType = source.m_materialType;
+        // The hearths have masonry bases. The other three use the workbench template.
+        bool masonry = reference.GetComponent<Smelter>();
+        wear.m_materialType = masonry ? WearNTear.MaterialType.Stone : source.m_materialType;
+        wear.m_forceCorrectCOMCalculation = source.m_forceCorrectCOMCalculation;
+        wear.m_comOffset = source.m_comOffset;
+        wear.m_burnable = !masonry;
+        wear.m_noSupportWear = true;
         wear.m_noRoofWear = false;
         wear.m_autoCreateFragments = false;
         wear.m_destroyedEffect = source.m_destroyedEffect;
@@ -77,6 +102,7 @@ internal static class Assets
     internal static void AddPiece(GameObject root, GameObject reference, string token, string description,
         string iconFile, System.Action buildVisuals, params RequirementConfig[] requirements)
     {
+        root.GetComponent<WorkDevice>().Volumes = root.GetComponentsInChildren<BoxCollider>(true);
         // CustomPiece validates the icon on a headless server too.
         Sprite icon = reference.GetComponent<Piece>().m_icon;
         if (!GUIManager.IsHeadless())
@@ -103,12 +129,30 @@ internal static class Assets
         return tex;
     }
 
-    private static void Hopper(GameObject root, string name, float x)
+    // CheckPlacementGhostVSPlayers skips colliders on the ghost root. Hover/Use resolve parents.
+    internal static GameObject Body(GameObject root, DeviceFootprint footprint, float baseHeight)
     {
-        var port = new GameObject(name) { layer = root.layer };
+        var body = new GameObject("Body") { layer = root.layer };
+        body.transform.SetParent(root.transform, false);
+        Box(body, Vector3.up * (baseHeight * .5f), footprint.Size(baseHeight));
+        root.GetComponent<WorkDevice>().Feet = footprint.Feet;
+        int index = 0;
+        foreach (var point in footprint.Perimeter())
+        {
+            var snap = new GameObject("$hud_snappoint_bottom " + ++index) { tag = "snappoint" };
+            snap.transform.SetParent(root.transform, false);
+            snap.transform.localPosition = point;
+            snap.SetActive(false);
+        }
+        return body;
+    }
+
+    private static void Hopper(GameObject root)
+    {
+        var port = new GameObject("Charge") { layer = root.layer };
         port.transform.SetParent(root.transform, false);
-        port.transform.localPosition = new Vector3(x, .76f, -.72f);
-        Box(port, Vector3.zero, new Vector3(.83f, .88f, .8f));
+        port.transform.localPosition = new Vector3(0, 1.02f, -.79f);
+        Box(port, Vector3.zero, new Vector3(1.44f, 1.32f, .42f));
         var lever = port.AddComponent<Switch>();
         lever.m_name = "$vw_foundry";
         lever.m_holdRepeatInterval = .25f;

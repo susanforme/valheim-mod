@@ -249,9 +249,9 @@ public sealed class WorkshopVisuals : MonoBehaviour
                 knife.localPosition = knifeOrigin + Vector3.up * (.18f * lift * lift);
                 if (kind == WorkKind.Prep)
                 {
-                    float travel = .14f * Mathf.Sin(cycle);
+                    float travel = .14f / 1.265f * Mathf.Sin(cycle);
                     roller.localPosition = rollerOrigin + Vector3.forward * travel;
-                    roller.localRotation = Quaternion.Euler(travel / .08f * Mathf.Rad2Deg, 0, 0);
+                    roller.localRotation = Quaternion.Euler(travel / (.08f / 1.265f) * Mathf.Rad2Deg, 0, 0);
                 }
                 else
                 {

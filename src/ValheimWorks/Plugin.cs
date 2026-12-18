@@ -15,7 +15,7 @@ namespace ValheimWorks;
 [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Patch)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    public const string Id = "Anonymous.ValheimWorks", Release = "1.1.1";
+    public const string Id = "Anonymous.ValheimWorks", Release = "1.1.5";
     internal const string Prefab = "VW_BronzeFoundry";
     internal static readonly int Hash = Prefab.GetStableHashCode();
     private readonly Harmony patches = new(Id);
@@ -48,6 +48,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         PrefabManager.OnVanillaPrefabsAvailable -= Assets.Register;
         patches.UnpatchSelf();
+        DevicePlacement.GroundOnly = null;
         FeedProtocol.Reset();
         WorkshopStation.Schedule = null;
         WorkshopStation.Manual = null;
@@ -56,6 +57,12 @@ public sealed class Plugin : BaseUnityPlugin
     }
 
     // Optional integration. All arguments use framework/Unity types, no hard DLL dependency.
+    public static Func<Component, Vector2> ConnectGroundV1(Func<bool> enabled)
+    {
+        DevicePlacement.GroundOnly = enabled;
+        return piece => piece.TryGetComponent(out WorkDevice device) ? device.Feet : default;
+    }
+
     public static void ConnectV1(Func<Component, bool, bool> schedule, Action<Component> manual)
     {
         Foundry.Schedule = schedule;

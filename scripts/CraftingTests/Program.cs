@@ -9,6 +9,27 @@ static void Require(bool ok, string message)
 	if (!ok) throw new InvalidOperationException(message);
 }
 
+var open = typeof(StationSession).GetMethod("AllInOne_BeginInventory",
+    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic).CreateDelegate<Action<int>>();
+var player = Player.m_localPlayer;
+var bench = player.m_currentStation = new CraftingStation();
+player.m_inCraftingStation = true;
+open(3);
+Require(player.m_currentStation == bench && player.m_inCraftingStation, "Normal station interaction lost the workbench.");
+open(1);
+Require(player.m_currentStation == null && !player.m_inCraftingStation && player.m_zanim.Crafting == 0,
+    "Tab inherited the workbench or the deferred inventory close.");
+player.m_currentStation = bench;
+bench.Near = false;
+open(3);
+Require(player.m_currentStation == null, "Out-of-range station retained.");
+player.m_currentStation = bench;
+bench.Near = true;
+bench.isActiveAndEnabled = false;
+open(3);
+Require(player.m_currentStation == null, "Disabled station retained.");
+open(1);
+
 int entries = 0, completed = 0, disposed = 0;
 IEnumerable<byte> Catalog()
 {

@@ -87,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.18";
+	public const string PluginVersion = "48.1.21";
 
 	internal static ModLog Log;
 
@@ -302,6 +302,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	internal static ConfigEntry<bool> BlueprintCopyTerrain;
 
 	internal static ConfigEntry<bool> IgnoreStructuralIntegrity;
+	internal static ConfigEntry<bool> ProductionGroundOnly;
+	internal static ConfigEntry<string> ProductionGroundPrefabs;
 
 	internal static ConfigEntry<bool> BuildInNoBuildZones;
 

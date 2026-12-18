@@ -5,9 +5,13 @@ using UnityEngine;
 
 namespace HarmonyLib
 {
-    class HarmonyPatch : Attribute { public HarmonyPatch() {} public HarmonyPatch(Type t, string method) {} }
+    class HarmonyFinalizer : Attribute {}
+    class HarmonyPatch : Attribute { public HarmonyPatch(Type t) {} public HarmonyPatch(string method) {} public HarmonyPatch() {} public HarmonyPatch(Type t, string method) {} }
     class HarmonyPrefix : Attribute {}
     class HarmonyPostfix : Attribute {}
+    class HarmonyPriority : Attribute { public HarmonyPriority(int priority) {} }
+    class HarmonyAfter : Attribute { public HarmonyAfter(string id) {} }
+    static class Priority { public const int Last = 0; }
     static class AccessTools
     {
         public delegate F FieldRef<T,F>(T value);
@@ -16,15 +20,33 @@ namespace HarmonyLib
 }
 namespace UnityEngine
 {
-    static class Time { public static float unscaledTime = 10; }
-    record struct Vector3(float x)
+    static class Time { public static int frameCount; public static float unscaledTime = 10, time; }
+    record struct Vector3(float x, float y=0, float z=0)
     {
-        public float sqrMagnitude => x*x;
-        public static Vector3 operator -(Vector3 a,Vector3 b) => new(a.x-b.x);
+        public static Vector3 up => new(0,1,0);
+        public static Vector3 zero => default;
+        public float this[int axis] {
+            get => axis == 0 ? x : axis == 1 ? y : z;
+            set { if(axis==0)x=value; else if(axis==1)y=value; else z=value; }
+        }
+        public static Vector3 operator +(Vector3 a,Vector3 b) => new(a.x+b.x,a.y+b.y,a.z+b.z);
+        public static Vector3 down => new(0,-1,0);
+        public static Vector3 one => new(1,1,1);
+        public float sqrMagnitude => x*x + y*y + z*z;
+        public Vector3 normalized => sqrMagnitude > 0 ? this * (1/MathF.Sqrt(sqrMagnitude)) : default;
+        public static float Distance(Vector3 a,Vector3 b) => MathF.Sqrt((a-b).sqrMagnitude);
+        public static Vector3 operator -(Vector3 a,Vector3 b) => new(a.x-b.x,a.y-b.y,a.z-b.z);
+        public static Vector3 operator *(Vector3 v,float n) => new(v.x*n,v.y*n,v.z*n);
     }
     class Object
     {
         public Object transform => this;
+        public bool IsChildOf(Object root) => root == this;
+        public Matrix worldToLocalMatrix => default;
+        public Matrix localToWorldMatrix => default;
+        public Vector3 up => new(0,1,0);
+        public int rotation => 0;
+        public Vector3 TransformPoint(Vector3 v) => v;
         public Vector3 position = default;
         public static implicit operator bool(Object x) => x != null;
     }
@@ -43,6 +65,7 @@ class ItemDrop
 static class PrivateArea { public static bool CheckAccess(Vector3 point) => true; }
 class Player : UnityEngine.Object
 {
+    public enum PlacementStatus { Valid, PrivateZone, Invalid }
     public static Player m_localPlayer = new();
     public long GetPlayerID() => 42;
     public Player GetInventory() => this;
@@ -50,14 +73,15 @@ class Player : UnityEngine.Object
     public bool TryGetComponent<T>(out T result) where T:class => (result = this as T) != null;
 }
 record struct ZDOID(int Value) { public bool IsNone() => Value == 0; }
-static class ZDOVars { public const int s_health = 1, s_playerID = 2; }
+static class ZDOVars { public const int s_health = 1, s_playerID = 2, s_support = 3; }
 class ZDO(int id, long owner)
 {
     public readonly ZDOID m_uid = new(id);
     public ushort OwnerRevision;
     public bool IsValid() => true;
     public int GetPrefab() => id;
-    public float GetFloat(int key,float fallback=0) => 100;
+    public float? Support;
+    public float GetFloat(int key,float fallback=0) => key == ZDOVars.s_support ? Support ?? fallback : 100;
     public long GetLong(int key) => 42;
     public Vector3 Position;
     public Vector3 GetPosition() => Position;
@@ -134,6 +158,10 @@ namespace ValheimWorks
     class Foundry : WorkDevice {}
     class WorkDevice : UnityEngine.Object
     {
+        public Vector2 Feet;
+        public BoxCollider[] Volumes = [new()];
+        public float UnsupportedSince = -1;
+        public ushort SupportOwnerRevision;
         public ZDO Record => ZDOMan.instance.Furnace;
         public int Commits;
         public IEnumerator Pending;

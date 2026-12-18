@@ -7,12 +7,14 @@ static void Check(bool ok,string message)
     if (!ok) throw new Exception(message);
 }
 
+PlacementChecks.Run();
+StationGroundChecks.Run();
 var net = ZNet.instance;
 var station = new Foundry();
 var stationRecord = station.Record;
 var register = typeof(FeedProtocol).GetMethod("ValheimWorks_Register",BindingFlags.Static|BindingFlags.NonPublic);
 foreach (var peer in net.Peers) register.Invoke(null,[net,peer]);
-Check(FeedProtocol.Request(station,true,null) && station.Commits == 1, "Host must commit once.");
+Check(FeedProtocol.Begin(station,false,null) && station.Commits == 1, "Host must commit once.");
 ZNet.Local = 2;
 register.Invoke(null,[net,net.Server]);
 var client = net.Server.m_rpc;
@@ -22,7 +24,7 @@ void Request()
 {
     ZNet.Local = 2;
     Time.unscaledTime += 1;
-    Check(FeedProtocol.Request(station,true,null), "No request.");
+    Check(FeedProtocol.Begin(station,false,null), "No request.");
     ZNet.Local = 1;
     server.Deliver(client.Sent);
     ZNet.Local = 2;
@@ -31,7 +33,7 @@ void Request()
 }
 
 Plugin.Ready = false;
-Check(!FeedProtocol.Request(station,true,null), "Accepted before rule sync.");
+Check(!FeedProtocol.Begin(station,false,null), "Accepted before rule sync.");
 Plugin.Ready = true;
 WardRules.Access = false;
 Request();

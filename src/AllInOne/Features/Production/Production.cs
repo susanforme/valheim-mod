@@ -33,6 +33,7 @@ internal static partial class Production
 	internal static void BindDevices() => Stations.DeviceRules.Bind();
 
 	internal static bool IsServerPatch(Type type) => type.Namespace == typeof(Stations.DeviceRules).Namespace ||
+		type == typeof(StationGroundWear) ||
 		type == typeof(Patch_CookingStation_Awake_Speed) ||
 		type == typeof(Patch_CookingStation_UpdateCooking_Speed) || type == typeof(Patch_CookingStation_UpdateCooking_Auto) ||
 		type == typeof(Patch_Beehive_Awake_Production) || type == typeof(Patch_Beehive_UpdateBees_Production) ||
@@ -45,6 +46,7 @@ internal static partial class Production
 
 	internal static void ResetSession()
 	{
+		StationGround.Reset();
 		StationToggle.Reset();
 		WorksAutomation.ResetSession();
 		OpenSince.Clear();

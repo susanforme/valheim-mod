@@ -7,6 +7,24 @@ static void Check(bool ok, string message)
 
 var inv = new Inventory();
 var items = inv.GetAllItems();
+var copper = new ItemDrop();
+var tin = new ItemDrop();
+var bronze = new WorkRecipe([(copper, 2), (tin, 1)]);
+var bar = copper.Stack(1, cheated: true);
+var second = copper.Stack(1);
+var last = tin.Stack(1);
+items.AddRange([bar, second]);
+Check(!ManualInputs.Take(inv, bronze, null, out _) && bar.m_stack == 1 && second.m_stack == 1,
+    "Missing tin consumed copper.");
+items.Remove(second);
+items.Add(last);
+Check(!ManualInputs.Take(inv, bronze, last, out _) && last.m_stack == 1 && bar.m_stack == 1,
+    "Missing copper consumed tin.");
+items.Add(second);
+Check(ManualInputs.Take(inv, bronze, last, out var provenance) && provenance && items.Count == 0,
+    "Failed to atomically charge two split copper bars and one tin.");
+Check(!ManualInputs.Take(inv, bronze, null, out _), "Held use consumed a second charge.");
+
 var flour = new ItemDrop();
 var honey = new ItemDrop();
 var dough = new WorkRecipe([(flour, 10)]);

@@ -64,6 +64,8 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 	public Piece originalPiece;
 
 	private bool hasSupport;
+	private AllInOne.StationFooting stationFooting;
+	private float nextGroundCheck;
 
 	private static readonly List<Type> typesToDestroyInChildren = new List<Type>
 	{
@@ -166,8 +168,17 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 		m_planPieces.Remove(this);
 	}
 
-	internal bool CalculateSupported()
+	internal bool CalculateSupported(bool confirm = false)
 	{
+		if (AllInOne.StationGround.Enabled && AllInOne.StationGround.For(originalPiece) != null)
+		{
+			// Plan ghosts strip the production scripts. Use the original for classification
+			// and dimensions but test the real world pose of the unbuilt piece.
+			if (!confirm && Time.time < nextGroundCheck) return hasSupport;
+			nextGroundCheck = Time.time + .5f;
+			stationFooting ??= new AllInOne.StationFooting(m_piece, originalPiece);
+			return stationFooting.CanPlace(m_piece);
+		}
 		if (!m_noSupportWear)
 		{
 			return true;
@@ -511,7 +522,7 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 
 	internal void Build(long playerID, bool free = false)
 	{
-		if (!Owned || (!free && (!HasAllResources() || !HasSupport()))) return;
+		if (!Owned || (!free && (!HasAllResources() || !CalculateSupported(confirm: true)))) return;
 		completed = true;
 		SpawnPiece(gameObject, playerID, transform.position, transform.rotation, originalPiece.gameObject,
 			m_nView.GetZDO().GetString(AllInOne.SaveKeys.PlanText));

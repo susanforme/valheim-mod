@@ -60,20 +60,6 @@ internal static class FeedProtocol
 
     internal static bool Near(Vector3 a, Vector3 b) => (a - b).sqrMagnitude <= 36f;
 
-    internal static bool Request(Foundry target, bool isCopper, ItemDrop.ItemData item)
-    {
-        var player = Player.m_localPlayer;
-        if (!player) return false;
-        var drop = isCopper ? Assets.Copper : Assets.Tin;
-        if (item != null && item.m_dropPrefab != drop.gameObject) return false;
-        if (!player.GetInventory().HaveItem(drop.m_itemData.m_shared.m_name))
-        {
-            WorkDevice.Notify("$vw_missing");
-            return false;
-        }
-        return Begin(target, isCopper, null);
-    }
-
     internal static bool Begin(WorkDevice target, bool modifier, string id, ItemDrop.ItemData item = null)
     {
         if (!Plugin.Ready) { WorkDevice.Notify("$vw_sync"); return false; }

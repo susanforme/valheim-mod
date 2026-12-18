@@ -20,7 +20,8 @@ internal static class DeviceArt
         foreach (var renderer in prefab.GetComponentsInChildren<MeshRenderer>(true))
         {
             var mat = renderer.sharedMaterial;
-            if (mat && mat.shader && mat.shader.isSupported && mat.renderQueue <= 2500 && mat.mainTexture) return mat;
+            if (mat && mat.shader && mat.shader.isSupported && mat.renderQueue <= 2500 &&
+                !mat.IsKeywordEnabled("_ALPHATEST_ON") && mat.mainTexture) return mat;
         }
         return null;
     }
@@ -69,6 +70,10 @@ internal static class DeviceArt
             child.transform.SetParent(name == "far" ? root.transform : detail.transform, false);
             child.transform.localPosition = origin;
             Material native = name == "wood" ? wood : name == "stone" ? stone : null;
+            // The native material can use a large atlas. Crop a low-resolution patch instead of
+            // repeating its entire texture on every face. Leave vanilla textures and samplers untouched.
+            var texture = native ? native.mainTexture : null;
+            var pixels = texture ? new Vector2(1f / texture.width, 1f / texture.height) : Vector2.zero;
             int count = input.ReadInt32();
             var points = new Vector3[count];
             var uv = new Vector2[count];
@@ -76,8 +81,8 @@ internal static class DeviceArt
             {
                 points[j] = new Vector3(input.ReadSingle(), input.ReadSingle(), input.ReadSingle());
                 var coords = new Vector2(input.ReadSingle(), input.ReadSingle());
-                // Unpack each padded atlas tile for a standalone vanilla texture.
-                uv[j] = native ? new Vector2(coords.x * 8 % 1, coords.y * 4 % 1) : coords;
+                uv[j] = native ? new Vector2(.5f + (coords.x * 8 % 1 - .5f) * 32 * pixels.x,
+                    .5f + (coords.y * 4 % 1 - .5f) * 32 * pixels.y) : coords;
             }
             var triangles = new int[input.ReadInt32()];
             for (int j = 0; j < triangles.Length; j++) triangles[j] = input.ReadUInt16();

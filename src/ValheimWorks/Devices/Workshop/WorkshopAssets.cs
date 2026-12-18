@@ -72,26 +72,40 @@ internal static class WorkshopAssets
     {
         var reference = PrefabManager.Instance.GetPrefab(kind == WorkKind.Kettle ? "smelter" : "piece_workbench");
         var root = Assets.CreatePiece(Prefab(kind), reference);
-        root.AddComponent<WorkshopStation>().Kind = kind;
-        // All hit boxes live on the interacting root, including those above the tabletop.
-        if (kind is WorkKind.Kettle or WorkKind.Kneader)
+        var station = root.AddComponent<WorkshopStation>();
+        station.Kind = kind;
+        var footprint = DeviceFootprint.For(kind);
+        var body = Assets.Body(root, footprint, kind == WorkKind.Prep ? .92f : .24f);
+        switch (kind)
         {
-            Assets.Box(root, new Vector3(0, .7f, 0), new Vector3(2.35f, 1.4f, 1.74f));
-            if (kind == WorkKind.Kneader)
-                Assets.Box(root, new Vector3(0, 1.775f, .21f), new Vector3(2.32f, .75f, 1.15f));
-            else
-                Assets.Box(root, new Vector3(0, 1.85f, 0), new Vector3(2.32f, .9f, .56f));
-        }
-        else
-        {
-            Assets.Box(root, new Vector3(0, .46f, 0), new Vector3(2.4f, .92f, 1.3f));
-            Assets.Box(root, new Vector3(0, 1.37f, .14f), new Vector3(1.9f, .9f, .62f));
-            if (kind == WorkKind.Fish)
-            {
-                // Approximate the sloping chute without a child collider that can intercept Use.
-                Assets.Box(root, new Vector3(0, .89f, -.7f), new Vector3(.6f, .26f, .3f));
-                Assets.Box(root, new Vector3(0, .74f, -.98f), new Vector3(.6f, .26f, .3f));
-            }
+            case WorkKind.Kettle:
+                Assets.Box(body, new Vector3(0, .9f, 0), new Vector3(1.62f, 1.32f, 1.62f));
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Assets.Box(body, new Vector3(side * 1.26f, .88f, 0), new Vector3(.25f, 1.28f, 1.86f));
+                    Assets.Box(body, new Vector3(side * 1.26f, 1.91f, 0), new Vector3(.25f, .78f, .84f));
+                }
+                Assets.Box(body, new Vector3(0, 1.28f, 0), new Vector3(2.88f, .25f, .25f));
+                Assets.Box(body, new Vector3(0, 2.35f, 0), new Vector3(2.96f, .48f, .36f));
+                break;
+            case WorkKind.Kneader:
+                Assets.Box(body, new Vector3(0, .33f, 0), new Vector3(2.92f, .18f, 1.1f));
+                Assets.Box(body, new Vector3(0, .99f, 0), new Vector3(2.21f, 1.14f, 1.77f));
+                Assets.Box(body, new Vector3(0, 1.99f, .21f), new Vector3(2.38f, .86f, 1.24f));
+                break;
+            default:
+                bool fish = kind == WorkKind.Fish;
+                float z = fish ? .32f : 0;
+                if (fish)
+                {
+                    Assets.Box(body, new Vector3(0, .58f, z), new Vector3(2, .68f, 1.27f));
+                    Assets.Box(body, new Vector3(0, .89f, -.38f), new Vector3(.52f, .26f, .3f));
+                    Assets.Box(body, new Vector3(0, .74f, -.68f), new Vector3(.52f, .26f, .37f));
+                }
+                Assets.Box(body, new Vector3(0, 1.09f, z), new Vector3(1.96f, .34f, fish ? 1.16f : .94f));
+                Assets.Box(body, new Vector3(fish ? -.27f : -.45f, 1.55f, fish ? .26f : -.12f),
+                    new Vector3(fish ? 1.46f : .94f, .58f, fish ? .7f : .18f));
+                break;
         }
         Assets.AddPiece(root, reference, Token(kind), description, icon, () => WorkshopVisuals.Build(root, kind), costs);
     }

@@ -9,6 +9,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from mesh_tools import hearth, tile_uv
 
 RES = Path(__file__).resolve().parents[2] / 'src/ValheimWorks/Resources'
 atlas = np.array(Image.open(RES/'oak.png').convert('RGB'))
@@ -43,7 +44,7 @@ def face(positions,k,normal):
     offset=len(vertices)
     if np.dot(np.cross(p[1]-p[0],p[2]-p[0]),normal)<0: p=p[::-1]
     x,y=32*(k%8),32*(k//8)
-    for v,(u,w) in zip(p,[(1,1),(31,1),(31,31),(1,31)]):
+    for v,(u,w) in zip(p,tile_uv(p,k)):
         vertices.append((*v,(x+u)/256,1-(y+w)/128))
     triangles.append((offset,offset+1,offset+2))
     if len(p)==4:triangles.append((offset,offset+2,offset+3))
@@ -126,14 +127,63 @@ def crank(x,y,z,radius,rise,angle):
     taper(handle+Y*(rise-.023),handle+Y*rise,.053,.044,11,7)
 
 
+def plinth(name):
+    # A continuous foundation under the hearth, a pegged oak deck under the barrel.
+    stone = name == 'kettle'
+    base = 5 if stone else 1
+    group('far')
+    box((0,.12,0),(3,.24,2),base)
+    group()
+    box((0,.076,0),(3,.152,2),base)
+    for s in [-1,1]:
+        box((s*1.375,.196,0),(.25,.088,2),6 if stone else 2)
+        for t in [-1,1]:
+            box((1.375*s,.245,.862*t),(.139,.025,.139),8)
+            knob((1.375*s,.26,.862*t),(.033,.022,.033),11,5)
+    rows = 3 if stone else 8
+    for j in range(rows):
+        tile = (4,5,6)[j] if stone else (2,1,21,1)[j%4]
+        box((0,.196,(2*j+1)/rows-1),(2.5,.088,2/rows),tile)
+
+
+def fit(name):
+    # Transform pivots together with the meshes. Both gears and the cauldron stay round.
+    if name in ('kettle','kneader'):
+        scale, offset = np.ones(3), .24*Y
+    else:
+        scale = np.array([2/2.375, 1, 1 if name == 'fish' else 1/1.265])
+        offset = .32*Z if name == 'fish' else np.zeros(3)
+    original = list(parts.items())
+    parts.clear()
+    for key,(vertices,faces) in original:
+        if '@' in key:
+            pivot = origin(key)*scale+offset
+            key = key.split('@')[0]+'@'+','.join(f'{v:g}' for v in pivot)
+        v = np.asarray(vertices)
+        v[:,:3] = v[:,:3]*scale+offset
+        parts[key] = v.tolist(),faces
+    if name in ('kettle','kneader'):
+        plinth(name)
+    else:
+        # Long runners support the projecting fish chute. Keep the work surface at elbow height.
+        depth = 2 if name == 'fish' else 1
+        for layer in ('frame','far'):
+            group(layer)
+            for side in (-1,1):
+                box((side*.86,.06,0),(.28,.12,depth),1)
+                box((0,.06,side*(depth/2-.085)),(1.44,.12,.17),2)
+            if name == 'fish':
+                for i in range(5):
+                    box((0,.073,-.66+.33*i),(1.44,.108,.33),21 if i%2 else 0)
+                for side in (-1,1):
+                    beam((side*.81,.104,-.88),(side*.755,.65,-.067),.105,.112,1)
+
+
 def kettle():
     # Open field hearth with a short iron grate.
     group()
     taper((0,.04,0),(0,.16,0),.76,.73,7,12)
-    for i in range(13):
-        a = tau*i/13
-        u = X*sin(a)+Z*cos(a)
-        block(.68*u+Y*.145, .152*(X*cos(a)-Z*sin(a)), Y*(.139+.006*(i%3)), .125*u,4+i%3)
+    hearth(face, 13, .81, .545, 0, .279)
     for j in range(-2,3):
         box((.18*j,.215,0),(.115,.108,1.03),9)
     for s in [-1,1]:
@@ -153,23 +203,23 @@ def kettle():
         taper(Y*1.21+u*.728,Y*1.21+u*.783,.031,.021,11,5)
     # Twin A frames and a pegged stirrer guide.
     for s in [-1,1]:
-        x = .975*s
+        x = 1.26*s
         for t in [-1,1]:
-            beam((x,.042,.655*t),(x,2.09,-.043*t),.157,.163,1)
-            box((x,.12,.63*t),(.215,.163,.214),8)
-            box((x,.18,.63*t),(.232,.044,.225),10)
+            beam((x,.042,.825*t),(x,2.09,-.043*t),.157,.163,1)
+            box((x,.1,.81*t),(.215,.2,.214),8)
+            box((x,.18,.81*t),(.232,.044,.225),10)
         box((x,1.005,0),(.184,.156,.82),0)
-        taper((s*.675,1.034,0),(s*1.167,1.034,0),.07,.073,8)
-        taper((s*1.097,1.034,0),(s*1.164,1.034,0),.118,.126,10)
+        taper((s*.675,1.034,0),(s*1.424,1.034,0),.07,.073,8)
+        taper((s*1.37,1.034,0),(s*1.44,1.034,0),.118,.126,10)
         for i in range(3):
             box((x,1.75+.05*i,0),(.228,.04,.35-.024*i),10+i%2)
         beam((x,1.48,0),(.57*s,1.94,0),.106,.105,2)
         box((x,1.989,0),(.161,.243,.235),8)
         knob((x,1.99,-.12),(.049,.049,.042),11)
-    box((0,1.985,0),(2.36,.184,.193),2)
+    box((0,1.985,0),(2.91,.184,.193),2)
     for s in [-1,1]:
-        beam((s*1.02,2.013,0),(s*1.162,2.205,0),.087,.158,2)
-        beam((s*1.15,2.176,0),(s*1.038,2.209,0),.073,.106,11)
+        beam((s*1.296,2.013,0),(s*1.438,2.205,0),.087,.158,2)
+        beam((s*1.426,2.176,0),(s*1.314,2.209,0),.073,.106,11)
     box((0,1.985,0),(.244,.236,.235),8)
     ring(0,1.874,0,.121,.061,.05,10,8)
     # Honeycomb inlay on the front of the kettle.
@@ -208,10 +258,10 @@ def kettle():
     ring(0,1.28,0,.757,.077,.12,28,10)
     for s in [-1,1]:
         for t in [-1,1]:
-            beam((s*.975,.03,.64*t),(s*.975,2.12,-.02*t),.173,.164,1)
-    box((0,1.985,0),(2.36,.184,.194),2)
+            beam((s*1.26,.03,.82*t),(s*1.26,2.12,-.02*t),.173,.164,1)
+    box((0,1.985,0),(2.91,.184,.194),2)
     box((0,1.665,0),(.099,.942,.1),2)
-    box((0,1.035,0),(2.32,.112,.11),8)
+    box((0,1.035,0),(2.87,.112,.11),8)
 
 
 def gear(c,r,n):
@@ -249,7 +299,8 @@ def kneader():
             taper(Y*(y-.05)+v*(r-.018),Y*(y-.05)+v*(r+.025),.029,.02,10,6)
     ring(0,1.275,0,.803,.081,.166,2,16)
     for s in [-1,1]:
-        box((0,.094,.45*s),(2.343,.18,.182),0)
+        box((0,.094,.45*s),(2.92,.18,.182),0)
+        beam((s*1.36,.166,.45),(s*.985,.865,.21),.133,.151,2)
         box((s*.985,.194,0),(.217,.19,1.52),1)
         box((s*.985,.905,.21),(.19,1.452,.225),1)
         box((s*.985,1.498,.21),(.244,.134,.27),8)
@@ -292,7 +343,7 @@ def kneader():
         knob((.428*sin(a),1.048,.43*cos(a)),(.223,.092,.19),29)
     group('far')
     for s in [-1,1]:
-        box((0,.092,.45*s),(2.343,.176,.182),0)
+        box((0,.092,.45*s),(2.92,.176,.182),0)
         box((s*.985,.85,.21),(.19,1.52,.225),1)
     taper((0,.13,0),(0,1.231,0),.737,.805,1,12)
     ring(0,1.172,0,.826,.126,.051,8,12)
@@ -307,7 +358,7 @@ def bench(rough=False):
     for j in range(5):
         box((0,.848,.254*(j-2)),(2.375,.144,.249),[2,1,21,2,1][j])
     for s in [-1,1]:
-        box((s*.886,.739,0),(.202,.133,1.267),0)
+        box((s*.886,.739,0),(.202,.133,1.265),0)
         box((s*.886,.245,0),(.159,.153,1.155),0)
         for t in [-1,1]:
             beam((s*.96,.02,t*.51),(s*.852,.769,t*.46),.171,.17,1)
@@ -320,15 +371,15 @@ def bench(rough=False):
             beam((s*.92,.326,t*.464),(s*.47,.756,t*.464),.112,.12,2)
         box((0,.745,s*.486),(1.689,.129,.113),18)
         for t in [-1,1]:
-            box((s*.916,.853,t*.543),(.139,.16,.211),8)
-            knob((s*.917,.844,t*.652),(.038,.039,.024),11)
+            box((s*.916,.853,t*.501),(.139,.16,.211),8)
+            knob((s*.917,.844,t*.608),(.038,.039,.024),11)
     for j in range(-1,2):
         box((0,.348,.23*j),(1.68,.104,.22),16+j%2)
 
 
 def far_bench():
     group('far')
-    box((0,.82,0),(2.375,.2,1.26),1)
+    box((0,.82,0),(2.375,.2,1.265),1)
     for s in [-1,1]:
         for t in [-1,1]:
             beam((s*.96,.02,t*.51),(s*.852,.769,t*.46),.171,.17,0)
@@ -501,7 +552,7 @@ def bake(name):
     with (RES/(name+'.mesh')).open('wb') as f:
         f.write(struct.pack('<ii',1,len(parts)))
         for key,(vertices,faces) in parts.items():
-            local = np.asarray(vertices)
+            local = np.array(vertices)
             local[:,:3] -= origin(key)
             assert len(vertices)<65536 and np.isfinite(local).all()
             assert np.max(np.asarray(faces))<len(vertices)
@@ -564,6 +615,7 @@ def main():
         name = build.__name__
         parts.clear()
         build()
+        fit(name)
         bake(name)
         model = render(size,name)
         model.resize((128,128),Image.Resampling.LANCZOS).save(RES/(name+'.png'))

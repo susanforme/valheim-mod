@@ -11,7 +11,7 @@ using WorkshopExchange = System.Func<UnityEngine.Component,
 
 namespace AllInOne;
 
-// Both bridges are optional. They are resolved once after all plugin Awake methods.
+// The automation and support bridges are optional. Resolve once after plugin Awake.
 // A v1-only installation keeps the bronze foundry and does not register v2 settings.
 internal static class WorksAutomation
 {
@@ -20,6 +20,8 @@ internal static class WorksAutomation
     private static readonly HashSet<int> Prefabs = new();
     private static Type foundry, workshop;
     private static Connect connectV1, connectV2;
+    private static Func<Func<bool>, Func<Component, Vector2>> connectGround;
+    internal static Func<Component, Vector2> Footprint { get; private set; }
     private static Action<Component, FoundryExchange> serviceV1;
     private static Action<Component, WorkshopExchange> serviceV2;
     private static ConfigEntry<string> allowedFish;
@@ -92,6 +94,18 @@ internal static class WorksAutomation
         var type = info.Instance.GetType();
         try
         {
+            if (type.GetMethod("ConnectGroundV1") != null)
+            {
+                connectGround = Bridge<Func<Func<bool>, Func<Component, Vector2>>>("ConnectGroundV1");
+                Footprint = connectGround(() => StationGround.Enabled);
+            }
+        }
+        catch (Exception ex)
+        {
+            AllInOnePlugin.Log.LogWarning("ValheimWorks ground support interface v1 unavailable: " + ex);
+        }
+        try
+        {
             foundry = type.Assembly.GetType("ValheimWorks.Foundry", true);
             connectV1 = Bridge<Connect>("ConnectV1");
             serviceV1 = Bridge<Action<Component, FoundryExchange>>("ServiceV1");
@@ -122,6 +136,9 @@ internal static class WorksAutomation
 
     internal static void Detach()
     {
+        connectGround?.Invoke(null);
+        connectGround = null;
+        Footprint = null;
         connectV1?.Invoke(null, null);
         connectV2?.Invoke(null, null);
         serviceV1 = null;

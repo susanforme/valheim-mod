@@ -15,6 +15,10 @@ internal struct Batch
     internal readonly int NeedCopper => Math.Max(0, 2 - Copper);
     internal readonly int NeedTin => Math.Max(0, 1 - Tin);
 
+    // Old saves may have independently filled hoppers. Top up to ONE more complete batch.
+    internal readonly (int Copper, int Tin) NextCharge =>
+        (Math.Max(0, 2 * (Available + 1) - Copper), Math.Max(0, Available + 1 - Tin));
+
     internal readonly long Pack() => (Started << 17) | (uint)(Copper | Tin << 6 | Bronze << 11 | (Marked ? 65536 : 0));
 
     internal static Batch Read(long data) => new()
