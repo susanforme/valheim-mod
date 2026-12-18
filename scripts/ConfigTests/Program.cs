@@ -10,6 +10,12 @@ static void Require(bool ok, string message)
 var source = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../src/AllInOne"));
 using var profile = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "valheim.json")));
 var configs = profile.RootElement.GetProperty("configs");
+var horse = configs.GetProperty("Raelaziel.OdinHorse.cfg").GetProperty("Horse");
+Require(horse.GetProperty("Running Speed").GetInt32() == 15, "Incorrect horse running speed");
+Require(horse.GetProperty("Stamina").GetInt32() == 480, "Incorrect horse base stamina");
+Require(horse.GetProperty("Stamina Per Star").GetInt32() == 20, "Incorrect horse stamina per star");
+Require(horse.GetProperty("Stamina Regen").GetSingle() == 3f, "Incorrect horse stamina regeneration");
+Require(horse.GetProperty("Stamina Regen Hungry").GetSingle() == 1.5f, "Incorrect hungry horse stamina regeneration");
 Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer must never seed the live user file.");
 var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
 Require(defaults.GetProperty("Sailing").GetProperty("BoatSpeed").GetInt32() == 125, "Expected 1.25x ship speed.");
