@@ -57,9 +57,9 @@ Require(weight.GetProperty("MaxCarryWeight").GetInt32() == 600, "Expected base c
 Require(!weight.GetProperty("UnlimitedCarryWeight").GetBoolean(), "Unlimited carrying must be opt-in");
 Require(!weight.TryGetProperty("NoWeightLimit", out _), "Retired carry toggle in pack defaults");
 var stamina = defaults.GetProperty("Stamina");
-Require(stamina.GetProperty("StaminaCost").GetInt32() == 50, "Incorrect stamina cost");
-Require(stamina.GetProperty("StaminaRegenPercent").GetInt32() == 200, "Incorrect stamina regeneration");
-Require(stamina.GetProperty("StaminaRegenDelayPercent").GetInt32() == 50, "Incorrect stamina regeneration delay");
+Require(stamina.GetProperty("StaminaCost").GetInt32() == 75, "Incorrect stamina cost");
+Require(stamina.GetProperty("StaminaRegenPercent").GetInt32() == 150, "Incorrect stamina regeneration");
+Require(stamina.GetProperty("StaminaRegenDelayPercent").GetInt32() == 75, "Incorrect stamina regeneration delay");
 Require(stamina.GetProperty("BuildStaminaRate").GetInt32() == 0, "Incorrect building stamina cost");
 Require(defaults.GetProperty("Food").GetProperty("NoFoodDecay").GetBoolean(), "Food bonuses should stay at full strength");
 Require(defaults.GetProperty("Skills.General").GetProperty("GlobalXPMultiplier").GetInt32() == 2, "Incorrect global skill XP multiplier");
