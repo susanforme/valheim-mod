@@ -18,7 +18,7 @@ internal static class MovePreview
 		__state = false;
 		if (__instance != Player.m_localPlayer || changed.Count != 0) return;
 		var source = MoveModule.MovingInstance;
-		if (!source) return;
+		if (!source || !StationGround.Enabled) return;
 		int ghost = LayerMask.NameToLayer("ghost");
 		if (ghost < 0) return;
 		__state = true;

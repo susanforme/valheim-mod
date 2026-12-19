@@ -11,6 +11,7 @@ internal static class BuildingDomain
 {
 	private static readonly BuildCameraController Camera = new();
 	private static ZNetScene scene;
+	private static bool placementEnabled;
 
 	internal static void Initialize(AllInOnePlugin plugin)
 	{
@@ -37,6 +38,11 @@ internal static class BuildingDomain
 	{
 		if (!ReferenceEquals(scene, ZNetScene.instance))
 		{
+			if (!Settings.Dedicated)
+			{
+				ExtraSnapsPlugin.Instance.SetActive(false);
+				BuildTilt.Reset();
+			}
 			scene = ZNetScene.instance;
 			BuildingCatalog.Reset();
 			if (scene) BuildingCatalog.TablesChanged();
@@ -46,8 +52,11 @@ internal static class BuildingDomain
 		TerrainTools.TerrainModule.Tick();
 		BuildMenu.MenuModule.Tick();
 		Furniture.MoveModule.Tick();
-		if (!Settings.Ready || !scene || !ZNet.instance || ZNet.instance.HaveStopped || !ObjectDB.instance) return;
-		BuildingCatalog.Flush(Settings.Dedicated, !Settings.Dedicated && ExtraSnapsPlugin.Instance.ShouldUpdateExtraSnaps,
+		bool ready = Settings.Ready && scene && ZNet.instance && !ZNet.instance.HaveStopped && ObjectDB.instance;
+		bool snapping = ready && !Settings.Dedicated && PlacementRules.Enabled;
+		if (!Settings.Dedicated) ExtraSnapsPlugin.Instance.SetActive(snapping);
+		if (!ready) return;
+		BuildingCatalog.Flush(Settings.Dedicated, snapping && ExtraSnapsPlugin.Instance.ShouldUpdateExtraSnaps,
 			RefreshPlans, RefreshSnaps, RefreshMenu);
 	}
 
@@ -59,6 +68,7 @@ internal static class BuildingDomain
 
 	private static void RefreshSnaps()
 	{
+		if (!PlacementRules.Enabled) return;
 		try { ExtraSnapsAdder.AddExtraSnapPoints(Loc.T("MorePrefabs.Refresh_vanilla_piece_snap_points"), true); }
 		catch (Exception error) { LogRefreshFailure(error); }
 	}
@@ -78,6 +88,13 @@ internal static class BuildingDomain
 
 	internal static void TickClient()
 	{
+		if (placementEnabled != PlacementRules.Enabled)
+		{
+			placementEnabled = PlacementRules.Enabled;
+			BuildTilt.Reset();
+			PlanBuild.Blueprints.BlueprintMirror.ClearCorrections();
+			PlanBuild.Blueprints.BlueprintManager.RefreshDistance();
+		}
 		PlanningModule.Tick();
 		Camera.Tick();
 		if (!ZNet.instance || ZNet.instance.HaveStopped) return;
@@ -96,6 +113,9 @@ internal static class BuildingDomain
 
 	internal static void Shutdown()
 	{
+		if (!Settings.Dedicated) ExtraSnapsPlugin.Instance?.SetActive(false);
+		placementEnabled = false;
+		BuildTilt.Reset();
 		Furniture.MoveModule.Shutdown();
 		TerrainTools.TerrainModule.Shutdown();
 		BuildMenu.MenuModule.Shutdown();

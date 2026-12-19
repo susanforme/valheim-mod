@@ -165,7 +165,7 @@ internal static class BlueprintManager
 	{
 		var player = Player.m_localPlayer;
 		if (player && OriginalPlaceDistance.HasValue && player.m_rightItem?.m_shared.m_name == BlueprintAssets.BlueprintRuneItemName)
-			player.m_maxPlaceDistance = Config.RayDistanceConfig.Value;
+			player.m_maxPlaceDistance = AllInOne.PlacementRules.Enabled ? Config.RayDistanceConfig.Value : OriginalPlaceDistance.Value;
 	}
 
 	public static bool ClearClipboard()
@@ -394,7 +394,7 @@ internal static class BlueprintManager
 
 	[HarmonyPatch(typeof(Humanoid), "EquipItem")]
 	[HarmonyPostfix]
-	private static void Humanoid_EquipItem_Postfix(bool __result)
+	private static void AllInOne_EquipBlueprintRune(bool __result)
 	{
 		if (!__result || !(Player.m_localPlayer?.m_rightItem?.m_shared.m_name == "$item_blueprintrune"))
 		{
@@ -402,9 +402,9 @@ internal static class BlueprintManager
 		}
 		if (!OriginalPlaceDistance.HasValue)
 		{
-			OriginalPlaceDistance = Math.Max(Player.m_localPlayer.m_maxPlaceDistance, 8f);
+			OriginalPlaceDistance = Player.m_localPlayer.m_maxPlaceDistance;
 		}
-		Player.m_localPlayer.m_maxPlaceDistance = Config.RayDistanceConfig.Value;
+		RefreshDistance();
 		Transform transform = Hud.instance.m_buildHud.transform.Find("SelectedInfo/selected_piece/piece_description");
 		if (transform is RectTransform rectTransform)
 		{

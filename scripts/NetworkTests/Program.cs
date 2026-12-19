@@ -7,6 +7,8 @@ static void Require(bool ok, string message)
 	if (!ok) throw new InvalidOperationException(message);
 }
 
+HudChecks.Run();
+
 foreach (int peers in new[] { 1, 5, 10, 11, 12, 14, 15, 20, 64 })
 foreach (int fps in new[] { 15, 30, 45, 60, 120 })
 foreach (int cap in new[] { 0, 3 })

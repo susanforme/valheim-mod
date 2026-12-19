@@ -22,15 +22,16 @@ static class StationGroundChecks
         DevicePlacement.GroundOnly = () => StationGround.Enabled;
         WorksAutomation.Footprint = p => p == piece ? ghost.Wear.Device.Feet : default;
 
-        void Place(Player.PlacementStatus expected, Player.PlacementStatus initial = Player.PlacementStatus.Valid)
+        void Place(Player.PlacementStatus expected, Player.PlacementStatus initial = Player.PlacementStatus.Valid, bool confirm = true)
         {
             Physics.Samples.Clear();
             object[] before = [ghost,null];
             Patch(preview,"PrepareGround").Invoke(null,before);
             if (StationGround.Enabled) Check(!piece.m_notOnWood && !piece.m_groundOnly, "Wood still excluded");
-            object[] after = [before[1],initial];
-            Patch(preview,"CheckGround").Invoke(null,after);
-            after[0] = ghost;
+            else Check(piece.m_notOnWood && piece.m_groundOnly, "Applied custom surface rules before sync or while disabled");
+            object[] check = [before[1],confirm,initial];
+            Patch(preview,"CheckGround").Invoke(null,check);
+            object[] after = [ghost,check[2]];
             PatchDevice("CheckFooting", after);
             Patch(preview,"RestoreGround").Invoke(null,[before[1]]);
             Check(piece.m_notOnWood && piece.m_groundOnly, "Ghost flags leaked");
@@ -56,6 +57,47 @@ static class StationGroundChecks
         Settings.Ready = false; Place(invalid); Settings.Ready = true;
         Place(valid);
         Check(Physics.Samples.Count == 9 && Physics.Samples.Contains(new(1.38f,.22f,.88f)), "Lost exact footprint");
+        // The wood itself can have very little strength, including an extension
+        // above sloped dirt or an upper storey disconnected from the terrain.
+        Physics.Floor.m_piece.m_usage = Piece.UsageTagFlags.Floor;
+        Physics.FloorY = 4;
+        piece.position = new(40,4,0);
+        Physics.SurfaceReads = Physics.Rays = Physics.Overlaps = 0;
+        Place(valid, confirm:false);
+        Check(Physics.SurfaceReads == 1 && Physics.Rays == 9, "Upper tile lookup duplicated");
+        for (int i = 0; i < 60; i++) Place(valid, confirm:false);
+        Check(Physics.Rays == 9 && Physics.Overlaps == 1, "Static hammer preview scanned again");
+        piece.rotation = new(1);
+        Place(valid, confirm:false);
+        Check(Physics.Rays == 18, "Rotation kept stale preview");
+        Physics.FloorY = 0; // the storey below cannot support a device in the air
+        Place(invalid); // always refresh on click, even within the same frame
+        Physics.FloorY = 4;
+        Time.unscaledTime += .11f;
+        Place(valid, confirm:false);
+        var elevated = StationGround.For(piece);
+        var target = new Vector3(20,4,5);
+        Check(elevated.CanMoveTo(piece, target, default), "Move onto cantilever rejected");
+        var deckPlan = new GameObject().Piece;
+        deckPlan.position = target;
+        Check(new StationFooting(deckPlan,piece).CanPlace(deckPlan), "Upper floor plan rejected");
+        Check(elevated.StillStanding(piece, 1) && elevated.HadGround, "Upper floor not recognized by owner");
+        Physics.FloorY = 0;
+        Check(!elevated.CanMoveTo(piece, target, default), "Move used distant lower tile");
+        Check(!new StationFooting(deckPlan,piece).CanPlace(deckPlan), "Plan used distant lower tile");
+        piece.position = default;
+        piece.rotation = default;
+        Physics.Ridge = .04f;
+        Place(valid);
+        Physics.Ridge = .14f;
+        Place(invalid);
+        Physics.Ridge = .04f;
+        Physics.Floor.m_supports = false;
+        Place(invalid);
+        Physics.Floor.m_supports = true;
+        Physics.Ridge = 0;
+        Physics.Floor.m_piece.m_usage = default;
+        Console.WriteLine("Raised extensions, uneven terrain, second storey, moves, plans and stationary preview budget passed.");
         foreach (var kind in Enum.GetValues<WorkKind>())
         {
             var layout = DeviceFootprint.For(kind);
@@ -156,6 +198,15 @@ static class StationGroundChecks
         AllInOnePlugin.ProductionGroundOnly.Value=false;
         StationGround.Reset();
         Place(invalid);
+        Physics.Rays = 0;
+        object[] off = [fire,null];
+        Patch(preview,"PrepareGround").Invoke(null,off);
+        Check(fire.Piece.m_groundPiece && fire.Piece.m_notOnWood && fire.Piece.m_clipEverything, "Disabled preview changed campfire");
+        object[] afterOff = [off[1],true,valid];
+        Patch(preview,"CheckGround").Invoke(null,afterOff);
+        Check((Player.PlacementStatus)afterOff[2] == valid && Physics.Rays == 0, "Disabled mode changed vanilla result");
+        object[] support = [ghost.Wear,false];
+        Check((bool)Patch(wear,"StationSupport").Invoke(null,support), "Disabled mode replaced vanilla support");
         DevicePlacement.GroundOnly=null;
         WorksAutomation.Footprint=null;
         Console.WriteLine("Ground mode, original stone limits, station detection, ghost restoration, owner checks and missing floors passed.");

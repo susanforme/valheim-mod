@@ -41,8 +41,8 @@ internal sealed class StationFooting
 		var grids = new List<Vector3[]>();
 		var prefab = Utils.GetPrefabName(source.gameObject);
 		bool fire = prefab is "fire_pit" or "bonfire" or "hearth";
-		clipGround = fire || source.m_clipGround;
-		clipEverything = !fire && source.m_clipEverything;
+		clipGround = fire || source.m_groundPiece || source.m_clipGround;
+		clipEverything = !fire && !source.m_groundPiece && source.m_clipEverything;
 		if (bounds.Count == 0) bottom = 0;
 		if (prefab == "fire_pit")
 			grids.Add(Grid(new Vector3(0, bottom, 0), .28f, .28f));
@@ -115,6 +115,7 @@ internal sealed class StationFooting
 	{
 		if ((delta * root.up).y < .999f) return false;
 		var offset = target - delta * root.position;
+		var surface = default(Surface);
 		foreach (var grid in bases)
 		{
 			// Keep the centre of every foot and at least seven of nine contacts.
@@ -123,7 +124,7 @@ internal sealed class StationFooting
 			for (int i = 0; i < grid.Length; i++)
 			{
 				var contact = offset + delta * root.TransformPoint(grid[i]);
-				if (!Grounded(root, contact, target.y) && (i == 0 || --allowance < 0)) return false;
+				if (!Grounded(root, contact, target.y, ref surface) && (i == 0 || --allowance < 0)) return false;
 			}
 		}
 
@@ -162,11 +163,12 @@ internal sealed class StationFooting
 		}
 		if (checkedFrame == Time.frameCount) return standing;
 		checkedFrame = Time.frameCount;
+		var surface = default(Surface);
 		var root = piece.transform;
 		foreach (var grid in bases)
 		foreach (var point in grid)
 		{
-			if (!Grounded(root, root.TransformPoint(point), root.position.y)) continue;
+			if (!Grounded(root, root.TransformPoint(point), root.position.y, ref surface)) continue;
 			HadGround = true;
 			missingSince = -1;
 			return standing = true;
@@ -175,7 +177,7 @@ internal sealed class StationFooting
 		return standing = Time.time - missingSince < 3f;
 	}
 
-	private bool Grounded(Transform root, Vector3 contact, float pivot)
+	private bool Grounded(Transform root, Vector3 contact, float pivot, ref Surface surface)
 	{
 		// Vanilla seats the lowest collider on a floor, even for clipGround.
 		// On terrain it can instead embed the base at the prefab pivot. Cast
@@ -185,34 +187,68 @@ internal sealed class StationFooting
 		float low = embedded ? Mathf.Min(contact.y, pivot) : contact.y;
 		var origin = new Vector3(contact.x, high + .22f, contact.z);
 		float reach = high - low + .34f;
-		if (Probe(root, origin, reach, contact.y, pivot, out bool missed)) return true;
+		if (Probe(root, origin, reach, contact.y, pivot, ref surface, out bool missed)) return true;
 		if (!missed) return false;
 		var seam = new Vector3(.025f, 0, .025f);
-		return Probe(root, origin + seam, reach, contact.y, pivot, out _) &&
-			Probe(root, origin - seam, reach, contact.y, pivot, out _);
+		return Probe(root, origin + seam, reach, contact.y, pivot, ref surface, out _) &&
+			Probe(root, origin - seam, reach, contact.y, pivot, ref surface, out _);
 	}
 
-	private bool Probe(Transform root, Vector3 origin, float reach, float baseY, float pivot, out bool missed)
+	// Adjacent probes often hit the same tile. Cache its classification only
+	// for this check, so a demolished or replaced floor is never carried over.
+	private struct Surface
+	{
+		private Collider last;
+		internal bool Supports, Floor;
+
+		internal void Read(Collider collider)
+		{
+			if (ReferenceEquals(last, collider)) return;
+			last = collider;
+			var wear = collider.GetComponentInParent<WearNTear>();
+			var piece = wear ? wear.m_piece : collider.GetComponentInParent<Piece>();
+			Floor = piece && (piece.m_usage & Piece.UsageTagFlags.Floor) != 0;
+			Supports = (!wear || wear.m_supports) && (!piece ||
+				!piece.TryGetComponent<PlanBuild.Plans.PlanPiece>(out _) && (Floor || StationGround.For(piece) == null));
+		}
+	}
+
+	private bool Probe(Transform root, Vector3 origin, float reach, float baseY, float pivot, ref Surface surface, out bool missed)
 	{
 		int count = Physics.RaycastNonAlloc(origin, Vector3.down, hits, reach, Ground, QueryTriggerInteraction.Ignore);
-		float nearest = float.PositiveInfinity;
 		int index = -1;
 		for (int i = 0; i < count; i++)
 		{
-			if (hits[i].distance >= nearest || hits[i].collider.transform.IsChildOf(root)) continue;
+			if (index >= 0 && hits[i].distance >= hits[index].distance || hits[i].collider.transform.IsChildOf(root)) continue;
 			index = i;
-			nearest = hits[i].distance;
 		}
 		missed = index < 0;
-		if (missed || hits[index].normal.y < .8f || hits[index].rigidbody) return false;
-		var surface = hits[index].collider;
-		float surfaceY = origin.y - nearest;
-		if (!Touches(baseY - surfaceY) && !((clipEverything || clipGround && surface.GetComponent<Heightmap>()) &&
-			Touches(pivot - surfaceY))) return false;
-		var floor = surface.GetComponentInParent<WearNTear>();
-		if (floor && !floor.m_supports) return false;
-		var piece = floor ? floor.m_piece : surface.GetComponentInParent<Piece>();
-		return !piece || !piece.TryGetComponent<PlanBuild.Plans.PlanPiece>(out _) && StationGround.For(piece) == null;
+		if (missed || hits[index].rigidbody) return false;
+		var hit = hits[index];
+		float y = origin.y - hit.distance;
+		bool onBase = Touches(baseY - y);
+		bool onPivot = Touches(pivot - y);
+		if (hit.normal.y >= .8f && (onBase || clipEverything && onPivot || clipGround && onPivot && hit.collider.GetComponent<Heightmap>()))
+		{
+			surface.Read(hit.collider);
+			return surface.Supports;
+		}
+
+		// A small ridge of uneven terrain can poke through a floor. Only a
+		// genuine level tile directly underneath may substitute for that hit.
+		// Never search down through a wall, a station or an entire storey.
+		if (count < 2 || !hit.collider.GetComponent<Heightmap>()) return false;
+		for (int i = 0; i < count; i++)
+		{
+			var tile = hits[i];
+			if (i == index || tile.distance > hit.distance + .08f || tile.normal.y < .98f || tile.rigidbody ||
+				tile.collider.transform.IsChildOf(root)) continue;
+			float tileY = origin.y - tile.distance;
+			if (!Touches(baseY - tileY) && !(clipEverything && Touches(pivot - tileY))) continue;
+			surface.Read(tile.collider);
+			if (surface.Floor && surface.Supports) return true;
+		}
+		return false;
 	}
 
 	private static bool Touches(float gap) => gap >= -.221f && gap <= .121f;

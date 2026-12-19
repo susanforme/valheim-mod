@@ -243,7 +243,8 @@ internal static class PlanAuthority
 		if (pieces != null)
 			foreach (int hash in pieces)
 				if (!Allows(ZNetScene.instance.GetPrefab(hash), admin)) return false;
-		return Vector3.Distance(position, point) <= Config.RayDistanceConfig.Value + 2f &&
+		float reach = AllInOne.PlacementRules.Enabled ? Config.RayDistanceConfig.Value : 5f;
+		return Vector3.Distance(position, point) <= reach + 2f &&
 			AllInOne.PlacementRules.CanChange(point, player, radius);
 	}
 

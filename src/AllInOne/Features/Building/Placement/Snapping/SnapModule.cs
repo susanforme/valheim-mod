@@ -12,6 +12,8 @@ using ExtraSnapsMadeEasy.Models;
 using ExtraSnapsMadeEasy.Patches;
 using HarmonyLib;
 using Logging;
+using PlacementRules = AllInOne.PlacementRules;
+using ExtraSnapsMadeEasy.SnapKeyHints;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -174,6 +176,25 @@ namespace ExtraSnapsMadeEasy
 
 		internal bool ShouldUpdateGridSnappingList { get; set; }
 
+		private bool active;
+		private KeyHints hints;
+
+		internal void SetActive(bool enabled)
+		{
+			if (active != enabled)
+			{
+				active = enabled;
+				ShouldUpdateExtraSnaps = enabled;
+				ShouldUpdateGridSnappingList = true;
+				SnapModeManager.Reset();
+				if (!enabled) SnapPointManager.ClearAddedSnapPoints();
+			}
+			var current = enabled ? KeyHints.instance : null;
+			if (ReferenceEquals(hints, current)) return;
+			hints = current;
+			KeyHintPatches.Bind(current);
+		}
+
 		internal void Initialize()
 		{
 			Instance = this;
@@ -325,32 +346,20 @@ namespace ExtraSnapsMadeEasy.SnapKeyHints
 			return BoundObject != null;
 		}
 
-		public void SetParentObject(KeyHints keyHints)
-		{
-			Transform transform = keyHints.transform.Find(TransformPath);
-			if (transform == null)
-			{
-				Log.LogWarning(TransformPath + " is no longer valid, could not find Snap key hint");
-			}
-			else
-			{
-				BoundObject = transform.gameObject;
-			}
-		}
+		private bool subscribed;
 
-		public void SubscribeToKeyConfigUpdates(bool performInitialUpdate)
+		internal void Clone(GameObject template, string name, int index = -1)
 		{
-			if (performInitialUpdate)
-			{
-				UpdateKeyHintUI();
-			}
-			foreach (KeyHintConfig keyHintConfig in KeyHintConfigs)
-			{
-				keyHintConfig.KeyCodeConfig.SettingChanged += delegate
-				{
-					UpdateKeyHintUI();
-				};
-			}
+			BoundObject = UnityEngine.Object.Instantiate(template, template.transform.parent);
+			BoundObject.name = name;
+			if (index >= 0) BoundObject.transform.SetSiblingIndex(index);
+			if (KeyHintConfigs.Count > 2) CreateKeysIfNeeded();
+			UpdateKeyHintUI();
+			if (subscribed) return;
+			foreach (var key in KeyHintConfigs)
+				if (key.KeyCodeConfig != null)
+					key.KeyCodeConfig.SettingChanged += (_, _) => UpdateKeyHintUI();
+			subscribed = true;
 		}
 
 		public void UpdateKeyHintUI()
@@ -449,7 +458,6 @@ namespace ExtraSnapsMadeEasy.SnapKeyHints
 			}
 		}
 	}
-	[HarmonyPatch]
 	internal static class KeyHintPatches
 	{
 		private const string ToggleSnapModeHintInternalName = "ToggleSnapMode";
@@ -537,7 +545,7 @@ namespace ExtraSnapsMadeEasy.SnapKeyHints
 		internal static readonly KeyHintInfo GridPrecisionHintInfo = new KeyHintInfo
 		{
 			BoundObject = null,
-			TransformPath = $"BuildHints/Keyboard/{GridPrecisionHintInfo}",
+			TransformPath = "BuildHints/Keyboard/GridPrecisionHint",
 			HintText = new Dictionary<string, string> { { "Text", Loc.T("SnapModule.GridPrecision") } },
 			PreferredTextWidth = 75,
 			KeyHintConfigs = new List<KeyHintInfo.KeyHintConfig>
@@ -546,70 +554,58 @@ namespace ExtraSnapsMadeEasy.SnapKeyHints
 			}
 		};
 
-		[HarmonyPostfix]
-		[HarmonyPatch(typeof(KeyHints), "Awake")]
-		internal static void KeyHints_Awake_Postfix(KeyHints __instance)
+		private static readonly KeyHintInfo[] Added =
 		{
-			if ((bool)__instance)
+			AltPlaceHintInfo, CycleSnapsHintInfo, ReverseCyclingDirectionHintInfo, CycleGridPrecisionHintInfo,
+			ToggleSnapModeHintInfo, CurrentSnapModeHintInfo, GridPrecisionHintInfo
+		};
+		private static GameObject alt, snap;
+		private static bool altVisible, snapVisible;
+
+		// Only edit copies. Vanilla owns the text, key bindings and visibility of the originals.
+		internal static void Bind(KeyHints hints)
+		{
+			foreach (var info in Added)
 			{
-				AltPlaceHintInfo.SetParentObject(__instance);
-				AltPlaceHintInfo.UpdateKeyHintUI();
-				AltPlaceHintInfo.SetVisibility(SnapModeManager.IsAutoSnapMode);
-				SnapModeManager.OnSnapModeChanged += delegate
-				{
-					AltPlaceHintInfo.SetVisibility(SnapModeManager.IsAutoSnapMode);
-				};
-				ReverseCyclingDirectionHintInfo.BoundObject = UnityEngine.Object.Instantiate(AltPlaceHintInfo.BoundObject, AltPlaceHintInfo.BoundObject.transform.parent);
-				ReverseCyclingDirectionHintInfo.BoundObject.name = "ReverseCyclingDirection";
-				ReverseCyclingDirectionHintInfo.BoundObject.transform.SetSiblingIndex(AltPlaceHintInfo.BoundObject.transform.GetSiblingIndex() + 1);
-				ReverseCyclingDirectionHintInfo.SubscribeToKeyConfigUpdates(performInitialUpdate: true);
-				ReverseCyclingDirectionHintInfo.SetVisibility(!SnapModeManager.IsAutoSnapMode);
-				SnapModeManager.OnSnapModeChanged += delegate
-				{
-					ReverseCyclingDirectionHintInfo.SetVisibility(!SnapModeManager.IsAutoSnapMode);
-				};
-				CycleSnapsHintInfo.SetParentObject(__instance);
-				CycleSnapsHintInfo.SubscribeToKeyConfigUpdates(performInitialUpdate: true);
-				CycleSnapsHintInfo.SetVisibility(!SnapModeManager.IsGridSnapMode);
-				SnapModeManager.OnSnapModeChanged += delegate
-				{
-					CycleSnapsHintInfo.SetVisibility(!SnapModeManager.IsGridSnapMode);
-				};
-				CycleGridPrecisionHintInfo.BoundObject = UnityEngine.Object.Instantiate(AltPlaceHintInfo.BoundObject, AltPlaceHintInfo.BoundObject.transform.parent);
-				CycleGridPrecisionHintInfo.BoundObject.name = "CycleGridPrecision";
-				CycleGridPrecisionHintInfo.BoundObject.transform.SetSiblingIndex(CycleSnapsHintInfo.BoundObject.transform.GetSiblingIndex() + 1);
-				CycleGridPrecisionHintInfo.SubscribeToKeyConfigUpdates(performInitialUpdate: true);
-				CycleGridPrecisionHintInfo.SetVisibility(SnapModeManager.IsGridSnapMode);
-				SnapModeManager.OnSnapModeChanged += delegate
-				{
-					CycleGridPrecisionHintInfo.SetVisibility(SnapModeManager.IsGridSnapMode);
-				};
-				ToggleSnapModeHintInfo.BoundObject = UnityEngine.Object.Instantiate(AltPlaceHintInfo.BoundObject, AltPlaceHintInfo.BoundObject.transform.parent);
-				ToggleSnapModeHintInfo.BoundObject.name = "ToggleSnapMode";
-				ToggleSnapModeHintInfo.CreateKeysIfNeeded();
-				ToggleSnapModeHintInfo.SubscribeToKeyConfigUpdates(performInitialUpdate: true);
-				CurrentSnapModeHintInfo.BoundObject = UnityEngine.Object.Instantiate(AltPlaceHintInfo.BoundObject, AltPlaceHintInfo.BoundObject.transform.parent);
-				CurrentSnapModeHintInfo.BoundObject.name = "CurrentSnapMode";
-				CurrentSnapModeHintInfo.UpdateKeyHintUI();
-				SnapModeManager.OnSnapModeChanged += delegate
-				{
-					CurrentSnapModeHintInfo.KeyHintConfigs[0].RawKeyText = SnapModeManager.CurrentSnapModeName;
-					CurrentSnapModeHintInfo.UpdateKeyHintUI();
-				};
-				GridPrecisionHintInfo.BoundObject = UnityEngine.Object.Instantiate(AltPlaceHintInfo.BoundObject, AltPlaceHintInfo.BoundObject.transform.parent);
-				GridPrecisionHintInfo.BoundObject.name = "GridPrecisionHint";
-				GridPrecisionHintInfo.UpdateKeyHintUI();
-				GridPrecisionHintInfo.SetVisibility(SnapModeManager.IsGridSnapMode);
-				SnapModeManager.OnSnapModeChanged += delegate
-				{
-					GridPrecisionHintInfo.SetVisibility(SnapModeManager.IsGridSnapMode);
-				};
-				SnapModeManager.OnGridPrecisionChanged += delegate
-				{
-					GridPrecisionHintInfo.KeyHintConfigs[0].RawKeyText = SnapModeManager.GetCurrentGridPrecision().ToString();
-					GridPrecisionHintInfo.UpdateKeyHintUI();
-				};
+				info.SetVisibility(false);
+				if (info.BoundObject) UnityEngine.Object.Destroy(info.BoundObject);
+				info.BoundObject = null;
 			}
+			if (alt) alt.SetActive(altVisible);
+			if (snap) snap.SetActive(snapVisible);
+			alt = snap = null;
+			if (!hints) return;
+			var a = hints.transform.Find(AltPlaceHintInfo.TransformPath);
+			var b = hints.transform.Find(CycleSnapsHintInfo.TransformPath);
+			if (!a || !b) return;
+			alt = a.gameObject;
+			snap = b.gameObject;
+			altVisible = alt.activeSelf;
+			snapVisible = snap.activeSelf;
+			AltPlaceHintInfo.Clone(alt, "AllInOneAltPlace", a.GetSiblingIndex() + 1);
+			ReverseCyclingDirectionHintInfo.Clone(alt, ReverseCyclingDirectionInternalName, a.GetSiblingIndex() + 2);
+			CycleSnapsHintInfo.Clone(snap, "AllInOneSnap", b.GetSiblingIndex() + 1);
+			CycleGridPrecisionHintInfo.Clone(alt, CycleGridPrecisionInternalName, b.GetSiblingIndex() + 2);
+			ToggleSnapModeHintInfo.Clone(alt, ToggleSnapModeHintInternalName);
+			CurrentSnapModeHintInfo.Clone(alt, CurrentSnapModeHintInternalName);
+			GridPrecisionHintInfo.Clone(alt, GridPrecisionInternalName);
+			alt.SetActive(false);
+			snap.SetActive(false);
+			RefreshMode();
+		}
+
+		internal static void RefreshMode()
+		{
+			if (!alt || !snap) return;
+			AltPlaceHintInfo.SetVisibility(SnapModeManager.IsAutoSnapMode);
+			ReverseCyclingDirectionHintInfo.SetVisibility(!SnapModeManager.IsAutoSnapMode);
+			CycleSnapsHintInfo.SetVisibility(!SnapModeManager.IsGridSnapMode);
+			CycleGridPrecisionHintInfo.SetVisibility(SnapModeManager.IsGridSnapMode);
+			CurrentSnapModeHintInfo.KeyHintConfigs[0].RawKeyText = SnapModeManager.CurrentSnapModeName;
+			CurrentSnapModeHintInfo.UpdateKeyHintUI();
+			GridPrecisionHintInfo.SetVisibility(SnapModeManager.IsGridSnapMode);
+			GridPrecisionHintInfo.KeyHintConfigs[0].RawKeyText = SnapModeManager.GetCurrentGridPrecision().ToString();
+			GridPrecisionHintInfo.UpdateKeyHintUI();
 		}
 	}
 }
@@ -621,14 +617,14 @@ namespace ExtraSnapsMadeEasy.Patches
 		[HarmonyPrefix]
 		[HarmonyPriority(0)]
 		[HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
-		internal static void UpdatePlacementGhost_Postfix(Player __instance)
+		internal static void AllInOne_ResetManualSnap()
 		{
 			ResetManualSnapPointToAuto();
 		}
 
 		internal static void ResetManualSnapPointToAuto()
 		{
-			if (!ExtraSnapsPlugin.Instance.VanillaManualSnapEnabled.Value && (bool)Player.m_localPlayer)
+			if (PlacementRules.Enabled && !ExtraSnapsPlugin.Instance.VanillaManualSnapEnabled.Value && (bool)Player.m_localPlayer)
 			{
 				Player.m_localPlayer.m_manualSnapPoint = -1;
 			}
@@ -636,15 +632,20 @@ namespace ExtraSnapsMadeEasy.Patches
 
 		[HarmonyTranspiler]
 		[HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
-		internal static IEnumerable<CodeInstruction> UpdatePlacementGhost_Transpiler(IEnumerable<CodeInstruction> instructions)
+		internal static IEnumerable<CodeInstruction> AllInOne_ResetBeforeSnap(IEnumerable<CodeInstruction> instructions)
 		{
-			CodeMatch[] matches = new CodeMatch[3]
+			var code = new List<CodeInstruction>(instructions);
+			for (int i = 0; i + 2 < code.Count; i++)
 			{
-				new CodeMatch(OpCodes.Ldarg_0),
-				new CodeMatch(OpCodes.Ldfld, AccessTools.Field(typeof(Player), "m_tempSnapPoints1")),
-				new CodeMatch(OpCodes.Callvirt, AccessTools.Method(typeof(List<Transform>), "Clear"))
-			};
-			return new CodeMatcher(instructions).MatchStartForward(matches).InsertAndAdvance(Transpilers.EmitDelegate<Action>(ResetManualSnapPointToAuto)).InstructionEnumeration();
+				if (code[i].opcode != OpCodes.Ldarg_0 || code[i + 1].opcode != OpCodes.Ldfld ||
+					code[i + 1].operand is not FieldInfo { Name: "m_tempSnapPoints1" } ||
+					code[i + 2].operand is not MethodInfo { Name: "Clear" }) continue;
+				// Vanilla cycle-key branches can jump directly to the list clear.
+				var reset = new CodeInstruction(OpCodes.Call, ((Action)ResetManualSnapPointToAuto).Method);
+				code.Insert(i, reset.MoveLabelsFrom(code[i]));
+				return code;
+			}
+			throw new InvalidOperationException("Player.UpdatePlacementGhost snap list clear was not found.");
 		}
 	}
 	[HarmonyPatch]
@@ -692,23 +693,19 @@ namespace ExtraSnapsMadeEasy.Patches
 
 		internal static bool IsGridSnapMode => CurrentSnapMode == SnapModes.SnapMode.Grid;
 
-		internal static event Action OnSnapModeChanged;
+		internal static float GetCurrentGridPrecision() => CurrentGridPrecisionValue;
 
-		internal static event Action OnGridPrecisionChanged;
-
-		internal static float GetCurrentGridPrecision()
+		internal static void Reset()
 		{
-			return CurrentGridPrecisionValue;
-		}
-
-		private static void InvokeOnSnapModeChanged()
-		{
-			SnapModeManager.OnSnapModeChanged?.SafeInvoke();
-		}
-
-		private static void InvokeOnGridPrecisionChanged()
-		{
-			SnapModeManager.OnGridPrecisionChanged?.SafeInvoke();
+			CurrentSourceSnapCounter = CurrentTargetSnapCounter = PrevSourceSnapCounter = PrevTargetSnapCounter = 0;
+			CurrentSourceSnapPoint = CurrentTargetSnapPoint = currentSourceParent = currentTargetParent = null;
+			TempSourceSnapPoints.Clear();
+			TempTargetSnapPoints.Clear();
+			CurrentSnapMode = SnapModes.SnapMode.Auto;
+			CustomGridSnappingList.Clear();
+			CurrentGridPrecisionFromCustomList = 0;
+			CurrentGridPrecision = GridSnapping.GridPrecision.Low;
+			PrevGridPrecisionValue = CurrentGridPrecisionValue = GridSnapping.GridPrecisionMap[CurrentGridPrecision];
 		}
 
 		private static void UpdateCustomGridSnapping()
@@ -744,9 +741,9 @@ namespace ExtraSnapsMadeEasy.Patches
 
 		[HarmonyPostfix]
 		[HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
-		private static void UpdatePlacementGhostPostfix(Player __instance)
+		private static void AllInOne_UpdatePlacementGhost(Player __instance)
 		{
-			if (!__instance || !__instance.InPlaceMode() || __instance.IsDead())
+			if (!PlacementRules.Enabled || !__instance || __instance != Player.m_localPlayer || !__instance.InPlaceMode() || __instance.IsDead())
 			{
 				return;
 			}
@@ -765,7 +762,7 @@ namespace ExtraSnapsMadeEasy.Patches
 			}
 			if (CurrentSnapMode != currentSnapMode)
 			{
-				InvokeOnSnapModeChanged();
+				KeyHintPatches.RefreshMode();
 				__instance.Message(ExtraSnapsPlugin.Instance.NotificationType.Value, Loc.T("SnapModule.Snap_Mode") + CurrentSnapModeName);
 			}
 			if ((bool)__instance.m_placementGhost && CurrentSnapMode != SnapModes.SnapMode.Auto)
@@ -826,7 +823,7 @@ namespace ExtraSnapsMadeEasy.Patches
 			if (PrevGridPrecisionValue != CurrentGridPrecisionValue)
 			{
 				player.Message(ExtraSnapsPlugin.Instance.NotificationType.Value, Loc.T("SnapModule.Grid_Precision", CurrentGridPrecisionValue));
-				InvokeOnGridPrecisionChanged();
+				KeyHintPatches.RefreshMode();
 			}
 			var root = piece.transform;
 			var position = root.position;
@@ -853,13 +850,12 @@ namespace ExtraSnapsMadeEasy.Patches
 
 		private static void SnapManually(ref Player player)
 		{
-			if ((bool)player && (bool)player.m_placementGhost && (player.m_placementGhost.TryGetComponent<Piece>(out var component) || !component) && TryGetTargetPiece(player, component, out var targetPiece))
-			{
-				PrevTargetSnapCounter = CurrentTargetSnapCounter;
-				TryUpdateSourceSnapPoint(player, component, out CurrentSourceSnapPoint);
-				TryUpdateTargetSnapPoint(player, targetPiece, out CurrentTargetSnapPoint);
-				player.m_placementGhost.transform.position += CurrentTargetSnapPoint.position - CurrentSourceSnapPoint.position;
-			}
+			CurrentSourceSnapPoint = CurrentTargetSnapPoint = null;
+			if (!player.m_placementGhost.TryGetComponent<Piece>(out var source) ||
+				!TryGetTargetPiece(player, source, out var target)) return;
+			if (!TryUpdateSourceSnapPoint(player, source, out CurrentSourceSnapPoint) ||
+				!TryUpdateTargetSnapPoint(player, target, out CurrentTargetSnapPoint)) return;
+			player.m_placementGhost.transform.position += CurrentTargetSnapPoint.position - CurrentSourceSnapPoint.position;
 		}
 
 		private static bool TryUpdateSourceSnapPoint(Player player, Piece sourcePiece, out Transform sourceSnap)
@@ -888,7 +884,6 @@ namespace ExtraSnapsMadeEasy.Patches
 			sourcePiece.GetSnapPoints(TempSourceSnapPoints);
 			if (TempSourceSnapPoints.Count == 0)
 			{
-				Log.LogDebug("No snap points on source piece!");
 				sourceSnap = null;
 				return false;
 			}
@@ -903,7 +898,7 @@ namespace ExtraSnapsMadeEasy.Patches
 			sourceSnap = TempSourceSnapPoints[CurrentSourceSnapCounter];
 			if (PrevSourceSnapCounter != CurrentSourceSnapCounter)
 			{
-				NotifyPlayerSnapPointChanged(player, sourceSnap, CurrentTargetSnapCounter, Loc.T("SnapModule.Placing"));
+				NotifyPlayerSnapPointChanged(player, sourceSnap, CurrentSourceSnapCounter, Loc.T("SnapModule.Placing"));
 			}
 			return true;
 		}
@@ -934,7 +929,6 @@ namespace ExtraSnapsMadeEasy.Patches
 			targetPiece.GetSnapPoints(TempTargetSnapPoints);
 			if (TempTargetSnapPoints.Count == 0)
 			{
-				Log.LogDebug("No snap points on target piece!");
 				targetSnap = null;
 				return false;
 			}
@@ -959,7 +953,16 @@ namespace ExtraSnapsMadeEasy.Patches
 				if ((bool)player.m_placementMarkerInstance)
 				{
 					Vector3 markerPosition = player.m_placementMarkerInstance.transform.position;
-					targetSnap = TempTargetSnapPoints.OrderBy((Transform snapPoint) => Vector3.Distance(markerPosition, snapPoint.position)).First();
+					targetSnap = TempTargetSnapPoints[0];
+					float nearest = (markerPosition - targetSnap.position).sqrMagnitude;
+					for (int i = 1; i < TempTargetSnapPoints.Count; i++)
+					{
+						var candidate = TempTargetSnapPoints[i];
+						float distance = (markerPosition - candidate.position).sqrMagnitude;
+						if (distance >= nearest) continue;
+						nearest = distance;
+						targetSnap = candidate;
+					}
 					return true;
 				}
 				break;
@@ -1095,13 +1098,13 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 
 		internal static void AddExtraSnapPoints(string msg, bool forceUpdate = false)
 		{
-			if (!ZNetScene.instance || SceneManager.GetActiveScene().name != "main" || (!ExtraSnapsPlugin.Instance.ShouldUpdateExtraSnaps && !forceUpdate))
+			if (!PlacementRules.Enabled || AllInOne.Settings.Dedicated || !ZNetScene.instance || SceneManager.GetActiveScene().name != "main" || (!ExtraSnapsPlugin.Instance.ShouldUpdateExtraSnaps && !forceUpdate))
 			{
 				return;
 			}
 			Log.LogInfo(msg);
 			ExtraSnapsPlugin.Instance.ShouldUpdateExtraSnaps = false;
-			SnapPointManager.Instance.ClearAddedSnapPoints();
+			SnapPointManager.ClearAddedSnapPoints();
 			if (!ExtraSnapsPlugin.Instance.EnableExtraSnapPoints.Value)
 			{
 				return;
@@ -1112,7 +1115,7 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 				try
 				{
 					NamedSnapPoint[] extraSnapPointsFor = GetExtraSnapPointsFor(item);
-					SnapPointManager.Instance.AddSnapPointsToPrefab(item, extraSnapPointsFor);
+					SnapPointManager.Register(item, extraSnapPointsFor);
 				}
 				catch (Exception arg)
 				{
@@ -1854,18 +1857,17 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 				return CreateNamedSnapPoints(list);
 			}
 			case "ashwood_stair":
-				try
+			{
+				// Supply the missing left edge without moving any vanilla transform.
+				var stairs = new List<NamedSnapPoint>(GetCalculatedSnapPointsOrEmpty(prefab));
+				foreach (var name in new[] { "$hud_snappoint_top 1", "$hud_snappoint_bottom 1" })
 				{
-					Transform transform = prefab.transform.Find("$hud_snappoint_top 1");
-					transform.localPosition = new Vector3(-0.5f, transform.localPosition.y, transform.localPosition.z);
-					transform = prefab.transform.Find("$hud_snappoint_bottom 1");
-					transform.localPosition = new Vector3(-0.5f, transform.localPosition.y, transform.localPosition.z);
+					var point = prefab.transform.Find(name);
+					if (!point || Mathf.Approximately(point.localPosition.x, -.5f)) continue;
+					stairs.Add(new NamedSnapPoint(-.5f, point.localPosition.y, point.localPosition.z, name));
 				}
-				catch
-				{
-					Log.LogWarning("Failed to patch snap points for " + prefab.name);
-				}
-				return GetCalculatedSnapPointsOrEmpty(prefab);
+				return stairs.ToArray();
+			}
 			default:
 				return GetCalculatedSnapPointsOrEmpty(prefab);
 			}
@@ -2347,43 +2349,71 @@ namespace ExtraSnapsMadeEasy.ExtraSnapPoints
 			return true;
 		}
 	}
-	internal class SnapPointManager
+	[HarmonyPatch(typeof(Piece))]
+	internal static class SnapPointManager
 	{
-		internal static SnapPointManager Instance = new SnapPointManager();
+		private static readonly Dictionary<string, (int PrefabId, NamedSnapPoint[] Points)> Definitions = new(StringComparer.Ordinal);
+		private static readonly Dictionary<Piece, (List<Transform> Custom, Transform[] Generated)> Instances = new();
 
-		private readonly List<GameObject> AddedSnapPoints = new List<GameObject>();
-
-		public void AddSnapPointsToPrefab(GameObject prefab, NamedSnapPoint[] snapPoints)
+		internal static void Register(GameObject prefab, NamedSnapPoint[] points)
 		{
-			if (!prefab)
-			{
-				Log.LogWarning("GameObject prefab is null. Cannot add snap points.");
-				return;
-			}
-			foreach (NamedSnapPoint namedSnapPoint in snapPoints)
-			{
-				AddSnapPointInternal(prefab, namedSnapPoint.LocalPosition, namedSnapPoint.Name);
-			}
+			if (points.Length > 0) Definitions[prefab.name] = (prefab.GetInstanceID(), points);
 		}
 
-		public void ClearAddedSnapPoints()
+		// The static radius query also calls this overload, sometimes several times
+		// per piece. Cache misses as well as hits; never scan the world on a toggle.
+		[HarmonyPostfix]
+		[HarmonyPatch(nameof(Piece.GetSnapPoints), typeof(List<Transform>))]
+		private static void AllInOne_AppendSnapPoints(Piece __instance, List<Transform> points)
 		{
-			Log.LogDebug($"Clearing {AddedSnapPoints.Count} snap points");
-			foreach (GameObject addedSnapPoint in AddedSnapPoints)
+			if (!PlacementRules.Enabled) return;
+			if (!Instances.TryGetValue(__instance, out var extra))
 			{
-				UnityEngine.Object.DestroyImmediate(addedSnapPoint);
+				if (__instance.TryGetComponent<BuildingPieces.SnapPoints.SupplementalPoints>(out var custom))
+					extra.Custom = custom.Points;
+				// Blueprint tools may query the actual prefab. Never add children there.
+				var item = __instance.gameObject;
+				if (Definitions.TryGetValue(global::Utils.GetPrefabName(item), out var definition) &&
+					item.GetInstanceID() != definition.PrefabId)
+				{
+					extra.Generated = new Transform[definition.Points.Length];
+					for (int i = 0; i < definition.Points.Length; i++)
+						extra.Generated[i] = CreatePoint(__instance, definition.Points[i].LocalPosition, definition.Points[i].Name);
+				}
+				Instances.Add(__instance, extra);
 			}
-			AddedSnapPoints.Clear();
+			if (extra.Custom != null) points.AddRange(extra.Custom);
+			if (extra.Generated != null) points.AddRange(extra.Generated);
 		}
 
-		private void AddSnapPointInternal(GameObject prefab, Vector3 snapPointLocalPosition, string snapPointName)
+		private static Transform CreatePoint(Piece piece, Vector3 position, string name)
 		{
-			GameObject gameObject = new GameObject(snapPointName);
-			AddedSnapPoints.Add(gameObject);
-			gameObject.transform.parent = prefab.transform;
-			gameObject.transform.localPosition = snapPointLocalPosition;
-			gameObject.tag = "snappoint";
-			gameObject.SetActive(value: false);
+			// Untagged, so an existing ghost cannot leak extra snaps into vanilla
+			// even when a rule changes between two queries in the same frame.
+			var point = new GameObject(name);
+			point.SetActive(false);
+			point.transform.SetParent(piece.transform, false);
+			point.transform.localPosition = position;
+			return point.transform;
+		}
+
+		[HarmonyPostfix]
+		[HarmonyPatch("OnDestroy")]
+		private static void AllInOne_ReleaseSnapPoints(Piece __instance)
+		{
+			if (Instances.Count != 0) Instances.Remove(__instance);
+		}
+
+		internal static void ClearAddedSnapPoints()
+		{
+			Definitions.Clear();
+			foreach (var extra in Instances.Values)
+			{
+				if (extra.Generated == null) continue;
+				foreach (var point in extra.Generated)
+					if (point) UnityEngine.Object.Destroy(point.gameObject);
+			}
+			Instances.Clear();
 		}
 	}
 }
@@ -2525,11 +2555,16 @@ namespace ExtraSnapsMadeEasy.Extensions
 					list.Add(child);
 				}
 			}
+			if (prefab.TryGetComponent<BuildingPieces.SnapPoints.SupplementalPoints>(out var custom))
+				list.AddRange(custom.Points);
 			return list;
 		}
 
 		internal static bool HasOriginSnapPoint(this GameObject prefab)
 		{
+			if (prefab.TryGetComponent<BuildingPieces.SnapPoints.SupplementalPoints>(out var custom))
+				foreach (var point in custom.Points)
+					if (point.localPosition == Vector3.zero) return true;
 			Transform transform = prefab.transform;
 			for (int i = 0; i < transform.childCount; i++)
 			{
@@ -2977,30 +3012,31 @@ namespace AdvancedHeightMap.API
 
 		public static bool ReInitExtraSnapPoints()
 		{
+			if (!PlacementRules.Enabled || AllInOne.Settings.Dedicated) return false;
 			ExtraSnapsAdder.AddExtraSnapPoints("External mod triggered a re-initialization, updating extra snap points", forceUpdate: true);
 			return true;
 		}
 
 		public static bool TryGetSelectedSourceSnapPoint(out Transform snapPoint)
 		{
-			if (SnapModeManager.IsAutoSnapMode)
+			if (!PlacementRules.Enabled || (!SnapModeManager.IsManualSnapMode && !SnapModeManager.IsManualPlusSnapMode))
 			{
 				snapPoint = null;
 				return false;
 			}
 			snapPoint = SnapModeManager.CurrentSourceSnapPoint;
-			return true;
+			return snapPoint;
 		}
 
 		public static bool TryGetSelectedTargetSnapPoint(out Transform snapPoint)
 		{
-			if (SnapModeManager.IsAutoSnapMode)
+			if (!PlacementRules.Enabled || (!SnapModeManager.IsManualSnapMode && !SnapModeManager.IsManualPlusSnapMode))
 			{
 				snapPoint = null;
 				return false;
 			}
 			snapPoint = SnapModeManager.CurrentTargetSnapPoint;
-			return true;
+			return snapPoint;
 		}
 	}
 }

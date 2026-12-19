@@ -9,7 +9,7 @@ namespace AllInOne;
 internal static class StationGround
 {
 	internal static bool Ready => Settings.Ready && !ServerSync.ConfigSync.ProcessingServerUpdate;
-	internal static bool Enabled => Ready && AllInOnePlugin.ProductionGroundOnly?.Value == true;
+	internal static bool Enabled => AllInOnePlugin.ProductionGroundOnly?.Value == true && Ready;
 	private static ConditionalWeakTable<Piece, StationFooting> stations = new();
 	private static ConditionalWeakTable<Piece, StationFooting> chests = new();
 	private static readonly StationFooting Ordinary = new();
@@ -19,6 +19,7 @@ internal static class StationGround
 
 	internal static void Reset()
 	{
+		StationGroundPlacement.Reset();
 		stations = new();
 		chests = new();
 		converters.Clear();
@@ -48,6 +49,7 @@ internal static class StationGround
 
 	internal static void Moved(Piece piece)
 	{
+		StationGroundPlacement.Reset();
 		stations.Remove(piece);
 		chests.Remove(piece);
 	}
@@ -110,7 +112,37 @@ internal static class StationGroundPlacement
 	{
 		internal Piece Piece;
 		internal StationFooting Footing;
-		internal bool Plan, NotOnWood, GroundOnly, GroundPiece, ClipGround, ClipEverything;
+		internal bool Plan, Station, Fire, Moving;
+		internal bool NotOnWood, GroundOnly, GroundPiece, ClipGround, ClipEverything;
+	}
+
+	// One local hammer ghost. Resolve its original prefab and read Unity
+	// object names once per selection, even for ordinary non-station pieces.
+	private static Preview current;
+	private static Vector3 position, scale;
+	private static Quaternion rotation;
+	private static float refreshAt;
+	private static bool supported;
+
+	internal static void Reset()
+	{
+		current = default;
+		refreshAt = 0;
+	}
+
+	private static Preview Identify(Piece piece, bool moving)
+	{
+		// PlanPiece.Awake removes itself from the hammer ghost. Support is
+		// checked on the actual plan at completion, never on the prefab.
+		bool plan = PlanBuild.Plans.PlanDB.Instance.FindOriginalByPrefabName(piece.gameObject.name, out var original);
+		var source = plan ? original : piece;
+		var station = StationGround.For(source);
+		return new Preview
+		{
+			Piece = piece, Plan = plan, Moving = moving, Station = station != null,
+			Footing = station ?? (moving ? StationGround.ForMove(piece) : null),
+			Fire = station != null && Utils.GetPrefabName(source.gameObject) is "fire_pit" or "bonfire" or "hearth"
+		};
 	}
 
 	[HarmonyPrefix]
@@ -119,39 +151,54 @@ internal static class StationGroundPlacement
 		__state = default;
 		if (!___m_placementGhost || StationGround.Ready && !StationGround.Enabled ||
 			!___m_placementGhost.TryGetComponent(out Piece piece)) return;
-		// PlanPiece.Awake removes itself from a hammer ghost. Resolve the
-		// original by its registered name and defer support to plan completion.
-		bool plan = PlanBuild.Plans.PlanDB.Instance.FindOriginalByPrefabName(___m_placementGhost.name, out var original);
-		var source = plan ? original : piece;
-		var station = StationGround.For(source);
-		var footing = station ?? (Furniture.MoveModule.Preview ? StationGround.ForMove(piece) : null);
-		if (footing == null) return;
-		__state = new Preview
+		bool moving = Furniture.MoveModule.Preview;
+		if (current.Piece != piece || current.Moving != moving)
 		{
-			Piece = piece, Footing = footing, Plan = plan, NotOnWood = piece.m_notOnWood,
-			GroundOnly = piece.m_groundOnly, GroundPiece = piece.m_groundPiece,
-			ClipGround = piece.m_clipGround, ClipEverything = piece.m_clipEverything
-		};
-		if (station == null) return;
-		// Suppress only the surface tests on the temporary ghost. Never promote Invalid
-		// to Valid: wards, biomes, required connections and all other vetoes still apply.
+			current = Identify(piece, moving);
+			refreshAt = 0;
+		}
+		if (current.Footing == null) return;
+		__state = current;
+		__state.NotOnWood = piece.m_notOnWood;
+		__state.GroundOnly = piece.m_groundOnly;
+		__state.GroundPiece = piece.m_groundPiece;
+		__state.ClipGround = piece.m_clipGround;
+		__state.ClipEverything = piece.m_clipEverything;
+		if (!current.Station || !StationGround.Enabled) return;
+		// Suppress only surface tests on the ghost. Never promote Invalid to
+		// Valid: wards, biomes, required connections and other vetoes still apply.
 		piece.m_notOnWood = piece.m_groundOnly = false;
-		if (Utils.GetPrefabName(source.gameObject) is "fire_pit" or "bonfire" or "hearth")
+		if (current.Fire || piece.m_groundPiece)
 		{
-			// Seat the stones at the terrain pivot on dirt, on their lower
-			// surface on a built floor. Never sink the ring into a wooden tile.
+			// Use the terrain pivot on dirt. On floors let vanilla seat the
+			// lowest collider, regardless of the distance to the terrain below.
 			piece.m_groundPiece = piece.m_clipEverything = false;
 			piece.m_clipGround = true;
 		}
 	}
 
 	[HarmonyPostfix, HarmonyPriority(Priority.Last)]
-	private static void AllInOne_CheckGround(Preview __state, ref Player.PlacementStatus ___m_placementStatus)
+	private static void AllInOne_CheckGround(Preview __state, bool flashGuardStone, ref Player.PlacementStatus ___m_placementStatus)
 	{
 		if (!__state.Piece || ___m_placementStatus != Player.PlacementStatus.Valid) return;
-		if (StationGround.Enabled && (__state.Plan || __state.Footing.CanPlace(__state.Piece))) return;
+		if (StationGround.Enabled && (__state.Plan || CheckPreview(__state, flashGuardStone))) return;
 		___m_placementStatus = Player.PlacementStatus.Invalid;
 		__state.Piece.SetInvalidPlacementHeightlight(true);
+	}
+
+	private static bool CheckPreview(Preview preview, bool confirm)
+	{
+		// The hammer and move tool both call with flashGuardStone=true just
+		// before committing. Never use a cached preview for those calls.
+		var root = preview.Piece.transform;
+		float now = Time.unscaledTime;
+		if (!confirm && now < refreshAt && preview.Piece == current.Piece &&
+			position == root.position && rotation == root.rotation && scale == root.lossyScale) return supported;
+		position = root.position;
+		rotation = root.rotation;
+		scale = root.lossyScale;
+		refreshAt = now + .1f;
+		return supported = preview.Footing.CanPlace(preview.Piece);
 	}
 
 	[HarmonyFinalizer]

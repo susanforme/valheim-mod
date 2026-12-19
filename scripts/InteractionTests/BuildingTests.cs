@@ -2,6 +2,8 @@ using AllInOne;
 using UnityEngine;
 using CameraRules = BuildingPlacement.BuildCameraController;
 
+static class StationGround { internal static bool Enabled; }
+
 class PieceTable : UnityObject
 {
     public string name;
@@ -97,6 +99,8 @@ static class BuildingTests
         Expect(3, 2, 2, 4);
         if (PlacementRules.Reach(7) != 7) throw new Exception("Disabled camera still extends build reach");
         CameraRules.Enabled.Value = true;
+        if (PlacementRules.Reach(7) != 7) throw new Exception("Placement switch did not override camera reach");
+        StationGround.Enabled = true;
         if (PlacementRules.Reach(7) != 21 || PlacementRules.Reach(24) != 24) throw new Exception("Build reach mismatch");
         if (!PlacementRules.CanChange(default, 1, 3) || PlacementRules.CanChange(default, 2) ||
             PlacementRules.CanChange(default, 1, 4)) throw new Exception("Lost actor or footprint");

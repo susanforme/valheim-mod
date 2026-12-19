@@ -7,7 +7,7 @@ namespace AllInOne;
 // by name and respect the world's NoWorkbench rule. Only the server approves.
 internal static class StationCoverage
 {
-	internal static float? CustomRange => Settings.Ready && AllInOnePlugin.StationRangeEnabled?.Value == true
+	internal static float? CustomRange => PlacementRules.Enabled && AllInOnePlugin.StationRangeEnabled?.Value == true
 		? AllInOnePlugin.StationBuildRange.Value : null;
 
 	private static bool ServerReady => Settings.Ready && ZNet.instance && !ZNet.instance.HaveStopped &&

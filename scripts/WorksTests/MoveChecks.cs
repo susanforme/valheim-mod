@@ -26,6 +26,9 @@ static class MoveChecks
                 Check(footing.CanPlace(device), "Raised pivot on flat terrain rejected");
                 Physics.Floor = floor;
                 Check(footing.CanPlace(device), "Raised pivot on wood rejected");
+                Physics.FloorY = 6;
+                Check(footing.CanMoveTo(device,new(2,6+inset,1),new Quaternion(1)), "Tall pivot over second storey rejected");
+                Physics.FloorY = 0;
                 Check(footing.StillStanding(device, 1) && footing.HadGround, "Wear disagrees with preview");
                 device.position += Vector3.up * .15f;
                 Check(!footing.CanPlace(device), "A suspended bottom passed");
@@ -63,6 +66,10 @@ static class MoveChecks
         box.gameObject.layer = 6;
         MoveModule.MovingInstance = source;
         object[] before = [Player.m_localPlayer, null];
+        AllInOnePlugin.ProductionGroundOnly.Value = false;
+        exclude.Invoke(null,before);
+        Check(!(bool)before[1] && box.gameObject.layer == 6, "Source mask changed while disabled");
+        AllInOnePlugin.ProductionGroundOnly.Value = true;
         exclude.Invoke(null,before);
         try
         {

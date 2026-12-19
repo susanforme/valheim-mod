@@ -5,7 +5,9 @@ namespace AllInOne;
 
 internal static class PlacementRules
 {
-	internal static float Reach(float fallback) => CameraConfig.Enabled?.Value == true
+	internal static bool Enabled => StationGround.Enabled;
+
+	internal static float Reach(float fallback) => Enabled && CameraConfig.Enabled?.Value == true
 		? System.Math.Max(fallback, CameraConfig.distanceCanBuildFromAvatar.Value)
 		: fallback;
 

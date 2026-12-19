@@ -24,16 +24,12 @@ internal static class BuildTilt
 
 	private static int _rotBefore;
 
-	internal static bool Enabled
+	internal static bool Enabled => PlacementRules.Enabled && AllInOnePlugin.BuildTilt?.Value == true;
+
+	internal static void Reset()
 	{
-		get
-		{
-			if (AllInOnePlugin.BuildTilt != null)
-			{
-				return AllInOnePlugin.BuildTilt.Value;
-			}
-			return false;
-		}
+		_x = _z = 0f;
+		_ghostAllows = false;
 	}
 
 	private static void EnsureRefs()
@@ -145,21 +141,17 @@ internal static class BuildTilt
 [HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
 internal static class Patch_Player_UpdatePlacementGhost_Tilt
 {
-	private static readonly MethodInfo Euler = AccessTools.Method(typeof(Quaternion), "Euler", new Type[3]
-	{
-		typeof(float),
-		typeof(float),
-		typeof(float)
-	});
+	private static readonly MethodInfo Euler = ((Func<float, float, float, Quaternion>)Quaternion.Euler).Method;
+	private static readonly MethodInfo Ours = ((Func<float, float, float, Quaternion>)BuildTilt.Euler).Method;
 
-	private static readonly MethodInfo Ours = AccessTools.Method(typeof(BuildTilt), "Euler");
-
-	private static void Prefix(Player __instance)
+	[HarmonyPrefix]
+	private static void AllInOne_BeforeGhost(Player __instance)
 	{
 		BuildTilt.BeforeGhost(__instance);
 	}
 
-	private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+	[HarmonyTranspiler]
+	private static IEnumerable<CodeInstruction> AllInOne_TiltRotation(IEnumerable<CodeInstruction> instructions)
 	{
 		bool done = false;
 		foreach (CodeInstruction instruction in instructions)
@@ -188,12 +180,14 @@ internal static class Patch_Player_UpdatePlacementGhost_Tilt
 [HarmonyPatch(typeof(Player), "UpdatePlacement")]
 internal static class Patch_Player_UpdatePlacement_Tilt
 {
-	private static void Prefix(Player __instance)
+	[HarmonyPrefix]
+	private static void AllInOne_BeforePlacement(Player __instance)
 	{
 		BuildTilt.BeforePlacement(__instance);
 	}
 
-	private static void Postfix(Player __instance)
+	[HarmonyPostfix]
+	private static void AllInOne_AfterPlacement(Player __instance)
 	{
 		BuildTilt.AfterPlacement(__instance);
 	}

@@ -30,6 +30,10 @@ static class BaseChecks
         AllInOnePlugin.StationBuildRange.Value = 30;
         BaseDetection.RangeChanged();
         check(BaseDetection.At(default).Reach == 70, "changed range cached within frame");
+        PlacementRules.Enabled = false;
+        BaseDetection.RangeChanged();
+        check(BaseDetection.At(default).Reach == 50, "placement switch must restore bench range");
+        PlacementRules.Enabled = true;
         AllInOnePlugin.StationRangeEnabled.Value = false;
         BaseDetection.RangeChanged();
 

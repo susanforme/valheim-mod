@@ -195,6 +195,7 @@ class Smelter : Behaviour {}
 static class SmelterHold { public static void Release(Smelter station) => throw new InvalidOperationException(); }
 class Container : Behaviour { public ZNetView m_nview => View; }
 static class VehicleAccess { public static bool Busy(ZDOID id) => false; }
+static class PlacementRules { internal static bool Enabled = true; }
 namespace AllInOne.Logistics { static class LogisticsModule { public static bool Reserved(ZDO state) => false; } }
 static class Loc { public static string T(string key, Exception e) => e.Message; }
 static class AllInOnePlugin

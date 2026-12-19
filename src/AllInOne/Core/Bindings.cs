@@ -112,7 +112,11 @@ public partial class AllInOnePlugin
 		IgnoreStructuralIntegrity = Settings.Bind("19. Building", "IgnoreStructuralIntegrity", false, Loc.T("Bindings.Ignore_structural_integrity"), Loc.T("config.Bindings.IgnoreStructuralIntegrity.help"));
 		ProductionGroundOnly = Settings.Bind("19. Building", "ProductionGroundOnly", false, Loc.T("building.ground.name"), Loc.T("building.ground.help"));
 		ProductionGroundPrefabs = Settings.Bind("19. Building", "ProductionGroundPrefabs", "", Loc.T("building.ground.extra"), Loc.T("building.ground.extra.help"));
-		ProductionGroundOnly.SettingChanged += (_, _) => StationGround.Reset();
+		ProductionGroundOnly.SettingChanged += (_, _) =>
+		{
+			StationGround.Reset();
+			BaseDetection.RangeChanged();
+		};
 		ProductionGroundPrefabs.SettingChanged += (_, _) => StationGround.Reset();
 		BuildInNoBuildZones = Settings.Bind("19. Building", "BuildInNoBuildZones", false, Loc.T("Bindings.Build_in_no_build_zones"), Loc.T("config.Bindings.BuildInNoBuildZones.help"));
 		NoBuildCost = Settings.Bind("19. Building", "NoBuildCost", false, Loc.T("Bindings.No_build_cost"), Loc.T("config.Bindings.NoBuildCost.help"));

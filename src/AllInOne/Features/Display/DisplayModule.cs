@@ -150,6 +150,7 @@ public partial class DisplayModule : MonoBehaviour
 	internal static void Shutdown()
 	{
 		if (!instance) return;
+		NetworkPing.Reset();
 		Loc.Changed -= InfoBlocks.RefreshLanguage;
 		SeasonsHoverCompatibility.Shutdown();
 		StationRepair.StopWorker();
@@ -173,6 +174,7 @@ public partial class DisplayModule : MonoBehaviour
 	{
 		Network.InteractionAuthority.ResetSession();
 		if (!instance) return;
+		NetworkPing.Reset();
 		ItemTooltip.ClearCache();
 		instance.wasEnabled = false;
 		MultiCraft.ResetSession();
@@ -180,7 +182,9 @@ public partial class DisplayModule : MonoBehaviour
 
 	internal static void Tick()
 	{
-		if (instance) instance.Refresh();
+		if (!instance) return;
+		instance.Refresh();
+		NetworkPing.Tick();
 	}
 
 	private void Refresh()

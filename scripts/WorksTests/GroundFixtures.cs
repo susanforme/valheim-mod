@@ -40,9 +40,14 @@ namespace UnityEngine
         public bool enabled=true, isTrigger, attachedRigidbody;
         public GameObject gameObject => part ??= new();
         private GameObject part;
-        public T GetComponent<T>() where T:class => Physics.Floor == null ? new Heightmap() as T : null;
+        public bool Terrain;
+        public T GetComponent<T>() where T:class => Terrain || Physics.Floor == null ? new Heightmap() as T : null;
         public Bounds bounds;
-        public T GetComponentInParent<T>() where T:class => Physics.Floor as T ?? Physics.Floor?.m_piece as T;
+        public T GetComponentInParent<T>() where T:class
+        {
+            Physics.SurfaceReads++;
+            return Terrain ? null : Physics.Floor as T ?? Physics.Floor?.m_piece as T;
+        }
     }
     class MeshCollider : Collider { public MeshCollider sharedMesh; }
     class SphereCollider : Collider { public Vector3 center; public float radius; }
@@ -50,6 +55,9 @@ namespace UnityEngine
     record struct RaycastHit(Collider collider, float distance, Vector3 normal, bool rigidbody);
     static partial class Physics
     {
+        private static readonly BoxCollider tile = new(), terrain = new() { Terrain = true };
+        public static int SurfaceReads, Rays, Overlaps;
+        public static float FloorY, Ridge;
         public static bool Seam, Upward;
         public static Func<Vector3,bool> Hole;
         public static float Depth = .05f;
@@ -58,11 +66,19 @@ namespace UnityEngine
         public static int RaycastNonAlloc(Vector3 pos, Vector3 down, RaycastHit[] hits, float range, int mask, QueryTriggerInteraction mode)
         {
             Samples.Add(pos);
-            hits[0] = new(new BoxCollider(), pos.y, new(0,Slope,0), Moving);
-            return Hole?.Invoke(pos) == true || Missing < 0 || Samples.Count == Missing || !Seam && Samples.Count == Missing + 1 && Missing > 0 || pos.y > range ? 0 : 1;
+            Rays++;
+            int count = 0;
+            float distance = pos.y - FloorY;
+            if (distance >= 0 && distance <= range && Hole?.Invoke(pos) != true && Missing >= 0 && Samples.Count != Missing &&
+                (Seam || Missing == 0 || Samples.Count != Missing + 1))
+                hits[count++] = new(tile, distance, new(0,Slope,0), Moving);
+            if (Ridge > 0 && distance >= Ridge && distance - Ridge <= range)
+                hits[count++] = new(terrain, distance - Ridge, new(0,.6f,0), false);
+            return count;
         }
         public static int OverlapBoxNonAlloc(Vector3 center, Vector3 extents, Collider[] result, Quaternion rot, int mask, QueryTriggerInteraction mode)
         {
+            Overlaps++;
             LastBox = center;
             result[0] = Neighbor ?? new BoxCollider();
             return Clipped ? 1 : 0;

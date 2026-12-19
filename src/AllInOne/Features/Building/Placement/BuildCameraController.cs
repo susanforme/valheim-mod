@@ -139,7 +139,7 @@ namespace BuildingPlacement
 
 		internal void Tick()
 		{
-			if (!Enabled.Value && Utils.InBuildMode()) Utils.DisableBuildMode();
+			if (BuildCameraActive && (!AllInOne.PlacementRules.Enabled || !Enabled.Value)) Utils.DisableBuildMode();
 			PickupBlockedHud.Update();
 		}
 
@@ -653,9 +653,10 @@ namespace BuildingPlacement
 			__instance.UpdatePlacement(takeInput: true, Time.deltaTime);
 		}
 
-		private static void Postfix(Player __instance)
+		[HarmonyPostfix]
+		private static void AllInOne_ToggleBuildCamera(Player __instance)
 		{
-			if (!AllInOne.Settings.Ready || !BuildCameraController.Enabled.Value ||
+			if (!AllInOne.PlacementRules.Enabled || !BuildCameraController.Enabled.Value ||
 				!Utils.IsLocalPlayer(in __instance) || !BuildCameraController.toggleBuildMode.Value.IsDown())
 			{
 				return;
@@ -1121,7 +1122,7 @@ namespace BuildingPlacement
 		{
 			if ((bool)Player.m_localPlayer)
 			{
-				return BuildCameraController.BuildCameraActive;
+				return BuildCameraController.BuildCameraActive && AllInOne.PlacementRules.Enabled;
 			}
 			return false;
 		}

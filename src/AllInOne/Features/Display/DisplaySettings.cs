@@ -9,6 +9,7 @@ namespace AllInOne.Display;
 public partial class DisplayModule
 {
 	public static ConfigEntry<bool> modEnabled;
+	internal static ConfigEntry<bool> showNetworkPing, showPacketLoss;
 	public static ConfigEntry<bool> nonlocalizedButtons;
 	public static ConfigEntry<bool> disableMinimap;
 	public static ConfigEntry<bool> fixStatusEffectAndForecastPosition;
@@ -220,6 +221,8 @@ public partial class DisplayModule
 	private static void ConfigInit()
 	{
 		modEnabled = AioSettings.Module("LittleUI - General", "Enabled", true, Loc.T("LittleUISettings.Little_UI_General"), Loc.T("LittleUISettings.Enable"), Loc.T("config.LittleUISettings.Enabled.help"), local: true);
+		showNetworkPing = AioSettings.Module("LittleUI - General", "ShowNetworkPing", true, Loc.T("LittleUISettings.Little_UI_General"), Loc.T("hud.network.show"), Loc.T("hud.network.show.help"), local: true);
+		showPacketLoss = AioSettings.Module("LittleUI - General", "ShowPacketLoss", true, Loc.T("LittleUISettings.Little_UI_General"), Loc.T("hud.network.graph"), Loc.T("hud.network.graph.help"), local: true);
 		nonlocalizedButtons = AioSettings.Module("LittleUI - General", "Nonlocalized button keys", true, Loc.T("LittleUISettings.Little_UI_General"), Loc.T("LittleUISettings.Nonlocalized_button_keys"), Loc.T("config.LittleUISettings.Nonlocalized_button_keys.help"), local: true);
 		disableMinimap = AioSettings.Module("LittleUI - General", "Disable minimap", false, Loc.T("LittleUISettings.Little_UI_General"), Loc.T("LittleUISettings.Disable_minimap"), Loc.T("config.LittleUISettings.Disable_minimap.help"), local: true);
 		fixStatusEffectAndForecastPosition = AioSettings.Module("LittleUI - General", "Status effects and forecast position fix", true, Loc.T("LittleUISettings.Little_UI_General"), Loc.T("LittleUISettings.Status_effects_and_forecast_position_fix"), Loc.T("config.LittleUISettings.Status_effects_and_forecast_position_fix.help"), local: true);

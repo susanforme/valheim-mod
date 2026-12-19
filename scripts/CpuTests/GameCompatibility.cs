@@ -261,7 +261,7 @@ static class GameCompatibility
                 ? target.GetMethod(name, declared | BindingFlags.Static)
                 : target.GetMethod(name, declared | BindingFlags.Instance | BindingFlags.Static);
             var (il, code) = Bindings.ReadBody(game, method, new DynamicMethod(name, typeof(void), Type.EmptyTypes));
-            var type = plugin.GetType("AllInOne." + patch, true);
+            var type = plugin.GetType("AllInOne." + patch) ?? plugin.GetType(patch, true);
             var apply = type.GetMethod(rewrite, declared | BindingFlags.Static);
             if (rewrite.StartsWith("AllInOne_") && !apply.IsDefined(typeof(HarmonyTranspiler)))
                 throw new Exception("Missing HarmonyTranspiler on " + apply);
@@ -297,9 +297,18 @@ static class GameCompatibility
                     result[divisor - 1].opcode != OpCodes.Dup || result[divisor + 1].opcode != OpCodes.Div)
                     throw new Exception("Near count not preserved for the game's burst calculation.");
             }
+            if (rewrite == "AllInOne_ResetBeforeSnap")
+            {
+                int i = result.FindIndex(op => op.operand is MethodInfo { Name: "ResetManualSnapPointToAuto" });
+                if (i < 0 || i + 3 >= result.Count || result[i + 1].opcode != OpCodes.Ldarg_0 ||
+                    result[i + 2].operand is not FieldInfo { Name: "m_tempSnapPoints1" } ||
+                    result[i + 3].operand is not MethodInfo { Name: "Clear" } || result[i + 1].labels.Count != 0)
+                    throw new Exception("Vanilla cycle-key branches must not bypass the conditional snap reset.");
+            }
             var callOwner = type.Name switch
             {
                 "Player_AutoPickup_PreventAutoPickupInExtraSlots" => plugin.GetType("AllInOne.InventoryFeatures.AutomaticPickup", true),
+                "Patch_Player_UpdatePlacementGhost_Tilt" => plugin.GetType("AllInOne.BuildTilt", true),
                 "Humanoid_Pickup" => plugin.GetType("AllInOne.InventoryFeatures.ManualPickup", true),
                 _ => type
             };
@@ -322,6 +331,9 @@ static class GameCompatibility
                     throw new Exception("Dangling branch in " + method);
             count++;
         }
+        Verify(typeof(Player), "UpdatePlacementGhost", "Patch_Player_UpdatePlacementGhost_Tilt", "AllInOne_TiltRotation", "Euler");
+        Verify(typeof(Player), "UpdatePlacementGhost", "ExtraSnapsMadeEasy.Patches.DisableVanillaManualSnapPatches",
+            "AllInOne_ResetBeforeSnap", "ResetManualSnapPointToAuto");
         Verify(typeof(InventoryGrid), "UpdateGui", "InventoryFeatures.EquipmentPanel+InventoryGrid_UpdateGui_UpdateSlotsOnDirty", "Transpiler", "SizeGrid");
         Verify(typeof(Player), "AutoPickup", "Storage.TrashModule+TrashItemPlayerPatches", "AutoPickupTranspiler", "ShouldAutoPickup");
         Verify(typeof(Player), "AutoPickup", "InventoryFeatures.InventoryInteraction+Player_AutoPickup_PreventAutoPickupInExtraSlots", "Transpiler", "CanAdd", "Weight");

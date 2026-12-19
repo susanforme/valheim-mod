@@ -1,8 +1,8 @@
-# AllInOne 48.1.23 性能设置与验证记录
+# AllInOne 48.1.24 性能设置与验证记录
 
 ## 安装与回退
 
-单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.1.23。
+单机、房主、加入者和无界面专服均安装同版主插件和预加载器，保留[现有依赖及版本](package/manifest.json)。退出游戏或停服，备份存档、配置和两个 DLL，按以下路径一同替换后重启。主插件版本应显示为 48.1.24。
 
 - `BepInEx/plugins/Anonymous-AllInOne/AllInOne.dll`
 - `BepInEx/patchers/Anonymous-AllInOne/AllInOne.Preloader.dll`
@@ -20,6 +20,14 @@ AllInOne 沿用设备暂停和箱子移交协议。ValheimWorks 独立维护投�
 | 客户端显示优化 | 开 | 本机。分帧更新草地和远景，减少远处灯光、地图和界面的重复计算。 |
 | 合批渲染建筑 | 开 | 本机。合并附近同材质的静态建筑，保留部件外观检查。 |
 | 日志级别 | 警告 | 选「调试」后，本机每 30 秒汇总有调用的项目，记录次数、累计和峰值耗时、检查量、命中及待处理量。各项统计范围不同，不能相加推算帧耗时。 |
+
+## 48.1.24 建筑放置与联机网络图表
+
+- 静止时，同一设备、位置、朝向和尺寸的支撑预览最多复用 0.1 秒。旋转、移动或确认时重新判定。离线模拟中，单底座在窗口内连续预览 60 次共执行 9 次射线检测、1 次碰撞查询。多支脚、接缝和遮挡会增加检测次数。
+- 扩展吸附点在查询时按实例生成。关闭「优化建筑放置」或切换世界会清除生成点和吸附状态，保留原生吸附点。
+- 联机图表每秒读取一次现有连接统计，不发送探测包。最近 30 次估算共用一个网格，最高柱代表 10% 及以上，旁边的数值保留实际估算。无有效样本时留空。关闭「显示网络延迟」即停止读取。根据 [Unity UI 优化建议](https://unity.com/how-to/unity-ui-optimization-tips)，单独使用子画布并关闭图表与文字的射线交互。
+- Steam 客户端显示与服务器的延迟，房主显示有效连接的平均值。按 [Valve 连接质量定义](https://github.com/ValveSoftware/GameNetworkingSockets/blob/master/include/steam/steamnetworkingtypes.h) 从对端收到的包估算发送方向的丢包，可能包含乱序包。跨平台联机显示到中继的延迟，按 [PlayFab Party 统计](https://learn.microsoft.com/en-us/xbox/playfab/multiplayer/networking/reference/enums/partynetworkstatistic) 的发送和丢失计数增量估算丢包率。
+- 离线 .NET 测试中，10 万次采样计算和历史记录更新新增托管分配为 0 字节。未计入游戏网络接口、跨平台 SDK、Unity 图形和文字绘制。实机帧耗和联机表现仍需验证。
 
 ## 48.1.17 整合包 v1.0.64
 

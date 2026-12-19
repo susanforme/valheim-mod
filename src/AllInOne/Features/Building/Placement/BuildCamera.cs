@@ -5,15 +5,16 @@ namespace AllInOne;
 
 internal static class BuildCamera
 {
-	internal static bool IsActive => BuildingPlacement.BuildCameraController.BuildCameraActive;
+	internal static bool IsActive => PlacementRules.Enabled && BuildingPlacement.BuildCameraController.BuildCameraActive;
 }
 
 [HarmonyPatch(typeof(Location), "IsInsideNoBuildLocation")]
 internal static class Patch_Location_IsInsideNoBuildLocation
 {
-	private static bool Prefix(ref bool __result)
+	[HarmonyPrefix]
+	private static bool AllInOne_AllowBuilding(ref bool __result)
 	{
-		if (AllInOnePlugin.BuildInNoBuildZones == null || !AllInOnePlugin.BuildInNoBuildZones.Value)
+		if (!PlacementRules.Enabled || AllInOnePlugin.BuildInNoBuildZones?.Value != true)
 		{
 			return true;
 		}

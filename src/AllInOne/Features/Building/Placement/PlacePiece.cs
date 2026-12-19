@@ -113,12 +113,12 @@ namespace BuildingPieces.Functions
 
 		[HarmonyPostfix]
 		[HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
-		private static void UpdatePlacementGhostPostfix(Player __instance)
+		private static void AllInOne_UpdatePlacementGhost(Player __instance)
 		{
 			PrefabConfig prefabConfig;
 			if (__instance.m_placementGhost == null)
 			{
-				if ((bool)__instance.m_placementMarkerInstance)
+				if (AllInOne.PlacementRules.Enabled && __instance.m_placementMarkerInstance)
 				{
 					__instance.m_placementMarkerInstance.SetActive(value: false);
 				}

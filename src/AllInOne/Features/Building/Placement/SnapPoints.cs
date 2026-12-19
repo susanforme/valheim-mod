@@ -218,6 +218,13 @@ namespace BuildingPieces.SnapPoints
 			return $"{LocalPosition} [{Name}]";
 		}
 	}
+	// Stored on the custom prefab so Unity remaps the references when cloning it.
+	// Vanilla scans only tagged children, independently of their active state.
+	internal sealed class SupplementalPoints : MonoBehaviour
+	{
+		public List<Transform> Points = new();
+	}
+
 	internal static class SnapPointManager
 	{
 		private static readonly Dictionary<string, Vector3> Corners = new Dictionary<string, Vector3>
@@ -337,7 +344,9 @@ namespace BuildingPieces.SnapPoints
 			GameObject gameObject = new GameObject(snapPointName);
 			gameObject.transform.parent = prefab.transform;
 			gameObject.transform.localPosition = pos;
-			gameObject.tag = "snappoint";
+			if (!prefab.TryGetComponent<SupplementalPoints>(out var custom))
+				custom = prefab.AddComponent<SupplementalPoints>();
+			custom.Points.Add(gameObject.transform);
 			gameObject.SetActive(value: false);
 		}
 

@@ -14,9 +14,10 @@ internal static class Patch_WearNTear_HaveSupport
 	private static readonly int LegacySupportHash = SaveKeys.LegacyBlueprintNoSupport.GetStableHashCode();
 	internal static readonly int NoSupportHash = SaveKeys.BlueprintNoSupport.GetStableHashCode();
 
-	private static void Postfix(WearNTear __instance, ref bool __result)
+	[HarmonyPostfix]
+	private static void AllInOne_CheckSupport(WearNTear __instance, ref bool __result)
 	{
-		if (__result || !Settings.Ready)
+		if (__result || !PlacementRules.Enabled)
 		{
 			return;
 		}
@@ -318,7 +319,7 @@ internal static partial class BlueprintTool
 		if (component && component.IsValid() && component.IsOwner())
 		{
 			gameObject.GetComponent<Piece>().SetCreator(Player.m_localPlayer.GetPlayerID(), PlatformUserID.None);
-			component.GetZDO().Set(Patch_WearNTear_HaveSupport.NoSupportHash, value: true);
+			if (PlacementRules.Enabled) component.GetZDO().Set(Patch_WearNTear_HaveSupport.NoSupportHash, value: true);
 		}
 		PrivateArea component2 = gameObject.GetComponent<PrivateArea>();
 		if (component2 != null && Game.instance != null)
