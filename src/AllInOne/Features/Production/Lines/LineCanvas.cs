@@ -97,10 +97,14 @@ internal sealed class LineCanvas : IDisposable
         }
     }
 
-    private const float PitchX = 210, PitchY = 148, MinZoom = .38f;
+    private const float PitchX = 224, PitchY = 174, MinZoom = .58f;
     private readonly RectTransform root;
     private readonly LineCanvasSurface surface;
     private readonly Canvas canvas;
+    private readonly LineCanvasSurface.Preview wire;
+    private ZDOID start, target;
+    private bool reverse;
+    internal bool Wiring => start != default;
     private readonly Action<ZDOID> select;
     private readonly List<Node> nodes = new();
     private readonly List<Edge> edges = new();
@@ -115,7 +119,7 @@ internal sealed class LineCanvas : IDisposable
     private ZDOID selected;
     private bool fold = true, fitted = true;
     private bool[] highlight;
-    private string[] names, counts;
+    private string[] names;
     private string expand;
 
     internal LineCanvas(RectTransform viewport, Action<ZDOID> select)
@@ -128,12 +132,18 @@ internal sealed class LineCanvas : IDisposable
         canvas = root.GetComponentInParent<Canvas>().rootCanvas;
         surface = root.gameObject.AddComponent<LineCanvasSurface>();
         surface.Graph = this;
+        var overlay = Rect(viewport, "Wire", 0, 0, 0, 0);
+        overlay.anchorMin = Vector2.zero;
+        overlay.anchorMax = Vector2.one;
+        wire = overlay.gameObject.AddComponent<LineCanvasSurface.Preview>();
+        wire.raycastTarget = wire.enabled = false;
     }
 
     public void Dispose()
     {
         if (!root) return;
         surface.Graph = null;
+        UnityEngine.Object.Destroy(wire.gameObject);
         root.gameObject.SetActive(false);
         UnityEngine.Object.Destroy(root.gameObject);
     }
@@ -148,7 +158,7 @@ internal sealed class LineCanvas : IDisposable
             {
                 var a = nodes[i];
                 var b = stations[i];
-                topology |= a.Id != b.Id || a.Prefab != b.Prefab;
+                topology |= a.Id != b.Id || a.Prefab != b.Prefab || (a.Name == a.TypeName) != (b.Name == b.TypeName);
                 update |= a.Name != b.Name || a.Paused != b.Paused || a.Status != b.Status ||
                     a.TypeName != b.TypeName || a.Icon != b.Icon;
             }
@@ -189,12 +199,77 @@ internal sealed class LineCanvas : IDisposable
 
     private void Arrange()
     {
+        CancelWire();
+        // Never hide a custom name inside a stack of identical machines.
         var prefabs = new int[nodes.Count];
-        for (int i = 0; i < nodes.Count; ++i) prefabs[i] = nodes[i].Prefab;
+        for (int i = 0; i < nodes.Count; ++i)
+            if (nodes[i].Name == nodes[i].TypeName) prefabs[i] = nodes[i].Prefab;
         layout = new LineCanvasLayout(prefabs, links, fold);
         highlight = new bool[layout.Slots.Count];
         names = new string[layout.Slots.Count];
-        counts = new string[layout.Slots.Count];
+    }
+
+    private ZDOID Hit(Vector2 cursor, out Vector2 center)
+    {
+        center = default;
+        if (!root.rect.Contains(new Vector2(cursor.x, -cursor.y))) return default;
+        foreach (var tile in tiles)
+        {
+            if (!tile.Root.gameObject.activeSelf) break;
+            var p = tile.Root.anchoredPosition;
+            center = new Vector2(p.x, -p.y);
+            var distance = cursor - center;
+            if (Mathf.Abs(distance.x) > surface.Radius + 14 || Mathf.Abs(distance.y) > surface.Radius) continue;
+            var members = layout.Slots[tile.Slot].Members;
+            if (members.Count == 1) return nodes[members[0]].Id;
+            break;
+        }
+        return default;
+    }
+
+    internal void BeginWire(Vector2 cursor)
+    {
+        if (!CanWire) return;
+        start = Hit(cursor, out var center);
+        if (!Wiring) return;
+        // Body or right port supplies. Dragging the left port chooses an upstream source.
+        reverse = cursor.x < center.x - surface.Radius + 14;
+        wire.From = wire.To = center + Vector2.right * (reverse ? -surface.Radius : surface.Radius);
+        wire.color = new Color(1f, .73f, .23f);
+        wire.enabled = true;
+    }
+
+    internal void DragWire(Vector2 cursor)
+    {
+        var id = Hit(cursor, out var center);
+        if (id == start) id = default;
+        if (target != id)
+        {
+            target = id;
+            wire.color = id == default ? new Color(1f, .73f, .23f) :
+                (reverse ? CanConnect(id, start) : CanConnect(start, id)) ?
+                    new Color(.42f, 1f, .72f) : new Color(1f, .35f, .2f);
+        }
+        var end = id == default ? cursor : center + Vector2.right * (reverse ? surface.Radius : -surface.Radius);
+        if (reverse) wire.From = end;
+        else wire.To = end;
+        wire.SetVerticesDirty();
+    }
+
+    internal void EndWire(Vector2 cursor)
+    {
+        var id = Hit(cursor, out _);
+        var source = start;
+        CancelWire();
+        if (!Active || id == default || id == source) return;
+        if (reverse) Connect(id, source);
+        else Connect(source, id);
+    }
+
+    internal void CancelWire()
+    {
+        start = target = default;
+        if (wire) wire.enabled = false;
     }
 
     private void Click(int slot)
@@ -252,7 +327,7 @@ internal sealed class LineCanvas : IDisposable
         {
             zoom = Mathf.Clamp(Mathf.Min(size.x / extent.x, size.y / extent.y), MinZoom, 1f);
             offset = (size - extent * zoom) * .5f;
-            // If even the icon-only view overflows, keep a real node visible.
+            // If the minimum readable view overflows, keep a real node visible.
             if (layout.Slots.Count > 0 && (offset.x < 0 || offset.y < 0))
             {
                 var center = size * .5f - Position(Math.Max(0, active)) * zoom;
@@ -266,6 +341,10 @@ internal sealed class LineCanvas : IDisposable
         var gold = Jotunn.Managers.GUIManager.Instance.ValheimOrange;
         Array.Clear(highlight, 0, highlight.Length);
         surface.Paths.Clear();
+        surface.Ports.Clear();
+        surface.Origin = offset;
+        surface.Step = 28 * zoom;
+        surface.Radius = diameter * .5f + 9;
         int used = 0;
         foreach (var link in layout.Links)
         {
@@ -273,15 +352,18 @@ internal sealed class LineCanvas : IDisposable
             if (related) highlight[link.From] = highlight[link.To] = true;
             var a = Position(link.From) * zoom + offset;
             var b = Position(link.To) * zoom + offset;
-            if (Mathf.Max(a.x, b.x) < 0 || Mathf.Min(a.x, b.x) > size.x ||
-                Mathf.Max(a.y, b.y) < 0 || Mathf.Min(a.y, b.y) > size.y) continue;
+            bool bypass = layout.Slots[link.To].Column != layout.Slots[link.From].Column + 1;
+            if (Mathf.Max(a.x, b.x) < -110 || Mathf.Min(a.x, b.x) > size.x + 110 ||
+                Mathf.Max(a.y, b.y) < 0 || !bypass && Mathf.Min(a.y, b.y) > size.y) continue;
             bool dim = active >= 0 && !related;
-            var color = dim ? new Color(.88f, .73f, .47f, .35f) : related ? gold : new Color(1f, .85f, .55f);
-            var route = new LineCanvasSurface.Path(a, b, diameter, color);
+            Color color = dim ? new Color(.88f, .73f, .47f, .38f) :
+                active == link.To ? new Color(.45f, .9f, .9f) : related ? gold : new Color(1f, .85f, .55f);
+            float? lane = bypass ? offset.y + (layout.Slots[link.From].Top * PitchY + 16) * zoom : null;
+            var route = new LineCanvasSurface.Path(a, b, surface.Radius, color, lane);
             surface.Paths.Add(route);
             var item = items[link.Edge];
             var p = route.Center;
-            if (!item || zoom < .65f || p.x < -20 || p.y < -20 || p.x > size.x + 20 || p.y > size.y + 20) continue;
+            if (!item || bypass || zoom < .7f || p.x < -20 || p.y < -20 || p.x > size.x + 20 || p.y > size.y + 20) continue;
             if (used == badges.Count)
             {
                 var rect = Rect(root, "Product", 0, 0, 34, 34);
@@ -312,6 +394,7 @@ internal sealed class LineCanvas : IDisposable
             var members = layout.Slots[i].Members;
             var model = nodes[members[0]];
             bool group = members.Count > 1, dim = active >= 0 && !highlight[i] && active != i;
+            if (!group) surface.Ports.Add(p);
             tile.Slot = i;
             tile.Root.anchoredPosition = new Vector2(p.x, -p.y);
             tile.Root.sizeDelta = Vector2.one * diameter;
@@ -320,12 +403,11 @@ internal sealed class LineCanvas : IDisposable
             tile.Icon.enabled = model.Icon;
             tile.Icon.color = model.Paused && !group ? Color.gray : dim ? new Color(1, 1, 1, .55f) : Color.white;
             var label = tile.Caption;
-            label.enabled = zoom >= .68f || active == i || group || !model.Icon;
-            label.rectTransform.sizeDelta = new Vector2(PitchX * zoom - 6, 34);
+            label.rectTransform.sizeDelta = new Vector2(PitchX * zoom - 8, 34);
             label.color = active == i ? gold : dim ? Color.gray : Color.white;
-            label.fontSize = font;
+            label.fontSize = Mathf.Min(font, 32 * zoom);
             string name = group ? names[i] ??= Loc.T("line.groupCount", model.TypeName ?? model.Name, members.Count) : model.Name;
-            label.text = group && zoom < .85f ? counts[i] ??= members.Count.ToString() : name;
+            label.text = name;
             if (tile.Tip)
             {
                 tile.Tip.m_topic = name.Replace("<", "‹").Replace(">", "›");

@@ -1,6 +1,7 @@
 using UnityEngine;
 namespace HarmonyLib
 {
+    class HarmonyPrefixAttribute : Attribute { }
     class HarmonyPatchAttribute(Type target, string name) : Attribute
     {
         public string Target => target.Name + "." + name;

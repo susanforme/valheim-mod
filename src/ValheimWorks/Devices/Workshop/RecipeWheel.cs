@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using HarmonyLib;
 using UnityEngine;
 using Valheim.UI;
 
@@ -9,6 +10,29 @@ namespace ValheimWorks;
 // The wheel is a single client component. No per-station canvas or idle Update.
 public sealed class RecipeWheel : MonoBehaviour, IRadialConfig
 {
+    // Player.HandleRadialInput has already checked keyboard/controller bindings,
+    // input focus and the controller hold delay. Only redirect the HUD's root
+    // page. A submenu, emote, or a wheel opened by another mod retains its action.
+    [HarmonyPatch(typeof(RadialBase), nameof(RadialBase.Open))]
+    private static class FocusedRecipe
+    {
+        [HarmonyPrefix]
+        private static bool ValheimWorks_OpenRecipe(RadialBase __instance, IRadialConfig __0)
+        {
+            if (!instance || !Hud.instance || __instance != Hud.instance.m_radialMenu ||
+                !ReferenceEquals(__0, Hud.instance.m_config) || __instance.Active ||
+                !__instance.CanOpen || ZInput.GetButton("OpenEmote")) return true;
+            var player = Player.m_localPlayer;
+            var hover = player ? player.GetHoverObject() : null;
+            var station = hover ? hover.GetComponentInParent<WorkshopStation>() : null;
+            if (!station || !station.HasWheel) return true;
+            Open(station, player);
+            // A held controller button requests Open every frame until consumed.
+            if (!__instance.Active) __instance.CanOpen = false;
+            return false;
+        }
+    }
+
     // RadialBase initializes controls, history and death handling only for an
     // OpenRadialConfig. Redirect that entry to our own page, leaving HUD defaults alone.
     private sealed class Entry : OpenRadialConfig, IRadialConfig
@@ -34,6 +58,7 @@ public sealed class RecipeWheel : MonoBehaviour, IRadialConfig
     private readonly List<WorkRecipe> choices = new();
     private Entry entry;
     private RadialBase menu;
+    private Hud checkedHud;
     private WorkshopStation target;
     private Player actor;
     private int page, perPage;
@@ -59,9 +84,23 @@ public sealed class RecipeWheel : MonoBehaviour, IRadialConfig
 
     internal static void Open(WorkshopStation station, Player player)
     {
-        if (!instance || !station || !player || player != Player.m_localPlayer || !Plugin.Ready ||
-            station.Kind is not (WorkKind.Kettle or WorkKind.Prep) || !Hud.instance ||
-            !Hud.instance.m_radialMenu || Hud.InRadial() || !RadialData.SO) return;
+        if (!instance || !station || !player || player != Player.m_localPlayer || !station.HasWheel ||
+            !Hud.instance || Hud.InRadial() || Hud.IsPieceSelectionVisible() || !player.TakeInput()) return;
+        if (!Plugin.Ready || station.Record == null) { WorkDevice.Notify("$vw_sync"); return; }
+        if (!PrivateArea.CheckAccess(station.transform.position)) return;
+        // Some HUDs keep the native initializer inactive until the first
+        // vanilla wheel opens. Recover its loaded settings once per HUD.
+        if (!RadialData.SO && instance.checkedHud != Hud.instance)
+        {
+            instance.checkedHud = Hud.instance;
+            var settings = Resources.FindObjectsOfTypeAll<RadialDataSO>();
+            if (settings.Length == 1) RadialData.Init(settings[0]);
+        }
+        if (!Hud.instance.m_radialMenu || !RadialData.SO)
+        {
+            player.Message(MessageHud.MessageType.Center, Loc.T("wheel.missing"));
+            return;
+        }
         instance.Show(station, player);
     }
 
@@ -97,9 +136,14 @@ public sealed class RecipeWheel : MonoBehaviour, IRadialConfig
             Reset();
             return;
         }
+        // Vanilla GetClose treats the opening key as a second press if the
+        // radial's Update runs after Player.Update in the same frame.
+        int opened = Time.frameCount;
+        var close = menu.GetClose;
+        menu.GetClose = () => Time.frameCount != opened && close();
         // A controller can bind Use and radial confirmation to the same button.
         var confirm = menu.GetConfirm;
-        bool waiting = true;
+        bool waiting = ZInput.GetButton("Use") || ZInput.GetButton("JoyUse");
         menu.GetConfirm = () =>
         {
             if (!waiting) return confirm();
@@ -178,7 +222,8 @@ public sealed class RecipeWheel : MonoBehaviour, IRadialConfig
     }
 
     private bool Valid() => Plugin.Ready && actor && actor == Player.m_localPlayer && !actor.IsDead() &&
-        !actor.IsTeleporting() && target && (actor.transform.position - target.transform.position).sqrMagnitude <= 36f;
+        !actor.IsTeleporting() && target && target.Record != null &&
+        FeedProtocol.Near(actor.transform.position, target.transform.position);
 
     private void Update()
     {

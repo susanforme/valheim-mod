@@ -88,7 +88,7 @@ internal static class LinePorts
                     foreach (var r in s.m_conversion)
                         if (r?.m_from == item && r.m_to)
                             return new Intake(Port.Ore, z.GetInt(ZDOVars.s_queued), Mathf.RoundToInt(s.m_maxOre * Production.Capacity));
-                    if (ExtendedFurnace(s) && item.gameObject.name is "CopperOre" or "IronScrap" or "SilverOre" or "TinOre" or "CopperScrap" or "IronOre")
+                    if (ExtraOre(s, item.gameObject.name))
                         return new Intake(Port.Ore, z.GetInt(ZDOVars.s_queued), Mathf.RoundToInt(s.m_maxOre * Production.Capacity));
                     break;
                 case CookingStation c when !c.m_recordCrafter:
@@ -168,6 +168,9 @@ internal static class LinePorts
     // Extra conversions are added to live instances in Awake, not the prefab.
     private static bool ExtendedFurnace(Smelter s) => s.m_name == "$piece_blastfurnace" && Settings.StationRules &&
         D._enableBlastFurnace.Value == Toggle.On && D._blastfurnaceAllowAllOres.Value == Toggle.On;
+
+    internal static bool ExtraOre(Smelter furnace, string input) => ExtendedFurnace(furnace) &&
+        input is "CopperOre" or "IronScrap" or "SilverOre" or "TinOre" or "CopperScrap" or "IronOre";
 
     private static readonly string[] ExtraProducts = { "Copper", "Iron", "Silver", "Tin" };
 

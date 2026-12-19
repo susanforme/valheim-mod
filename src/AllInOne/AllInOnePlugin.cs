@@ -87,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.2.0";
+	public const string PluginVersion = "48.3.0";
 
 	internal static ModLog Log;
 
@@ -618,6 +618,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		CommunityPatch.ZdoReads.Poll();
 		CommunityPatch.TerrainJobs.Poll();
 		PeerSession.Tick();
+		Display.PlayerLatency.Tick();
 		LineNetwork.Tick();
 		StationToggle.Tick();
 		CraftingModule.Tick();

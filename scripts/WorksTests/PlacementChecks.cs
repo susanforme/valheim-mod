@@ -97,6 +97,8 @@ static class PlacementChecks
 
 class Piece : MonoBehaviour
 {
+    public string m_name = "Station";
+    public object m_icon = new();
     [Flags] public enum UsageTagFlags { Floor=1, Wall=2, Roof=4, Stairs=8, Doors=16, Lighting=32, Crafting=64 }
     public enum PieceCategory { Misc, Crafting, Furniture }
     public UsageTagFlags m_usage;
@@ -149,6 +151,8 @@ namespace UnityEngine
         public Piece Piece = new();
         public Player Actor;
         public T[] GetComponentsInChildren<T>(bool all) => Piece.Scripts.OfType<T>().ToArray();
+        public T GetComponentInChildren<T>(bool all) => Piece.Scripts.OfType<T>().FirstOrDefault();
+        public void SetActive(bool active) => activeSelf = active;
         public int layer;
         public void GetComponentsInChildren(bool all, List<Collider> list)
         {
@@ -159,7 +163,7 @@ namespace UnityEngine
         public bool activeSelf = true, activeInHierarchy = true;
         public GameObject() { Piece.gameObject = this; Wear.m_piece = Piece; }
         public T GetComponent<T>() where T:class => Wear as T ?? Piece as T;
-        public bool TryGetComponent<T>(out T result) where T:class => (result = Piece as T ?? Actor as T) != null || Wear.TryGetComponent(out result);
+        public bool TryGetComponent<T>(out T result) where T:class => (result = Piece as T ?? Actor as T ?? Wear as T) != null || Wear.TryGetComponent(out result);
     }
     class BoxCollider : Collider
     {

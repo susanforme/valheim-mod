@@ -253,6 +253,15 @@ internal static class KeyHintPatches
 [HarmonyPatch]
 internal static class UIPatches
 {
+	[HarmonyPostfix, HarmonyPatch(typeof(Hud), "SetupPieceInfo")]
+	private static void AllInOne_GridShortage(Hud __instance, Piece piece)
+	{
+		if (!ModContext.config.ModActive || !ModUtils.HoldingCultivator || !PlacementState.PlacementGhost ||
+			!piece || piece != Player.m_localPlayer.GetSelectedPiece() || GhostGrid.Rebuilding ||
+			GhostGrid.MaxActiveGhosts < 1 || GhostGrid.Affordable > GhostGrid.MaxActiveGhosts) return;
+		__instance.m_pieceDescription.text += "\n" + Loc.T("Planting.gridShortage", GhostGrid.MaxActiveGhosts + 1, GhostGrid.Affordable);
+	}
+
 	[HarmonyPatch(typeof(InventoryGui), "SetupRequirement")]
 	[HarmonyPriority(0)]
 	private static void Postfix(Transform elementRoot, Piece.Requirement req)

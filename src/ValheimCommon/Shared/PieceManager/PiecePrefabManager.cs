@@ -39,7 +39,7 @@ public static class PiecePrefabManager
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNet), "Awake"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(AdminSyncing), "AdminStatusSync")));
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNetScene), "Awake"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PiecePrefabManager), "Patch_ZNetSceneAwake")));
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(ZNetScene), "Awake"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PiecePrefabManager), "RefFixPatch_ZNetSceneAwake")));
-		harmony.Patch(AccessTools.Constructor(typeof(ByUsagePieceList), new Type[1] { typeof(string) }), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PiecePrefabManager), "ByUsagePieceList_Postfix")));
+		harmony.Patch(AccessTools.Constructor(typeof(ByUsagePieceList), new Type[1] { typeof(string) }), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PiecePrefabManager), nameof(ValheimCommon_AddUsageTags))));
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(PieceTable), "UpdateAvailable"), null, null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PiecePrefabManager), "UpdateAvailable_Transpiler")));
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(PieceTable), "UpdateAvailable"), new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PiecePrefabManager), "UpdateAvailable_Prefix")));
 		harmony.Patch(AccessTools.DeclaredMethod(typeof(Player), "SetPlaceMode"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(PiecePrefabManager), "Patch_SetPlaceMode")));
@@ -147,8 +147,7 @@ public static class PiecePrefabManager
 		}
 		result = (Piece.PieceCategory)(pieceCategoriesMap.Count - 1);
 		PieceCategories[name] = result;
-		string categoryToken = GetCategoryToken(name);
-		Localization.instance.AddWord(categoryToken, name);
+		EnsureCategoryToken(name);
 		return result;
 	}
 
@@ -194,12 +193,13 @@ public static class PiecePrefabManager
 		CustomUsageTags[name] = value;
 		if (Localization.m_instance != null)
 		{
-			Localization.instance.AddWord(GetCategoryToken(name), name);
+			EnsureCategoryToken(name);
 		}
 		return value;
 	}
 
-	private static void ByUsagePieceList_Postfix(ByUsagePieceList __instance)
+	[HarmonyPostfix]
+	private static void ValheimCommon_AddUsageTags(ByUsagePieceList __instance)
 	{
 		if (CustomUsageTags.Count == 0)
 		{
@@ -219,10 +219,8 @@ public static class PiecePrefabManager
 		Array.Resize(ref array, num + list.Count);
 		foreach (KeyValuePair<string, Piece.UsageTagFlags> item in list)
 		{
-			string categoryToken = GetCategoryToken(item.Key);
-			Localization.instance.AddWord(categoryToken, item.Key);
 			tags[num] = item.Value;
-			array[num] = "$" + categoryToken;
+			array[num] = "$" + EnsureCategoryToken(item.Key);
 			num++;
 		}
 		fieldInfo.SetValue(__instance, tags);
@@ -487,10 +485,19 @@ public static class PiecePrefabManager
 		}
 	}
 
+	private static string EnsureCategoryToken(string name)
+	{
+		// Category names are configuration IDs. Only use them as labels for untranslated custom categories.
+		string token = GetCategoryToken(name);
+		if (!Localization.instance.m_translations.ContainsKey(token))
+			Localization.instance.AddWord(token, name);
+		return token;
+	}
+
 	private static string GetCategoryToken(string name)
 	{
 		char[] endChars = Localization.instance.m_endChars;
-		string text = string.Concat(name.ToLower().Split(endChars));
+		string text = string.Concat(name.ToLowerInvariant().Split(endChars));
 		return "piecemanager_cat_" + text;
 	}
 

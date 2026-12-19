@@ -41,7 +41,7 @@ internal static class PlayerListWindow
 	{
 		if ((IsOpen || !GameplayWindows.AnyOpen) && !ConfigActions.ManagerOpen && !BuildCamera.IsActive && Player.m_localPlayer != null && !Player.m_localPlayer.IsDead() && AllInOnePlugin.TeleportPlayerEnabled.Value && (Chat.instance == null || !Chat.instance.HasFocus()) && !Console.IsVisible())
 		{
-			return !TextInput.IsVisible();
+			return !TextInput.IsVisible() && !Hud.InRadial();
 		}
 		return false;
 	}

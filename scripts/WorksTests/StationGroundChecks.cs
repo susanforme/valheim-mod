@@ -22,18 +22,28 @@ static class StationGroundChecks
         DevicePlacement.GroundOnly = () => StationGround.Enabled;
         WorksAutomation.Footprint = p => p == piece ? ghost.Wear.Device.Feet : default;
 
-        void Place(Player.PlacementStatus expected, Player.PlacementStatus initial = Player.PlacementStatus.Valid, bool confirm = true)
+        void Place(Player.PlacementStatus expected, Player.PlacementStatus initial = Player.PlacementStatus.Valid,
+            bool confirm = true, Vector3? snap = null, bool useSnap = false, int manual = -1)
         {
             Physics.Samples.Clear();
-            object[] before = [ghost,null];
+            object[] before = [ghost,confirm,null];
             Patch(preview,"PrepareGround").Invoke(null,before);
             if (StationGround.Enabled) Check(!piece.m_notOnWood && !piece.m_groundOnly, "Wood still excluded");
             else Check(piece.m_notOnWood && piece.m_groundOnly, "Applied custom surface rules before sync or while disabled");
-            object[] check = [before[1],confirm,initial];
+            var original = piece.position;
+            if (snap is { } point)
+            {
+                object[] args = [ghost,manual,piece,piece,new Transform { position = point },true];
+                Patch(typeof(StationAutoSnap),"CheckSnap").Invoke(null,args);
+                Check((bool)args[5] == useSnap, "Unexpected floor snap");
+                if (useSnap) piece.Body[0].position = piece.position = point;
+            }
+            object[] check = [before[2],confirm,initial];
             Patch(preview,"CheckGround").Invoke(null,check);
             object[] after = [ghost,check[2]];
             PatchDevice("CheckFooting", after);
-            Patch(preview,"RestoreGround").Invoke(null,[before[1]]);
+            Patch(preview,"RestoreGround").Invoke(null,[before[2]]);
+            piece.Body[0].position = piece.position = original;
             Check(piece.m_notOnWood && piece.m_groundOnly, "Ghost flags leaked");
             Check((Player.PlacementStatus)after[1] == expected, "Placement changed unexpectedly");
         }
@@ -96,6 +106,28 @@ static class StationGroundChecks
         Place(invalid);
         Physics.Floor.m_supports = true;
         Physics.Ridge = 0;
+        Physics.Hole = p => Math.Abs(p.x - p.z) < .02f;
+        Place(valid); // The first seam probe runs parallel to this diagonal join.
+        Physics.Hole = null;
+        var sunk = new Vector3(.25f,-.1f,0);
+        var level = new Vector3(.25f,0,0);
+        Physics.Clipped = Physics.Upward = true;
+        Physics.Depth = .1f;
+        Physics.Neighbor = Physics.Tile;
+        Place(valid,snap:sunk); // Snap embeds the base, cursor is on the deck.
+        Place(invalid,snap:sunk,useSnap:true,manual:0); // Explicit snap remains explicit.
+        Physics.Depth = .05f;
+        Physics.Neighbor = null;
+        Physics.Clipped = Physics.Upward = false;
+        Physics.Rays = 0;
+        Place(valid,confirm:false,snap:level,useSnap:true);
+        Place(valid,confirm:false,snap:level,useSnap:true);
+        Check(Physics.Rays == 9, "Valid snap scanned twice or lost stationary cache");
+        Physics.Hole = p => p.x > 1.45f;
+        Place(valid,snap:level); // A click must reject the previously valid overhang.
+        Physics.Hole = null;
+        Place(valid,snap:new(0,.2f,0)); // Ignore hovering snaps.
+        Place(Player.PlacementStatus.PrivateZone,Player.PlacementStatus.PrivateZone,snap:sunk,useSnap:true);
         Physics.Floor.m_piece.m_usage = default;
         Console.WriteLine("Raised extensions, uneven terrain, second storey, moves, plans and stationary preview budget passed.");
         foreach (var kind in Enum.GetValues<WorkKind>())
@@ -159,7 +191,7 @@ static class StationGroundChecks
         }
         var fire = new GameObject { name = "fire_pit" };
         fire.Piece.m_clipEverything = fire.Piece.m_notOnWood = fire.Piece.m_groundOnly = fire.Piece.m_groundPiece = true;
-        object[] state = [fire, null];
+        object[] state = [fire, false, null];
         Patch(preview,"PrepareGround").Invoke(null,state);
         Check(fire.Piece.m_clipGround && !fire.Piece.m_clipEverything && !fire.Piece.m_groundPiece && !fire.Piece.m_notOnWood, "Campfire still needs terrain");
         Physics.Samples.Clear();
@@ -168,17 +200,17 @@ static class StationGroundChecks
         Physics.Missing = -1;
         Check(!StationGround.For(fire.Piece).CanPlace(fire.Piece), "Floating campfire");
         Physics.Missing = 0;
-        Patch(preview,"RestoreGround").Invoke(null,[state[1]]);
+        Patch(preview,"RestoreGround").Invoke(null,[state[2]]);
         Check(fire.Piece.m_groundPiece && fire.Piece.m_notOnWood && fire.Piece.m_groundOnly &&
             !fire.Piece.m_clipGround && fire.Piece.m_clipEverything, "Campfire flags leaked");
         var firePlan = new GameObject { name = "fire_pit_planned" };
         firePlan.Piece.m_groundPiece = firePlan.Piece.m_notOnWood = true;
         PlanBuild.Plans.PlanDB.Instance.Plans[firePlan.name] = fire.Piece;
-        object[] planState = [firePlan,null];
+        object[] planState = [firePlan,false,null];
         Patch(preview,"PrepareGround").Invoke(null,planState);
         Check(!firePlan.Piece.m_groundPiece && firePlan.Piece.m_clipGround && !firePlan.Piece.m_notOnWood,
             "Plan lost the original campfire placement mode");
-        Patch(preview,"RestoreGround").Invoke(null,[planState[1]]);
+        Patch(preview,"RestoreGround").Invoke(null,[planState[2]]);
         Check(firePlan.Piece.m_groundPiece && firePlan.Piece.m_notOnWood, "Plan flags leaked");
         PlanBuild.Plans.PlanDB.Instance.Plans.Clear();
         MoveChecks.Run();
@@ -199,10 +231,10 @@ static class StationGroundChecks
         StationGround.Reset();
         Place(invalid);
         Physics.Rays = 0;
-        object[] off = [fire,null];
+        object[] off = [fire,false,null];
         Patch(preview,"PrepareGround").Invoke(null,off);
         Check(fire.Piece.m_groundPiece && fire.Piece.m_notOnWood && fire.Piece.m_clipEverything, "Disabled preview changed campfire");
-        object[] afterOff = [off[1],true,valid];
+        object[] afterOff = [off[2],true,valid];
         Patch(preview,"CheckGround").Invoke(null,afterOff);
         Check((Player.PlacementStatus)afterOff[2] == valid && Physics.Rays == 0, "Disabled mode changed vanilla result");
         object[] support = [ghost.Wear,false];

@@ -34,7 +34,7 @@ internal static class GhostStatus
 		}
 	};
 
-	internal static Status EvaluateStatus(GameObject ghost, Status baseStatus = Status.Healthy)
+	internal static Status EvaluateStatus(GameObject ghost)
 	{
 		Piece piece;
 		Plant plant;
@@ -55,7 +55,7 @@ internal static class GhostStatus
 		{
 			return Status.Invalid;
 		}
-		if ((plant?.m_needCultivatedGround ?? piece.m_cultivatedGroundOnly) && !heightmap.IsCultivated(position))
+		if ((piece.m_cultivatedGroundOnly || plant && plant.m_needCultivatedGround) && !heightmap.IsCultivated(position))
 		{
 			return Status.NotCultivated;
 		}
@@ -93,7 +93,7 @@ internal static class GhostStatus
 		{
 			return Status.NoSpace;
 		}
-		return baseStatus;
+		return Status.Healthy;
 	}
 }
 
@@ -111,7 +111,8 @@ internal static class GhostGrid
 
 	private static readonly int ghostLayer = LayerMask.NameToLayer("ghost");
 
-	private static int _ghostUpdateIndex;
+	private static int nextCell = 1, used;
+	internal static int Affordable { get; private set; }
 	private static string _lastPieceName;
 
 
@@ -148,6 +149,8 @@ internal static class GhostGrid
 
 	internal static void BuildGrid(GameObject rootGhost)
 	{
+		nextCell = 1;
+		Affordable = TotalCells;
 		GrowPoolIfNeeded(rootGhost);
 		GhostPlacementStatus.Clear();
 		InitializeGhosts(rootGhost);
@@ -217,7 +220,7 @@ internal static class GhostGrid
 		ExtraGhosts.Clear();
 	}
 
-	internal static void Update(Player player)
+	internal static void Update(Player player, bool confirming)
 	{
 		UpdateVisibility();
 		if (ModContext.config.ShowGridDirections && DirectionRenderer)
@@ -225,21 +228,16 @@ internal static class GhostGrid
 			ShowGridDirections();
 		}
 		if (!PlacementState.PlacementGhost || !PlacementState.PlacementGhost.activeSelf) return;
-		int affordable = AffordableCount(player);
-		UpdateGhost(0, affordable);
-		int count = Mathf.Min(ModContext.config.GhostUpdateBatchSize, MaxActiveGhosts);
-		for (int i = 0; i < count; i++)
-		{
-			_ghostUpdateIndex = 1 + _ghostUpdateIndex % MaxActiveGhosts;
-			UpdateGhost(_ghostUpdateIndex, affordable);
-		}
-	}
-
-	// A click may precede the final preview batch. Evaluate the actual positions before committing.
-	internal static void RefreshAll(Player player)
-	{
-		int affordable = AffordableCount(player);
-		for (int i = 0; i <= MaxActiveGhosts; i++) UpdateGhost(i, affordable);
+		Affordable = AffordableCount(player);
+		int count = confirming ? MaxActiveGhosts : Mathf.Min(ModContext.config.GhostUpdateBatchSize, MaxActiveGhosts);
+		// The click must evaluate every cell at the final snapped pose, before
+		// vanilla creates the first plant. Only idle preview work may span frames.
+		if (confirming || nextCell > MaxActiveGhosts) nextCell = 1;
+		int rootCost = 0;
+		UpdateGhost(0, ref rootCost, player.GetPlacementStatus() != Player.PlacementStatus.Valid);
+		if (nextCell == 1) used = rootCost;
+		int end = Mathf.Min(nextCell + count, TotalCells);
+		while (nextCell < end) UpdateGhost(nextCell++, ref used, false);
 	}
 
 	// A requirement check may scan every nearby chest. Find the affordable count in logarithmic
@@ -248,8 +246,7 @@ internal static class GhostGrid
 	{
 		Piece piece = PlacementState.Piece;
 		if (player.m_noPlacementCost || ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey())) return TotalCells;
-		if (!player.HaveRequirements(piece, Player.RequirementMode.CanBuild)) return 0;
-		if (TotalCells == 1 || piece.m_resources.Length == 0) return TotalCells;
+		if (piece.m_resources.Length == 0) return TotalCells;
 
 		return CraftFromContainers.PlantingLimit(player, piece.m_resources, TotalCells);
 	}
@@ -289,16 +286,18 @@ internal static class GhostGrid
 		});
 	}
 
-	private static void UpdateGhost(int index, int affordable)
+	private static void UpdateGhost(int index, ref int spent, bool blocked)
 	{
 		int row = index / ModContext.config.Columns;
 		int column = index % ModContext.config.Columns;
 		var ghost = index == 0 ? PlacementState.PlacementGhost : ExtraGhosts[index - 1];
 		Vector3 position = PlacementState.BasePosition + PlacementState.RowDirection * row + PlacementState.ColumnDirection * column;
 		if (Heightmap.GetHeight(position, out float height)) position.y = height;
+		else blocked = true;
 		ghost.transform.position = position;
 		ghost.transform.rotation = PlacementState.BaseRotation;
-		Status status = GhostStatus.EvaluateStatus(ghost, index < affordable ? Status.Healthy : Status.LackResources);
+		Status status = blocked ? Status.Invalid : GhostStatus.EvaluateStatus(ghost);
+		if (PlacementController.CanPlant(status) && spent++ >= Affordable) status = Status.LackResources;
 		ghost.GetComponent<Piece>().SetInvalidPlacementHeightlight(status != Status.Healthy);
 		GhostPlacementStatus[index] = status;
 		// Never overwrite Player.m_placementStatus. The game's ward and zone checks still apply.

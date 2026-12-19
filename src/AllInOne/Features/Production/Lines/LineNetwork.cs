@@ -13,6 +13,7 @@ namespace AllInOne;
 // ordered deltas. A gap invalidates the graph until the next full snapshot.
 internal static class LineNetwork
 {
+    internal static readonly int Workbench = "piece_workbench".GetStableHashCode();
     internal const int MaxPlans = 1024;
     private const int MaxSnapshot = 768 * 1024, MaxEdit = 128 * 1024;
     private enum Op : byte { Sync, Save, Delete, Denied, Failed }
@@ -110,7 +111,7 @@ internal static class LineNetwork
 
     private static void Removed(ZDO z)
     {
-        if (LineGraph.At(z.m_uid).Count == 0) return;
+        if (!LineGraph.References(z.m_uid)) return;
         Destroyed.Add(z.m_uid);
         refresh = 0;
     }
@@ -119,7 +120,7 @@ internal static class LineNetwork
     // completed move. Runtime edges keep using the same ZDOID.
     internal static void Moved(ZDO record)
     {
-        if (!Ready || !net.IsServer() || LineGraph.At(record.m_uid).Count == 0 || Destroyed.Count > 0) return;
+        if (!Ready || !net.IsServer() || Destroyed.Count > 0 || !LineGraph.References(record.m_uid)) return;
         try { LineStorage.Save(world, LineGraph.Plans); }
         catch (Exception error) { AllInOnePlugin.Log.LogError("Could not persist moved production line member: " + error); }
     }
@@ -129,6 +130,7 @@ internal static class LineNetwork
         var plans = new List<LinePlan>(LineGraph.Plans.Count);
         foreach (var plan in LineGraph.Plans)
         {
+            if (plan.Empty && Destroyed.Contains(plan.Anchor)) continue;
             if (!plan.Nodes.Exists(Destroyed.Contains)) { plans.Add(plan); continue; }
             var copy = plan.Copy();
             LineStorage.RemoveMissing(copy, Destroyed.Contains);
@@ -249,6 +251,14 @@ internal static class LineNetwork
     {
         var area = BaseDetection.MembershipAt(position);
         if (!area.Inside) return false;
+        bool Bench(ZDOID id)
+        {
+            var z = objects.GetZDO(id);
+            return z != null && z.IsValid() && z.GetPrefab() == Workbench && z.GetLong(ZDOVars.s_creator) != 0 &&
+                z.GetFloat(ZDOVars.s_health, 1f) > 0 && area.Contains(z.GetPosition()) && WorldAccess.CanChange(z, user);
+        }
+        if (old is { Empty: true } && !Bench(old.Anchor) ||
+            next is { Empty: true } && !Bench(next.Anchor)) return false;
         var devices = new Dictionary<ZDOID, Component>();
         // Validate removed members too. Otherwise an attacker could delete an
         // inaccessible line simply by replacing it with a single local object.

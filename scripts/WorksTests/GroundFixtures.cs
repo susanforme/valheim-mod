@@ -56,6 +56,7 @@ namespace UnityEngine
     static partial class Physics
     {
         private static readonly BoxCollider tile = new(), terrain = new() { Terrain = true };
+        public static Collider Tile => tile;
         public static int SurfaceReads, Rays, Overlaps;
         public static float FloorY, Ridge;
         public static bool Seam, Upward;
@@ -84,7 +85,7 @@ namespace UnityEngine
             return Clipped ? 1 : 0;
         }
         public static bool ComputePenetration(Collider a,Vector3 x,Quaternion r,Collider b,Vector3 y,Quaternion s,out Vector3 dir,out float depth)
-        { dir=Upward ? Vector3.up : default; depth=Depth; return true; }
+        { dir=Upward ? Vector3.up : default; depth=Depth; return b != tile || x.y < FloorY; }
     }
 }
 interface Interactable {}

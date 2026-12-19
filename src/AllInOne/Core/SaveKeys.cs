@@ -3,6 +3,7 @@ namespace AllInOne;
 // These names are persisted in player or world saves. Keep them independent of the UI name.
 internal static class SaveKeys
 {
+	internal const string HarvestRecipient = "AllInOne.Planting.Recipient";
 	internal const string StationName = "AllInOne.Production.Name";
 	internal const string ProductionLines = "AllInOne.Production.Lines.v1";
 	internal const string StationTarget = "AllInOne.Production.Target";

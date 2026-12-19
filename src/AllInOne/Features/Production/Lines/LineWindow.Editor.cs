@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using Entry = AllInOne.LineCatalog.Entry;
 
 namespace AllInOne;
@@ -23,16 +24,44 @@ internal static partial class LineWindow
         if (TextInput.instance) TextInput.instance.RequestText(new Prompt(root, original, submit), title, limit);
     }
 
+    private static void Dismiss()
+    {
+        confirmation.gameObject.SetActive(false);
+        UnityEngine.Object.Destroy(confirmation.gameObject);
+        confirmation = null;
+        refresh = 0;
+    }
+
+    // Keep the diagram mounted and intercept clicks above it. A native menu
+    // popup would hand cursor and Escape handling back to the game.
     private static void Confirm(string title, string message, Action action)
     {
-        if (!UnifiedPopup.IsAvailable()) return;
-        var owner = root;
-        confirmation = new YesNoPopup(title, message, () =>
+        if (confirmation) return;
+        confirmation = Rect(root, "Confirm", 0, 0, size.x, size.y);
+        confirmation.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .65f);
+        float width = Mathf.Min(620, size.x - 32);
+        var panel = Rect(confirmation, "Panel", (size.x - width) / 2, (size.y - 252) / 2, width, 252);
+        Skin(panel.gameObject.AddComponent<Image>(), root.GetComponent<Image>());
+        Label(panel, title, 14, 14, width - 28, 42, 24).color = Jotunn.Managers.GUIManager.Instance.ValheimOrange;
+        var text = Label(panel, message, 24, 56, width - 48, 112);
+        text.textWrappingMode = TMPro.TextWrappingModes.Normal;
+        void ButtonAt(float x, string caption, Action clicked)
         {
-            UnifiedPopup.Pop();
-            if (Open && owner && owner == root) action();
-        }, UnifiedPopup.Pop, false, true);
-        UnifiedPopup.Push(confirmation);
+            var rect = Rect(panel, "Button", x, 178, width / 2 - 36, 48);
+            var image = rect.gameObject.AddComponent<Image>();
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            Style(button, InventoryGui.instance.m_takeAllButton);
+            Label(rect, caption, 0, 0, width / 2 - 36, 48);
+            button.onClick.AddListener(() =>
+            {
+                if (!Active || !confirmation || !rect || !rect.IsChildOf(confirmation)) return;
+                Dismiss();
+                clicked?.Invoke();
+            });
+        }
+        ButtonAt(24, Loc.GameText("$menu_cancel"), null);
+        ButtonAt(width / 2 + 12, title, action);
     }
 
     private static void Save(LinePlan draft, bool delete = false)
@@ -54,21 +83,40 @@ internal static partial class LineWindow
     private static void Add(LinePlan plan, Entry entry)
     {
         if (plan.Nodes.Contains(entry.Id)) return;
+        if (plan.Empty) plan.Anchor = entry.Id;
         plan.Nodes.Add(entry.Id);
         if (entry.Box) plan.Boxes.Add(new LineBox { Id = entry.Id });
     }
 
+    private static ZDOID NearestBench()
+    {
+        var position = Player.m_localPlayer.transform.position;
+        var area = BaseDetection.MembershipAt(position);
+        float nearest = float.PositiveInfinity;
+        ZDOID id = default;
+        foreach (var station in CraftingStation.m_allStations)
+        {
+            if (!station || !station.m_nview || !station.m_nview.IsValid()) continue;
+            var z = station.m_nview.GetZDO();
+            if (z.GetPrefab() != LineNetwork.Workbench || z.GetLong(ZDOVars.s_creator) == 0 ||
+                z.GetFloat(ZDOVars.s_health, 1f) <= 0 || !area.Contains(z.GetPosition())) continue;
+            float distance = (z.GetPosition() - position).sqrMagnitude;
+            if (distance >= nearest || !PrivateArea.CheckAccess(z.GetPosition(), 0f, false)) continue;
+            nearest = distance;
+            id = z.m_uid;
+        }
+        return id;
+    }
+
     private static void NewLine()
     {
-        var first = Selected;
-        if (first == null && LineCatalog.Entries.Count > 0) { showSidebar = false; Notify(Loc.T("line.select")); return; }
-        if (first == null) { Notify(Loc.T("line.empty")); return; }
-        Ask(Loc.T("line.createAt", first.Name), "", 32, name =>
-        {
-            var plan = new LinePlan { Id = DateTime.UtcNow.Ticks, Anchor = first.Id, Name = name };
-            Add(plan, first);
-            Save(plan);
-        });
+        if (awaiting != 0) return;
+        var bench = NearestBench();
+        if (bench == default) { Notify(Loc.T("line.denied")); return; }
+        int number = 1;
+        string name;
+        do { name = Loc.T("line.defaultName", number++); } while (Plans.Exists(p => p.Name == name));
+        Save(new LinePlan { Id = DateTime.UtcNow.Ticks, Anchor = bench, Name = name });
     }
 
     private static void Remove(LinePlan plan, Entry node)
@@ -77,6 +125,7 @@ internal static partial class LineWindow
         {
             var draft = plan.Copy();
             LineStorage.RemoveMissing(draft, id => id == node.Id);
+            if (draft.Empty) draft.Anchor = NearestBench();
             Save(draft);
             selection = default;
             Back();
@@ -93,7 +142,7 @@ internal static partial class LineWindow
         {
             var edit = new LineEdit(name, value);
             if (!z.IsValid() || z.m_uid != entry.Id || !edit.Valid(z)) Notify(Loc.T("line.invalid", LineSettings.Limit.Value));
-            else if (!edit.Matches(z)) StationToggle.Submit(z, revision, false, edit);
+            else if (!edit.Matches(z)) StationToggle.Submit(z, revision, null, edit);
         });
     }
 
@@ -187,7 +236,7 @@ internal static partial class LineWindow
             Row(Loc.T("line.destinations"), () => Visit(Page.Destinations));
             if (plan.Box(node.Id) is { } box) BoxSettings(plan, box);
         }
-        if (plan != null && CanEdit && plan.Nodes.Count > 1) Row(Loc.T("line.remove"), () => Remove(plan, node));
+        if (plan != null && CanEdit) Row(Loc.T("line.remove"), () => Remove(plan, node));
         if (CanEdit)
         {
             if (plan == null || !Partial.Contains(plan.Id)) Row(Loc.T("line.membership"), () => Visit(Page.Membership));

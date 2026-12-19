@@ -32,6 +32,19 @@ internal class PlanPiecePrefab : CustomPiece
 
 	public static int PlaceRayMask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "piece_nonsolid", "terrain", "vehicle");
 
+	// Jötunn validates icons even on headless servers, where the client renderer never runs.
+	internal static Sprite PlanIcon(Piece original)
+	{
+		if (original.m_icon) return original.m_icon;
+		if (original.TryGetComponent<Pickable>(out var pickable) && pickable.m_itemPrefab &&
+			pickable.m_itemPrefab.TryGetComponent<ItemDrop>(out var drop))
+		{
+			var icon = drop.m_itemData.GetIcon();
+			if (icon) return icon;
+		}
+		return Blueprints.BlueprintAssets.BlueprintIcon;
+	}
+
 	public PlanPiecePrefab(Piece piece)
 		: base(piece.gameObject.name + "_planned", piece.gameObject.name, "_PlanHammerPieceTable")
 	{
@@ -50,7 +63,7 @@ internal class PlanPiecePrefab : CustomPiece
 		base.Piece.m_category = ((OriginalPiece.m_category != Piece.PieceCategory.Max) ? OriginalPiece.m_category : Piece.PieceCategory.Misc);
 		base.Piece.m_groundOnly = OriginalPiece.m_groundOnly;
 		base.Piece.m_groundPiece = OriginalPiece.m_groundPiece;
-		base.Piece.m_icon = OriginalPiece.m_icon;
+		base.Piece.m_icon = PlanIcon(OriginalPiece);
 		base.Piece.m_inCeilingOnly = OriginalPiece.m_inCeilingOnly;
 		base.Piece.m_isUpgrade = OriginalPiece.m_isUpgrade;
 		base.Piece.m_haveCenter = OriginalPiece.m_haveCenter;

@@ -26,9 +26,9 @@ internal static class NetworkPing
 			return;
 		}
 		float now = Time.unscaledTime;
-		bool chart = DisplayModule.showPacketLoss.Value;
-		if (now < next && chart == showLoss) return;
 		var net = ZNet.instance;
+		bool chart = DisplayModule.showPacketLoss.Value && net && !net.IsServer();
+		if (now < next && chart == showLoss) return;
 		var hud = Hud.instance;
 		if (!ReferenceEquals(net, session) || panel && (!hud || !hud.m_rootObject || panel.transform.parent != hud.m_rootObject.transform))
 			Reset();
@@ -55,6 +55,7 @@ internal static class NetworkPing
 				var peer = host ? peers[i] : server;
 				if (peer == null || !peer.IsReady() || peer.m_socket?.IsConnected() != true) continue;
 				connected++;
+				if (host) break;
 				if (peer.m_socket is ZPlayFabSocket) { party = true; break; }
 				if (peer.m_socket is not ZSteamSocket socket) continue;
 				socket.GetConnectionQuality(out var local, out var remote, out var ms, out _, out _);
@@ -70,7 +71,13 @@ internal static class NetworkPing
 				ClearHistory();
 			}
 			int ping, loss;
-			if (party)
+			if (host)
+			{
+				Track(net);
+				ping = 0;
+				loss = -1;
+			}
+			else if (party)
 			{
 				var handle = PartyStatistics.Read(chart, out ping, out var sent, out var dropped);
 				Track(handle);
@@ -78,7 +85,7 @@ internal static class NetworkPing
 			}
 			else
 			{
-				Track(host ? (object)net : server.m_socket);
+				Track(server.m_socket);
 				ping = steam.Ping;
 				loss = chart ? steam.Loss : -1;
 			}
@@ -90,7 +97,7 @@ internal static class NetworkPing
 			if (ping != lastPing)
 			{
 				if (ping < 0) latency.text = Loc.T("hud.network.unavailable");
-				else latency.SetText(party ? Loc.T("hud.network.relay") : host ? Loc.T("hud.network.average") : Loc.T("hud.ping"), (float)ping);
+				else latency.SetText(party ? Loc.T("hud.network.relay") : Loc.T("hud.ping"), (float)ping);
 				lastPing = ping;
 			}
 			if (chart)

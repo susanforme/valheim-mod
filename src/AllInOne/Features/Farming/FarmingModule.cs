@@ -10,7 +10,7 @@ internal static class FarmingModule
 {
 	internal static bool ServerPatch(System.Type type) =>
 		type.Namespace == "AllInOne.Flora" || type == typeof(Patch_Pickable_ShouldRespawn) ||
-		type == typeof(Patch_Plant_UpdateHealth_AnyBiome) || type == typeof(Planting.HarvestOwner);
+		type == typeof(Patch_Plant_UpdateHealth_AnyBiome) || type == typeof(Planting.HarvestOwner) || type == typeof(Planting.HarvestDelivery);
 
 	internal static void Bind()
 	{

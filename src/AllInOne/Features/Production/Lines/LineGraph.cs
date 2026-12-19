@@ -29,6 +29,11 @@ internal sealed class LinePlan
     internal List<LineLink> Links = new();
     internal List<LineBox> Boxes = new();
 
+    // Only an empty line uses a workbench as its anchor. It never participates
+    // in automation. The first real member takes over as the normal anchor.
+    internal bool Empty => Nodes.Count == 0;
+    internal IEnumerable<ZDOID> Addresses => Empty ? new[] { Anchor } : Nodes;
+
     internal LineBox Box(ZDOID id)
     {
         foreach (var box in Boxes) if (box.Id == id) return box;
@@ -47,10 +52,10 @@ internal sealed class LinePlan
     internal bool Valid()
     {
         if (Id <= 0 || Revision < 0 || string.IsNullOrEmpty(Name) || !LineCargo.Valid(Name, 32) ||
-            (uint)Mode > (uint)LineMode.Priority || Nodes.Count is < 1 or > 256 ||
+            (uint)Mode > (uint)LineMode.Priority || Nodes.Count > 256 || Anchor == default ||
             Boxes.Count > Nodes.Count || Links.Count > 512) return false;
         var nodes = new HashSet<ZDOID>(Nodes);
-        if (nodes.Count != Nodes.Count || nodes.Contains(default) || !nodes.Contains(Anchor)) return false;
+        if (nodes.Count != Nodes.Count || nodes.Contains(default) || !Empty && !nodes.Contains(Anchor)) return false;
         var boxes = new HashSet<ZDOID>();
         foreach (var box in Boxes)
             if (!nodes.Contains(box.Id) || !boxes.Add(box.Id) || box.Reserve is < 0 or > 1000000 ||
@@ -98,7 +103,7 @@ internal sealed class LinePlan
             Anchor = Node(), Paused = packet.ReadBool(), Mode = (LineMode)packet.ReadInt()
         };
         int count = packet.ReadInt();
-        if (count is < 1 or > 256) return null;
+        if (count is < 0 or > 256) return null;
         for (int i = 0; i < count; i++) plan.Nodes.Add(Node());
         count = packet.ReadInt();
         if (count is < 0 or > 512) return null;
@@ -122,7 +127,10 @@ internal static class LineGraph
     internal static int Version { get; private set; }
     internal static IReadOnlyList<LinePlan> Plans { get; private set; } = Array.Empty<LinePlan>();
     private static readonly List<LinePlan> Empty = new();
+    internal static readonly List<LinePlan> EmptyPlans = new();
     private static readonly Dictionary<ZDOID, List<LinePlan>> Memberships = new();
+    private static readonly HashSet<ZDOID> Benches = new();
+    internal static bool References(ZDOID id) => Memberships.ContainsKey(id) || Benches.Contains(id);
     private static readonly HashSet<ZDOID> Boxes = new(), Outputs = new(), Running = new();
     private static readonly HashSet<LineLink> Active = new();
 
@@ -140,6 +148,8 @@ internal static class LineGraph
     {
         Plans = plans ?? Array.Empty<LinePlan>();
         Memberships.Clear();
+        EmptyPlans.Clear();
+        Benches.Clear();
         Active.Clear();
         Outputs.Clear();
         Outgoing.Clear();
@@ -147,6 +157,12 @@ internal static class LineGraph
         Boxes.Clear();
         foreach (var plan in Plans)
         {
+            if (plan.Empty)
+            {
+                EmptyPlans.Add(plan);
+                Benches.Add(plan.Anchor);
+                continue;
+            }
             foreach (var id in plan.Nodes)
             {
                 if (!Memberships.TryGetValue(id, out var owners)) Memberships[id] = owners = new();

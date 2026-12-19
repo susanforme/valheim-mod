@@ -25,7 +25,7 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
     private int language, remaining;
     private bool gamepad;
     internal override ZDO Record => !destroyed && view && view.IsValid() ? view.GetZDO() : null;
-    private bool HasWheel => Kind is WorkKind.Prep or WorkKind.Kettle;
+    internal bool HasWheel => Kind is WorkKind.Prep or WorkKind.Kettle;
     internal string SelectedId => State?.Selected ?? "";
 
     private WorkQueue State
@@ -102,7 +102,7 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
     {
         if (!Plugin.Ready || State is not { } state) return Localization.instance.Localize("$vw_sync");
         int seconds = state.Count == 0 ? 0 : (int)Math.Max(0, state.Started + WorkshopAssets.Seconds(Kind) - Now);
-        bool pad = ZInput.IsGamepadActive() && ZInput.IsNonClassicFunctionality();
+        bool pad = ZInput.IsGamepadActive();
         if (hover != null && language == Loc.Revision && remaining == seconds && gamepad == pad) return hover;
         gamepad = pad;
         language = Loc.Revision;
@@ -134,7 +134,7 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
         {
             text += "\n" + (state.Count == state.Capacity ? Loc.T("work.full") :
                 Kind == WorkKind.Fish ? Loc.T("work.addFish") : Loc.T("work.add"));
-            if (HasWheel) text += "\n" + Loc.T("work.switch", pad ? "$KEY_JoyAltKeys" : "$KEY_AltPlace");
+            if (HasWheel) text += "\n" + Loc.T("work.switch", pad ? "$KEY_JoyRadial" : "$KEY_OpenRadial");
         }
         return hover = Localization.instance.Localize(text);
     }
@@ -142,9 +142,11 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
     public bool Interact(Humanoid user, bool hold, bool alt)
     {
         if (!Plugin.Ready || user != Player.m_localPlayer || State is not { } state) return false;
-        if (HasWheel && (alt || Selection(state) == null))
+        // Alternate Use belongs to the naming interaction, including on gamepad.
+        if (HasWheel && alt) return false;
+        if (HasWheel && Selection(state) == null)
         {
-            if (!hold && PrivateArea.CheckAccess(transform.position)) RecipeWheel.Open(this, Player.m_localPlayer);
+            if (!hold) RecipeWheel.Open(this, Player.m_localPlayer);
             return false;
         }
         if (hold && Time.time < nextUse) return false;

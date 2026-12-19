@@ -9,8 +9,11 @@ namespace AllInOne.Planting;
 [HarmonyPatch(typeof(Player), "Interact")]
 internal static class AreaHarvest
 {
-	private static void Prefix(Player __instance, GameObject go, bool hold, bool alt)
+	[HarmonyPrefix]
+	private static void AllInOne_AreaHarvest(Player __instance, GameObject go, bool hold, bool alt, bool __runOriginal)
 	{
+		// HarmonyX still runs this prefix when a hive rename consumed alternate use.
+		if (!__runOriginal) return;
 		var config = ModContext.config;
 		if (!config.ModActive || !config.EnableBulkHarvest || !go || __instance != Player.m_localPlayer ||
 			!__instance.IsOwner() || __instance.InAttack() || __instance.InDodge() ||

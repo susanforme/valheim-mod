@@ -10,7 +10,16 @@ internal sealed class LineCanvasLayout
     {
         internal readonly List<int> Members = new() { index };
         internal readonly List<int> Outputs = new();
-        internal int Column, Pending;
+        private Slot parent;
+        internal Slot Component => parent == null ? this : parent = parent.Component;
+        internal void Join(Slot other)
+        {
+            var a = Component;
+            var b = other.Component;
+            if (a != b) b.parent = a;
+        }
+
+        internal int Column, Pending, Top;
         internal float Row;
     }
 
@@ -54,6 +63,7 @@ internal sealed class LineCanvasLayout
         {
             int a = Index[edges[i].From], b = Index[edges[i].To];
             if (a == b || !seen.Add((a, b))) continue;
+            Slots[a].Join(Slots[b]);
             Slots[a].Outputs.Add(b);
             ++Slots[b].Pending;
             Links.Add((a, b, i));
@@ -76,7 +86,7 @@ internal sealed class LineCanvasLayout
             }
         }
 
-        var counts = new int[Slots.Count];
+        var branches = new Dictionary<Slot, List<Slot>>();
         int next = 0;
         while (true)
         {
@@ -90,8 +100,9 @@ internal sealed class LineCanvasLayout
             var slot = ready.Dequeue();
             slot.Pending = -1;
             Width = Math.Max(Width, slot.Column + 1);
-            slot.Row = counts[slot.Column]++;
-            Height = Math.Max(Height, counts[slot.Column]);
+            var component = slot.Component;
+            if (!branches.TryGetValue(component, out var branch)) branches.Add(component, branch = new());
+            branch.Add(slot);
             foreach (int child in slot.Outputs)
             {
                 var target = Slots[child];
@@ -100,11 +111,30 @@ internal sealed class LineCanvasLayout
                 if (--target.Pending == 0) ready.Enqueue(target);
             }
         }
+        // Center fan-outs within their own connected branch. A short, unrelated
+        // line must not pass between a long line's sources and destinations.
+        var counts = new int[Width];
+        foreach (var branch in branches.Values)
+        {
+            int rows = 0;
+            foreach (var slot in branch)
+            {
+                slot.Row = counts[slot.Column]++;
+                rows = Math.Max(rows, counts[slot.Column]);
+            }
+            foreach (var slot in branch)
+            {
+                slot.Top = Height;
+                slot.Row += Height + (rows - counts[slot.Column]) * .5f;
+            }
+            Height += rows;
+            foreach (var slot in branch) counts[slot.Column] = 0;
+        }
+
         int columns = (int)Math.Ceiling(Math.Sqrt(loose)), n = 0;
         foreach (var slot in Slots)
         {
-            if (slot.Column >= 0) slot.Row += (Height - counts[slot.Column]) * .5f;
-            else
+            if (slot.Column < 0)
             {
                 slot.Column = n % columns;
                 slot.Row = Height + n / columns;

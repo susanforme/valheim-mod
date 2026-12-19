@@ -29,6 +29,10 @@ internal class ChestItem
 
 internal static class ChestHoverText
 {
+	internal static string RenameHint => ZInput.IsNonClassicFunctionality() && ZInput.IsGamepadActive()
+		? "[<color=#ffff00ff><b>$KEY_JoyAltKeys + $KEY_Use</b></color>] $hud_rename"
+		: "[<color=#ffff00ff><b>$KEY_AltPlace + $KEY_Use</b></color>] $hud_rename";
+
 	[HarmonyPatch(typeof(Container), "OnContainerChanged")]
 	private static class Container_OnContainerChanged_HoverCacheReset
 	{
@@ -269,16 +273,7 @@ internal static class ChestHoverText
 				result.Append(" $msg_stackall_hover");
 			}
 			if (DisplayModule.chestCustomName.Value && DisplayModule.chestShowRename.Value)
-			{
-				if (!ZInput.IsNonClassicFunctionality() || !ZInput.IsGamepadActive())
-				{
-					result.Append("\n[<color=#ffff00ff><b>$KEY_AltPlace + $KEY_Use</b></color>] $hud_rename");
-				}
-				else
-				{
-					result.Append("\n[<color=#ffff00ff><b>$KEY_JoyAltKeys + $KEY_Use</b></color>] $hud_rename");
-				}
-			}
+				result.Append('\n').Append(RenameHint);
 			return Localization.instance.Localize(result.ToString());
 		}
 	}

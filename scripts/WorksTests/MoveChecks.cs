@@ -13,6 +13,7 @@ static class MoveChecks
         {
             var device = new GameObject { name = script is Fireplace ? "fire_pit" : "device" }.Piece;
             device.Scripts = [script];
+            Check(!MovePreview.AppliesPenalty(device.gameObject), "Station forced encumbrance");
             device.m_clipGround = true;
             foreach (var inset in new[] { .15f, .30f })
             {
@@ -61,6 +62,31 @@ static class MoveChecks
 
         var preview = typeof(MovePreview);
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+        var model = new Renderer();
+        var invisible = new Renderer { forceRenderingOff = true };
+        chest.Scripts = [new Container(), model, invisible];
+        Check(!MovePreview.AppliesPenalty(source) && MovePreview.AppliesPenalty(new GameObject()), "Chest or furniture penalty");
+        MovePreview.HideSource(source);
+        MovePreview.HideSource(source);
+        Check(model.forceRenderingOff && source.activeSelf && box.enabled && chest.position == new Vector3(10,3,9),
+            "Preview must hide only the source model");
+        var replacement = new GameObject();
+        var other = new Renderer();
+        replacement.Piece.Scripts = [other];
+        MovePreview.HideSource(replacement);
+        Check(!model.forceRenderingOff && invisible.forceRenderingOff && other.forceRenderingOff, "Reloaded model visibility");
+        MovePreview.RestoreSource();
+        Check(!other.forceRenderingOff, "Preview leaked after exit");
+
+        var info = preview.GetMethod("AllInOne_MoveInfo", flags);
+        var hud = new Hud();
+        MoveModule.MovingInstance = source;
+        Check(!(bool)info.Invoke(null, [hud]) && hud.m_requirementItems.All(row => !row.activeSelf) &&
+            hud.m_buildIcon.sprite == chest.m_icon && hud.m_buildSelection.text == chest.m_name &&
+            hud.m_pieceDescription.text == "", "Move still advertises the build recipe");
+        MoveModule.MovingInstance = null;
+        Check((bool)info.Invoke(null, [hud]), "Normal construction recipe hidden");
+
         var exclude = preview.GetMethod("AllInOne_ExcludeSource", flags);
         var restore = preview.GetMethod("AllInOne_RestoreSource", flags);
         box.gameObject.layer = 6;
@@ -81,6 +107,20 @@ static class MoveChecks
         }
         finally { restore.Invoke(null,[before[1]]); MoveModule.MovingInstance = null; }
         Check(box.gameObject.layer == 6, "Source collision layer leaked");
-        Console.WriteLine("Terrain and floor offsets, projected moves, destination rejection and source restoration passed.");
+        Console.WriteLine("Projected moves, destination rejection, source restoration, recipe hiding and encumbrance exemptions passed.");
     }
+}
+
+namespace UnityEngine { class Renderer : MonoBehaviour { public bool forceRenderingOff; } }
+namespace AllInOne.CommunityPatch.Client { static class BuildingBatch { internal static void Suspend(WearNTear wear) {} } }
+class Localization
+{
+    public static Localization instance = new();
+    public string Localize(string key) => key;
+}
+class Hud
+{
+    public class Element { public string text = "old"; public object sprite; public bool enabled; }
+    public Element m_buildSelection = new(), m_buildIcon = new(), m_pieceDescription = new(), m_snappingIcon = new();
+    public GameObject[] m_requirementItems = [new(), new()];
 }

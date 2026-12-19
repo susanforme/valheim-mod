@@ -15,6 +15,8 @@ internal class BlueprintAssets
 
 	public static GameObject BlueprintTooltip;
 
+	internal static Sprite BlueprintIcon { get; private set; }
+
 	public const string BlueprintGUIName = "BlueprintGUI";
 
 	public const string SelectionGUIName = "SelectionGUI";
@@ -128,6 +130,7 @@ internal class BlueprintAssets
 		customItem.ItemDrop.m_itemData.m_shared.m_buildPieces = customPieceTable.PieceTable;
 		ItemManager.Instance.AddItem(customItem);
 		GameObject prefab = dictionary["piece_blueprint"];
+		BlueprintIcon = prefab.GetComponent<Piece>().m_icon;
 		PrefabManager.Instance.AddPrefab(prefab);
 		string[] array3 = new string[11]
 		{

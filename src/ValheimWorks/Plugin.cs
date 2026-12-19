@@ -15,7 +15,7 @@ namespace ValheimWorks;
 [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Patch)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    public const string Id = "Anonymous.ValheimWorks", Release = "1.2.0";
+    public const string Id = "Anonymous.ValheimWorks", Release = "1.2.1";
     internal const string Prefab = "VW_BronzeFoundry";
     internal static readonly int Hash = Prefab.GetStableHashCode();
     private readonly Harmony patches = new(Id);

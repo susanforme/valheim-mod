@@ -30,12 +30,13 @@ internal static class PlacementController
 		IsPlanting = true;
 		var config = ModContext.config;
 		var tool = player.GetRightItem();
-		var root = PlacementState.PlacementGhost;
-		var origin = root.transform.position;
+		// Paying for each seed can rebuild the player's placement ghost through
+		// OnInventoryChanged. Keep the accepted origin and the selected prefab.
+		var origin = PlacementState.PlacementGhost.transform.position;
 		bool Current() => session == world && player && player == Player.m_localPlayer && !player.IsDead() && !player.IsTeleporting() &&
 			player.IsOwner() && piece && ModUtils.HoldingCultivator && player.GetRightItem() == tool &&
 			player.GetSelectedPiece() == piece && config.ModActive && !GhostGrid.Rebuilding &&
-			root && root == PlacementState.PlacementGhost && Vector3.Distance(origin, player.m_eye.position) <= player.m_maxPlaceDistance;
+			Vector3.Distance(origin, player.m_eye.position) <= player.m_maxPlaceDistance + piece.m_extraPlacementDistance;
 		var cells = new List<(GameObject Ghost, Vector3 Point, Quaternion Rotation)>(GhostGrid.ValidExtraGhosts.Count);
 		foreach (var ghost in GhostGrid.ValidExtraGhosts)
 			if (ghost && ghost.activeSelf) cells.Add((ghost, ghost.transform.position, ghost.transform.rotation));
@@ -74,8 +75,19 @@ internal static class PlacementController
 						if (!Current() || count >= GhostGrid.MaxActiveGhosts) yield break;
 						var (ghost, point, rotation) = cells[count++];
 						if (!ghost || !ghost.activeSelf || ghost.transform.position != point || ghost.transform.rotation != rotation) continue;
-						if (config.PreventInvalidPlanting && GhostStatus.EvaluateStatus(ghost) != Status.Healthy) continue;
-						if (!Place(player, piece, point, rotation, tool)) yield break;
+						// Recheck the actual cell after waiting for shared stock, including scatter.
+						if (config.TryGetScatterRadius(out float radius))
+						{
+							point.x += Random.Range(-radius, radius);
+							point.z += Random.Range(-radius, radius);
+							ghost.transform.position = point;
+						}
+						if (!CanPlant(GhostStatus.EvaluateStatus(ghost)))
+						{
+							if (config.PreventPartialPlanting) yield break;
+							continue;
+						}
+						if (!Place(player, piece, point, rotation, tool, scatter: false)) yield break;
 						ghost.SetActive(false);
 					}
 				}
@@ -102,9 +114,12 @@ internal static class PlacementController
 	internal static bool Free(Player player, Piece piece) =>
 		player.m_noPlacementCost || ZoneSystem.instance && ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey());
 
+	internal static bool CanPlant(Status status) => status == Status.Healthy ||
+		(status != Status.Invalid && status != Status.LackResources && !ModContext.config.PreventInvalidPlanting);
+
 	// Extra ghosts and replanting call PlacePiece directly, bypassing TryPlacePiece.
 	// A positive preview count is not a reservation of the seed in a shared chest.
-	internal static bool Place(Player player, Piece piece, Vector3 position, Quaternion rotation, ItemDrop.ItemData tool = null)
+	internal static bool Place(Player player, Piece piece, Vector3 position, Quaternion rotation, ItemDrop.ItemData tool = null, bool scatter = true)
 	{
 		var config = ModContext.config;
 		if (!config.ModActive || !player || !piece || player != Player.m_localPlayer || player.IsDead() ||
@@ -117,7 +132,7 @@ internal static class PlacementController
 		if (cost > 0 && player.GetStamina() < cost * (Stamina.Infinite ? Stamina.CostRate : 1f) * Game.m_staminaRate)
 			return false;
 
-		if (config.TryGetScatterRadius(out float radius))
+		if (scatter && config.TryGetScatterRadius(out float radius))
 		{
 			position.x += Random.Range(-radius, radius);
 			position.z += Random.Range(-radius, radius);

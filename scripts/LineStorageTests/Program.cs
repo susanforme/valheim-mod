@@ -42,6 +42,23 @@ try
     Require(Load(660).Count == 0, "Leaked plans into a different world.");
     Require(Load(661).Count == 2, "Lost one of two lines sharing the same members.");
 
+    var bench = new ZDOID(3, 4);
+    data[bench] = new(bench, 18, 14, end);
+    var empty = new LinePlan { Id = 7, Name = "Empty", Anchor = bench, Revision = 1 };
+    Save(662, [test, empty, other]);
+    var moved = new ZDOID(4, 5);
+    data.Remove(bench);
+    data[moved] = new(moved, 18, 14, end);
+    var restored = Load(662);
+    Require(restored.Count == 3 && restored[1].Empty && restored[1].Anchor == moved &&
+        restored[1].Valid() && restored[2].Box(b).Reserve == 5, "Empty line lost its bench or shifted the next record.");
+    data.Remove(moved);
+    Require(Load(662).Select(p => p.Id).SequenceEqual(new long[] { 1, 3 }), "Removed bench affected other lines.");
+    var last = test.Copy();
+    RemoveMissing(last, _ => true);
+    last.Anchor = a;
+    Require(last.Empty && last.Valid() && last.Links.Count == 0 && last.Boxes.Count == 0, "Last member left stale routes.");
+
     // Runtime IDs now refer to opposite pieces, as can happen after world reload.
     data[a] = new(a, 17, 13, end);
     data[b] = new(b, 16, 12, start);

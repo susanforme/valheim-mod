@@ -109,7 +109,9 @@ internal sealed class StationFooting
 		return Check(root, target, rotation * Quaternion.Inverse(root.rotation));
 	}
 
-	internal bool CanPlace(Piece piece) => Check(piece.transform, piece.transform.position, Quaternion.identity);
+	internal bool CanPlace(Piece piece) => CanPlaceAt(piece, piece.transform.position);
+
+	internal bool CanPlaceAt(Piece piece, Vector3 target) => Check(piece.transform, target, Quaternion.identity);
 
 	private bool Check(Transform root, Vector3 target, Quaternion delta)
 	{
@@ -189,9 +191,14 @@ internal sealed class StationFooting
 		float reach = high - low + .34f;
 		if (Probe(root, origin, reach, contact.y, pivot, ref surface, out bool missed)) return true;
 		if (!missed) return false;
-		var seam = new Vector3(.025f, 0, .025f);
-		return Probe(root, origin + seam, reach, contact.y, pivot, ref surface, out _) &&
-			Probe(root, origin - seam, reach, contact.y, pivot, ref surface, out _);
+		// A single diagonal can run exactly along a rotated plank seam.
+		// Keep these world-aligned for identical checks before and after a move.
+		var seam = new Vector3(.04f, 0, .04f);
+		if (Probe(root, origin + seam, reach, contact.y, pivot, ref surface, out _) &&
+			Probe(root, origin - seam, reach, contact.y, pivot, ref surface, out _)) return true;
+		seam = new Vector3(seam.z, 0, -seam.x);
+		return Probe(root, origin + seam, reach, contact.y, pivot, ref surface, out _) && surface.Floor &&
+			Probe(root, origin - seam, reach, contact.y, pivot, ref surface, out _) && surface.Floor;
 	}
 
 	// Adjacent probes often hit the same tile. Cache its classification only

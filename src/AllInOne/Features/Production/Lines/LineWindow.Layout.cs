@@ -69,10 +69,13 @@ internal static partial class LineWindow
         var hint = !inside ? Loc.T("line.outside") :
             !LineSettings.Active ? Loc.T("line.off") :
             !LineNetwork.Ready ? Loc.T("line.sync") :
+            plan is { Empty: true } ? Loc.T("line.empty") :
             plan != null ? Loc.T("line.routeHint", LineSettings.Range.Value) : Loc.T("line.startHint");
         CellAt(22, height - 60, width - 44, 42, notice.Length > 0 ? notice : hint, gold: notice.Length > 0, size: 18);
         FinishCells();
     }
+
+    private static int LinesPerPage(float height) => Mathf.Max(1, (int)((height - 298) / 50));
 
     private static void SideBar(float x, float y, float w, float h)
     {
@@ -82,7 +85,7 @@ internal static partial class LineWindow
             CellAt(x, y + i * 50, w, 44, Heading(tab), () => Navigate(tab), gold: group == tab, recipe: true);
         }
         CellAt(x, y + 156, w, 36, Loc.T("line.lines"), gold: true, size: 23);
-        int count = Mathf.Max(1, (int)((h - 298) / 50));
+        int count = LinesPerPage(h);
         int start = Pager(x, y + h - 96, w, Plans.Count, count, ref listPage, i => listPage = i);
         for (int i = start; i < Math.Min(start + count, Plans.Count); i++)
         {
@@ -160,6 +163,8 @@ internal static partial class LineWindow
                 Edges.Add(new LineCanvas.Edge(edge.From, edge.To, LineCatalog.Product(from, to)));
         }
         graph.Render(Nodes, Edges, selection, resetView);
+        if (plan.Empty && CanEdit)
+            CellAt(x + w * .2f, y + (h + 101) / 2 - 24, w * .6f, 48, Loc.T("line.add"), () => Visit(Page.Members));
         resetView = false;
     }
 }

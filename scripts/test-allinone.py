@@ -1,4 +1,4 @@
-"""Build and run offline checks. Real Valheim sessions are a separate acceptance step."""
+"""Build AllInOne, run offline checks and start a disposable local dedicated server."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -15,7 +15,14 @@ def main():
                         help="Also compare all creature properties with the standalone pack at 95ac17d")
     parser.add_argument("--no-restore", action="store_true", help="Use previously restored packages")
     parser.add_argument("--jobs", type=int, default=3)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offline-only", action="store_true", help="Skip Docker and report incomplete acceptance")
+    mode.add_argument("--server-only", action="store_true", help="Build and test the server without offline projects")
+    mode.add_argument("--serve", action="store_true", help="Build and keep a loopback server open until Ctrl+C")
+    parser.add_argument("--refresh-server", action="store_true", help="Download the current public Steam server again")
     args = parser.parse_args()
+    if args.offline_only and args.refresh_server:
+        parser.error("--refresh-server requires a server run")
     options = ["-c", "Release"]
     if args.no_restore:
         options.append("--no-restore")
@@ -23,6 +30,17 @@ def main():
         subprocess.run([sys.executable, str(SCRIPTS / check)], cwd=ROOT, check=True)
     subprocess.run(["dotnet", "build", "src/AllInOne/AllInOne.csproj", *options], cwd=ROOT, check=True)
 
+    if not (args.server_only or args.serve):
+        run_offline(args, options)
+    if args.offline_only:
+        print("Docker dedicated server and multiplayer not tested.")
+        return
+    sys.dont_write_bytecode = True
+    from valheim_server import run_server
+    run_server(args.refresh_server, args.serve)
+
+
+def run_offline(args, options):
     def run(project):
         command = ["dotnet", "run", "--project", str(project), *options]
         data = None

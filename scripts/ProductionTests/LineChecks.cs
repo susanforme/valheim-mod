@@ -42,6 +42,19 @@ internal static class LineChecks
     private static void Graph(Action<bool, string> check)
     {
         ZDOID a = new(1), b = new(2), c = new(3);
+        var empty = new LinePlan { Id = 3, Anchor = a, Name = "Empty", Paused = true };
+        var bytes = new ZPackage();
+        empty.Write(bytes);
+        var decoded = LinePlan.Read(bytes);
+        check(decoded is { Empty: true } && decoded.Anchor == a && decoded.Valid(), "Empty plan rejected on the wire");
+        LineGraph.Replace([decoded]);
+        check(LineGraph.EmptyPlans.Count == 1 && LineGraph.References(a) && LineGraph.At(a).Count == 0 && !LineGraph.Paused(a),
+            "An empty line made its workbench an automation member");
+        empty.Anchor = default;
+        check(!empty.Valid(), "A line without an anchor cannot be permission checked");
+        empty.Anchor = a;
+        empty.Links.Add(new(a,b));
+        check(!empty.Valid(), "An empty line cannot have links");
         var first = new LinePlan
         {
             Id = 1, Anchor = a, Name = "窑炉", Mode = LineMode.Priority, Revision = 5,
@@ -79,7 +92,7 @@ internal static class LineChecks
         check(LineGraph.Paused(a) && !LineGraph.Connected(a,b) && LineGraph.HasOutputs(a), "All paused");
         LineGraph.Replace([]);
         check(!LineGraph.Paused(a) && !LineGraph.HasOutputs(a) && !LineGraph.IsBox(c) &&
-            LineGraph.At(a).Count == 0 && !LineGraph.Connected(a,b), "World switch retained graph");
+            LineGraph.EmptyPlans.Count == 0 && !LineGraph.References(a) && LineGraph.At(a).Count == 0 && !LineGraph.Connected(a,b), "World switch retained graph");
         LineNetwork.Ready = false;
         check(StationState.Paused(new()), "Automatic station ran before authoritative graph");
         LineNetwork.Ready = true;

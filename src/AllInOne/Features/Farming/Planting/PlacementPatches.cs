@@ -39,7 +39,8 @@ internal static class PlacementPatches
 	[HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
 	private static class PlayerUpdatePlacementGhost
 	{
-		private static void Prefix(Player __instance, out (Plant Plant, Heightmap.Biome Original) __state)
+		[HarmonyPrefix]
+		private static void AllInOne_PrepareGrid(Player __instance, out (Plant Plant, Heightmap.Biome Original) __state)
 		{
 			__state = default;
 			if (__instance != Player.m_localPlayer) return;
@@ -50,7 +51,8 @@ internal static class PlacementPatches
 			plant.m_biome = Heightmap.Biome.All;
 		}
 
-		private static void Finalizer((Plant Plant, Heightmap.Biome Original) __state)
+		[HarmonyFinalizer]
+		private static void AllInOne_RestoreBiome((Plant Plant, Heightmap.Biome Original) __state)
 		{
 			if (__state.Plant) __state.Plant.m_biome = __state.Original;
 		}
@@ -60,19 +62,30 @@ internal static class PlacementPatches
 			if (__instance != Player.m_localPlayer || PlacementController.IsPlanting || !ModContext.config.ModActive ||
 				!__instance.m_placementGhost || !ModUtils.HoldingCultivator) return;
 			// The character may already hold a cultivator when the initial server snapshot arrives.
-			if ((!PlacementState.PlacementGhost || GhostGrid.GhostPlacementStatus.Count != GhostGrid.MaxActiveGhosts + 1)
+			if ((PlacementState.PlacementGhost != __instance.m_placementGhost || GhostGrid.Rebuilding)
 				&& ModUtils.IsPlantOrPickable(__instance.m_placementGhost))
 				__instance.SetupPlacementGhost();
 		}
 
-		private static void Postfix(Player __instance)
+		[HarmonyPostfix, HarmonyPriority(Priority.Last)]
+		private static void AllInOne_UpdateGrid(Player __instance, bool flashGuardStone)
 		{
-			if (__instance == Player.m_localPlayer && ModContext.config.ModActive && PlacementState.PlacementGhost &&
-				!PlacementController.IsPlanting && !GhostGrid.Rebuilding)
+			if (__instance != Player.m_localPlayer || !ModContext.config.ModActive || PlacementController.IsPlanting ||
+				!ModUtils.HoldingCultivator || !__instance.m_placementGhost) return;
+			var root = __instance.m_placementGhost;
+			if (root != PlacementState.PlacementGhost || GhostGrid.Rebuilding)
 			{
-				PlacementState.Update(__instance.transform.position);
-				GhostGrid.Update(__instance);
+				if (flashGuardStone && ModUtils.IsPlantOrPickable(root))
+					__instance.m_placementStatus = Player.PlacementStatus.Invalid;
+				return;
 			}
+			PlacementState.Update(__instance.transform.position);
+			GhostGrid.Update(__instance, flashGuardStone);
+			// TryPlacePiece refreshes the ray before reading m_placementStatus.
+			// Only veto at that point, never turn a vanilla denial into a pass.
+			if (!flashGuardStone || __instance.GetPlacementStatus() != Player.PlacementStatus.Valid) return;
+			if (!root.activeSelf || PlayerTryPlacePiece.Rejection() != Status.Healthy)
+				__instance.m_placementStatus = Player.PlacementStatus.Invalid;
 		}
 	}
 
@@ -81,10 +94,6 @@ internal static class PlacementPatches
 	{
 		private static readonly Dictionary<Status, string> StatusMessages = new Dictionary<Status, string>
 		{
-			{
-				Status.LackResources,
-				"$msg_missingrequirement"
-			},
 			{
 				Status.NotCultivated,
 				"$piece_plant_notcultivated"
@@ -119,67 +128,56 @@ internal static class PlacementPatches
 			}
 		};
 
-		private static bool Prefix(Player __instance, Piece piece, ref bool __result, out int __state)
+		[HarmonyPrefix]
+		private static bool AllInOne_BeginPlant(Player __instance, Piece piece, out int __state)
 		{
 			__state = __instance.m_placeRotation;
-			if (__instance != Player.m_localPlayer || !ModContext.config.ModActive || !piece ||
-				!ModUtils.HoldingCultivator || !ModUtils.IsPlantOrPickable(piece.gameObject))
-			{
-				return true;
-			}
-			if (PlacementController.IsPlanting)
-			{
-				__result = false;
-				return false;
-			}
-			if (!PlacementState.PlacementGhost || !PlacementState.PlacementGhost.activeSelf || GhostGrid.Rebuilding)
-				return PreventPlacement(__instance, Status.Invalid, ref __result);
-			GhostGrid.RefreshAll(__instance);
-			if (GhostGrid.GhostPlacementStatus[0] == Status.Invalid)
-				return PreventPlacement(__instance, Status.Invalid, ref __result);
-			if (ModContext.config.PreventInvalidPlanting && GhostGrid.GhostPlacementStatus[0] != Status.Healthy)
-				return PreventPlacement(__instance, GhostGrid.GhostPlacementStatus[0], ref __result);
+			return !PlacementController.IsPlanting || __instance != Player.m_localPlayer ||
+				!piece || !ModUtils.IsPlantOrPickable(piece.gameObject);
+		}
+
+		internal static Status Rejection()
+		{
+			var states = GhostGrid.GhostPlacementStatus;
+			if (!PlacementController.CanPlant(states[0])) return states[0];
 			if (ModContext.config.PreventPartialPlanting)
-			{
-				foreach (Status item in GhostGrid.GhostPlacementStatus)
-				{
-					if (item != Status.Healthy && (item != Status.LackResources || !__instance.m_noPlacementCost))
-					{
-						return PreventPlacement(__instance, item, ref __result);
-					}
-				}
-			}
-			return true;
+				foreach (var status in states)
+					if (status != Status.Healthy) return status;
+			return Status.Healthy;
 		}
 
-		private static bool PreventPlacement(Player player, Status status, ref bool result)
+		// Only TryPlacePiece starts a grid. Reuse the checks made immediately
+		// before the root spawned, then recheck each target after authorization.
+		[HarmonyPostfix]
+		private static void AllInOne_FinishPlant(Player __instance, Piece piece, bool __result, int __state, bool __runOriginal)
 		{
-			if (StatusMessages.TryGetValue(status, out var value))
-			{
-				player.Message(MessageHud.MessageType.Center, value);
-			}
-			result = false;
-			return false;
-		}
-
-		// Only start after the root succeeded. Direct PlacePiece calls (including replanting)
-		// must never start a second grid.
-		private static void Postfix(Player __instance, Piece piece, bool __result, int __state)
-		{
-			if (!__result || __instance != Player.m_localPlayer || !ModContext.config.ModActive ||
+			if (!__runOriginal || __instance != Player.m_localPlayer || !ModContext.config.ModActive ||
 				!piece || !ModUtils.HoldingCultivator || !ModUtils.IsPlantOrPickable(piece.gameObject) ||
-				!PlacementState.PlacementGhost || PlacementController.IsPlanting) return;
+				!PlacementState.PlacementGhost || !PlacementState.PlacementGhost.activeSelf ||
+				PlacementController.IsPlanting || GhostGrid.Rebuilding) return;
+			if (!__result)
+			{
+				var reason = Rejection();
+				if (reason == Status.LackResources) ShowShortage(__instance);
+				else if (reason != Status.Invalid && StatusMessages.TryGetValue(reason, out var text))
+					__instance.Message(MessageHud.MessageType.Center, text);
+				return;
+			}
 			__instance.m_placeRotation = __state;
-			if (GhostGrid.MaxActiveGhosts < 1 || GhostGrid.Rebuilding) return;
-			GhostGrid.RefreshAll(__instance);
+			if (GhostGrid.MaxActiveGhosts < 1) return;
 			GhostGrid.ValidExtraGhosts.Clear();
+			bool shortfall = false;
 			for (int i = 0; i < GhostGrid.MaxActiveGhosts; ++i)
 			{
 				var state = GhostGrid.GhostPlacementStatus[i + 1];
-				if (state == Status.Healthy || (state != Status.Invalid && state != Status.LackResources && !ModContext.config.PreventInvalidPlanting))
-					GhostGrid.ValidExtraGhosts.Add(GhostGrid.ExtraGhosts[i]);
+				if (state == Status.LackResources) shortfall = true;
+				else if (PlacementController.CanPlant(state)) GhostGrid.ValidExtraGhosts.Add(GhostGrid.ExtraGhosts[i]);
 			}
+			if (shortfall) ShowShortage(__instance);
 			if (GhostGrid.ValidExtraGhosts.Count > 0) PlacementController.Start(__instance, piece);
 		}
+
+		private static void ShowShortage(Player player) => player.Message(MessageHud.MessageType.Center,
+			Loc.T("Planting.gridShortage", GhostGrid.MaxActiveGhosts + 1, GhostGrid.Affordable));
 	}
 }

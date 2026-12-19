@@ -46,7 +46,7 @@ internal static partial class LineWindow
     }
 
     // Copy only visuals, never craft/take-all click or controller handlers.
-    private static void Skin(Image image, Image source)
+    internal static void Skin(Image image, Image source)
     {
         if (!source) { image.color = new Color(.1f, .06f, .03f, .96f); return; }
         image.sprite = source.sprite;
@@ -56,7 +56,7 @@ internal static partial class LineWindow
         image.pixelsPerUnitMultiplier = source.pixelsPerUnitMultiplier;
     }
 
-    private static void Style(Button button, Button template)
+    internal static void Style(Button button, Button template)
     {
         Skin((Image)button.targetGraphic, template.targetGraphic as Image);
         button.transition = template.transition;

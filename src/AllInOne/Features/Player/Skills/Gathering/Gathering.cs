@@ -222,6 +222,24 @@ public static class Gathering
 
 	private static readonly GatherWork Work = new();
 	private static bool picking;
+	// Include the seed interaction of an unlocked gathering sweep. Its Drop
+	// can run synchronously, before the postfix starts the nearby work.
+	internal static bool AreaPickup(Pickable item, Player player)
+	{
+		if (picking) return true;
+		if (!PerkConfig.AOEFeaturesEnabled || item.m_pickedLocal || !item.m_itemPrefab ||
+			PerkConfig.EnableGathering?.Value == true && !IsAllowedPickable(item)) return false;
+		if (PerkConfig.EnableGathering?.Value == true && PerkConfig.EnableGatheringAOE.Value)
+		{
+			float factor = player.GetSkillFactor(Skills.SkillType.Farming);
+			return factor > 0 && factor * 100f >= PerkConfig.FarmingRangeRequiredLevel.Value;
+		}
+		var settings = SkillServices.Settings;
+		return settings != null && FarmingForaging.CanForage() && item.m_pickRaiseSkill == Skills.SkillType.Farming &&
+			(!settings.ForagingAoeRespawningOnly.Value || item.m_respawnTimeMinutes > 0) &&
+			settings.ForagingAoeMaxExtraPickablesAt100.Value > 0 &&
+			SkillRuntime.GetLevel(player, Skills.SkillType.Farming, signed: false) >= settings.ForagingAoeUnlockLevel.Value;
+	}
 
 	private static readonly int pickableMask = LayerMask.GetMask("Default", "piece_nonsolid", "item", "Default_small");
 

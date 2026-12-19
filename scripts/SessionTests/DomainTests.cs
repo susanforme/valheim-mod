@@ -121,7 +121,7 @@ namespace LongshipUpgrades
 	}
 }
 
-class Player { internal static Player m_localPlayer = new(); public static implicit operator bool(Player p) => p != null; }
+partial class Player { internal static Player m_localPlayer = new(); public static implicit operator bool(Player p) => p != null; }
 class Minimap { internal static Minimap instance = new(); public static implicit operator bool(Minimap p) => p != null; }
 static class VehicleNames { internal static int Ticks; internal static void Tick() => Ticks++; internal static void Reset() { } }
 static class MapPins { internal static int Ticks, Resets; internal static void Poll() => Ticks++; internal static void Reset() => Resets++; }

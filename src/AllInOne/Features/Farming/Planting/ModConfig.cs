@@ -224,6 +224,8 @@ internal sealed class ModConfig
 
 	internal float ExtraSaplingSpacing => extraSaplingSpacing.Value;
 
+	internal bool AllowBulkHarvest => Settings.Ready && modActive.Value && enableBulkHarvest.Value;
+
 	internal bool EnableBulkHarvest => enableBulkHarvest.Value;
 
 	internal HarvestStyle HarvestStyle => harvestStyle.Value;
@@ -303,7 +305,7 @@ internal sealed class ModConfig
 			Loc.T("config.Planting.DecreaseXKey.help"), local: true);
 		decreaseYKey = Settings.Module("Planting - Controls", "DecreaseYKey", new KeyboardShortcut(KeyCode.DownArrow), Loc.T("Planting.Planting_shortcuts"), Loc.T("Planting.Decrease_YKey"),
 			Loc.T("config.Planting.DecreaseYKey.help"), local: true);
-		keyboardModifierKey = Settings.Module("Planting - Controls", "KeyboardModifierKey", new KeyboardShortcut(KeyCode.RightControl), Loc.T("Planting.Planting_shortcuts"), Loc.T("Planting.Keyboard_Modifier_Key"),
+		keyboardModifierKey = Settings.Module("Planting - Controls", "KeyboardModifierKey", new KeyboardShortcut(KeyCode.LeftControl), Loc.T("Planting.Planting_shortcuts"), Loc.T("Planting.Keyboard_Modifier_Key"),
 			Loc.T("config.Planting.KeyboardModifierKey.help"), local: true);
 		gamepadModifierKey = Settings.Module("Planting - Controls", "GamepadModifierKey", new KeyboardShortcut(KeyCode.JoystickButton4), Loc.T("Planting.Planting_shortcuts"), Loc.T("Planting.Gamepad_Modifier_Key"),
 			Loc.T("config.Planting.KeyboardModifierKey.help"), local: true);

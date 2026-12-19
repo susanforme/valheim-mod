@@ -14,10 +14,10 @@ internal static class NetworkProtocol
 	internal const string BoatDismantle = "AllInOne.Sailing.Dismantle";
 	internal const string LineDispatch = "AllInOne.Production.Dispatch";
 	internal const string LinePrepare = "AllInOne.Production.Prepare";
-	internal const string LineEdit = "AllInOne.Production.GraphRequest.v1";
-	internal const string LineState = "AllInOne.Production.GraphReply.v1";
-	internal const string StationRequest = "AllInOne.Production.Request";
-	internal const string StationApply = "AllInOne.Production.Apply";
+	internal const string LineEdit = "AllInOne.Production.GraphRequest.v2";
+	internal const string LineState = "AllInOne.Production.GraphReply.v2";
+	internal const string StationRequest = "AllInOne.Production.Request.v2";
+	internal const string StationApply = "AllInOne.Production.Apply.v2";
 	internal const string StationDenied = "AllInOne.Production.Denied";
 	internal const string GroundRules = "AllInOne.Logistics.GroundRules";
 	internal const string GroundPause = "AllInOne.Logistics.GroundPause";
@@ -59,6 +59,8 @@ internal static class NetworkProtocol
 	internal const string BatchGrantReply = "AllInOne.Crafting.Reply";
 	internal const string PortalListRequest = "AllInOne.PortalList.Request";
 	internal const string PortalListReply = "AllInOne.PortalList.Reply";
+	internal const string PlayerLatency = "AllInOne.Network.PlayerLatency";
+	internal const string HarvestDelivery = "AllInOne.Planting.Delivery";
 	internal const string PublicPositions = "AllInOne.Network.PublicPositions";
 	internal const string MapShare = "AllInOne.MapShare";
 	internal const string PortalRequest = "AllInOne.PortalMap.Request";

@@ -149,14 +149,20 @@ internal static class LineCatalog
     internal static bool Toggle(Entry entry)
     {
         if (entry?.Current != true || entry.Box || LineGraph.Paused(entry.Id)) return false;
-        StationToggle.Submit(entry.Record, StationState.Revision(entry.Record), false, null);
+        StationToggle.Submit(entry.Record, StationState.Revision(entry.Record), null, null);
         return true;
     }
 
     private sealed class Prompt(string original, Action<string> submit) : TextReceiver
     {
+        private readonly ZDOMan session = ZDOMan.instance;
+        private readonly bool fromWindow = LineWindow.Open;
         public string GetText() => original;
-        public void SetText(string text) { if (LineWindow.Open) submit(text.Trim()); }
+        public void SetText(string text)
+        {
+            if (PeerSession.Current && session == ZDOMan.instance && fromWindow == LineWindow.Open)
+                submit(text.Trim());
+        }
     }
 
     internal static bool Rename(Entry entry)
@@ -175,14 +181,21 @@ internal static class LineCatalog
             }), Loc.T("logistics.window.rename"), 32);
             return true;
         }
+        return RenameStation(record);
+    }
+
+    internal static bool RenameStation(ZDO record)
+    {
+        if (!TextInput.instance || !LineSettings.Naming.Value || !LinePorts.Station(record)) return false;
+        var id = record.m_uid;
         int revision = StationState.Revision(record), limit = LineSettings.Limit.Value;
         string target = record.GetString(SaveKeys.StationTarget);
         TextInput.instance.RequestText(new Prompt(record.GetString(SaveKeys.StationName), text =>
         {
             var edit = new LineEdit(text, target);
-            if (!entry.Current || !edit.Valid(record) || StationState.Revision(record) != revision)
+            if (!record.IsValid() || record.m_uid != id || !edit.Valid(record) || StationState.Revision(record) != revision)
                 Player.m_localPlayer?.Message(MessageHud.MessageType.Center, Loc.T("line.denied"));
-            else if (!edit.Matches(record)) StationToggle.Submit(record, revision, false, edit);
+            else if (!edit.Matches(record)) StationToggle.Submit(record, revision, null, edit);
         }), Loc.T("line.name"), limit);
         return true;
     }

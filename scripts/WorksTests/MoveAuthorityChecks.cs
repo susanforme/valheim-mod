@@ -20,9 +20,13 @@ static class MoveAuthorityChecks
         void Pick()
         {
             Time.unscaledTime++;
+            var before = (z.Position, z.Rotation, z.MoveMarker, z.PositionWrites, z.GetOwner(), LineNetwork.Moves);
             MoveModule.Accepted = false;
             MoveAuthority.Pick(++token,id,z.Position,z.MoveMarker);
             Check(MoveModule.Accepted, "Pick denied");
+            MoveAuthority.Tick();
+            Check(before == (z.Position, z.Rotation, z.MoveMarker, z.PositionWrites, z.GetOwner(), LineNetwork.Moves),
+                "Picking up a piece changed persistent state or ownership");
         }
         void Place() => MoveAuthority.Place(token,id,dest,new Quaternion(1));
         MoveAuthority.Tick();
@@ -41,12 +45,15 @@ static class MoveAuthorityChecks
         Physics.Missing = -1;
         Place();
         Physics.Missing = 0;
-        Check(z.PositionWrites == 0 && z.MoveMarker == 0, "Cancelled, occupied or invalid move wrote the object");
+        Check(z.PositionWrites == 0 && z.MoveMarker == 0 && LineNetwork.Moves == 0, "Cancelled, occupied or invalid move wrote the object");
         Pick();
         Place();
         Place();
         Check(z.PositionWrites == 1 && z.Position == dest && z.Rotation.Turns == 1 && z.MoveMarker == 1, "Host duplicate");
+        Check(LineNetwork.Moves == 0, "Line saved before server confirmation");
+        Time.unscaledTime++;
         MoveAuthority.Tick();
+        Check(LineNetwork.Moves == 1, "Confirmed move missing from server storage");
 
         z.SetOwner(3);
         dest = new(3,0,0);
@@ -78,6 +85,7 @@ static class MoveAuthorityChecks
         net.Server.m_rpc.Deliver(owner.Sent);
         Check(z.PositionWrites == 2 && z.Position == dest && z.MoveMarker == 2, "Remote owner did not commit exactly once");
         ZNet.Local = 1;
+        Time.unscaledTime++;
         MoveAuthority.Tick();
         Check(LineNetwork.Moves == 2, "Line addresses must follow each confirmed move exactly once");
         MoveAuthority.Clear();

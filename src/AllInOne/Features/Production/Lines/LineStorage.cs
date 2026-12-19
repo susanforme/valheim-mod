@@ -28,7 +28,7 @@ internal static class LineStorage
         foreach (var plan in plans)
         {
             plan.Write(data);
-            foreach (var id in plan.Nodes)
+            foreach (var id in plan.Addresses)
             {
                 var z = ZDOMan.instance.GetZDO(id);
                 if (z == null || !z.IsValid()) throw new InvalidDataException("Missing production line member");
@@ -75,7 +75,7 @@ internal static class LineStorage
             if (plan == null || !unique.Add(plan.Id) || plan.Revision < 1)
                 throw new InvalidDataException("Invalid production line");
             plans.Add(plan);
-            foreach (var id in plan.Nodes)
+            foreach (var id in plan.Addresses)
             {
                 var address = new Address(data.ReadInt(), data.ReadLong(), data.ReadVector3());
                 if (addresses.TryGetValue(id, out var other) && other != address)
@@ -108,15 +108,20 @@ internal static class LineStorage
             AllInOnePlugin.Log.LogWarning($"Ignoring {addresses.Count - ids.Count} missing or ambiguous production line members");
         foreach (var plan in plans)
         {
-            RemoveMissing(plan, id => !ids.ContainsKey(id));
-            if (plan.Nodes.Count == 0) continue;
+            if (!plan.Empty)
+            {
+                RemoveMissing(plan, id => !ids.ContainsKey(id));
+                // A destroyed last member is not a workbench anchor.
+                if (plan.Empty) { plan.Anchor = default; continue; }
+            }
+            else if (!ids.ContainsKey(plan.Anchor)) { plan.Anchor = default; continue; }
             plan.Anchor = ids[plan.Anchor];
             plan.Nodes = plan.Nodes.ConvertAll(id => ids[id]);
             plan.Links = plan.Links.ConvertAll(edge => new LineLink(ids[edge.From], ids[edge.To]));
             foreach (var box in plan.Boxes) box.Id = ids[box.Id];
             if (!plan.Valid()) throw new InvalidDataException("Ambiguous production line");
         }
-        plans.RemoveAll(p => p.Nodes.Count == 0);
+        plans.RemoveAll(p => p.Anchor == default);
         return plans;
     }
 

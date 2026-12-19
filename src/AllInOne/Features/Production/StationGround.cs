@@ -119,15 +119,37 @@ internal static class StationGroundPlacement
 	// One local hammer ghost. Resolve its original prefab and read Unity
 	// object names once per selection, even for ordinary non-station pieces.
 	private static Preview current;
-	private static Vector3 position, scale;
-	private static Quaternion rotation;
-	private static float refreshAt;
-	private static bool supported;
+	private static PoseCheck snapped, free;
+	private static bool confirming, acceptedSnap;
+
+	// Keep separate results for the proposed snap and the fallback under the
+	// cursor. A rejected snap must not evict the stationary preview every frame.
+	private struct PoseCheck
+	{
+		private Vector3 position, scale;
+		private Quaternion rotation;
+		private float refreshAt;
+		private bool supported;
+
+		internal bool Matches(Transform root, Vector3 target) => Time.unscaledTime < refreshAt &&
+			position == target && rotation == root.rotation && scale == root.lossyScale;
+
+		internal bool Check(Preview preview, Vector3 target, bool confirm)
+		{
+			var root = preview.Piece.transform;
+			if (!confirm && Matches(root, target)) return supported;
+			position = target;
+			rotation = root.rotation;
+			scale = root.lossyScale;
+			refreshAt = Time.unscaledTime + .1f;
+			return supported = preview.Footing.CanPlaceAt(preview.Piece, target);
+		}
+	}
 
 	internal static void Reset()
 	{
 		current = default;
-		refreshAt = 0;
+		snapped = free = default;
 	}
 
 	private static Preview Identify(Piece piece, bool moving)
@@ -146,7 +168,7 @@ internal static class StationGroundPlacement
 	}
 
 	[HarmonyPrefix]
-	private static void AllInOne_PrepareGround(GameObject ___m_placementGhost, out Preview __state)
+	private static void AllInOne_PrepareGround(GameObject ___m_placementGhost, bool flashGuardStone, out Preview __state)
 	{
 		__state = default;
 		if (!___m_placementGhost || StationGround.Ready && !StationGround.Enabled ||
@@ -155,9 +177,11 @@ internal static class StationGroundPlacement
 		if (current.Piece != piece || current.Moving != moving)
 		{
 			current = Identify(piece, moving);
-			refreshAt = 0;
+			snapped = free = default;
 		}
 		if (current.Footing == null) return;
+		confirming = flashGuardStone;
+		acceptedSnap = false;
 		__state = current;
 		__state.NotOnWood = piece.m_notOnWood;
 		__state.GroundOnly = piece.m_groundOnly;
@@ -186,19 +210,17 @@ internal static class StationGroundPlacement
 		__state.Piece.SetInvalidPlacementHeightlight(true);
 	}
 
+	internal static bool PlacingStation(GameObject ghost) => current.Station && !current.Plan &&
+		current.Piece && current.Piece.gameObject == ghost && StationGround.Enabled;
+
+	internal static bool AcceptSnap(Vector3 target) => acceptedSnap = snapped.Check(current, target, confirming);
+
 	private static bool CheckPreview(Preview preview, bool confirm)
 	{
-		// The hammer and move tool both call with flashGuardStone=true just
-		// before committing. Never use a cached preview for those calls.
+		// On confirmation the snap has just been checked without the cache.
+		// Recheck if a subsequent manual/grid adjustment changed the pose.
 		var root = preview.Piece.transform;
-		float now = Time.unscaledTime;
-		if (!confirm && now < refreshAt && preview.Piece == current.Piece &&
-			position == root.position && rotation == root.rotation && scale == root.lossyScale) return supported;
-		position = root.position;
-		rotation = root.rotation;
-		scale = root.lossyScale;
-		refreshAt = now + .1f;
-		return supported = preview.Footing.CanPlace(preview.Piece);
+		return acceptedSnap && snapped.Matches(root, root.position) || free.Check(preview, root.position, confirm);
 	}
 
 	[HarmonyFinalizer]
@@ -210,6 +232,21 @@ internal static class StationGroundPlacement
 		__state.Piece.m_groundPiece = __state.GroundPiece;
 		__state.Piece.m_clipGround = __state.ClipGround;
 		__state.Piece.m_clipEverything = __state.ClipEverything;
+	}
+}
+
+// A nearby snap point can pull a level base off the deck, into the floor or
+// against a wall. Discard that automatic suggestion before the game checks
+// players, wards and clipping, so all checks use the actual final pose.
+[HarmonyPatch(typeof(Player), "FindClosestSnapPoints")]
+internal static class StationAutoSnap
+{
+	[HarmonyPostfix]
+	private static void AllInOne_CheckSnap(GameObject ___m_placementGhost, int ___m_manualSnapPoint,
+		Transform ghost, Transform a, Transform b, ref bool __result)
+	{
+		if (!__result || ___m_manualSnapPoint >= 0 || !StationGroundPlacement.PlacingStation(___m_placementGhost) || !a || !b) return;
+		__result = StationGroundPlacement.AcceptSnap(b.position - (a.position - ghost.position));
 	}
 }
 

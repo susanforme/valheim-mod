@@ -43,9 +43,14 @@ internal static class MoveModule
 			Shutdown();
 			session = ZNet.instance;
 		}
-		if (!session || !ZNetScene.instance || ZDOMan.instance == null) return;
+		if (!session || session.HaveStopped || !ZNetScene.instance || ZDOMan.instance == null)
+		{
+			if (state != State.Idle) Reset(false);
+			return;
+		}
 		MoveAuthority.Tick();
 		if (Settings.Dedicated || state == State.Idle) return;
+		if (Preview) MovePreview.HideSource(MovingInstance);
 		if (state == State.Placing)
 		{
 			if (!actor || actor != Player.m_localPlayer || Time.unscaledTime > timeout)
@@ -103,6 +108,7 @@ internal static class MoveModule
 	private static ZDOID id, warned;
 	private static float timeout, warnUntil, scroll;
 	private static int token, tool, oldRotation, lastInputFrame = -1;
+	private static bool appliesPenalty;
 
 	private static class Client
 	{
@@ -115,7 +121,7 @@ internal static class MoveModule
 	private static int Tool(Player player) => player.RightItem?.m_dropPrefab?.name.GetStableHashCode() ?? 0;
 	private static void Hint(string msg) => Player.m_localPlayer?.Message(MessageHud.MessageType.Center, msg);
 	internal static bool CanCancel(Player player) => actor == player && state is State.Request or State.Moving;
-	internal static bool Heavy(Player player) => Active && actor == player && Preview && encumbered.Value;
+	internal static bool Heavy(Player player) => Active && actor == player && Preview && appliesPenalty && encumbered.Value;
 	internal static GameObject Preview => state is State.Moving or State.Placing ? prefab : null;
 
 	internal static GameObject MovingInstance => Preview && ZNetScene.instance ? ZNetScene.instance.FindInstance(id) : null;
@@ -123,6 +129,8 @@ internal static class MoveModule
 	private static void Reset(bool restore)
 	{
 		bool showing = Preview;
+		MovePreview.RestoreSource();
+		appliesPenalty = false;
 		state = State.Idle;
 		prefab = null;
 		warned = ZDOID.None;
@@ -152,12 +160,15 @@ internal static class MoveModule
 			return;
 		}
 		if (state != State.Request || !prefab || !Active) return;
+		StationRecipeMenu.Close();
+		appliesPenalty = MovePreview.AppliesPenalty(prefab);
 		state = State.Moving;
 		scroll = 0;
 		timeout = Time.unscaledTime + 115f;
 		oldRotation = Client.Rotation(actor);
 		actor.SetupPlacementGhost();
 		if (!Client.Ghost(actor)) { Cancel(Loc.T("MoveModule.Cannot_preview_this_object")); return; }
+		MovePreview.HideSource(MovingInstance);
 		var zdo = ZDOMan.instance.GetZDO(id);
 		if (zdo != null) Client.Rotation(actor) = Mathf.RoundToInt(zdo.GetRotation().eulerAngles.y / actor.m_placeRotationDegrees);
 		Hint(ZInput.IsGamepadActive() ? Loc.T("MoveModule.Press_build_to_place_B_to_cancel") : Loc.T("MoveModule.Press_to_place_right_click_to_cancel", pickup.Value));

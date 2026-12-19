@@ -11,6 +11,15 @@ internal static class LineCanvasChecks
         layout = new LineCanvasLayout([1, 2, 2, 3, 2], edges, false);
         check(layout.Slots.Count == 5 && layout.Links.Count == 5 && layout.Height == 2 &&
             layout.Slots[3].Row == .5f, "Parallel branches were lost on expand.");
+        layout = new LineCanvasLayout([1, 0, 2, 3, 2], edges, true);
+        check(layout.Slots.Count == 5 && layout.Index[1] != layout.Index[2],
+            "A renamed station cannot be folded into an anonymous branch.");
+        layout = new LineCanvasLayout(new int[7], [(0, 1), (2, 3), (2, 4), (3, 5), (4, 5)], false);
+        check(layout.Links.All(link => layout.Slots[link.From].Column < layout.Slots[link.To].Column),
+            "Upstream stations must precede downstream stations regardless of insertion order.");
+        check(layout.Slots[0].Row == layout.Slots[1].Row && layout.Slots[2].Row == layout.Slots[5].Row &&
+            layout.Slots[2].Top > layout.Slots[0].Row && layout.Slots[6].Row > layout.Slots[4].Row,
+            "Separate lines and unconnected stations must occupy distinct rows.");
         var empty = new LineCanvasLayout([], [], true);
         check(empty.Slots.Count == 0 && empty.Height == 0, "Empty line has content.");
         foreach (int n in new[] { 100, 500, 1000 })

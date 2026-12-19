@@ -19,7 +19,7 @@ partial class Config
 {
     public bool ModActive => true;
     public bool ShowGhostsDuringPlacement => false;
-    public bool PreventInvalidPlanting => false;
+    public bool PreventInvalidPlanting = true, PreventPartialPlanting;
     public bool UseStamina => true;
     public bool RandomizeRotation => false;
     public bool UseDurability => false;
@@ -35,8 +35,12 @@ static class GhostGrid
     public static bool Rebuilding => false;
     public static int MaxActiveGhosts => ExtraGhosts.Count;
 }
-enum Status { Healthy }
-static class GhostStatus { public static Status EvaluateStatus(GameObject go) => Status.Healthy; }
+enum Status { Healthy, Invalid, LackResources, NoSpace }
+static class GhostStatus
+{
+    public static Func<GameObject, Status> Check = _ => Status.Healthy;
+    public static Status EvaluateStatus(GameObject go) => Check(go);
+}
 class ZoneSystem : UnityObject
 {
     public static ZoneSystem instance = new();
@@ -63,6 +67,7 @@ static class ItemDrop
 }
 partial class Piece
 {
+    public int m_extraPlacementDistance = 0;
     public int FreeBuildKey() => 0;
     public object m_resources => null;
 }

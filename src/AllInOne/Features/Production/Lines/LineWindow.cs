@@ -25,7 +25,7 @@ internal static partial class LineWindow
     private static RectTransform root, controls, viewport;
     private static Vector2 size;
     private static LineCanvas graph;
-    private static YesNoPopup confirmation;
+    private static RectTransform confirmation;
     private static readonly List<LinePlan> Plans = new();
     private static readonly HashSet<long> Seen = new();
     private static readonly HashSet<long> Partial = new();
@@ -41,15 +41,13 @@ internal static partial class LineWindow
     private static LinePlan Plan => Plans.Find(p => p.Id == planId);
 
     [HarmonyPrefix, HarmonyPatch(typeof(Menu), "Show")]
-    private static bool AllInOne_LineMenu() => !Open && closedFrame != Time.frameCount;
+    private static bool AllInOne_LineMenu() => !StationRecipeMenu.BlockInput && !Open && closedFrame != Time.frameCount;
 
     internal static void Close()
     {
         if (!Open) return;
         closedFrame = Time.frameCount;
         Open = false;
-        if (confirmation != null && UnifiedPopup.IsVisible() && UnifiedPopup.instance.popupStack.Peek() == confirmation)
-            UnifiedPopup.Pop();
         confirmation = null;
         graph?.Dispose();
         graph = null;
@@ -98,14 +96,19 @@ internal static partial class LineWindow
         bool overview = LineSettings.Overview.Value.IsDown(), edit = LineSettings.Edit.Value.IsDown();
         if (!Open)
         {
-            if ((!overview && !edit) || GameplayWindows.AnyOpen || !player.TakeInput() || Hud.IsPieceSelectionVisible() ||
+            if ((!overview && !edit) || GameplayWindows.AnyOpen || !player.TakeInput() || Hud.InRadial() || Hud.IsPieceSelectionVisible() ||
                 InventoryGui.IsVisible() || Modal() || Minimap.IsOpen() || Console.IsVisible() ||
                 Menu.IsVisible() || Chat.instance && Chat.instance.HasFocus()) return false;
             hover = default;
             if (edit)
             {
-                if (!StationToggle.Hover(out var z, true) || !PrivateArea.CheckAccess(z.GetPosition())) return true;
-                hover = z.m_uid;
+                if (StationToggle.Hover(out var z, true))
+                {
+                    if (!PrivateArea.CheckAccess(z.GetPosition())) return true;
+                    hover = z.m_uid;
+                }
+                else if (!overview) return false;
+                else edit = false;
             }
             Create(InventoryGui.instance);
             group = Group.Stations;
@@ -129,8 +132,6 @@ internal static partial class LineWindow
             bool escape = Input.GetKeyDown(KeyCode.Escape);
             if (Modal())
             {
-                if (escape && confirmation != null && UnifiedPopup.IsVisible() && UnifiedPopup.instance.popupStack.Peek() == confirmation)
-                    UnifiedPopup.Pop();
                 // Keep native text entry / confirmation above our controls and
                 // prevent mouse and shortcut events reaching the diagram.
                 root.gameObject.SetActive(false);
@@ -139,11 +140,15 @@ internal static partial class LineWindow
             }
             if (modal)
             {
-                confirmation = null;
                 root.gameObject.SetActive(true);
                 modal = false;
                 dirty = true;
                 refresh = 0;
+                return true;
+            }
+            if (confirmation)
+            {
+                if (escape) Dismiss();
                 return true;
             }
             if (overview || edit) { Close(); return true; }
@@ -199,15 +204,37 @@ internal static partial class LineWindow
                 if (!Seen.Add(plan.Id)) continue;
                 Plans.Add(plan);
                 if (plan.Nodes.Exists(static id => LineCatalog.Find(id) == null)) Partial.Add(plan.Id);
-                if (awaiting == plan.Id) { awaiting = 0; Navigate(Group.Plan, plan.Id); }
+            }
+        }
+        if (inside && LineGraph.EmptyPlans.Count != 0)
+        {
+            var area = BaseDetection.MembershipAt(Player.m_localPlayer.transform.position);
+            foreach (var plan in LineGraph.EmptyPlans)
+            {
+                var bench = ZDOMan.instance.GetZDO(plan.Anchor);
+                if (bench != null && bench.IsValid() && area.Contains(bench.GetPosition()) &&
+                    PrivateArea.CheckAccess(bench.GetPosition(), 0f, false)) Plans.Add(plan);
             }
         }
         Plans.Sort(static (a,b) => a.Id.CompareTo(b.Id));
         foreach (var plan in Plans)
             hash = unchecked(hash * 31 + (plan.Id, plan.Revision).GetHashCode());
         if (outside != null) hash ^= (outside.Id, outside.Name, outside.Paused).GetHashCode();
+        int created = awaiting == 0 ? -1 : Plans.FindIndex(p => p.Id == awaiting);
+        if (created >= 0)
+        {
+            // Reveal the new row even when it lands on another sidebar page.
+            listPage = created / LinesPerPage(size.y - 150);
+            Navigate(Group.Plan, awaiting);
+            awaiting = 0;
+            if (size.x >= 1120) Visit(Page.Members);
+        }
         if (awaiting != 0 && Time.unscaledTime > awaitUntil) { awaiting = 0; Notify(Loc.T("line.denied")); }
-        if (planId != 0 && Plan == null) Navigate(Group.Stations);
+        if (planId != 0 && Plan == null)
+        {
+            if (Plans.Count == 0) Navigate(Group.Stations);
+            else Navigate(Group.Plan, Plans[Math.Min(listPage * LinesPerPage(size.y - 150), Plans.Count - 1)].Id);
+        }
         if (selection != default && (Selected == null || Plan is { } active && !active.Nodes.Contains(selection)))
         {
             selection = default;

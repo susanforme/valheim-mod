@@ -126,7 +126,8 @@ internal static partial class CraftFromContainers
 		using var context = CraftingContext.Enter();
 		var costs = new MaterialCosts();
 		foreach (var req in requirements)
-			if (req.m_resItem) costs.Add(req.m_resItem.m_itemData.m_shared.m_name, req.m_amount, 1);
+			if (req?.m_resItem && !req.m_upgraderResource)
+				costs.Add(req.m_resItem.m_itemData.m_shared.m_name, req.GetAmount(0), 1);
 		if (costs.Invalid) return 0;
 		List<Container> boxes = null;
 		foreach (var pair in costs.Items)

@@ -177,7 +177,35 @@ static class GameCompatibility
     static void CheckStations(Assembly plugin)
     {
         const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
-        var insert = plugin.GetType("AllInOne.StationToggle", true).GetMethod("AfterUse", hidden)
+        var rename = plugin.GetType("AllInOne.StationRename", true).GetMethod("AllInOne_RenameStation", hidden);
+        var harvest = plugin.GetType("AllInOne.Planting.AreaHarvest", true).GetMethod("AllInOne_AreaHarvest", hidden);
+        if (!rename.IsDefined(typeof(HarmonyPrefix)) || !harvest.IsDefined(typeof(HarmonyPrefix)) ||
+            rename.GetCustomAttribute<HarmonyPriority>()?.info.priority != Priority.First ||
+            rename.Invoke(null, [null, null, false, false, true]) is not true ||
+            rename.Invoke(null, [null, null, false, true, false]) is not false)
+            throw new Exception("Station rename lost priority or intercepted ordinary use.");
+        // HarmonyX still dispatches the area harvest prefix after a handled alternate use.
+        foreach (bool held in new[] { false, true }) harvest.Invoke(null, [null, null, held, true, false]);
+        // Selecting a prefab, clearing the filter and toggling automation have
+        // distinct wire shapes. A legacy cycle request must never clear a filter.
+        var toggle = plugin.GetType("AllInOne.StationToggle", true);
+        var write = toggle.GetMethod("WriteAction", hidden);
+        var read = toggle.GetMethod("ReadAction", hidden);
+        foreach (var input in new string[] { null, "", "CopperOre", "SilverOre" })
+        {
+            var packet = new ZPackage();
+            write.Invoke(null, [packet, input, null]);
+            packet.SetPos(0);
+            object[] values = [packet, null, null];
+            if (read.Invoke(null, values) is not true || (string)values[1] != input || values[2] != null)
+                throw new Exception("Station input request changed in transit.");
+        }
+        var legacy = new ZPackage();
+        legacy.Write(true);
+        legacy.SetPos(0);
+        if (read.Invoke(null, [legacy, null, null]) is not false)
+            throw new Exception("Legacy station recipe request accepted without a prefab.");
+        var insert = toggle.GetMethod("AfterUse", hidden)
             .CreateDelegate<Func<string, string, string, string>>();
         using var game = ModuleDefinition.ReadModule(typeof(Smelter).Assembly.Location);
         const string use = "[<color=yellow><b>$KEY_Use</b></color>]";
@@ -359,9 +387,11 @@ static class GameCompatibility
                     throw new Exception("Dangling branch in " + method);
             count++;
         }
+        Verify(typeof(Pickable), "RPC_Pick", "Planting.HarvestDelivery", "AllInOne_PickEffect", "EffectActor");
         Verify(typeof(Player), "UpdatePlacementGhost", "Patch_Player_UpdatePlacementGhost_Tilt", "AllInOne_TiltRotation", "Euler");
         Verify(typeof(Player), "UpdatePlacementGhost", "ExtraSnapsMadeEasy.Patches.DisableVanillaManualSnapPatches",
             "AllInOne_ResetBeforeSnap", "ResetManualSnapPointToAuto");
+        Verify(typeof(Player), "UpdateWearNTearHover", "StationFloorHighlight", "AllInOne_FloorHover", "HighlightFloor");
         Verify(typeof(InventoryGrid), "UpdateGui", "InventoryFeatures.EquipmentPanel+InventoryGrid_UpdateGui_UpdateSlotsOnDirty", "Transpiler", "SizeGrid");
         Verify(typeof(Player), "AutoPickup", "Storage.TrashModule+TrashItemPlayerPatches", "AutoPickupTranspiler", "ShouldAutoPickup");
         Verify(typeof(Player), "AutoPickup", "InventoryFeatures.InventoryInteraction+Player_AutoPickup_PreventAutoPickupInExtraSlots", "Transpiler", "CanAdd", "Weight");

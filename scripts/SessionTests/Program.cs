@@ -188,8 +188,9 @@ DomainTests.Run();
 ShipyardTests.Run();
 RowingSpeedTests.Run();
 PositionTests.Run();
+LatencyTests.Run();
 
-internal sealed class ZNet(bool server)
+internal sealed partial class ZNet(bool server)
 {
 	internal static ZNet instance;
 	internal readonly List<ZNetPeer> Peers = new();
@@ -213,6 +214,7 @@ internal sealed class ZNet(bool server)
 internal sealed class ZNetPeer
 {
 	internal readonly ZRpc m_rpc = new();
+	internal object m_socket;
 	internal long m_uid = 2;
 	internal ZDOID m_characterID;
 	internal bool Ready = true, m_server, m_publicRefPos;
@@ -252,6 +254,6 @@ internal static class AllInOnePlugin
 	}
 }
 
-internal static class Loc { internal static string T(string key, params object[] args) => key; }
+internal static class Loc { internal static string T(string key, params object[] args) => key == "hud.ping" ? args[0].ToString() : key; }
 internal static class Settings { internal static bool Ready = true, Dedicated; }
 namespace UnityEngine { internal static class Time { internal static float unscaledTime; } }

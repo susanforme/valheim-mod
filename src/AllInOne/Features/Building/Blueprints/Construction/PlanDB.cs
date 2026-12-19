@@ -63,7 +63,7 @@ internal class PlanDB
 						if (OriginalToPlanMap.TryGetValue(component.name, out var value))
 						{
 							value.Piece.m_enabled = component.m_enabled;
-							value.Piece.m_icon = component.m_icon;
+							value.Piece.m_icon = PlanPiecePrefab.PlanIcon(component);
 						}
 						else if (CanCreatePlan(component) && EnsurePrefabRegistered(component))
 						{
