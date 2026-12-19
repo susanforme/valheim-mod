@@ -78,6 +78,8 @@ static class MoveAuthorityChecks
         net.Server.m_rpc.Deliver(owner.Sent);
         Check(z.PositionWrites == 2 && z.Position == dest && z.MoveMarker == 2, "Remote owner did not commit exactly once");
         ZNet.Local = 1;
+        MoveAuthority.Tick();
+        Check(LineNetwork.Moves == 2, "Line addresses must follow each confirmed move exactly once");
         MoveAuthority.Clear();
         ZNetScene.instance.Live = null;
         ZDOMan.instance.Furnace = new(7,1);
@@ -88,6 +90,7 @@ static class MoveAuthorityChecks
 
 namespace AllInOne
 {
+    static class LineNetwork { internal static int Moves; internal static void Moved(ZDO record) => Moves++; }
     static class NetworkProtocol
     {
         internal const string MoveFurniture = "move";

@@ -8,7 +8,7 @@ namespace AllInOne;
 // Only gameplay dialogs own the cursor. ConfigurationManager controls its own input.
 internal static class GameplayWindows
 {
-	internal static bool DialogOpen => RecipePins.PinModule.DialogOpen || PortalDomain.IsOpen || PlayerListWindow.IsOpen ||
+	internal static bool DialogOpen => LineWindow.Open || RecipePins.PinModule.DialogOpen || PortalDomain.IsOpen || PlayerListWindow.IsOpen ||
 		BlueprintTool.ConfirmOpen || BlueprintTool.SelectOpen || Wardrobe.IsOpen;
 	internal static bool AnyOpen => DialogOpen || ConfigActions.ManagerOpen;
 

@@ -11,7 +11,7 @@ internal sealed partial class ProductionContainers
         new(station.gameObject, radius, checkWard: true, playerBuiltOnly: true, includeOpen: false, coal: true);
 
     // Whole batches only. An output of two does not fit when the stock is 99/100.
-    private bool Fits(ItemDrop product, int amount, int limit) => amount > 0 && (limit == 0 ||
+    internal bool Fits(ItemDrop product, int amount, int limit) => amount > 0 && (limit == 0 ||
         limit >= amount && product && !CountStock(product.m_itemData.m_shared.m_name, limit - amount + 1, estimate: true));
 
     internal (bool, bool) TryLoadBatch(ItemDrop copper, int copperCount, ItemDrop tin, int tinCount,
@@ -36,6 +36,9 @@ internal sealed partial class ProductionContainers
             var choice = choices[0];
             if (choices.Length != 1 || choice.Quality != 0 || !choice.Product ||
                 !Fits(choice.Product, choice.Amount, limit)) return (-1, false);
+            // ValheimWorks sends the deficit only. An empty deficit still
+            // requires the stock check above, but no chest or debit.
+            if (choice.Inputs is { Length: 0 }) return (0, false);
             var result = Load(choice, reserve, perBox, limit);
             return (result.Success ? 0 : -1, result.Marked);
         }
@@ -129,8 +132,9 @@ internal sealed partial class ProductionContainers
         if (!perBox) need += reserve;
         foreach (var box in Boxes)
         {
-            if (!Eligible(box) || ownedOnly && !box.m_nview.IsOwner()) continue;
-            int count = CountMatching(box, prefab, quality) - (perBox ? reserve : 0);
+            if (!Eligible(box) || ownedOnly && !box.m_nview.IsOwner() ||
+                !Route(box, false, prefab, out int keep)) continue;
+            int count = CountMatching(box, prefab, quality) - (perBox ? Math.Max(reserve, keep) : 0);
             if (count <= 0 || ownedOnly && !Permitted(box)) continue;
             need -= count;
             if (need <= 0) return true;
@@ -169,6 +173,7 @@ internal sealed partial class ProductionContainers
             if (d.First && (!Eligible(box) || !box.m_nview.IsOwner() || box.m_nview.GetZDO().OwnerRevision != d.Epoch ||
                 !Permitted(box))) return default;
             if (d.Item.m_stack != d.Stack || !Matches(d.Item, d.Prefab, d.Quality) ||
+                !Route(box, false, d.Prefab, out _) ||
                 !box.GetInventory().GetAllItems().Contains(d.Item) ||
                 d.Minimum > 0 && CountMatching(box, d.Prefab, d.Quality) < d.Minimum) return default;
         }
@@ -194,14 +199,16 @@ internal sealed partial class ProductionContainers
     {
         foreach (var box in Boxes)
         {
-            if (!Eligible(box) || CountMatching(box, prefab, quality) <= keep) continue;
+            if (!Eligible(box) || !Route(box, false, prefab, out int reserve)) continue;
+            int minimumStock = Math.Max(keep, reserve);
+            if (CountMatching(box, prefab, quality) <= minimumStock) continue;
             bool first = true;
             foreach (var prior in plan)
                 if (prior.Box == box) { first = false; break; }
             if (first && !Acquire(box)) continue;
-            int available = Math.Min(need, CountMatching(box, prefab, quality) - keep);
+            int available = Math.Min(need, CountMatching(box, prefab, quality) - minimumStock);
             if (available <= 0) continue;
-            int minimum = keep > 0 ? available + keep : 0;
+            int minimum = minimumStock > 0 ? available + minimumStock : 0;
             foreach (var item in box.GetInventory().GetAllItems())
             {
                 if (!Matches(item, prefab, quality)) continue;

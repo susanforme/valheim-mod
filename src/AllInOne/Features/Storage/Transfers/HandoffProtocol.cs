@@ -92,8 +92,11 @@ internal static class HandoffProtocol
 		switch (use)
 		{
 			case HandoffUse.Craft:
+				return CraftFromContainers.Enabled && CraftFromContainers.AllowContainerType(box) &&
+					new MaterialSearch(origin, MaterialUse.Craft).Contains(point);
+			case HandoffUse.Feed:
 				return (CraftFromContainers.Enabled ? CraftFromContainers.AllowContainerType(box) : StationFeed.Enabled) &&
-					WorldAccess.Within(origin, point, ResourceRules.CraftRange);
+					new MaterialSearch(origin, MaterialUse.Feed).Contains(point);
 			case HandoffUse.Stack:
 			case HandoffUse.Restock:
 				return !ChestModule.Enabled && StorageTransfers.CheckPieceConfigs(box) &&
@@ -112,6 +115,24 @@ internal static class HandoffProtocol
 						record.GetLong(ZDOVars.s_creator) != 0 && WorldAccess.CanChange(actor, id) &&
 						WorldAccess.Within(actor.GetPosition(), point, PantryModule.Radius.Value);
 				if (StationState.Paused(actor)) return false;
+				var area = LineDispatch.ContainerArea(actor, actor.GetPosition());
+				if (area == null && LineBoxes.Managed(record.m_uid)) area = BaseDetection.MembershipAt(actor.GetPosition());
+				if (area != null && !area.Contains(point)) return false;
+				if (LineBoxes.Routed(actorId) || LineBoxes.Managed(record.m_uid))
+				{
+					long creator = actor.GetLong(ZDOVars.s_creator);
+					var station = LinePorts.Station(actor);
+					if (!station || !ResourceTurn.CanAutomate(actor) || !ProductionContainers.PlayerBuilt(box) ||
+						!ContainerAccess.AllowsLive(box, creator) || !WorldAccess.CanChange(actor, id) ||
+						!WorldAccess.CanChange(actor, creator) || !WorldAccess.CanChange(point, creator) ||
+						record.GetBool(SaveKeys.ChestIgnore) || (box.m_defaultItems?.m_drops?.Count ?? 0) != 0) return false;
+					bool MayTransfer(bool linked) =>
+						LineBoxes.CanRequest(actorId, record.m_uid, true, linked) && LinePorts.Allowed(station, AutomationAction.Output) ||
+						LineBoxes.CanRequest(actorId, record.m_uid, false, linked) &&
+						(LinePorts.Allowed(station, AutomationAction.Input) || LinePorts.Allowed(station, AutomationAction.Fuel));
+					if (WorldAccess.Within(actor.GetPosition(), point, LineSettings.Range.Value) && MayTransfer(true)) return true;
+					if (!MayTransfer(false)) return false;
+				}
 				if (WorksAutomation.Supports(actor.GetPrefab()))
 					return WorksAutomation.AllowsHandoff(prefab, actor, box, id);
 				if (Settings.StationRules) return CoalAutomation.AllowsHandoff(prefab, actor, box, id);

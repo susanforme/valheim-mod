@@ -112,6 +112,10 @@ internal static class LockTests
 		other.m_nview.Owner = true;
 		UnityEngine.Time.time = 11f;
 		if (!ChestHandoff.Acquire(other)) throw new Exception("Handoff did not settle");
+		var feeding = new Container();
+		feeding.m_nview.Record.Owned = true;
+		if (ChestHandoff.Acquire(feeding, HandoffUse.Feed) || feeding.m_nview.Use != HandoffUse.Feed)
+			throw new Exception("Manual feeding handoff must retain its radius");
 		foreach (var use in new[] { HandoffUse.Stack, HandoffUse.Restock, HandoffUse.Automation })
 		{
 			var target = new Container();

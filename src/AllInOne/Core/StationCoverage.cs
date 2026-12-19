@@ -13,10 +13,12 @@ internal static class StationCoverage
 	private static bool ServerReady => Settings.Ready && ZNet.instance && !ZNet.instance.HaveStopped &&
 		ZNet.instance.IsServer() && ZoneSystem.instance && ZNetScene.instance && ZDOMan.instance != null;
 
+	internal const float ExtensionMargin = 10f;
+
 	// Allow for ten levels and nearby extension pieces in adjacent sectors.
 	internal static float SearchRadius(CraftingStation station, float range, StationExtension extension = null) =>
 		Mathf.Max(station ? range + 10f * station.m_extraRangePerLevel : 0f,
-			extension ? extension.m_maxStationDistance : 0f) + 10f;
+			extension ? extension.m_maxStationDistance : 0f) + ExtensionMargin;
 
 	internal static bool HasRequiredStation(CraftingStation station, Vector3 position)
 	{
@@ -84,13 +86,20 @@ internal static class StationCoverage
 		private readonly List<(StationExtension Type, Vector3 Position)> parts = new();
 		private readonly HashSet<string> names = new();
 		private readonly float bonus;
+		private readonly Dictionary<int, StationExtension> types = new();
+		private int indexed;
 
 		internal Upgrades(CraftingStation station, List<ZDO> records, ZDOID moving = default)
 		{
 			bonus = station.m_extraRangePerLevel;
-			var types = new Dictionary<int, StationExtension>();
-			foreach (var record in records)
+			Index(station, records, moving);
+		}
+
+		internal void Index(CraftingStation station, List<ZDO> records, ZDOID moving = default)
+		{
+			while (indexed < records.Count)
 			{
+				var record = records[indexed++];
 				if (!Usable(record, moving)) continue;
 				int hash = record.GetPrefab();
 				if (!types.TryGetValue(hash, out var part))

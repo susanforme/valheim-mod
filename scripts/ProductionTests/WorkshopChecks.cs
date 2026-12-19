@@ -22,11 +22,17 @@ internal static class WorkshopChecks
         var right = c.GetInventory();
         ProductionContainers Scan() => ProductionContainers.ForWorkshop(station, 5);
 
+        station.gameObject.View.GetZDO().Set(SaveKeys.StationTarget, "mill");
+        check(Scan().Boxes.SequenceEqual([a]), "Pipeline chest reached outside its base.");
+        station.gameObject.View.GetZDO().Set(SaveKeys.StationTarget, "");
         var dough = Item("BreadDough");
         var flour = Item("BarleyFlour");
         BatchChoice[] knead = [(dough, 2, [(flour, 10)], 0)];
         (int Index, bool Marked) Input(BatchChoice[] recipe, int limit = 0, int reserve = 0) =>
             Scan().TryLoadWorkshop(recipe, reserve, true, limit, null, 0);
+        ContainerScanner.All.Clear();
+        check(Input([(dough, 2, [], 0)]).Index == 0 && Input(knead).Index < 0, "Direct-only recipe or unpaid batch");
+        ContainerScanner.All.AddRange([a,b,c]);
         left.m_inventory = [Stack(flour, 20)];
         right.m_inventory = [Stack(dough, 99)];
         check(Input(knead, 100).Index == -1 && a.Loads == 0, "99 + 2 exceeds the product limit.");

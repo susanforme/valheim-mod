@@ -79,7 +79,7 @@ Require(stamina.GetProperty("StaminaRegenDelayPercent").GetInt32() == 75, "Incor
 Require(stamina.GetProperty("BuildStaminaRate").GetInt32() == 0, "Incorrect building stamina cost");
 Require(defaults.GetProperty("Food").GetProperty("NoFoodDecay").GetBoolean(), "Food bonuses should stay at full strength");
 Require(defaults.GetProperty("Skills.General").GetProperty("GlobalXPMultiplier").GetInt32() == 2, "Incorrect global skill XP multiplier");
-Require(defaults.GetProperty("Movement").GetProperty("RunStaminaPercent").GetInt32() == 50, "Incorrect running stamina cost");
+Require(defaults.GetProperty("Movement").GetProperty("RunStaminaPercent").GetInt32() == 25, "Incorrect running stamina cost");
 
 Require(defaults.GetProperty("Resources").GetProperty("RangeMeters").GetInt32() == 25, "Incorrect shared range");
 Require(defaults.GetProperty("Resources").GetProperty("LeaveOne").GetBoolean(), "Keep the last item when crafting from containers.");

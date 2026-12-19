@@ -87,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.1.24";
+	public const string PluginVersion = "48.2.0";
 
 	internal static ModLog Log;
 
@@ -618,6 +618,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		CommunityPatch.ZdoReads.Poll();
 		CommunityPatch.TerrainJobs.Poll();
 		PeerSession.Tick();
+		LineNetwork.Tick();
 		StationToggle.Tick();
 		CraftingModule.Tick();
 		InventoryModule.Tick();
@@ -671,6 +672,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 			{
 				StorageDomain.LateTick();
 				TamingDomain.LateTick();
+				LineDispatch.Tick();
 			}
 			finally { ResourceTurn.Flush(); }
 		}

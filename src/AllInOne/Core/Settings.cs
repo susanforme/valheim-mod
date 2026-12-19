@@ -39,7 +39,7 @@ internal static class Settings
 		"UiScalePercent",
 		"NoDamageFlash", "CameraShakePercent", "CameraFov", "CameraMaxDistance", "PlayerNameplateDistance",
 		"AlwaysRunEnabled", "FogDensity", "AutoPinPortals", "Reset Snaps On New Piece",
-		"ShowProductionTime", "ShowAutomationRanges", "BeehiveVolume", "ShowRegrowTime", "ShowTameInfo", "SkipIntro",
+		"ShowStationFlows", "ShowProductionTime", "ShowAutomationRanges", "BeehiveVolume", "ShowRegrowTime", "ShowTameInfo", "SkipIntro",
 		"ShowConnections", "ConnectionStartOffset", "ConnectionRemoveDelay", "SwitchPrevent",
 		"Camera Move Speed Multiplier", "Camera Terrain Clearance", "Move With Respect To World"
 	};

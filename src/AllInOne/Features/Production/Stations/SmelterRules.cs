@@ -83,7 +83,7 @@ public class SmelterPatch
 
 	[HarmonyPrefix]
 	[HarmonyPatch(typeof(Smelter), "Spawn")]
-	private static bool Spawn_Prefix(string ore, int stack, ref Smelter __instance, bool __runOriginal)
+	private static bool AllInOne_Spawn(string ore, int stack, ref Smelter __instance, bool __runOriginal)
 	{
 		if (!__runOriginal) return false;
 		if (!AllInOne.Settings.StationRules) return true;
@@ -98,6 +98,11 @@ public class SmelterPatch
 		}
 		var state = smelter.m_nview.GetZDO();
 		bool cheated = ProductionContainers.OutputCheated(state, state.GetBool(ZDOVars.s_cheatedQueued));
+		if (LineDispatch.Enqueue(state, smelter.GetItemConversion(ore)?.m_to, stack, cheated))
+		{
+			smelter.m_produceEffects.Create(smelter.transform.position, smelter.transform.rotation);
+			return false;
+		}
 		if (CoalAutomation.IsKiln(smelter))
 		{
 			var output = smelter.GetItemConversion(ore)?.m_to;

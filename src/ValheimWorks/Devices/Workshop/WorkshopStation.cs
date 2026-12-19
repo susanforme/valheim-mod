@@ -10,7 +10,7 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
     public WorkKind Kind;
     internal static Func<Component, bool, bool> Schedule;
     internal static Action<Component> Manual;
-    private static readonly int Stock = "VW_WorkQueue_v1".GetStableHashCode();
+    internal static readonly int Stock = "VW_WorkQueue_v1".GetStableHashCode();
     private static readonly Dictionary<WorkRecipe, Offer[]> single = new();
     private static Offer[] fish;
     private ZNetView view;
@@ -88,7 +88,7 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
     private bool CanWrite(ZDO z) => !busy && Plugin.Ready && z != null && z.IsOwner() &&
         z.GetPrefab() == WorkshopAssets.Prefab(Kind).GetStableHashCode() && z.GetFloat(ZDOVars.s_health, 1f) > 0;
 
-    private WorkRecipe Selection(WorkQueue state) => Kind switch
+    internal WorkRecipe Selection(WorkQueue state) => Kind switch
     {
         WorkKind.Kneader => Recipes.Find(Kind, "BreadDough"),
         WorkKind.Fish => null,
@@ -121,6 +121,12 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
             WorkKind.Fish => Loc.T("work.fish", state.Count, state.Capacity),
             _ => Loc.T("work.queue", state.Count, state.Capacity)
         });
+        foreach (var entry in state.Delivered)
+        {
+            var raw = ObjectDB.instance.GetItemPrefab(entry.Key);
+            if (raw && raw.TryGetComponent<ItemDrop>(out var item))
+                text += "\n" + Loc.T("work.delivered", item.m_itemData.m_shared.m_name, entry.Value);
+        }
         if (Recipes.Find(Kind, state.Head) is { } active)
             text += "\n" + Loc.T("work.busy", active.Product.m_itemData.m_shared.m_name, active.Amount, seconds);
         if (HasWheel && recipe == null) text += "\n" + Loc.T("work.select");
@@ -179,6 +185,7 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
             if (selecting)
             {
                 if (!HasWheel || !Recipes.Known(player, recipe)) return;
+                if (id != state.Selected && !ReturnDelivered(state, z)) return;
                 state.Selected = id;
                 Save(z);
             }
@@ -187,8 +194,10 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
                 if (HasWheel && state.Selected != id) { Notify("$vw_busy"); return; }
                 if (state.Count >= state.Capacity) { Notify(Loc.T("work.full")); return; }
                 var inv = player.GetInventory();
-                if (!ManualInputs.Take(inv, recipe, preferred, out bool marked)) { Notify(Loc.T("work.short")); return; }
-                state.Enqueue(id, marked, Now);
+                var missing = Missing(state, recipe);
+                bool marked = false;
+                if (missing.Inputs.Length > 0 && !ManualInputs.Take(inv, missing, preferred, out marked)) { Notify(Loc.T("work.short")); return; }
+                state.Enqueue(id, marked | Consume(state, recipe), Now);
                 Save(z);
                 ManualInputs.Changed(inv);
                 if (visuals && state.Count == 1) visuals.Show(true, 0f);
@@ -258,7 +267,8 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
         else
         {
             if (recipe == null) return;
-            offers = One(recipe);
+            var missing = output ? recipe : Missing(state, recipe);
+            offers = missing == recipe ? One(recipe) : new[] { OfferFor(missing) };
         }
         busy = true;
         try
@@ -266,7 +276,11 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
             var (index, marked) = exchange(this, offers, state.Output, state.Marked);
             if ((uint)index >= (uint)offers.Length) return;
             if (output) state.Drain();
-            else state.Enqueue((candidates == null ? recipe : candidates[index]).Id, marked, Now);
+            else
+            {
+                var chosen = candidates == null ? recipe : candidates[index];
+                state.Enqueue(chosen.Id, marked | Consume(state, chosen), Now);
+            }
             Save(z);
             if (!output && visuals) visuals.Show(true, 0f);
             attempts = 0;
@@ -276,12 +290,45 @@ public sealed class WorkshopStation : WorkDevice, Hoverable, Interactable
         finally { busy = false; }
     }
 
+    private static WorkRecipe Missing(WorkQueue state, WorkRecipe recipe)
+    {
+        if (state.Delivered.Count == 0) return recipe;
+        var missing = new List<(ItemDrop, int)>();
+        foreach (var (item, amount) in recipe.Inputs)
+        {
+            int need = amount - state.Stored(item.gameObject.name);
+            if (need > 0) missing.Add((item, need));
+        }
+        return new WorkRecipe(recipe.Id, recipe.Product, recipe.Amount, missing.ToArray(), recipe.Quality);
+    }
+
+    private static bool Consume(WorkQueue state, WorkRecipe recipe)
+    {
+        if (state.Delivered.Count == 0) return false;
+        bool marked = state.DeliveryMarked;
+        foreach (var (item, amount) in recipe.Inputs) state.Consume(item.gameObject.name, amount);
+        return marked;
+    }
+
+    private bool ReturnDelivered(WorkQueue state, ZDO z)
+    {
+        if (state.Delivered.Count == 0) return true;
+        foreach (var name in state.Delivered.Keys)
+            if (!ObjectDB.instance.GetItemPrefab(name)) return false;
+        foreach (var entry in state.Delivered)
+            Drop(ObjectDB.instance.GetItemPrefab(entry.Key).GetComponent<ItemDrop>(), entry.Value, state.DeliveryMarked, z);
+        state.Delivered.Clear();
+        state.DeliveryMarked = false;
+        return true;
+    }
+
     private void Dismantle()
     {
         var z = Record;
         if (z == null || !z.IsOwner() || State is not { } state) return;
         destroyed = true;
         z.Set(Stock, new WorkQueue(Kind).Save());
+        ReturnDelivered(state, z);
         if (state.Output > 0 && Recipes.Find(Kind, state.ProductRecipe) is { } result)
             Drop(result.Product, state.Output, state.Marked, z);
         foreach (var lot in state.Lots)

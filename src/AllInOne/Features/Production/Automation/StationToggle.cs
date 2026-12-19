@@ -13,12 +13,14 @@ internal static class StationToggle
 	private static ZDOID target;
 	private static float deadline;
 	private static bool cycle;
+	private static LineEdit editing;
 
 	internal static void Reset()
 	{
 		Peers.Clear();
 		sequence = waiting = 0;
 		target = ZDOID.None;
+		editing = null;
 	}
 
 	internal static void Tick()
@@ -34,29 +36,40 @@ internal static class StationToggle
 			if (record != null && record.IsValid() && StationState.Revision(record) != expected)
 			{
 				waiting = 0;
-				Notify(cycle ? Loc.T("production.recipe.selected", Label(record)) : StationState.Paused(record) ? Loc.T("production.toggle.off") : Loc.T("production.toggle.on"));
+				if (editing != null) Notify(editing.Matches(record) ? Loc.T("line.saved") : Loc.T("line.denied"));
+				else if (cycle) Notify(Loc.T("production.recipe.selected", Label(record)));
+				else Notify(StationState.Paused(record) ? Loc.T("production.toggle.off") : Loc.T("production.toggle.on"));
 			}
 			else if (Time.unscaledTime >= deadline)
 			{
 				waiting = 0;
 				Notify(Loc.T("production.toggle.timeout"));
 			}
-			else return;
+			else { if (LineWindow.Open) LineWindow.Tick(); return; }
 		}
 
+		if (LineWindow.Tick()) return;
 		var key = AllInOnePlugin.StationToggleKey.Value;
 		var recipe = AllInOnePlugin.StationRecipeKey.Value;
 		cycle = recipe.MainKey != KeyCode.None && recipe.IsDown();
 		if (!cycle && (key.MainKey == KeyCode.None || !key.IsDown()) || !Hover(out var station)) return;
 		if (cycle && !Selectable(ZNetScene.instance.FindInstance(station.m_uid))) return;
+		Submit(station, StationState.Revision(station), cycle, null);
+	}
+
+	internal static void Submit(ZDO station, int revision, bool select, LineEdit edit)
+	{
+		if (waiting != 0 || !PeerSession.Current || !Settings.Ready || station == null || !station.IsValid()) return;
+		editing = edit;
+		cycle = select;
 		target = station.m_uid;
-		expected = StationState.Revision(station);
+		expected = revision;
 		waiting = ++sequence;
 		deadline = Time.unscaledTime + 5f;
 		var net = ZNet.instance;
 		if (net.IsServer())
 		{
-			if (!Authorize(ZNet.GetUID(), station, expected, cycle)) Reject();
+			if (!Authorize(ZNet.GetUID(), station, expected, cycle, edit)) Reject();
 			return;
 		}
 
@@ -67,10 +80,11 @@ internal static class StationToggle
 		packet.Write(target);
 		packet.Write(expected);
 		packet.Write(cycle);
+		edit?.Write(packet);
 		rpc.Invoke(NetworkProtocol.StationRequest, packet);
 	}
 
-	private static bool Hover(out ZDO record)
+	internal static bool Hover(out ZDO record, bool naming = false)
 	{
 		record = null;
 		var player = Player.m_localPlayer;
@@ -81,7 +95,7 @@ internal static class StationToggle
 		var hover = player.GetHoverObject();
 		var piece = hover ? hover.GetComponentInParent<Piece>() : null;
 		if (!piece || !piece.TryGetComponent(out ZNetView view) || !view.IsValid() ||
-			!Supported(piece) || !WorldAccess.Within(player.transform.position, piece.transform.position, StationState.Reach)) return false;
+			!(naming ? Nameable(piece) : Supported(piece)) || !WorldAccess.Within(player.transform.position, piece.transform.position, StationState.Reach)) return false;
 		record = view.GetZDO();
 		return true;
 	}
@@ -92,11 +106,34 @@ internal static class StationToggle
 		if (!PeerSession.Current || !Settings.Ready || !__instance.m_hoverName ||
 			string.IsNullOrEmpty(__instance.m_hoverName.text)) return;
 		var key = AllInOnePlugin.StationToggleKey.Value;
-		if (!Hover(out var station)) return;
-		string hint = key.MainKey == KeyCode.None ? "" : StationState.Paused(station) ? Loc.T("production.toggle.resume", key) : Loc.T("production.toggle.pause", key);
+		bool naming = LineSettings.Naming.Value;
+		if (!Hover(out var station, naming)) return;
+		var instance = ZNetScene.instance.FindInstance(station.m_uid);
+		bool automatic = instance && Supported(instance.GetComponent<Piece>());
+		string hint = !automatic || key.MainKey == KeyCode.None ? "" : StationState.Paused(station) ? Loc.T("production.toggle.resume", key) : Loc.T("production.toggle.pause", key);
 		var recipe = AllInOnePlugin.StationRecipeKey.Value;
-		if (recipe.MainKey != KeyCode.None && Selectable(ZNetScene.instance.FindInstance(station.m_uid)))
+		if (automatic && recipe.MainKey != KeyCode.None && Selectable(instance))
 			hint += (hint.Length > 0 ? "\n" : "") + Loc.T("production.recipe.hint", recipe, Label(station));
+		if (naming)
+		{
+			var name = station.GetString(SaveKeys.StationName);
+			var link = station.GetString(SaveKeys.StationTarget);
+			if (name.Length > 0 && LineCargo.Valid(name, 64))
+				__instance.m_hoverName.text = Loc.T("line.title", name, __instance.m_hoverName.text);
+			if (LineSettings.Show.Value && LineSettings.Active && LineNetwork.Ready)
+			{
+				if (LineGraph.HasOutputs(station.m_uid))
+				{
+					int count = LineGraph.Targets(station.m_uid).Count;
+					if (count > 0) hint += (hint.Length > 0 ? "\n" : "") + Loc.T("line.targetCount", count);
+				}
+				else if (link.Length > 0 && LineCargo.Valid(link, 64))
+					hint += (hint.Length > 0 ? "\n" : "") + Loc.T("line.flow", link);
+			}
+			var editKey = LineSettings.Edit.Value;
+			if (editKey.MainKey != KeyCode.None)
+				hint += (hint.Length > 0 ? "\n" : "") + Loc.T("line.hint", editKey);
+		}
 		if (hint.Length == 0) return;
 		// Hud strips the surrounding markup from gamepad sprites.
 		string use = Localization.instance.Localize(ZInput.IsGamepadActive() ? "$KEY_Use" : "[<color=yellow><b>$KEY_Use</b></color>]");
@@ -135,6 +172,9 @@ internal static class StationToggle
 		return string.Empty;
 	}
 
+	private static bool Nameable(Piece piece) => piece && piece.IsPlacedByPlayer() &&
+		!piece.GetComponentInParent<PlanBuild.Plans.PlanPiece>() && PreviewRules.Station(piece);
+
 	private static bool Supported(Piece piece)
 	{
 		if (!piece || piece.GetComponentInParent<PlanBuild.Plans.PlanPiece>()) return false;
@@ -145,25 +185,25 @@ internal static class StationToggle
 	private static void Receive(ZRpc rpc, ZPackage packet)
 	{
 		var peer = PeerSession.GetClient(rpc);
-		if (peer == null || !Read(packet, out int token, out var station, out int revision, out bool select)) return;
+		if (peer == null || !Read(packet, out int token, out var station, out int revision, out bool select, out var edit)) return;
 		var state = Peers[rpc];
 		if (token <= state.Sequence) return;
 		float now = Time.unscaledTime;
 		Peers[rpc] = (token, now < state.Next ? state.Next : now + .15f);
-		if (now >= state.Next && Authorize(peer.m_uid, station, revision, select)) return;
+		if (now >= state.Next && Authorize(peer.m_uid, station, revision, select, edit)) return;
 		var reply = NetworkProtocol.CreatePacket();
 		reply.Write(token);
 		rpc.Invoke(NetworkProtocol.StationDenied, reply);
 	}
 
-	private static bool Authorize(long sender, ZDO station, int revision, bool select)
+	private static bool Authorize(long sender, ZDO station, int revision, bool select, LineEdit edit)
 	{
-		if (!ZNetScene.instance || !StationState.CanRequest(sender, station, revision)) return false;
+		if (!ZNetScene.instance || !StationState.CanRequest(sender, station, revision, allowBase: !select)) return false;
 		var prefab = ZNetScene.instance.GetPrefab(station.GetPrefab());
-		if (!prefab || !Supported(prefab.GetComponent<Piece>())) return false;
+		if (!prefab || (edit != null ? !edit.Valid(station) : !Supported(prefab.GetComponent<Piece>()))) return false;
 		if (select && !prefab.GetComponent<Smelter>()) return false;
 		int ownerRevision = station.OwnerRevision;
-		if (station.IsOwner()) return Commit(station, ownerRevision, revision, select);
+		if (station.IsOwner()) return Commit(station, ownerRevision, revision, select, edit);
 		var rpc = ZNet.instance.GetPeer(station.GetOwner())?.m_rpc;
 		if (PeerSession.GetClient(rpc) == null || !Peers.ContainsKey(rpc)) return false;
 		var permit = NetworkProtocol.CreatePacket();
@@ -171,6 +211,7 @@ internal static class StationToggle
 		permit.Write(station.m_uid);
 		permit.Write(revision);
 		permit.Write(select);
+		edit?.Write(permit);
 		rpc.Invoke(NetworkProtocol.StationApply, permit);
 		return true;
 	}
@@ -178,33 +219,47 @@ internal static class StationToggle
 	private static void Apply(ZRpc rpc, ZPackage packet)
 	{
 		if (ZNet.instance.IsServer() || ZNet.instance.GetServerPeer()?.m_rpc != rpc ||
-			!Read(packet, out int ownerRevision, out var station, out int revision, out bool select)) return;
-		Commit(station, ownerRevision, revision, select);
+			!Read(packet, out int ownerRevision, out var station, out int revision, out bool select, out var edit)) return;
+		Commit(station, ownerRevision, revision, select, edit);
 	}
 
-	private static bool Commit(ZDO station, int ownerRevision, int revision, bool select)
+	private static bool Commit(ZDO station, int ownerRevision, int revision, bool select, LineEdit edit)
 	{
 		if (station == null || !station.IsValid() || !ZNetScene.instance) return false;
 		var instance = ZNetScene.instance.FindInstance(station.m_uid);
-		if (!instance || !Supported(instance.GetComponent<Piece>()) ||
+		if (!instance) return false;
+		if (edit != null)
+		{
+			if (!Nameable(instance.GetComponent<Piece>()) || !edit.Apply(station, ownerRevision, revision)) return false;
+		}
+		else if (!Supported(instance.GetComponent<Piece>()) ||
 			select && !Selectable(instance) ||
 			!StationState.Change(station, ownerRevision, revision, select ? Next(instance.GetComponent<Smelter>(), station) : null)) return false;
 		ZDOMan.instance.ForceSendZDO(station.m_uid);
 		return true;
 	}
 
-	private static bool Read(ZPackage packet, out int token, out ZDO station, out int revision, out bool select)
+	private static bool Read(ZPackage packet, out int token, out ZDO station, out int revision, out bool select, out LineEdit edit)
 	{
 		token = revision = 0;
 		select = false;
+		edit = null;
 		station = null;
 		// Header, token, ZDOID (Int64 + UInt32), station revision, recipe selector.
-		if (ZDOMan.instance == null || packet?.Size() != 25 || !NetworkProtocol.TryReadHeader(packet)) return false;
+		if (ZDOMan.instance == null || packet == null || packet.Size() is < 25 or > 420 || !NetworkProtocol.TryReadHeader(packet)) return false;
 		token = packet.ReadInt();
-		station = ZDOMan.instance.GetZDO(packet.ReadZDOID());
+		if (!LineNetwork.TryReadNode(packet, out var id)) return false;
+		station = ZDOMan.instance.GetZDO(id);
 		revision = packet.ReadInt();
 		select = packet.ReadBool();
-		return true;
+		if (packet.GetPos() == packet.Size()) return true;
+		if (select) return false;
+		try
+		{
+			edit = new LineEdit(packet.ReadString(), packet.ReadString());
+			return packet.GetPos() == packet.Size();
+		}
+		catch (System.Exception e) when (e is System.IO.IOException or System.FormatException or System.ArgumentException) { return false; }
 	}
 
 	private static void Denied(ZRpc rpc, ZPackage packet)
@@ -216,7 +271,7 @@ internal static class StationToggle
 	private static void Reject()
 	{
 		waiting = 0;
-		Notify(Loc.T("production.toggle.denied"));
+		Notify(editing != null ? Loc.T("line.denied") : Loc.T("production.toggle.denied"));
 	}
 
 	private static void Notify(string message)

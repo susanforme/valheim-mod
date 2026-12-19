@@ -1,4 +1,10 @@
-# 整合包 v1.0.72 · 建筑放置与联机网络图表
+# AllInOne 48.2.0 · 工作台范围、建造取材与基地流水线
+
+各端同步更新 AllInOne 主插件和预加载器并重启。使用英灵工坊时各端同时安装 ValheimWorks 1.2.0。迁移或备份世界时同步保存房主或专服的 `BepInEx/config/AllInOne/Production/` 目录。旧设备默认未命名，未配置下游时保留原有出料方式。降级前清空待出料和暂存原料，旧版不能读取新格式的暂存数据。
+
+制作、升级、建造和种植统一从玩家所在基地取材。原有取材半径继续用于手动投料。相连的工作台各自覆盖的区域组成基地，附近仓库和设备直送也采用这个范围。详见[操作说明](Modules.md#基地流水线)。
+
+## 整合包 v1.0.72 · 建筑放置与联机网络图表
 
 单机、房主、加入者和专服请一起更新 AllInOne 48.1.24 主插件和预加载器并重启。英灵工坊仍为 1.1.5。旧配置优先，联机时以下设置由房主或专服的 `BepInEx/config/Anonymous.AllInOne.cfg` 决定。
 
@@ -37,9 +43,9 @@ Stamina Regen Hungry = 1.5
 
 ## 整合包 v1.0.69 · 耐力预设
 
-全新安装时，全局耐力消耗为原版的 75%，恢复速度为 150%，恢复延迟为 75%。建造仍不消耗耐力，跑步倍率保持 50%，与全局倍率相乘后为原版的 37.5%。
+全新安装时，全局耐力消耗为原版的 75%，恢复速度为 150%，恢复延迟为 75%。建造仍不消耗耐力，跑步耐力消耗设为 25%，与全局倍率相乘后为原版的 18.75%。
 
-升级保留已有配置。要采用新预设，请在单机、房主或专服的 `BepInEx/config/Anonymous.AllInOne.cfg` 中将 `[Stamina]` 下的 `StaminaCost`、`StaminaRegenPercent`、`StaminaRegenDelayPercent` 分别设为 `75`、`150`、`75`。联机时由房主或专服同步。
+升级保留已有配置。要采用新预设，请在单机、房主或专服的 `BepInEx/config/Anonymous.AllInOne.cfg` 中将 `[Movement]` 下的 `RunStaminaPercent` 设为 `25`，并将 `[Stamina]` 下的 `StaminaCost`、`StaminaRegenPercent`、`StaminaRegenDelayPercent` 分别设为 `75`、`150`、`75`。联机时由房主或专服同步。
 
 ## 整合包 v1.0.68 · 日志预设
 
@@ -65,7 +71,7 @@ ValheimWorks 更新到 1.1.1，各端需同步更新。青铜铸造炉建造成�
 
 ## 整合包 v1.0.65 兼容检查
 
-本版默认安装 ValheimWorks 1.1.0。单机、房主、加入者和专服同步更新 ValheimWorks、AllInOne 48.1.18 主插件与预加载器。ValheimWorks 依赖 ValheimCommon 1.0.3、Jötunn 2.30.3 和 YamlDotNet 16.3.1。设备可独立使用。退出前先备份世界。如需移除 ValheimWorks，在仍安装它时拆除设备并收回物料。
+本版默认安装 ValheimWorks 1.1.0。单机、房主、加入者和专服同步更新 ValheimWorks、AllInOne 48.1.18 主插件与预加载器。ValheimWorks 依赖 ValheimCommon 1.0.3、Jötunn 2.30.3 和 YamlDotNet 16.3.1。设备可独立使用。退出前迁移或备份世界时同步保存房主或专服的 `BepInEx/config/AllInOne/Production/` 目录。如需移除 ValheimWorks，在仍安装它时拆除设备并收回物料。
 
 本机只有游戏程序集，单机未实测。开房、专服联机未验证。切换会话、真实配方注册、手柄轮盘和大型基地性能仍需按[设备验收步骤](../ValheimWorks/README.md)实测。
 

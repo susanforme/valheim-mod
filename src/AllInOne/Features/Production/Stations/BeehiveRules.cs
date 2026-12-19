@@ -10,8 +10,10 @@ internal static class BeehivePatch
 		if (!__instance || !DeviceSupply.CanRun(__instance.m_nview) || DeviceRules._enableBeehive.Value == Toggle.Off) return;
 		int level = __instance.GetHoneyLevel();
 		if (level <= 0) return;
-		var boxes = DeviceSupply.GetNearbyContainers(__instance.gameObject, DeviceRules._beehiveRadius.Value);
-		if (boxes.TryStore(__instance.m_honeyItem, 1, DeviceRules._mustHave.Value == Toggle.On))
+
+		if (LineDispatch.Enqueue(__instance.m_nview.GetZDO(), __instance.m_honeyItem, 1, false) ||
+			DeviceSupply.GetNearbyContainers(__instance.gameObject, DeviceRules._beehiveRadius.Value)
+				.TryStore(__instance.m_honeyItem, 1, DeviceRules._mustHave.Value == Toggle.On))
 		{
 			__instance.m_nview.GetZDO().Set(ZDOVars.s_level, level - 1);
 			__instance.m_spawnEffect.Create(__instance.m_spawnPoint.position, Quaternion.identity);

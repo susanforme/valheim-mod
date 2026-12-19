@@ -84,9 +84,10 @@ internal static class CookingStationPatch
 			if (itemName != "" && __instance.IsItemDone(itemName))
 			{
 				GameObject output = ObjectDB.instance.GetItemPrefab(itemName);
-				sources ??= DeviceSupply.GetNearbyContainers(__instance.gameObject, value, !flag);
-				if (output && sources.TryStore(output.GetComponent<ItemDrop>(), 1,
-					DeviceRules._mustHave.Value == Toggle.On, cheated))
+				var product = output ? output.GetComponent<ItemDrop>() : null;
+				if (product && (LineDispatch.Enqueue(__instance.m_nview.GetZDO(), product, 1, cheated) ||
+					(sources ??= DeviceSupply.GetNearbyContainers(__instance.gameObject, value, !flag))
+						.TryStore(product, 1, DeviceRules._mustHave.Value == Toggle.On, cheated)))
 				{
 					__instance.SetSlot(k, "", 0f, CookingStation.Status.NotDone, cheated, 0L);
 					__instance.m_nview.InvokeRPC(ZNetView.Everybody, "RPC_SetSlotVisual", k, "");

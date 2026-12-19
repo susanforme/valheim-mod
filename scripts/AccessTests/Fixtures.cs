@@ -62,7 +62,7 @@ class ZoneSystem : UnityEngine.Object
     public bool FreeBuild;
     public bool GetGlobalKey(GlobalKeys key) => FreeBuild;
     public record struct SectorIndex(int Index);
-    public static Vector2s GetZone(Vector3 p) => new(0,0);
+    public static Vector2s GetZone(Vector3 p) => new((int)MathF.Floor((p.x+32)/64), (int)MathF.Floor((p.z+32)/64));
 }
 class Piece : UnityEngine.Object
 {
@@ -180,7 +180,7 @@ class ZDOMan
     public ZDO GetZDO(ZDOID id)=>Character;
     public void FindObjects(Vector2s sector,List<ZDO> objects,HashSet<ZoneSystem.SectorIndex> seen)
     {
-        if (sector == default) objects.AddRange(Objects);
+        foreach (var z in Objects) if (ZoneSystem.GetZone(z.Position) == sector) objects.Add(z);
     }
 }
 
@@ -205,3 +205,5 @@ static class AllInOnePlugin
     public static Entry<float> StationBuildRange = new();
     public static class Log { public static void LogWarning(string msg)=>throw new Exception(msg); }
 }
+static class ResourceRules { public static float CraftRange = 25; }
+static class LineDispatch { internal static bool Reserved(ZDO record) => false; }

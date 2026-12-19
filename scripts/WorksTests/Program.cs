@@ -79,6 +79,24 @@ station.Pending.MoveNext();
 Check(station.Commits == 3, "Late reply crossed sessions.");
 Console.WriteLine("Offline foundry permit, host, identity, ward, range, ownership, replay and session checks passed.");
 
+var staged = new WorkQueue(WorkKind.Prep) { Selected = "pie" };
+Check(staged.Receive("Flour", 10, 7, true) == 7 && staged.Count == 0 && staged.Stored("Flour") == 7,
+    "Partial recipe charged prematurely.");
+var raw = staged.Save();
+for (int cut = 0; cut < raw.Length; ++cut)
+    Check(WorkQueue.Read(WorkKind.Prep, raw[..cut]) == null, "Truncated delivery loaded.");
+staged = WorkQueue.Read(WorkKind.Prep, raw);
+Check(staged.DeliveryMarked && staged.Receive("Flour", 10, 200, false) == 193 &&
+    staged.Receive("Flour", 10, 1, false) == 0, "Staged stock over capacity.");
+for (int i = 0; i < 20; i++)
+{
+    Check(staged.Enqueue("pie", staged.DeliveryMarked, 100), "Paid batch did not fit.");
+    staged.Consume("Flour", 10);
+    Check(staged.Stored("Flour") + staged.Count * 10 == 200, "Lost or duplicated staged ingredients.");
+    staged = WorkQueue.Read(WorkKind.Prep, staged.Save());
+}
+Check(!staged.DeliveryMarked && staged.Lots[0].Marked && staged.Save()[0] == 1, "Legacy lot format or mark lost.");
+
 var batch = new WorkQueue(WorkKind.Prep) { Selected = "pie" };
 Check(batch.Enqueue("pie",false,500) && batch.Enqueue("pie",true,501), "Failed to load identical recipes.");
 batch.Selected = "platter";

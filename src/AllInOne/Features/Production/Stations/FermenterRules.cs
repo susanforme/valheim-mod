@@ -49,9 +49,10 @@ public class FermenterPatch
 			DeviceRules._fermenterAutomation.Value == Automation.Fuel) return false;
 		float radius = DeviceRules._fermenterRadius.Value;
 		bool flag = DeviceRules._fermenterIgnorePrivateAreaCheck.Value == Toggle.On;
-		var nearbyContainers = DeviceSupply.GetNearbyContainers(__instance.gameObject, radius, !flag);
 		int stored = 0;
 		bool cheated = ProductionContainers.OutputCheated(__instance.m_nview.GetZDO(), __instance.m_delayedTapItemCheated);
+		if (LineDispatch.Enqueue(__instance.m_nview.GetZDO(), itemConversion.m_to, itemConversion.m_producedItems, cheated)) return true;
+		var nearbyContainers = DeviceSupply.GetNearbyContainers(__instance.gameObject, radius, !flag);
 		while (stored < itemConversion.m_producedItems &&
 			nearbyContainers.TryStore(itemConversion.m_to, 1,
 				DeviceRules._mustHave.Value == Toggle.On, cheated)) stored++;

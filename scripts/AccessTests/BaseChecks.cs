@@ -58,6 +58,72 @@ static class BaseChecks
         part.Health = 0;
         Time.frameCount++;
         check(BaseDetection.At(default).Reach == 50, "destroyed upgrade");
+        var bridge = new ZDO { Prefab = "piece_workbench", m_uid = new(6), Position = new(66, 0, 0) };
+        var far = new ZDO { Prefab = "piece_workbench", m_uid = new(7), Position = new(105, 0, 0) };
+        world.AddRange([far, bridge]);
+        Time.frameCount++;
+        area = BaseDetection.At(new(10, 0, 0));
+        check(area.Contains(new(124, 0, 0)) && !area.Contains(new(46, 0, 10)), "upgrade bridge and gap");
+        check(StationState.CanRequest(9, far, 0, allowBase: true) && !StationState.CanRequest(9, far, 0),
+            "graph editing must not broaden the touch interaction");
+        LineNetwork.Ready = false;
+        check(!StationState.CanRequest(9, far, 0, allowBase: true), "remote editing before graph sync");
+        LineNetwork.Ready = true;
+        LineSettings.Active = false;
+        check(!StationState.CanRequest(9, far, 0, allowBase: true), "disabled remote editing");
+        LineSettings.Active = true;
+        var ends = new ZDO { Prefab = "piece_workbench", m_uid = new(8), Position = new(144, 0, 0) };
+        var remote = new ZDO { Prefab = "piece_workbench", m_uid = new(9), Position = new(183, 0, 0) };
+        world.AddRange([remote, ends]);
+        Time.frameCount++;
+        area = BaseDetection.At(default);
+        check(area.Contains(new(202, 0, 0)) && ReferenceEquals(area, BaseDetection.MembershipAt(remote.Position)),
+            "chain beyond initial sector search and reuse");
+        foreach (var use in new[] { MaterialUse.Craft, MaterialUse.Build, MaterialUse.Plant })
+        {
+            var search = new MaterialSearch(default, use);
+            check(search.Reach >= 202 && search.Contains(new(202, 80, 0)) &&
+                !search.Contains(new(0, 0, 16)) && !search.Contains(new(46, 0, 10)) &&
+                !new MaterialSearch(new(0, 0, 16), use).Contains(default),
+                $"{use} must allow distant connected chests and exclude exterior chests and gaps");
+        }
+        var feeding = new MaterialSearch(default, MaterialUse.Feed);
+        check(feeding.Contains(new(0, 0, 16)) && !feeding.Contains(remote.Position), "Manual feeding radius changed");
+        // After warmup, unrelated sector records must not create a new
+        // world-sized array each time the building HUD asks for stock.
+        int benches = world.Count;
+        for (int i = 0; i < 5000; ++i) world.Add(new() { Prefab = "woodwall", m_uid = new(100+i) });
+        Time.frameCount++;
+        BaseDetection.At(default);
+        long start = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 10; ++i)
+        {
+            Time.frameCount++;
+            check(BaseDetection.At(default).Contains(remote.Position), "sector buffer reused stale results");
+        }
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - start;
+        check(allocated < 200000, "large sector query buffers were not reused");
+        Console.WriteLine($"10 base queries with 5,000 unrelated records allocated {allocated} bytes.");
+        world.RemoveRange(benches, 5000);
+        world.Remove(remote);
+        world.Remove(ends);
+        world[3].Health = 0;
+        Time.frameCount++;
+        foreach (var use in new[] { MaterialUse.Craft, MaterialUse.Build, MaterialUse.Plant })
+            check(!new MaterialSearch(new(10, 0, 0), use).Contains(far.Position), $"{use} crossed a broken bridge");
+        AllInOnePlugin.StationRangeEnabled.Value = true;
+        AllInOnePlugin.StationBuildRange.Value = 23;
+        BaseDetection.RangeChanged();
+        check(BaseDetection.At(far.Position).Contains(record.Position), "custom radius connects in reverse");
+        bridge.Health = 0;
+        Time.frameCount++;
+        check(!BaseDetection.At(far.Position).Contains(record.Position), "destroyed bridge");
+        check(!StationState.CanRequest(9, far, 0, allowBase: true), "remote edit crossed a removed bridge");
+        world.Remove(bridge);
+        world.Remove(far);
+        world[3].Health = 1;
+        AllInOnePlugin.StationRangeEnabled.Value = false;
+        BaseDetection.RangeChanged();
         var live = new CraftingStation { m_rangeBuild = 35, position = record.Position };
         live.m_nview.State = record;
         scene.Live[record.m_uid] = new() { Bench = live };
@@ -68,6 +134,13 @@ static class BaseChecks
         CraftingStation.m_allStations.Add(live);
         Time.frameCount++;
         check(BaseDetection.At(default).Reach == 70, "client preview");
+        var other = new CraftingStation { m_rangeBuild = 20, position = bridge.Position };
+        bridge.Health = 1;
+        other.m_nview.State = bridge;
+        CraftingStation.m_allStations.Add(other);
+        Time.frameCount++;
+        check(BaseDetection.At(default).Contains(new(85, 0, 0)), "live client overlap");
+        CraftingStation.m_allStations.Remove(other);
         live.m_rangeBuild = 15;
         BaseDetection.RangeChanged();
         check(live.m_updateExtensionTimer >= 2 && !BaseDetection.At(default).Inside, "live station refresh");

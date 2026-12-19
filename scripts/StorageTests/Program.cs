@@ -9,18 +9,27 @@ static void Require(bool ok, string message)
 	if (!ok) throw new InvalidOperationException(message);
 }
 
+var union = new BaseCoverage(default);
+union.Add(new(30, 0, 0), 20);
+union.Add(default, 20);
+union.Connect();
+Require(union.Contains(new(-19, 0, 0)) && union.Contains(new(49, 0, 0)) &&
+    union.Contains(new(15, 0, 13)) && !union.Contains(new(15, 0, 15)),
+    "Coverage must follow both original discs, excluding the gap inside their enclosing circle.");
 var coverage = new BaseCoverage(new(0, 0, 0));
 coverage.Add(new(20, 0, 0), 20);
 coverage.Add(new(0, 0, 0), float.PositiveInfinity);
 Require(!coverage.Inside && !coverage.Contains(new(0, 0, 0)), "Workbench boundary must be strict.");
 coverage.Add(new(19, 0, 0), 20);
+coverage.Add(new(90, 0, 0), 20);
 coverage.Add(new(50, 0, 0), 20);
-Require(coverage.Contains(new(38, 80, 0)) && !coverage.Contains(new(39, 0, 0)) &&
-    !coverage.Contains(new(50, 0, 0)), "Workbench range must be horizontal and must not chain.");
+coverage.Connect();
+Require(coverage.Contains(new(38, 80, 0)) && coverage.Contains(new(69, 0, 0)) &&
+    !coverage.Contains(new(70, 0, 0)) && !coverage.Contains(new(90, 0, 0)), "Overlap must connect but tangency must not.");
 coverage.Add(new(-25, 0, 0), 30);
-Require(coverage.Contains(new(-54, -80, 0)) && coverage.Reach == 60 &&
+Require(coverage.Contains(new(-54, -80, 0)) && coverage.Reach == 70 &&
     !coverage.Contains(new(0, 0, 29)), "Multiple or upgraded workbench range changed.");
-Console.WriteLine("Same-workbench coverage, strict boundary, vertical floors and upgrades passed.");
+Console.WriteLine("Connected workbench coverage, strict boundary, vertical floors and upgrades passed.");
 
 var stone = new StorageTotals();
 Require(!stone.Visible, "A container-name match alone has no item total.");

@@ -9,13 +9,15 @@ namespace AllInOne;
 
 internal static partial class CraftFromContainers
 {
+	private static MaterialUse PlacementUse(Piece piece) =>
+		piece && Planting.ModUtils.IsPlantOrPickable(piece.gameObject) ? MaterialUse.Plant : MaterialUse.Build;
+
 	// A search never asks for ownership. The caller may preview a remote box,
 	// but may only spend from it after the actual owner has completed handoff.
-	private static bool Usable(Container box, Vector3 center, long actor)
+	private static bool Usable(Container box, MaterialSearch search, long actor)
 	{
-		float range = ResourceRules.CraftRange;
-		if (!box || !box.m_nview || !box.m_nview.IsValid() || box.m_loading || range <= 0 ||
-			!WorldAccess.Within(center, box.transform.position, range) ||
+		if (!box || !box.m_nview || !box.m_nview.IsValid() || box.m_loading ||
+			!search.Contains(box.transform.position) ||
 			ContainerScanner.IsOpen(box) || box.GetInventory() == null || !AllowContainerType(box)) return false;
 		if (!box.name.StartsWith("piece_", StringComparison.Ordinal) && !box.name.StartsWith("Container", StringComparison.Ordinal) &&
 			box.m_nview.GetZDO().GetLong(ZDOVars.s_creator) == 0) return false;
@@ -24,30 +26,33 @@ internal static partial class CraftFromContainers
 			ContainerScanner.CanAccess(box, actor);
 	}
 
-	internal static List<Container> GetNearbyContainers(Vector3 center, bool ordered = false)
+	internal static List<Container> GetNearbyContainers(Vector3 center, bool ordered = false, MaterialUse use = MaterialUse.Craft)
 	{
 		var boxes = new List<Container>();
 		var player = Player.m_localPlayer;
-		if (!Enabled || !player || ResourceRules.CraftRange <= 0) return boxes;
+		if (!Enabled || !player) return boxes;
+		var search = new MaterialSearch(center, use);
+		if (!(search.Reach > 0)) return boxes;
 		long actor = player.GetPlayerID();
-		foreach (var box in ContainerScanner.Candidates(center, ResourceRules.CraftRange))
-			if (Usable(box, center, actor)) boxes.Add(box);
+		foreach (var box in ContainerScanner.Candidates(center, search.Reach))
+			if (Usable(box, search, actor)) boxes.Add(box);
 		if (ordered && pullByDistance.Value)
 			boxes.Sort((a, b) => (center - a.transform.position).sqrMagnitude.CompareTo((center - b.transform.position).sqrMagnitude));
 		return boxes;
 	}
 
-	internal static bool TryAcquire(Container box, Vector3 center)
+	internal static bool TryAcquire(Container box, Vector3 center, MaterialUse use = MaterialUse.Craft)
 	{
 		var player = Player.m_localPlayer;
-		if (!player || !Enabled || !AllowByKey() || !Usable(box, center, player.GetPlayerID())) return false;
+		if (!player || !Enabled || !AllowByKey() || !Usable(box, new MaterialSearch(center, use), player.GetPlayerID())) return false;
 		ResourceTurn.Manual(box);
-		return ChestHandoff.Acquire(box) && box && box.IsOwner() && Usable(box, center, player.GetPlayerID());
+		return ChestHandoff.Acquire(box, use == MaterialUse.Feed ? HandoffUse.Feed : HandoffUse.Craft) &&
+			box && box.IsOwner() && Usable(box, new MaterialSearch(player.transform.position, use), player.GetPlayerID());
 	}
 
 	private static bool Take(Container box, Vector3 center, string name, int count)
 	{
-		if (count <= 0 || !TryAcquire(box, center)) return false;
+		if (count <= 0 || !TryAcquire(box, center, MaterialUse.Feed)) return false;
 		var inventory = box.GetInventory();
 		if (GetPullAmount(inventory, name, count) != count) return false;
 		inventory.RemoveItem(name, count);
@@ -55,11 +60,13 @@ internal static partial class CraftFromContainers
 		return true;
 	}
 
+	internal static bool Reserve(bool building) => building && buildingReserve.Value != ReserveMode.Inherit
+		? buildingReserve.Value == ReserveMode.On : ResourceRules.CraftLeaveOne;
+
 	internal static int GetPullAmount(Inventory inventory, string name, int wanted, int quality = -1, bool building = false)
 	{
 		int matching = inventory.CountItems(name, quality);
-		bool reserve = building && buildingReserve.Value != ReserveMode.Inherit
-			? buildingReserve.Value == ReserveMode.On : ResourceRules.CraftLeaveOne;
+		bool reserve = Reserve(building);
 		int total = reserve && quality >= 0 && matching > 0 ? inventory.CountItems(name) : matching;
 		return Math.Min(Math.Max(0, wanted), MaterialBudget.Available(total, matching, reserve));
 	}
@@ -75,7 +82,7 @@ internal static partial class CraftFromContainers
 		return wanted - remaining;
 	}
 
-	private readonly struct Source(Player player, Inventory inventory, Container box, bool building = false) : IMaterialSource
+	private readonly struct Source(Player player, Inventory inventory, Container box, MaterialUse use = MaterialUse.Craft) : IMaterialSource
 	{
 		internal Container Box => box;
 		public object Identity => inventory;
@@ -83,12 +90,12 @@ internal static partial class CraftFromContainers
 		private bool Personal => ReferenceEquals(box, null);
 
 		public int Count(string name, int quality) => Personal ? inventory.CountItems(name, quality)
-			: GetPullAmount(inventory, name, int.MaxValue, quality, building);
+			: GetPullAmount(inventory, name, int.MaxValue, quality, use != MaterialUse.Craft);
 
-		public bool Acquire() => Personal || TryAcquire(box, player.transform.position);
+		public bool Acquire() => Personal || TryAcquire(box, player.transform.position, use);
 
 		public bool CanWrite => Settings.Ready && player && player == Player.m_localPlayer &&
-			(Personal ? player.GetInventory() == inventory : Enabled && AllowByKey() && Usable(box, player.transform.position, player.GetPlayerID()) &&
+			(Personal ? player.GetInventory() == inventory : Enabled && AllowByKey() && Usable(box, new MaterialSearch(player.transform.position, use), player.GetPlayerID()) &&
 				box.IsOwner() && box.GetInventory() == inventory);
 
 		public void Spend(string name, int quality, int amount)
@@ -98,11 +105,11 @@ internal static partial class CraftFromContainers
 		}
 	}
 
-	private static List<Source> Sources(Player player, bool ordered, bool building = false)
+	private static List<Source> Sources(Player player, bool ordered, MaterialUse use = MaterialUse.Craft)
 	{
-		var boxes = GetNearbyContainers(player.transform.position, ordered);
+		var boxes = GetNearbyContainers(player.transform.position, ordered, use);
 		var sources = new List<Source>(boxes.Count + 1) { new(player, player.GetInventory(), null) };
-		foreach (var box in boxes) sources.Add(new Source(player, box.GetInventory(), box, building));
+		foreach (var box in boxes) sources.Add(new Source(player, box.GetInventory(), box, use));
 		return sources;
 	}
 
@@ -128,7 +135,7 @@ internal static partial class CraftFromContainers
 			int have = player.GetInventory().CountItems(pair.Key);
 			int want = (int)Math.Min(int.MaxValue, (long)amount * limit);
 			if (have < want && UsesContainers(player))
-				have += Stored(boxes ??= GetNearbyContainers(player.transform.position), pair.Key, want - have, building: true);
+				have += Stored(boxes ??= GetNearbyContainers(player.transform.position, use: MaterialUse.Plant), pair.Key, want - have, building: true);
 			limit = Math.Min(limit, have / amount);
 			if (limit == 0) break;
 		}
@@ -138,8 +145,8 @@ internal static partial class CraftFromContainers
 	private static bool UsesContainers(Player player) =>
 		player && player == Player.m_localPlayer && Enabled && AllowByKey();
 
-	private static bool Prepare(Player player, Piece.Requirement[] requirements, int level, int quality, int multiplier,
-		out MaterialPlan<Source> plan)
+	private static bool PreparePayment(Player player, Piece.Requirement[] requirements, int level, int quality, int multiplier,
+		out MaterialPlan<Source> plan, Piece piece = null)
 	{
 		plan = new MaterialPlan<Source>();
 		var station = player.GetCurrentCraftingStation();
@@ -153,7 +160,7 @@ internal static partial class CraftFromContainers
 			var item = req.m_resItem.m_itemData.m_shared;
 			plan.Require(item.m_name, (int)cost, level > 0 ? item.m_maxQuality : 1);
 		}
-		return plan.Prepare(Sources(player, true, building: level == 0), quality);
+		return plan.Prepare(Sources(player, true, level == 0 ? PlacementUse(piece) : MaterialUse.Craft), quality);
 	}
 
 	// Direct grid placements must never borrow the root placement's authorized debit.
@@ -162,7 +169,7 @@ internal static partial class CraftFromContainers
 		if (!Settings.Ready || !player || player != Player.m_localPlayer || !piece || !player.IsOwner()) return false;
 		using var context = CraftingContext.Enter();
 		if (!Settings.Remote && UsesContainers(player))
-			return Prepare(player, piece.m_resources, 0, -1, 1, out var shared) && shared.Commit();
+			return PreparePayment(player, piece.m_resources, 0, -1, 1, out var shared, piece) && shared.Commit();
 		var plan = new MaterialPlan<Source>();
 		foreach (var req in piece.m_resources)
 			if (req?.m_resItem && !req.m_upgraderResource)
@@ -182,7 +189,7 @@ internal static partial class CraftFromContainers
 			if (!__runOriginal || !UsesContainers(__instance) || !piece || __instance.m_noPlacementCost ||
 				ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey())) return true;
 			using var context = CraftingContext.Enter();
-			if (Prepare(__instance, piece.m_resources, 0, -1, 1, out var plan))
+			if (PreparePayment(__instance, piece.m_resources, 0, -1, 1, out var plan, piece))
 			{
 				handoff = null;
 				if (Authorize(__instance, plan, null, piece, 0, 1))
@@ -295,7 +302,7 @@ internal static partial class CraftFromContainers
 				plan.Require(chosen.m_shared.m_name, amount, chosen.m_shared.m_maxQuality);
 				if (plan.Prepare(Sources(player, true), chosen.m_quality)) pending = plan;
 			}
-			else if (Prepare(player, recipe.m_resources, level, -1, multiple, out plan))
+			else if (PreparePayment(player, recipe.m_resources, level, -1, multiple, out plan))
 			{
 				pendingRequirements = recipe.m_resources;
 				pending = plan;
@@ -362,7 +369,8 @@ internal static partial class CraftFromContainers
 			if (!__runOriginal || !UsesContainers(__instance)) return true;
 			using var context = CraftingContext.Enter();
 			var plan = requirements == pendingRequirements ? pending : requirements == placementRequirements ? placement : null;
-			bool ready = plan != null || Prepare(__instance, requirements, qualityLevel, itemQuality, multiplier, out plan);
+			bool ready = plan != null || PreparePayment(__instance, requirements, qualityLevel, itemQuality, multiplier,
+				out plan, qualityLevel == 0 ? __instance.GetSelectedPiece() : null);
 			__state = ready && plan.Commit();
 			if (!__state) __instance.Message(MessageHud.MessageType.Center, "$msg_missingrequirement");
 			return false;

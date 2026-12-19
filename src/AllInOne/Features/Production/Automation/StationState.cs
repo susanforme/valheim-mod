@@ -8,13 +8,17 @@ internal static class StationState
 	private static readonly int Key = SaveKeys.StationAutomation.GetStableHashCode();
 
 	internal static int Revision(ZDO record) => record.GetInt(Key);
-	internal static bool Paused(ZDO record) => (Revision(record) & 1) != 0;
+	internal static bool Paused(ZDO record) => (Revision(record) & 1) != 0 ||
+		LineSettings.Active && (!LineNetwork.Ready || LineGraph.Paused(record.m_uid));
 
-	internal static bool CanRequest(long sender, ZDO station, int expected) =>
+	internal static bool CanRequest(long sender, ZDO station, int expected, bool allowBase = false) =>
 		Settings.Ready && ZNet.instance && ZNet.instance.IsServer() &&
 		station != null && station.IsValid() && Revision(station) == expected &&
 		WorldAccess.PlayerFor(sender, out long player, out var position) &&
-		WorldAccess.Within(position, station.GetPosition(), Reach) && WorldAccess.CanChange(station, player);
+		WorldAccess.CanChange(station, player) &&
+		(WorldAccess.Within(position, station.GetPosition(), Reach) ||
+		 allowBase && LineSettings.Active && LineNetwork.Ready &&
+		 BaseDetection.MembershipAt(position).Contains(station.GetPosition()));
 
 	internal static bool Change(ZDO record, int ownerRevision, int expected, string input = null)
 	{

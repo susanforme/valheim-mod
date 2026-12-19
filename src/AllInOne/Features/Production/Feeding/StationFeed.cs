@@ -47,7 +47,7 @@ internal static class StationFeed
 			return new List<Container>();
 		}
 		return CraftFromContainers.Enabled
-			? CraftFromContainers.GetNearbyContainers(localPlayer.transform.position, ordered: true)
+			? CraftFromContainers.GetNearbyContainers(localPlayer.transform.position, ordered: true, use: MaterialUse.Feed)
 			: ContainerScanner.GetNearby(localPlayer.transform.position, ResourceRules.CraftRange);
 	}
 
@@ -111,12 +111,12 @@ internal static class StationFeed
 					}
 					if (CraftFromContainers.Enabled)
 					{
-						if (!CraftFromContainers.TryAcquire(container, Player.m_localPlayer.transform.position)) break;
+						if (!CraftFromContainers.TryAcquire(container, Player.m_localPlayer.transform.position, MaterialUse.Feed)) break;
 					}
 					else
 					{
 						ResourceTurn.Manual(container);
-						if (!ChestHandoff.Acquire(container) || !container.IsOwner() ||
+						if (!ChestHandoff.Acquire(container, HandoffUse.Feed) || !container.IsOwner() ||
 							!ContainerScanner.CanAccess(container, Player.m_localPlayer.GetPlayerID()) ||
 							ContainerScanner.IsOpen(container)) break;
 					}

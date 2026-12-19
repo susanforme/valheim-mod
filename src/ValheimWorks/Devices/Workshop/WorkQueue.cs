@@ -26,6 +26,32 @@ internal sealed class WorkQueue
     internal bool Marked { get; private set; }
     internal readonly int Capacity;
 
+    // Raw deliveries are not paid lots. Only the missing ingredients may be
+    // charged to a chest or a player, and only after the entire recipe fits.
+    internal readonly Dictionary<string, int> Delivered = new(StringComparer.Ordinal);
+    internal bool DeliveryMarked;
+    internal int Stored(string name) => Delivered.TryGetValue(name, out int n) ? n : 0;
+
+    internal int Receive(string name, int unit, int amount, bool marked)
+    {
+        int held = Stored(name);
+        if (string.IsNullOrEmpty(name) || name.Length > 128 || unit is <= 0 or > 10000 ||
+            amount <= 0 || held == 0 && Delivered.Count >= 32) return 0;
+        int accepted = Math.Min(amount, (Capacity - Count) * unit - held);
+        if (accepted <= 0) return 0;
+        Delivered[name] = held + accepted;
+        DeliveryMarked |= marked;
+        return accepted;
+    }
+
+    internal void Consume(string name, int amount)
+    {
+        int left = Stored(name) - amount;
+        if (left > 0) Delivered[name] = left;
+        else Delivered.Remove(name);
+        if (Delivered.Count == 0) DeliveryMarked = false;
+    }
+
     internal WorkQueue(WorkKind kind) => Capacity = kind is WorkKind.Fish or WorkKind.Prep ? 20 : 10;
 
     internal bool Enqueue(string id, bool marked, long now)
@@ -75,7 +101,7 @@ internal sealed class WorkQueue
     {
         using var bytes = new MemoryStream(96);
         using var writer = new BinaryWriter(bytes);
-        writer.Write((byte)1);
+        writer.Write((byte)(Delivered.Count == 0 ? 1 : 2));
         writer.Write(Selected);
         writer.Write(Started);
         writer.Write(ProductRecipe);
@@ -88,6 +114,16 @@ internal sealed class WorkQueue
             writer.Write((byte)lot.Count);
             writer.Write(lot.Marked);
         }
+        if (Delivered.Count > 0)
+        {
+            writer.Write(DeliveryMarked);
+            writer.Write((byte)Delivered.Count);
+            foreach (var entry in Delivered)
+            {
+                writer.Write(entry.Key);
+                writer.Write(entry.Value);
+            }
+        }
         return bytes.ToArray();
     }
 
@@ -99,7 +135,8 @@ internal sealed class WorkQueue
         try
         {
             using var reader = new BinaryReader(new MemoryStream(data, false));
-            if (reader.ReadByte() != 1) return null;
+            int version = reader.ReadByte();
+            if (version is not (1 or 2)) return null;
             result.Selected = reader.ReadString();
             result.Started = reader.ReadInt64();
             result.ProductRecipe = reader.ReadString();
@@ -114,6 +151,19 @@ internal sealed class WorkQueue
                 if (lot.Id.Length == 0 || lot.Count == 0 || lot.Count > result.Capacity - result.Count) return null;
                 result.lots.Add(lot);
                 result.Count += lot.Count;
+            }
+            if (version == 2)
+            {
+                result.DeliveryMarked = reader.ReadBoolean();
+                int size = reader.ReadByte();
+                if (size is < 1 or > 32) return null;
+                for (int i = 0; i < size; i++)
+                {
+                    string name = reader.ReadString();
+                    int amount = reader.ReadInt32();
+                    if (name.Length is < 1 or > 128 || amount is <= 0 or > 200000 || result.Delivered.ContainsKey(name)) return null;
+                    result.Delivered.Add(name, amount);
+                }
             }
             return reader.BaseStream.Position == data.Length ? result : null;
         }

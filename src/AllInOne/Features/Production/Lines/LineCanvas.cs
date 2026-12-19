@@ -1,0 +1,338 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using static AllInOne.LineWindow;
+
+namespace AllInOne;
+
+// All graph coordinates use the inventory canvas units. Scale positions and
+// sprites only. Text has its own readable size even at the smallest zoom.
+internal sealed class LineCanvas : IDisposable
+{
+    internal readonly struct Node(ZDOID id, Sprite icon, string name, bool paused, int prefab,
+        string typeName = null, string status = null)
+    {
+        internal readonly ZDOID Id = id;
+        internal readonly Sprite Icon = icon;
+        internal readonly string Name = name, TypeName = typeName, Status = status;
+        internal readonly bool Paused = paused;
+        internal readonly int Prefab = prefab;
+    }
+
+    internal readonly struct Edge(ZDOID from, ZDOID to, Sprite item = null)
+    {
+        internal readonly ZDOID From = from, To = to;
+        internal readonly Sprite Item = item;
+    }
+
+    private sealed class Tile
+    {
+        internal int Slot;
+        internal readonly RectTransform Root;
+        internal readonly Image Icon, Frame;
+        internal readonly TMP_Text Caption;
+        internal readonly UITooltip Tip;
+
+        internal Tile(LineCanvas graph)
+        {
+            Root = Rect(graph.root, "Station", 0, 0, 80, 80);
+            Root.pivot = Vector2.one * .5f;
+            var cell = InventoryGui.instance.m_playerGrid.m_elementPrefab.GetComponent<InventoryElement>();
+            var template = cell ? cell.m_button : null;
+            var back = Root.gameObject.AddComponent<Image>();
+            var image = template ? template.targetGraphic as Image : null;
+            if (image)
+            {
+                back.sprite = image.sprite;
+                back.type = image.type;
+                back.material = image.material;
+                back.color = image.color;
+            }
+            else back.color = new Color(.15f, .1f, .05f, .9f);
+            var button = Root.gameObject.AddComponent<Button>();
+            button.targetGraphic = back;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            if (template)
+            {
+                button.transition = template.transition;
+                button.colors = template.colors;
+                button.spriteState = template.spriteState;
+            }
+            button.onClick.AddListener(() => { if (LineWindow.Active) graph.Click(Slot); });
+            Frame = Stretch("Selected", -2);
+            var selected = cell && cell.m_selected ? cell.m_selected.GetComponent<Image>() : null;
+            if (selected)
+            {
+                Frame.sprite = selected.sprite;
+                Frame.type = selected.type;
+                Frame.color = selected.color;
+            }
+            else Frame.color = new Color(1f, .65f, .15f, .35f);
+            Icon = Stretch("Icon", 3);
+            Icon.preserveAspect = true;
+            Caption = Label(Root, "", 0, 0, 0, 34, 22);
+            var label = Caption.rectTransform;
+            label.anchorMin = label.anchorMax = new Vector2(.5f, 0);
+            label.pivot = new Vector2(.5f, 1);
+            var tooltip = InventoryGui.instance.m_repairButton.GetComponent<UITooltip>();
+            if (tooltip && tooltip.m_tooltipPrefab)
+            {
+                Tip = Root.gameObject.AddComponent<UITooltip>();
+                Tip.m_tooltipPrefab = tooltip.m_tooltipPrefab;
+            }
+        }
+
+        private Image Stretch(string name, float inset)
+        {
+            var rect = Rect(Root, name, 0, 0, 0, 0);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.one * inset;
+            rect.offsetMax = -rect.offsetMin;
+            var image = rect.gameObject.AddComponent<Image>();
+            image.raycastTarget = false;
+            return image;
+        }
+    }
+
+    private const float PitchX = 210, PitchY = 148, MinZoom = .38f;
+    private readonly RectTransform root;
+    private readonly LineCanvasSurface surface;
+    private readonly Canvas canvas;
+    private readonly Action<ZDOID> select;
+    private readonly List<Node> nodes = new();
+    private readonly List<Edge> edges = new();
+    private readonly List<(int From, int To)> links = new();
+    private readonly List<Sprite> items = new();
+    private readonly List<Tile> tiles = new();
+    private readonly List<Image> badges = new();
+    private readonly Dictionary<ZDOID, int> index = new();
+    private LineCanvasLayout layout;
+    private Vector2 offset;
+    private float zoom = 1;
+    private ZDOID selected;
+    private bool fold = true, fitted = true;
+    private bool[] highlight;
+    private string[] names, counts;
+    private string expand;
+
+    internal LineCanvas(RectTransform viewport, Action<ZDOID> select)
+    {
+        this.select = select;
+        root = Rect(viewport, "Connections", 0, 0, 0, 0);
+        root.anchorMin = Vector2.zero;
+        root.anchorMax = Vector2.one;
+        root.offsetMin = root.offsetMax = Vector2.zero;
+        canvas = root.GetComponentInParent<Canvas>().rootCanvas;
+        surface = root.gameObject.AddComponent<LineCanvasSurface>();
+        surface.Graph = this;
+    }
+
+    public void Dispose()
+    {
+        if (!root) return;
+        surface.Graph = null;
+        root.gameObject.SetActive(false);
+        UnityEngine.Object.Destroy(root.gameObject);
+    }
+
+    internal void Render(IReadOnlyList<Node> stations, IReadOnlyList<Edge> routes, ZDOID selected, bool resetView = false)
+    {
+        bool topology = layout == null || nodes.Count != stations.Count || edges.Count != routes.Count;
+        bool update = this.selected != selected || resetView;
+        if (!topology)
+        {
+            for (int i = 0; i < nodes.Count; ++i)
+            {
+                var a = nodes[i];
+                var b = stations[i];
+                topology |= a.Id != b.Id || a.Prefab != b.Prefab;
+                update |= a.Name != b.Name || a.Paused != b.Paused || a.Status != b.Status ||
+                    a.TypeName != b.TypeName || a.Icon != b.Icon;
+            }
+            for (int i = 0; i < edges.Count; ++i)
+            {
+                var a = edges[i];
+                var b = routes[i];
+                topology |= a.From != b.From || a.To != b.To;
+                update |= a.Item != b.Item;
+            }
+        }
+        if (!topology && !update) return;
+        this.selected = selected;
+        if (resetView) fitted = fold = true;
+        nodes.Clear();
+        index.Clear();
+        for (int i = 0; i < stations.Count; ++i)
+        {
+            nodes.Add(stations[i]);
+            index[stations[i].Id] = i;
+        }
+        edges.Clear();
+        links.Clear();
+        items.Clear();
+        for (int i = 0; i < routes.Count; ++i)
+        {
+            var edge = routes[i];
+            edges.Add(edge);
+            if (!index.TryGetValue(edge.From, out int from) || !index.TryGetValue(edge.To, out int to)) continue;
+            links.Add((from, to));
+            items.Add(edge.Item);
+        }
+        if (topology || resetView) Arrange();
+        else Array.Clear(names, 0, names.Length);
+        expand = Loc.T("line.expand");
+        Refresh();
+    }
+
+    private void Arrange()
+    {
+        var prefabs = new int[nodes.Count];
+        for (int i = 0; i < nodes.Count; ++i) prefabs[i] = nodes[i].Prefab;
+        layout = new LineCanvasLayout(prefabs, links, fold);
+        highlight = new bool[layout.Slots.Count];
+        names = new string[layout.Slots.Count];
+        counts = new string[layout.Slots.Count];
+    }
+
+    private void Click(int slot)
+    {
+        var members = layout.Slots[slot].Members;
+        if (members.Count == 1) select(nodes[members[0]].Id);
+        else
+        {
+            fold = false;
+            int first = members[0];
+            Arrange();
+            Center(layout.Index[first]);
+        }
+    }
+
+    private void Center(int slot)
+    {
+        fitted = false;
+        zoom = Mathf.Max(.85f, zoom);
+        offset = root.rect.size * .5f - Position(slot) * zoom;
+        Refresh();
+    }
+
+    internal void Fit()
+    {
+        fitted = true;
+        if (!fold) { fold = true; Arrange(); }
+        Refresh();
+    }
+
+    internal void Move(Vector2 delta, Vector2 cursor, float wheel)
+    {
+        if (layout == null || !LineWindow.Active) return;
+        fitted = false;
+        float next = wheel == 0 ? zoom : Mathf.Clamp(wheel > 0 ? zoom * 1.18f : zoom / 1.18f, MinZoom, 1.5f);
+        offset = cursor + (offset - cursor) * (next / zoom) + delta;
+        zoom = next;
+        Refresh();
+    }
+
+    private Vector2 Position(int slot)
+    {
+        var s = layout.Slots[slot];
+        return new Vector2((s.Column + .5f) * PitchX, (s.Row + .42f) * PitchY);
+    }
+
+    internal void Refresh()
+    {
+        if (layout == null || !root || !root.gameObject.activeInHierarchy) return;
+        var size = root.rect.size;
+        if (size.x < 1 || size.y < 1) return;
+        var extent = new Vector2(Mathf.Max(1, layout.Width) * PitchX, Mathf.Max(1, layout.Height) * PitchY);
+        int active = index.TryGetValue(selected, out int node) ? layout.Index[node] : -1;
+        if (fitted)
+        {
+            zoom = Mathf.Clamp(Mathf.Min(size.x / extent.x, size.y / extent.y), MinZoom, 1f);
+            offset = (size - extent * zoom) * .5f;
+            // If even the icon-only view overflows, keep a real node visible.
+            if (layout.Slots.Count > 0 && (offset.x < 0 || offset.y < 0))
+            {
+                var center = size * .5f - Position(Math.Max(0, active)) * zoom;
+                if (offset.x < 0) offset.x = Mathf.Clamp(center.x, offset.x * 2, 0);
+                if (offset.y < 0) offset.y = Mathf.Clamp(center.y, offset.y * 2, 0);
+            }
+        }
+        offset.x = Mathf.Clamp(offset.x, PitchX * zoom * .5f - extent.x * zoom, size.x - PitchX * zoom * .5f);
+        offset.y = Mathf.Clamp(offset.y, PitchY * zoom * .58f - extent.y * zoom, size.y - PitchY * zoom * .42f);
+        float diameter = 78 * zoom;
+        var gold = Jotunn.Managers.GUIManager.Instance.ValheimOrange;
+        Array.Clear(highlight, 0, highlight.Length);
+        surface.Paths.Clear();
+        int used = 0;
+        foreach (var link in layout.Links)
+        {
+            bool related = active == link.From || active == link.To;
+            if (related) highlight[link.From] = highlight[link.To] = true;
+            var a = Position(link.From) * zoom + offset;
+            var b = Position(link.To) * zoom + offset;
+            if (Mathf.Max(a.x, b.x) < 0 || Mathf.Min(a.x, b.x) > size.x ||
+                Mathf.Max(a.y, b.y) < 0 || Mathf.Min(a.y, b.y) > size.y) continue;
+            bool dim = active >= 0 && !related;
+            var color = dim ? new Color(.88f, .73f, .47f, .35f) : related ? gold : new Color(1f, .85f, .55f);
+            var route = new LineCanvasSurface.Path(a, b, diameter, color);
+            surface.Paths.Add(route);
+            var item = items[link.Edge];
+            var p = route.Center;
+            if (!item || zoom < .65f || p.x < -20 || p.y < -20 || p.x > size.x + 20 || p.y > size.y + 20) continue;
+            if (used == badges.Count)
+            {
+                var rect = Rect(root, "Product", 0, 0, 34, 34);
+                rect.pivot = Vector2.one * .5f;
+                rect.SetAsFirstSibling();
+                var badge = rect.gameObject.AddComponent<Image>();
+                badge.raycastTarget = false;
+                badge.preserveAspect = true;
+                badges.Add(badge);
+            }
+            var icon = badges[used++];
+            icon.rectTransform.anchoredPosition = new Vector2(p.x, -p.y);
+            icon.sprite = item;
+            icon.color = dim ? new Color(1, 1, 1, .5f) : Color.white;
+            icon.gameObject.SetActive(true);
+        }
+        for (int i = used; i < badges.Count; ++i) badges[i].gameObject.SetActive(false);
+        surface.SetVerticesDirty();
+
+        used = 0;
+        float font = Mathf.Clamp(16 / Mathf.Max(.2f, canvas.scaleFactor), 22, 26);
+        for (int i = 0; i < layout.Slots.Count; ++i)
+        {
+            var p = Position(i) * zoom + offset;
+            if (p.x < -110 || p.y < -100 || p.x > size.x + 110 || p.y > size.y + 100) continue;
+            if (used == tiles.Count) tiles.Add(new Tile(this));
+            var tile = tiles[used++];
+            var members = layout.Slots[i].Members;
+            var model = nodes[members[0]];
+            bool group = members.Count > 1, dim = active >= 0 && !highlight[i] && active != i;
+            tile.Slot = i;
+            tile.Root.anchoredPosition = new Vector2(p.x, -p.y);
+            tile.Root.sizeDelta = Vector2.one * diameter;
+            tile.Frame.enabled = active == i;
+            tile.Icon.sprite = model.Icon;
+            tile.Icon.enabled = model.Icon;
+            tile.Icon.color = model.Paused && !group ? Color.gray : dim ? new Color(1, 1, 1, .55f) : Color.white;
+            var label = tile.Caption;
+            label.enabled = zoom >= .68f || active == i || group || !model.Icon;
+            label.rectTransform.sizeDelta = new Vector2(PitchX * zoom - 6, 34);
+            label.color = active == i ? gold : dim ? Color.gray : Color.white;
+            label.fontSize = font;
+            string name = group ? names[i] ??= Loc.T("line.groupCount", model.TypeName ?? model.Name, members.Count) : model.Name;
+            label.text = group && zoom < .85f ? counts[i] ??= members.Count.ToString() : name;
+            if (tile.Tip)
+            {
+                tile.Tip.m_topic = name.Replace("<", "‹").Replace(">", "›");
+                tile.Tip.m_text = group ? expand : model.Status ?? model.TypeName ?? "";
+            }
+            tile.Root.gameObject.SetActive(true);
+        }
+        for (int i = used; i < tiles.Count; ++i) tiles[i].Root.gameObject.SetActive(false);
+    }
+}

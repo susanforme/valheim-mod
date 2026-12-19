@@ -108,7 +108,7 @@ internal sealed class RangeDrawing
 		}
 	}
 
-	internal void Guide(Vector3 chest, Vector3 station, Color color)
+	internal void Guide(Vector3 chest, Vector3 station, Color color, bool arrow = false)
 	{
 		// Two crossed strips stay visible from above and from the side. Keep the
 		// arch above the chest lid and out of the floor sampling pass.
@@ -138,6 +138,25 @@ internal sealed class RangeDrawing
 				indices.Add(edge - 3);
 				indices.Add(edge + 1);
 			}
+		}
+		if (!arrow) return;
+		// Keep the arrow clear of building meshes and visible from two angles.
+		var middle = chest + delta * .5f + Vector3.up * 1.4f;
+		float scale = Mathf.Min(.42f, delta.magnitude * .18f);
+		ArrowHead(middle, delta.normalized * scale, side * (.5f * scale), color);
+		ArrowHead(middle, delta.normalized * scale, across * (.5f * scale), color);
+	}
+
+	private void ArrowHead(Vector3 center, Vector3 forward, Vector3 side, Color color)
+	{
+		int n = points.Count;
+		points.Add(center + forward);
+		points.Add(center - forward * .4f + side);
+		points.Add(center - forward * .4f - side);
+		for (int i = 0; i < 3; ++i)
+		{
+			indices.Add(n + i);
+			colors.Add(color);
 		}
 	}
 

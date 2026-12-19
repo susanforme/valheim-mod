@@ -203,6 +203,9 @@ static class GameCompatibility
         // Exercise the original world and replication formats, using independent IDs.
         var state = plugin.GetType("AllInOne.StationState", true);
         int field = (int)state.GetField("Key", hidden).GetValue(null);
+        var keys = plugin.GetType("AllInOne.SaveKeys", true);
+        int Key(string name) => ((string)keys.GetField(name, hidden).GetRawConstantValue()).GetStableHashCode();
+        int output = Key("StationOutput"), label = Key("StationName"), target = Key("StationTarget");
         var revision = state.GetMethod("Revision", hidden).CreateDelegate<Func<ZDO, int>>();
         var load = typeof(ZDO).GetMethod("Load");
         var world = Enum.GetValues(load.GetParameters()[1].ParameterType).Cast<object>().MaxBy(Convert.ToInt32);
@@ -210,6 +213,10 @@ static class GameCompatibility
         {
             var source = new ZDO { m_uid = new ZDOID(4321, (uint)(value + 10)) };
             if (value > 0) ZDOExtraData.Set(source.m_uid, field, value);
+            var goods = value == 0 ? Array.Empty<byte>() : new byte[] { 1, 4, 67, 111, 97, 108, 3, 0, 0, 0, 1, 1, 65 };
+            ZDOExtraData.Set(source.m_uid, output, goods);
+            ZDOExtraData.Set(source.m_uid, label, "炭窑");
+            ZDOExtraData.Set(source.m_uid, target, "A");
             var disk = new ZPackage();
             ZDOExtraData.PrepareSave();
             try { source.Save(disk); }
@@ -222,9 +229,30 @@ static class GameCompatibility
             wire.SetPos(0);
             var replica = new ZDO { m_uid = new ZDOID(4321, (uint)(value + 20)) };
             replica.Deserialize(wire);
+            foreach (var record in new[] { restored, replica })
+                if (record.GetString(label) != "炭窑" || record.GetString(target) != "A" ||
+                    !(record.GetByteArray(output) ?? []).SequenceEqual(goods))
+                    throw new Exception("Station name, target or pending items changed after replication.");
             if (revision(restored) != value || revision(replica) != value || disk.GetPos() != disk.Size() || wire.GetPos() != wire.Size())
                 throw new Exception("Station state changed after world save or ZDO replication.");
         }
+        // Simulate a handoff on the game record. Owner revision, lease marker
+        // and settings revision must all agree, including at UInt16 wrap.
+        var leaseType = plugin.GetType("AllInOne.LineDispatch+Lease", true);
+        var recordA = new ZDO { m_uid = new ZDOID(4321, 101), OwnerRevision = ushort.MaxValue };
+        typeof(ZDO).GetProperty("Valid", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).SetValue(recordA, true);
+        var lease = Activator.CreateInstance(leaseType, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic,
+            null, [recordA], null);
+        bool Current(long stamp) => (bool)leaseType.GetMethod("Current", BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(lease, [stamp]);
+        if (!Current(42)) throw new Exception("Rejected an unchanged station.");
+        recordA.OwnerRevision = 0;
+        typeof(ZDO).GetProperty("Owner", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).SetValue(recordA, true);
+        if (Current(42)) throw new Exception("Unrelated ownership change accepted.");
+        ZDOExtraData.Set(recordA.m_uid, Key("StationLease"), 42L);
+        if (!Current(42) || Current(41)) throw new Exception("Owner epoch wrap or stale lease check failed.");
+        ZDOExtraData.Set(recordA.m_uid, field, 2);
+        if (Current(42)) throw new Exception("Renamed station retained an in-flight lease.");
         System.Console.WriteLine($"Compatibility: {count} station use prompts, world save/load and ZDO serialization passed.");
     }
 

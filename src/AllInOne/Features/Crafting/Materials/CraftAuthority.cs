@@ -220,6 +220,7 @@ internal static partial class CraftFromContainers
 		if (level < PlantLevel || level > 100 || multiple < 1 || multiple > 100 || count < 1 || count > MaxDebits) return false;
 		Piece.Requirement[] requirements = null;
 		bool alternative = false;
+		var use = MaterialUse.Craft;
 		if (level <= 0)
 		{
 			var prefab = ZNetScene.instance.GetPrefab(product);
@@ -231,6 +232,7 @@ internal static partial class CraftFromContainers
 				level = 0;
 			}
 			else if (multiple != 1) return false;
+			use = PlacementUse(piece);
 			requirements = piece.m_resources;
 		}
 		else
@@ -256,8 +258,8 @@ internal static partial class CraftFromContainers
 		var stocks = new Dictionary<ZDOID, Inventory>();
 		var seen = new HashSet<(ZDOID, int)>();
 		int? chosen = null;
-		float range = ResourceRules.CraftRange;
-		if (range <= 0) return false;
+		var search = new MaterialSearch(position, use);
+		if (!(search.Reach > 0)) return false;
 		for (int i = 0; i < count; ++i)
 		{
 			var id = packet.ReadZDOID();
@@ -273,7 +275,7 @@ internal static partial class CraftFromContainers
 			{
 				var box = LogisticsWorld.FindBox(record);
 				if (box == null || !box.Idle || !AllowContainerType(box.Prefab) || !box.CanAccess(user) ||
-					!WorldAccess.Within(position, box.Position, range) || MultiUser.ChestRequests.Blocked(record)) return false;
+					!search.Contains(box.Position) || MultiUser.ChestRequests.Blocked(record)) return false;
 				inventory = LogisticsWorld.ReadInventory(box);
 				if (inventory == null) return false;
 				stocks.Add(id, inventory);

@@ -15,7 +15,7 @@ namespace ValheimWorks;
 [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Patch)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    public const string Id = "Anonymous.ValheimWorks", Release = "1.1.5";
+    public const string Id = "Anonymous.ValheimWorks", Release = "1.2.0";
     internal const string Prefab = "VW_BronzeFoundry";
     internal static readonly int Hash = Prefab.GetStableHashCode();
     private readonly Harmony patches = new(Id);
@@ -62,6 +62,17 @@ public sealed class Plugin : BaseUnityPlugin
         DevicePlacement.GroundOnly = enabled;
         return piece => piece.TryGetComponent(out WorkDevice device) ? device.Feet : default;
     }
+
+    public static System.Collections.Generic.IEnumerable<ItemDrop> ProductsV3(Component station)
+    {
+        if (!Ready) yield break;
+        if (station is Foundry) { Assets.ResolveItems(); yield return Assets.Bronze; }
+        if (station is WorkshopStation device)
+            foreach (var recipe in Recipes.For(device.Kind)) yield return recipe.Product;
+    }
+
+    public static (int Held, int Limit, int Taken) ReceiveV3(Component device, ZDO record, ItemDrop item, int amount, bool marked)
+        => Delivery.Receive(device, record, item, amount, marked);
 
     public static void ConnectV1(Func<Component, bool, bool> schedule, Action<Component> manual)
     {

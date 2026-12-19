@@ -67,6 +67,10 @@ internal static class AutomationPreview
 	private static List<(Piece Piece, Vector3 Position)> chests = new(), pendingChests = new();
 	private static readonly List<(float From, float To)> Hidden = new(), Visible = new();
 	private static RangeDrawing drawing;
+	private static List<(Piece From, Piece To)> links = new(), pendingLinks = new();
+	private static readonly Dictionary<string, int> named = new(System.StringComparer.OrdinalIgnoreCase);
+	private static readonly List<(Piece Piece, ZDO Record, int Next)> receivers = new();
+	private static readonly Dictionary<ZDOID, (Piece Piece, ZDO Record)> endpoints = new();
 	private static bool visible, active;
 	private static GameObject lastHover;
 	private static Piece hovered, focus;
@@ -173,6 +177,71 @@ internal static class AutomationPreview
 			changed = a.Piece != b.Piece || a.Origin != b.Origin || a.Radius != b.Radius || a.Outlet != b.Outlet;
 		}
 		pending.Clear();
+		return ScanLinks(centre) || changed;
+	}
+
+	private static bool ScanLinks(Vector3 centre)
+	{
+		BaseCoverage area = null;
+		if (LineSettings.Active && LineNetwork.Ready && LineSettings.Show.Value)
+		{
+			if (LineGraph.Plans.Count > 0)
+			{
+				area = BaseDetection.MembershipAt(centre);
+				foreach (var chest in chests)
+				{
+					if (!area.Contains(chest.Position) || !chest.Piece.TryGetComponent(out Container box) ||
+						!Logistics.LogisticsModule.Access(box, Player.m_localPlayer)) continue;
+					var z = box.m_nview.GetZDO();
+					if (LineGraph.IsBox(z.m_uid)) endpoints[z.m_uid] = (chest.Piece, z);
+				}
+			}
+			foreach (var s in sources)
+			{
+				if (s.Outlet) continue;
+				var record = s.Piece.GetComponent<ZNetView>().GetZDO();
+				var name = record.GetString(SaveKeys.StationName);
+				if (name.Length == 0 && LineGraph.At(record.m_uid).Count == 0) continue;
+				area ??= BaseDetection.MembershipAt(centre);
+				if (!area.Contains(s.Origin) || !PrivateArea.CheckAccess(s.Origin, 0f, false)) continue;
+				if (LineGraph.At(record.m_uid).Count != 0) endpoints[record.m_uid] = (s.Piece, record);
+				if (name.Length == 0) continue;
+				int next = named.TryGetValue(name, out int head) ? head : -1;
+				named[name] = receivers.Count;
+				receivers.Add((s.Piece, record, next));
+			}
+			foreach (var source in endpoints)
+			{
+				var ids = LineGraph.Targets(source.Key);
+				for (int j = 0; j < ids.Count; ++j)
+					if (endpoints.TryGetValue(ids[j], out var target) &&
+						LineDispatch.SameBase(source.Value.Record, target.Record, area))
+						pendingLinks.Add((source.Value.Piece, target.Piece));
+			}
+			endpoints.Clear();
+			if (named.Count > 0)
+			foreach (var s in sources)
+			{
+				if (s.Outlet) continue;
+				var from = s.Piece.GetComponent<ZNetView>().GetZDO();
+				if (LineGraph.HasOutputs(from.m_uid) || !named.TryGetValue(from.GetString(SaveKeys.StationTarget), out int i) ||
+					!area.Contains(s.Origin) || !PrivateArea.CheckAccess(s.Origin, 0f, false)) continue;
+				var station = LinePorts.Station(from);
+				for (; i >= 0; i = receivers[i].Next)
+				{
+					var to = receivers[i];
+					if (LineDispatch.SameBase(from, to.Record, area) &&
+						LinePorts.Compatible(station, from, LinePorts.Station(to.Record), to.Record))
+						pendingLinks.Add((s.Piece, to.Piece));
+				}
+			}
+			named.Clear();
+			receivers.Clear();
+		}
+		(links, pendingLinks) = (pendingLinks, links);
+		bool changed = links.Count != pendingLinks.Count;
+		for (int i = 0; !changed && i < links.Count; ++i) changed = links[i] != pendingLinks[i];
+		pendingLinks.Clear();
 		return changed;
 	}
 
@@ -219,6 +288,12 @@ internal static class AutomationPreview
 				drawing.Guide(chest.Position, s.Origin, s.Tint(alpha));
 			}
 		}
+		foreach (var (from, to) in links)
+		{
+			if (!from || !to) continue;
+			float alpha = !focus || focus == from || focus == to ? .94f : .16f;
+			drawing.Guide(from.transform.position, to.transform.position, new Color(1f, .79f, .29f, alpha), arrow: true);
+		}
 		drawing.Commit();
 	}
 
@@ -230,6 +305,7 @@ internal static class AutomationPreview
 		known.Clear();
 		sources.Clear();
 		chests.Clear();
+		links.Clear();
 		lastHover = null;
 		focus = hovered = null;
 	}

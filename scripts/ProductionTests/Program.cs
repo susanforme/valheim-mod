@@ -6,6 +6,9 @@ static void Check(bool condition, string problem)
     if (!condition) throw new InvalidOperationException(problem);
 }
 
+LineChecks.Run(Check);
+LineBoxChecks.Run(Check);
+LineCanvasChecks.Run(Check);
 FoundryChecks.Run(Check);
 WorkshopChecks.Run(Check);
 var kilnCircle = new RangeCircle(0, 0, 2, 0);

@@ -45,7 +45,7 @@ internal sealed class PinScanner
 			: ContainerScanner.GetNearbyWithOpen(center, range);
 		foreach (var container in containers)
 		{
-			if (!container || (container.transform.position - center).sqrMagnitude > range * range) continue;
+			if (!container || !useCraftRules && (container.transform.position - center).sqrMagnitude > range * range) continue;
 			var inventory = container.GetInventory();
 			if (inventory == null || !seen.Add(inventory)) continue;
 			reserved.Clear();

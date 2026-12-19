@@ -35,6 +35,8 @@ namespace AllInOne
         public class Sink { public void LogWarning(string msg) {} }
         public static Sink Log = new();
     }
+    enum MaterialUse { Feed }
+    enum HandoffUse { Feed }
     static class CraftFromContainers
     {
         public static bool Enabled => false;
@@ -42,8 +44,8 @@ namespace AllInOne
         public static bool HandlesOre => false;
         public static bool HandlesCooking => false;
         public static bool AllowByKey() => true;
-        public static bool TryAcquire(Container box, Vector3 center) => false;
-        public static List<Container> GetNearbyContainers(Vector3 pos, bool ordered) => throw new Exception();
+        public static bool TryAcquire(Container box, Vector3 center, MaterialUse use) => false;
+        public static List<Container> GetNearbyContainers(Vector3 pos, bool ordered, MaterialUse use) => throw new Exception();
         public static int GetPullAmount(Inventory inv, string name, int qty) => Math.Min(inv.CountItems(name), qty);
     }
     static class EquipmentRow { public static Vector2i FindFreeNormal(Inventory inv) => default; }

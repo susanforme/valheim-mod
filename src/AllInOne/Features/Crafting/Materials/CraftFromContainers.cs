@@ -47,7 +47,7 @@ internal static partial class CraftFromContainers
 		{
 			var center = user.transform.position;
 			var blocked = fuelDisallowTypes.Value.Split(',');
-			foreach (var box in GetNearbyContainers(center, ordered: true))
+			foreach (var box in GetNearbyContainers(center, ordered: true, use: MaterialUse.Feed))
 			{
 				var item = box.GetInventory().GetItem(name);
 				if (item?.m_dropPrefab == null || StationFeed.IsRareWoodPrefab(item.m_dropPrefab.name) ||
@@ -94,7 +94,8 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(CookingStation), "FindCookableItem")]
 	public static class CookingStation_FindCookableItem_Patch
 	{
-		public static void Postfix(CookingStation __instance, ref ItemDrop.ItemData __result)
+		[HarmonyPostfix]
+		public static void AllInOne_FindCookableItem(CookingStation __instance, ref ItemDrop.ItemData __result)
 		{
 			Dbgl("looking for cookable");
 			if (!HandlesCooking || !Player.m_localPlayer || !Patch_CookingStation_OnInteract.Active || __result != null ||
@@ -103,7 +104,7 @@ internal static partial class CraftFromContainers
 				return;
 			}
 			Dbgl("missing cookable in player inventory");
-			List<Container> nearbyContainers = GetNearbyContainers(Player.m_localPlayer.transform.position, ordered: true);
+			List<Container> nearbyContainers = GetNearbyContainers(Player.m_localPlayer.transform.position, ordered: true, use: MaterialUse.Feed);
 			foreach (CookingStation.ItemConversion item2 in __instance.m_conversion)
 			{
 				foreach (Container item3 in nearbyContainers)
@@ -160,7 +161,8 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(Smelter), "OnAddOre")]
 	public static class Smelter_OnAddOre_Patch
 	{
-		public static bool Prefix(Smelter __instance, Humanoid user, ItemDrop.ItemData item, ZNetView ___m_nview, ref bool __result)
+		[HarmonyPrefix]
+		public static bool AllInOne_AddOre(Smelter __instance, Humanoid user, ItemDrop.ItemData item, ZNetView ___m_nview, ref bool __result)
 		{
 			if (!HandlesOre || user != Player.m_localPlayer || item != null || !___m_nview || !___m_nview.IsValid()) return true;
 			int capacity = __instance.m_maxOre - __instance.GetQueueSize();
@@ -188,7 +190,7 @@ internal static partial class CraftFromContainers
 					sent += take;
 					if (sent >= limit) break;
 				}
-				foreach (var box in boxes ??= GetNearbyContainers(center, ordered: true))
+				foreach (var box in boxes ??= GetNearbyContainers(center, ordered: true, use: MaterialUse.Feed))
 				{
 					var ore = box.GetInventory().GetItem(name);
 					if (ore?.m_dropPrefab == null || !__instance.IsItemAllowed(ore.m_dropPrefab.name) || StationFeed.IsRareWoodPrefab(ore.m_dropPrefab.name) ||
@@ -300,7 +302,8 @@ internal static partial class CraftFromContainers
 				string name = requirement.m_resItem.m_itemData.m_shared.m_name;
 				int need = mode == Player.RequirementMode.CanAlmostBuild ? 1 : requirement.m_amount;
 				int missing = need - __instance.GetInventory().CountItems(name);
-				if (missing > 0 && Stored(boxes ??= GetNearbyContainers(__instance.transform.position), name, missing, building: true) < missing)
+				if (missing > 0 && Stored(boxes ??= GetNearbyContainers(__instance.transform.position, use: PlacementUse(piece)),
+					name, missing, building: true) < missing)
 					return;
 			}
 			__result = true;
@@ -396,7 +399,7 @@ internal static partial class CraftFromContainers
 					if (___m_placementGhost != null && (int)__instance.m_placementStatus == 0)
 					{
 						Dbgl("pulling resources to player inventory for piece " + selectedPiece.name);
-						PullResources(__instance, selectedPiece.m_resources, 0, 1);
+						PullResources(__instance, selectedPiece.m_resources, 0, 1, PlacementUse(selectedPiece));
 					}
 				}
 				return false;
@@ -408,7 +411,8 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(Turret), "UseItem")]
 	public static class Turret_UseItem_Patch
 	{
-		public static void Prefix(Turret __instance, Humanoid user, ref ItemDrop.ItemData item)
+		[HarmonyPrefix]
+		public static void AllInOne_TurretItem(Turret __instance, Humanoid user, ref ItemDrop.ItemData item)
 		{
 			if (!Enabled || !AllowByKey() || item != null || !(user is Player))
 			{
@@ -433,7 +437,7 @@ internal static partial class CraftFromContainers
 						m_amount = 1,
 						m_resItem = prefab.GetComponent<ItemDrop>()
 					}
-				}, prefab.GetComponent<ItemDrop>().m_itemData.m_quality, 1);
+				}, prefab.GetComponent<ItemDrop>().m_itemData.m_quality, 1, MaterialUse.Feed);
 			}
 		}
 	}
@@ -624,11 +628,12 @@ internal static partial class CraftFromContainers
 		searchedScene = null;
 	}
 
-	public static void PullResources(Player player, Piece.Requirement[] resources, int qualityLevel, int multiple)
+	public static void PullResources(Player player, Piece.Requirement[] resources, int qualityLevel, int multiple,
+		MaterialUse use = MaterialUse.Craft)
 	{
 		if (!UsesContainers(player)) return;
 		var inventory = player.GetInventory();
-		var boxes = GetNearbyContainers(player.transform.position, ordered: true);
+		var boxes = GetNearbyContainers(player.transform.position, ordered: true, use: use);
 		bool moved = false;
 		foreach (var requirement in resources)
 		{
@@ -638,9 +643,10 @@ internal static partial class CraftFromContainers
 			foreach (var box in boxes)
 			{
 				if (remaining <= 0) break;
-				if (GetPullAmount(box.GetInventory(), name, remaining) <= 0 || !TryAcquire(box, player.transform.position)) continue;
+				if (GetPullAmount(box.GetInventory(), name, remaining, building: use is MaterialUse.Build or MaterialUse.Plant) <= 0 ||
+					!TryAcquire(box, player.transform.position, use)) continue;
 				var from = box.GetInventory();
-				int available = GetPullAmount(from, name, remaining);
+				int available = GetPullAmount(from, name, remaining, building: use is MaterialUse.Build or MaterialUse.Plant);
 				for (int i = from.m_inventory.Count - 1; i >= 0 && available > 0; i--)
 				{
 					var item = from.m_inventory[i];

@@ -33,7 +33,7 @@ internal static partial class Production
 	internal static void BindDevices() => Stations.DeviceRules.Bind();
 
 	internal static bool IsServerPatch(Type type) => type.Namespace == typeof(Stations.DeviceRules).Namespace ||
-		type == typeof(StationGroundWear) ||
+		type == typeof(LineDispatch) || type == typeof(StationGroundWear) ||
 		type == typeof(Patch_CookingStation_Awake_Speed) ||
 		type == typeof(Patch_CookingStation_UpdateCooking_Speed) || type == typeof(Patch_CookingStation_UpdateCooking_Auto) ||
 		type == typeof(Patch_Beehive_Awake_Production) || type == typeof(Patch_Beehive_UpdateBees_Production) ||
@@ -48,6 +48,9 @@ internal static partial class Production
 	{
 		StationGround.Reset();
 		StationToggle.Reset();
+		LineDispatch.Reset();
+		LineNetwork.Reset();
+		LineWindow.Close();
 		WorksAutomation.ResetSession();
 		OpenSince.Clear();
 		LastChest.Clear();
@@ -320,6 +323,7 @@ internal static partial class Production
 		int num2 = amount;
 		var view = station.GetComponent<ZNetView>();
 		if (!view || !view.IsValid() || !view.IsOwner()) return 0;
+		if (LineDispatch.Enqueue(view.GetZDO(), component, amount, itemData.m_cheated)) return amount;
 		var key = (view.GetZDO().m_uid, itemData.m_shared.m_name);
 		var sources = ProductionContainers.Nearby(station.gameObject, Range, checkWard: true, includeOpen: true);
 		var list = sources.Boxes;
@@ -334,7 +338,7 @@ internal static partial class Production
 			}
 			if (priority == 0 && (i == 0) != (pass == 0)) continue;
 			if (pass != 0 && list[i].GetInventory().HaveItem(itemData.m_shared.m_name) != (pass == 1)) continue;
-			if (!list[i].GetInventory().CanAddItem(itemData, 1))
+			if (!sources.CanStore(list[i]) || !list[i].GetInventory().CanAddItem(itemData, 1))
 			{
 				continue;
 			}

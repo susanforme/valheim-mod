@@ -20,6 +20,9 @@ internal static class WorksAutomation
     private static readonly HashSet<int> Prefabs = new();
     private static Type foundry, workshop;
     private static Connect connectV1, connectV2;
+    private static Func<Component, IEnumerable<ItemDrop>> producesV3;
+    internal static IEnumerable<ItemDrop> Products(Component station) => producesV3?.Invoke(station) ?? Array.Empty<ItemDrop>();
+    private static Func<Component, ZDO, ItemDrop, int, bool, (int Held, int Limit, int Taken)> receiveV3;
     private static Func<Func<bool>, Func<Component, Vector2>> connectGround;
     internal static Func<Component, Vector2> Footprint { get; private set; }
     private static Action<Component, FoundryExchange> serviceV1;
@@ -123,6 +126,10 @@ internal static class WorksAutomation
             connectV2 = Bridge<Connect>("ConnectV2");
             serviceV2 = Bridge<Action<Component, WorkshopExchange>>("ServiceV2");
             connectV2(Schedule, ResourceTurn.ManualStation);
+            if (type.GetMethod("ProductsV3") != null)
+                producesV3 = Bridge<Func<Component, IEnumerable<ItemDrop>>>("ProductsV3");
+            if (type.GetMethod("ReceiveV3") != null)
+                receiveV3 = Bridge<Func<Component, ZDO, ItemDrop, int, bool, (int, int, int)>>("ReceiveV3");
         }
         catch (Exception ex)
         {
@@ -141,6 +148,8 @@ internal static class WorksAutomation
         Footprint = null;
         connectV1?.Invoke(null, null);
         connectV2?.Invoke(null, null);
+        producesV3 = null;
+        receiveV3 = null;
         serviceV1 = null;
         serviceV2 = null;
         connectV1 = connectV2 = null;
@@ -173,6 +182,30 @@ internal static class WorksAutomation
         if (!station || !station.TryGetComponent(out Piece piece) || piece.m_name == null ||
             !Devices.TryGetValue(piece.m_name, out var device)) return null;
         return station.GetType() == (device.Foundry ? foundry : workshop) ? device : null;
+    }
+
+    internal static bool Allows(Component station, bool output) => Rules(station)?.Allows(station, output) == true;
+
+    internal static (int Held, int Limit, int Taken) Receive(Component station, ZDO z, ItemDrop item, int amount, bool marked)
+    {
+        var device = Rules(station);
+        if (receiveV3 == null || device == null || !device.Allows(station, false)) return default;
+        if (device.Foundry && device.Limit.Value > 0)
+        {
+            var room = receiveV3(station, z, item, 0, false);
+            int limit = Math.Min(room.Limit, item.gameObject.name == "Copper" ? 2 : 1);
+            if (amount <= 0 || room.Held >= limit) return (room.Held, limit, 0);
+            amount = Math.Min(amount, limit - room.Held);
+        }
+        return receiveV3(station, z, item, amount, marked);
+    }
+
+    internal static bool FoundryLimit(Component station)
+    {
+        var device = Rules(station);
+        if (device == null || !device.Foundry || device.Limit.Value == 0) return true;
+        var boxes = ProductionContainers.ForWorkshop(station, device.Range);
+        return boxes.Fits(ObjectDB.instance.GetItemPrefab("Bronze").GetComponent<ItemDrop>(), 1, device.Limit.Value);
     }
 
     internal static bool TryRange(Component station, out float range)
@@ -221,13 +254,13 @@ internal static class WorksAutomation
         z = view.GetZDO();
         if (!ResourceTurn.CanAutomate(z) || !z.IsOwner() || z.GetPrefab() != device.Hash || StationState.Paused(z) ||
             !(z.GetFloat(ZDOVars.s_health, 1f) > 0) || !WorldAccess.CanChange(z, z.GetLong(ZDOVars.s_creator))) return null;
-        var boxes = ProductionContainers.ForWorkshop(station, device.Range);
-        return boxes.Boxes.Count == 0 ? null : boxes;
+        return ProductionContainers.ForWorkshop(station, device.Range);
     }
 
     private static int Reserve => Settings.StationRules ? DeviceSupply.Reserve : Production.Reserve;
 
     private static bool Store(ProductionContainers boxes, ItemDrop output, int count, ZDO z, bool marked) =>
+        LineDispatch.Enqueue(z, output, count, ProductionContainers.OutputCheated(z, marked)) ||
         boxes.TryStore(output, count, DeviceRules._mustHave.Value == Toggle.On, ProductionContainers.OutputCheated(z, marked));
 
     private static (bool, bool) TransferFoundry(Component station, int copper, int tin, int output, bool marked)

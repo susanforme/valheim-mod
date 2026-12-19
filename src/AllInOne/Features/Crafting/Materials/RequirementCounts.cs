@@ -24,19 +24,20 @@ internal static partial class CraftFromContainers
 		private static List<Container> fallback;
 		private static int depth;
 		private static bool compatible;
+		private static MaterialUse use;
 
 		internal static int Count(Player player, string name, int needed)
 		{
 			using var sample = PerformanceMetrics.Measure(WorkKind.Materials);
-			if (depth != 1) return Stored(GetNearbyContainers(player.transform.position), name, needed);
-			if (!compatible) return Stored(fallback ??= GetNearbyContainers(player.transform.position), name, needed);
+			if (depth != 1) return Stored(GetNearbyContainers(player.transform.position, use: use), name, needed, building: use != MaterialUse.Craft);
+			if (!compatible) return Stored(fallback ??= GetNearbyContainers(player.transform.position, use: use), name, needed, building: use != MaterialUse.Craft);
 			if (snapshot == null)
 			{
-				bool reserve = ResourceRules.CraftLeaveOne;
+				bool reserve = Reserve(use != MaterialUse.Craft);
 				bool measure = PerformanceMetrics.Enabled;
 				int checkedItems = 0;
 				Shared.Clear();
-				foreach (var box in GetNearbyContainers(player.transform.position))
+				foreach (var box in GetNearbyContainers(player.transform.position, use: use))
 				{
 					Shared.BeginBox();
 					var items = box.GetInventory().GetAllItems();
@@ -74,15 +75,19 @@ internal static partial class CraftFromContainers
 			yield return AccessTools.Method(typeof(Hud), nameof(Hud.SetupPieceInfo));
 		}
 
-		private static void Prefix(out bool __state)
+		// Hud passes the hovered piece. InventoryGui passes the recipe quality.
+		[HarmonyPrefix]
+		private static void AllInOne_BeginRequirements(object __0, out MaterialUse __state)
 		{
-			__state = true;
+			__state = use;
+			use = __0 is Piece piece ? PlacementUse(piece) : MaterialUse.Craft;
 			++depth;
 		}
 
-		private static void Finalizer(bool __state)
+		[HarmonyFinalizer]
+		private static void AllInOne_EndRequirements(MaterialUse __state)
 		{
-			if (!__state) return;
+			use = __state;
 			if (--depth != 0) return;
 			fallback = null;
 			snapshot = null;
@@ -94,7 +99,8 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.SetupRequirement))]
 	private static class RequirementRow
 	{
-		private static void Postfix(Transform elementRoot, Piece.Requirement req, Player player, bool craft,
+		[HarmonyPostfix]
+		private static void AllInOne_RequirementRow(Transform elementRoot, Piece.Requirement req, Player player, bool craft,
 			int quality, int craftMultiplier, bool __result)
 		{
 			if (!__result || !Settings.Ready || !player || !elementRoot || !req?.m_resItem ||

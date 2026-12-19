@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace AllInOne;
 
-internal enum HandoffUse : byte { Craft, Stack, Restock, Automation }
+internal enum HandoffUse : byte { Craft, Stack, Restock, Automation, Feed }
 
 internal static class ChestHandoff
 {
@@ -21,7 +21,7 @@ internal static class ChestHandoff
 		lastPrune = 0;
 	}
 
-	internal static bool Acquire(Container box)
+	internal static bool Acquire(Container box, HandoffUse use = HandoffUse.Craft)
 	{
 		if (!box) return false;
 		var view = ContainerScanner.GetNView(box);
@@ -31,7 +31,7 @@ internal static class ChestHandoff
 		if (!view.IsOwner() && MultiUser.ChestRequests.CanClaim(view.GetZDO())) view.ClaimOwnership();
 		if (!view.IsOwner())
 		{
-			Ask(box, view, null, HandoffUse.Craft);
+			Ask(box, view, null, use);
 			return false;
 		}
 		Requests.Remove(box);

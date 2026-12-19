@@ -55,6 +55,7 @@ internal static class MoveAuthority
 				(lease.Expected != 0 || (Actor(lease, out var position) &&
 					Vector3.Distance(position, lease.From) <= MoveModule.Carry))) continue;
 			Leases.Remove(lease.Id);
+			if (done) LineNetwork.Moved(record);
 			Reply(lease, done, done);
 		}
 	}

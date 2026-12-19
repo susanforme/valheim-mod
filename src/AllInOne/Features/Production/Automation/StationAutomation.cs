@@ -9,7 +9,7 @@ internal static partial class Production
 	// may have stopped this station since its Update queued the operation.
 	internal static bool CanRunDeferred(Component station, ZDO record)
 	{
-		if (!StationState.Paused(record)) return true;
+		if (!StationState.Paused(record)) return !LineDispatch.Reserved(record);
 		// Output already withheld from vanilla must still reach the world.
 		if (station is Smelter smelter) SmelterHold.Release(smelter);
 		return false;

@@ -150,6 +150,15 @@ class Inventory
 }
 namespace AllInOne
 {
+    class BaseCoverage
+    {
+        internal bool Contains(UnityEngine.Vector3 point) => point.x < 2;
+    }
+    static class LineDispatch
+    {
+        internal static bool Reserved(ZDO z) => false;
+        internal static BaseCoverage ContainerArea(ZDO z, UnityEngine.Vector3 point) => z.GetString(SaveKeys.StationTarget) == "" ? null : new();
+    }
     static partial class Settings
     {
         public static bool Ready = true, Dedicated = true;
@@ -171,7 +180,7 @@ namespace AllInOne
     }
     static class ChestHandoff
     {
-        public static bool Acquire(Container box) { box.Load(); return true; }
+        public static bool Acquire(Container box, HandoffUse use = HandoffUse.Feed) { box.Load(); return true; }
         public static List<(Container Box, ZNetView Source)> Requests = new();
         public static void Prefetch(Container box, ZNetView source = null) => Requests.Add((box, source));
     }

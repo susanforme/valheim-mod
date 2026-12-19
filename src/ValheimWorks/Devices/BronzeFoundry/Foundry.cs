@@ -7,7 +7,7 @@ public sealed class Foundry : WorkDevice
 {
     internal static Func<Component, bool, bool> Schedule;
     internal static Action<Component> Manual;
-    private static readonly int Stock = "VW_BronzeBatch_v1".GetStableHashCode();
+    internal static readonly int Stock = "VW_BronzeBatch_v1".GetStableHashCode();
     private ZNetView view;
     private WearNTear wear;
     private bool busy, destroyed;
