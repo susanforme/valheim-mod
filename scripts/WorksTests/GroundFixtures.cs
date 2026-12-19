@@ -133,6 +133,7 @@ namespace AllInOne
 class Heightmap : MonoBehaviour {}
 class Container : MonoBehaviour
 {
+    public ZNetView m_nview = new();
     public GameObject m_open;
     public bool Busy;
     public bool IsInUse() => Busy;
@@ -148,5 +149,6 @@ namespace AllInOne.Furniture
         internal static void Reply(int token,ZDOID id,bool accepted,bool placed) => Accepted = accepted;
         internal static bool Accepted;
         internal static GameObject Preview => MovingInstance;
+        internal static string PreviewName;
     }
 }

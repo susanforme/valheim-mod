@@ -109,6 +109,7 @@ internal static class MoveModule
 	private static float timeout, warnUntil, scroll;
 	private static int token, tool, oldRotation, lastInputFrame = -1;
 	private static bool appliesPenalty;
+	internal static string PreviewName { get; private set; }
 
 	private static class Client
 	{
@@ -131,6 +132,7 @@ internal static class MoveModule
 		bool showing = Preview;
 		MovePreview.RestoreSource();
 		appliesPenalty = false;
+		PreviewName = null;
 		state = State.Idle;
 		prefab = null;
 		warned = ZDOID.None;
@@ -162,6 +164,8 @@ internal static class MoveModule
 		if (state != State.Request || !prefab || !Active) return;
 		StationRecipeMenu.Close();
 		appliesPenalty = MovePreview.AppliesPenalty(prefab);
+		var zdo = ZDOMan.instance.GetZDO(id);
+		PreviewName = prefab.GetComponentInChildren<Container>(true) ? PieceLabel.BoxName(zdo) : PieceLabel.StationName(zdo);
 		state = State.Moving;
 		scroll = 0;
 		timeout = Time.unscaledTime + 115f;
@@ -169,7 +173,6 @@ internal static class MoveModule
 		actor.SetupPlacementGhost();
 		if (!Client.Ghost(actor)) { Cancel(Loc.T("MoveModule.Cannot_preview_this_object")); return; }
 		MovePreview.HideSource(MovingInstance);
-		var zdo = ZDOMan.instance.GetZDO(id);
 		if (zdo != null) Client.Rotation(actor) = Mathf.RoundToInt(zdo.GetRotation().eulerAngles.y / actor.m_placeRotationDegrees);
 		Hint(ZInput.IsGamepadActive() ? Loc.T("MoveModule.Press_build_to_place_B_to_cancel") : Loc.T("MoveModule.Press_to_place_right_click_to_cancel", pickup.Value));
 	}

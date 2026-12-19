@@ -155,7 +155,6 @@ public partial class DisplayModule
 	public static ConfigEntry<bool> hoverSmelterShowQueuedItems;
 	public static ConfigEntry<bool> hoverSmelterHoldToAddSeveral;
 	public static ConfigEntry<ChestItemsHover> chestHoverItems;
-	public static ConfigEntry<ChestNameHover> chestHoverName;
 	public static ConfigEntry<bool> chestCustomName;
 	public static ConfigEntry<bool> chestShowHoldToStack;
 	public static ConfigEntry<bool> chestShowRename;
@@ -369,7 +368,6 @@ public partial class DisplayModule
 		hoverSmelterHoldToAddSeveral = AioSettings.Module("LittleUI - Hover - Smelters", "Hold E to add several items", true, Loc.T("LittleUISettings.Little_UI_Smelter_hover"), Loc.T("LittleUISettings.Hold_E_to_add_several_items"), Loc.T("config.LittleUISettings.Hold_E_to_add_several_items.help"), local: false);
 		chestCustomName = AioSettings.Module("LittleUI - Hover - Chests", "Enable custom names", true, Loc.T("LittleUISettings.Little_UI_Chest_hover"), Loc.T("LittleUISettings.Enable_custom_names"), Loc.T("config.LittleUISettings.Enable_custom_names.help"), local: false);
 		chestHoverItems = AioSettings.Module("LittleUI - Hover - Chests", "Hover items format", ChestItemsHover.Vanilla, Loc.T("LittleUISettings.Little_UI_Chest_hover"), Loc.T("LittleUISettings.Hover_items_format"), Loc.T("config.LittleUISettings.Hover_items_format.help"), local: true);
-		chestHoverName = AioSettings.Module("LittleUI - Hover - Chests", "Hover name format", ChestNameHover.TypeThenCustomName, Loc.T("LittleUISettings.Little_UI_Chest_hover"), Loc.T("LittleUISettings.Hover_name_format"), Loc.T("config.LittleUISettings.Hover_name_format.help"), local: true);
 		chestShowRename = AioSettings.Module("LittleUI - Hover - Chests", "Show rename hint in hover", true, Loc.T("LittleUISettings.Little_UI_Chest_hover"), Loc.T("LittleUISettings.Show_rename_hint_in_hover"), Loc.T("config.LittleUISettings.Show_rename_hint_in_hover.help"), local: true);
 		chestShowHoldToStack = AioSettings.Module("LittleUI - Hover - Chests", "Show hold to stack hint in hover", true, Loc.T("LittleUISettings.Little_UI_Chest_hover"), Loc.T("LittleUISettings.Show_hold_to_stack_hint_in_hover"), Loc.T("config.LittleUISettings.Show_hold_to_stack_hint_in_hover.help"), local: true);
 		chestContentEnabled = AioSettings.Module("LittleUI - Hover - Chests - Content", "Enable chest content", false, Loc.T("LittleUISettings.Little_UI_Chest_contents"), Loc.T("LittleUISettings.Enable_chest_content"), Loc.T("config.LittleUISettings.Enable_chest_content.help"), local: true);
@@ -434,7 +432,6 @@ public partial class DisplayModule
 		chestCustomName.SettingChanged += (_, _) => ChestHoverText.ResetHoverCache();
 		chestShowHoldToStack.SettingChanged += (_, _) => ChestHoverText.ResetHoverCache();
 		chestShowRename.SettingChanged += (_, _) => ChestHoverText.ResetHoverCache();
-		chestHoverName.SettingChanged += (_, _) => ChestHoverText.ResetHoverCache();
 		chestHoverItems.SettingChanged += (_, _) => ChestHoverText.ResetHoverCache();
 		foreach (var weather in new[] { forecastListRain, forecastListSnow, forecastListThunder, forecastListMist, forecastListRainCinder })
 			weather.SettingChanged += (_, _) => WeatherForecast.environmentPeriod = -1;

@@ -2,7 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BepInEx;
+using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
@@ -191,13 +192,12 @@ internal static class ChestHoverText
 			}
 		}
 
-		private static void Postfix(Container __instance, ref string __result, bool ___m_checkGuardStone, string ___m_name, Inventory ___m_inventory, bool __runOriginal)
+		[HarmonyPostfix]
+		private static void AllInOne_ChestHover(Container __instance, ref string __result, bool ___m_checkGuardStone, string ___m_name, Inventory ___m_inventory, bool __runOriginal)
 		{
 			if (!__runOriginal || !DisplayModule.Enabled) return;
-			bool vanilla = DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.Vanilla &&
-				DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.Vanilla;
 			bool preview = DisplayModule.chestContentEnabled.Value;
-			if ((vanilla && !preview) || IsPlanBuildTotem(__instance) ||
+			if (IsPlanBuildTotem(__instance) ||
 				!__instance.m_nview || !__instance.m_nview.IsValid() || ___m_inventory == null) return;
 
 			// Access can change while the player is still looking at a cached chest.
@@ -209,13 +209,13 @@ internal static class ChestHoverText
 				previewRevision = Loc.Revision;
 			}
 			var record = __instance.m_nview.GetZDO();
-			string source = vanilla ? __result : record.GetString(ZDOVars.s_text);
+			string source = PieceLabel.BoxName(record);
 			if (hoverTextCache.TryGetValue(record.m_uid, out var cached) && cached.Source == source)
 			{
 				__result = cached.Hover;
 				return;
 			}
-			if (!vanilla) __result = FormatHover(___m_name, source, ___m_inventory);
+			__result = FormatHover(___m_name, source, ___m_inventory);
 			if (preview)
 			{
 				result.Clear();
@@ -228,28 +228,6 @@ internal static class ChestHoverText
 		private static string FormatHover(string name, string text, Inventory inventory)
 		{
 			result.Clear();
-			if (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.Vanilla || !DisplayModule.chestCustomName.Value || text.IsNullOrWhiteSpace())
-			{
-				result.Append(name);
-			}
-			else if (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.CustomName)
-			{
-				result.Append(text);
-			}
-			else if (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.TypeThenCustomName)
-			{
-				result.Append(name);
-				result.Append(" (");
-				result.Append(text);
-				result.Append(")");
-			}
-			else if (DisplayModule.chestHoverName.Value == DisplayModule.ChestNameHover.CustomNameThenType)
-			{
-				result.Append(text);
-				result.Append(" (");
-				result.Append(name);
-				result.Append(")");
-			}
 			result.Append(" ");
 			if (DisplayModule.chestHoverItems.Value == DisplayModule.ChestItemsHover.Percentage)
 			{
@@ -274,8 +252,50 @@ internal static class ChestHoverText
 			}
 			if (DisplayModule.chestCustomName.Value && DisplayModule.chestShowRename.Value)
 				result.Append('\n').Append(RenameHint);
-			return Localization.instance.Localize(result.ToString());
+			// A player's name can contain a literal game token such as "$KEY_Use".
+			return PieceLabel.Format(Loc.GameText(name), text) + Localization.instance.Localize(result.ToString());
 		}
+	}
+
+	[HarmonyPatch(typeof(Container), nameof(Container.GetHoverName))]
+	private static class ChestName
+	{
+		[HarmonyPostfix]
+		private static void AllInOne_ChestName(Container __instance, ref string __result)
+		{
+			if (!PieceLabel.BoxNames || !__instance.m_nview || !__instance.m_nview.IsValid()) return;
+			var name = PieceLabel.BoxName(__instance.m_nview.GetZDO());
+			if (string.IsNullOrWhiteSpace(name) || !Player.m_localPlayer || IsPlanBuildTotem(__instance) ||
+				!__instance.CheckAccess(Player.m_localPlayer.GetPlayerID()) ||
+				__instance.m_checkGuardStone && !PrivateArea.CheckAccess(__instance.transform.position, 0f, false)) return;
+			__result = PieceLabel.Format(Loc.GameText(__result), name);
+		}
+	}
+
+	[HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.UpdateContainer))]
+	private static class ChestTitle
+	{
+		// Insert after the game's localization, before the single text assignment.
+		// Do not change Inventory.GetName(), also used for game rules and sorting.
+		[HarmonyTranspiler]
+		private static IEnumerable<CodeInstruction> AllInOne_ChestTitle(IEnumerable<CodeInstruction> instructions)
+		{
+			bool title = false;
+			foreach (var op in instructions)
+			{
+				if (op.opcode == OpCodes.Ldfld && op.operand is FieldInfo { Name: nameof(InventoryGui.m_containerName) })
+					title = true;
+				if (title && op.operand is MethodInfo { Name: "set_text" })
+				{
+					title = false;
+					yield return new CodeInstruction(OpCodes.Ldarg_0);
+					yield return new CodeInstruction(OpCodes.Call, typeof(ChestTitle).GetMethod(nameof(Title), BindingFlags.Static | BindingFlags.NonPublic));
+				}
+				yield return op;
+			}
+		}
+
+		private static string Title(string type, InventoryGui gui) => PieceLabel.Box(gui.m_currentContainer, type);
 	}
 
 	[HarmonyPatch(typeof(Container), "Interact")]

@@ -218,7 +218,7 @@ internal static partial class LineWindow
 
     private static void NodeSettings(LinePlan plan, Entry node)
     {
-        Row(Loc.T("line.distance", node.Type, node.Distance), null);
+        Row(Loc.T("line.distance", node.Name, node.Distance), null);
         Row(Loc.T("logistics.window.rename"), () =>
         {
             if (!LineCatalog.Rename(node)) Notify(Loc.T("line.denied"));

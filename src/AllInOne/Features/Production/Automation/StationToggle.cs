@@ -129,7 +129,8 @@ internal static class StationToggle
 		bool naming = LineSettings.Naming.Value;
 		if (!Hover(out var station, naming)) return;
 		var instance = ZNetScene.instance.FindInstance(station.m_uid);
-		bool automatic = instance && Supported(instance.GetComponent<Piece>());
+		var piece = instance ? instance.GetComponent<Piece>() : null;
+		bool automatic = Supported(piece);
 		string hint = !automatic || key.MainKey == KeyCode.None ? "" : StationState.Paused(station) ? Loc.T("production.toggle.resume", key) : Loc.T("production.toggle.pause", key);
 		var recipe = AllInOnePlugin.StationRecipeKey.Value;
 		if (automatic && recipe.MainKey != KeyCode.None && Selectable(instance, out _))
@@ -137,10 +138,10 @@ internal static class StationToggle
 		if (naming)
 		{
 			hint += (hint.Length > 0 ? "\n" : "") + Localization.instance.Localize(Display.ChestHoverText.RenameHint);
-			var name = station.GetString(SaveKeys.StationName);
+			var name = PieceLabel.StationName(station);
 			var link = station.GetString(SaveKeys.StationTarget);
-			if (name.Length > 0 && LineCargo.Valid(name, 64))
-				__instance.m_hoverName.text = Loc.T("line.title", name, __instance.m_hoverName.text);
+			if (name.Length > 0 && piece)
+				__instance.m_hoverName.text = PieceLabel.Hover(__instance.m_hoverName.text, Loc.GameText(piece.m_name), name);
 			if (LineSettings.Show.Value && LineSettings.Active && LineNetwork.Ready)
 			{
 				if (LineGraph.HasOutputs(station.m_uid))

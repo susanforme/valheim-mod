@@ -128,9 +128,9 @@ internal static partial class LineWindow
         {
             var entry = Results[i];
             int slot = i - start;
+            string label = Loc.T("line.distance", entry.Name, entry.Distance);
             CellAt(x + slot % columns * pitch, y + 52 + slot / columns * 67, pitch - 8, 60,
-                Loc.T("line.distance", entry.Name, entry.Distance), () => Select(entry.Id), entry.Icon,
-                entry.Id == selection, 21, Loc.T("line.choice", entry.Name, entry.Type, entry.Distance));
+                label, () => Select(entry.Id), entry.Icon, entry.Id == selection, 21, label);
         }
     }
 

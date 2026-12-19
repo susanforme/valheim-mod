@@ -105,7 +105,7 @@ namespace AllInOne
         internal static ZPackage CreatePacket() => new();
         internal static bool TryReadHeader(ZPackage packet) => true;
     }
-    static class SaveKeys { internal const string MovedFurniture = "marker"; }
+    static class SaveKeys { internal const string MovedFurniture = "marker", StationName = "station"; }
     class PeerChannel<T>(string name,Action<ZRpc,ZPackage> receive) : Dictionary<ZRpc,T> where T : new()
     {
         internal void Activate()

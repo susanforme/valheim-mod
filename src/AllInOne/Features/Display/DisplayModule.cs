@@ -31,14 +31,6 @@ public partial class DisplayModule : MonoBehaviour
 		[AllInOne.LocalizedDescription("MyLittleUI.Free_slots")] FreeSlots
 	}
 
-	public enum ChestNameHover
-	{
-		[AllInOne.LocalizedDescription("MyLittleUI.Vanilla")] Vanilla,
-		[AllInOne.LocalizedDescription("MyLittleUI.value_CustomName")] CustomName,
-		[AllInOne.LocalizedDescription("MyLittleUI.Type_then_name")] TypeThenCustomName,
-		[AllInOne.LocalizedDescription("MyLittleUI.Name_then_type")] CustomNameThenType
-	}
-
 	public enum ListDirection
 	{
 		[AllInOne.LocalizedDescription("MyLittleUI.value_RightToLeft")] RightToLeft,

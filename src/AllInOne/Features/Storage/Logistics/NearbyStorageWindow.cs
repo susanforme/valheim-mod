@@ -55,6 +55,7 @@ internal static partial class NearbyStorageWindow
 	private static Entry target;
 	private static readonly StorageTotals totals = new();
 	private static string search = "", language;
+	private static bool boxNames;
 	private static bool byBox, dirty, inBase;
 	private static int page, pages;
 	private static float nextScan;
@@ -196,7 +197,8 @@ internal static partial class NearbyStorageWindow
 	private static void Scan()
 	{
 		bool contentsChanged = false, distanceChanged = false;
-		bool relabel = language != Loc.CurrentLanguage;
+		bool relabel = language != Loc.CurrentLanguage || boxNames != PieceLabel.BoxNames;
+		boxNames = PieceLabel.BoxNames;
 		language = Loc.CurrentLanguage;
 		Seen.Clear();
 		var center = owner.transform.position;
@@ -235,8 +237,7 @@ internal static partial class NearbyStorageWindow
 			entry.Distance = distance;
 			entry.Width = inventory.GetWidth();
 			entry.Height = inventory.GetHeight();
-			var label = LogisticsModule.Label(record);
-			entry.Label = string.IsNullOrWhiteSpace(label) ? Loc.GameText(box.m_name) : label;
+			entry.Label = PieceLabel.Format(Loc.GameText(box.m_name), PieceLabel.BoxName(record));
 			entry.Items.Clear();
 			foreach (var item in inventory.GetAllItems())
 				if (item?.m_shared != null && item.m_stack > 0) entry.Items.Add(new Cell(entry, item.m_gridPos, item));

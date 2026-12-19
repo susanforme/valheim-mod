@@ -77,7 +77,7 @@ check_scope((root / 'Features/Inventory/Compatibility/CompatibilityHelper.cs').r
 # A cached preview must not bypass a new ward or a change in chest ownership.
 assert re.search(r'chestContentEnabled = .*"Enable chest content", false, .*local: true', display)
 hover = (root / 'Features/Display/Interactions/ChestHoverText.cs').read_text()
-hover = hover[hover.index('private static void Postfix(Container __instance, ref string __result'):]
+hover = hover[hover.index('private static void AllInOne_ChestHover(Container __instance, ref string __result'):]
 lookup = hover.index('hoverTextCache.TryGetValue')
 assert hover.index('PrivateArea.CheckAccess') < lookup and hover.index('__instance.CheckAccess') < lookup
 assert re.search(r'if \(preview\)\s*\{[^}]*AddChestContent\(', hover)

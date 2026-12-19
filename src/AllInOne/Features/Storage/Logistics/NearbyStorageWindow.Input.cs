@@ -160,7 +160,7 @@ internal static partial class NearbyStorageWindow
 			var box = cell.Origin.Box;
 			var wear = box.GetComponentInParent<WearNTear>();
 			if (wear) wear.Highlight();
-			Notify(Loc.T("storage.locate", box.GetHoverName(), Mathf.RoundToInt(Vector3.Distance(owner.transform.position, box.transform.position))));
+			Notify(Loc.T("storage.locate", cell.Origin.Label, Mathf.RoundToInt(Vector3.Distance(owner.transform.position, box.transform.position))));
 			return;
 		}
 		FilterBy(item.m_dropPrefab ? item.m_dropPrefab.name : Loc.GameText(item.m_shared.m_name));

@@ -99,13 +99,12 @@ internal static class LineCatalog
             var prefab = ZNetScene.instance.GetPrefab(hash);
             var piece = prefab ? prefab.GetComponent<Piece>() : null;
             if (!piece && entry.Box) piece = entry.Box.GetComponentInParent<Piece>();
-            type = (Loc.GameText(piece ? piece.m_name : entry.Box ? entry.Box.m_name : ""), piece ? piece.m_icon : null);
+            type = (Loc.GameText(entry.Box ? entry.Box.m_name : piece ? piece.m_name : ""), piece ? piece.m_icon : null);
             Types.Add(hash, type);
         }
         entry.Icon = type.Icon;
         entry.Type = type.Type;
-        string name = entry.Box ? LogisticsModule.Label(z) : z.GetString(SaveKeys.StationName);
-        entry.Name = string.IsNullOrWhiteSpace(name) ? type.Type : name;
+        entry.Name = PieceLabel.Format(type.Type, entry.Box ? PieceLabel.BoxName(z) : PieceLabel.StationName(z));
         entry.Distance = Vector3.Distance(origin, z.GetPosition());
         entry.Paused = entry.Box ? LineGraph.Paused(z.m_uid) : StationState.Paused(z);
     }

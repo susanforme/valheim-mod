@@ -387,6 +387,7 @@ static class GameCompatibility
                     throw new Exception("Dangling branch in " + method);
             count++;
         }
+        Verify(typeof(InventoryGui), "UpdateContainer", "Display.ChestHoverText+ChestTitle", "AllInOne_ChestTitle", "Title");
         Verify(typeof(Pickable), "RPC_Pick", "Planting.HarvestDelivery", "AllInOne_PickEffect", "EffectActor");
         Verify(typeof(Player), "UpdatePlacementGhost", "Patch_Player_UpdatePlacementGhost_Tilt", "AllInOne_TiltRotation", "Euler");
         Verify(typeof(Player), "UpdatePlacementGhost", "ExtraSnapsMadeEasy.Patches.DisableVanillaManualSnapPatches",

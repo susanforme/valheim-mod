@@ -51,7 +51,7 @@ public static class ContainerTabs
 			if (_tabBar != null && (bool)_tabBar)
 			{
 				PositionTabBar(gui);
-				string text = ((Localization.instance != null) ? Localization.instance.Localize("$piece_chestwood") : "Chest");
+				string text = PieceLabel.Box(container, Loc.GameText(container.m_name));
 				string text2 = Loc.GameText("$vapok_mod_backpack");
 				SetTabButtonText(_chestTabButton, text);
 				SetTabButtonText(_backpackTabButton, text2);
@@ -340,8 +340,7 @@ public static class ContainerTabs
 			}
 			if (gui.m_containerName != null && inventory != null)
 			{
-				string name = inventory.GetName();
-				gui.m_containerName.text = ((Localization.instance != null) ? Localization.instance.Localize(name) : name);
+				gui.m_containerName.text = PieceLabel.Box(_cachedExternalContainer, Loc.GameText(_cachedExternalContainer.m_name));
 			}
 			if (ZInput.instance != null && ZInput.IsGamepadActive() && gui.m_containerGrid != null)
 			{

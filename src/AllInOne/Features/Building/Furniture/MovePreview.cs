@@ -46,7 +46,7 @@ internal static class MovePreview
 		// Hud may still pass the hammer's previously selected build piece.
 		var prefab = MoveModule.Preview;
 		if (!prefab || !prefab.TryGetComponent(out Piece piece)) return true;
-		__instance.m_buildSelection.text = Localization.instance.Localize(piece.m_name);
+		__instance.m_buildSelection.text = PieceLabel.Format(Localization.instance.Localize(piece.m_name), MoveModule.PreviewName);
 		__instance.m_buildIcon.sprite = piece.m_icon;
 		__instance.m_buildIcon.enabled = true;
 		__instance.m_pieceDescription.text = "";

@@ -85,6 +85,8 @@ class ZDO(int id, long owner)
     public float? Support;
     public float GetFloat(int key,float fallback=0) => key == ZDOVars.s_support ? Support ?? fallback : 100;
     public long GetLong(int key) => 42;
+    public string BoxName, StationName;
+    public string GetString(string key) => key == AllInOne.SaveKeys.StationName ? StationName : "";
     public long MoveMarker;
     public int PositionWrites;
     public long GetLong(string key) => MoveMarker;

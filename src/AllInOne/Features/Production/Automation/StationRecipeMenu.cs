@@ -83,7 +83,10 @@ internal static class StationRecipeMenu
 		root = LineWindow.Rect(canvas, "AllInOne.StationInput", 0, 0, width, height + 120);
 		root.anchorMin = root.anchorMax = root.pivot = Vector2.one * .5f;
 		LineWindow.Skin(root.gameObject.AddComponent<Image>(), gui.m_player.Find("Bkg")?.GetComponent<Image>());
-		LineWindow.Label(root, Loc.T("production.recipe.name"), 12, 6, width - 24, 44, 24);
+		var name = PieceLabel.StationName(record);
+		var title = name.Length == 0 ? Loc.T("production.recipe.name") :
+			PieceLabel.Format(Loc.GameText(furnace.GetComponent<Piece>().m_name), name);
+		LineWindow.Label(root, title, 12, 6, width - 24, 44, 24);
 		var cancel = ButtonAt(root, 16, height + 60, width - 32, gui.m_takeAllButton);
 		LineWindow.Label((RectTransform)cancel.transform, Loc.T("cancel"), 0, 0, width - 32, Row - 4);
 		cancel.onClick.AddListener(Close);

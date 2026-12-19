@@ -8,6 +8,7 @@ static class MoveChecks
     public static void Run()
     {
         static void Check(bool ok, string why) { if (!ok) throw new Exception(why); }
+        LabelChecks.Run();
         var floor = Physics.Floor;
         foreach (var script in new MonoBehaviour[] { new Fireplace(), new Smelter(), new CraftingStation(), new Fermenter() })
         {
@@ -84,6 +85,9 @@ static class MoveChecks
         Check(!(bool)info.Invoke(null, [hud]) && hud.m_requirementItems.All(row => !row.activeSelf) &&
             hud.m_buildIcon.sprite == chest.m_icon && hud.m_buildSelection.text == chest.m_name &&
             hud.m_pieceDescription.text == "", "Move still advertises the build recipe");
+        MoveModule.PreviewName = "Mine";
+        Check(!(bool)info.Invoke(null, [hud]) && hud.m_buildSelection.text == chest.m_name + "(Mine)", "Lost preview name");
+        MoveModule.PreviewName = null;
         MoveModule.MovingInstance = null;
         Check((bool)info.Invoke(null, [hud]), "Normal construction recipe hidden");
 
