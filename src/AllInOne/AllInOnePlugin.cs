@@ -87,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.3.1";
+	public const string PluginVersion = "48.3.6";
 
 	internal static ModLog Log;
 
@@ -641,6 +641,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		using var clientTrace = FrameTrace.Measure(Phase.ClientTick);
 		Loc.Poll();
 		Display.DisplayModule.Tick();
+		AutomationPreview.Tick();
 		if (!Settings.Ready) return;
 		Combat.ArcheryModule.Tick();
 		BuildingDomain.TickClient();
@@ -679,7 +680,6 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		}
 		else ResourceTurn.Reset();
 		if (Settings.Dedicated) return;
-		AutomationPreview.Tick();
 		AreaRepairPreview.Tick();
 		Production.BeeSound.Tick();
 		if (!Settings.Ready) return;

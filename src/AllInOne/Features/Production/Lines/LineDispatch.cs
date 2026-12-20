@@ -25,6 +25,8 @@ internal static partial class LineDispatch
     internal static readonly List<Node> Loaded = new();
     private static readonly Dictionary<WearNTear, Node> Nodes = new();
     private static readonly Dictionary<int, bool> Types = new();
+    private static readonly HashSet<ZDOID> SupplyRequests = new();
+    internal static void NeedStock(ZDOID id) => SupplyRequests.Add(id);
     private static int cursor;
     private static float nextScan;
 
@@ -50,6 +52,7 @@ internal static partial class LineDispatch
     {
         if (!Nodes.TryGetValue(__instance, out var node)) return;
         Nodes.Remove(__instance);
+        if (node.Record is { } z) SupplyRequests.Remove(z.m_uid);
         var last = Loaded[Loaded.Count - 1];
         last.Index = node.Index;
         Loaded[node.Index] = last;
@@ -59,6 +62,7 @@ internal static partial class LineDispatch
     internal static void Reset()
     {
         ClearJobs();
+        SupplyRequests.Clear();
         Loaded.Clear();
         Nodes.Clear();
         Types.Clear();
@@ -100,15 +104,18 @@ internal static partial class LineDispatch
         {
             if (cursor >= Loaded.Count) cursor = 0;
             var node = Loaded[cursor++];
-            if (node.Next > now || node.Record is not { } z || !z.IsOwner() || Busy.Contains(z.m_uid) ||
-                z.GetByteArray(Output) is not { Length: > 0 } bytes || !ResourceTurn.CanAutomate(z)) continue;
+            if (node.Next > now || node.Record is not { } z || !z.IsOwner() || Busy.Contains(z.m_uid)) continue;
+            var bytes = z.GetByteArray(Output);
+            bool produced = bytes is { Length: > 0 };
+            if (!produced && !SupplyRequests.Remove(z.m_uid) || !ResourceTurn.CanAutomate(z)) continue;
             work++;
             node.Next = now + .5f;
-            var cargo = LineCargo.Read(bytes);
+            var cargo = produced ? LineCargo.Read(bytes) : null;
             // Keep already-produced goods in the durable outbox while paused or syncing.
-            if (cargo?.Head == null || LineSettings.Active && (!LineNetwork.Ready || StationState.Paused(z))) continue;
-            if (cargo.Head.Target.Length == 0 || !LineSettings.Active || Destination(z) != cargo.Head.Target ||
-                cargo.Head.Target == LineCargo.Graph && Routes(z.m_uid).Targets.Count == 0)
+            if (produced && cargo?.Head == null || !produced && !LineSettings.Active ||
+                LineSettings.Active && (!LineNetwork.Ready || StationState.Paused(z))) continue;
+            if (produced && (cargo.Head.Target.Length == 0 || !LineSettings.Active || Destination(z) != cargo.Head.Target ||
+                cargo.Head.Target == LineCargo.Graph && Routes(z.m_uid).Targets.Count == 0 && !RemoteOutput(z.m_uid)))
                 Fallback(node, z, cargo, now);
             else if (ZNet.instance.IsServer()) StartJob(z);
             else

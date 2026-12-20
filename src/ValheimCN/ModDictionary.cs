@@ -91,6 +91,8 @@ internal sealed class ModDictionary
 
 	internal Dictionary<string, string> ItemPrefabNames;
 
+	internal PortNames PortNames;
+
 	public readonly Dictionary<string, string> TemplateResults = new Dictionary<string, string>(StringComparer.Ordinal);
 
 	public bool Active = true;

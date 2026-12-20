@@ -8,6 +8,11 @@ internal sealed partial class FloodGrid
 {
 	private readonly Dictionary<long, FloodPage> pages = new();
 
+	// Sections are already split at zone boundaries by RiverSection. Their
+	// ZDOs can arrive before terrain, overlap, or survive a heightmap reload.
+	private readonly Dictionary<long, List<float[]>> rivers = new();
+	private bool riverEnabled = true;
+
 	private readonly Dictionary<long, ZoneState> saved = new();
 
 	private readonly HashSet<FloodPage> touched = new();
@@ -20,7 +25,7 @@ internal sealed partial class FloodGrid
 	private const int MaxWork = 250000;
 
 	internal Dictionary<long, FloodPage>.ValueCollection Pages => pages.Values;
-	internal int SimulatedSamples => nodes.Count;
+	internal int SimulatedSamples => nodesDirty ? 0 : nodes.Count;
 
 	internal bool Sleeping => sleeping;
 
@@ -51,15 +56,16 @@ internal sealed partial class FloodGrid
 	internal void Clear()
 	{
 		pages.Clear();
+		rivers.Clear();
+		riverEnabled = true;
 		saved.Clear();
 		touched.Clear();
 		nodes.Clear();
 		pipes.Clear();
-		indices.Clear();
-		seaFed.Clear();
-		disconnected.Clear();
+		activeNodes.Clear();
+		activePipes.Clear();
 		search.Clear();
-		visited.Clear();
+		ClearRemote();
 		elapsed = 0;
 		Array.Clear(copyPages, 0, copyPages.Length);
 		Wake();
@@ -67,6 +73,12 @@ internal sealed partial class FloodGrid
 
 	private void Wake()
 	{
+		// Terrain, sources, records or ownership changed. Never resume an
+		// enumerator over the old pages or spend its time on a new channel.
+		build?.Dispose();
+		build = null;
+		rebuildAfterStep = false;
+		deferred = 0;
 		nodesDirty = true;
 		sleeping = false;
 	}
@@ -119,7 +131,7 @@ internal sealed partial class FloodGrid
 		return count;
 	}
 
-	private void SetDepth(int x, int z, float depth)
+	private void SetDepth(int x, int z, float depth, bool publish = true)
 	{
 		int count = Copies(x, z);
 		for (int i = 0; i < count; i++)
@@ -128,12 +140,58 @@ internal sealed partial class FloodGrid
 			int index = copyIndex[i];
 			if (page.Depth[index] != depth)
 			{
+				if (depth > 0f && page.Depth[index] == 0f) page.TrackWater(index);
 				page.Depth[index] = depth;
+				if (!publish) continue;
 				page.Revision++;
 				page.PersistDirty = true;
 				touched.Add(page);
 			}
 		}
+	}
+
+	internal void SetRiver(long key, float[] samples, bool add)
+	{
+		if (!rivers.TryGetValue(key, out var sections))
+		{
+			if (!add) return;
+			rivers[key] = sections = new();
+		}
+		if (add) sections.Add(samples);
+		else if (!sections.Remove(samples)) return;
+		if (sections.Count == 0) rivers.Remove(key);
+		if (riverEnabled && pages.TryGetValue(key, out var page)) RefreshRiver(key, page);
+	}
+
+	internal void EnableRivers(bool enabled)
+	{
+		if (riverEnabled == enabled) return;
+		riverEnabled = enabled;
+		foreach (long key in rivers.Keys)
+			if (pages.TryGetValue(key, out var page)) RefreshRiver(key, page);
+	}
+
+	private void RefreshRiver(long key, FloodPage page)
+	{
+		page.River = null;
+		if (riverEnabled && rivers.TryGetValue(key, out var sections))
+		{
+			page.River = sections[0];
+			if (sections.Count > 1)
+			{
+				page.River = (float[])page.River.Clone();
+				for (int n = 1; n < sections.Count; n++)
+					for (int i = 0; i < FloodPage.Count; i++)
+						page.River[i] = Math.Max(page.River[i], sections[n][i]);
+			}
+		}
+		if (!page.HasGround) return;
+		page.GroundChanged();
+		Clamp(page);
+		page.Revision++;
+		touched.Add(page);
+		RefreshTouched();
+		Wake();
 	}
 
 	internal FloodPage UpdateGround(int zx, int zz, float[] ground, float[] original, bool authority, bool ready = true)
@@ -142,6 +200,7 @@ internal sealed partial class FloodGrid
 		if (!pages.TryGetValue(key, out var page))
 		{
 			pages.Add(key, page = new FloodPage(zx, zz));
+			RefreshRiver(key, page);
 		}
 		if (!page.HasGround)
 		{
@@ -149,6 +208,15 @@ internal sealed partial class FloodGrid
 		}
 		if (page.HasGround && page.Loaded == ready && page.Authority == authority && Unchanged(page, ground, original))
 			return page;
+		// Filling a wet cell displaces water. Never lift its old column on
+		// top of new solid terrain. Digging deeper keeps the same volume.
+		if (page.Loaded)
+			foreach (int i in page.Candidates)
+				if (page.Depth[i] > 0f && ground[i] > page.Ground[i])
+				{
+					page.Depth[i] = Math.Max(0f, page.Depth[i] - (ground[i] - page.Ground[i]));
+					page.PersistDirty = true;
+				}
 		Array.Copy(ground, page.Ground, FloodPage.Count);
 		Array.Copy(original, page.Original, FloodPage.Count);
 		page.HasGround = true;
@@ -195,13 +263,21 @@ internal sealed partial class FloodGrid
 				return;
 			}
 			touched.Clear();
-			Load(floodPage, state);
+			if (floodPage.Authority) Wake();
+			Load(floodPage, state, observeRemote: !floodPage.Authority);
 			Clamp(floodPage);
 			floodPage.Revision++;
 			touched.Add(floodPage);
 			RefreshTouched();
-			Wake();
 		}
+	}
+
+	private bool BordersOwner(FloodPage page)
+	{
+		for (int z = page.Zz - 1; z <= page.Zz + 1; z++)
+		for (int x = page.Zx - 1; x <= page.Zx + 1; x++)
+			if (Page(x, z)?.Authority == true) return true;
+		return false;
 	}
 
 	internal void SetDungeon(int zx, int zz, bool dungeon)
@@ -249,19 +325,25 @@ internal sealed partial class FloodGrid
 		}
 	}
 
-	private void Load(FloodPage p, ZoneState state)
+	private void Load(FloodPage p, ZoneState state, bool observeRemote = false)
 	{
 		for (int i = 0; i < FloodPage.Count; i++)
 		{
-			if (state.Reclaimed[i])
+			if (state.Reclaimed[i] && !p.Reclaimed[i])
 			{
+				// A reclaimed sea source changes the terrain, not just pressure.
+				if (observeRemote) Wake();
 				p.Reclaim(i);
 			}
 		}
 		for (int j = 0; j < FloodPage.Count; j++)
 		{
-			p.Depth[j] = (p.IsNode(j) ? state.DepthAt(j, p.Ground[j]) : 0f);
+			float depth = p.CanHold(j) ? state.DepthAt(j, p.Ground[j]) : 0f;
+			if (observeRemote && depth != p.Depth[j] && FloodPage.IsHome(j))
+				RemoteDepthChanged(p, j, depth);
+			p.Depth[j] = depth;
 		}
+		p.GroundChanged();
 		AdoptEdges(p);
 	}
 
@@ -336,10 +418,8 @@ internal sealed partial class FloodGrid
 	{
 		for (int i = 0; i < FloodPage.Count; i++)
 		{
-			float limit = p.IsNode(i) ? -p.Ground[i] : 0f;
-			float depth = Math.Max(0f, Math.Min(p.Depth[i], limit));
-			if (depth == p.Depth[i]) continue;
-			p.Depth[i] = depth;
+			if (p.Depth[i] == 0f || p.CanHold(i)) continue;
+			p.Depth[i] = 0f;
 			p.PersistDirty = true;
 			p.Revision++;
 		}
@@ -349,13 +429,13 @@ internal sealed partial class FloodGrid
 	{
 		foreach (var page in touched)
 		{
-			page.Custom = page.Dungeon;
-			if (page.Custom) continue;
+			page.Custom = page.Dungeon || page.River != null;
+			page.Peak = 0f;
 			foreach (int i in page.Candidates)
 			{
-				if (page.Ground[i] + page.Depth[i] >= -Resolution) continue;
-				page.Custom = true;
-				break;
+				float level = page.Ground[i] + page.Depth[i];
+				if (page.Depth[i] > Resolution) page.Peak = Math.Max(page.Peak, level);
+				if (level < -Resolution || page.Peak > Resolution) page.Custom = true;
 			}
 		}
 		touched.Clear();
@@ -368,49 +448,18 @@ internal sealed partial class FloodGrid
 		return true;
 	}
 
-	internal static float Mask(FloodPage p, int i, out bool wet, out float level)
+	internal static float Surface(FloodPage page, int i)
 	{
-		float ground = p.Ground[i];
-		if (p.IsSource(i))
-		{
-			wet = ground < 0f;
-			level = 0f;
-			return ground;
-		}
-		if (p.IsNode(i))
-		{
-			float depth = p.Depth[i];
-			if (depth > Resolution)
-			{
-				wet = true;
-				level = ground + depth;
-				return 0f - depth;
-			}
-			wet = false;
-			level = ground;
-			return 1f;
-		}
-		wet = false;
-		level = 0f;
-		return Math.Max(ground, 0.01f);
+		if (page.Supply(i, out float level)) return level;
+		return page.Depth[i] > Resolution ? page.Ground[i] + page.Depth[i] : float.NegativeInfinity;
 	}
 
-	internal static int Classify(FloodPage p, int i, out float level)
-	{
-		Mask(p, i, out var wet, out level);
-		if (!wet)
-		{
-			if (!p.IsNode(i))
-			{
-				return 0;
-			}
-			return 2;
-		}
-		return 1;
-	}
+	// A dry vertex below the advancing front must touch the ground. Extending
+	// the wet corner's full height there leaves a sheet hanging over a dry pit.
+	internal static float Shore(float ground, float surface, float top) =>
+		float.IsNegativeInfinity(surface) ? Math.Min(ground, top) : surface;
 
-	// Interpolate the same two triangles as Heightmap.RebuildCollisionMesh. Using
-	// four bilinear weights can hide a narrow wet edge between two high banks.
+	// Use the same terrain diagonal and shoreline vertices as WaterSurfaceView.
 	internal bool Query(float x, float z, out bool wet, out float level)
 	{
 		wet = false;
@@ -420,29 +469,19 @@ internal sealed partial class FloodGrid
 		float localX = x - page.OriginX, localZ = z - page.OriginZ;
 		int col = Math.Min(63, Math.Max(0, (int)localX)), row = Math.Min(63, Math.Max(0, (int)localZ));
 		float u = localX - col, v = localZ - row;
-		int index = row * FloodPage.Size + col;
-		float mask = 0f, water = 0f, sum = 0f;
-		void Add(int sample, float weight)
+		int a = row * FloodPage.Size + col, b = a + 1, c = a + FloodPage.Size;
+		if (u + v >= 1f)
 		{
-			mask += weight * Mask(page, sample, out bool submerged, out float height);
-			if (!submerged) return;
-			water += weight;
-			sum += weight * height;
+			a = c + 1;
+			(u, v) = (1f - v, 1f - u);
 		}
-		if (u + v < 1f)
-		{
-			Add(index, 1f - u - v);
-			Add(index + 1, u);
-			Add(index + FloodPage.Size, v);
-		}
-		else
-		{
-			Add(index + FloodPage.Size + 1, u + v - 1f);
-			Add(index + 1, 1f - v);
-			Add(index + FloodPage.Size, 1f - u);
-		}
-		wet = mask <= -Resolution && water > 0.0001f;
-		if (wet) level = sum / water;
+		float ha = Surface(page, a), hb = Surface(page, b), hc = Surface(page, c);
+		float top = Math.Max(ha, Math.Max(hb, hc));
+		if (float.IsNegativeInfinity(top)) return true;
+		float ga = page.Ground[a], gb = page.Ground[b], gc = page.Ground[c];
+		float w = 1f - u - v;
+		level = w * Shore(ga, ha, top) + u * Shore(gb, hb, top) + v * Shore(gc, hc, top);
+		wet = level > w * ga + u * gb + v * gc + Resolution;
 		return true;
 	}
 }

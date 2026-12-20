@@ -48,8 +48,8 @@ foreach (string vehicle in new[] { "Boats", "Carts" })
 foreach (var mod in profile.RootElement.GetProperty("mods").EnumerateArray())
 	Require(mod.GetProperty("name").GetString() != "Ketanol-DreadRifts", "Retired rift plugin");
 Require(defaults.GetProperty("Production.Kiln").GetProperty("ProductThreshold").GetInt32() == 150, "Pause kiln loading at 150 coal.");
-Require(defaults.GetProperty("Production").GetProperty("ProductionCapacity").GetSingle() == 2, "Double production capacity.");
-Require(defaults.GetProperty("Production").GetProperty("ProductionSpeed").GetSingle() == 1, "Keep normal production speed.");
+Require(defaults.GetProperty("Production").GetProperty("ProductionCapacity").GetSingle() == 4, "Quadruple production capacity.");
+Require(defaults.GetProperty("Production").GetProperty("ProductionSpeed").GetSingle() == 1.5f, "Increase production speed by 50%.");
 Require(defaults.GetProperty("Production").GetProperty("ShowProductionTime").GetBoolean(), "Show station timers.");
 Require(defaults.GetProperty("Building").GetProperty("NoRainDamage").GetBoolean(), "Protect buildings from rain.");
 Require(defaults.GetProperty("Building").GetProperty("ProductionGroundOnly").GetBoolean(), "Enable physical station footing in the pack.");
@@ -58,6 +58,8 @@ Require(defaults.GetProperty("Inventory").GetProperty("ShowChestSlots").GetBoole
 Require(defaults.GetProperty("Inventory").GetProperty("ShowUsedIn").GetBoolean(), "Show known uses for materials.");
 Require(defaults.GetProperty("Loot").GetProperty("AutoPickupRange").GetSingle() == 4, "Expected a 4 m pickup radius.");
 Require(defaults.GetProperty("Farming").GetProperty("ShowRegrowTime").GetBoolean(), "Show regrowth timers.");
+Require(defaults.GetProperty("Farming.Flora.Difficulty").GetProperty("ResourcesSpawnEmpty").GetBoolean(),
+	"Newly planted resources should await their first regrowth.");
 Require(defaults.GetProperty("Taming.Pets").GetProperty("ShowTameInfo").GetBoolean(), "Show animal and egg timers.");
 Require(defaults.GetProperty("Taming.Pets").GetProperty("TamedBuildDamage").GetSingle() == 0, "Protect buildings from tamed animals.");
 var feeding = defaults.GetProperty("Taming.Pantry.Feeding");
@@ -96,6 +98,7 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("Transport - Server Boats", "Teleport.Portals.Enabled", "Teleport.Transport.ServerBoats", "TeleportPortalsEnabled"),
 	("Flora - General", "EnableMiscFlora", "Farming.Flora.General", "EnableMiscFlora"),
 	("Flora - General", "EnableDebris", "Farming.Flora.General", "EnableDebris"),
+	("Flora - Difficulty", "ResourcesSpawnEmpty", "Farming.Flora.Difficulty", "ResourcesSpawnEmpty"),
 	("Flora - Berries", "BlueberryCost", "Farming.Flora.Berries", "BlueberryCost"),
 	("Planting - General", "Rows", "Farming.Planting.General", "Rows"),
 	("Planting - General", "Columns", "Farming.Planting.General", "Columns"),

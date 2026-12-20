@@ -48,7 +48,10 @@ internal static class PlacementController
 			{
 				if (!ghost || !ghost.activeSelf) continue;
 				if (config.ShowGhostsDuringPlacement && targets.Contains(ghost))
+				{
+					MaterialMan.instance.ResetValue(ghost, ShaderProps._EmissionColor);
 					MaterialMan.instance.SetValue(ghost, ShaderProps._Color, Color.gray);
+				}
 				else
 					foreach (Renderer renderer in ghost.GetComponentsInChildren<Renderer>())
 					{
@@ -70,6 +73,7 @@ internal static class PlacementController
 				try
 				{
 					if (!Free(player, piece)) yield return CraftFromContainers.AuthorizePlanting(player, piece, batch);
+					CraftFromContainers.BeginPlantBatch(player);
 					while (count < end)
 					{
 						if (!Current() || count >= GhostGrid.MaxActiveGhosts) yield break;
@@ -80,9 +84,10 @@ internal static class PlacementController
 						{
 							point.x += Random.Range(-radius, radius);
 							point.z += Random.Range(-radius, radius);
-							ghost.transform.position = point;
 						}
-						if (!CanPlant(GhostStatus.EvaluateStatus(ghost)))
+						bool supported = PlantSurface.Project(piece, ref point);
+						ghost.transform.position = point;
+						if (!supported || !CanPlant(GhostStatus.EvaluateStatus(ghost)))
 						{
 							if (config.PreventPartialPlanting) yield break;
 							continue;
@@ -93,6 +98,7 @@ internal static class PlacementController
 				}
 				finally
 				{
+					CraftFromContainers.EndPlantBatch();
 					if (session == world) CraftFromContainers.CancelPlanting(player, piece);
 				}
 				if (count < cells.Count) yield return null;
@@ -136,8 +142,10 @@ internal static class PlacementController
 		{
 			position.x += Random.Range(-radius, radius);
 			position.z += Random.Range(-radius, radius);
-			if (!Allowed(position)) return false;
 		}
+		// Grid cells were projected above. Replants use the harvested X/Z,
+		// which may have moved relative to the surface while awaiting a grant.
+		if (scatter && (!PlantSurface.Project(piece, ref position) || !Allowed(position))) return false;
 		if (config.RandomizeRotation) rotation = Quaternion.Euler(0f, 22.5f * Random.Range(0, 16), 0f);
 		if (config.TryGetScatterAngle(out float angle))
 			rotation *= Quaternion.Euler(Random.Range(-angle, angle), 0f, Random.Range(-angle, angle));

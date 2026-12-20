@@ -16,6 +16,18 @@ internal static class EquipmentChecks
 			throw new Exception("Dropping into an empty helmet slot must equip immediately.");
 
 		var second = bag.Source = new Item();
+		var blocked = new bool[6];
+		var material = new Item { Helmet = false, m_gridPos = new(1, 0) };
+		var broken = new Item { Broken = true, m_gridPos = new(2, 1) };
+		EquipmentDrop.MarkBlockedBagCells(slot, new() { second, material, broken,
+			new Item { Helmet = false, m_gridPos = new(0, 2) } }, 3, blocked);
+		if (blocked[0] || !blocked[1] || blocked[2] || blocked[3] || blocked[4] || !blocked[5])
+			throw new Exception("Empty cells and compatible helmet swaps must stay clear. Incompatible and broken items must be red.");
+		material.m_gridPos = new(1, 1);
+		EquipmentDrop.MarkBlockedBagCells(slot, new() { material }, 3, blocked);
+		if (blocked[1] || !blocked[4] || blocked[5] || player.Calls != 1 || player.Worn != first)
+			throw new Exception("Drag preview left stale colors or changed equipment.");
+		Console.WriteLine("Equipment drag preview, compatible swaps and occupied cell changes passed.");
 		ServerSync.ConfigSync.ProcessingServerUpdate = true;
 		if (Drop(second, first)) throw new Exception("Equipped while synchronizing.");
 		ServerSync.ConfigSync.ProcessingServerUpdate = false;
@@ -78,7 +90,12 @@ public partial class ItemDrop
 	{
 		public bool Helmet = true, Broken;
 		public int m_stack = 1;
-		public string m_shared = "helmet", m_dropPrefab = "helmet";
+		public sealed class SharedData { public bool m_useDurability => true; }
+		private static readonly SharedData HelmetData = new();
+		public SharedData m_shared = HelmetData;
+		public string m_dropPrefab = "helmet";
+		public Vector2i m_gridPos;
+		public float m_durability => Broken ? 0f : 10f;
 		public bool IsEquipable() => true;
 	}
 }

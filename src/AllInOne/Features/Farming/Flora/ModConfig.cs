@@ -339,7 +339,7 @@ internal sealed class ModConfig
 		plantsRequireShielding = Settings.Module("Flora - Difficulty", "PlantsRequireShielding", true, Loc.T("Flora.Planting_and_removal"), Loc.T("Flora.Plants_Require_Shielding"), Loc.T("config.Flora.PlantsRequireShielding.help"));
 		canRemoveFlora = Settings.Module("Flora - Difficulty", "CanRemoveFlora", false, Loc.T("Flora.Planting_and_removal"), Loc.T("Flora.Can_Remove_Flora"), Loc.T("config.Flora.CanRemoveFlora.help"));
 		recoverResources = Settings.Module("Flora - Difficulty", "RecoverResources", false, Loc.T("Flora.Planting_and_removal"), Loc.T("Flora.Recover_Resources"), Loc.T("config.Flora.RecoverResources.help"));
-		resourcesSpawnEmpty = Settings.Module("Flora - Difficulty", "ResourcesSpawnEmpty", false, Loc.T("Flora.Planting_and_removal"), Loc.T("Flora.Resources_Spawn_Empty"), Loc.T("config.Flora.ResourcesSpawnEmpty.help"));
+		resourcesSpawnEmpty = Settings.Module("Flora - Difficulty", "ResourcesSpawnEmpty", true, Loc.T("Flora.Planting_and_removal"), Loc.T("Flora.Resources_Spawn_Empty"), Loc.T("config.Flora.ResourcesSpawnEmpty.help"));
 		enemiesTargetPieces = Settings.Module("Flora - Difficulty", "EnemiesTargetPieces", true, Loc.T("Flora.Planting_and_removal"), Loc.T("Flora.Enemies_Target_Pieces"), Loc.T("config.Flora.EnemiesTargetPieces.help"));
 		raspberryCost = Settings.Module("Flora - Berries", "RaspberryCost", 5, Loc.T("Flora.Berry_bushes"), Loc.T("Flora.Raspberry_Cost"), Loc.T("config.Flora.RaspberryCost.help"));
 		blueberryCost = Settings.Module("Flora - Berries", "BlueberryCost", 5, Loc.T("Flora.Berry_bushes"), Loc.T("Flora.Blueberry_Cost"), Loc.T("config.Flora.BlueberryCost.help"));

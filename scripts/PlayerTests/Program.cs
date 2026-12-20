@@ -20,6 +20,9 @@ var locked = new ItemDrop.ItemData { Locked = true };
 var spare = new ItemDrop.ItemData();
 inventory.Items.AddRange([locked, spare]);
 if (AutoEat.SelectFood(inventory, "food") != spare) throw new Exception("locked food consumed");
+spare.Kept = true;
+if (AutoEat.SelectFood(inventory, "food") != null) throw new Exception("kept food consumed");
+spare.Kept = false;
 spare.Locked = true;
 if (AutoEat.SelectFood(inventory, "food") != null) throw new Exception("all slots protected");
 var p = Player.m_localPlayer;
@@ -191,6 +194,7 @@ class Inventory
     public List<ItemDrop.ItemData> Items = new();
     public List<ItemDrop.ItemData> GetAllItems()=>Items;
 }
+namespace AllInOne.Storage { static class KeptItems { public static bool Protects(Inventory inventory, ItemDrop.ItemData item) => item.Kept; } }
 static class SlotLock { public static bool IsLocked(Inventory inv,ItemDrop.ItemData item)=>item.Locked; }
 class ObjectDB { public static ObjectDB instance = new(); public List<UnityEngine.GameObject> m_items = [new()]; }
 class ItemDrop
@@ -198,7 +202,7 @@ class ItemDrop
     public ItemData m_itemData = new();
     public class ItemData
     {
-        public bool Locked; public float m_durability;
+        public bool Locked, Kept; public float m_durability;
         public float GetMaxDurability()=>1;
         public SharedData m_shared=new();
         public class SharedData { public string m_name="food"; public float m_food=10, m_foodStamina=10, m_foodEitr=0, m_foodBurnTime=60; public bool m_useDurability=true; public float m_breakChance=.4f, m_upgradeChance=.3f; }

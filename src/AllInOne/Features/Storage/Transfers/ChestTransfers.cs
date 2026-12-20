@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using AllInOne.Storage;
+using AllInOne.Logistics;
 using UnityEngine;
 using Item = ItemDrop.ItemData;
 using static AllInOne.MultiUser.ChestOrder;
@@ -19,6 +20,7 @@ internal static class ChestTransfers
 		internal float QueryAt;
 		internal WarehouseBatch Batch;
 		internal Action<Item> OnDelivered;
+		internal string RestoreKept;
 	}
 
 	// A single click may offer several stacks to the same chest. Project
@@ -55,8 +57,10 @@ internal static class ChestTransfers
 	}
 
 	private static readonly Dictionary<string, Transfer> Pending = new();
+	private const float RetrySeconds = 4f;
+	private static readonly ReceiptQueue Settled = new(RetrySeconds);
 	private static Player owner;
-	private static string prefix;
+	private static string prefix, settledPrefix;
 	private static float noticeAt, queryAt, reserveUntil;
 	internal static bool Busy => Pending.Count > 0;
 	internal static bool ReservingSlot => Busy && Time.unscaledTime < reserveUntil;
@@ -64,8 +68,9 @@ internal static class ChestTransfers
 	internal static void Clear()
 	{
 		Pending.Clear();
+		Settled.Clear();
 		owner = null;
-		prefix = null;
+		prefix = settledPrefix = null;
 		reserveUntil = queryAt = noticeAt = 0;
 	}
 
@@ -84,17 +89,31 @@ internal static class ChestTransfers
 		{
 			Clear();
 			owner = local;
-			prefix = SaveKeys.ChestPending + ZNet.instance.GetWorldUID() + ".";
+			string world = ZNet.instance.GetWorldUID() + ".";
+			prefix = SaveKeys.ChestPending + world;
+			settledPrefix = SaveKeys.ChestSettled + world;
 			foreach (var entry in local.m_customData)
 			{
-				if (!entry.Key.StartsWith(prefix, StringComparison.Ordinal)) continue;
+				bool delivered = entry.Key.StartsWith(settledPrefix, StringComparison.Ordinal);
+				if (!delivered && !entry.Key.StartsWith(prefix, StringComparison.Ordinal)) continue;
 				try
 				{
 					var packet = new ZPackage(entry.Value);
 					if (!NetworkProtocol.TryReadHeader(packet)) throw new FormatException();
+					var id = packet.ReadZDOID();
+					if (delivered)
+					{
+						string token = entry.Key.Substring(settledPrefix.Length);
+						if (packet.GetPos() != packet.Size() || id.IsNone() || token.Length != 48 ||
+							!token.StartsWith(local.GetPlayerID().ToString("X16"), StringComparison.Ordinal) ||
+							!Guid.TryParseExact(token.Substring(16), "N", out _)) throw new FormatException();
+						// Wait until enumeration ends before a local confirmation can edit custom data.
+						Settled.Add(id, token, null, Time.unscaledTime - RetrySeconds);
+						continue;
+					}
 					Pending.Add(entry.Key.Substring(prefix.Length), new Transfer
 					{
-						Id = packet.ReadZDOID(), Bag = local.GetInventory(), Order = ChestOrder.Read(packet)
+						Id = id, Bag = local.GetInventory(), Order = ChestOrder.Read(packet)
 					});
 				}
 				catch (Exception error)
@@ -104,6 +123,7 @@ internal static class ChestTransfers
 				}
 			}
 		}
+		Settled.Tick(Time.unscaledTime, RetryAcknowledgement);
 		if (!Busy || Time.unscaledTime < queryAt) return;
 		queryAt = Time.unscaledTime + .5f;
 		// Querying only reads a receipt. Reconnection never resubmits an operation.
@@ -154,21 +174,28 @@ internal static class ChestTransfers
 	internal static bool Start(Container box, Inventory bag, ActionKind kind, Item item, int amount, Vector2i to,
 		bool swap = false, bool warehouse = false, WarehouseBatch batch = null, Action<Item> onDelivered = null)
 	{
-		if ((!warehouse && !ChestModule.Enabled || warehouse && !Logistics.LogisticsModule.Enabled) ||
-			!ChestModule.Shareable(box) || !warehouse && box.m_nview.IsOwner() || !box.m_nview.HasOwner() ||
+		return Start(StockBox.Open(box), bag, kind, item, amount, to, swap, warehouse, batch, onDelivered);
+	}
+
+	internal static bool Start(StockBox box, Inventory bag, ActionKind kind, Item item, int amount, Vector2i to,
+		bool swap = false, bool warehouse = false, WarehouseBatch batch = null, Action<Item> onDelivered = null)
+	{
+		if (!box || (warehouse ? !LogisticsModule.Enabled || box.Direct :
+			!box.Direct || !ChestModule.Enabled || !ChestModule.Shareable(box.Live) ||
+			box.Live.m_nview.IsOwner() || !box.Live.m_nview.HasOwner()) ||
 			item == null || item.m_shared.m_questItem || amount <= 0 || amount > item.m_stack || Pending.Count >= 256) return false;
 		var local = Player.m_localPlayer;
 		if (!local || !StorageTransfers.CanAccess(box, local)) return false;
 		if (owner != local) Tick();
 		if (owner != local || !owner) return false;
 		var chest = box.GetInventory();
-		var zdo = box.m_nview.GetZDO();
+		var id = box.Id;
 		if (kind != ActionKind.Put && !chest.ContainsItem(item)) return false;
 		if (kind == ActionKind.Eat && (Pending.Values.Any(t => t.Order.Kind == ActionKind.Eat) ||
 			!local.CanConsumeItem(item, true))) return false;
-		if (kind == ActionKind.Put && (!DrawerRules.Accepts(box, item) || bag == null || !bag.ContainsItem(item))) return false;
+		if (kind == ActionKind.Put && (!DrawerRules.Accepts(box.Live, item) || bag == null || !bag.ContainsItem(item))) return false;
 		var slot = kind == ActionKind.Put ? to : item.m_gridPos;
-		if (Pending.Values.Any(t => t.Id == zdo.m_uid && (t.Order.Parts != null || slot != Any &&
+		if (Pending.Values.Any(t => t.Id == id && (t.Order.Parts != null || slot != Any &&
 			(t.Order.Slot == slot || t.Order.Kind == ActionKind.Move && t.Order.Destination == slot)))) return false;
 		var order = new ChestOrder
 		{
@@ -201,28 +228,28 @@ internal static class ChestTransfers
 		}
 		if (warehouse && order.Offer != null && Logistics.LogisticsModule.ProtectedSlot(local, bag, order.PlayerSlot, outgoing)) return false;
 		if (!order.Apply(deposit?.Project(chest) ?? Copy(chest))) return false;
-		return Submit(local, zdo, chest, bag, order, outgoing, batch, onDelivered) && (warehouse || order.Amount == amount);
+		return Submit(local, box, chest, bag, order, outgoing, batch, onDelivered) && (warehouse || order.Amount == amount);
 	}
 
-	internal static bool StartSelection(Container box, Inventory bag, ChestOrder[] parts, bool warehouse)
+	internal static bool StartSelection(StockBox box, Inventory bag, ChestOrder[] parts, bool warehouse)
 	{
 		var local = Player.m_localPlayer;
-		if (parts.Length == 0 || !local || owner != local || !ChestModule.Shareable(box) || !box.m_nview.HasOwner() ||
-			!StorageTransfers.CanAccess(box, local) || !Logistics.LogisticsModule.StorageType(box) ||
+		if (parts.Length == 0 || !local || owner != local || !box || !warehouse && (!ChestModule.Shareable(box.Live) || !box.Live.m_nview.HasOwner()) ||
+			!StorageTransfers.CanAccess(box, local) || !Logistics.LogisticsModule.StorageType(box.Prefab) ||
 			(warehouse ? !Logistics.LogisticsModule.Enabled || !Logistics.LogisticsModule.Access(box, local) :
-				InventoryGui.instance.m_currentContainer != box || !ChestModule.Enabled && !box.IsOwner())) return false;
+				InventoryGui.instance.m_currentContainer != box.Live || !ChestModule.Enabled && !box.Live.IsOwner())) return false;
 		var order = new ChestOrder { Kind = parts[0].Kind, Warehouse = warehouse, Parts = parts };
 		var chest = box.GetInventory();
-		if (!order.ValidSelection() || !order.Accepts(box) || !order.Apply(Copy(chest))) return false;
-		return Submit(local, box.m_nview.GetZDO(), chest, bag, order, null, null);
+		if (!order.ValidSelection() || !order.Accepts(box.Live) || !order.Apply(Copy(chest))) return false;
+		return Submit(local, box, chest, bag, order, null, null);
 	}
 
-	private static bool Submit(Player local, ZDO zdo, Inventory chest, Inventory bag, ChestOrder order, Item outgoing,
+	private static bool Submit(Player local, StockBox box, Inventory chest, Inventory bag, ChestOrder order, Item outgoing,
 		WarehouseBatch batch, Action<Item> onDelivered = null)
 	{
 		string token = local.GetPlayerID().ToString("X16") + Guid.NewGuid().ToString("N");
 		var save = NetworkProtocol.CreatePacket();
-		save.Write(zdo.m_uid);
+		save.Write(box.Id);
 		try { order.Write(save); }
 		catch (System.IO.InvalidDataException)
 		{
@@ -230,6 +257,7 @@ internal static class ChestTransfers
 			return false;
 		}
 		if (save.Size() > 59000) { Notice(Loc.T("ChestTransfers.Item_data_too_large_to_transfer")); return false; }
+		string kept = KeptItems.Protects(bag, outgoing) ? outgoing.m_shared.m_name : null;
 		if (outgoing != null)
 		{
 			local.RemoveEquipAction(outgoing);
@@ -246,7 +274,7 @@ internal static class ChestTransfers
 				var part = order.Parts[i];
 				var item = debits[i] = At(bag, part.PlayerSlot);
 				if (item == null || item.m_stack < part.Amount || item.m_shared.m_questItem ||
-					Logistics.LogisticsModule.ProtectedSlot(local, bag, part.PlayerSlot, item) ||
+					KeptItems.Protects(bag, item) || Logistics.LogisticsModule.ProtectedSlot(local, bag, part.PlayerSlot, item) ||
 					!Equal(Portion(item, part.Amount), part.Offer)) return false;
 			}
 			for (int i = 0; i < debits.Length; i++)
@@ -262,14 +290,61 @@ internal static class ChestTransfers
 		local.m_customData.Add(prefix + token, save.GetBase64());
 		Pending.Add(token, new Transfer
 		{
-			Id = zdo.m_uid, Bag = bag, Chest = chest, Order = order, Batch = batch, OnDelivered = onDelivered,
+			Id = box.Id, Bag = bag, Chest = chest, Order = order, Batch = batch, OnDelivered = onDelivered,
+			RestoreKept = kept != null && !KeptItems.Contains(kept) ? kept : null,
 			QueryAt = Time.unscaledTime + 4
 		});
 		if (bag != null) reserveUntil = Time.unscaledTime + 4;
 		if (order.Parts != null && order.Kind == ActionKind.Put) bag.Changed();
-		if (ChestAuthority.Submit(zdo, token, order)) return true;
-		Resolve(zdo.m_uid, token, false, NetworkProtocol.ChestFailure.Connection);
+		if (ChestAuthority.Submit(box.Id, box.OwnerRevision, token, order)) return true;
+		Resolve(box.Id, token, false, NetworkProtocol.ChestFailure.Connection);
 		return false;
+	}
+
+	// Material reservations share the existing per-world recovery journal.
+	// Until the game actually consumes a granted stack, a reconnect can
+	// recover its remainder by querying the receipt, never repeating the debit.
+	internal static bool Journal(Player player, ZDOID id, string token, ChestOrder order)
+	{
+		if (owner != player) Tick();
+		if (owner != player || !player || prefix == null) return false;
+		var packet = NetworkProtocol.CreatePacket();
+		packet.Write(id);
+		order.Write(packet);
+		player.m_customData[prefix + token] = packet.GetBase64();
+		return true;
+	}
+
+	internal static void Settle(Player player, ZDOID id, string token, ChestOrder order, bool? granted)
+	{
+		if (!player || player != owner || prefix == null || !player.m_customData.ContainsKey(prefix + token)) return;
+		if (!granted.HasValue || granted.Value && order.Amount > 0 && player.IsDead())
+		{
+			Pending[token] = new Transfer { Id = id, Bag = player.GetInventory(), Order = order };
+			return;
+		}
+		player.m_customData.Remove(prefix + token);
+		if (!granted.Value) return;
+		if (order.Amount > 0) Deliver(new Transfer { Bag = player.GetInventory(), Order = order }, order, true);
+		Acknowledge(id, token);
+	}
+
+	// Persist only an ID after delivery. On reconnect this marker may clear a
+	// receipt, never recreate an order or give the player another item.
+	private static void Acknowledge(ZDOID id, string token)
+	{
+		var packet = NetworkProtocol.CreatePacket();
+		packet.Write(id);
+		owner.m_customData[settledPrefix + token] = packet.GetBase64();
+		Settled.Add(id, token, null, Time.unscaledTime);
+		ChestAuthority.Acknowledge(id, token);
+	}
+
+	private static void RetryAcknowledgement(ZDOID id, string token, ZRpc _) => ChestAuthority.Acknowledge(id, token);
+
+	internal static void Confirmed(ZDOID id, string token)
+	{
+		if (owner && Settled.Complete(id, token)) owner.m_customData.Remove(settledPrefix + token);
 	}
 
 	private static string FailureText(NetworkProtocol.ChestFailure reason) => reason switch
@@ -281,11 +356,11 @@ internal static class ChestTransfers
 		_ => Loc.T("ChestTransfers.Contents_or_permissions_changed_Action_canceled")
 	};
 
-	internal static bool Resolve(ZDOID id, string token, bool success,
+	internal static void Resolve(ZDOID id, string token, bool success,
 		NetworkProtocol.ChestFailure reason = NetworkProtocol.ChestFailure.Changed)
 	{
 		if (!owner || owner != Player.m_localPlayer || owner.IsDead() ||
-			!Pending.TryGetValue(token, out var pending) || pending.Id != id) return false;
+			!Pending.TryGetValue(token, out var pending) || pending.Id != id) return;
 		Pending.Remove(token);
 		owner.m_customData.Remove(prefix + token);
 		var order = pending.Order;
@@ -295,11 +370,12 @@ internal static class ChestTransfers
 			foreach (var part in order.Parts) Deliver(pending, part, success);
 		}
 		else Deliver(pending, order, success);
+		if (success) Acknowledge(id, token);
+		if (!success && pending.RestoreKept != null) KeptItems.Restore(pending.Bag, pending.RestoreKept);
 		pending.Batch?.Confirm(order.PlayerSlot, success, reason);
 		if (!Busy && !StorageTransfers.WaitingForOwner) pending.Batch?.Finish();
 		if (!success && pending.Batch == null) Notice(FailureText(reason));
 		if (!Busy && InventoryGui.instance && !StorageTransfers.WaitingForOwner) InventoryGui.instance.UpdateCraftingPanel();
-		return true;
 	}
 
 	private static void Deliver(Transfer pending, ChestOrder order, bool success)

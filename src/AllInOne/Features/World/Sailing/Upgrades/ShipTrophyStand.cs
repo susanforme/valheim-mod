@@ -40,6 +40,8 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 	public string m_currentItemName = "";
 
 	public ItemDrop.ItemData m_queuedItem;
+	private bool autoSelected;
+	private float attachDeadline;
 
 	public ZNetView m_nview;
 
@@ -48,8 +50,6 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 	public float m_hoverOffset;
 
 	public static ItemDrop.ItemData.ItemType supportedItemType = ItemDrop.ItemData.ItemType.Trophy;
-
-	private static readonly List<ItemDrop.ItemData> tempItems = new List<ItemDrop.ItemData>();
 
 	private static readonly StringBuilder sb = new StringBuilder(20);
 
@@ -182,11 +182,11 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 		{
 			if (!LongshipUpgrades.onlyCreatorStand.Value || m_piece == null || m_piece.IsCreator())
 			{
-				user.GetInventory().GetAllItems(supportedItemType, tempItems);
-				if (tempItems.Count > 0)
+				var inventory = user.GetInventory();
+				foreach (var item in inventory.GetAllItems())
 				{
-					UseItem(user, tempItems[0]);
-					return true;
+					if (item.m_shared.m_itemType == supportedItemType && !AllInOne.Storage.KeptItems.Protects(inventory, item))
+						return QueueItem(user, item, true);
 				}
 			}
 			user.Message(MessageHud.MessageType.Center, "$piece_itemstand_missingitem");
@@ -218,9 +218,11 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 		}
 	}
 
-	public bool UseItem(Humanoid user, ItemDrop.ItemData item)
+	public bool UseItem(Humanoid user, ItemDrop.ItemData item) => QueueItem(user, item, false);
+
+	private bool QueueItem(Humanoid user, ItemDrop.ItemData item, bool automatic)
 	{
-		if (HaveAttachment())
+		if (!m_nview || !m_nview.IsValid() || user != Player.m_localPlayer || !CanChange(ZNet.GetUID()) || HaveAttachment())
 		{
 			return false;
 		}
@@ -233,15 +235,41 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 		{
 			m_nview.InvokeRPC("RequestOwn");
 		}
+		autoSelected = automatic;
 		m_queuedItem = item;
-		CancelInvoke("UpdateAttach");
-		InvokeRepeating("UpdateAttach", 0f, 0.1f);
+		attachDeadline = Time.unscaledTime + 4f;
+		CancelInvoke(nameof(UpdateAttach));
+		InvokeRepeating(nameof(UpdateAttach), 0f, 0.1f);
 		return true;
+	}
+
+	// The ship owner can be another client. Check the actual sender against
+	// the stand's position, not the hull centre or the owner's permissions.
+	private bool CanChange(long sender)
+	{
+		if (!AllInOne.Settings.Ready || !LongshipUpgrades.itemStandEnabled.Value || !ZNet.instance || sender == 0)
+			return false;
+		var point = transform.position;
+		bool Allowed(long id, Vector3 origin, float range) => id != 0 &&
+			(!LongshipUpgrades.onlyCreatorStand.Value || !m_piece || m_piece.GetCreator() == id) &&
+			AllInOne.WorldAccess.Within(origin, point, range + Mathf.Max(0f, m_hoverOffset));
+		if (ZNet.instance.IsServer())
+			return AllInOne.WorldAccess.PlayerFor(sender, out var id, out var origin) &&
+				Allowed(id, origin, 6f) && AllInOne.WorldAccess.CanChange(point, id);
+		foreach (var player in Player.GetAllPlayers())
+		{
+			if (!player || !player.m_nview || !player.m_nview.IsValid() ||
+				player.m_nview.GetZDO().GetOwner() != sender || player.IsDead()) continue;
+			long actor = player.GetPlayerID();
+			return Allowed(actor, player.transform.position, player.m_maxInteractDistance + 1f) &&
+				AllInOne.WardAccess.Allows(point, actor);
+		}
+		return false;
 	}
 
 	public void RPC_DropItem(long sender)
 	{
-		if (m_nview.IsOwner())
+		if (m_nview.IsOwner() && CanChange(sender))
 		{
 			DropItem();
 		}
@@ -254,7 +282,7 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 
 	public void RPC_DestroyAttachment(long sender)
 	{
-		if (m_nview.IsOwner() && HaveAttachment())
+		if (m_nview.IsOwner() && HaveAttachment() && CanChange(sender))
 		{
 			SetAttachedItem(0);
 			m_nview.InvokeRPC(ZNetView.Everybody, "SetVisualItem", 0, 0, 0);
@@ -301,11 +329,18 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 
 	public void UpdateAttach()
 	{
+		if (!m_nview || !m_nview.IsValid() || Time.unscaledTime >= attachDeadline)
+		{
+			CancelInvoke(nameof(UpdateAttach));
+			m_queuedItem = null;
+			return;
+		}
 		if (m_nview.IsOwner())
 		{
-			CancelInvoke("UpdateAttach");
+			CancelInvoke(nameof(UpdateAttach));
 			Player localPlayer = Player.m_localPlayer;
-			if (m_queuedItem != null && localPlayer != null && localPlayer.GetInventory().ContainsItem(m_queuedItem) && !HaveAttachment())
+			if (localPlayer && CanChange(ZNet.GetUID()) && CanAttach(m_queuedItem) && localPlayer.GetInventory().ContainsItem(m_queuedItem) &&
+				(!autoSelected || !AllInOne.Storage.KeptItems.Protects(localPlayer.GetInventory(), m_queuedItem)) && !HaveAttachment())
 			{
 				ItemDrop.ItemData itemData = m_queuedItem.Clone();
 				itemData.m_stack = 1;
@@ -327,7 +362,7 @@ public class ShipTrophyStand : MonoBehaviour, Hoverable, Interactable
 
 	public void RPC_RequestOwn(long sender)
 	{
-		if (m_nview.IsOwner())
+		if (m_nview.IsOwner() && !HaveAttachment() && CanChange(sender))
 		{
 			m_nview.GetZDO().SetOwner(sender);
 		}

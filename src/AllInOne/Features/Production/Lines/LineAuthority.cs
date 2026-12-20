@@ -51,6 +51,8 @@ internal static partial class LineDispatch
 
     private sealed class Job(ZDO source, ZDO target, long stamp, LineCargo.Lot lot, int amount, int next)
     {
+        internal Logistics.LogisticsWorld.Box Box;
+        internal ZDOID BoxId;
         internal readonly Lease Source = new(source);
         internal readonly Lease Target = target == null ? null : new(target);
         internal readonly long Stamp = stamp;
@@ -67,9 +69,8 @@ internal static partial class LineDispatch
         Jobs.Clear();
         Busy.Clear();
         Unavailable.Clear();
-        Groups.Clear();
+        ClearNames();
         RouteIndex.Clear();
-        nextIndex = 0;
     }
 
     // Cache connectivity only. A shared producer owns exactly one outbox and
@@ -79,6 +80,9 @@ internal static partial class LineDispatch
         internal readonly List<ZDOID> Targets = new();
         internal LineMode Mode;
         internal int Next;
+        internal int NextBox;
+        internal int NextOutput;
+        internal float NextSupply;
     }
 
     private static readonly Dictionary<ZDOID, Route> RouteIndex = new();
@@ -122,39 +126,6 @@ internal static partial class LineDispatch
             StartJob(z);
     }
 
-    // Index just the requested sector neighbourhood once per burst, including
-    // zones simulated on other peers. Recheck names, ownership and access live.
-    private static readonly Dictionary<string, List<ZDOID>> Groups = new(StringComparer.OrdinalIgnoreCase);
-    private static Vector2s indexedSector;
-    private static float nextIndex;
-    private static int indexedExtent;
-
-    private static List<ZDOID> Candidates(Vector3 origin, string name)
-    {
-        var sector = ZoneSystem.GetZone(origin);
-        int extent = WorldSectors.Extent(LineSettings.Range.Value);
-        if (nextIndex <= Time.unscaledTime || !indexedSector.Equals(sector) || extent != indexedExtent)
-        {
-            Groups.Clear();
-            indexedSector = sector;
-            indexedExtent = extent;
-            nextIndex = Time.unscaledTime + .5f;
-            foreach (var z in WorldSectors.Nearby(origin, LineSettings.Range.Value))
-            {
-                if (!z.IsValid()) continue;
-                var label = z.GetString(SaveKeys.StationName);
-                if (label.Length == 0) continue;
-                if (!Groups.TryGetValue(label, out var ids)) Groups[label] = ids = new();
-                ids.Add(z.m_uid);
-            }
-        }
-        return Groups.TryGetValue(name, out var matches) ? matches : null;
-    }
-
-    internal static bool SameBase(ZDO a, ZDO b, BaseCoverage area) => a.m_uid != b.m_uid &&
-        WorldAccess.Within(a.GetPosition(), b.GetPosition(), LineSettings.Range.Value) &&
-        area.Contains(b.GetPosition());
-
     private static bool Permitted(ZDO source, ZDO target)
     {
         long sender = source.GetLong(ZDOVars.s_creator), receiver = target.GetLong(ZDOVars.s_creator);
@@ -171,10 +142,15 @@ internal static partial class LineDispatch
     {
         if (!LineSettings.Active || !LineNetwork.Ready || Jobs.Count >= 24 || Busy.Contains(source.m_uid) ||
             !ZNetScene.instance || !ObjectDB.instance || !ZoneSystem.instance || !ResourceTurn.CanAutomate(source) ||
-            source.GetByteArray(Output) is not { Length: > 0 } bytes ||
-            LineCargo.Read(bytes)?.Head is not { } lot || lot.Target.Length == 0 ||
-            Destination(source) != lot.Target || StationState.Paused(source)) return;
+            StationState.Paused(source)) return;
         var station = LinePorts.Station(source);
+        if (!station) return;
+        if (source.GetByteArray(Output) is not { Length: > 0 } bytes)
+        {
+            StartBoxJob(source, station, null);
+            return;
+        }
+        if (LineCargo.Read(bytes)?.Head is not { } lot || lot.Target.Length == 0 || Destination(source) != lot.Target) return;
         var prefab = ObjectDB.instance.GetItemPrefab(lot.Item);
         if (!station || !prefab || !prefab.TryGetComponent(out ItemDrop item)) return;
         ZDO best = null;
@@ -185,10 +161,10 @@ internal static partial class LineDispatch
         bool pending = false;
         var route = lot.Target == LineCargo.Graph ? Routes(source.m_uid) : null;
         bool balance = route == null ? LineSettings.Split.Value : route.Mode == LineMode.Balanced;
-        if (LinePorts.Allowed(station, AutomationAction.Output) && LinePorts.CanProduce(station, source, item) &&
-            (route?.Targets ?? Candidates(source.GetPosition(), lot.Target)) is { } candidates)
+        if (LinePorts.Allowed(station, AutomationAction.Output) && LinePorts.CanProduce(station, source, item))
         {
             var area = BaseDetection.MembershipAt(source.GetPosition());
+            var candidates = route?.Targets ?? NamedTargets(area, lot.Target);
             for (int i = 0; i < candidates.Count; ++i)
             {
                 int index = route?.Mode == LineMode.Ordered ? (route.Next + i) % candidates.Count : i;
@@ -215,6 +191,7 @@ internal static partial class LineDispatch
             }
         }
         if (best == null && pending) return;
+        if (best == null && route != null && StartBoxJob(source, station, lot)) return;
         serial = Math.Max(serial + 1, DateTime.UtcNow.Ticks);
         int amount = route != null && balance ? LineCargo.Share(lot.Amount, held, capacity, sumHeld, sumCapacity) : lot.Amount;
         var job = new Job(source, best, serial, lot, amount, next);
@@ -275,9 +252,12 @@ internal static partial class LineDispatch
             bool current = a.Current(job.Stamp) && (b == null || b.Current(job.Stamp));
             if (current && now < job.Deadline && (!a.Record.IsOwner() || b != null && !b.Record.IsOwner())) continue;
             Jobs.RemoveAt(i);
+            bool handedOff = false;
             try
             {
-                if (current && now < job.Deadline) Commit(a.Record, b?.Record, job);
+                if (current && now < job.Deadline && job.Box != null)
+                    handedOff = ScheduleBox(job);
+                else if (current && now < job.Deadline) Commit(a.Record, b?.Record, job);
                 else if (b != null && b.Record.IsValid() && b.Record.m_uid == b.Id && !b.Record.IsOwner() && now >= job.Deadline)
                 {
                     if (Unavailable.Count >= 256) Unavailable.Clear();
@@ -287,7 +267,7 @@ internal static partial class LineDispatch
             catch (Exception e) { AllInOnePlugin.Log.LogError("Station transfer failed: " + e); }
             finally
             {
-                a.Return(job.Stamp);
+                if (!handedOff) a.Return(job.Stamp);
                 b?.Return(job.Stamp);
             }
         }

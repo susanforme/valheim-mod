@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using AllInOne.InventoryFeatures.Recipes;
+using AllInOne.Logistics;
 using HarmonyLib;
 using UnityEngine;
 
@@ -14,46 +15,64 @@ internal static partial class CraftFromContainers
 
 	// A search never asks for ownership. The caller may preview a remote box,
 	// but may only spend from it after the actual owner has completed handoff.
-	private static bool Usable(Container box, MaterialSearch search, long actor)
+	private static bool MaterialBox(Container box) =>
+		!ContainerScanner.IsOpen(box) && AllowContainerType(box);
+
+	private static bool Usable(Container box, MaterialSearch search, Player player)
 	{
+		if (search.Area != null)
+			return LogisticsModule.Access(box, player, search.Area) && MaterialBox(box);
 		if (!box || !box.m_nview || !box.m_nview.IsValid() || box.m_loading ||
 			!search.Contains(box.transform.position) ||
-			ContainerScanner.IsOpen(box) || box.GetInventory() == null || !AllowContainerType(box)) return false;
+			box.GetInventory() == null || !MaterialBox(box)) return false;
 		if (!box.name.StartsWith("piece_", StringComparison.Ordinal) && !box.name.StartsWith("Container", StringComparison.Ordinal) &&
 			box.m_nview.GetZDO().GetLong(ZDOVars.s_creator) == 0) return false;
 		return box.GetComponentInParent<Piece>() && !box.GetComponentInParent<TombStone>() &&
 			!box.GetComponentInParent<Incinerator>() && !box.GetComponentInParent<PlanBuild.Plans.PlanPiece>() &&
-			ContainerScanner.CanAccess(box, actor);
+			ContainerScanner.CanAccess(box, player.GetPlayerID());
 	}
 
-	internal static List<Container> GetNearbyContainers(Vector3 center, bool ordered = false, MaterialUse use = MaterialUse.Craft)
+	// Manual feeding retains its separate device radius. All base consumers
+	// use the server inventory, including chests without a local GameObject.
+	internal static List<Container> GetNearbyContainers(Vector3 center, bool ordered, MaterialUse use)
 	{
 		var boxes = new List<Container>();
 		var player = Player.m_localPlayer;
-		if (!Enabled || !player) return boxes;
+		if (!Enabled || !player || use != MaterialUse.Feed) return boxes;
 		var search = new MaterialSearch(center, use);
 		if (!(search.Reach > 0)) return boxes;
-		long actor = player.GetPlayerID();
 		foreach (var box in ContainerScanner.Candidates(center, search.Reach))
-			if (Usable(box, search, actor)) boxes.Add(box);
+			if (Usable(box, search, player)) boxes.Add(box);
 		if (ordered && pullByDistance.Value)
 			boxes.Sort((a, b) => (center - a.transform.position).sqrMagnitude.CompareTo((center - b.transform.position).sqrMagnitude));
+		return boxes;
+	}
+
+	internal static List<StockBox> MaterialBoxes(Vector3 center, bool ordered = false, MaterialUse use = MaterialUse.Craft)
+	{
+		var boxes = new List<StockBox>();
+		if (!Enabled || !Player.m_localPlayer) return boxes;
+		foreach (var box in BaseStock.Read()) if (box.Materials) boxes.Add(box);
+		if (ordered && pullByDistance.Value)
+			boxes.Sort((a, b) => (center - a.Position).sqrMagnitude.CompareTo((center - b.Position).sqrMagnitude));
 		return boxes;
 	}
 
 	internal static bool TryAcquire(Container box, Vector3 center, MaterialUse use = MaterialUse.Craft)
 	{
 		var player = Player.m_localPlayer;
-		if (!player || !Enabled || !AllowByKey() || !Usable(box, new MaterialSearch(center, use), player.GetPlayerID())) return false;
+		if (!player || !Enabled || !AllowByKey() || !Usable(box, new MaterialSearch(center, use), player)) return false;
 		ResourceTurn.Manual(box);
 		return ChestHandoff.Acquire(box, use == MaterialUse.Feed ? HandoffUse.Feed : HandoffUse.Craft) &&
-			box && box.IsOwner() && Usable(box, new MaterialSearch(player.transform.position, use), player.GetPlayerID());
+			box && box.IsOwner() && Usable(box, new MaterialSearch(player.transform.position, use), player);
 	}
 
-	private static bool Take(Container box, Vector3 center, string name, int count)
+	private static bool Take(Container box, Vector3 center, string name, int count, ZDO furnace = null, string selected = null, string prefab = null)
 	{
 		if (count <= 0 || !TryAcquire(box, center, MaterialUse.Feed)) return false;
 		var inventory = box.GetInventory();
+		if (furnace != null && (!furnace.IsValid() || furnace.GetString(SaveKeys.StationInput) != selected ||
+			inventory.GetItem(name)?.m_dropPrefab?.name != prefab)) return false;
 		if (GetPullAmount(inventory, name, count) != count) return false;
 		inventory.RemoveItem(name, count);
 		box.Save();
@@ -71,45 +90,50 @@ internal static partial class CraftFromContainers
 		return Math.Min(Math.Max(0, wanted), MaterialBudget.Available(total, matching, reserve));
 	}
 
-	internal static int Stored(List<Container> boxes, string name, int wanted, int quality = -1, bool building = false)
+	internal static int Stored(List<StockBox> boxes, string name, int wanted, int quality = -1, bool building = false)
 	{
 		int remaining = wanted;
 		foreach (var box in boxes)
 		{
+			if (!box || box.GetInventory() == null) continue;
 			remaining -= GetPullAmount(box.GetInventory(), name, remaining, quality, building);
 			if (remaining <= 0) break;
 		}
 		return wanted - remaining;
 	}
 
-	private readonly struct Source(Player player, Inventory inventory, Container box, MaterialUse use = MaterialUse.Craft) : IMaterialSource
+	// A snapshot is quote-only. Only personal inventory or a confirmed
+	// withdrawal can pass the final comparison immediately before spending.
+	private sealed class Source(Player player, Inventory inventory, StockBox box, MaterialUse use = MaterialUse.Craft,
+		MaterialCredit credit = null) : IMaterialSource
 	{
-		internal Container Box => box;
+		internal StockBox Box => box;
 		public object Identity => inventory;
-
-		private bool Personal => ReferenceEquals(box, null);
-
-		public int Count(string name, int quality) => Personal ? inventory.CountItems(name, quality)
+		public int Count(string name, int quality) => box == null ? inventory.CountItems(name, quality)
 			: GetPullAmount(inventory, name, int.MaxValue, quality, use != MaterialUse.Craft);
-
-		public bool Acquire() => Personal || TryAcquire(box, player.transform.position, use);
-
-		public bool CanWrite => Settings.Ready && player && player == Player.m_localPlayer &&
-			(Personal ? player.GetInventory() == inventory : Enabled && AllowByKey() && Usable(box, new MaterialSearch(player.transform.position, use), player.GetPlayerID()) &&
-				box.IsOwner() && box.GetInventory() == inventory);
-
+		public bool Acquire() => box == null ? CanWrite : box && box.Materials;
+		public bool CanWrite => Settings.Ready && player && player == Player.m_localPlayer && box == null &&
+			(credit != null ? credit.Granted && credit.Items == inventory : player.GetInventory() == inventory);
 		public void Spend(string name, int quality, int amount)
 		{
-			inventory.RemoveItem(name, amount, quality);
-			if (!Personal) box.Save();
+			if (credit != null) credit.Spend(name, quality, amount);
+			else inventory.RemoveItem(name, amount, quality);
 		}
 	}
 
 	private static List<Source> Sources(Player player, bool ordered, MaterialUse use = MaterialUse.Craft)
 	{
-		var boxes = GetNearbyContainers(player.transform.position, ordered, use);
-		var sources = new List<Source>(boxes.Count + 1) { new(player, player.GetInventory(), null) };
-		foreach (var box in boxes) sources.Add(new Source(player, box.GetInventory(), box, use));
+		var sources = new List<Source> { new(player, player.GetInventory(), null) };
+		var credit = (use == MaterialUse.Craft ? crafting : placing)?.Credit;
+		if (credit?.Granted == true)
+		{
+			sources.Add(new Source(player, credit.Items, null, use, credit));
+			return sources;
+		}
+		var boxes = use == MaterialUse.Plant && player == batchActor ? PlantBoxes(player) :
+			MaterialBoxes(player.transform.position, ordered, use);
+		foreach (var box in boxes)
+			if (box && box.GetInventory() is { } inventory) sources.Add(new Source(player, inventory, box, use));
 		return sources;
 	}
 
@@ -120,35 +144,14 @@ internal static partial class CraftFromContainers
 		return MaterialPlan<Source>.Tier(Sources(player, false), name, maxQuality, needed);
 	}
 
-	// Preview only. The placement path still validates and pays for each live position.
-	internal static int PlantingLimit(Player player, Piece.Requirement[] requirements, int limit)
-	{
-		using var context = CraftingContext.Enter();
-		var costs = new MaterialCosts();
-		foreach (var req in requirements)
-			if (req?.m_resItem && !req.m_upgraderResource)
-				costs.Add(req.m_resItem.m_itemData.m_shared.m_name, req.GetAmount(0), 1);
-		if (costs.Invalid) return 0;
-		List<Container> boxes = null;
-		foreach (var pair in costs.Items)
-		{
-			int amount = pair.Value.Amount;
-			int have = player.GetInventory().CountItems(pair.Key);
-			int want = (int)Math.Min(int.MaxValue, (long)amount * limit);
-			if (have < want && UsesContainers(player))
-				have += Stored(boxes ??= GetNearbyContainers(player.transform.position, use: MaterialUse.Plant), pair.Key, want - have, building: true);
-			limit = Math.Min(limit, have / amount);
-			if (limit == 0) break;
-		}
-		return limit;
-	}
-
 	private static bool UsesContainers(Player player) =>
 		player && player == Player.m_localPlayer && Enabled && AllowByKey();
 
 	private static bool PreparePayment(Player player, Piece.Requirement[] requirements, int level, int quality, int multiplier,
 		out MaterialPlan<Source> plan, Piece piece = null)
 	{
+		if (level == 0 && quality == -1 && multiplier == 1 && PlacementUse(piece) == MaterialUse.Plant)
+			return PreparePlant(player, requirements, out plan);
 		plan = new MaterialPlan<Source>();
 		var station = player.GetCurrentCraftingStation();
 		bool upgrade = level > 0 && station && station.m_upgrader;
@@ -161,7 +164,7 @@ internal static partial class CraftFromContainers
 			var item = req.m_resItem.m_itemData.m_shared;
 			plan.Require(item.m_name, (int)cost, level > 0 ? item.m_maxQuality : 1);
 		}
-		return plan.Prepare(Sources(player, true, level == 0 ? PlacementUse(piece) : MaterialUse.Craft), quality);
+		return plan.Quote(Sources(player, true, level == 0 ? PlacementUse(piece) : MaterialUse.Craft), quality);
 	}
 
 	// Direct grid placements must never borrow the root placement's authorized debit.
@@ -169,13 +172,38 @@ internal static partial class CraftFromContainers
 	{
 		if (!Settings.Ready || !player || player != Player.m_localPlayer || !piece || !player.IsOwner()) return false;
 		using var context = CraftingContext.Enter();
-		if (!Settings.Remote && UsesContainers(player))
-			return PreparePayment(player, piece.m_resources, 0, -1, 1, out var shared, piece) && shared.Commit();
-		var plan = new MaterialPlan<Source>();
-		foreach (var req in piece.m_resources)
-			if (req?.m_resItem && !req.m_upgraderResource)
-				plan.Require(req.m_resItem.m_itemData.m_shared.m_name, req.GetAmount(0), 1);
-		return plan.PayPersonal(new Source(player, player.GetInventory(), null)) || SpendPlants(planting, player, piece, plan);
+		var plan = new MaterialPlan<Source>(PlantCosts(piece.m_resources));
+		if (plan.PayPersonal(new Source(player, player.GetInventory(), null)) || SpendPlants(planting, player, piece, plan)) return true;
+		PlacementFailure(player, piece);
+		return false;
+	}
+
+	private static string MissingMaterial(Player player, Piece piece)
+	{
+		if (PlantingLimit(player, piece.m_resources, 1, out var missing) != 0 || missing.Name == null) return null;
+		return Loc.T("Planting.needMaterial", Loc.GameText(piece.m_name), Loc.GameText(missing.Name), missing.Need, missing.Have);
+	}
+
+	private static void PlacementFailure(Player player, Piece piece)
+	{
+		string message = "$msg_missingrequirement";
+		if (PlacementUse(piece) == MaterialUse.Plant)
+			message = MissingMaterial(player, piece) ?? Loc.T("Planting.storageUnavailable");
+		player.Message(MessageHud.MessageType.Center, message);
+	}
+
+	// Vanilla can reject the first seed before TryPlacePiece is entered.
+	[HarmonyPatch(typeof(Player), nameof(Player.Message))]
+	private static class MissingSeedMessage
+	{
+		[HarmonyPrefix]
+		private static void AllInOne_MissingSeed(Player __instance, MessageHud.MessageType type, ref string msg)
+		{
+			if (msg != "$msg_missingrequirement" || type != MessageHud.MessageType.Center || !Settings.Ready ||
+				__instance != Player.m_localPlayer || !Planting.ModUtils.HoldingCultivator || !__instance.m_placementGhost) return;
+			var piece = __instance.GetSelectedPiece();
+			if (PlacementUse(piece) == MaterialUse.Plant) msg = MissingMaterial(__instance, piece) ?? msg;
+		}
 	}
 
 	// Valheim places the object before calling ConsumeResources. A pending
@@ -192,7 +220,6 @@ internal static partial class CraftFromContainers
 			using var context = CraftingContext.Enter();
 			if (PreparePayment(__instance, piece.m_resources, 0, -1, 1, out var plan, piece))
 			{
-				handoff = null;
 				if (Authorize(__instance, plan, null, piece, 0, 1))
 				{
 					placement = plan;
@@ -201,17 +228,8 @@ internal static partial class CraftFromContainers
 				}
 				if (placing != null) return false;
 			}
-			else if (plan.AwaitingHandoff && __instance.m_placementGhost)
-			{
-				if (handoff == null || !handoff.SameGhost)
-					handoff = new Order(0, __instance, piece, null);
-				if (handoff.Permit.Waiting(Time.unscaledTime))
-				{
-					nextAttempt = Time.unscaledTime + .15f;
-					return false;
-				}
-			}
-			__instance.Message(MessageHud.MessageType.Center, "$msg_missingrequirement");
+			if (placing != null && placing.Answered) Close(ref placing);
+			PlacementFailure(__instance, piece);
 			return false;
 		}
 	}
@@ -230,8 +248,10 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(Player), nameof(Player.UpdatePlacement))]
 	private static class PlacementScope
 	{
-		private static void Finalizer()
+		[HarmonyFinalizer]
+		private static void AllInOne_EndPlacement()
 		{
+			if (placement != null) Close(ref placing);
 			placement = null;
 			placementRequirements = null;
 		}
@@ -241,13 +261,14 @@ internal static partial class CraftFromContainers
 	private static class AlternativeIngredient
 	{
 		[HarmonyPriority(Priority.Last)]
-		private static void Postfix(Player __instance, Recipe recipe, int qualityLevel, int craftMultiplier,
+		[HarmonyPostfix]
+		private static void AllInOne_Alternative(Player __instance, Recipe recipe, int qualityLevel, int craftMultiplier,
 			ref int amount, ref int extraAmount, ref ItemDrop.ItemData __result)
 		{
 			if (__result != null || !singleDebitPatched || !UsesContainers(__instance) || !recipe || !recipe.m_requireOnlyOneIngredient) return;
 			using var context = CraftingContext.Enter();
 			var station = __instance.GetCurrentCraftingStation();
-			var boxes = GetNearbyContainers(__instance.transform.position);
+			var boxes = MaterialBoxes(__instance.transform.position);
 			foreach (var req in recipe.m_resources)
 			{
 				if (!AllInOne.SkillFeatures.IngredientQuality.IsSpentAt(req, station)) continue;
@@ -257,7 +278,16 @@ internal static partial class CraftFromContainers
 				for (int tier = 1; tier <= item.m_maxQuality; tier++)
 				{
 					int missing = need - __instance.GetInventory().CountItems(item.m_name, tier);
-					if (missing <= 0 || Stored(boxes, item.m_name, missing, tier) < missing) continue;
+					if (missing <= 0) continue;
+					if (crafting?.Recipe == recipe && crafting?.Credit.Granted == true &&
+						crafting.Credit.Items.CountItems(item.m_name, tier) >= missing)
+					{
+						__result = crafting.Credit.Items.GetItem(item.m_name, tier);
+						amount = need;
+						extraAmount = req.m_extraAmountOnlyOneIngredient;
+						return;
+					}
+					if (Stored(boxes, item.m_name, missing, tier) < missing) continue;
 					foreach (var box in boxes)
 					{
 						if (GetPullAmount(box.GetInventory(), item.m_name, 1, tier) == 0) continue;
@@ -276,7 +306,8 @@ internal static partial class CraftFromContainers
 	private static class PrepareCraft
 	{
 		[HarmonyPriority(Priority.First + 100)]
-		private static bool Prefix(InventoryGui __instance, Player player, bool __runOriginal,
+		[HarmonyPrefix]
+		private static bool AllInOne_PrepareCraft(InventoryGui __instance, Player player, bool __runOriginal,
 			out (MaterialPlan<Source>, Piece.Requirement[]) __state)
 		{
 			__state = (pending, pendingRequirements);
@@ -288,7 +319,7 @@ internal static partial class CraftFromContainers
 			using var context = CraftingContext.Enter();
 			int level = (__instance.m_craftUpgradeItem?.m_quality ?? 0) + 1;
 			int multiple = __instance.m_multiCrafting ? __instance.m_multiCraftAmount : 1;
-			if (Time.unscaledTime < retryTransfer || crafting != null && crafting.Permit.Waiting(Time.unscaledTime))
+			if (crafting != null && !crafting.Answered)
 			{
 				holdTimer = true;
 				return false;
@@ -301,27 +332,17 @@ internal static partial class CraftFromContainers
 				if (chosen == null) return false;
 				plan = new MaterialPlan<Source>();
 				plan.Require(chosen.m_shared.m_name, amount, chosen.m_shared.m_maxQuality);
-				if (plan.Prepare(Sources(player, true), chosen.m_quality)) pending = plan;
+				if (plan.Quote(Sources(player, true), chosen.m_quality)) pending = plan;
 			}
 			else if (PreparePayment(player, recipe.m_resources, level, -1, multiple, out plan))
 			{
 				pendingRequirements = recipe.m_resources;
 				pending = plan;
 			}
-			if (plan.AwaitingHandoff)
-			{
-				if (transferDeadline == 0) transferDeadline = Time.unscaledTime + 3f;
-				if (Time.unscaledTime < transferDeadline)
-				{
-					retryTransfer = Time.unscaledTime + .15f;
-					holdTimer = true;
-					return false;
-				}
-			}
 			if (pending != null)
 			{
 				if (Authorize(player, pending, recipe, null, level, multiple)) return true;
-				if (crafting != null)
+				if (crafting != null && !crafting.Answered)
 				{
 					holdTimer = true;
 					return false;
@@ -331,22 +352,25 @@ internal static partial class CraftFromContainers
 			return false;
 		}
 
-		private static void Finalizer((MaterialPlan<Source>, Piece.Requirement[]) __state)
+		[HarmonyFinalizer]
+		private static void AllInOne_EndCraft((MaterialPlan<Source>, Piece.Requirement[]) __state)
 		{
+			if (crafting?.Answered == true) Close(ref crafting);
 			(pending, pendingRequirements) = __state;
 		}
 
-		private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+		[HarmonyTranspiler]
+		private static IEnumerable<CodeInstruction> AllInOne_CraftDebit(IEnumerable<CodeInstruction> instructions)
 		{
 			var code = new List<CodeInstruction>(instructions);
-			var remove = AccessTools.Method(typeof(Inventory), nameof(Inventory.RemoveItem),
+			var remove = typeof(Inventory).GetMethod(nameof(Inventory.RemoveItem),
 				new[] { typeof(string), typeof(int), typeof(int), typeof(bool) });
 			var calls = code.FindAll(i => i.Calls(remove));
 			singleDebitPatched = calls.Count == 1;
 			if (singleDebitPatched)
 			{
 				calls[0].opcode = OpCodes.Call;
-				calls[0].operand = AccessTools.Method(typeof(PrepareCraft), nameof(ConsumeAlternative));
+				calls[0].operand = ((Action<Inventory, string, int, int, bool>)ConsumeAlternative).Method;
 			}
 			return code;
 		}

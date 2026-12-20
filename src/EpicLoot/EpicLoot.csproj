@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <Version>0.16.101</Version>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>annotations</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace />
+  </PropertyGroup>
+  <Import Project="../ValheimCommon/Shared.targets" />
+  <ItemGroup>
+    <PackageReference Include="JotunnLib" Version="2.30.3" IncludeAssets="compile" PrivateAssets="all" />
+    <!-- Match the JToken overloads available in Valheim's bundled JSON assembly. -->
+    <Reference Include="Newtonsoft.Json;UnityEngine.TextCoreFontEngineModule">
+      <HintPath>$(PkgPfhoenix_Valheim_ModProjectReferences)/lib/net46/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

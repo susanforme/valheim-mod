@@ -31,6 +31,8 @@ internal static partial class StorageTransfers
 	private static bool Active(Player player) => Settings.Ready && player && player == Player.m_localPlayer &&
 		!player.IsDead() && !player.IsTeleporting();
 
+	internal static bool CanAccess(StockBox box, Player player) => box && (box.Direct ? CanAccess(box.Live, player) : LogisticsModule.Access(box, player));
+
 	internal static bool CanAccess(Container box, Player player)
 	{
 		if (!Active(player) || !box || !box.m_nview || !box.m_nview.IsValid() ||
@@ -67,16 +69,24 @@ internal static partial class StorageTransfers
 	private static void Run(Player player, HandoffUse use, bool onlyCurrent, Container explicitBox = null)
 	{
 		if (!Active(player) || !InventoryGui.instance || !InventoryGui.instance.m_container ||
-			NearbyStorageWindow.IsOpen && (LogisticsAuthority.AwaitingResult || InventoryGui.instance.m_dragItem != null ||
-				InventoryGui.instance.m_splitDialog.IsActive) ||
 			Session.Busy || ChestTransfers.Busy) return;
 		var opened = explicitBox ?? InventoryGui.instance.m_currentContainer;
 		var scope = Scope(opened, onlyCurrent, use);
-		if (use == HandoffUse.Restock && !opened && NearbyStorageWindow.IsOpen)
+		bool warehouse = scope.Nearby && LogisticsModule.Enabled;
+		if (warehouse && !BaseStock.Ready)
 		{
-			if (!scope.Nearby || !LogisticsModule.Enabled) return;
+			BaseStock.Demand();
+			NearbyStorageWindow.Notify(Loc.T("ChestTransfers.Chest_connection_not_ready_Try_again_shortly"));
+			return;
+		}
+		warehouse &= BaseStock.Inside;
+		if ((warehouse || NearbyStorageWindow.IsOpen) && (LogisticsAuthority.AwaitingResult ||
+			InventoryGui.instance.m_dragItem != null || InventoryGui.instance.m_splitDialog.IsActive)) return;
+		if (warehouse)
+		{
+			if (use == HandoffUse.Stack) { Deposit(player, opened); return; }
 			int id = Session.Begin();
-			try { Restock(player, null, WarehouseBoxes(player), warehouse: true); }
+			try { Restock(player, null, null, WarehouseBoxes(player, opened)); }
 			finally { Session.End(id); }
 			if (!ChestTransfers.Busy && InventoryGui.instance) InventoryGui.instance.UpdateCraftingPanel();
 			return;

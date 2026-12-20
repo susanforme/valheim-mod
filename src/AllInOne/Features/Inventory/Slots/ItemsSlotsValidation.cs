@@ -27,11 +27,14 @@ public static class ItemsSlotsValidation
 		[HarmonyPatch(typeof(Player), "OnInventoryChanged")]
 		private static class Player_OnInventoryChanged_ValidateInventory
 		{
-			private static void Postfix(Player __instance)
+			[HarmonyPostfix]
+			private static void AllInOne_ValidateInventory(Player __instance)
 			{
 				Slots.ClearCachedItems();
 				if (Slots.IsValidPlayer(__instance) && !__instance.m_isLoading)
 				{
+					var gui = InventoryGui.instance;
+					if (gui && gui.m_dragGo && gui.m_dragInventory == Slots.PlayerInventory) EquipmentPanel.MarkDirty();
 					ItemsValidation.MarkDirty();
 					MarkDirty();
 				}

@@ -183,7 +183,7 @@ internal static class IngredientQuality
 
 	internal static int SelectTier(Inventory inventory, string name, int maxQuality, int required)
 	{
-		if (inventory == null || name == null || required <= 0)
+		if (inventory == null || name == null || required <= 0 || Storage.KeptItems.Contains(name) && Storage.KeptItems.IsBag(inventory))
 		{
 			return 0;
 		}

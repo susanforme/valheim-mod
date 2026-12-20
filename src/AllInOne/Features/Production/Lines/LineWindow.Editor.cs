@@ -64,12 +64,13 @@ internal static partial class LineWindow
         ButtonAt(width / 2 + 12, title, action);
     }
 
-    private static void Save(LinePlan draft, bool delete = false)
+    private static bool Save(LinePlan draft, bool delete = false)
     {
-        if (!CanEdit || !draft.Valid() || !LineNetwork.Submit(draft, delete))
+        bool oversized = false;
+        if (!CanEdit || !LineNetwork.Submit(draft, delete, out oversized))
         {
-            Notify(Loc.T("line.denied"));
-            return;
+            Notify(oversized ? Loc.T("line.editTooLarge", LinePlan.MaxEdit / 1024) : Loc.T("line.denied"));
+            return false;
         }
         if (!delete && draft.Revision == 0)
         {
@@ -78,6 +79,7 @@ internal static partial class LineWindow
         }
         refresh = 0;
         dirty = true;
+        return true;
     }
 
     private static void Add(LinePlan plan, Entry entry)
@@ -98,8 +100,7 @@ internal static partial class LineWindow
         {
             if (!station || !station.m_nview || !station.m_nview.IsValid()) continue;
             var z = station.m_nview.GetZDO();
-            if (z.GetPrefab() != LineNetwork.Workbench || z.GetLong(ZDOVars.s_creator) == 0 ||
-                z.GetFloat(ZDOVars.s_health, 1f) <= 0 || !area.Contains(z.GetPosition())) continue;
+            if (!BaseDetection.IsBench(z) || z.GetLong(ZDOVars.s_creator) == 0 || !area.Contains(z.GetPosition())) continue;
             float distance = (z.GetPosition() - position).sqrMagnitude;
             if (distance >= nearest || !PrivateArea.CheckAccess(z.GetPosition(), 0f, false)) continue;
             nearest = distance;
@@ -187,10 +188,11 @@ internal static partial class LineWindow
         }
         Row(box.Input ? Loc.T("line.receive") : Loc.T("line.noReceive"), () => Change(b => b.Input = !b.Input));
         Row(box.Output ? Loc.T("line.supply") : Loc.T("line.noSupply"), () => Change(b => b.Output = !b.Output));
-        var prefab = box.Item.Length > 0 ? ObjectDB.instance.GetItemPrefab(box.Item) : null;
-        var item = prefab ? prefab.GetComponent<ItemDrop>() : null;
-        Row(item ? Loc.T("line.filter", Loc.GameText(item.m_itemData.m_shared.m_name)) : Loc.T("line.any"),
-            () => Visit(Page.Items), item ? item.m_itemData.GetIcon() : null);
+        var item = box.Items.Length == 1 ? StationRecipeMenu.Find(box.Item) : null;
+        if (!StationRecipeMenu.Known(item)) item = null;
+        string filter = box.Items.Length == 0 ? Loc.T("line.any") :
+            item ? Loc.T("line.filter", Loc.GameText(item.m_itemData.m_shared.m_name)) : Loc.T("line.filters", box.Items.Length);
+        Row(filter, () => Visit(Page.Items), item ? item.m_itemData.GetIcon() : null);
         Row(Loc.T("line.reserve", box.Reserve), () =>
             Ask(Loc.T("line.reserveHint"), box.Reserve.ToString(), 7, value =>
             {
@@ -199,26 +201,58 @@ internal static partial class LineWindow
             }));
     }
 
+    private static LinePlan filterDraft;
+
     private static void Items(LinePlan plan, Entry node)
     {
-        void Filter(string id)
+        // Keep consecutive selections local. A single edit carries all changes
+        // under the original revision and the server checks the saved plan.
+        if (filterDraft != null && (filterDraft.Id != plan.Id || filterDraft.Revision != plan.Revision))
         {
-            var draft = plan.Copy();
-            draft.Box(node.Id).Item = id;
-            Save(draft);
             Back();
+            Notify(Loc.T("line.denied"));
+            return;
         }
-        Row(Loc.T("line.any"), () => Filter(""));
-        foreach (var item in LineCatalog.Items(node))
+        var draft = filterDraft ??= plan.Copy();
+        var box = draft.Box(node.Id);
+        CellAt(rowX, rowY, rowWidth, 43, Loc.T("line.applyFilter"), () =>
         {
-            string id = item.gameObject.name;
-            Row(Loc.GameText(item.m_itemData.m_shared.m_name), () => Filter(id), item.m_itemData.GetIcon());
+            if (filterDraft != draft) return;
+            if (plan.Box(node.Id).Item == box.Item || Save(draft)) Back();
+        }, gold: true);
+        rowY += 49;
+        perPage = Math.Max(1, perPage - 1);
+        void Toggle(string id)
+        {
+            if (filterDraft != draft) return;
+            if (!box.ToggleItem(id)) Notify(Loc.T("line.filterLimit", LineBox.MaxItems));
+            dirty = true;
         }
+        Row(Loc.T("line.any"), () => Toggle(null), gold: box.Items.Length == 0);
+        // A filter must be removable even after its last stack has been used.
+        var shown = new HashSet<string>();
+        void Choice(string id, ItemDrop item)
+        {
+            if (!shown.Add(id)) return;
+            var name = Loc.GameText(item.m_itemData.m_shared.m_name);
+            bool selected = box.Items.Length > 0 && box.Accepts(id);
+            Row(selected ? Loc.T("line.selectedItem", name) : name, () => Toggle(id),
+                item ? item.m_itemData.GetIcon() : null, selected);
+        }
+        foreach (var item in LineCatalog.Items(node)) Choice(item.gameObject.name, item);
+        foreach (var id in box.Items)
+            if (!shown.Contains(id) && StationRecipeMenu.Find(id) is { } known && StationRecipeMenu.Known(known)) Choice(id, known);
+        if (shown.Count == 0) Row(Loc.T("line.noMaterials"), null);
     }
 
     private static void NodeSettings(LinePlan plan, Entry node)
     {
         Row(Loc.T("line.distance", node.Name, node.Distance), null);
+        if (!node.Available)
+        {
+            if (plan != null && CanEdit) Row(Loc.T("line.remove"), () => Remove(plan, node));
+            return;
+        }
         Row(Loc.T("logistics.window.rename"), () =>
         {
             if (!LineCatalog.Rename(node)) Notify(Loc.T("line.denied"));
@@ -303,6 +337,7 @@ internal static partial class LineWindow
         }
         foreach (var other in LineCatalog.Entries)
         {
+            if (!other.Available) continue;
             if (add ? members.Contains(other.Id) : selected.Id == other.Id || linked.Contains(other.Id)) continue;
             if (query.Length > 0 && other.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0 &&
                 other.Type.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0) continue;

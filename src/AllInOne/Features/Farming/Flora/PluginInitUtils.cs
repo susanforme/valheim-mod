@@ -501,6 +501,7 @@ internal static class PluginInitUtils
 	internal static void InitCrops()
 	{
 		StaticMembers.Dbgl("InitCrops");
+		CropRecovery.ClearTypes();
 		bool enableCropOverrides = StaticMembers.config.EnableCropOverrides;
 		foreach (PrefabDB item in StaticContent.GenerateCropRefs())
 		{
@@ -523,6 +524,8 @@ internal static class PluginInitUtils
 			component2.m_growTimeMax = (enableCropOverrides ? StaticMembers.config.CropGrowTimeMax : 5000f);
 			component2.m_growRadius = (enableCropOverrides ? StaticMembers.config.CropGrowRadius : 0.5f);
 			component2.m_needCultivatedGround = (component.m_cultivatedGroundOnly = !enableCropOverrides || StaticMembers.config.CropRequireCultivation);
+			if (component2.m_needCultivatedGround && component2.m_attachDistance <= 0f)
+				CropRecovery.Register(item.key, component2.m_grownPrefabs[0].name, component3.m_respawnTimeMinutes);
 			component3.m_amount = item.resourceReturn;
 			if (item.extraDrops)
 			{

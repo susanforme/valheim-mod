@@ -14,6 +14,7 @@ internal sealed class BaseCoverage(Vector3 origin)
     internal int Count => benches.Count;
     internal (Vector3 Center, float Range) this[int index] => benches[index];
     internal float Reach { get; private set; }
+    private float left, right, bottom, top;
 
     private static float Squared(Vector3 a, Vector3 b)
     {
@@ -37,6 +38,11 @@ internal sealed class BaseCoverage(Vector3 origin)
 
     private void Include(Vector3 center, float range)
     {
+        if (!Inside) { left = right = center.x; bottom = top = center.z; }
+        left = Math.Min(left, center.x - range);
+        right = Math.Max(right, center.x + range);
+        bottom = Math.Min(bottom, center.z - range);
+        top = Math.Max(top, center.z + range);
         benches.Add((center, range));
         Reach = Math.Max(Reach, Math.Max(2 * range, (float)Math.Sqrt(Squared(center, origin)) + range));
     }
@@ -61,6 +67,7 @@ internal sealed class BaseCoverage(Vector3 origin)
 
     internal bool Contains(Vector3 point)
     {
+        if (point.x < left || point.x > right || point.z < bottom || point.z > top) return false;
         foreach (var bench in benches)
             if (Covers(bench.Center, point, bench.Range)) return true;
         return false;

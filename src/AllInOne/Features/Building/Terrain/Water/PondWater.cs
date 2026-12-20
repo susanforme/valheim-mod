@@ -41,20 +41,6 @@ internal sealed class PondWater : MonoBehaviour
 		}
 	}
 
-	[HarmonyPatch(typeof(TerrainComp), "RPC_ApplyOperation")]
-	private static class TerrainComp_RPC_ApplyOperation_Patch
-	{
-		private static void Prefix(long sender)
-		{
-			_operationSender = sender;
-		}
-
-		private static void Finalizer()
-		{
-			_operationSender = 0L;
-		}
-	}
-
 	[HarmonyPatch(typeof(TerrainComp), "InternalDoOperation")]
 	private static class TerrainComp_InternalDoOperation_Patch
 	{
@@ -63,11 +49,12 @@ internal sealed class PondWater : MonoBehaviour
 			__state = Guard(__instance);
 		}
 
-		private static void Postfix(TerrainGuard __state)
+		[HarmonyPostfix]
+		private static void AllInOne_RestorePond(TerrainGuard __state)
 		{
 			if (Restore(__state))
 			{
-				TellProtected(_operationSender);
+				TellProtected(TerrainOperationRpc.Sender.GetValueOrDefault());
 			}
 		}
 	}
@@ -206,8 +193,6 @@ internal sealed class PondWater : MonoBehaviour
 	private const string ProtectedRpc = NetworkProtocol.HoePondProtected;
 
 	private static float _protectedMessageAt = -1f;
-
-	private static long _operationSender;
 
 	private static readonly int BlockerMask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "piece_nonsolid");
 

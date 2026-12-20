@@ -18,6 +18,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--offline-only", action="store_true", help="Skip Docker and report incomplete acceptance")
     mode.add_argument("--server-only", action="store_true", help="Build and test the server without offline projects")
+    mode.add_argument("--reload-world", action="store_true", help="Restart the test server to verify chunk loading from its own save")
     mode.add_argument("--serve", action="store_true", help="Build and keep a loopback server open until Ctrl+C")
     parser.add_argument("--refresh-server", action="store_true", help="Download the current public Steam server again")
     args = parser.parse_args()
@@ -37,7 +38,7 @@ def main():
         return
     sys.dont_write_bytecode = True
     from valheim_server import run_server
-    run_server(args.refresh_server, args.serve)
+    run_server(args.refresh_server, args.serve, args.reload_world)
 
 
 def run_offline(args, options):

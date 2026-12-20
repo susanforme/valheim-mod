@@ -44,7 +44,7 @@ internal static class MaterialBudget
 
 	internal static bool ValidTier(int level, int maxQuality, int quality, int previous) =>
 		(previous == 0 || previous == quality) &&
-		(quality == -1 ? level == 0 || maxQuality <= 1 : quality > 0 && quality <= maxQuality);
+		(quality == -1 ? level is 0 or -1 || maxQuality <= 1 : quality > 0 && quality <= maxQuality);
 
 	internal static int Available(int total, int matching, bool leaveOne) =>
 		Math.Max(0, Math.Min(matching, total - (leaveOne && total > 0 ? 1 : 0)));
@@ -55,8 +55,11 @@ internal sealed class MaterialCountSnapshot
 {
 	private readonly Dictionary<string, long> totals = new(StringComparer.Ordinal);
 	private readonly HashSet<string> reserved = new(StringComparer.Ordinal);
+	private (int Generation, int WorldLevel, bool Reserve)? key;
 
-	internal void Clear() { totals.Clear(); reserved.Clear(); }
+	internal bool Matches(int generation, int worldLevel, bool reserve) => key == (generation, worldLevel, reserve);
+	internal void Publish(int generation, int worldLevel, bool reserve) => key = (generation, worldLevel, reserve);
+	internal void Clear() { key = null; totals.Clear(); reserved.Clear(); }
 	internal void BeginBox() => reserved.Clear();
 	internal void Add(string name, int count, bool leaveOne)
 	{
@@ -96,9 +99,9 @@ internal interface IMaterialSource
 
 // A short-lived, synchronous plan. Collect all costs before asking for any
 // ownership transfers. An asynchronous handoff requires a new attempt.
-internal sealed class MaterialPlan<T> where T : IMaterialSource
+internal sealed class MaterialPlan<T>(MaterialCosts requirements = null) where T : IMaterialSource
 {
-	private readonly MaterialCosts costs = new();
+	private readonly MaterialCosts costs = requirements ?? new();
 	private readonly List<(T Source, string Name, int Quality, int Amount)> debits = new();
 	private bool prepared;
 	internal bool AwaitingHandoff { get; private set; }
@@ -127,7 +130,11 @@ internal sealed class MaterialPlan<T> where T : IMaterialSource
 
 	internal bool PayPersonal(T personal) => Prepare(new List<T>(1) { personal }, -1) && Commit();
 
-	internal bool Prepare(List<T> sources, int itemQuality)
+	internal bool Prepare(List<T> sources, int itemQuality) => Quote(sources, itemQuality) && prepared;
+
+	// Read-only sources can quote a cost for an asynchronous request.
+	// Commit still requires every source to be writable at both checks.
+	internal bool Quote(List<T> sources, int itemQuality)
 	{
 		Paid = prepared = AwaitingHandoff = false;
 		debits.Clear();
@@ -156,7 +163,8 @@ internal sealed class MaterialPlan<T> where T : IMaterialSource
 		}
 		foreach (var debit in debits)
 			if (!debit.Source.Acquire()) AwaitingHandoff = true;
-		return prepared = !AwaitingHandoff && Valid();
+		prepared = !AwaitingHandoff && Valid();
+		return !AwaitingHandoff;
 	}
 
 	private bool Valid()

@@ -94,7 +94,7 @@ internal static class Patch_Smelter_UpdateSmelter_Production
 				continue;
 			}
 			string name = item.m_from.gameObject.name;
-			if ((string.IsNullOrEmpty(selected) || selected == name) && !StationFeed.IsRareWoodPrefab(name))
+			if (StationState.MatchesInput(selected, name) && !StationFeed.IsRareWoodPrefab(name))
 			{
 				string name2 = item.m_from.m_itemData.m_shared.m_name;
 				sources ??= Production.Inputs(s);

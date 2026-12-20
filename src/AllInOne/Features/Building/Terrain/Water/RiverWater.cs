@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AllInOne.Terrain.Water;
 using Jotunn;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -65,14 +66,17 @@ internal sealed class RiverWater : MonoBehaviour
 	private readonly List<WaterVolume> volumes = new List<WaterVolume>();
 
 	private Material ownMaterial;
+	private Mesh ownMesh;
 
 	private float halfWidth;
 
 	private bool still;
+	private long waterZone;
+	private float[] supply;
 
 	private const float StillDrift = 0.2f;
 
-	private const float SeaBlend = 0.6f;
+	internal const float SeaBlend = 1.5f;
 
 	private const float SlopeSpeedUp = 10f;
 
@@ -98,6 +102,11 @@ internal sealed class RiverWater : MonoBehaviour
 			return false;
 		}
 		level = value.SurfaceAt(point);
+		// Overlapping river triggers must not erase the side channel's level
+		// when WaterVolume updates the same swimmer a second time.
+		if (level <= -10000f && WaterSystem.QueryActive &&
+			WaterSystem.Grid.Query(point.x, point.z, out bool wet, out float local) && wet)
+			level = ZoneSystem.instance.m_waterLevel + local;
 		return true;
 	}
 
@@ -119,8 +128,9 @@ internal sealed class RiverWater : MonoBehaviour
 			WaterVolume component = Overlaps[i].GetComponent<WaterVolume>();
 			if (component != null && Volumes.TryGetValue(component, out var value) && value != null)
 			{
-				volume = component;
 				level = value.SurfaceAt(point);
+				if (level <= -10000f) continue;
+				volume = component;
 				return true;
 			}
 		}
@@ -151,13 +161,14 @@ internal sealed class RiverWater : MonoBehaviour
 		}
 		base.transform.position = zero / num;
 		Loaded.Add(this);
+		bool headless = LandscapeTools.IsHeadless();
+		MeshRenderer meshRenderer = BuildSurface(clip, headless);
 		// Keep the same physics volumes on headless owners for current, swimming and fishing.
-		if (LandscapeTools.IsHeadless())
+		if (headless)
 		{
 			foreach (var run in runs) BuildVolumes(run, depth, null);
 			return;
 		}
-		MeshRenderer meshRenderer = BuildSurface(clip);
 		MeshRenderer surface = BuildStandIn(meshRenderer);
 		foreach (Run run in runs)
 		{
@@ -184,12 +195,9 @@ internal sealed class RiverWater : MonoBehaviour
 		return meshRenderer;
 	}
 
-	private MeshRenderer BuildSurface(Rect? clip)
+	private MeshRenderer BuildSurface(Rect? clip, bool headless)
 	{
-		GameObject gameObject = new GameObject("surface");
-		int num = LayerMask.NameToLayer("Water");
-		gameObject.layer = ((num >= 0) ? num : 0);
-		gameObject.transform.SetParent(base.transform, worldPositionStays: false);
+		if (headless && still) return null;
 		float num2 = float.MaxValue;
 		float num3 = float.MinValue;
 		float num4 = float.MaxValue;
@@ -220,16 +228,49 @@ internal sealed class RiverWater : MonoBehaviour
 		num4 = Mathf.Floor(num4 / 0.5f) * 0.5f;
 		int num7 = Mathf.Max(0, Mathf.CeilToInt((num3 - num2) / 0.5f)) + 1;
 		int num8 = Mathf.Max(0, Mathf.CeilToInt((num5 - num4) / 0.5f)) + 1;
-		float[] array = new float[num7 * num8];
-		float[] array2 = new float[num7 * num8];
+		// Reuse the visual samples on clients. A headless owner only needs
+		// the integer terrain vertices, including the shared row at the edge.
+		float[] array = headless ? null : new float[num7 * num8];
+		float[] array2 = headless ? null : new float[num7 * num8];
+		bool flowing = !still && clip.HasValue && ZoneSystem.instance;
+		float sea = flowing ? ZoneSystem.instance.m_waterLevel : 0f;
+		int x0 = flowing ? Mathf.RoundToInt(clip.Value.xMin) : 0;
+		int z0 = flowing ? Mathf.RoundToInt(clip.Value.yMin) : 0;
 		for (int i = 0; i < num8; i++)
 		{
+			float z = num4 + i * GridStep;
+			bool terrainRow = flowing && z == (int)z;
+			if (headless && !terrainRow) continue;
 			for (int j = 0; j < num7; j++)
 			{
-				int num9 = i * num7 + j;
-				Nearest(num2 + (float)j * 0.5f, num4 + (float)i * 0.5f, out array[num9], out array2[num9]);
+				float x = num2 + j * GridStep;
+				bool sample = terrainRow && x == (int)x;
+				if (headless && !sample) continue;
+				Nearest(x, z, out float distance, out float height);
+				if (!headless)
+				{
+					array[i * num7 + j] = distance;
+					array2[i * num7 + j] = height;
+				}
+				if (!sample || distance > halfWidth || !(height >= sea - .01f && height < sea + 1000f)) continue;
+				if (supply == null)
+				{
+					supply = new float[FloodPage.Count];
+					for (int k = 0; k < supply.Length; k++) supply[k] = float.NegativeInfinity;
+				}
+				supply[((int)z - z0) * FloodPage.Size + (int)x - x0] = Mathf.Max(0f, height - sea);
 			}
 		}
+		if (supply != null)
+		{
+			waterZone = FloodGrid.Key(FloodGrid.ZoneOf(x0), FloodGrid.ZoneOf(z0));
+			WaterSystem.Grid.SetRiver(waterZone, supply, true);
+		}
+		if (headless) return null;
+		GameObject gameObject = new GameObject("surface");
+		int num = LayerMask.NameToLayer("Water");
+		gameObject.layer = ((num >= 0) ? num : 0);
+		gameObject.transform.SetParent(base.transform, worldPositionStays: false);
 		int[] array3 = new int[num7 * num8];
 		for (int k = 0; k < array3.Length; k++)
 		{
@@ -253,6 +294,10 @@ internal sealed class RiverWater : MonoBehaviour
 					int num11 = num10 + 1;
 					int num12 = num10 + num7;
 					int num13 = num12 + 1;
+					// At sea level the ocean already owns all four corners.
+					// Omit the second sheet even on shaders without fade support.
+					if (supply != null && array2[num10] <= sea && array2[num11] <= sea &&
+						array2[num12] <= sea && array2[num13] <= sea) continue;
 					if (!(Mathf.Min(Mathf.Min(array[num10], array[num11]), Mathf.Min(array[num12], array[num13])) > halfWidth))
 					{
 						int item = GridVertex(num10, num7, num2, num4, array2, array3, list, normals, uvs, uvScale);
@@ -269,7 +314,7 @@ internal sealed class RiverWater : MonoBehaviour
 				}
 			}
 		}
-		Mesh mesh = new Mesh
+		Mesh mesh = ownMesh = new Mesh
 		{
 			name = "river_surface"
 		};
@@ -336,9 +381,11 @@ internal sealed class RiverWater : MonoBehaviour
 		return vertexOf[index];
 	}
 
-	private static float SeaFade(float height)
+	private float SeaFade(float height)
 	{
-		return Mathf.Clamp01((((ZoneSystem.instance != null) ? ZoneSystem.instance.m_waterLevel : 30f) + 0.6f - height) / 0.6f);
+		float sea = ZoneSystem.instance ? ZoneSystem.instance.m_waterLevel : 30f;
+		float blend = still ? .6f : SeaBlend;
+		return Mathf.SmoothStep(0f, 1f, (sea + blend - height) / blend);
 	}
 
 	private float CutFade(float x, float z)
@@ -572,8 +619,8 @@ internal sealed class RiverWater : MonoBehaviour
 
 	internal float SurfaceAt(Vector3 point)
 	{
-		Nearest(point.x, point.z, out var _, out var height);
-		return height;
+		Nearest(point.x, point.z, out float distance, out float height);
+		return still || distance <= halfWidth ? height : -10000f;
 	}
 
 	private void Nearest(float x, float z, out float distance, out float height, bool ignoreCuts = false)
@@ -704,12 +751,14 @@ internal sealed class RiverWater : MonoBehaviour
 
 	private void OnDestroy()
 	{
+		if (supply != null) WaterSystem.Grid.SetRiver(waterZone, supply, false);
 		Loaded.Remove(this);
 		foreach (WaterVolume volume in volumes)
 		{
 			Volumes.Remove(volume);
 		}
 		volumes.Clear();
+		if (ownMesh) Object.Destroy(ownMesh);
 		if (ownMaterial != null)
 		{
 			Object.Destroy(ownMaterial);

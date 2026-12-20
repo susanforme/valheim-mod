@@ -21,6 +21,9 @@ internal static class ChestHandoff
 		lastPrune = 0;
 	}
 
+	internal static bool Waiting(Container box) => box && Requests.TryGetValue(box, out var request) &&
+		request.Serial != 0 && Time.time < request.Until;
+
 	internal static bool Acquire(Container box, HandoffUse use = HandoffUse.Craft)
 	{
 		if (!box) return false;

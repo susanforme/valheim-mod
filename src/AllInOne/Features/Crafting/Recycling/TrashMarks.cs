@@ -49,8 +49,8 @@ internal static class InventoryGridUpdateGuiPatch
 	public static Sprite border;
 	internal static readonly SlotOverlay Borders = new("RecycleNReclaimBorderImage");
 
-	[HarmonyAfter(new string[] { "Azumatt.AzuAutoStore", "goldenrevolver.quick_stack_store" })]
-	internal static void Postfix(Player player, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
+	[HarmonyPostfix, HarmonyAfter(new string[] { "Azumatt.AzuAutoStore", "goldenrevolver.quick_stack_store" })]
+	internal static void AllInOne_RecycleMarks(Player player, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
 	{
 		if (player == null || player.m_inventory != ___m_inventory) return;
 		if (!ReclaimModule.InventoryActive)
@@ -74,7 +74,7 @@ internal static class InventoryGridUpdateGuiPatch
 			for (int j = 0; j < allItems.Count; j++)
 			{
 				ItemDrop.ItemData itemData = allItems[j];
-				if (UserConfig.GetPlayerConfig(Player.m_localPlayer.GetPlayerID()).IsSlotTrashed(itemData.m_gridPos))
+				if (!Storage.KeptItems.Protects(___m_inventory, itemData) && UserConfig.GetPlayerConfig(Player.m_localPlayer.GetPlayerID()).IsSlotTrashed(itemData.m_gridPos))
 				{
 					list.Add(itemData);
 				}
@@ -85,7 +85,7 @@ internal static class InventoryGridUpdateGuiPatch
 				ReclaimModule.AuthorizeDiscard(() =>
 				{
 					foreach (var (item, count, slot) in items)
-						if (item.m_gridPos == slot && item.m_stack == count)
+						if (item.m_gridPos == slot && item.m_stack == count && !Storage.KeptItems.Protects(___m_inventory, item))
 							Disposal.InventoryRecycleItem(item, count, ___m_inventory);
 				});
 			}

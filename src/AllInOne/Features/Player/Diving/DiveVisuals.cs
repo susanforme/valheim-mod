@@ -64,15 +64,17 @@ internal static class DiveVisuals
 	}
 
 	[HarmonyPatch(typeof(WaterVolume), "UpdateMaterials"), HarmonyPrefix]
-	private static void UpdateSurface(WaterVolume __instance)
+	private static void AllInOne_UpdateSurface(WaterVolume __instance)
 	{
 		var surface = __instance.m_waterSurface;
 		if (!surface || !camera || !Settings.Ready) return;
 		var level = __instance.GetWaterSurface(camera.transform.position);
 		DiveSettings._WaterLevelCamera = level;
-		if (cameraY >= level)
+		// A terrain-conforming mesh already contains different world heights.
+		// Rotating or lifting it as a flat ocean mirrors channels across a zone.
+		if (cameraY >= level || Terrain.Water.WaterSystem.HasMesh(__instance.m_heightmap))
 		{
-			if (Surfaces.ContainsKey(surface)) RestoreSurface(surface);
+			RestoreIfMoved(surface);
 			return;
 		}
 		var transform = surface.transform;
@@ -85,6 +87,11 @@ internal static class DiveVisuals
 		}
 		position.y = level;
 		transform.position = position;
+	}
+
+	internal static void RestoreIfMoved(Renderer surface)
+	{
+		if (surface && Surfaces.ContainsKey(surface)) RestoreSurface(surface);
 	}
 
 	private static void RestoreSurface(Renderer surface)

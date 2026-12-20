@@ -16,7 +16,7 @@ internal static class LineCatalog
         internal string Name, Type;
         internal Sprite Icon;
         internal Container Box;
-        internal bool Paused;
+        internal bool Paused, Available;
         internal float Distance;
         internal bool Current => Record != null && Record.IsValid() && Record.m_uid == Id &&
             (ReferenceEquals(Box, null) || Box && Box.m_nview && Box.m_nview.IsValid() && Box.m_nview.GetZDO() == Record);
@@ -54,12 +54,13 @@ internal static class LineCatalog
             var z = node.Record;
             if (z == null || !area.Contains(z.GetPosition()) || z.GetLong(ZDOVars.s_creator) == 0 ||
                 !PrivateArea.CheckAccess(z.GetPosition(), 0f, false)) continue;
-            Add(z, null, origin);
+            bool available = PreviewRules.Supported(node.Station);
+            // Keep legacy members addressable in their diagram for removal.
+            if (available || LineGraph.At(z.m_uid).Count != 0) Add(z, null, origin, available);
         }
-        foreach (var box in ContainerScanner.Candidates(origin, area.Reach))
+        foreach (var box in LogisticsModule.BaseBoxes(area, player))
         {
-            if (!box || !area.Contains(box.transform.position) || !ProductionContainers.PlayerBuilt(box) ||
-                !LogisticsModule.Access(box, player)) continue;
+            if (!ProductionContainers.PlayerBuilt(box)) continue;
             Add(box.m_nview.GetZDO(), box, origin);
         }
         foreach (var id in Index.Keys) if (!Visible.Contains(id)) Stale.Add(id);
@@ -73,19 +74,20 @@ internal static class LineCatalog
         return true;
     }
 
-    private static void Add(ZDO z, Container box, Vector3 origin)
+    private static void Add(ZDO z, Container box, Vector3 origin, bool available = true)
     {
         if (!Visible.Add(z.m_uid)) return;
         if (!Index.TryGetValue(z.m_uid, out var entry) || entry.Record != z || entry.Box != box)
             Index[z.m_uid] = entry = new Entry { Record = z, Id = z.m_uid, Box = box };
+        entry.Available = available;
         Populate(entry, origin);
         Entries.Add(entry);
     }
 
     internal static Entry Hovered(ZDO z)
     {
-        if (!Player.m_localPlayer || !LinePorts.Station(z)) return null;
-        var entry = new Entry { Id = z.m_uid, Record = z };
+        if (!Player.m_localPlayer || !PreviewRules.Supported(LinePorts.Station(z))) return null;
+        var entry = new Entry { Id = z.m_uid, Record = z, Available = true };
         Populate(entry, Player.m_localPlayer.transform.position);
         return entry;
     }
@@ -106,13 +108,12 @@ internal static class LineCatalog
         entry.Type = type.Type;
         entry.Name = PieceLabel.Format(type.Type, entry.Box ? PieceLabel.BoxName(z) : PieceLabel.StationName(z));
         entry.Distance = Vector3.Distance(origin, z.GetPosition());
-        entry.Paused = entry.Box ? LineGraph.Paused(z.m_uid) : StationState.Paused(z);
+        entry.Paused = !entry.Available || (entry.Box ? LineGraph.Paused(z.m_uid) : StationState.Paused(z));
     }
 
     internal static bool Compatible(Entry from, Entry to)
     {
-        if (from?.Current != true || to?.Current != true || from.Id == to.Id || from.Box && to.Box ||
-            !WorldAccess.Within(from.Record.GetPosition(), to.Record.GetPosition(), LineSettings.Range.Value)) return false;
+        if (from?.Current != true || to?.Current != true || from.Id == to.Id || from.Box && to.Box) return false;
         var source = from.Box ? null : LinePorts.Station(from.Record);
         var target = to.Box ? null : LinePorts.Station(to.Record);
         if (to.Box) return source && LinePorts.Allowed(source, AutomationAction.Output);
@@ -125,24 +126,45 @@ internal static class LineCatalog
     {
         var items = new List<ItemDrop>();
         if (box?.Current != true || !box.Box || !LogisticsModule.Access(box.Box, Player.m_localPlayer)) return items;
+        var seen = new HashSet<ItemDrop>();
         foreach (var item in box.Box.GetInventory().m_inventory)
-            if (item.m_dropPrefab && item.m_dropPrefab.TryGetComponent(out ItemDrop drop) && !items.Contains(drop))
+            if (item.m_dropPrefab && item.m_dropPrefab.TryGetComponent(out ItemDrop drop) && seen.Add(drop) && StationRecipeMenu.Known(drop))
                 items.Add(drop);
         return items;
     }
 
-    internal static Sprite Product(Entry from, Entry to)
+    internal static (Sprite First, Sprite Second, Sprite Third) Products(Entry from, Entry to, LineBox rule,
+        Dictionary<ZDOID, List<ItemDrop>> inventory)
     {
-        if (from?.Current != true || to?.Current != true) return null;
+        if (from?.Current != true || to?.Current != true || !from.Available || !to.Available) return default;
         var target = to.Box ? null : LinePorts.Station(to.Record);
-        if (from.Box)
+        if (!from.Box)
         {
-            foreach (var item in Items(from))
-                if (LinePorts.Intake.Probe(target, to.Record, item, preview: true).Limit > 0) return item.m_itemData.GetIcon();
-            return null;
+            var match = LinePorts.Match(LinePorts.Station(from.Record), from.Record, target, to.Record);
+            return StationRecipeMenu.Known(match) ? (match.m_itemData.GetIcon(), null, null) : default;
         }
-        var match = LinePorts.Match(LinePorts.Station(from.Record), from.Record, target, to.Record);
-        return match ? match.m_itemData.GetIcon() : null;
+        if (rule?.Output != true || !target) return default;
+        Sprite first = null, second = null, third = null;
+        if (!inventory.TryGetValue(from.Id, out var items)) inventory[from.Id] = items = Items(from);
+        bool Matches(ItemDrop item) => rule.Accepts(item.gameObject.name) &&
+            LinePorts.Intake.Probe(target, to.Record, item, preview: true).Limit > 0;
+        var fuel = target switch
+        {
+            Smelter s => s.m_fuelItem,
+            CookingStation c when c.m_useFuel => c.m_fuelItem,
+            Fireplace f => f.m_fuelItem,
+            _ => null
+        };
+        if (fuel && items.Contains(fuel) && Matches(fuel)) first = fuel.m_itemData.GetIcon();
+        foreach (var item in items)
+        {
+            if (item == fuel || !Matches(item)) continue;
+            var icon = item.m_itemData.GetIcon();
+            if (!first) first = icon;
+            else if (!second) second = icon;
+            else { third = icon; break; }
+        }
+        return (first, second, third);
     }
 
     internal static bool Toggle(Entry entry)
@@ -170,7 +192,7 @@ internal static class LineCatalog
         var record = entry.Record;
         if (entry.Box)
         {
-            var box = entry.Box;
+            var box = BaseStock.Find(record.m_uid);
             if (!LogisticsModule.CanRename(box)) return false;
             var before = LogisticsModule.Label(record);
             TextInput.instance.RequestText(new Prompt(before, text =>

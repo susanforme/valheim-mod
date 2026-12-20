@@ -54,11 +54,22 @@ internal static class StationRecipeMenu
 		return true;
 	}
 
+	internal static bool Known(ItemDrop item) => item && Player.m_localPlayer &&
+		Player.m_localPlayer.IsKnownMaterial(item.m_itemData.m_shared.m_name);
+
+	internal static ItemDrop Find(string id) => !string.IsNullOrEmpty(id) && ObjectDB.instance &&
+		ObjectDB.instance.GetItemPrefab(id) is { } prefab && prefab.TryGetComponent(out ItemDrop item) ? item : null;
+
 	private static void Choose(string input)
 	{
 		var record = station;
 		if (record == null || !record.IsValid() || record.m_uid != target) return;
 		Close();
+		if (input.Length != 0 && !Known(Find(input)))
+		{
+			Player.m_localPlayer.Message(MessageHud.MessageType.Center, Loc.T("production.recipe.unknown"));
+			return;
+		}
 		if (input != record.GetString(SaveKeys.StationInput))
 			StationToggle.Submit(record, revision, input, null);
 	}
@@ -66,18 +77,24 @@ internal static class StationRecipeMenu
 	internal static void Show(Smelter furnace, ZDO record)
 	{
 		var gui = InventoryGui.instance;
-		if (!gui || UnifiedPopup.IsVisible() || !PrivateArea.CheckAccess(record.GetPosition())) return;
+		if (!gui || UnifiedPopup.IsVisible() || !PrivateArea.CheckAccess(record.GetPosition(), 0f, true)) return;
 		var canvas = (RectTransform)gui.m_player.GetComponentInParent<Canvas>(true).rootCanvas.transform;
 		var seen = new HashSet<string>();
 		var choices = new List<ItemDrop> { null };
 		foreach (var recipe in furnace.m_conversion)
-			if (recipe != null && recipe.m_from && recipe.m_to && seen.Add(recipe.m_from.gameObject.name))
+			if (recipe != null && Known(recipe.m_from) && recipe.m_to && seen.Add(recipe.m_from.gameObject.name))
 				choices.Add(recipe.m_from);
 
+		string current = record.GetString(SaveKeys.StationInput);
+		if (choices.Count == 1 || current.Length > 0 && !seen.Contains(current))
+		{
+			Player.m_localPlayer.Message(MessageHud.MessageType.Center, current.Length == 0
+				? Loc.T("production.recipe.none") : Loc.T("production.recipe.unknown"));
+			if (current.Length == 0) return;
+		}
 		station = record;
 		target = record.m_uid;
 		revision = StationState.Revision(record);
-		string current = record.GetString(SaveKeys.StationInput);
 		float width = Mathf.Min(408, canvas.rect.width - 32);
 		float height = Mathf.Min(Row * choices.Count, canvas.rect.height - 152, Row * 10);
 		root = LineWindow.Rect(canvas, "AllInOne.StationInput", 0, 0, width, height + 120);

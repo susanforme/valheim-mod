@@ -1,0 +1,24 @@
+using HarmonyLib;
+using JetBrains.Annotations;
+
+namespace EpicLoot.MagicItemEffects.Shards;
+
+public static class StaminaReturnFromEitr
+{
+	[HarmonyPatch(typeof(Player), "UseEitr")]
+	private static class UseEitr_Patch
+	{
+		[UsedImplicitly]
+		private static void Postfix(Player __instance, float v)
+		{
+			if (!(v <= 0f) && !(__instance != Player.m_localPlayer))
+			{
+				float totalActiveMagicEffectValue = __instance.GetTotalActiveMagicEffectValue(MagicEffectType.StaminaReturnFromEitr, 0.01f);
+				if (totalActiveMagicEffectValue > 0f)
+				{
+					__instance.AddStamina(v * totalActiveMagicEffectValue);
+				}
+			}
+		}
+	}
+}

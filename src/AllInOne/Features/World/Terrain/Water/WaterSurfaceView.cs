@@ -15,13 +15,16 @@ internal sealed class WaterSurfaceView
 	private static readonly List<Vector2> uvs = new();
 
 	private static readonly List<int> triangles = new();
-	private static readonly int[] kinds = new int[FloodPage.Count];
+	private static readonly bool[] excluded = new bool[FloodPage.Count];
+	private static readonly int[] vertexIndex = new int[FloodPage.Count];
 
 	private static readonly float[] levels = new float[FloodPage.Count];
 	private readonly Transform surface;
 
 	private readonly MeshFilter filter;
 	private readonly Mesh original;
+	private readonly Vector2 uvOrigin, uvX, uvZ;
+	private readonly Vector4 tangent = new(1f, 0f, 0f, -1f);
 
 	private readonly BoxCollider[] boxes;
 	private readonly bool[] boxEnabled;
@@ -35,9 +38,7 @@ internal sealed class WaterSurfaceView
 	private float nextCook;
 	internal bool Shown => shown;
 
-	// Materialize the initial surface and any collider due for a recook on
-	// time. Between cooks only the displayed triangles are changing.
-	internal bool Due(float now) => !shown || now >= nextCook;
+	internal bool CookDue(float now) => shown && cookPending && now >= nextCook && collider;
 
 	internal int TriangleCount { get; private set; }
 
@@ -46,6 +47,31 @@ internal sealed class WaterSurfaceView
 		this.surface = surface;
 		this.filter = filter;
 		original = filter.sharedMesh;
+		// Keep the ocean shader's depth lookup and normal map orientation at
+		// tile seams. The source plane may be scaled or have flipped UVs.
+		uvX = Vector2.right;
+		uvZ = Vector2.up;
+		if (original && original.isReadable)
+		{
+			var positions = original.vertices;
+			var uv = original.uv;
+			var tangents = original.tangents;
+			int sw = 0, se = 0, nw = 0;
+			for (int i = 1; i < positions.Length; i++)
+			{
+				var v = positions[i];
+				if (v.x + v.z < positions[sw].x + positions[sw].z) sw = i;
+				if (v.x - v.z > positions[se].x - positions[se].z) se = i;
+				if (v.z - v.x > positions[nw].z - positions[nw].x) nw = i;
+			}
+			if (uv.Length == positions.Length && sw != se && sw != nw)
+			{
+				uvOrigin = uv[sw];
+				uvX = uv[se] - uvOrigin;
+				uvZ = uv[nw] - uvOrigin;
+			}
+			if (tangents.Length > 0) tangent = tangents[0];
+		}
 		boxes = surface.GetComponents<BoxCollider>();
 		boxEnabled = new bool[boxes.Length];
 	}
@@ -76,6 +102,7 @@ internal sealed class WaterSurfaceView
 		{
 			return;
 		}
+		if (!shown) Diving.DiveVisuals.RestoreIfMoved(surface.GetComponent<Renderer>());
 		Build(p);
 		if (mesh == null)
 		{
@@ -91,7 +118,10 @@ internal sealed class WaterSurfaceView
 		mesh.SetTangents(tangents);
 		mesh.SetUVs(0, uvs);
 		mesh.SetTriangles(triangles, 0, calculateBounds: false);
-		mesh.bounds = new Bounds(Vector3.zero, new Vector3(2.2f, 44f, 2.2f));
+		mesh.RecalculateBounds();
+		var bounds = mesh.bounds;
+		bounds.size += new Vector3(.2f, 44f, .2f);
+		mesh.bounds = bounds;
 		TriangleCount = triangles.Count / 3;
 		if (!shown)
 		{
@@ -114,7 +144,7 @@ internal sealed class WaterSurfaceView
 
 	internal void Update(float now)
 	{
-		if (shown && cookPending && !(now < nextCook) && !(collider == null))
+		if (CookDue(now))
 		{
 			cookPending = false;
 			nextCook = now + 1.5f;
@@ -175,10 +205,10 @@ internal sealed class WaterSurfaceView
 		float waterLevel = ZoneSystem.instance.m_waterLevel;
 		for (int i = 0; i < FloodPage.Count; i++)
 		{
-			kinds[i] = FloodGrid.Classify(p, i, out levels[i]);
-			if (p.Dungeon && kinds[i] == 1 && DungeonVolumes.Contains(new Vector3(
-				p.OriginX + i % FloodPage.Size, waterLevel + levels[i], p.OriginZ + i / FloodPage.Size), .3f))
-				kinds[i] = 3;
+			vertexIndex[i] = -1;
+			levels[i] = FloodGrid.Surface(p, i);
+			excluded[i] = p.Dungeon && !float.IsNegativeInfinity(levels[i]) && DungeonVolumes.Contains(new Vector3(
+				p.OriginX + i % FloodPage.Size, waterLevel + levels[i], p.OriginZ + i / FloodPage.Size), .3f);
 		}
 		Matrix4x4 worldToLocalMatrix = surface.worldToLocalMatrix;
 		for (int j = 0; j < 64; j++)
@@ -197,50 +227,38 @@ internal sealed class WaterSurfaceView
 
 	private void Triangle(FloodPage p, Matrix4x4 toLocal, float sea, int a, int b, int c)
 	{
-		int first = kinds[a];
-		int second = kinds[b];
-		int third = kinds[c];
-		if (first == 3 || second == 3 || third == 3) return;
-		if (first == 1 || second == 1 || third == 1)
-		{
-			float top = float.MinValue;
-			if (first == 1)
-			{
-				top = Mathf.Max(top, levels[a]);
-			}
-			if (second == 1)
-			{
-				top = Mathf.Max(top, levels[b]);
-			}
-			if (third == 1)
-			{
-				top = Mathf.Max(top, levels[c]);
-			}
-			if (!Deep(p, a, first, top) && !Deep(p, b, second, top) && !Deep(p, c, third, top))
-			{
-				Vertex(p, toLocal, sea, a, (first == 1) ? levels[a] : top);
-				Vertex(p, toLocal, sea, b, (second == 1) ? levels[b] : top);
-				Vertex(p, toLocal, sea, c, (third == 1) ? levels[c] : top);
-			}
-		}
+		if (excluded[a] || excluded[b] || excluded[c]) return;
+		float top = Mathf.Max(levels[a], Mathf.Max(levels[b], levels[c]));
+		if (float.IsNegativeInfinity(top)) return;
+		// Leave the upper channel to the flowing river shader. At the mouth
+		// the river fades out over the very same mesh/material as the ocean.
+		if (p.River != null && RiverOnly(a) && RiverOnly(b) && RiverOnly(c)) return;
+		Vertex(p, toLocal, sea, a, top);
+		Vertex(p, toLocal, sea, b, top);
+		Vertex(p, toLocal, sea, c, top);
+
+		bool RiverOnly(int i) => float.IsNegativeInfinity(levels[i])
+			? p.Ground[i] >= top
+			: p.IsRiver(i) && levels[i] >= TerrainTools.RiverWater.SeaBlend;
 	}
 
-	private static bool Deep(FloodPage p, int i, int kind, float top)
+	private void Vertex(FloodPage p, Matrix4x4 toLocal, float sea, int i, float top)
 	{
-		if (kind == 2)
+		// Wet corners have one height across all triangles. A dry corner can
+		// border two different water levels and must be clipped separately.
+		if (vertexIndex[i] >= 0)
 		{
-			return p.Ground[i] < top - 0.25f;
+			triangles.Add(vertexIndex[i]);
+			return;
 		}
-		return false;
-	}
-
-	private static void Vertex(FloodPage p, Matrix4x4 toLocal, float sea, int i, float level)
-	{
-		Vector3 item = toLocal.MultiplyPoint3x4(new Vector3(p.OriginX + i % 65, sea + level, p.OriginZ + i / 65));
+		if (!float.IsNegativeInfinity(levels[i])) vertexIndex[i] = vertices.Count;
+		float level = FloodGrid.Shore(p.Ground[i], levels[i], top);
+		int x = i % FloodPage.Size, z = i / FloodPage.Size;
+		Vector3 item = toLocal.MultiplyPoint3x4(new Vector3(p.OriginX + x, sea + level, p.OriginZ + z));
 		triangles.Add(vertices.Count);
 		vertices.Add(item);
 		normals.Add(Vector3.up);
-		tangents.Add(new Vector4(1f, 0f, 0f, -1f));
-		uvs.Add(new Vector2((item.x + 1f) * 0.5f, (item.z + 1f) * 0.5f));
+		tangents.Add(tangent);
+		uvs.Add(uvOrigin + uvX * (x / 64f) + uvZ * (z / 64f));
 	}
 }

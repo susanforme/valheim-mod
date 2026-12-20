@@ -60,7 +60,9 @@ class Player : SceneObject
     public bool NoCostCheat() => false;
     public int Available = 7;
     public bool HaveRequirements(Recipe recipe, bool discover, int quality, int count) => count <= Available;
-    public object GetInventory() => this;
+    private readonly Inventory inventory = new();
+    public Inventory GetInventory() => inventory;
+    public (int position, int rotation) transform => default;
     public object GetFirstRequiredItem(object bag, Recipe recipe, int quality, out int need, out int amount, int count)
     { need = amount = count; return null; }
     public void Message(MessageHud.MessageType type, string text) {}

@@ -1,5 +1,9 @@
 using AllInOne;
 
+PlantSurfaceChecks.Run();
+CropRecoveryChecks.Run();
+TerrainHitChecks.Run();
+
 var calls = new List<Tile>();
 Action<Tile> duringRefresh = null;
 var work = new SurfaceChanges<Tile>(tile =>

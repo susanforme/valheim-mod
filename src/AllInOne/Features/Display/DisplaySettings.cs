@@ -732,31 +732,24 @@ public partial class DisplayModule
 				itemQualitySymbol.Value = itemQualitySymbol.Value[0].ToString();
 			}
 		};
-		itemQualitySymbol.SettingChanged += delegate
+		void RefreshQuality(object sender, System.EventArgs args)
 		{
 			ItemIcon.FillItemQualityCache();
-		};
-		itemQualityMax.SettingChanged += delegate
-		{
-			ItemIcon.FillItemQualityCache();
-		};
-		itemQualityNumericThreshold.SettingChanged += delegate
-		{
-			ItemIcon.FillItemQualityCache();
-		};
-		itemQualityRows.SettingChanged += delegate
-		{
-			ItemIcon.FillItemQualityCache();
-		};
-		itemQualityColumns.SettingChanged += delegate
-		{
-			ItemIcon.FillItemQualityCache();
-		};
-		ItemIcon.FillItemQualityCache();
-		itemQualityHideLvl1.SettingChanged += delegate
-		{
 			AmmoCountIcon.UpdateVisibility();
-		};
+		}
+		itemQuality.SettingChanged += RefreshQuality;
+		itemQualitySymbol.SettingChanged += RefreshQuality;
+		itemQualityMax.SettingChanged += RefreshQuality;
+		itemQualityNumericThreshold.SettingChanged += RefreshQuality;
+		itemQualityRows.SettingChanged += RefreshQuality;
+		itemQualityColumns.SettingChanged += RefreshQuality;
+		itemQualitySymbolSize.SettingChanged += RefreshQuality;
+		itemQualitySymbolColor.SettingChanged += RefreshQuality;
+		itemQualityLineSpacing.SettingChanged += RefreshQuality;
+		itemQualityCharacterSpacing.SettingChanged += RefreshQuality;
+		itemQualityIgnoreCustomSlots.SettingChanged += RefreshQuality;
+		itemQualityHideLvl1.SettingChanged += RefreshQuality;
+		ItemIcon.FillItemQualityCache();
 		inventoryOpenCloseAnimationSpeed.SettingChanged += delegate
 		{
 			SetInventoryAnimationSpeed();

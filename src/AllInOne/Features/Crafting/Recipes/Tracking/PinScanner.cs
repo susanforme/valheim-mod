@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using AllInOne.Logistics;
 using UnityEngine;
 
 namespace AllInOne.RecipePins;
@@ -11,6 +13,7 @@ internal sealed class PinScanner
 	private readonly HashSet<string> reserved = new();
 	private readonly Dictionary<string, int> totals = new();
 	private float nextCheck;
+	private int stockGeneration;
 	private Vector3 lastCenter;
 	internal int CacheSignature { get; private set; }
 
@@ -32,7 +35,8 @@ internal sealed class PinScanner
 		}
 		var player = Player.m_localPlayer;
 		var center = player.transform.position;
-		if (Time.unscaledTime < nextCheck && (lastCenter - center).sqrMagnitude < 4f) return;
+		if (stockGeneration == BaseStock.Generation && Time.unscaledTime < nextCheck && (lastCenter - center).sqrMagnitude < 4f) return;
+		stockGeneration = BaseStock.Generation;
 		nextCheck = Time.unscaledTime + PinModule.ChestScanInterval.Value;
 		lastCenter = center;
 		totals.Clear();
@@ -41,12 +45,12 @@ internal sealed class PinScanner
 
 		float range = PinModule.ChestScanRange.Value;
 		bool leaveOne = useCraftRules && ResourceRules.CraftLeaveOne;
-		var containers = useCraftRules ? CraftFromContainers.GetNearbyContainers(center)
-			: ContainerScanner.GetNearbyWithOpen(center, range);
-		foreach (var container in containers)
+		IEnumerable<Inventory> inventories = useCraftRules
+			? CraftFromContainers.MaterialBoxes(center).Select(box => box.GetInventory())
+			: LogisticsModule.Enabled && (!BaseStock.Ready || BaseStock.Inside) ? BaseStock.Read().Select(box => box.GetInventory())
+			: ContainerScanner.GetNearbyWithOpen(center, range).Select(box => box.GetInventory());
+		foreach (var inventory in inventories)
 		{
-			if (!container || !useCraftRules && (container.transform.position - center).sqrMagnitude > range * range) continue;
-			var inventory = container.GetInventory();
 			if (inventory == null || !seen.Add(inventory)) continue;
 			reserved.Clear();
 			foreach (var item in inventory.GetAllItems())

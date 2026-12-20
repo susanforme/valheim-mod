@@ -11,7 +11,42 @@ internal sealed class LineBox
     internal ZDOID Id;
     internal bool Input = true, Output = true;
     internal int Reserve;
-    internal string Item = "";
+    // Preserve the old empty/all and single-prefab encodings. Newlines were
+    // forbidden in prefab IDs, so old saves cannot be reinterpreted as lists.
+    internal const int MaxItems = 64;
+    private const int MaxFilterLength = 129 * MaxItems - 1;
+    private string filter = "";
+    internal string Item
+    {
+        get => filter;
+        set
+        {
+            filter = value;
+            Items = string.IsNullOrEmpty(value) || value.Length > MaxFilterLength
+                ? Array.Empty<string>() : value.Split(new[] { '\n' }, MaxItems + 1);
+        }
+    }
+    internal string[] Items { get; private set; } = Array.Empty<string>();
+    internal bool Accepts(string prefab) => Items.Length == 0 || Array.IndexOf(Items, prefab) >= 0;
+    internal bool ToggleItem(string id)
+    {
+        if (id == null) { Item = ""; return true; }
+        var selected = new List<string>(Items);
+        if (!selected.Remove(id))
+        {
+            if (selected.Count >= MaxItems) return false;
+            selected.Add(id);
+        }
+        Item = string.Join("\n", selected);
+        return true;
+    }
+    internal bool ValidFilter()
+    {
+        if (filter == null || filter.Length > MaxFilterLength || Items.Length > MaxItems) return false;
+        for (int i = 0; i < Items.Length; ++i)
+            if (Items[i].Length == 0 || !LineCargo.Valid(Items[i], 128) || Array.IndexOf(Items, Items[i]) != i) return false;
+        return true;
+    }
     internal LineBox Copy() => (LineBox)MemberwiseClone();
 }
 
@@ -59,12 +94,22 @@ internal sealed class LinePlan
         var boxes = new HashSet<ZDOID>();
         foreach (var box in Boxes)
             if (!nodes.Contains(box.Id) || !boxes.Add(box.Id) || box.Reserve is < 0 or > 1000000 ||
-                !LineCargo.Valid(box.Item, 128)) return false;
+                !box.ValidFilter()) return false;
         var unique = new HashSet<LineLink>();
         foreach (var edge in Links)
             if (edge.From == edge.To || !nodes.Contains(edge.From) || !nodes.Contains(edge.To) ||
                 boxes.Contains(edge.From) && boxes.Contains(edge.To) || !unique.Add(edge)) return false;
         return true;
+    }
+
+    internal const int MaxEdit = 128 * 1024;
+
+    internal void WriteEdit(ZPackage packet, bool delete)
+    {
+        // Deletion is authorized against the saved plan. Keep the wire format
+        // without resending every box filter just to identify its revision.
+        if (delete) new LinePlan { Id = Id, Revision = Revision, Name = Name, Anchor = Anchor }.Write(packet);
+        else Write(packet);
     }
 
     internal void Write(ZPackage packet)

@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Text;
 using BepInEx;
 using HarmonyLib;
 using TMPro;
@@ -180,9 +179,10 @@ internal static class ItemIcon
 			return DisplayModule.itemQualityHideCustomEquipmentSlots.Value && (IsEAQSEquipmentGrid(grid) || hideItemQuality.Contains(item));
 		}
 
+		[HarmonyPostfix]
 		[HarmonyPriority(0)]
 		[HarmonyAfter(new string[] { "Azumatt.AzuExtendedPlayerInventory", "shudnal.ExtraSlots" })]
-		private static void Postfix(InventoryGrid __instance, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
+		private static void AllInOne_UpdateGridIcons(InventoryGrid __instance, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
 		{
 			if (!DisplayModule.Enabled || ___m_inventory == null)
 			{
@@ -214,7 +214,7 @@ internal static class ItemIcon
 				UpdateItemIcon(inventoryElement.m_durability, inventoryElement.m_icon, inventoryElement.m_equiped);
 				if ((bool)inventoryElement.m_quality)
 				{
-					if (HideEquipmentSlotsQuality(__instance, allItem) || (DisplayModule.itemQualityHideLvl1.Value && allItem.m_quality < 2))
+					if (HideEquipmentSlotsQuality(__instance, allItem) || HideLowQuality(allItem))
 					{
 						inventoryElement.m_quality.text = string.Empty;
 					}
@@ -267,7 +267,7 @@ internal static class ItemIcon
 
 	private static Gradient gradient;
 
-	private static readonly Dictionary<int, string> qualityCache = new Dictionary<int, string>();
+	internal static readonly QualitySymbols Symbols = new();
 
 	private static void UpdateItemIcon(GuiBar durability, Image icon, Image equiped)
 	{
@@ -343,24 +343,21 @@ internal static class ItemIcon
 		return DisplayModule.itemQualitySymbol.Value.IsNullOrWhiteSpace() ? '★' : DisplayModule.itemQualitySymbol.Value[0];
 	}
 
-	public static void FillItemQualityCache()
-	{
-		StringBuilder stringBuilder = new StringBuilder();
-		qualityCache.Clear();
-		int num = Math.Max(1, DisplayModule.itemQualityColumns.Value);
-		int num2 = (int)Math.Min(Math.Min(Math.Max(0, DisplayModule.itemQualityMax.Value), Math.Max(0, DisplayModule.itemQualityNumericThreshold.Value)), (long)num * (long)Math.Max(0, DisplayModule.itemQualityRows.Value));
-		for (int i = 1; i <= num2; i++)
-		{
-			stringBuilder.Append(GetQualitySymbol());
-			qualityCache.Add(i, stringBuilder.ToString());
-			if (i % num == 0)
-			{
-				stringBuilder.Append("\n");
-			}
-		}
-	}
+	public static void FillItemQualityCache() =>
+		Symbols.Refresh(GetQualitySymbol(), DisplayModule.itemQualityMax.Value,
+			DisplayModule.itemQualityNumericThreshold.Value, DisplayModule.itemQualityColumns.Value,
+			DisplayModule.itemQualityRows.Value);
 
-	private static void UpdateItemQuality(TMP_Text quality, int m_quality)
+	private static bool HideLowQuality(ItemDrop.ItemData item) =>
+		DisplayModule.itemQualityHideLvl1.Value && item.m_quality < 2;
+
+	internal static bool ShowHotbarQuality(ItemDrop.ItemData item) =>
+		item?.m_shared?.m_maxQuality > 1 && item.m_quality > 0 && DisplayModule.Enabled &&
+		DisplayModule.itemQuality.Value && !HideLowQuality(item) &&
+		!(DisplayModule.itemQualityIgnoreCustomSlots.Value && global::ExtraSlots.API.IsReady() &&
+			global::ExtraSlots.API.IsItemInSlot(item));
+
+	internal static void UpdateItemQuality(TMP_Text quality, int m_quality, bool compact = false)
 	{
 		if (!quality || !quality.enabled)
 		{
@@ -383,8 +380,8 @@ internal static class ItemIcon
 		}
 		else
 		{
-			string value;
-			bool flag = qualityCache.TryGetValue(m_quality, out value);
+			string value = compact ? null : Symbols.Stars(m_quality);
+			bool flag = value != null;
 			float value2 = DisplayModule.itemQualitySymbolSize.Value;
 			quality.text = (flag ? value : $"{m_quality}<size={value2.ToString(CultureInfo.InvariantCulture)}>{GetQualitySymbol()}</size>");
 			quality.textWrappingMode = TextWrappingModes.PreserveWhitespaceNoWrap;

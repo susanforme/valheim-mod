@@ -89,7 +89,7 @@ public class Localizer
 	public static void Load(BaseUnityPlugin owner)
 	{
 		if (!Plugins.Contains(owner)) Plugins.Add(owner);
-		LoadLocalization(Localization.instance, Localization.instance.GetSelectedLanguage());
+		ValheimCommon_LoadLocalization(Localization.instance, Localization.instance.GetSelectedLanguage());
 	}
 
 	private static void MergeTranslation(Dictionary<string, string> destination, string data, string source)
@@ -166,7 +166,8 @@ public class Localizer
 		return dictionary;
 	}
 
-	private static void LoadLocalization(Localization __instance, string language)
+	[HarmonyPostfix]
+	private static void ValheimCommon_LoadLocalization(Localization __instance, string language)
 	{
 		if (!localizationLanguage.Remove(__instance))
 		{
@@ -184,7 +185,9 @@ public class Localizer
 		{
 			UpdatePlaceholderText(__instance, key);
 		}
-		if (__instance == Localization.instance) ValheimCommon.ConfigLabels.Apply(language);
+		// LoadCSV runs inside the Localization constructor. Calling the lazy
+		// instance getter here can recursively construct another singleton.
+		if (__instance == Localization.m_instance) ValheimCommon.ConfigLabels.Apply(language);
 	}
 
 	private static void MergePlugin(BaseUnityPlugin plugin, string language, Dictionary<string, string> texts)
@@ -222,7 +225,7 @@ public class Localizer
 		localizationLanguage = new ConditionalWeakTable<Localization, string>();
 		localizationObjects = new List<WeakReference<Localization>>();
 		fileExtensions = new string[2] { ".json", ".yml" };
-		new Harmony("org.bepinex.helpers.LocalizationManager").Patch(AccessTools.DeclaredMethod(typeof(Localization), "LoadCSV"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Localizer), "LoadLocalization")));
+		new Harmony("org.bepinex.helpers.LocalizationManager").Patch(AccessTools.DeclaredMethod(typeof(Localization), "LoadCSV"), null, new HarmonyMethod(AccessTools.DeclaredMethod(typeof(Localizer), nameof(ValheimCommon_LoadLocalization))));
 	}
 
 	public static byte[] ReadEmbeddedFileBytes(string resourceFileName, Assembly containingAssembly = null)

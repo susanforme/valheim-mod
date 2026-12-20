@@ -20,6 +20,7 @@ internal static class BuildingDomain
 		PlanningModule.Initialize(plugin);
 		TerrainTools.LandscapeTools.Initialize(plugin);
 		PieceCatalog.Initialize();
+		TemporaryTorch.Initialize();
 		BuildMenu.MenuModule.Initialize();
 		TerrainTools.TerrainModule.Initialize();
 		Furniture.MoveModule.Initialize();
@@ -31,6 +32,7 @@ internal static class BuildingDomain
 	internal static bool IsServerPatch(Type type) =>
 		type.Namespace is "AllInOne.BuildMenu.Hammers" or "AllInOne.TerrainTools" or "BuildingPieces"
 		|| type.Namespace?.StartsWith("BuildingPieces.", StringComparison.Ordinal) == true
+		|| type == typeof(TorchAuthority)
 		|| type == typeof(Patch_WearNTear_HaveSupport) || type == typeof(Furniture.SyncMovedPiece)
 		|| type == typeof(Patch_Location_IsInsideNoBuildLocation) || type == typeof(Patch_CraftingStation_GetExtensions);
 
@@ -48,6 +50,7 @@ internal static class BuildingDomain
 			if (scene) BuildingCatalog.TablesChanged();
 		}
 		PieceCatalog.Tick();
+		TemporaryTorch.Tick();
 		TerrainTools.LandscapeTools.Tick();
 		TerrainTools.TerrainModule.Tick();
 		BuildMenu.MenuModule.Tick();
@@ -116,6 +119,7 @@ internal static class BuildingDomain
 		if (!Settings.Dedicated) ExtraSnapsPlugin.Instance?.SetActive(false);
 		placementEnabled = false;
 		BuildTilt.Reset();
+		TemporaryTorch.Shutdown();
 		Furniture.MoveModule.Shutdown();
 		TerrainTools.TerrainModule.Shutdown();
 		BuildMenu.MenuModule.Shutdown();

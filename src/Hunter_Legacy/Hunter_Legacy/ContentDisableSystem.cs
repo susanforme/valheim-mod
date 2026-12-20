@@ -29,7 +29,12 @@ internal static class ContentDisableSystem
 		ConfigEntry<Hunter_LegacyPlugin.Toggle> DemonHunterSet = bind("Content - Armor", "Enable Demon Hunter Set", Hunter_LegacyPlugin.Toggle.On, "Controls crafting availability for this content group.");
 		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => DemonHunterSet.Value == Hunter_LegacyPlugin.Toggle.On, new string[5] { "ArmorDemonHunterChest_DO", "ArmorDemonHunterLegs_DO", "ArmorDemonHunterHelmet_DO", "ArmorDemonHunterQuiver_DO", "ArmorDemonHunterTrinket_DO" });
 		ConfigEntry<Hunter_LegacyPlugin.Toggle> Slingshots = bind("Content - Weapons", "Enable Slingshots", Hunter_LegacyPlugin.Toggle.On, "Controls crafting availability for this content group.");
-		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => Slingshots.Value == Hunter_LegacyPlugin.Toggle.On, new string[9] { "SlingshotMeadows_DO", "SlingshotBlackforest_DO", "SlingshotSwamp_DO", "SlingshotPlains_DO", "SlingshotAshlands_DO", "PelletStone_DO", "PelletObsidian_DO", "PelletMarble_DO", "PelletGrausten_DO" });
+		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => Slingshots.Value == Hunter_LegacyPlugin.Toggle.On, new[]
+		{
+			"SlingshotWood_DO", "SlingshotCorewood_DO", "SlingshotElderbark_DO", "SlingshotBlackmetal_DO", "SlingshotFlametal_DO",
+			"SlingshotMeadows_DO", "SlingshotBlackforest_DO", "SlingshotSwamp_DO", "SlingshotPlains_DO", "SlingshotAshlands_DO",
+			"PelletStone_DO", "PelletObsidian_DO", "PelletMarble_DO", "PelletGrausten_DO"
+		});
 		ConfigEntry<Hunter_LegacyPlugin.Toggle> EvoBows = bind("Content - Weapons", "Enable EVO Bows", Hunter_LegacyPlugin.Toggle.On, "Controls crafting availability for this content group.");
 		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => EvoBows.Value == Hunter_LegacyPlugin.Toggle.On, new string[9] { "BowEvoCoreAshlandsBlood_DO", "BowEvoCoreAshlandsNature_DO", "BowEvoCoreAshlandsLightning_DO", "BowEvoCoreMistlands_DO", "BowEvoCorePlains_DO", "BowEvoCoreMountain_DO", "BowEvoCoreSwamp_DO", "BowEvoCoreBlackforest_DO", "EternalBowstring_DO" });
 		ConfigEntry<Hunter_LegacyPlugin.Toggle> EvoCrossbows = bind("Content - Weapons", "Enable EVO Crossbows", Hunter_LegacyPlugin.Toggle.On, "Controls crafting availability for this content group.");
@@ -45,7 +50,11 @@ internal static class ContentDisableSystem
 		ConfigEntry<Hunter_LegacyPlugin.Toggle> StandaloneCrossbows = bind("Content - Weapons", "Enable Standalone Crossbows", Hunter_LegacyPlugin.Toggle.On, "Controls crafting availability for this content group.");
 		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => StandaloneCrossbows.Value == Hunter_LegacyPlugin.Toggle.On, new string[1] { "CrossbowDemonHunter_DO" });
 		ConfigEntry<Hunter_LegacyPlugin.Toggle> WristCrossbows = bind("Content - Weapons", "Enable Wrist Crossbows", Hunter_LegacyPlugin.Toggle.On, "Controls crafting availability for this content group.");
-		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => WristCrossbows.Value == Hunter_LegacyPlugin.Toggle.On, new string[4] { "OffhandCrossbowBlackforest_DO", "OffhandCrossbowMountain_DO", "OffhandCrossbowMistlands_DO", "OffhandCrossbowAshlands_DO" });
+		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => WristCrossbows.Value == Hunter_LegacyPlugin.Toggle.On, new[]
+		{
+			"OffhandCrossbowBronze_DO", "OffhandCrossbowSilver_DO", "OffhandCrossbowRepeating_DO", "OffhandCrossbowDualshot_DO",
+			"OffhandCrossbowBlackforest_DO", "OffhandCrossbowMountain_DO", "OffhandCrossbowMistlands_DO", "OffhandCrossbowAshlands_DO"
+		});
 		ConfigEntry<Hunter_LegacyPlugin.Toggle> CustomAmmunition = bind("Content - Weapons", "Enable Custom Ammunition", Hunter_LegacyPlugin.Toggle.On, "Controls crafting availability for this content group.");
 		ValheimCommon.ContentRules.Register(Hunter_LegacyPlugin.ConfigSync, () => CustomAmmunition.Value == Hunter_LegacyPlugin.Toggle.On, new string[11]
 		{

@@ -13,6 +13,7 @@ internal static class StorageDomain
 	internal static void Initialize()
 	{
 		ChestModule.Initialize();
+		Settings.File.SettingChanged += StockEvents.RulesChanged;
 		LogisticsModule.Bind();
 		GroundStorage.Bind();
 		CargoExtras.Bind();
@@ -32,7 +33,7 @@ internal static class StorageDomain
 	}
 
 	internal static bool IsServerPatch(Type type) =>
-		type.Namespace == typeof(ChestModule).Namespace || type == typeof(LogisticsLocks) ||
+		type.Namespace == typeof(ChestModule).Namespace || type == typeof(LogisticsLocks) || type == typeof(StockEvents) ||
 		type == typeof(CargoExtras) || type == typeof(Patch_Container_Awake_Register) || type == typeof(ContainerPatch);
 
 	internal static void Tick()
@@ -41,6 +42,8 @@ internal static class StorageDomain
 		ChestModule.Tick();
 		GroundStorage.Tick();
 		LogisticsAuthority.Tick();
+		StockEvents.Tick();
+		BaseStock.Tick();
 		Signs.SignModule.Tick();
 	}
 
@@ -55,16 +58,23 @@ internal static class StorageDomain
 
 	internal static void ResetSession()
 	{
+		KeptItems.Clear();
 		StorageTransfers.ResetSession();
 		ChestHandoff.Reset();
 		ContainerScanner.Reset();
 		ChestModule.ResetSession();
+		StockEvents.Reset();
+		BaseStock.Reset();
 		LogisticsAuthority.Reset();
 		if (!Settings.Dedicated) { TrashDialog.Cancel(); GridSelection.Clear(); NearbyStorageWindow.Close(); }
 	}
 
 	internal static void Shutdown()
 	{
+		KeptItems.Clear();
+		StockEvents.Reset();
+		BaseStock.Reset();
+		Settings.File.SettingChanged -= StockEvents.RulesChanged;
 		FoodBarrelRules.Shutdown();
 		if (!Settings.Dedicated) { TrashDialog.Cancel(); GridSelection.Clear(); NearbyStorageWindow.Close(); }
 		Loc.Changed -= ButtonRenderer.RefreshLabels;

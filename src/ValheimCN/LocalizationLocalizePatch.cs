@@ -6,19 +6,21 @@ namespace ValheimCN;
 [HarmonyPatch(typeof(Localization), "Localize", new Type[] { typeof(string) })]
 internal static class LocalizationLocalizePatch
 {
-	private static void Prefix(Localization __instance, Localization ___m_instance, ref string text)
+	[HarmonyPrefix]
+	private static void ValheimCN_Localize(Localization __instance, Localization ___m_instance, ref string text)
 	{
 		try
 		{
 			if (CllcLocalization.IsEnglishAliasTable(__instance, ___m_instance))
 				return;
+			// The tooltip source is keyed by the original string, before any row replacement.
+			text = ItemTooltipPatch.TranslateDescription(text);
 			if (!string.IsNullOrEmpty(text))
 			{
 				// Crafting localizes both the item name and the full tooltip here. Resolve shipyard data before UI attribution.
 				text = PrefabDisplayText.TryTranslateShipyardRecipe(text)
 					?? (text[0] == '$' && LocEngine.ShouldTranslate() ? PrefabDisplayText.TryTranslate(text) : null) ?? text;
 			}
-			text = ItemTooltipPatch.TranslateDescription(text);
 			text = LocEngine.ReplaceDeclaredTokens(text);
 		}
 		catch

@@ -24,7 +24,7 @@ namespace BuildingPieces.Functions
 			[HarmonyPrefix]
 			[HarmonyPriority(Priority.High)]
 			[HarmonyPatch("RemovePiece")]
-			internal static bool RemovePiecePrefix(Player __instance, ref bool __result)
+			internal static bool AllInOne_RemovePiece(Player __instance, ref bool __result)
 			{
 				if (PackSettings.Dedicated || __instance != Player.m_localPlayer || !GameCamera.instance) return true;
 				PieceTable buildPieces = __instance.GetRightItem()?.m_shared.m_buildPieces;
@@ -41,6 +41,11 @@ namespace BuildingPieces.Functions
 						if (!PieceTableManager.CanToolRemovePiece(buildPieces, componentInParent))
 						{
 							__result = false;
+							return false;
+						}
+						if (componentInParent.TryGetComponent<TorchView>(out _))
+						{
+							__result = componentInParent.m_nview && PrefabAuthority.RequestRemoval(componentInParent.m_nview);
 							return false;
 						}
 						if (PiecePrefabRegistry.IsManaged(componentInParent))

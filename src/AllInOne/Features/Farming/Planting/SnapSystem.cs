@@ -491,8 +491,8 @@ internal static class SnapSystem
 			valueOrDefault = _lastGhostRotation;
 			PlacementState.SavedBaseRotation = valueOrDefault;
 		}
-		Vector3 basePosition = (PlacementState.PlacementGhost.transform.position = snap.pos);
-		PlacementState.BasePosition = basePosition;
+		// Keep the native hit on the root until the grid projects its final coordinates.
+		PlacementState.BasePosition = new Vector3(snap.pos.x, PlacementState.BasePosition.y, snap.pos.z);
 		PlacementState.SnapDirection = (snap.origin - snap.pos).normalized;
 	}
 

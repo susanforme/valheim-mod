@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using ServerSync;
 using UnityEngine;
@@ -15,7 +16,9 @@ public static class ContentRules
     private static readonly Dictionary<string, List<Func<bool>>> Items = new(StringComparer.Ordinal);
     private static readonly Dictionary<string, List<Func<bool>>> Pieces = new(StringComparer.Ordinal);
     private static readonly Dictionary<PieceTable, List<GameObject>> HiddenPieces = new();
-    private static readonly List<Recipe> HiddenRecipes = new();
+    // CopyOtherDB shares the list between instances. Keep its hidden entries
+    // through the handoff, without retaining recipe lists from previous worlds.
+    private static readonly ConditionalWeakTable<List<Recipe>, List<Recipe>> HiddenRecipes = new();
     private static ObjectDB database;
 
     public static void Register(ConfigSync sync, Func<bool> enabled, IEnumerable<string> items = null, IEnumerable<string> pieces = null)
@@ -43,23 +46,20 @@ public static class ContentRules
 
     [HarmonyPostfix, HarmonyPatch(typeof(ObjectDB), "Awake")]
     [HarmonyAfter("org.bepinex.helpers.PieceManager", "org.bepinex.helpers.ItemManager")]
-    private static void OnAwake(ObjectDB __instance) => Apply(__instance);
+    private static void ValheimCommon_OnAwake(ObjectDB __instance) => Apply(__instance);
 
     [HarmonyPostfix, HarmonyPatch(typeof(ObjectDB), "CopyOtherDB")]
     [HarmonyAfter("org.bepinex.helpers.PieceManager", "org.bepinex.helpers.ItemManager")]
-    private static void OnCopy(ObjectDB __instance) => Apply(__instance);
+    private static void ValheimCommon_OnCopy(ObjectDB __instance) => Apply(__instance);
 
     public static void Refresh() => Apply(database);
 
     private static void Apply(ObjectDB db)
     {
         if (!db) return;
-        if (!ReferenceEquals(database, db))
-        {
-            HiddenRecipes.Clear();
-            database = db;
-        }
-        Filter(db.m_recipes, HiddenRecipes, r => r.m_item && IsItemDisabled(Utils.GetPrefabName(r.m_item.gameObject)));
+        database = db;
+        Filter(db.m_recipes, HiddenRecipes.GetOrCreateValue(db.m_recipes),
+            r => r.m_item && IsItemDisabled(Utils.GetPrefabName(r.m_item.gameObject)));
         var tables = new HashSet<PieceTable>();
         foreach (var item in db.m_items)
         {

@@ -27,6 +27,14 @@ internal static class ContainerScanner
 	}
 	internal static void Invalidate() => Index.Invalidate();
 
+	internal static Container Resolve(ZDOID id)
+	{
+		var scene = ZNetScene.instance;
+		var obj = scene ? scene.FindInstance(id) : null;
+		var box = obj ? obj.GetComponentInChildren<Container>(true) : null;
+		return box && box.m_nview && box.m_nview.IsValid() && box.m_nview.GetZDO().m_uid == id ? box : null;
+	}
+
 	// Only a broad phase. Never retain or mutate this list. Each operation must
 	// still check the exact radius, current actor and its own container rules.
 	internal static List<Container> Candidates(Vector3 center, float range)

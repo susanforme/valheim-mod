@@ -8,7 +8,7 @@ namespace AllInOne.MultiUser;
 
 // Direct peer connections authenticate both legs of the exchange. A client cannot
 // address another player with a forged permit or fabricate a successful withdrawal.
-internal static class ChestAuthority
+internal static partial class ChestAuthority
 {
 	private enum Message : byte { Request, Apply, Reject, Reply, Query, Probe, Acknowledge, Forget }
 	private sealed class Route
@@ -40,6 +40,7 @@ internal static class ChestAuthority
 		Connections.Clear();
 		Pending.Clear();
 		Undelivered.Clear();
+		Cleanup.Clear();
 		Work.Clear();
 		lastPermit = serial = 0;
 		nextDiagnostic = 0;
@@ -49,7 +50,9 @@ internal static class ChestAuthority
 	{
 		var net = ZNet.instance;
 		Connections.Activate();
-		if (!net.IsServer() || Pending.Count == 0) return;
+		if (!net.IsServer()) return;
+		Cleanup.Tick(Time.unscaledTime, Retire);
+		if (Pending.Count == 0) return;
 		Work.Clear();
 		Work.AddRange(Pending.Keys);
 		foreach (var token in Work)
@@ -68,9 +71,6 @@ internal static class ChestAuthority
 			}
 		}
 	}
-
-	private static bool Committed(ZDO chest, string token) => chest != null && chest.IsValid() &&
-		chest.GetString(SaveKeys.ChestReceipts).Contains(token);
 
 	private static ZPackage Packet(Message kind, ZDOID id, string token)
 	{
@@ -102,14 +102,16 @@ internal static class ChestAuthority
 		return true;
 	}
 
-	internal static bool Submit(ZDO chest, string token, ChestOrder order)
+	internal static bool Submit(ZDOID id, int revision, string token, ChestOrder order)
 	{
-		var packet = Packet(Message.Request, chest.m_uid, token);
+		var packet = Packet(Message.Request, id, token);
 		packet.Write(++serial);
-		packet.Write((int)chest.OwnerRevision);
+		packet.Write(revision);
 		order.Write(packet);
 		return ToServer(packet);
 	}
+
+	internal static void Acknowledge(ZDOID id, string token) => ToServer(Packet(Message.Acknowledge, id, token));
 
 	internal static void Query(ZDOID id, string token) => ToServer(Packet(Message.Query, id, token));
 
@@ -147,7 +149,14 @@ internal static class ChestAuthority
 						else if (zdo.IsOwner()) ZDOMan.instance.ForceSendZDO(id);
 						break;
 					case Message.Forget:
-						if (Committed(zdo, token) && zdo.IsOwner()) Forget(zdo, token);
+						if (Committed(zdo, token) && zdo.IsOwner())
+						{
+							Forget(zdo, token);
+							ZDOMan.instance.ForceSendZDO(id);
+						}
+						break;
+					case Message.Acknowledge:
+						Client.ChestTransfers.Confirmed(id, token);
 						break;
 					case Message.Reply:
 						var result = ChestResult.Read(packet);
@@ -169,10 +178,9 @@ internal static class ChestAuthority
 				!token.StartsWith(user.ToString("X16"), StringComparison.Ordinal)) return;
 			if (message == Message.Acknowledge)
 			{
+				if (Pending.ContainsKey(token)) return;
 				if (Undelivered.TryGetValue(token, out var delivered) && delivered == id) Undelivered.Remove(token);
-				if (!Committed(zdo, token)) return;
-				if (zdo.IsOwner()) Forget(zdo, token);
-				else Send(net.GetPeer(zdo.GetOwner())?.m_rpc, Packet(Message.Forget, id, token));
+				BeginCleanup(id, token, rpc, Time.unscaledTime);
 				return;
 			}
 			if (message != Message.Request && message != Message.Query) return;
@@ -181,6 +189,9 @@ internal static class ChestAuthority
 				if (waiting.Chest == id) waiting.Requester = rpc;
 				return;
 			}
+			// A reconnect can ask about a prepared craft before its ownership
+			// handoff finishes. A missing receipt is not yet a rejection.
+			if (message == Message.Query && Logistics.LogisticsModule.Reserved(zdo)) return;
 			bool completed = Committed(zdo, token) || Undelivered.TryGetValue(token, out var committed) && committed == id;
 			if (message == Message.Query || completed)
 			{
@@ -197,7 +208,8 @@ internal static class ChestAuthority
 			var order = ReadOrder(packet);
 			// Even an exclusive chest routes a multi-drag through the server.
 			// With sharing off, only its actual owner may submit it.
-			if (ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected)
+			if (ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected &&
+				!(order.Warehouse && Logistics.BaseStock.ServerClaimed(rpc, zdo, expected)))
 			{
 				Reply(rpc, id, token, false, Failure.Busy);
 				return;
@@ -209,6 +221,10 @@ internal static class ChestAuthority
 				Reply(rpc, id, token, false, failure);
 				return;
 			}
+			// The game can release a loaded chest as a peer crosses a sector.
+			// Only the server may take an unowned warehouse order after validation.
+			if (order.Warehouse && ChestRequests.CanClaim(zdo) && !InFlight(id))
+				zdo.SetOwner(ZNet.GetUID());
 			if (zdo.IsOwner())
 			{
 				Reply(rpc, id, token, Commit(zdo, token, user, order));
@@ -332,19 +348,22 @@ internal static class ChestAuthority
 		return true;
 	}
 
+	internal static bool AreaBox(Logistics.LogisticsWorld.Box box) =>
+		box.Prefab.GetComponent<Piece>() ? box.Record.GetLong(ZDOVars.s_creator) != 0 ||
+			StorageSettings.QuickStackRestockConfig.AllowAreaStackingToPhysicalNonPlayerBuiltContainers.Value :
+			box.Prefab.m_name == "piece_chest_drawer" ||
+			StorageSettings.QuickStackRestockConfig.AllowAreaStackingToNonPhysicalContainers.Value;
+
 	private static bool WarehouseAreaAllowed(Logistics.LogisticsWorld.Box box, ChestOrder order)
 	{
-		if (!CompatibilitySupport.AllowAreaStackingRestocking()) return false;
-		if (box.Prefab.GetComponent<Piece>() ? box.Record.GetLong(ZDOVars.s_creator) == 0 &&
-			!StorageSettings.QuickStackRestockConfig.AllowAreaStackingToPhysicalNonPlayerBuiltContainers.Value :
-			box.Prefab.m_name != "piece_chest_drawer" &&
-			!StorageSettings.QuickStackRestockConfig.AllowAreaStackingToNonPhysicalContainers.Value) return false;
+		if (!CompatibilitySupport.AllowAreaStackingRestocking() || !AreaBox(box)) return false;
 		if (order.Kind == ActionKind.Take)
 			return StorageSettings.RestockConfig.RestockFromNearbyRange.Value > 0 &&
 				order.Expected?.m_shared.m_maxStackSize > 1 && order.Expected.m_customData.Count == 0 &&
 				(!StorageSettings.RestockConfig.RestockOnlyAmmoAndConsumables.Value ||
 					order.Expected.m_shared.m_itemType is ItemDrop.ItemData.ItemType.Ammo or ItemDrop.ItemData.ItemType.Consumable);
 		return StorageSettings.QuickStackConfig.QuickStackToNearbyRange.Value > 0 &&
+			WarehouseDeposit.CanBulkStore(order.Offer) &&
 			Logistics.GroundStorage.Allows(box.Record, order.Offer) &&
 			(!CompatibilitySupport.TryGetRestrictedContainer(box.Prefab.m_name, out var restricted) ||
 				restricted == order.Offer.m_dropPrefab.name);
@@ -411,7 +430,6 @@ internal static class ChestAuthority
 
 	private static void Deliver(ZDOID chest, string token, bool success, Failure reason)
 	{
-		if (!Settings.Dedicated && Client.ChestTransfers.Resolve(chest, token, success, reason) && success)
-			ToServer(Packet(Message.Acknowledge, chest, token));
+		if (!Settings.Dedicated) Client.ChestTransfers.Resolve(chest, token, success, reason);
 	}
 }

@@ -1,11 +1,68 @@
 using AllInOne;
 using AllInOne.CommunityPatch;
 using UnityEngine;
+using TorchDecision = AllInOne.TorchReceipts.Result;
 
 void Check(bool ok, string description)
 {
     if (!ok) throw new InvalidOperationException(description);
 }
+
+var torches = new TorchLifetime<int>();
+var destroyed = new List<int>();
+void DestroyTorch(int id)
+{
+    Check(!torches.Contains(id), "removed before the unload guard runs");
+    destroyed.Add(id);
+}
+long minute = TimeSpan.TicksPerMinute;
+torches.Add(1, 41, 10 * minute, DestroyTorch);
+torches.Add(2, 42, minute, DestroyTorch);
+Check(TorchLifetime<int>.SecondsLeft(10 * minute, 88 * TimeSpan.TicksPerSecond) == 512, "late join 08:32");
+Check(TorchLifetime<int>.SecondsLeft(minute, minute - 1) == 1 &&
+    TorchLifetime<int>.SecondsLeft(minute, minute + 1) == 0, "round up, clamp at expiry");
+torches.Expire(minute, DestroyTorch);
+Check(torches.Contains(1) && destroyed.SequenceEqual([2]), "a new duration must not change existing deadlines");
+Check(!torches.Remove(2, DestroyTorch), "no second removal after expiry");
+for (int i = 3; i <= 22; ++i) torches.Add(i, 42, 10 * minute, DestroyTorch);
+torches.Add(23, 42, 2 * minute, DestroyTorch);
+Check(torches.Count == 21 && destroyed.SequenceEqual([2, 3]) && torches.Contains(1), "cap is per player");
+Check(torches.Remove(1, DestroyTorch) && !torches.Remove(1, DestroyTorch), "simultaneous hammer removal");
+torches.Expire(10 * minute, DestroyTorch);
+Check(torches.Count == 0 && destroyed.Distinct().Count() == 23 && destroyed.Count == 23, "one cleanup per torch");
+torches.Add(24, 41, minute, DestroyTorch);
+torches.Clear();
+torches.Expire(2 * minute, DestroyTorch);
+Check(torches.Count == 0 && destroyed.Count == 23, "never destroy prior session IDs");
+Console.WriteLine("Temporary torch deadlines, player caps, removal and session reset passed.");
+
+// The server must remember the decision across disconnects independently
+// of whether the corresponding nonpersistent torch is still in the scene.
+var receipts = new TorchReceipts();
+int lit = 0;
+bool SpawnTorch() { ++lit; return true; }
+var granted = receipts.Grant(41);
+Check(receipts.Resolve(42, granted, true, SpawnTorch) == TorchDecision.Unknown && lit == 0, "wrong character");
+Check(receipts.Resolve(41, granted, true, SpawnTorch) == TorchDecision.Placed && lit == 1, "paid torch");
+Check(receipts.Resolve(41, granted, true, SpawnTorch) == TorchDecision.Placed && lit == 1, "duplicate commit");
+Check(receipts.Resolve(41, granted, false, SpawnTorch) == TorchDecision.Placed && lit == 1, "lost reply and reconnect");
+var revoked = receipts.Grant(41);
+Check(receipts.Resolve(41, revoked, true, () => false) == TorchDecision.Rejected,
+    "server disabled the recipe or revoked access after grant");
+Check(receipts.Resolve(41, revoked, true, SpawnTorch) == TorchDecision.Rejected && lit == 1,
+    "reenabling the recipe must not revive a rejected commit");
+var timedOut = receipts.Grant(41);
+receipts.Acknowledge(41, granted);
+Check(receipts.Resolve(41, timedOut, false, SpawnTorch) == TorchDecision.Rejected, "expired permit must refund");
+Check(receipts.Resolve(41, timedOut, true, SpawnTorch) == TorchDecision.Rejected && lit == 1, "late commit after refund");
+receipts.Acknowledge(41, timedOut);
+Check(receipts.Resolve(41, timedOut, false, SpawnTorch) == TorchDecision.Unknown, "acknowledged refund cannot replay");
+var disconnected = receipts.Grant(41);
+Check(receipts.Resolve(41, disconnected, false, SpawnTorch) == TorchDecision.Rejected && lit == 1,
+    "disconnect before commit must not spawn");
+receipts.Clear();
+Check(receipts.Resolve(41, disconnected, false, SpawnTorch) == TorchDecision.Unknown, "prior session cannot manufacture refunds");
+Console.WriteLine("Temporary torch settlement, late commits, duplicate replies and reconnect queries passed.");
 
 var batch = new CreationBudget(4, 12);
 batch.Start(100, .5);

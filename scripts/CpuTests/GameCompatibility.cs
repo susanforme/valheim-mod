@@ -65,6 +65,7 @@ static class GameCompatibility
         }
         System.Console.WriteLine($"Compatibility: {references} references, {patches} Harmony bindings in {names.Count} assemblies.");
         var assembly = AssemblyLoadContext.GetLoadContext(typeof(GameCompatibility).Assembly).LoadFromAssemblyPath(path);
+        CheckUpgrade(assembly);
         CheckStations(assembly);
         CheckChestItems(assembly);
         CheckPickupReach(assembly);
@@ -128,6 +129,12 @@ static class GameCompatibility
             ("SpawnZoneBudget", false), ("SceneCreation", false), ("PartyLookup", false) })
             if ((bool)owns.Invoke(null, new object[] { plugin.GetType("AllInOne.CommunityPatch." + type, true) }) != debugOnly)
                 throw new Exception("Incorrect registration scope for " + type);
+        var stock = plugin.GetType("AllInOne.Logistics.StockEvents", true);
+        if (Method("StorageDomain", "IsServerPatch").Invoke(null, [stock]) is not true ||
+            !Method("Logistics.StockEvents", "AllInOne_Removing").IsDefined(typeof(HarmonyPrefix)) ||
+            new[] { "AllInOne_LocalWrite", "AllInOne_Replicated", "AllInOne_Owner" }.Any(name =>
+                !Method("Logistics.StockEvents", name).IsDefined(typeof(HarmonyPostfix))))
+            throw new Exception("Dedicated stock event hooks are not registered");
         var wear = Method("CommunityPatch.Client.BuildingBatch", "AllInOne_Health");
         var rescue = Method("Terrain.Caves.Patches.Character_UnderWorldCheck_Patch", "AllInOne_CheckTerrain");
         var ray = Method("Terrain.Caves.Patches.Player_PieceRayTest_Patch", "AllInOne_PieceRayTest");
@@ -174,9 +181,38 @@ static class GameCompatibility
         }
     }
 
+    static void CheckUpgrade(Assembly plugin)
+    {
+        const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
+        var upgrade = plugin.GetType("AllInOne.InventoryFeatures.UpgradeEquipment", true);
+        using var game = ModuleDefinition.ReadModule(typeof(InventoryGui).Assembly.Location);
+        var craft = game.GetType("InventoryGui").Methods.Single(m => m.Name == "DoCrafting");
+        var calls = craft.Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().Select(m => m.Name).ToList();
+        int unequip = calls.IndexOf("UnequipItem");
+        if (!upgrade.GetMethod("AllInOne_CaptureUpgrade", hidden).IsDefined(typeof(HarmonyPrefix)) ||
+            !upgrade.GetMethod("AllInOne_RestoreUpgrade", hidden).IsDefined(typeof(HarmonyFinalizer)) ||
+            unequip < 0 || calls.IndexOf("RemoveItem", unequip) < 0 || calls.IndexOf("AddItem", unequip) < 0)
+            throw new Exception("Recheck the equipment replacement path in InventoryGui.DoCrafting.");
+    }
+
     static void CheckStations(Assembly plugin)
     {
         const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
+        var recovery = plugin.GetType("AllInOne.Flora.CropRecovery", true);
+        var farming = plugin.GetType("AllInOne.FarmingModule", true).GetMethod("ServerPatch", hidden);
+        if (farming.Invoke(null, [recovery]) is not true ||
+            !recovery.GetMethod("AllInOne_QueueCrop", hidden).IsDefined(typeof(HarmonyPostfix)) ||
+            typeof(ZNetScene).GetMethod("CreateObject", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance,
+                null, [typeof(ZDO)], null)?.ReturnType != typeof(UnityEngine.GameObject))
+            throw new Exception("Loaded crops must be checked on clients and dedicated servers.");
+        var ore = plugin.GetType("AllInOne.Stations.ManualOre", true);
+        var feed = plugin.GetType("AllInOne.CraftFromContainers+Smelter_OnAddOre_Patch", true);
+        var server = plugin.GetType("AllInOne.Production", true).GetMethod("IsServerPatch", hidden);
+        if (server.Invoke(null, [ore]) is not true || server.Invoke(null, [feed]) is not false ||
+            ore.GetField("Peers", hidden)?.FieldType.GetGenericTypeDefinition().FullName != "AllInOne.PeerChannel`1" ||
+            !ore.GetMethod("AllInOne_ValidateOre", hidden).IsDefined(typeof(HarmonyPrefix)) ||
+            !feed.GetMethod("AllInOne_AddOre").IsDefined(typeof(HarmonyPrefix)))
+            throw new Exception("Furnace input dispatch must run on the owner and keep manual input client-side.");
         var rename = plugin.GetType("AllInOne.StationRename", true).GetMethod("AllInOne_RenameStation", hidden);
         var harvest = plugin.GetType("AllInOne.Planting.AreaHarvest", true).GetMethod("AllInOne_AreaHarvest", hidden);
         if (!rename.IsDefined(typeof(HarmonyPrefix)) || !harvest.IsDefined(typeof(HarmonyPrefix)) ||
@@ -292,13 +328,13 @@ static class GameCompatibility
         var reading = order.GetMethod("ReadingTransfer", hidden);
         foreach (bool marked in new[] { false, true })
         {
-            var item = new ItemDrop.ItemData { m_stack = 11, m_cheated = marked, m_pickedUp = true };
+            var item = new ItemDrop.ItemData { m_stack = 11, m_cheated = marked, m_pickedUp = true, m_gridPos = new Vector2i(4, 2) };
             item.m_customData.Add("test", "warehouse");
             var packet = new ZPackage();
             item.Save(packet);
             packet.SetPos(0);
             var (_, restored) = ((int, ItemDrop.ItemData))read.Invoke(null, [packet]);
-            if (restored.m_cheated != marked || !restored.m_pickedUp || restored.m_stack != 11 ||
+            if (restored.m_cheated != marked || !restored.m_pickedUp || restored.m_stack != 11 || restored.m_gridPos != item.m_gridPos ||
                 restored.m_customData["test"] != "warehouse" || packet.GetPos() != packet.Size() ||
                 (bool)reading.Invoke(null, [packet]))
                 throw new Exception("Chest transfer did not preserve the installed game's item format.");
@@ -387,6 +423,8 @@ static class GameCompatibility
                     throw new Exception("Dangling branch in " + method);
             count++;
         }
+        Verify(typeof(InventoryGui), "DoCrafting", "CraftFromContainers+PrepareCraft", "AllInOne_CraftDebit", "ConsumeAlternative");
+        Verify(typeof(ZDOMan), "LoadChunks", "CommunityPatch.WorldLoading", "AllInOne_ChunkCode", "Open", "Index", "Register");
         Verify(typeof(InventoryGui), "UpdateContainer", "Display.ChestHoverText+ChestTitle", "AllInOne_ChestTitle", "Title");
         Verify(typeof(Pickable), "RPC_Pick", "Planting.HarvestDelivery", "AllInOne_PickEffect", "EffectActor");
         Verify(typeof(Player), "UpdatePlacementGhost", "Patch_Player_UpdatePlacementGhost_Tilt", "AllInOne_TiltRotation", "Euler");

@@ -77,16 +77,40 @@ static class Bindings
             if (patched.Count(op => op.operand is MethodInfo { Name: "PickupLimit" }) != 1)
                 throw new Exception("Auto-pickup weight check missing");
         }
-        // Reassess caching if walking ever repeats a hash within one update.
+        // Verify the whole rewrite, including rejection of partial/unsafe matches.
         {
             const string method = "LoadChunks";
             var load = QueryHooks.Unique(typeof(ZDOMan), method);
-            var (_, inputLoad) = Read(load, new DynamicMethod(method, typeof(void), Type.EmptyTypes));
-            var rewritten = Apply(typeof(WorldLoading), "ChunkCode", inputLoad, load);
-            var calls = rewritten.Select(op => op.operand).OfType<MethodInfo>()
-                .Where(m => m.DeclaringType == typeof(WorldLoading)).Select(m => m.Name);
-            if (!calls.SequenceEqual(new[] { "Open", "Index", "Register" }))
-                throw new Exception("World load hook mismatch " + method);
+            var enumerate = typeof(List<ZDO>).GetMethod("GetEnumerator", Type.EmptyTypes);
+            void Probe(bool expected, Action<List<CodeInstruction>, int, int> mutate)
+            {
+                var (_, code) = Read(load, new DynamicMethod(method, typeof(void), Type.EmptyTypes));
+                int first = code.FindIndex(op => op.Calls(enumerate));
+                int second = code.FindLastIndex(op => op.Calls(enumerate));
+                mutate(code, first, second);
+                var before = code.Select(op => (op.opcode, op.operand)).ToArray();
+                var result = Apply(typeof(WorldLoading), "AllInOne_ChunkCode", code, load);
+                var calls = result.Select(op => op.operand).OfType<MethodInfo>()
+                    .Where(m => m.DeclaringType == typeof(WorldLoading)).Select(m => m.Name);
+                bool enabled = (bool)typeof(WorldLoading).GetField("chunkHook", Hidden).GetValue(null);
+                if (enabled != expected || (expected ? !calls.SequenceEqual(new[] { "Open", "Index", "Register" })
+                    : !result.Select(op => (op.opcode, op.operand)).SequenceEqual(before)))
+                    throw new Exception("Incorrect world load rewrite or partial fallback.");
+            }
+            Probe(true, (_, _, _) => { });
+            Probe(false, (c, a, b) => c[b + 9] = new(OpCodes.Nop));
+            Probe(false, (c, a, b) => c[b + 14].operand = c[b + 2].operand);
+            Probe(false, (c, a, b) => c[b - 1].opcode = OpCodes.Ldloc_2);
+            Probe(false, (c, a, b) => c.Insert(b - 1, new(OpCodes.Call, typeof(GC).GetMethod("Collect", Type.EmptyTypes))));
+            Probe(false, (c, a, b) => c.Insert(b + 12, new(OpCodes.Nop)));
+            Probe(false, (c, a, b) => c.Add(new(OpCodes.Callvirt, enumerate)));
+            Probe(false, (c, a, b) => c.RemoveAt(c.FindIndex(i => i.operand is MethodInfo { Name: "CreateZPackageForReading" })));
+            Probe(true, (c, a, b) =>
+            {
+                c[a + 11] = new(OpCodes.Call, QueryHooks.Unique(typeof(WorldLoad), "Insert"));
+                c.Insert(b - 1, new(OpCodes.Nop));
+                c.Insert(0, new(OpCodes.Nop));
+            });
         }
         var collision = QueryHooks.Unique(typeof(Heightmap), "RebuildCollisionMesh");
         var collisionGrid = new DynamicMethod("collision", typeof(int[]), [typeof(int)], typeof(Bindings), true);

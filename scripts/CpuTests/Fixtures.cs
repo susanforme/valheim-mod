@@ -1,5 +1,9 @@
 namespace AllInOne.CommunityPatch;
 
+static class WorldLoad
+{
+    internal static void Insert(Dictionary<ZDOID, ZDO> records, ZDOID key, ZDO data) => records[key] = data;
+}
 static class SectorChanges { internal static int Version; }
 static class ModHooks
 {

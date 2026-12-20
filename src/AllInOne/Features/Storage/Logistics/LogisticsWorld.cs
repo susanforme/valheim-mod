@@ -39,26 +39,29 @@ internal static partial class LogisticsWorld
 			}
 		}
 
-		internal bool Idle
+		internal bool Idle => Available && string.IsNullOrEmpty(Record.GetString(SaveKeys.ChestReceipts));
+
+		// A receipt records an already committed removal. Material transactions
+		// append their own tokens and never overwrite an earlier player's receipt.
+		internal bool Available
 		{
 			get
 			{
 				if (!Record.IsValid() || Record.GetInt(ZDOVars.s_inUse) != 0 ||
 					Cargo && (Record.GetBool(ZDOVars.s_attachJointHash) || VehicleAccess.Busy(Record.m_uid) ||
-						MultiUser.ChestAuthority.InFlight(Record.m_uid)) ||
-					!string.IsNullOrEmpty(Record.GetString(SaveKeys.ChestReceipts))) return false;
+						MultiUser.ChestAuthority.InFlight(Record.m_uid))) return false;
 				var box = Live;
-				return box ? LogisticsModule.Idle(box) : Prefab.m_name != "piece_chest_drawer";
+				return box ? !box.m_inUse && !box.m_loading && !(box.m_wagon && box.m_wagon.IsAttached()) : Prefab.m_name != "piece_chest_drawer";
 			}
 		}
 
-		internal bool CanAccess(long user)
+		internal bool CanAccess(long user, WorldAccess.WardBatch wards = null)
 		{
 			if (!Record.IsValid() || user == 0 || Record.GetBool(SaveKeys.ChestIgnore)) return false;
 			var box = Live;
-			if (box) return LogisticsModule.ServerAccess(box, user);
+			if (box) return LogisticsModule.ServerAccess(box, user, wards);
 			if (!ContainerAccess.Allows(Prefab, Record, user)) return false;
-			return !Prefab.m_checkGuardStone || WorldAccess.CanChange(Position, user);
+			return !Prefab.m_checkGuardStone || (wards?.Allows(Position) ?? WorldAccess.CanChange(Position, user));
 		}
 
 		internal bool AllowsTransfer
@@ -125,10 +128,18 @@ internal static partial class LogisticsWorld
 
 	internal static Inventory ReadInventory(Box box) => ReadInventory(box, out _);
 
-	internal static Inventory ReadInventory(Box box, out Vector2i capacity, bool warehouse = false)
+	internal static Inventory ReadInventory(Box box, out Vector2i capacity, bool warehouse = false, bool material = false)
 	{
 		capacity = default;
-		if ((warehouse ? !box.AllowsTransfer : !box.Idle) || ObjectDB.instance == null) return null;
+		if ((warehouse ? !box.AllowsTransfer : material ? !box.Available : !box.Idle) || ObjectDB.instance == null || !Size(box, out capacity)) return null;
+		var live = warehouse || material ? box.Live : null;
+		var snapshot = ReadSnapshot(box.Record, box.Prefab.m_name, capacity.x, capacity.y);
+		return live ? MultiUser.ChestOrder.OwnerCopy(snapshot, live, box.Record) : snapshot;
+	}
+
+	internal static bool Size(Box box, out Vector2i capacity)
+	{
+		capacity = default;
 		int width = box.Prefab.m_width;
 		int height = box.Prefab.m_height;
 		MultiUser.FoodBarrelRules.ApplySize(box.PrefabName, ref width, ref height);
@@ -138,12 +149,9 @@ internal static partial class LogisticsWorld
 			width = Math.Max(width, box.Record.GetInt("Container.m_width"));
 			height = Math.Max(height, box.Record.GetInt("Container.m_height"));
 		}
-		if (width < 1 || height < 1 || width > 128 || height > 128) return null;
+		if (width < 1 || height < 1 || width > 128 || height > 128) return false;
 		capacity = new Vector2i(width, height);
-
-		var live = warehouse ? box.Live : null;
-		var snapshot = ReadSnapshot(box.Record, box.Prefab.m_name, width, height);
-		return live ? MultiUser.ChestOrder.OwnerCopy(snapshot, live, box.Record) : snapshot;
+		return true;
 	}
 
 	// A pulled cart is not idle for unloading but its server-side cargo must
@@ -158,7 +166,11 @@ internal static partial class LogisticsWorld
 
 	private static Inventory ReadSnapshot(ZDO record, string name, int width, int height)
 	{
-		if (!ContainerContents.TryRead(record, out var contents)) return null;
+		return ContainerContents.TryRead(record, out var contents) ? Decode(contents, name, width, height) : null;
+	}
+
+	internal static Inventory Decode(byte[] contents, string name, int width, int height)
+	{
 		var inventory = new Inventory(name, null, width, height);
 		if (contents == null || contents.Length == 0) return inventory;
 		var packet = new ZPackage(contents);
@@ -168,7 +180,7 @@ internal static partial class LogisticsWorld
 			int count = packet.ReadUShort();
 			for (int i = 0; i < count; ++i)
 			{
-				var (hash, item) = Item.Load(packet, version);
+				var (hash, item) = MultiUser.ChestOrder.ReadSaved(packet, version);
 				var prefab = ObjectDB.instance.GetItemPrefab(hash);
 				if (!prefab || !prefab.TryGetComponent<ItemDrop>(out var source) || item.m_stack < 1) return null;
 				item.m_dropPrefab = prefab;

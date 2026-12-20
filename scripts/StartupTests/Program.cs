@@ -92,7 +92,10 @@ void Check(string language, string expected)
             !hint.Contains("$KEY_AltKeys + $KEY_Use</b>") || !Loc.T("Hints.Replant_as", "plant").Contains("plant</color>"))
             throw new Exception($"{language} lost the area action, key binding or replant hint");
     }
-    foreach (var key in new[] { "item_blueprintrune", "item_blueprintrune_desc", "item_plan_hammer",
+    if (Loc.T("building.torch.description", 17) != string.Format((string)words["building.torch.description"], 17) ||
+        Loc.T("building.torch.remaining", "08:32") != string.Format((string)words["building.torch.remaining"], "08:32"))
+        throw new Exception($"{language} lost the temporary torch duration or timer");
+    foreach (var key in new[] { "aio_temporary_torch", "item_blueprintrune", "item_blueprintrune_desc", "item_plan_hammer",
                                 "item_plan_hammer_description", "piece_plan_delete", "piece_blueprint_capture" })
     {
         if (!game.Words.TryGetValue(key, out var value) || value != (string)words["token." + key])

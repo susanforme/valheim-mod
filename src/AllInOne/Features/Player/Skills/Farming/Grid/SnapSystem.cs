@@ -121,7 +121,7 @@ internal static class SnapSystem
 
 	private static void FindFreeCell(Vector3 anchorPos, Vector3 axisRow, Vector3 axisCol, float step, Vector3 refToBase, Vector3 cursor, ref int nc, ref int mc)
 	{
-		if (PlantGhostController.IsValidPosition(CellPos(nc, mc)))
+		if (TryCell(nc, mc, out _))
 		{
 			return;
 		}
@@ -137,8 +137,7 @@ internal static class SnapSystem
 				{
 					continue;
 				}
-				Vector3 vector = CellPos(nc + i, mc + j);
-				if (PlantGhostController.IsValidPosition(vector))
+				if (TryCell(nc + i, mc + j, out var vector))
 				{
 					float num4 = FlatSqrDistance(vector, cursor);
 					if (num4 < num3)
@@ -156,12 +155,12 @@ internal static class SnapSystem
 			nc = num;
 			mc = num2;
 		}
-		Vector3 CellPos(int n, int m)
+		bool TryCell(int n, int m, out Vector3 point)
 		{
-			Vector3 vector2 = anchorPos + (axisRow * n + axisCol * m) * step - refToBase;
-			Heightmap.GetHeight(vector2, out var height);
-			vector2.y = height;
-			return vector2;
+			point = anchorPos + (axisRow * n + axisCol * m) * step - refToBase;
+			point.y = cursor.y;
+			return AllInOne.Planting.PlantSurface.Project(PlantGridState.Piece, ref point) &&
+				PlantGhostController.IsValidPosition(point);
 		}
 	}
 
@@ -232,8 +231,8 @@ internal static class SnapSystem
 
 	private static void CommitSnap(SnapPoint snap)
 	{
-		Vector3 basePosition = (PlantGridState.PlacementGhost.transform.position = snap.pos);
-		PlantGridState.BasePosition = basePosition;
+		// Keep the native hit on the root until the grid projects its final coordinates.
+		PlantGridState.BasePosition = new Vector3(snap.pos.x, PlantGridState.BasePosition.y, snap.pos.z);
 	}
 
 	private static SnapPoint FindNearestEuclidean(List<SnapPoint> snaps)

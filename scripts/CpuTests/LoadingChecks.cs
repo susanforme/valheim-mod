@@ -214,7 +214,7 @@ static class LoadingChecks
         string path = Path.GetTempFileName();
         Enable("chunks");
         Enable("files");
-        Invoke("BeginChunks", Blank<ZDOMan>(), null);
+        Invoke("AllInOne_BeginChunks", Blank<ZDOMan>(), null);
         try
         {
             File.WriteAllBytes(path, bytes);
@@ -241,7 +241,7 @@ static class LoadingChecks
         }
         finally
         {
-            Invoke("EndChunks", new object[] { null });
+            Invoke("AllInOne_EndChunks", new object[] { null });
             File.Delete(path);
             WorldLoading.Reset();
         }
@@ -273,7 +273,7 @@ static class LoadingChecks
         void Load(ZDOMan manager, bool optimized)
         {
             var dictionary = new Dictionary<ZDOID, ZDO>(records.Count);
-            if (optimized) Invoke("BeginChunks", manager, null);
+            if (optimized) Invoke("AllInOne_BeginChunks", manager, null);
             try
             {
                 var first = optimized ? (List<ZDO>.Enumerator)Invoke("Index", records) : records.GetEnumerator();
@@ -286,7 +286,7 @@ static class LoadingChecks
                 }
                 Assert(dictionary.Count == records.Count, "Dictionary population");
             }
-            finally { if (optimized) Invoke("EndChunks", new object[] { null }); }
+            finally { if (optimized) Invoke("AllInOne_EndChunks", new object[] { null }); }
         }
         {
             var expected = Manager();
@@ -308,10 +308,10 @@ static class LoadingChecks
             records[i].m_position = new Vector3((i / 50 % 64) * 64, 30, (i / 3200) * 64);
         if (CpuWork.Limit > 1)
         {
-            Invoke("BeginChunks", Manager(), null);
+            Invoke("AllInOne_BeginChunks", Manager(), null);
             Invoke("Index", records);
             Assert(!CpuWork.TryEnter(), "Missing background indexing");
-            Invoke("EndChunks", new object[] { null });
+            Invoke("AllInOne_EndChunks", new object[] { null });
             Assert(CpuWork.TryEnter(), "Aborted loader retained worker budget");
             CpuWork.Leave();
         }

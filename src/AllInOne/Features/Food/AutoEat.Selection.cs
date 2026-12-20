@@ -7,7 +7,7 @@ internal static partial class AutoEat
 	internal static ItemDrop.ItemData SelectFood(Inventory inventory, string name)
 	{
 		foreach (var item in inventory.GetAllItems())
-			if (item?.m_shared?.m_name == name && !SlotLock.IsLocked(inventory, item)) return item;
+			if (item?.m_shared?.m_name == name && !Storage.KeptItems.Protects(inventory, item) && !SlotLock.IsLocked(inventory, item)) return item;
 		return null;
 	}
 }

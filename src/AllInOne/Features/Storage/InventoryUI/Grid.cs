@@ -21,11 +21,18 @@ internal static class BorderRenderer
 
 	private static readonly SlotOverlay Borders = new("QuickStackStoreBorderImage");
 
-	internal static void Clear() => Borders.Clear();
+	private static readonly SlotOverlay Kept = new("AllInOne.Kept", corner: true);
+	private static readonly Color KeepColor = new(0.22f, 1f, 0.8f);
+
+	internal static void Clear()
+	{
+		Borders.Clear();
+		Kept.Clear();
+	}
 
 	[HarmonyPatch("UpdateGui")]
 	[HarmonyPostfix]
-	internal static void UpdateGui(Player player, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
+	internal static void AllInOne_FavoriteBorders(Player player, Inventory ___m_inventory, List<InventoryElement> ___m_elements)
 	{
 		if (!player || player.GetInventory() != ___m_inventory) return;
 		var config = UserConfig.GetPlayerConfig(player.GetPlayerID());
@@ -36,13 +43,14 @@ internal static class BorderRenderer
 				if (cell && config.IsSlotFavorited(cell.Position))
 					Borders.Mark(cell, StorageSettings.FavoriteConfig.BorderColorFavoritedSlot.Value);
 		}
-		if (config.HasItemMarks)
+		if (config.HasItemMarks || KeptItems.Any)
 		{
 			int width = ___m_inventory.GetWidth();
 			foreach (var item in ___m_inventory.m_inventory)
 			{
 				int index = item.GridVectorToGridIndex(width);
 				if ((uint)index >= ___m_elements.Count) continue;
+				if (KeptItems.Contains(item.m_shared.m_name)) Kept.Mark(___m_elements[index], KeepColor);
 				bool favorite = config.IsItemNameFavorited(item.m_shared);
 				if (!favorite && !config.IsItemNameConsideredTrashFlagged(item.m_shared)) continue;
 				bool slot = slots && config.IsSlotFavorited(item.m_gridPos);
@@ -53,6 +61,7 @@ internal static class BorderRenderer
 			}
 		}
 		Borders.Apply(border);
+		Kept.Apply();
 	}
 }
 
@@ -350,12 +359,20 @@ internal static class TooltipRenderer
 		typeof(bool)
 	})]
 	[HarmonyPostfix]
-	public static void GetTooltip(ItemDrop.ItemData item, bool crafting, ref string __result)
+	public static void AllInOne_FavoriteTooltip(ItemDrop.ItemData item, bool crafting, ref string __result)
 	{
 		if (!crafting && Player.m_localPlayer && item?.m_shared != null && StorageSettings.FavoriteConfig.DisplayTooltipHint.Value)
 		{
 			StringBuilder stringBuilder = new StringBuilder(256);
 			stringBuilder.Append(__result);
+			var bag = Player.m_localPlayer.GetInventory();
+			if (bag != null && bag.ContainsItem(item) && StorageSettings.GeneralConfig.OverrideKeybindBehavior.Value != StorageSettings.OverrideKeybindBehavior.DisableAllNewHotkeys)
+			{
+				var key = StorageSettings.FavoriteConfig.KeepItemKey.Value;
+				if (key.MainKey != KeyCode.None)
+					stringBuilder.Append("\n<color=#38FFCC>").Append(Loc.T(KeptItems.Contains(item.m_shared.m_name)
+						? "storage.keep.active" : "storage.keep.hint", key)).Append("</color>");
+			}
 			UserConfig playerConfig = UserConfig.GetPlayerConfig(Player.m_localPlayer.GetPlayerID());
 			if (playerConfig.IsItemNameFavorited(item.m_shared))
 			{

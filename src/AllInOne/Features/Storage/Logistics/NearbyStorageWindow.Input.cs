@@ -19,7 +19,7 @@ internal static partial class NearbyStorageWindow
 		return cell.Origin == null ? default : new SelectedStack(cell.Origin.Box, cell.Slot, cell.Item, cell.Count);
 	}
 
-	internal static bool DestinationAt(ref Vector2i slot, out Container box)
+	internal static bool DestinationAt(ref Vector2i slot, out StockBox box)
 	{
 		box = null;
 		if (!Ready || !ChestOrder.Valid(view, slot)) return false;
@@ -30,7 +30,7 @@ internal static partial class NearbyStorageWindow
 		return box;
 	}
 
-	internal static bool OverDestination(GameObject hit, out Container box)
+	internal static bool OverDestination(GameObject hit, out StockBox box)
 	{
 		box = null;
 		if (!Ready || hit != panel.gameObject || !destination.rectTransform.rect.Contains(
@@ -112,7 +112,7 @@ internal static partial class NearbyStorageWindow
 	{
 		var box = target.Box;
 		if (!LogisticsModule.CanRename(box)) { Notify(Loc.T("logistics.window.renameHint")); return; }
-		var original = LogisticsModule.Label(box.m_nview.GetZDO());
+		var original = box.Label;
 		TextInput.instance.RequestText(new Prompt(original, text => Submit(LogisticsModule.RequestRename(box, original, text))),
 			Loc.T("logistics.window.rename"), 32);
 	}
@@ -158,9 +158,9 @@ internal static partial class NearbyStorageWindow
 			var cell = cells[pos.y * Columns + pos.x];
 			if (cell.Origin == null || !cell.Current() || !LogisticsModule.Access(cell.Origin.Box, owner)) return;
 			var box = cell.Origin.Box;
-			var wear = box.GetComponentInParent<WearNTear>();
+			var wear = box.Live ? box.Live.GetComponentInParent<WearNTear>() : null;
 			if (wear) wear.Highlight();
-			Notify(Loc.T("storage.locate", cell.Origin.Label, Mathf.RoundToInt(Vector3.Distance(owner.transform.position, box.transform.position))));
+			Notify(Loc.T("storage.locate", cell.Origin.Label, Mathf.RoundToInt(Vector3.Distance(owner.transform.position, box.Position))));
 			return;
 		}
 		FilterBy(item.m_dropPrefab ? item.m_dropPrefab.name : Loc.GameText(item.m_shared.m_name));
@@ -216,7 +216,7 @@ internal static partial class NearbyStorageWindow
 			DropIntoBox(box);
 	}
 
-	private static IEnumerable<Container> DepositTargets(Item item, bool singleBox)
+	private static IEnumerable<StockBox> DepositTargets(Item item, bool singleBox)
 	{
 		// The selected chest wins ties. Skip personal exclusions only during
 		// automatic placement. An explicit box drop remains a manual action.
@@ -225,9 +225,8 @@ internal static partial class NearbyStorageWindow
 			var entry = i < 0 ? target : Nearby[i];
 			if (i >= 0 && entry == target) continue;
 			var box = entry.Box;
-			if (!LogisticsModule.Access(box, owner) || !box.m_nview.HasOwner() || !DrawerRules.Accepts(box, item)) continue;
-			if (!singleBox && (StoragePreferences.IsSkipped(box) || !GroundStorage.Allows(box.m_nview.GetZDO(), item))) continue;
-			if (!box.m_inUse && box.m_lastRevision != box.m_nview.GetZDO().DataRevision) box.Load();
+			if (!LogisticsModule.Access(box, owner) || !DrawerRules.Accepts(box.Live, item)) continue;
+			if (!singleBox && (StoragePreferences.IsSkipped(box) || !GroundStorage.Allows(box, item))) continue;
 			yield return box;
 		}
 	}
@@ -252,7 +251,7 @@ internal static partial class NearbyStorageWindow
 			return;
 		}
 		// A split drag must never debit the remainder of the original stack.
-		var plan = WarehouseDeposit.Plan(DepositTargets(item, byBox || explicitTarget), item, amount);
+		var plan = WarehouseDeposit.Plan(DepositTargets(item, byBox || explicitTarget), item, amount, static box => box.GetInventory());
 		CancelDrag();
 		if (plan.Count == 0) { Notify(Loc.T("logistics.window.noFit")); return; }
 		int sent = 0;
@@ -265,7 +264,7 @@ internal static partial class NearbyStorageWindow
 		if (sent > 0 && sent < amount) Notify(Loc.T("storage.selection.partial"));
 	}
 
-	private static void DropIntoBox(Container box)
+	private static void DropIntoBox(StockBox box)
 	{
 		if (gui.m_dragInventory != dragSource) { StoreDrag(explicitTarget: true); return; }
 		if (!RefreshPicked()) return;

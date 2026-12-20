@@ -121,6 +121,9 @@ internal static class GroundStorage
 		}
 	}
 
+	internal static bool Allows(StockBox box, Item item) => Ready && box && item?.m_shared != null &&
+		item.m_dropPrefab && rules.Allows(box.Prefab.transform.root.name, item.m_dropPrefab.name, group => GroundGroups.Contains(group, item));
+
 	internal static bool Allows(ZDO chest, Item item)
 	{
 		if (!Ready || chest == null || !chest.IsValid() || !ZNetScene.instance || item?.m_shared == null || !item.m_dropPrefab) return false;

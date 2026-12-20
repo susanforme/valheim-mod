@@ -2,11 +2,19 @@ using BepInEx.Configuration;
 using UnityEngine;
 
 record struct ZDOID(int Id);
-class ZNetScene : UnityEngine.Object { public static ZNetScene instance = new(); public void Shutdown() {} }
+class ZNetScene : UnityEngine.Object
+{
+    public static ZNetScene instance = new();
+    public GameObject Prefab;
+    public GameObject GetPrefab(int id) => Prefab;
+    public void Shutdown() {}
+}
 class ZDOMan
 {
     public static ZDOMan instance = new();
-    public ZDO GetZDO(ZDOID id) => null;
+    public ZDO Station;
+    public ZDO GetZDO(ZDOID id) => Station?.m_uid == id ? Station : null;
+    public void ForceSendZDO(ZDOID id) {}
 }
 class Character { public bool IsDead() => false; }
 class Tameable : GameObject
@@ -56,7 +64,7 @@ namespace AllInOne
         public static ConfigEntry<T> Module<T>(string section, string key, T value, string group, string label,
             string help, AcceptableValueRange<T> range = null) => new(value);
     }
-    static class Loc { public static string T(string key) => key; }
+    static class Loc { public static string T(string key, params object[] args) => key; public static string GameText(string key) => key; }
     static class FeaturePolicy { public static HashSet<string> ReadSet(string text) => new(); }
     static class ChestSizes { public static bool IsChest(Container box) => true; public static string Key(GameObject go) => go.name; }
     static class WardAccess { public static bool Allows(Vector3 pos, long id) => true; }

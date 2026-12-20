@@ -203,8 +203,9 @@ internal static class PrefabAuthority
 	private static bool Dispatch(ZRpc rpc, ZDOID id)
 	{
 		var zdo = ZDOMan.instance?.GetZDO(id);
-		if (zdo == null || !zdo.IsValid() || Removing.Entries.ContainsKey(id) ||
-			!Allowed(rpc, zdo.GetPrefab(), zdo.GetPosition(), zdo)) return false;
+		if (zdo == null || !zdo.IsValid() || Removing.Entries.ContainsKey(id)) return false;
+		if (zdo.GetPrefab() == TemporaryTorch.Hash) return TorchAuthority.Remove(rpc, zdo);
+		if (!Allowed(rpc, zdo.GetPrefab(), zdo.GetPosition(), zdo)) return false;
 		Removing.Entries[id] = Time.unscaledTime + 3;
 		if (zdo.IsOwner()) return Remove(id);
 		var owner = ZNet.instance.GetPeer(zdo.GetOwner())?.m_rpc;

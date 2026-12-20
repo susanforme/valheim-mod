@@ -30,14 +30,21 @@ internal static class WaterPatches
 	// Vanilla Floating, swimming, ships, fish, buildings and the camera all
 	// read this volume. Leave custom river and pond volumes alone.
 	[HarmonyPostfix, HarmonyPatch(typeof(WaterVolume), "GetWaterSurface")]
-	private static void Surface(WaterVolume __instance, Vector3 point, ref float __result)
+	private static void AllInOne_Surface(WaterVolume __instance, Vector3 point, ref float __result)
 	{
 		if (!WaterSystem.Active || (!WaterSystem.QueryActive && DungeonVolumes.Count == 0)
 			|| (object)__instance.m_heightmap == null || TerrainTools.RiverWater.Owns(__instance)) return;
 		if (DungeonVolumes.Contains(point, .3f))
 			__result = -10000f;
 		else if (WaterSystem.QueryActive && WaterSystem.Grid.Query(point.x, point.z, out bool wet, out float level))
-			__result = wet ? __result + level : -10000f;
+		{
+			if (!wet) { __result = -10000f; return; }
+			// Retain the ocean wave at the mouth, not in a disconnected pit
+			// or high channel where a wave can lift the entire water column.
+			float sea = ZoneSystem.instance.m_waterLevel;
+			float blend = Mathf.Abs(level) / TerrainTools.RiverWater.SeaBlend;
+			__result = Mathf.Lerp(__result, sea, blend) + level;
+		}
 	}
 
 	[HarmonyPostfix, HarmonyPatch(typeof(DungeonGenerator), "Generate", typeof(int), typeof(ZoneSystem.SpawnMode))]

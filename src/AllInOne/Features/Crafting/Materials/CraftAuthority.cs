@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AllInOne.Logistics;
+using AllInOne.MultiUser;
 using HarmonyLib;
 using UnityEngine;
 
@@ -8,97 +9,91 @@ namespace AllInOne;
 
 internal static partial class CraftFromContainers
 {
-	private const int MaxDebits = 128;
-	private sealed class Connection
+	private sealed class Order(Player player, MaterialCredit credit, Piece piece, Recipe recipe, int level, int multiple)
 	{
-		internal int LastSerial;
-		internal float Next, NextPlant;
-	}
-
-	private sealed class Order(int serial, Player player, Piece piece, byte[] packet)
-	{
-		internal readonly int Id = serial;
+		internal readonly int Id = ++nextSerial;
 		internal readonly Player Actor = player;
+		internal readonly MaterialCredit Credit = credit;
 		internal readonly Piece Piece = piece;
-		internal readonly GameObject Ghost = piece ? player.m_placementGhost : null;
-		internal readonly Vector3 Position = piece ? player.m_placementGhost.transform.position : default;
-		internal readonly Quaternion Rotation = piece ? player.m_placementGhost.transform.rotation : default;
-		internal readonly byte[] Packet = packet;
-		internal readonly CraftPermit Permit = new(serial, Time.unscaledTime + 3f);
+		internal readonly Recipe Recipe = recipe;
+		internal readonly int Level = level, Multiple = multiple;
+		internal readonly GameObject Ghost = piece && level == 0 ? player.m_placementGhost : null;
+		internal readonly Vector3 Position = player.m_placementGhost ? player.m_placementGhost.transform.position : default;
+		internal readonly Quaternion Rotation = player.m_placementGhost ? player.m_placementGhost.transform.rotation : default;
+		internal readonly float Until = Time.unscaledTime + 6f;
+		internal bool Answered;
+		internal Action<MaterialCredit> Delivered;
 		internal bool SameGhost => Actor && Ghost && Actor.m_placementGhost == Ghost && Actor.GetSelectedPiece() == Piece &&
 			Ghost.transform.position == Position && Ghost.transform.rotation == Rotation;
+		internal bool Current => Actor && Actor == Player.m_localPlayer && !Actor.IsDead() && !Actor.IsTeleporting() &&
+			Time.unscaledTime < Until && session && session == ZNet.instance && !session.HaveStopped && Enabled;
 	}
 
-	private static readonly PeerChannel<Connection> Channel =
-		new(NetworkProtocol.CraftIntent, OnIntent, NetworkProtocol.CraftReply, OnReply);
 	private static ZNet session;
 	private static int nextSerial;
-	private static Order crafting, placing, handoff;
-	private static float nextAttempt;
+	private static Order crafting, placing, planting, pulling;
 	private static bool holdTimer;
-	private static float transferDeadline, retryTransfer;
+	private static bool Busy => waitingForSeeds || crafting != null || placing != null || planting != null || pulling != null;
+
+	private static void Close(ref Order order)
+	{
+		var previous = order;
+		order = null;
+		previous?.Credit.Close();
+	}
 
 	internal static void PollAuthority()
 	{
 		var net = ZNet.instance;
+		if (!ReferenceEquals(session, net)) ResetAuthority();
 		if (!net || net.HaveStopped || !Enabled)
 		{
 			if (!ReferenceEquals(session, null)) ResetAuthority();
 			return;
 		}
-		if (!ReferenceEquals(session, net)) ResetAuthority();
 		session = net;
 		Channel.Activate();
-		if (planting != null && !planting.Current) planting = null;
-		if (handoff != null && (!handoff.SameGhost || !handoff.Permit.Waiting(Time.unscaledTime)))
-			handoff = null;
-		if (handoff != null && nextAttempt > 0f && Time.unscaledTime >= nextAttempt)
-		{
-			nextAttempt = 0f;
-			if (UsesContainers(handoff.Actor) &&
-				!handoff.Actor.IsDead() && handoff.Actor.TakeInput()) handoff.Actor.m_placePressedTime = Time.time;
-			else handoff = null;
-		}
-		if (net.IsServer() || crafting == null && placing == null) return;
-		var rpc = net.GetServerPeer()?.m_rpc;
-		if (rpc == null || !rpc.IsConnected() || !Channel.ContainsKey(rpc))
-			crafting = placing = null;
-		if (placing != null && !placing.Permit.Answered && !placing.Permit.Waiting(Time.unscaledTime))
-		{
-			if (placing.Actor) placing.Actor.Message(MessageHud.MessageType.Center, "$msg_missingrequirement");
-			placing = null;
-		}
+		if (Settings.Dedicated) return;
+		// Do not retain old chest inventories after a player stops planting.
+		if (plantDebits.Count != 0 && !waitingForSeeds && Time.unscaledTime > nextPlantRequest + 6f)
+			plantDebits.Clear();
+		if (crafting != null && (!crafting.Current || !InventoryGui.instance ||
+			InventoryGui.instance.m_craftRecipe != crafting.Recipe)) Close(ref crafting);
+		if (placing != null && (!placing.Current || !placing.SameGhost)) Close(ref placing);
+		if (planting != null && !planting.Current) Close(ref planting);
+		if (pulling != null && !pulling.Current) Close(ref pulling);
 	}
 
 	private static void ResetAuthority()
 	{
+		Close(ref crafting);
+		Close(ref placing);
+		Close(ref planting);
+		Close(ref pulling);
 		session = null;
-		handoff = null;
-		nextAttempt = 0f;
-		planting = null;
 		Channel.Clear();
-		crafting = placing = null;
+		Host.Next = Host.LastSerial = 0;
+		plantDebits.Clear();
+		nextPlantRequest = 0;
+		waitingForSeeds = false;
 		pending = placement = null;
 		pendingRequirements = placementRequirements = null;
-		transferDeadline = retryTransfer = 0;
 		holdTimer = false;
 	}
 
-	// Wait at the end of the vanilla timer. A response never crafts anything
-	// itself: the original operation still checks DLC, capacity, skills and costs.
 	[HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.UpdateRecipe))]
 	private static class WaitForPermit
 	{
-		[HarmonyPriority(Priority.First + 100)]
-		private static void Prefix(InventoryGui __instance, out float __state)
+		[HarmonyPrefix, HarmonyPriority(Priority.First + 100)]
+		private static void AllInOne_BeginRecipe(InventoryGui __instance, out float __state)
 		{
 			__state = __instance.m_craftTimer;
 			holdTimer = false;
-			if (__instance.m_craftTimer < 0) crafting = null;
+			if (__state < 0) Close(ref crafting);
 		}
 
-		[HarmonyPriority(Priority.First + 100)]
-		private static void Postfix(InventoryGui __instance, float __state)
+		[HarmonyPostfix, HarmonyPriority(Priority.First + 100)]
+		private static void AllInOne_EndRecipe(InventoryGui __instance, float __state)
 		{
 			if (holdTimer) __instance.m_craftTimer = __state;
 			holdTimer = false;
@@ -108,182 +103,161 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.OnCraftPressed))]
 	private static class NewCraft
 	{
-		private static void Prefix()
-		{
-			crafting = null;
-			transferDeadline = retryTransfer = 0;
-		}
+		[HarmonyPrefix]
+		private static void AllInOne_NewCraft() => Close(ref crafting);
+	}
+
+	private static MaterialCredit Quote(Player actor, MaterialPlan<Source> plan)
+	{
+		var credit = new MaterialCredit(actor);
+		foreach (var debit in plan.Debits)
+			if (debit.Source.Box != null && !credit.Add(debit.Source.Box, debit.Name, debit.Quality, debit.Amount)) return null;
+		return credit;
 	}
 
 	private static bool Authorize(Player player, MaterialPlan<Source> plan, Recipe recipe, Piece piece, int level, int multiplier)
 	{
-		if (!Settings.Remote) return true;
-		int count = 0;
-		foreach (var debit in plan.Debits)
-			if (debit.Source.Box) ++count;
-		if (count == 0) return true;
-		var server = session ? session.GetServerPeer()?.m_rpc : null;
-		if (count > MaxDebits || server == null || !Channel.ContainsKey(server) || piece && !player.m_placementGhost) return false;
 		ref var current = ref (piece ? ref placing : ref crafting);
-		if (piece && current != null && !current.SameGhost)
-		{
-			current = null;
-			return false;
-		}
-		int id = current?.Id ?? ++nextSerial;
-		int product = piece ? Utils.GetPrefabName(piece.gameObject).GetStableHashCode() : recipe.name.GetStableHashCode();
-		var packet = Intent(plan, id, product, level, multiplier, count);
-		var bytes = packet.GetArray();
 		if (current != null)
 		{
-			if (current.Permit.Waiting(Time.unscaledTime)) return false;
-			var order = current;
-			current = null;
-			return order.Actor == player && order.Permit.Use(Time.unscaledTime) &&
-				System.Linq.Enumerable.SequenceEqual(order.Packet, bytes);
+			if (!current.Answered) return false;
+			if (current.Current && current.Credit.Granted && current.Piece == piece && current.Recipe == recipe &&
+				current.Level == level && current.Multiple == multiplier && (!piece || current.SameGhost)) return true;
+			Close(ref current);
+			return false;
 		}
-		current = new Order(id, player, piece, bytes);
-		server.Invoke(NetworkProtocol.CraftIntent, packet);
+		var credit = Quote(player, plan);
+		if (credit == null) return false;
+		if (credit.Rows.Count == 0) return true;
+		if (Busy || piece && !player.m_placementGhost) return false;
+		current = new Order(player, credit, piece, recipe, level, multiplier);
+		if (!SendIntent(current, false)) Close(ref current);
 		return false;
 	}
 
-	private static ZPackage Intent(MaterialPlan<Source> plan, int id, int product, int level, int multiplier, int count)
+	private static bool SendIntent(Order order, bool pullOnly)
 	{
+		if (!order.Current || !UsesContainers(order.Actor)) return false;
+		var rpc = session.IsServer() ? null : session.GetServerPeer()?.m_rpc;
+		if (!session.IsServer() && (rpc == null || !Channel.ContainsKey(rpc) || !rpc.IsConnected())) return false;
 		var packet = NetworkProtocol.CreatePacket();
-		packet.Write(id);
-		packet.Write(product);
-		packet.Write(level);
-		packet.Write(multiplier);
-		packet.Write(count);
-		foreach (var debit in plan.Debits)
+		packet.Write(order.Id);
+		packet.Write(order.Piece ? Utils.GetPrefabName(order.Piece.gameObject).GetStableHashCode() : order.Recipe.name.GetStableHashCode());
+		packet.Write(order.Level);
+		packet.Write(order.Multiple);
+		packet.Write(pullOnly);
+		try
 		{
-			if (!debit.Source.Box) continue;
-			var record = debit.Source.Box.m_nview.GetZDO();
-			packet.Write(record.m_uid);
-			packet.Write((int)record.OwnerRevision);
-			packet.Write(debit.Name.GetStableHashCode());
-			packet.Write(debit.Quality);
-			packet.Write(debit.Amount);
+			if (!order.Credit.Write(packet)) { order.Credit.Reply(false); return false; }
+			if (rpc == null) { packet.SetPos(0); OnIntent(null, packet); }
+			else rpc.Invoke(NetworkProtocol.CraftIntent, packet);
+			return true;
 		}
-		return packet;
+		catch (Exception error)
+		{
+			AllInOnePlugin.Log.LogWarning("Material request failed: " + error.Message);
+			return false;
+		}
 	}
 
 	private static void OnReply(ZRpc rpc, ZPackage packet)
 	{
-		if (!Enabled || !session || session.IsServer() || session.GetServerPeer()?.m_rpc != rpc || packet == null ||
-			packet.Size() != 12 || !NetworkProtocol.TryReadHeader(packet)) return;
+		if (!session || (session.IsServer() ? rpc != null : rpc == null || session.GetServerPeer()?.m_rpc != rpc) ||
+			packet == null || packet.Size() != 9 || !NetworkProtocol.TryReadHeader(packet)) return;
 		int id = packet.ReadInt();
-		bool granted = packet.ReadInt() == 1;
-		if (planting?.Budget != null && planting.Current && planting.Budget.Reply(id, granted, Time.unscaledTime)) return;
-		var order = crafting?.Id == id ? crafting : placing;
-		if (order == null || !order.Permit.Reply(id, granted, Time.unscaledTime) || order != placing) return;
-		// Restore the original input only while the exact build preview still exists.
-		// UpdatePlacement will repeat its usual tool, stamina and collision checks.
-		if (granted && order.SameGhost && UsesContainers(order.Actor) && !order.Actor.IsDead())
-			order.Actor.m_placePressedTime = Time.time;
-		else
+		var order = crafting ?? placing ?? planting ?? pulling;
+		if (order == null || order.Id != id || order.Answered) return;
+		order.Answered = true;
+		bool ok = packet.ReadBool();
+		order.Credit.Reply(ok);
+		if (ok && (order == planting || order == placing && PlacementUse(order.Piece) == MaterialUse.Plant))
+			RecordPlantDebit(order.Credit);
+		if (order == pulling)
 		{
-			placing = null;
-			if (!granted && order.Actor) order.Actor.Message(MessageHud.MessageType.Center, "$msg_missingrequirement");
+			try
+			{
+				if (ok && order.Current) order.Delivered?.Invoke(order.Credit);
+				else if (!ok && order.Current) NearbyStorageWindow.Notify(Loc.T("logistics.window.changed"));
+			}
+			finally { Close(ref pulling); }
+		}
+		else if (order == placing)
+		{
+			if (ok && order.Current && order.SameGhost && UsesContainers(order.Actor))
+				order.Actor.m_placePressedTime = Time.time;
+			else
+			{
+				if (!ok && order.SameGhost) PlacementFailure(order.Actor, order.Piece);
+				Close(ref placing);
+			}
 		}
 	}
 
-	private static void OnIntent(ZRpc rpc, ZPackage packet)
+	private static void PullFromBase(Player player, Piece.Requirement[] resources, int level, int multiple, MaterialUse use)
 	{
-		if (!session || !session.IsServer() || !Channel.TryGetValue(rpc, out var state) ||
-			packet == null || packet.Size() < 24 || packet.Size() > 24 + 32 * MaxDebits ||
-			!NetworkProtocol.TryReadHeader(packet)) return;
-		var peer = PeerSession.GetClient(rpc);
-		int id = packet.ReadInt();
-		if (peer == null || id <= state.LastSerial) return;
-		state.LastSerial = id;
-		bool accepted = false;
-		int product = packet.ReadInt(), level = packet.ReadInt();
-		ref float next = ref (level == PlantLevel ? ref state.NextPlant : ref state.Next);
-		if (Time.unscaledTime >= next)
+		if (Busy) return;
+		var piece = use == MaterialUse.Craft ? null : player.GetSelectedPiece();
+		var recipe = use == MaterialUse.Craft && InventoryGui.instance ? InventoryGui.instance.m_selectedRecipe.Recipe : null;
+		if (piece ? piece.m_resources != resources : !recipe || recipe.m_resources != resources) return;
+		var requested = new Dictionary<string, int>();
+		foreach (var requirement in resources)
 		{
-			next = Time.unscaledTime + .02f;
-			try { accepted = CheckIntent(peer.m_uid, packet, product, level); }
-			catch (Exception) { accepted = false; } // malformed or stale packet
+			if (!SkillFeatures.IngredientQuality.IsSpentAt(requirement, player.GetCurrentCraftingStation())) continue;
+			var name = requirement.m_resItem.m_itemData.m_shared.m_name;
+			requested.TryGetValue(name, out int old);
+			long count = old + (long)requirement.GetAmount(level) * multiple;
+			if (count > 0 && count <= int.MaxValue) requested[name] = (int)count;
 		}
-		var reply = NetworkProtocol.CreatePacket();
-		reply.Write(id);
-		reply.Write(accepted ? 1 : 0);
-		rpc.Invoke(NetworkProtocol.CraftReply, reply);
+		Withdraw(player, piece, recipe, level, multiple, requested, null);
 	}
 
-	private static bool CheckIntent(long sender, ZPackage packet, int product, int level)
+	internal static bool WithdrawPlan(Player player, Piece piece, Dictionary<string, int> costs,
+		Func<string, int, bool> deposit)
 	{
-		if (!Enabled || !ZNetScene.instance || ZDOMan.instance == null || !ObjectDB.instance ||
-			!WorldAccess.PlayerFor(sender, out var user, out var position)) return false;
-		int multiple = packet.ReadInt(), count = packet.ReadInt();
-		if (level < PlantLevel || level > 100 || multiple < 1 || multiple > 100 || count < 1 || count > MaxDebits) return false;
-		Piece.Requirement[] requirements = null;
-		bool alternative = false;
-		var use = MaterialUse.Craft;
-		if (level <= 0)
+		return Withdraw(player, piece, null, 0, 1, costs, credit =>
 		{
-			var prefab = ZNetScene.instance.GetPrefab(product);
-			if (!prefab || !prefab.TryGetComponent<Piece>(out var piece)) return false;
-			if (level == PlantLevel)
+			foreach (var pair in costs)
 			{
-				if (multiple > MaxPlants || !Planting.ModUtils.IsPlantOrPickable(prefab) ||
-					!(Planting.ModContext.config.ModActive || AllInOne.SkillFeatures.PerkConfig.EnableFarmingMultiPlant.Value)) return false;
-				level = 0;
+				int n = Math.Min(pair.Value, credit.Items.CountItems(pair.Key));
+				if (n <= 0 || !deposit(pair.Key, n)) continue;
+				credit.Spend(pair.Key, -1, n);
 			}
-			else if (multiple != 1) return false;
-			use = PlacementUse(piece);
-			requirements = piece.m_resources;
-		}
-		else
+		});
+	}
+
+	private static bool Withdraw(Player player, Piece piece, Recipe recipe, int level, int multiple,
+		Dictionary<string, int> costs, Action<MaterialCredit> delivered)
+	{
+		if (Busy || !UsesContainers(player)) return false;
+		var credit = new MaterialCredit(player);
+		var boxes = MaterialBoxes(player.transform.position, true);
+		var bag = delivered == null ? ChestOrder.Copy(player.GetInventory()) : null;
+		foreach (var cost in costs)
 		{
-			foreach (var recipe in ObjectDB.instance.m_recipes)
+			int left = cost.Value;
+			foreach (var box in boxes)
 			{
-				if (!recipe || !recipe.m_enabled || recipe.name.GetStableHashCode() != product) continue;
-				requirements = recipe.m_resources;
-				alternative = recipe.m_requireOnlyOneIngredient;
-				break;
+				int n = GetPullAmount(box.Items, cost.Key, left, building: level == 0);
+				if (n < 1) continue;
+				foreach (var item in box.Items.GetAllItems())
+				{
+					if (item.m_shared.m_name != cost.Key || item.m_worldLevel < Game.m_worldLevel) continue;
+					int amount = Math.Min(n, item.m_stack);
+					if (bag != null) amount = Math.Min(amount, ChestOrder.Capacity(bag, item, ChestOrder.Any));
+					if (amount <= 0 || bag != null && !ChestOrder.Insert(bag, ChestOrder.Portion(item, amount), ChestOrder.Any)) break;
+					if (!credit.AddStack(box, item, item.m_quality, amount)) return false;
+					left -= amount;
+					n -= amount;
+					if (n == 0) break;
+				}
+				if (left == 0) break;
 			}
 		}
-		if (requirements == null) return false;
-		var costs = new Dictionary<int, (ItemDrop.ItemData.SharedData Item, long Remaining, int Tier)>();
-		foreach (var req in requirements)
-		{
-			if (req == null || !req.m_resItem) continue;
-			var item = req.m_resItem.m_itemData.m_shared;
-			int key = item.m_name.GetStableHashCode();
-			costs.TryGetValue(key, out var previous);
-			costs[key] = (item, previous.Remaining + (long)req.GetAmount(level) * multiple, 0);
-		}
-		var stocks = new Dictionary<ZDOID, Inventory>();
-		var seen = new HashSet<(ZDOID, int)>();
-		int? chosen = null;
-		var search = new MaterialSearch(position, use);
-		if (!(search.Reach > 0)) return false;
-		for (int i = 0; i < count; ++i)
-		{
-			var id = packet.ReadZDOID();
-			int revision = packet.ReadInt(), key = packet.ReadInt(), quality = packet.ReadInt(), amount = packet.ReadInt();
-			if (!costs.TryGetValue(key, out var cost) || amount <= 0 || cost.Remaining < amount ||
-				!MaterialBudget.ValidTier(level, cost.Item.m_maxQuality, quality, cost.Tier) || !seen.Add((id, key)) ||
-				alternative && chosen.HasValue && chosen.Value != key) return false;
-			chosen = key;
-			costs[key] = (cost.Item, cost.Remaining - amount, quality);
-			var record = ZDOMan.instance.GetZDO(id);
-			if (record == null || !record.IsValid() || record.GetOwner() != sender || record.OwnerRevision != revision) return false;
-			if (!stocks.TryGetValue(id, out var inventory))
-			{
-				var box = LogisticsWorld.FindBox(record);
-				if (box == null || !box.Idle || !AllowContainerType(box.Prefab) || !box.CanAccess(user) ||
-					!search.Contains(box.Position) || MultiUser.ChestRequests.Blocked(record)) return false;
-				inventory = LogisticsWorld.ReadInventory(box);
-				if (inventory == null) return false;
-				stocks.Add(id, inventory);
-			}
-			if (GetPullAmount(inventory, cost.Item.m_name, amount, quality, building: level == 0) != amount) return false;
-		}
-		if (packet.GetPos() != packet.Size()) return false;
-		foreach (var id in stocks.Keys) ResourceTurn.Manual(ZDOMan.instance.GetZDO(id));
-		return true;
+		if (credit.Rows.Count == 0) return false;
+		pulling = new Order(player, credit, piece, recipe, level, multiple) { Delivered = delivered ??
+			(_ => player.Message(MessageHud.MessageType.Center, Loc.T("CraftFromContainers.Pulled_items_to_inventory"))) };
+		if (SendIntent(pulling, true)) return true;
+		Close(ref pulling);
+		return false;
 	}
 }

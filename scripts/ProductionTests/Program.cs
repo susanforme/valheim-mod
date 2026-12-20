@@ -8,6 +8,8 @@ static void Check(bool condition, string problem)
 
 LineChecks.Run(Check);
 LineBoxChecks.Run(Check);
+LineDispatch.CheckRemote(Check);
+FurnaceChecks.Run(Check);
 LineCanvasChecks.Run(Check);
 FoundryChecks.Run(Check);
 WorkshopChecks.Run(Check);
@@ -65,6 +67,9 @@ Check(sources.HasAtLeast("Wood", 3) && !sources.HasAtLeast("Wood", 4), "Total in
 Check(first.Saves == 0 && first.Loads == 0, "Reading stock must not claim, reload or save chests.");
 var other = new GameObject();
 var recipeStation = new ZDO();
+Check(StationState.MatchesInput("", "CopperOre") && StationState.MatchesInput("CopperOre", "CopperOre") &&
+    !StationState.MatchesInput("CopperOre", "TinOre") && !StationState.MatchesInput("CopperOre", null),
+    "Input selection must use exact prefab identities.");
 Check(StationState.Change(recipeStation, 0, 0, "CopperOre") && !StationState.Paused(recipeStation) &&
     !StationState.Change(recipeStation, 0, 0, "TinOre") && recipeStation.GetString(SaveKeys.StationInput) == "CopperOre" &&
     StationState.Change(recipeStation, 0, 2) && StationState.Change(recipeStation, 0, 3, "") && StationState.Paused(recipeStation),
@@ -416,6 +421,10 @@ int Stock() => receiver.GetInventory().CountItems(coal.m_itemData.m_shared.m_nam
 Check(CoalAutomation.HandleOutput(kiln, coal, 3, false) && Stock() == 3, "Kiln did not supply the shared chest.");
 Check(FuelHandoff(receiver) && !FuelHandoff(new Container(5.01f, 0)), "Furnace radius borrowed the kiln outlet.");
 receiver.View.Owner = false;
+ChestHandoff.Requests.Clear();
+var oreOnly = CoalAutomation.SupplyFurnace(furnace, false);
+Check(!oreOnly.TryTakeInOrder("Wood", 1, out _) && ChestHandoff.Requests.Single() == (receiver, furnace.m_nview) &&
+    receiver.GetInventory().CountItems("Wood") == 7, "Full fuel prevented the ore-only chest handoff.");
 ChestHandoff.Requests.Clear();
 FeedCoal();
 Check(ChestHandoff.Requests.Single() == (receiver, furnace.m_nview) && Stock() == 3 && furnace.m_nview.FuelCalls == 0,

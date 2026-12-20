@@ -62,6 +62,7 @@ internal sealed partial class ProductionContainers
 		graphRevision = LineGraph.Version;
 		stationId = view.GetZDO().m_uid;
 		routed = LineBoxes.Routed(stationId);
+		allowHandoff |= routed;
 		var position = station.transform.position;
 		var piece = station.GetComponentInParent<Piece>();
 		creator = piece ? piece.GetCreator() : 0L;
@@ -75,7 +76,6 @@ internal sealed partial class ProductionContainers
 		bool dual = kiln && kiln.m_outputPoint;
 		var outlet = dual ? kiln.m_outputPoint.position : position;
 		float search = dual ? radius + Vector3.Distance(position, outlet) : radius;
-		if (routed) search = Math.Max(search, LineSettings.Range.Value);
 		// Reuse these two positions only while selecting and sorting. Acquire
 		// and Eligible continue to read live transforms for every transfer.
 		float Distance(Vector3 point)
@@ -84,12 +84,21 @@ internal sealed partial class ProductionContainers
 			return dual ? Math.Min(d, (outlet - point).sqrMagnitude) : d;
 		}
 		bool checkedArea = false;
-		foreach (var box in ContainerScanner.Candidates(position, search))
+		List<Container> priority = null;
+		// Keep the spatial query local. Resolve assigned chests by ID, including
+		// those inside the radius, so a chest is considered exactly once.
+		var nearby = ContainerScanner.Candidates(position, search);
+		var assigned = routed ? LineBoxes.At(stationId) : Array.Empty<ZDOID>();
+		for (int i = 0; i < nearby.Count + assigned.Count; i++)
 		{
+			bool linked = i >= nearby.Count;
+			var box = linked ? ContainerScanner.Resolve(assigned[i - nearby.Count]) : nearby[i];
+			if (linked && (!box || Settings.Dedicated && box.m_nview && !box.m_nview.IsOwner()) &&
+				LineBoxes.CanRequest(stationId, assigned[i - nearby.Count], false, true))
+				LineDispatch.NeedStock(stationId);
 			if (!box || !Available(box, allowBusy: kiln) ||
 				(!includeOpen && ContainerScanner.IsOpen(box))) continue;
-			bool linked = Linked(box);
-			if (Distance(box.transform.position) > radiusSquared && !linked) continue;
+			if (!linked && (Distance(box.transform.position) > radiusSquared || Linked(box))) continue;
 			if (!box.m_nview.IsOwner() && (!allowHandoff && !linked ||
 				(box.m_nview.GetZDO().HasOwner() ? !(canRequest || linked && local) : !server))) continue;
 			if (box.GetComponentInParent<Player>() || box.GetComponentInParent<PlanBuild.Plans.PlanPiece>() ||
@@ -101,15 +110,25 @@ internal sealed partial class ProductionContainers
 				lineArea = LineDispatch.ContainerArea(view.GetZDO(), position);
 				checkedArea = true;
 			}
-			if (InArea(box) && Permitted(box)) Boxes.Add(box);
+			if (!InArea(box) || !Permitted(box)) continue;
+			if (linked && LineGraph.Connected(box.m_nview.GetZDO().m_uid, stationId)) (priority ??= new()).Add(box);
+			else Boxes.Add(box);
 		}
-		if (Boxes.Count > 1)
-			Boxes.Sort((left, right) => Distance(left.transform.position)
-				.CompareTo(Distance(right.transform.position)));
+		int Compare(Container a, Container b) => Distance(a.transform.position).CompareTo(Distance(b.transform.position));
+		if (Boxes.Count > 1) Boxes.Sort(Compare);
+		if (priority != null)
+		{
+			if (priority.Count > 1) priority.Sort(Compare);
+			Boxes.InsertRange(0, priority);
+		}
 	}
 
-	private bool Linked(Container box) => routed && LineBoxes.Linked(stationId, box.m_nview.GetZDO().m_uid) &&
-		WorldAccess.Within(station.transform.position, box.transform.position, LineSettings.Range.Value);
+	internal bool Upstream(Container box)
+	{
+		return routed && LineGraph.Connected(box.m_nview.GetZDO().m_uid, stationId) && Linked(box);
+	}
+
+	private bool Linked(Container box) => routed && LineBoxes.Linked(stationId, box.m_nview.GetZDO().m_uid);
 
 	private bool InArea(Container box)
 	{
@@ -155,6 +174,7 @@ internal sealed partial class ProductionContainers
 		var owner = box.m_nview;
 		if (!owner.IsOwner())
 		{
+			if (playerBuiltOnly && requested && owner.GetZDO().HasOwner()) return false;
 			bool linked = Linked(box);
 			if ((!allowHandoff && !linked) || !Permitted(box)) return false;
 			if (!owner.GetZDO().HasOwner() && ZNet.instance && ZNet.instance.IsServer())
@@ -219,17 +239,27 @@ internal sealed partial class ProductionContainers
 
 	internal bool TryTakeFuel(ItemDrop fuel, int keepInBox)
 	{
-		// Avoid bouncing a shared chest between peers if we already have fuel.
 		string name = fuel.m_itemData.m_shared.m_name;
+		// Routed boxes are sorted upstream first. For ordinary devices prefer
+		// locally owned fuel to avoid bouncing a chest between peers.
+		if (routed) return TryTakeInOrder(name, keepInBox, out _);
 		foreach (var box in Boxes)
 			if (box && box.m_nview && box.m_nview.IsOwner() && TryTake(box, name, keepInBox, out _)) return true;
-		if (!allowHandoff && !routed) return false;
+		if (!allowHandoff) return false;
 		foreach (var box in Boxes)
 		{
 			if (!box || !box.m_nview || box.m_nview.IsOwner()) continue;
 			if (TryTake(box, name, keepInBox, out _)) return true;
 			if (Waiting) break;
 		}
+		return false;
+	}
+
+	internal bool TryTakeInOrder(string name, int keepInBox, out bool cheated)
+	{
+		foreach (var box in Boxes)
+			if (TryTake(box, name, keepInBox, out cheated)) return true;
+		cheated = false;
 		return false;
 	}
 
@@ -259,7 +289,8 @@ internal sealed partial class ProductionContainers
 		cheated = false;
 		var inventory = box.GetInventory();
 		var item = inventory.GetItem(name);
-		if (item == null || item.m_stack <= 0 || item.m_dropPrefab && StationFeed.IsRareWoodPrefab(item.m_dropPrefab.name) ||
+		if (item == null || item.m_stack <= 0 || item.m_equipped || item.m_shared.m_questItem || item.m_worldLevel < Game.m_worldLevel ||
+			item.m_dropPrefab && StationFeed.IsRareWoodPrefab(item.m_dropPrefab.name) ||
 			!Eligible(box) || !box.m_nview.IsOwner() || !Permitted(box) || !inventory.RemoveItem(item, 1)) return false;
 		cheated = item.m_cheated;
 		box.Save();

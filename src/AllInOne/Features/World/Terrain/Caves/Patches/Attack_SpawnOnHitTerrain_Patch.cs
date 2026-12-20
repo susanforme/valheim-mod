@@ -8,72 +8,47 @@ namespace AllInOne.Terrain.Caves.Patches;
 [HarmonyPatch(typeof(Attack), "SpawnOnHitTerrain")]
 internal static class Attack_SpawnOnHitTerrain_Patch
 {
-	internal static bool InTerrainAttack;
+	// TerrainOp.Awake runs inside Instantiate. Keep combat distinct from both
+	// a permitted pickaxe swing and an ordinary placement outside an attack.
+	internal readonly struct Hit(ItemDrop.ItemData weapon, Vector3? direction)
+	{
+		internal readonly ItemDrop.ItemData Weapon = weapon;
+		internal readonly Vector3? Direction = direction;
+	}
 
-	internal static bool LocalPlayerSwing;
-
-	internal static Vector3? DigDirection;
-
-	internal static float ToolDepthCap = float.PositiveInfinity;
-
-	internal static float ToolRadiusCap = float.PositiveInfinity;
-
+	internal static Hit? Current { get; private set; }
 	internal static Vector3? LastHitPoint;
 
-	private static ItemDrop.ItemData? _weapon;
-
-	private static bool Prefix(Vector3 hitPoint, GameObject prefab, Character character, float attackHitNoise,
-		ItemDrop.ItemData? weapon, ItemDrop.ItemData ammo, bool randomRotation)
+	[HarmonyPrefix]
+	private static bool AllInOne_BeginTerrainHit(Vector3 hitPoint, GameObject prefab, Character character, float attackHitNoise,
+		ItemDrop.ItemData? weapon, ItemDrop.ItemData ammo, bool randomRotation, out Hit? __state)
 	{
-		LocalPlayerSwing = character != null && Player.m_localPlayer == character;
-		Vector3 vector;
-		if (character != null)
-		{
-			vector = ((character.m_eye != null) ? character.m_eye.position : (character.transform.position + Vector3.up * 1.5f));
-		}
-		else
-		{
-			vector = hitPoint + Vector3.up;
-		}
-		Vector3 vector2 = hitPoint - vector;
-		DigDirection = ((vector2.sqrMagnitude > 0.01f) ? new Vector3?(vector2.normalized) : ((Vector3?)null));
-		ToolDepthCap = ToolLimits.Depth(weapon);
-		ToolRadiusCap = ToolLimits.Radius(weapon);
-		_weapon = weapon;
-		if (LocalPlayerSwing)
-		{
-			LastHitPoint = hitPoint;
-		}
-		InTerrainAttack = weapon != null;
-		if (!LocalPlayerSwing || !DigSettings.IsDigTool(weapon)) return true;
+		__state = Current;
+		Current = default(Hit);
+		if (!character || character != Player.m_localPlayer || !DigSettings.IsDigTool(weapon) ||
+			weapon.m_shared.m_spawnOnHitTerrain != prefab) return true;
 		if (!Settings.Ready) return false;
-		return !CaveSettings.DiggingEnabled || VoxelWorld.PermitSwing(hitPoint, prefab, character, attackHitNoise, weapon, ammo, randomRotation, DigDirection);
+		if (!CaveSettings.DiggingEnabled) return true;
+		if (!ReferenceEquals(Player.m_localPlayer.GetRightItem(), weapon)) return false;
+
+		var eye = character.m_eye ? character.m_eye.position : character.transform.position + Vector3.up * 1.5f;
+		var delta = hitPoint - eye;
+		Vector3? direction = delta.sqrMagnitude > .01f ? delta.normalized : null;
+		LastHitPoint = hitPoint;
+		if (!VoxelWorld.PermitSwing(hitPoint, prefab, character, attackHitNoise, weapon, ammo, randomRotation, direction))
+			return false;
+		Current = new Hit(weapon, direction);
+		return true;
 	}
 
-	private static void Finalizer()
-	{
-		InTerrainAttack = false;
-		LocalPlayerSwing = false;
-		DigDirection = null;
-		ToolDepthCap = float.PositiveInfinity;
-		ToolRadiusCap = float.PositiveInfinity;
-		_weapon = null;
-	}
+	[HarmonyFinalizer]
+	private static void AllInOne_EndTerrainHit(Hit? __state) => Current = __state;
 
-	internal static void ChargeExtraDurability(DigProfile profile)
+	internal static void ChargeExtraDurability(ItemDrop.ItemData weapon, DigProfile profile)
 	{
-		if (!LocalPlayerSwing)
-		{
-			return;
-		}
-		ItemDrop.ItemData.SharedData sharedData = _weapon?.m_shared;
-		if (sharedData != null && sharedData.m_useDurability)
-		{
-			float num = _weapon.m_shared.m_useDurabilityDrain * (DigSettings.CostFor(profile) - 1f);
-			if (num > 0f)
-			{
-				_weapon.m_durability = Mathf.Max(0f, _weapon.m_durability - num);
-			}
-		}
+		var shared = weapon.m_shared;
+		if (!shared.m_useDurability) return;
+		float cost = shared.m_useDurabilityDrain * (DigSettings.CostFor(profile) - 1f);
+		if (cost > 0f) weapon.m_durability = Mathf.Max(0f, weapon.m_durability - cost);
 	}
 }

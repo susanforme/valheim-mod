@@ -14,10 +14,24 @@ internal static class WorldAccess
 	private static int prefabCount, namedCount;
 	// Reuse search buffers on the Unity thread only. FindObjects runs afresh
 	// for every check, so a ward change takes effect even within the same frame.
-	private sealed class Search
+	private sealed class Search : IDisposable
 	{
 		internal readonly HashSet<ZoneSystem.SectorIndex> Seen = new();
 		internal readonly List<ZDO> Objects = new();
+
+		internal static Search Rent()
+		{
+			var search = spare ?? new Search();
+			spare = null;
+			return search;
+		}
+
+		public void Dispose()
+		{
+			Seen.Clear();
+			Objects.Clear();
+			spare = this;
+		}
 	}
 	private static Search spare = new();
 
@@ -147,21 +161,45 @@ internal static class WorldAccess
 	{
 		if (!ZNetScene.instance || ZDOMan.instance == null || !WorldRange.Near(point.x, point.y, point.z, 100000f) || !(padding >= 0f && padding <= 256f)) return false;
 		RefreshWards(ZNetScene.instance);
-		var search = spare ?? new Search();
-		spare = null;
-		try { return Check(search, point, playerId, padding, footprint); }
-		finally
-		{
-			search.Seen.Clear();
-			search.Objects.Clear();
-			spare = search;
-		}
+		using var search = Search.Rent();
+		return Check(search, point, playerId, padding, footprint);
 	}
 
 	private static bool Check(Search search, Vector3 point, long playerId, float padding, List<Vector3> footprint)
 	{
 		WorldSectors.Fill(ZoneSystem.GetZone(point), WorldSectors.Extent(radius + padding), search.Objects, search.Seen);
-		foreach (var obj in search.Objects)
+		return CheckWards(search.Objects, point, playerId, padding, footprint);
+	}
+
+	// One synchronous server scan. Share sector reads, never a permission decision.
+	internal sealed class WardBatch
+	{
+		private readonly Dictionary<Vector2s, List<ZDO>> sectors = new();
+		private readonly long user;
+
+		internal WardBatch(long user)
+		{
+			this.user = user;
+			RefreshWards(ZNetScene.instance);
+		}
+
+		internal bool Allows(Vector3 point)
+		{
+			if (user == 0 || !WorldRange.Near(point.x, point.y, point.z, 100000f)) return false;
+			var sector = ZoneSystem.GetZone(point);
+			if (!sectors.TryGetValue(sector, out var wards))
+			{
+				using var search = Search.Rent();
+				WorldSectors.Fill(sector, WorldSectors.Extent(radius), search.Objects, search.Seen);
+				sectors.Add(sector, wards = search.Objects.FindAll(z => Wards.ContainsKey(z.GetPrefab())));
+			}
+			return CheckWards(wards, point, user, 0, null);
+		}
+	}
+
+	private static bool CheckWards(List<ZDO> objects, Vector3 point, long playerId, float padding, List<Vector3> footprint)
+	{
+		foreach (var obj in objects)
 		{
 			if (!Wards.TryGetValue(obj.GetPrefab(), out var ward) ||
 				!obj.GetBool(ZDOVars.s_enabled, ward.m_enabledByDefault)) continue;

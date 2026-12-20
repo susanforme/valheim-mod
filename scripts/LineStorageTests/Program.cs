@@ -31,8 +31,27 @@ try
         Name = "流水线1", Id = 1, Revision = 2, Nodes = [a, b], Anchor = a,
         Links = [new(a, b)], Boxes = [new() { Id = b, Reserve = 5, Item = "Honey" }]
     };
+    var large = test.Copy();
+    string filter = string.Join("\n", Enumerable.Range(1, 64).Select(i => $"RawMaterial{i:00}"));
+    for (uint i = 3; i <= 163; ++i)
+    {
+        var id = new ZDOID(2, i);
+        large.Nodes.Add(id);
+        large.Boxes.Add(new() { Id = id, Item = filter });
+    }
+    var edit = new ZPackage();
+    large.WriteEdit(edit, false);
+    Require(large.Valid() && edit.Size() > LinePlan.MaxEdit, "Oversized multi-select edit was not exercised.");
+    var deletion = new ZPackage();
+    large.WriteEdit(deletion, true);
+    var decoded = LinePlan.Read(new ZPackage(deletion.GetArray()));
+    Require(deletion.Size() < 128 && decoded.Valid() && decoded.Empty && decoded.Id == large.Id &&
+        decoded.Revision == large.Revision, "Oversized lines must still support compact, revision-checked deletion.");
     var other = test.Copy();
     other.Id = 3;
+    Require(other.Box(b).ToggleItem(null) && other.Box(b).ToggleItem("Honey") && other.Box(b).ToggleItem("Coal") &&
+        other.Box(b).Item == "Honey\nCoal" && test.Box(b).Item == "Honey",
+        "Multiple choices must stay in a single local draft without changing the live plan.");
     other.Paused = true;
     Require(Load(661).Count == 0, "A new world should have no production lines.");
     Save(661, [test]);
@@ -51,7 +70,7 @@ try
     data[moved] = new(moved, 18, 14, end);
     var restored = Load(662);
     Require(restored.Count == 3 && restored[1].Empty && restored[1].Anchor == moved &&
-        restored[1].Valid() && restored[2].Box(b).Reserve == 5, "Empty line lost its bench or shifted the next record.");
+        restored[1].Valid() && restored[2].Box(b).Reserve == 5 && restored[2].Box(b).Accepts("Coal") && !restored[0].Box(b).Accepts("Coal"), "Empty line lost its bench or shifted the next record.");
     data.Remove(moved);
     Require(Load(662).Select(p => p.Id).SequenceEqual(new long[] { 1, 3 }), "Removed bench affected other lines.");
     var last = test.Copy();

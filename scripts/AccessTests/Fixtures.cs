@@ -91,7 +91,7 @@ class CraftingStation : UnityEngine.Object
     public float GetStationBuildRange() => m_rangeBuild;
     public static bool HaveBuildStationInRange(string name, Vector3 target) => false;
 }
-static class Time { public static int frameCount; }
+static class Time { public static int frameCount; public static float unscaledTime; }
 class PrivateArea : UnityEngine.Object
 {
     public static List<PrivateArea> m_allAreas = new();
@@ -155,6 +155,7 @@ class ZDO
     public Vector3 Position = default;
     public long Owner = 9, Id = 42;
     public int OwnerRevision = 1;
+    public uint DataRevision;
     public float Health = 10;
     public string Prefab = "Player";
     public bool IsValid()=>true;
@@ -165,6 +166,7 @@ class ZDO
     public int GetInt(int key) => fields.GetValueOrDefault(key);
     public void Set(int key, int value) => fields[key] = value;
     public string Input;
+    public string GetString(string key) => Input ?? "";
     public void Set(string key, string value) => Input = value;
     public bool IsOwner() => Owner == 9;
     public float GetFloat(string key,float fallback)=>Health;
@@ -177,9 +179,11 @@ class ZDOMan
     public static ZDOMan instance = new();
     public ZDO Character = new();
     public List<ZDO> Objects = new();
+    public int SectorReads;
     public ZDO GetZDO(ZDOID id)=>Character;
     public void FindObjects(Vector2s sector,List<ZDO> objects,HashSet<ZoneSystem.SectorIndex> seen)
     {
+        SectorReads++;
         foreach (var z in Objects) if (ZoneSystem.GetZone(z.Position) == sector) objects.Add(z);
     }
 }
@@ -193,10 +197,10 @@ class ZNetView : UnityEngine.Object
 }
 class Smelter : Behaviour {}
 static class SmelterHold { public static void Release(Smelter station) => throw new InvalidOperationException(); }
-class Container : Behaviour { public ZNetView m_nview => View; }
+partial class Container : Behaviour { public ZNetView m_nview => View; }
 static class VehicleAccess { public static bool Busy(ZDOID id) => false; }
 static class PlacementRules { internal static bool Enabled = true; }
-namespace AllInOne.Logistics { static class LogisticsModule { public static bool Reserved(ZDO state) => false; } }
+namespace AllInOne.Logistics { static partial class LogisticsModule { public static bool Reserved(ZDO state) => false; } }
 static class Loc { public static string T(string key, Exception e) => e.Message; }
 static class AllInOnePlugin
 {
@@ -206,4 +210,3 @@ static class AllInOnePlugin
     public static class Log { public static void LogWarning(string msg)=>throw new Exception(msg); }
 }
 static class ResourceRules { public static float CraftRange = 25; }
-static class LineDispatch { internal static bool Reserved(ZDO record) => false; }

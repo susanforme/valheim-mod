@@ -305,7 +305,7 @@ internal static class CmStaticLocalizer
 	{
 		try
 		{
-			UnityEngine.Object obj = UnityEngine.Object.FindObjectOfType(manager);
+			UnityEngine.Object obj = UnityEngine.Object.FindFirstObjectByType(manager);
 			return (obj == null) ? null : obj;
 		}
 		catch (Exception)

@@ -4,7 +4,7 @@
 
 ## 安装
 
-本版为 ValheimWorks 1.2.1。使用旧版整合包时请替换原 DLL，避免重复安装。独立使用时，先安装 BepInExPack Valheim 5.4.2360、Jötunn 2.30.3、YamlDotNet 16.3.1 和 ValheimCommon 1.0.4，把 ValheimWorks.dll 放入 `BepInEx/plugins/Anonymous-ValheimWorks/` 并重启。开房时房主与所有加入者、专服与所有客户端都需要同版设备模组及依赖。使用联动时各端同步升级 AllInOne 主插件和预加载器至 48.3.0。
+本版为 ValheimWorks 1.2.1。使用旧版整合包时请替换原 DLL，避免重复安装。独立使用时，先安装 BepInExPack Valheim 5.4.2360、Jötunn 2.30.3、YamlDotNet 16.3.1 和 ValheimCommon 1.0.5，把 ValheimWorks.dll 放入 `BepInEx/plugins/Anonymous-ValheimWorks/` 并重启。开房时房主与所有加入者、专服与所有客户端都需要同版设备模组及依赖。使用联动时各端同步升级 AllInOne 主插件和预加载器至 48.3.0。
 
 先备份世界和角色。移除模组前，在仍装有设备模组时拆除全部工坊设备、收好物品并保存世界，再让各端一起卸载。缺少设备模组时保存原世界可能丢失建筑。
 
@@ -43,7 +43,7 @@ F1 的生产自动化中可搜索设备名。按设备模式默认搜索 5 米�
 
 ## English
 
-For ValheimWorks 1.2.1, install BepInExPack Valheim 5.4.2360, Jötunn 2.30.3, YamlDotNet 16.3.1 and ValheimCommon 1.0.4. Place ValheimWorks.dll in `BepInEx/plugins/Anonymous-ValheimWorks/` and restart. All peers and the server need matching versions. Back up the world and dismantle all devices before uninstalling.
+For ValheimWorks 1.2.1, install BepInExPack Valheim 5.4.2360, Jötunn 2.30.3, YamlDotNet 16.3.1 and ValheimCommon 1.0.5. Place ValheimWorks.dll in `BepInEx/plugins/Anonymous-ValheimWorks/` and restart. All peers and the server need matching versions. Back up the world and dismantle all devices before uninstalling.
 
 Use the hammer's Crafting tab on level ground or a stable wooden or stone floor. The foundry, kettle and kneader each occupy 3 × 2 m. The prep table uses 2 × 1 m and the fish table including its chute uses 2 × 2 m. Bases snap at one-metre intervals along the edges. Existing machines keep their position and rotation. Check clearance near walls and other machines before updating.
 

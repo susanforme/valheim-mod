@@ -257,5 +257,6 @@ area.Clear();
 Require(area.Selected.Count == 0, "Window state leaked.");
 Console.WriteLine("Selection rectangles, additive and subtractive clicks, holes and unchanged cells passed.");
 SelectionChecks.Run(Require);
+CraftFromContainers.CheckAuthority(Require);
 
 namespace UnityEngine { readonly record struct Vector3(float x, float y, float z); }

@@ -694,6 +694,14 @@ public static class RadialMenuItemSearch
 		return true;
 	}
 
+	private static IEnumerable<string> FurnaceInputs(Smelter furnace)
+	{
+		if (!furnace.m_nview || !furnace.m_nview.IsValid()) yield break;
+		var selected = furnace.m_nview.GetZDO().GetString(SaveKeys.StationInput);
+		foreach (var input in CraftFromContainers.ManualInputs(furnace, selected))
+			if (StationRecipeMenu.Known(input)) yield return input.m_itemData.m_shared.m_name;
+	}
+
 	private static bool TryGetInventoryItems(Player player, GameObject hoverObject, out List<string> items)
 	{
 		items = new List<string>();
@@ -746,9 +754,7 @@ public static class RadialMenuItemSearch
 			Switch component2 = hoverObject.GetComponent<Switch>();
 			if (component2 == componentInParent4.m_addOreSwitch)
 			{
-				items.AddRange(from conversion in componentInParent4.m_conversion
-					where conversion?.m_from != null
-					select conversion.m_from.m_itemData.m_shared.m_name);
+				items.AddRange(FurnaceInputs(componentInParent4));
 			}
 			else if (component2 == componentInParent4.m_addWoodSwitch && componentInParent4.m_fuelItem != null)
 			{
@@ -902,6 +908,7 @@ public static class RadialMenuItemSearch
 			}
 			if (component2 == componentInParent4.m_addOreSwitch)
 			{
+				if (!componentInParent4.m_nview || !componentInParent4.m_nview.IsValid()) return false;
 				if (componentInParent4.GetQueueSize() >= componentInParent4.m_maxOre)
 				{
 					if (sendErrorMessage)
@@ -910,9 +917,7 @@ public static class RadialMenuItemSearch
 					}
 					return false;
 				}
-				if (HasAnyInventoryItem(player, from conversion in componentInParent4.m_conversion
-					where conversion?.m_from != null
-					select conversion.m_from.m_itemData.m_shared.m_name))
+				if (HasAnyInventoryItem(player, FurnaceInputs(componentInParent4)))
 				{
 					return true;
 				}

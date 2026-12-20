@@ -68,7 +68,7 @@ internal static class StationCoverage
 					(!horizontal || Covers(range + 10f * station.m_extraRangePerLevel)))
 				{
 					upgrades ??= new Upgrades(station, records, moving);
-					covered = Covers(upgrades.Range(center, range));
+					covered = Covers(upgrades.Range(center, range, station.m_extraRangePerLevel));
 				}
 			}
 			if (covered && connected) return true;
@@ -85,13 +85,11 @@ internal static class StationCoverage
 	{
 		private readonly List<(StationExtension Type, Vector3 Position)> parts = new();
 		private readonly HashSet<string> names = new();
-		private readonly float bonus;
 		private readonly Dictionary<int, StationExtension> types = new();
 		private int indexed;
 
 		internal Upgrades(CraftingStation station, List<ZDO> records, ZDOID moving = default)
 		{
-			bonus = station.m_extraRangePerLevel;
 			Index(station, records, moving);
 		}
 
@@ -112,7 +110,7 @@ internal static class StationCoverage
 			}
 		}
 
-		internal float Range(Vector3 center, float range)
+		internal float Range(Vector3 center, float range, float bonus)
 		{
 			names.Clear();
 			foreach (var (part, position) in parts)

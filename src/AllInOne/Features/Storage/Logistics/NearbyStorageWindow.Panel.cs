@@ -228,7 +228,7 @@ internal static partial class NearbyStorageWindow
 		renameButton = Tool(0, 2, Rename);
 		skipButton = Tool(1, 2, () => { StoragePreferences.Toggle(target.Box); dirty = true; });
 		gatherButton = Tool(1, 3, Gather);
-		unloadButton = Tool(1, 3, () => Submit(LogisticsModule.RequestUnload(target.Box)));
+		unloadButton = Tool(1, 3, () => Submit(LogisticsModule.RequestUnload(target.Box.Live)));
 		sortButton = Tool(1, 1, () => Submit(LogisticsModule.RequestSortAll()));
 		tidyButton = Tool(0, 3, () => Submit(LogisticsModule.RequestTidy()));
 	}
@@ -345,7 +345,7 @@ internal static partial class NearbyStorageWindow
 		prevBox.gameObject.SetActive(Nearby.Count > 1);
 		nextBox.gameObject.SetActive(Nearby.Count > 1);
 
-		bool cargo = LogisticsModule.CargoEnabled && LogisticsModule.CargoSource(target.Box);
+		bool cargo = LogisticsModule.CargoEnabled && LogisticsModule.CargoSource(target.Box.Prefab);
 		unloadButton.gameObject.SetActive(cargo);
 		gatherButton.gameObject.SetActive(!cargo);
 		hint = DefaultHint();

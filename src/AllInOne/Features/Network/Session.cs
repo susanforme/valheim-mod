@@ -108,6 +108,7 @@ internal static class Session
 		nextCheck = 0;
 		Early.Clear();
 		PeerSession.Reset();
+		TemporaryTorch.Reset();
 		TerrainDomain.ResetSession();
 		PlanBuild.PlanAuthority.Clear();
 		ResourceTurn.Reset();

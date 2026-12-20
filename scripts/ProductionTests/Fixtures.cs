@@ -26,11 +26,16 @@ namespace UnityEngine
         public T GetComponentInParent<T>() where T:class => new Piece() as T;
     }
 }
-static class ZDOVars { public const int s_creator = 1, s_fuel = 2, s_tamed = 3, s_tameLastFeeding = 4, s_cheatedQueued = 5; }
+static class ZDOVars { public const int s_creator = 1, s_fuel = 2, s_tamed = 3, s_tameLastFeeding = 4, s_cheatedQueued = 5, s_items = 6; }
 class ZDO : UnityEngine.Object
 {
     public ZDOID m_uid = new(1);
     public bool Owner = true;
+    public long OtherOwner = 2;
+    public int GetPrefab() => 1;
+    public bool HasOwner() => GetOwner() != 0;
+    public long GetOwner() => Owner ? ZNet.GetUID() : OtherOwner;
+    public void SetOwner(long sender) { Owner = sender == ZNet.GetUID(); OtherOwner = sender; OwnerRevision++; }
     public UnityEngine.Vector3 GetPosition() => default;
     public UnityEngine.Quaternion GetRotation() => default;
     private readonly Dictionary<string,object> fields = new();
@@ -44,6 +49,9 @@ class ZDO : UnityEngine.Object
     public bool GetBool(int key) => true;
     public void Set(int key, long value) {}
     private readonly Dictionary<int, int> numbers = new();
+    private readonly Dictionary<int, byte[]> snapshots = new();
+    public void Set(int key, byte[] bytes) => snapshots[key] = bytes;
+    public byte[] GetByteArray(int key) => snapshots.GetValueOrDefault(key);
     public int GetInt(int key) => numbers.GetValueOrDefault(key);
     public void Set(int key, int value) => numbers[key] = value;
     public long Creator = 42;
@@ -55,13 +63,18 @@ class ZNetView : ZDO
 {
     public float GetFloat(int key) => 0;
     public ZNetView GetZDO() => this;
+    public readonly List<string> Queued = new();
+    public void InvokeRPC(string rpc, string name, bool cheated)
+    {
+        if (!Owner || rpc != "RPC_AddOre") throw new Exception("Invalid ore dispatch");
+        Queued.Add(name);
+    }
     public int FuelCalls;
     public void InvokeRPC(string name)
     {
         if (!Owner || name != "RPC_AddFuel") throw new Exception("Invalid furnace dispatch");
         FuelCalls++;
     }
-    public bool HasOwner() => true;
     public void ClaimOwnership() => throw new Exception("Unexpected claim");
 }
 class Piece : UnityEngine.Object { public long GetCreator() => 42; public bool IsPlacedByPlayer() => true; }
@@ -70,19 +83,27 @@ class Ship : UnityEngine.Object {}
 class Incinerator : UnityEngine.Object {}
 class TombStone : UnityEngine.Object {}
 namespace PlanBuild.Plans { class PlanPiece : UnityEngine.Object {} }
-class Humanoid : UnityEngine.GameObject { public Effects m_consumeItemEffects => null; public Inventory GetInventory() => Carried; private readonly Inventory Carried = new(); }
+class Humanoid : UnityEngine.GameObject { public string Last; public void Message(MessageHud.MessageType type, string text) => Last = text; public Effects m_consumeItemEffects => null; public Inventory GetInventory() => Carried; private readonly Inventory Carried = new(); }
 class Player : Humanoid
 {
     public bool IsDead() => false;
     public bool IsTeleporting() => false;
     public static Player Local;
+    public void GetFirstRequiredItem() {}
+    public void ConsumeResources() {}
+    public readonly Dictionary<string,string> m_customData = new();
+    public bool m_isLoading { get; set; }
     public static Player m_localPlayer => Local ?? throw new Exception("Dedicated server accessed a local player");
     public long GetPlayerID() => 42;
 }
 class ZNet : UnityEngine.Object
 {
     public static ZNet instance = new();
-    public bool IsServer() => true;
+    public bool Server = true;
+    public bool IsServer() => Server;
+    public long ClientId = 42;
+    public static long GetUID() => instance.Server ? 1 : instance.ClientId;
+    public ZNetPeer GetServerPeer() => PeerSession.Host;
     public DateTime Now = DateTime.UtcNow;
     public DateTime GetTime() => Now;
     public static bool IsOpenServer() => true;
@@ -120,19 +141,30 @@ class ItemDrop : UnityEngine.Object
         public UnityEngine.GameObject m_dropPrefab;
         public int m_quality = 1;
         public bool m_cheated;
+        public bool m_equipped, m_questItem;
         public byte m_worldLevel;
         public ItemData m_shared => this;
         public string m_name = "Wood";
+        public enum ItemType { Ammo, AmmoNonEquipable, Consumable }
+        public ItemType m_itemType { get; set; }
+        public string m_ammoType { get; set; }
+        public int GridVectorToGridIndex(int width) => 0;
         public int m_stack = 1;
         public ItemData Clone() => (ItemData)MemberwiseClone();
     }
 }
 class Inventory
 {
+    public int m_width, m_height;
+    public void Save(AllInOne.ZPackage packet) => packet.Write(m_inventory.Sum(i => i.m_stack));
     public List<ItemDrop.ItemData> m_inventory = new();
     public int CountItems(string name) => m_inventory.Where(i => i.m_name == name).Sum(i => i.m_stack);
+    public bool ContainsItem(ItemDrop.ItemData item) => m_inventory.Contains(item);
+    public int GetWidth() => 8;
+    public void GetAmmoItem() {}
     public bool HaveItem(string name) => CountItems(name) > 0;
     public ItemDrop.ItemData GetItem(string name) => m_inventory.FirstOrDefault(i => i.m_name == name);
+    public void RemoveItem(string name, int amount) { if (!RemoveItem(GetItem(name), amount)) throw new Exception("Unpaid ore"); }
     public bool RemoveOneItem(ItemDrop.ItemData item) => RemoveItem(item, 1);
     public bool RemoveItem(ItemDrop.ItemData item, int amount)
     {
@@ -154,8 +186,10 @@ namespace AllInOne
     {
         internal bool Contains(UnityEngine.Vector3 point) => point.x < 2;
     }
-    static class LineDispatch
+    static partial class LineDispatch
     {
+        internal static ZDOID Needed;
+        internal static void NeedStock(ZDOID id) => Needed = id;
         internal static bool Reserved(ZDO z) => false;
         internal static BaseCoverage ContainerArea(ZDO z, UnityEngine.Vector3 point) => z.GetString(SaveKeys.StationTarget) == "" ? null : new();
     }
@@ -169,13 +203,16 @@ namespace AllInOne
     static class ContainerScanner
     {
         public static List<Container> All = new();
+        public static readonly Dictionary<ZDOID, Container> Assigned = new();
+        public static float LastRadius;
+        public static Container Resolve(ZDOID id) => Assigned.GetValueOrDefault(id);
         public static int Searches;
         public static void Save(Container box) => box.Save();
         public static ZNetView GetNView(Container box) => box.View;
         public static void Refresh(Container box) => box.Load();
         public static List<Container> GetNearby(UnityEngine.Vector3 pos, float radius) => All;
         public static bool CanAccess(Container box, long actor) => box.Access;
-        public static List<Container> Candidates(UnityEngine.Vector3 position, float radius) { Searches++; return All; }
+        public static List<Container> Candidates(UnityEngine.Vector3 position, float radius) { Searches++; LastRadius = radius; return All; }
         public static bool IsOpen(Container box) => box.Open;
     }
     static class ChestHandoff

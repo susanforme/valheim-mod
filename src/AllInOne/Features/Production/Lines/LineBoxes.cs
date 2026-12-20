@@ -3,13 +3,14 @@ using System.Collections.Generic;
 
 namespace AllInOne;
 
-// Build once per graph revision. A chest edge reserves that direction at both
-// ends, even while paused or unloaded. Otherwise a nearby unlinked station
-// could silently take over, e.g. when the assigned furnace is switched off.
+// Build once per graph revision. A supply edge reserves the box for its
+// consumers, but the consumer can still use ordinary nearby stock. Output
+// destinations remain exclusive. Paused edges never grant access.
 internal static class LineBoxes
 {
     private static readonly HashSet<ZDOID> Senders = new(), Receivers = new();
     private static readonly Dictionary<LineLink, List<LineBox>> Routes = new();
+    private static readonly Dictionary<ZDOID, List<ZDOID>> Assigned = new();
     private static readonly Dictionary<ZDOID, List<LineBox>> Defaults = new();
     private static bool indexed;
 
@@ -19,6 +20,7 @@ internal static class LineBoxes
         Senders.Clear();
         Receivers.Clear();
         Routes.Clear();
+        Assigned.Clear();
         Defaults.Clear();
     }
 
@@ -44,7 +46,17 @@ internal static class LineBoxes
                     Senders.Add(edge.From);
                     Receivers.Add(edge.To);
                     if (plan.Paused) continue;
-                    if (!Routes.TryGetValue(edge, out var rules)) Routes.Add(edge, rules = new());
+                    if (!Routes.TryGetValue(edge, out var rules))
+                    {
+                        Routes.Add(edge, rules = new());
+                        // One lookup per chest, even for shared or bidirectional links.
+                        if (!Routes.ContainsKey(new(edge.To, edge.From)))
+                        {
+                            var station = box.Id == edge.From ? edge.To : edge.From;
+                            if (!Assigned.TryGetValue(station, out var ids)) Assigned.Add(station, ids = new());
+                            ids.Add(box.Id);
+                        }
+                    }
                     rules.Add(box);
                 }
             }
@@ -58,6 +70,9 @@ internal static class LineBoxes
 
     internal static bool Managed(ZDOID box) => LineGraph.IsBox(box) && LineSettings.Active;
 
+    internal static IReadOnlyList<ZDOID> At(ZDOID station) =>
+        Active && Assigned.TryGetValue(station, out var ids) ? ids : Array.Empty<ZDOID>();
+
     internal static bool Linked(ZDOID station, ZDOID box) =>
         Active && (Routes.ContainsKey(new(station, box)) || Routes.ContainsKey(new(box, station)));
 
@@ -70,15 +85,15 @@ internal static class LineBoxes
     // active lines share an edge, any single valid permission suffices. The
     // normal inventory transaction still consumes each item just once.
     internal static bool Allows(ZDOID station, ZDOID box, bool deposit, string prefab,
-        bool nearby, bool withinLine, out int reserve, bool anyItem = false)
+        bool nearby, bool linked, out int reserve, bool anyItem = false)
     {
         reserve = 0;
         if (!Active) return nearby;
         var edge = deposit ? new LineLink(station, box) : new LineLink(box, station);
         List<LineBox> rules;
-        if (Senders.Contains(edge.From) || Receivers.Contains(edge.To))
+        if (Senders.Contains(edge.From) || deposit && Receivers.Contains(edge.To))
         {
-            if (!withinLine || !Routes.TryGetValue(edge, out rules)) return false;
+            if (!linked || !Routes.TryGetValue(edge, out rules)) return false;
         }
         else
         {
@@ -92,7 +107,7 @@ internal static class LineBoxes
             {
                 if (rule.Input) return true;
             }
-            else if (rule.Output && (anyItem || string.IsNullOrEmpty(rule.Item) || rule.Item == prefab))
+            else if (rule.Output && (anyItem || rule.Accepts(prefab)))
                 reserve = Math.Min(reserve, rule.Reserve);
         }
         return reserve != int.MaxValue;

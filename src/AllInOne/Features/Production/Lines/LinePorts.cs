@@ -64,6 +64,7 @@ internal static class LinePorts
     internal readonly struct Intake
     {
         private readonly Port port;
+        internal bool IsFuel => port == Port.Fuel;
         internal readonly int Held, Limit;
         private Intake(Port kind, int held, int limit) { port = kind; Held = held; Limit = limit; }
 
@@ -84,7 +85,7 @@ internal static class LinePorts
             {
                 case Smelter s:
                     var input = z.GetString(SaveKeys.StationInput);
-                    if (input.Length != 0 && input != item.gameObject.name || StationFeed.IsRareWoodPrefab(item.gameObject.name)) break;
+                    if (!StationState.MatchesInput(input, item.gameObject.name) || StationFeed.IsRareWoodPrefab(item.gameObject.name)) break;
                     foreach (var r in s.m_conversion)
                         if (r?.m_from == item && r.m_to)
                             return new Intake(Port.Ore, z.GetInt(ZDOVars.s_queued), Mathf.RoundToInt(s.m_maxOre * Production.Capacity));

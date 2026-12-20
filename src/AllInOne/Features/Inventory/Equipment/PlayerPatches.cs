@@ -159,7 +159,7 @@ public class PlayerPatches
 		}
 
 		[HarmonyPostfix]
-		private static void Postfix(Player __instance, Inventory inventory, Recipe recipe, int qualityLevel, ref int amount, ref int extraAmount, int craftMultiplier, ref ItemDrop.ItemData __result)
+		private static void AllInOne_BackpackIngredient(Player __instance, Inventory inventory, Recipe recipe, int qualityLevel, ref int amount, ref int extraAmount, int craftMultiplier, ref ItemDrop.ItemData __result)
 		{
 			if (__result != null || recipe == null || recipe.m_resources == null || !CraftFromBackpack.CanCraftFromBackpack(__instance, out var backpackInventory))
 			{
@@ -187,7 +187,8 @@ public class PlayerPatches
 					{
 						num = Math.Max(0, num - 1);
 					}
-					if (inventory.CountItems(reqName, q) + num < neededAmount)
+					// In a crafting scope CountItems already includes usable backpack stock.
+					if (inventory.CountItems(reqName, q) + (CraftingContext.IsActive ? 0 : num) < neededAmount)
 					{
 						continue;
 					}

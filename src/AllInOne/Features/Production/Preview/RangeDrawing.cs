@@ -17,6 +17,7 @@ internal sealed class RangeDrawing
 	private readonly int floorMask = LayerMask.GetMask("terrain", "piece");
 	private int nextSample, floorVertices;
 	private const float Lift = .04f;
+	internal bool Valid => root && mesh && material;
 
 	internal RangeDrawing(Shader shader, string name = "AllInOne.AutomationRanges")
 	{

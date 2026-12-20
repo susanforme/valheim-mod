@@ -20,7 +20,7 @@ namespace Hunter_Legacy;
 
 [BepInIncompatibility("blacks7ar.BowPlugin")]
 [BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
-[BepInPlugin("Dreanegade.Hunter_Legacy", "Hunter_Legacy", "1.1.18")]
+[BepInPlugin("Dreanegade.Hunter_Legacy", "Hunter_Legacy", "1.1.19")]
 [BepInDependency("treextr.pathofvalheiman", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("Azumatt.AzuExtendedPlayerInventory", BepInDependency.DependencyFlags.SoftDependency)]
 public class Hunter_LegacyPlugin : BaseUnityPlugin
@@ -46,7 +46,7 @@ public class Hunter_LegacyPlugin : BaseUnityPlugin
 	}
 
 	internal const string ModName = "Hunter_Legacy";
-	internal const string ModVersion = "1.1.18";
+	internal const string ModVersion = "1.1.19";
 	internal const string Author = "Dreanegade";
 	private const string ModGUID = "Dreanegade.Hunter_Legacy";
 	private readonly Harmony _harmony = new Harmony("Dreanegade.Hunter_Legacy");
@@ -58,9 +58,9 @@ public class Hunter_LegacyPlugin : BaseUnityPlugin
 	internal static readonly ConfigSync ConfigSync = new ConfigSync("Dreanegade.Hunter_Legacy")
 	{
 		DisplayName = "Hunter_Legacy",
-		CurrentVersion = "1.1.18",
+		CurrentVersion = "1.1.19",
 		ModRequired = true,
-		MinimumRequiredVersion = "1.1.18"
+		MinimumRequiredVersion = "1.1.19"
 	};
 	private static ConfigEntry<Toggle> _serverConfigLocked = null;
 	private static ConfigEntry<Toggle> _recipeIsActiveConfig = null;

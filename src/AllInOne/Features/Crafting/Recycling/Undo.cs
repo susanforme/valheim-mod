@@ -57,7 +57,7 @@ internal static class RecycleUndoManager
 				int remaining = count;
 				foreach (var item in inventory.GetAllItems().ToArray())
 				{
-					if (item.m_shared.m_name != name || item.m_quality != quality || item.m_equipped) continue;
+					if (item.m_shared.m_name != name || item.m_quality != quality || item.m_equipped || Storage.KeptItems.Protects(inventory, item)) continue;
 					int amount = Math.Min(remaining, item.m_stack);
 					if (!inventory.RemoveItem(item, amount)) return false;
 					remaining -= amount;

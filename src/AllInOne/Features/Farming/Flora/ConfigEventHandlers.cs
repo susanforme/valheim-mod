@@ -18,6 +18,7 @@ internal static class ConfigEventHandlers
 
 	internal static void Reset()
 	{
+		CropRecovery.Reset();
 		PluginInitUtils.RestoreTreeDrops();
 		initialized = null;
 		pending = Change.None;

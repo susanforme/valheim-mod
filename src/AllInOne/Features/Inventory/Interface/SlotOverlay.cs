@@ -6,7 +6,7 @@ namespace AllInOne;
 
 // Each marker owns only the images currently in use. Resolve overlapping
 // slot and item preferences before touching Unity's canvas.
-internal sealed class SlotOverlay(string name, bool background = false)
+internal sealed class SlotOverlay(string name, bool background = false, bool corner = false)
 {
 	private readonly Dictionary<InventoryElement, Color> requested = new();
 	private readonly Dictionary<InventoryElement, Image> visible = new();
@@ -37,6 +37,14 @@ internal sealed class SlotOverlay(string name, bool background = false)
 				if (!parent) continue;
 				image = Child(parent, name);
 				if (background) image.transform.SetAsFirstSibling();
+				if (corner)
+				{
+					var rect = image.rectTransform;
+					rect.anchorMin = rect.anchorMax = new Vector2(1, 1);
+					rect.sizeDelta = new Vector2(8, 8);
+					rect.anchoredPosition = new Vector2(-9, -9);
+					rect.localRotation = Quaternion.Euler(0, 0, 45);
+				}
 				visible[cell] = image;
 			}
 			image.sprite = sprite;

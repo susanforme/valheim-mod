@@ -90,7 +90,7 @@ void Grid(int count, Action whileWaiting, string expected)
     CraftFromContainers.Requests.Clear();
     CraftFromContainers.WhileWaiting = whileWaiting;
     AllInOne.Planting.PlacementController.Start(actor, piece);
-    if (actor.Log != expected || CraftFromContainers.PlantingBusy)
+    if (actor.Log != expected || CraftFromContainers.PlantingBusy || CraftFromContainers.Batch)
         throw new Exception("Invalid asynchronous grid commit: " + actor.Log);
 }
 Grid(1, () => PrivateArea.Allowed = false, "");
@@ -143,7 +143,7 @@ void ConfirmHarvest(Action duringPayment, string expected)
     if (actor.Log != "") throw new Exception("Third party confirmed a harvest");
     ZRoutedRpc.instance.Ack(11, reply);
     ZRoutedRpc.instance.Ack(11, reply);
-    if (actor.Log != expected || CraftFromContainers.PlantingBusy)
+    if (actor.Log != expected || CraftFromContainers.PlantingBusy || CraftFromContainers.Batch)
         throw new Exception("Unexpected harvest transaction: " + actor.Log);
 }
 ConfirmHarvest(() => PrivateArea.Allowed = false, "");

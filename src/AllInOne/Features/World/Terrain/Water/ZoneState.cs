@@ -6,11 +6,13 @@ namespace AllInOne.Terrain.Water;
 
 internal sealed class ZoneState
 {
-	internal const short Dry = short.MinValue;
-	private const int Version = 1;
+	internal const int Dry = int.MinValue;
+	// Keep the legacy encoding for ordinary sea-level records. Elevated
+	// millimetres need more than a signed short in the mountains.
 	// GZip, little-endian. Heights are millimetres relative to sea level.
 	private const int ByteCount = 8 + FloodPage.Count * 2 + (FloodPage.Count + 7) / 8;
-	internal readonly short[] Levels = new short[FloodPage.Count];
+	private const int ExtendedBytes = ByteCount + FloodPage.Count * 2;
+	internal readonly int[] Levels = new int[FloodPage.Count];
 
 	internal readonly bool[] Reclaimed = new bool[FloodPage.Count];
 
@@ -35,30 +37,32 @@ internal sealed class ZoneState
 		for (int i = 0; i < FloodPage.Count; i++)
 		{
 			zoneState.Reclaimed[i] = p.Reclaimed[i];
-			zoneState.Levels[i] = ((p.IsNode(i) && p.Depth[i] > 0.0005f) ? ((short)Math.Max(-32767, Math.Min(0, (int)Math.Round((p.Ground[i] + p.Depth[i]) * 1000f)))) : Dry);
+			zoneState.Levels[i] = p.IsNode(i) && p.Depth[i] > .0005f
+				? (int)Math.Round((p.Ground[i] + p.Depth[i]) * 1000f) : Dry;
 		}
 		return zoneState;
 	}
 
 	internal float DepthAt(int i, float ground)
 	{
-		if (Levels[i] == Dry || ground >= 0f)
+		if (Levels[i] == Dry)
 		{
 			return 0f;
 		}
-		return Math.Max(0f, Math.Min(0f - ground, (float)Levels[i] / 1000f - ground));
+		return Math.Max(0f, Levels[i] / 1000f - ground);
 	}
 
 	internal byte[] Serialize()
 	{
-		using MemoryStream memoryStream = new MemoryStream(ByteCount);
+		bool extended = Array.Exists(Levels, value => value != Dry && (value > 0 || value <= short.MinValue));
+		using MemoryStream memoryStream = new MemoryStream(extended ? ExtendedBytes : ByteCount);
 		using BinaryWriter binaryWriter = new BinaryWriter(memoryStream);
-		binaryWriter.Write(Version);
+		binaryWriter.Write(extended ? 2 : 1);
 		binaryWriter.Write(FloodPage.Size);
-		short[] levels = Levels;
-		foreach (short value in levels)
+		foreach (int value in Levels)
 		{
-			binaryWriter.Write(value);
+			if (extended) binaryWriter.Write(value);
+			else binaryWriter.Write(value == Dry ? short.MinValue : (short)value);
 		}
 		byte b = 0;
 		for (int j = 0; j < FloodPage.Count; j++)
@@ -79,27 +83,31 @@ internal sealed class ZoneState
 
 	internal static ZoneState Decode(byte[] payload)
 	{
-		if (payload == null || payload.Length > ByteCount + 128) return null;
-		return Deserialize(BoundedCompression.GZip(payload, ByteCount, exact: true));
+		if (payload == null || payload.Length > ExtendedBytes + 128) return null;
+		return Deserialize(BoundedCompression.GZip(payload, ExtendedBytes));
 	}
 
 	internal static ZoneState Deserialize(byte[] data)
 	{
-		if (data == null || data.Length != ByteCount)
+		if (data == null || (data.Length != ByteCount && data.Length != ExtendedBytes))
 		{
 			return null;
 		}
 		try
 		{
 			using BinaryReader binaryReader = new BinaryReader(new MemoryStream(data));
-			if (binaryReader.ReadInt32() != Version || binaryReader.ReadInt32() != FloodPage.Size)
+			bool extended = data.Length == ExtendedBytes;
+			if (binaryReader.ReadInt32() != (extended ? 2 : 1) || binaryReader.ReadInt32() != FloodPage.Size)
 			{
 				return null;
 			}
 			ZoneState zoneState = new ZoneState();
 			for (int i = 0; i < FloodPage.Count; i++)
 			{
-				zoneState.Levels[i] = Math.Min((short)0, binaryReader.ReadInt16());
+				int value = extended ? binaryReader.ReadInt32() : binaryReader.ReadInt16();
+				if (!extended) value = value == short.MinValue ? Dry : Math.Min(0, value);
+				if (value != Dry && (value < -1000000 || value > 1000000)) return null;
+				zoneState.Levels[i] = value;
 			}
 			byte b = 0;
 			for (int j = 0; j < FloodPage.Count; j++)

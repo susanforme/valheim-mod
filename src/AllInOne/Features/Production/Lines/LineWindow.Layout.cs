@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Entry = AllInOne.LineCatalog.Entry;
 
@@ -70,7 +71,7 @@ internal static partial class LineWindow
             !LineSettings.Active ? Loc.T("line.off") :
             !LineNetwork.Ready ? Loc.T("line.sync") :
             plan is { Empty: true } ? Loc.T("line.empty") :
-            plan != null ? Loc.T("line.routeHint", LineSettings.Range.Value) : Loc.T("line.startHint");
+            plan != null ? Loc.T("line.routeHint") : Loc.T("line.startHint");
         CellAt(22, height - 60, width - 44, 42, notice.Length > 0 ? notice : hint, gold: notice.Length > 0, size: 18);
         FinishCells();
     }
@@ -114,7 +115,7 @@ internal static partial class LineWindow
         Results.Clear();
         foreach (var node in LineCatalog.Entries)
         {
-            if (group == Group.Stations && node.Box || group == Group.Chests && !node.Box ||
+            if (!node.Available || group == Group.Stations && node.Box || group == Group.Chests && !node.Box ||
                 group == Group.Free && LineGraph.At(node.Id) is { Count: > 0 }) continue;
             Results.Add(node);
         }
@@ -155,12 +156,14 @@ internal static partial class LineWindow
                 Nodes.Add(new LineCanvas.Node(id, entry.Icon, entry.Name, entry.Paused || plan.Paused,
                     entry.Record.GetPrefab(), entry.Type, plan.Paused ? Loc.T("line.paused") : Status(entry)));
         }
+        // Only share the read-only inventory view during this diagram layout.
+        var inventory = new Dictionary<ZDOID, List<ItemDrop>>();
         foreach (var edge in plan.Links)
         {
             var from = LineCatalog.Find(edge.From);
             var to = LineCatalog.Find(edge.To);
             if (from != null && to != null)
-                Edges.Add(new LineCanvas.Edge(edge.From, edge.To, LineCatalog.Product(from, to)));
+                Edges.Add(new LineCanvas.Edge(edge.From, edge.To, LineCatalog.Products(from, to, from.Box ? plan.Box(edge.From) : null, inventory)));
         }
         graph.Render(Nodes, Edges, selection, resetView);
         if (plan.Empty && CanEdit)

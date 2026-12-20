@@ -18,6 +18,7 @@ internal static class StationToggle
 	internal static void Reset()
 	{
 		Peers.Clear();
+		Stations.ManualOre.Reset();
 		sequence = waiting = 0;
 		target = ZDOID.None;
 		editing = null;
@@ -29,10 +30,12 @@ internal static class StationToggle
 	{
 		if (!PeerSession.Current || !Settings.Ready)
 		{
+			Stations.ManualOre.Reset();
 			StationRecipeMenu.Close();
 			return;
 		}
 		Peers.Activate();
+		Stations.ManualOre.Tick();
 		if (Settings.Dedicated) return;
 		if (!ZNetScene.instance || ZDOMan.instance == null) { StationRecipeMenu.Close(); return; }
 		if (StationRecipeMenu.Tick()) return;
@@ -180,8 +183,8 @@ internal static class StationToggle
 	{
 		string selected = station.GetString(SaveKeys.StationInput);
 		if (string.IsNullOrEmpty(selected)) return Loc.T("production.recipe.any");
-		var prefab = ObjectDB.instance ? ObjectDB.instance.GetItemPrefab(selected) : null;
-		return prefab && prefab.TryGetComponent(out ItemDrop drop) ? Loc.GameText(drop.m_itemData.m_shared.m_name) : selected;
+		var drop = StationRecipeMenu.Find(selected);
+		return StationRecipeMenu.Known(drop) ? Loc.GameText(drop.m_itemData.m_shared.m_name) : Loc.T("production.recipe.locked");
 	}
 
 	private static bool Accepts(GameObject instance, string input, bool prefab)
@@ -195,13 +198,12 @@ internal static class StationToggle
 	}
 
 	private static bool Nameable(Piece piece) => piece && piece.IsPlacedByPlayer() &&
-		!piece.GetComponentInParent<PlanBuild.Plans.PlanPiece>() && PreviewRules.Station(piece);
+		Supported(piece);
 
 	private static bool Supported(Piece piece)
 	{
 		if (!piece || piece.GetComponentInParent<PlanBuild.Plans.PlanPiece>()) return false;
-		var station = PreviewRules.Station(piece);
-		return station && PreviewRules.Radius(station, out _) > 0;
+		return PreviewRules.Supported(PreviewRules.Station(piece));
 	}
 
 	private static void Receive(ZRpc rpc, ZPackage packet)

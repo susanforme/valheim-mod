@@ -1,4 +1,5 @@
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
+using AllInOne.Display;
 using BepInEx.Configuration;
 using UnityEngine;
 
@@ -25,6 +26,46 @@ internal static class QuickSlots
 	private static GUIStyle _hintStyle;
 
 	private static GUIStyle _shadowStyle;
+
+	private static readonly QualityLabel[] QualityLabels = new QualityLabel[SlotCount];
+	private static readonly HudCount[] StackCounts = new HudCount[SlotCount];
+	private static readonly (KeyCode Key, string Label)[] Hints = new (KeyCode, string)[SlotCount];
+
+	private struct QualityLabel
+	{
+		private (int level, int revision, float size, string key, Font font, bool stacked) last;
+		private GUIStyle style;
+		private string text;
+		private Rect bounds;
+
+		internal void Draw(Rect slot, ItemDrop.ItemData item, string key)
+		{
+			if (Event.current.type != EventType.Repaint || !ItemIcon.ShowHotbarQuality(item)) return;
+			var state = (item.m_quality, ItemIcon.Symbols.Revision, slot.width, key, _hintStyle.font, item.m_stack > 1);
+			if (state != last)
+			{
+				last = state;
+				var keySize = _hintStyle.CalcSize(new GUIContent(key));
+				var area = new QualityArea(slot.width, slot.height, keySize.x, keySize.y, freeBottom: item.m_stack <= 1);
+				style ??= new GUIStyle(_hintStyle) { alignment = TextAnchor.UpperRight, richText = false };
+				style.font = _hintStyle.font;
+				style.normal.textColor = DisplayModule.itemQualitySymbolColor.Value;
+				style.fontSize = Mathf.Clamp(Mathf.RoundToInt(DisplayModule.itemQualitySymbolSize.Value), 1, 80);
+				var stars = ItemIcon.Symbols.Stars(item.m_quality);
+				text = stars ?? ItemIcon.Symbols.Numeric(item.m_quality);
+				var size = style.CalcSize(new GUIContent(text));
+				if (area.Scale(size.x, size.y) < .75f && item.m_quality > 1 && stars != null)
+				{
+					text = ItemIcon.Symbols.Numeric(item.m_quality);
+					size = style.CalcSize(new GUIContent(text));
+				}
+				style.fontSize = Mathf.FloorToInt(style.fontSize * area.Scale(size.x, size.y));
+				bounds = new Rect(area.Right - area.Width, area.Top, area.Width, area.Height);
+			}
+			if (style.fontSize > 0)
+				OutlinedLabel(new Rect(slot.x + bounds.x, slot.y + bounds.y, bounds.width, bounds.height), text, style);
+		}
+	}
 
 	internal static bool ModifierHeld
 	{
@@ -114,6 +155,13 @@ internal static class QuickSlots
 	private static string Hint(int i)
 	{
 		KeyCode keyCode = SlotKey(i);
+		if (Hints[i].Label == null || Hints[i].Key != keyCode)
+			Hints[i] = (keyCode, FormatHint(i, keyCode));
+		return Hints[i].Label;
+	}
+
+	private static string FormatHint(int i, KeyCode keyCode)
+	{
 		if (keyCode == KeyCode.None)
 		{
 			return (i + 1).ToString();
@@ -174,16 +222,18 @@ internal static class QuickSlots
 				GUI.Label(rect, GUIContent.none, GameSkin.Slot);
 				GUI.color = color2;
 			}
+			string hint = Hint(i);
 			ItemDrop.ItemData itemAt = inventory.GetItemAt(i, row);
 			if (itemAt != null)
 			{
 				DrawIcon(rect, itemAt);
+				QualityLabels[i].Draw(rect, itemAt, hint);
 				if (itemAt.m_stack > 1)
 				{
-					OutlinedLabel(new Rect(rect.x + 2f, rect.yMax - (float)num4 - 6f, rect.width - 5f, (float)num4 + 4f), itemAt.m_stack.ToString(), _countStyle);
+					OutlinedLabel(new Rect(rect.x + 2f, rect.yMax - (float)num4 - 6f, rect.width - 5f, (float)num4 + 4f), StackCounts[i].Format(itemAt.m_stack), _countStyle);
 				}
 			}
-			OutlinedLabel(new Rect(rect.x + 3f, rect.y + 2f, rect.width - 6f, (float)num5 + 4f), Hint(i), _hintStyle);
+			OutlinedLabel(new Rect(rect.x + 3f, rect.y + 2f, rect.width - 6f, (float)num5 + 4f), hint, _hintStyle);
 		}
 	}
 

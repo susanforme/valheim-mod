@@ -41,6 +41,44 @@ internal static partial class WaterSystem
 		internal float NextRecordCheck;
 		internal bool WasCustom;
 
+		private BoxCollider trigger;
+		private Vector3 originalSize, originalCenter;
+		private float raisedTo;
+
+		// Floating and swimming are trigger-driven, also on a headless owner.
+		// Only extend the existing water trigger when a high branch needs it.
+		internal void FitTrigger(float peak)
+		{
+			if (peak <= 0f)
+			{
+				if (trigger && raisedTo > 0f)
+				{
+					trigger.center = originalCenter;
+					trigger.size = originalSize;
+				}
+				raisedTo = 0f;
+				return;
+			}
+			if (peak <= raisedTo || !Heightmap) return;
+			if (!trigger)
+			{
+				var root = Heightmap.transform.parent;
+				var volume = root ? root.GetComponentInChildren<WaterVolume>(true) : null;
+				if (!volume || volume.m_heightmap != Heightmap) return;
+				var candidate = volume.GetComponent<BoxCollider>();
+				if (!candidate || !candidate.isTrigger) return;
+				trigger = candidate;
+				originalSize = trigger.size;
+				originalCenter = trigger.center;
+			}
+			raisedTo = Mathf.Ceil(peak) + 2f;
+			float extra = ZoneSystem.instance.m_waterLevel + raisedTo - trigger.bounds.max.y;
+			if (extra <= 0f) return;
+			var growth = Vector3.up * (extra / Mathf.Max(.001f, trigger.transform.lossyScale.y));
+			trigger.size += growth;
+			trigger.center += growth * .5f;
+		}
+
 		internal Binding(int zx, int zz, Heightmap heightmap, float now)
 		{
 			Zx = zx;
@@ -52,6 +90,9 @@ internal static partial class WaterSystem
 
 	internal static readonly FloodGrid Grid = new();
 	internal static bool QueryActive;
+
+	internal static bool HasMesh(Heightmap hm) => QueryActive && hm && zoneOf.TryGetValue(hm, out long key)
+		&& bindings.TryGetValue(key, out var binding) && binding.View?.Shown == true;
 
 	private static readonly Dictionary<long, Binding> bindings = new();
 	private static readonly TerrainVisualQueue<Binding> visuals = new(RefreshVisual);
@@ -98,6 +139,7 @@ internal static partial class WaterSystem
 	{
 		foreach (Binding value in bindings.Values)
 		{
+			value.FitTrigger(0f);
 			value.View?.Dispose();
 		}
 		visuals.Clear();
@@ -226,6 +268,7 @@ internal static partial class WaterSystem
 		bindings.Remove(key);
 		zoneOf.Remove(binding.Heightmap);
 		Grid.Remove(binding.Zx, binding.Zz);
+		binding.FitTrigger(0f);
 		binding.View?.Dispose();
 	}
 
@@ -270,7 +313,10 @@ internal static partial class WaterSystem
 			visuals.Clear();
 			QueryActive = false;
 			foreach (var binding in bindings.Values)
+			{
+				binding.FitTrigger(0f);
 				binding.View?.Restore();
+			}
 			return;
 		}
 		if (suspended)
@@ -293,10 +339,13 @@ internal static partial class WaterSystem
 				Grid.SetAuthority(page, IsAuthority(binding, time));
 			}
 		}
+		Grid.EnableRivers(TerrainTools.LandscapeTools.Enabled && TerrainTools.LandscapeSettings.enableRiver.Value);
 		float speed = fillSpeed.Value;
 		if (speed > 0f && speed <= 10f)
 		{
-			Grid.Step(Mathf.Min(Time.deltaTime, 0.1f) * speed);
+			// Leave room for other terrain work, but always progress on busy frames.
+			double buildMs = Math.Max(.25, Math.Min(FloodGrid.BuildBudgetMs, FrameBudget.RemainingMs));
+			Grid.Step(Mathf.Min(Time.deltaTime, 0.1f) * speed, buildMs);
 		}
 		bool hasLocal = false;
 		foreach (Binding binding in bindings.Values)
@@ -307,16 +356,19 @@ internal static partial class WaterSystem
 				continue;
 			}
 			hasLocal |= page.Custom;
+			if (page.Revision != binding.ShownRevision) binding.FitTrigger(page.Peak);
 			if (page.Revision != binding.ShownRevision && time >= binding.NextVisual)
 			{
-				if (Settings.Dedicated || !page.Custom || binding.View == null || binding.View.Due(time))
+				if (Settings.Dedicated || !page.Custom)
 				{
 					visuals.Cancel(binding);
 					Present(binding, page, time);
 				}
 				else visuals.Schedule(binding);
 			}
-			binding.View?.Update(time);
+			// Initial meshes and collider cooks can be more expensive than
+			// subsequent visual changes. Share their FIFO and frame budget.
+			else if (binding.View?.CookDue(time) == true) visuals.Schedule(binding);
 			CreateRecordIfNeeded(binding, page, time);
 		}
 		QueryActive = hasLocal;
@@ -338,7 +390,10 @@ internal static partial class WaterSystem
 	{
 		if (!binding.Heightmap) return;
 		var page = Grid.Page(binding.Zx, binding.Zz);
-		if (page != null && page.Revision != binding.ShownRevision) Present(binding, page, Time.time);
+		if (page == null) return;
+		float time = Time.time;
+		if (page.Revision != binding.ShownRevision && time >= binding.NextVisual) Present(binding, page, time);
+		else binding.View?.Update(time);
 	}
 
 	private static void Present(Binding binding, FloodPage page, float time)

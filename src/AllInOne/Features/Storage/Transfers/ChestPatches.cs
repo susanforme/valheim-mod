@@ -136,11 +136,12 @@ internal static class ChestPatches
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(Inventory), "MoveAll")]
-	private static bool MoveAll(Inventory __instance, Inventory fromInventory)
+	private static bool AllInOne_MoveAll(Inventory __instance, Inventory fromInventory)
 	{
 		if (!ChestModule.Remote(fromInventory, out _) && !ChestModule.Remote(__instance, out _)) return true;
 		foreach (var item in fromInventory.GetAllItems().ToArray())
 		{
+			if (AllInOne.Storage.KeptItems.Protects(fromInventory, item)) continue;
 			bool result = false;
 			Transfer(fromInventory, __instance, item, item.m_stack, Any, false, ref result);
 		}

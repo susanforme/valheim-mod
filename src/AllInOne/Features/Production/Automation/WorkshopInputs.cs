@@ -117,7 +117,8 @@ internal sealed partial class ProductionContainers
     }
 
     private static bool Matches(ItemDrop.ItemData item, GameObject prefab, int quality) =>
-        item.m_dropPrefab == prefab && item.m_stack > 0 && item.m_worldLevel >= Game.m_worldLevel && (quality == 0 || item.m_quality == quality);
+        item.m_dropPrefab == prefab && item.m_stack > 0 && !item.m_equipped && !item.m_shared.m_questItem &&
+        item.m_worldLevel >= Game.m_worldLevel && (quality == 0 || item.m_quality == quality);
 
     private static int CountMatching(Container box, GameObject prefab, int quality)
     {

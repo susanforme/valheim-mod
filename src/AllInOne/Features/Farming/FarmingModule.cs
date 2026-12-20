@@ -34,11 +34,15 @@ internal static class FarmingModule
 	{
 		FloraResources.Poll();
 		if (Settings.Ready && ZNetScene.instance && ObjectDB.instance)
+		{
 			ConfigEventHandlers.Apply(ZNetScene.instance);
+			CropRecovery.Tick();
+		}
 	}
 
 	internal static void Shutdown()
 	{
+		CropRecovery.Reset();
 		PlantedPrefabs.Clear();
 		PluginInitUtils.RestoreTreeDrops();
 		if (StaticMembers.assetBundle) StaticMembers.assetBundle.Unload(false);

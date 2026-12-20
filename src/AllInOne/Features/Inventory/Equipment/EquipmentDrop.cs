@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using ExtraSlots;
 using Item = ItemDrop.ItemData;
 using SlotSettings = ExtraSlots.ExtraSlots;
@@ -10,11 +12,29 @@ internal static class EquipmentDrop
 		Slots.IsValidPlayer(player) && !player.m_isLoading && !player.IsDead() && !player.IsTeleporting() &&
 		!ServerSync.ConfigSync.ProcessingServerUpdate;
 
-	internal static bool CanAccept(Player player, Item incoming, int amount, Slots.Slot target, Item resident) =>
-		Ready(player) && target.IsEquipmentSlot && target.ItemFits(incoming) && incoming.IsEquipable() &&
-		amount > 0 && amount == incoming.m_stack && target.CacheItem() == resident &&
-		(resident == null || PlayerInventoryOperations.IsPlacementValid(resident)) &&
+	private static bool Fits(Slots.Slot target, Item incoming) =>
+		target.IsEquipmentSlot && target.ItemFits(incoming) && incoming.IsEquipable() &&
 		(target.IsCustomSlot || SlotSettings.customSlotItemsCanUseRegularEquipmentSlots.Value || !Slots.IsCustomSlotItem(incoming));
+
+	internal static bool CanAccept(Player player, Item incoming, int amount, Slots.Slot target, Item resident) =>
+		Ready(player) && Fits(target, incoming) && amount > 0 && amount == incoming.m_stack &&
+		target.CacheItem() == resident && (resident == null || PlayerInventoryOperations.IsPlacementValid(resident));
+
+	// Empty cells accept an unequip. Occupied cells exchange their item back
+	// into the source slot. Check the bag once without trying to equip anything.
+	internal static void MarkBlockedBagCells(Slots.Slot source, List<Item> items, int width, bool[] blocked)
+	{
+		Array.Clear(blocked, 0, blocked.Length);
+		if (width <= 0) return;
+		int rows = blocked.Length / width;
+		foreach (var item in items)
+		{
+			var pos = item.m_gridPos;
+			if ((uint)pos.x >= (uint)width || (uint)pos.y >= (uint)rows) continue;
+			blocked[pos.y * width + pos.x] = !Fits(source, item) ||
+				(item.m_shared.m_useDurability && item.m_durability <= 0f);
+		}
+	}
 
 	// Container transfers clone the item. Recheck the intended slot when the
 	// owner confirms delivery, since the player may have changed gear by then.

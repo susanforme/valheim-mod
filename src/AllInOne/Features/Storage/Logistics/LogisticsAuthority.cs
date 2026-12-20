@@ -9,7 +9,7 @@ namespace AllInOne.Logistics;
 
 internal static class LogisticsAuthority
 {
-	internal enum Operation : byte { Move, Sort, SortAll, Unload, Ground, Prepare, Result, Gather, Tidy, Rename, MoveSelection }
+	internal enum Operation : byte { Move, Sort, SortAll, Unload, Ground, Prepare, Result, Gather, Tidy, Rename, MoveSelection, Materials }
 	private static readonly PeerChannel<RequestSequence> Connections = new(NetworkProtocol.Logistics, Receive);
 	private static readonly Dictionary<ZDOID, Job> Reservations = new();
 	private static readonly PendingRequests<ZDOID, (long Stamp, float Until)> ClientLocks = new(
@@ -32,6 +32,8 @@ internal static class LogisticsAuthority
 	private sealed class Job
 	{
 		internal Operation Operation;
+		internal Func<bool> Debit;
+		internal Action<bool> Complete;
 		internal ZRpc Requester;
 		internal long Sender, User, Stamp;
 		internal float Deadline;
@@ -45,7 +47,7 @@ internal static class LogisticsAuthority
 		internal int Amount;
 		internal string Before, After;
 		internal LogisticsWorld.Box[] Targets = Array.Empty<LogisticsWorld.Box>();
-		internal readonly List<(ZDO Zdo, long Owner, int Revision)> Leases = new();
+		internal readonly List<LogisticsLease> Leases = new();
 	}
 
 	internal static void Reset()
@@ -56,7 +58,8 @@ internal static class LogisticsAuthority
 			ClearStamp(zdo, entry.Value.Stamp);
 		}
 		foreach (var job in Jobs)
-			foreach (var lease in job.Leases) ClearStamp(lease.Zdo, job.Stamp);
+			foreach (var lease in job.Leases)
+				if (lease.SameObject) ClearStamp(lease.Zdo, job.Stamp);
 		StoragePreferences.Reset();
 		Connections.Clear();
 		Reservations.Clear();
@@ -116,20 +119,27 @@ internal static class LogisticsAuthority
 		for (int i = Jobs.Count - 1; i >= 0; --i)
 		{
 			var job = Jobs[i];
-			if (now >= job.Deadline || job.Leases.Any(lease => ChangedOwner(lease, job.Stamp)))
+			bool valid = now < job.Deadline, ready = true;
+			foreach (var lease in job.Leases)
+			{
+				if (!lease.Current(job.Stamp)) { valid = false; break; }
+				if (lease.Owner != 0 && !lease.Zdo.IsOwner()) ready = false;
+			}
+			if (!valid)
 				Finish(i, -1);
-			else if (job.Leases.All(lease => lease.Owner == 0 || lease.Zdo.IsOwner()))
+			else if (ready)
 			{
 				int moved = -1;
 				try
 				{
-					if (Authorized(job))
+					if (job.Debit != null || Authorized(job))
 					{
 						foreach (var lease in job.Leases)
 							if (!lease.Zdo.IsOwner()) lease.Zdo.SetOwner(ZNet.GetUID());
 						if (job.Leases.All(lease => lease.Zdo.IsOwner()))
 						{
-							if (job.Operation == Operation.Rename)
+							if (job.Debit != null) moved = job.Debit() ? 1 : -1;
+							else if (job.Operation == Operation.Rename)
 							{
 								job.Source.Record.Set(ZDOVars.s_text, job.After);
 								if (job.Source.Record.GetString(SaveKeys.LegacyStorageLabel).Length > 0)
@@ -164,14 +174,6 @@ internal static class LogisticsAuthority
 		}
 	}
 
-	private static bool ChangedOwner((ZDO Zdo, long Owner, int Revision) lease, long stamp)
-	{
-		if (!lease.Zdo.IsValid()) return true;
-		if (lease.Zdo.GetOwner() == lease.Owner && lease.Zdo.OwnerRevision == lease.Revision) return false;
-		return !lease.Zdo.IsOwner() || lease.Zdo.OwnerRevision != unchecked((ushort)(lease.Revision + 1)) ||
-			lease.Zdo.GetLong(SaveKeys.LogisticsLease) != stamp;
-	}
-
 	// For a selection the primary lease is the receiving box. Each other
 	// lease is a unique source, even when several stacks share it.
 	internal readonly struct Pick(int source, Vector2i slot, Item expected)
@@ -181,7 +183,7 @@ internal static class LogisticsAuthority
 		internal readonly Item Expected = expected;
 	}
 
-	internal static bool RequestSelection(Container destination, List<Storage.SelectedStack> stacks, Vector2i start)
+	internal static bool RequestSelection(StockBox destination, List<Storage.SelectedStack> stacks, Vector2i start)
 	{
 		var player = Player.m_localPlayer;
 		if (!LogisticsModule.Enabled || !LogisticsModule.Access(destination, player) || !LogisticsModule.Idle(destination) ||
@@ -220,16 +222,16 @@ internal static class LogisticsAuthority
 		return true;
 	}
 
-	internal static bool Request(Operation operation, Container source, Container target, Vector2i slot, int amount,
+	internal static bool Request(Operation operation, StockBox source, StockBox target, Vector2i slot, int amount,
 		Vector2i? destination = null, string before = null, string after = null, List<Storage.SelectedStack> selection = null)
 	{
 		var net = ZNet.instance;
 		if (!net || ZDOMan.instance == null || AwaitingResult || CoolingDown || operation is not (Operation.SortAll or Operation.Tidy) &&
-			(!LogisticsModule.IsStorage(source) || Reserved(source.m_nview.GetZDO()))) return false;
+			(!source || source.Direct && (operation != Operation.Unload || !LogisticsModule.IsStorage(source.Live)))) return false;
 		var packet = Packet(operation);
 		if (!Requests.TryIssue(out int requestId)) return false;
 		packet.Write(requestId);
-		packet.Write(source ? source.m_nview.GetZDO().m_uid : ZDOID.None);
+		packet.Write(source ? source.Id : ZDOID.None);
 		if (operation == Operation.MoveSelection)
 		{
 			packet.Write(selection.Count);
@@ -238,7 +240,7 @@ internal static class LogisticsAuthority
 			{
 				foreach (var entry in selection)
 				{
-					packet.Write(entry.Box.m_nview.GetZDO().m_uid);
+					packet.Write(entry.Box.Id);
 					packet.Write(entry.Slot);
 					ChestOrder.WriteItem(packet, entry.Item);
 				}
@@ -250,8 +252,8 @@ internal static class LogisticsAuthority
 			var item = ChestOrder.At(source.GetInventory(), slot);
 			if (item == null || item.m_shared.m_questItem || item.m_equipped ||
 				operation == Operation.Move && (amount < 1 || amount > item.m_stack || target == source) ||
-				!LogisticsModule.IsStorage(target) || Reserved(target.m_nview.GetZDO())) return false;
-			packet.Write(target.m_nview.GetZDO().m_uid);
+				!target || target.Direct) return false;
+			packet.Write(target.Id);
 			packet.Write(slot);
 			if (operation == Operation.Move) packet.Write(amount);
 			try
@@ -273,7 +275,7 @@ internal static class LogisticsAuthority
 			packet.Write(before);
 			packet.Write(after);
 		}
-		if (Batch(operation) && !StoragePreferences.Write(packet, operation == Operation.Unload ? source : null)) return false;
+		if (Batch(operation) && !StoragePreferences.Write(packet, operation == Operation.Unload ? source.Live : null)) return false;
 		if (packet.Size() > 16000) return false;
 		var rpc = net.IsServer() ? null : net.GetServerPeer()?.m_rpc;
 		if (!net.IsServer() && (rpc == null || !Connections.ContainsKey(rpc) || !rpc.IsConnected())) return false;
@@ -456,6 +458,22 @@ internal static class LogisticsAuthority
 		return rpc != null && rpc.IsConnected() && Connections.ContainsKey(rpc);
 	}
 
+	internal static bool ScheduleMaterials(long sender, LogisticsWorld.Box[] targets, Func<bool> debit, Action<bool> complete)
+	{
+		if (targets.Length == 0 || Jobs.Any(job => job.Sender == sender)) return false;
+		return Start(new Job { Sender = sender, Operation = Operation.Materials, Targets = targets,
+			Debit = debit, Complete = complete });
+	}
+
+	// The line owns the station lease. Reuse the low-priority idle chest
+	// handoff used for ground collection, without a player or a drop.
+	internal static bool ScheduleAutomation(LogisticsWorld.Box box, Func<bool> commit, Action<bool> complete)
+	{
+		if (!session || !session.IsServer() || session != ZNet.instance || !box.Idle || Jobs.Count >= 12) return false;
+		return Start(new Job { Operation = Operation.Ground, Targets = new[] { box },
+			Debit = commit, Complete = complete });
+	}
+
 	private static bool Start(Job job)
 	{
 		if (Jobs.Count >= 24) return false;
@@ -468,19 +486,20 @@ internal static class LogisticsAuthority
 		{
 			if (!CanLease(zdo) || job.Leases.Any(entry => entry.Zdo == zdo) ||
 				job.Operation == Operation.Ground && !ResourceTurn.CanAutomate(zdo)) return false;
-			job.Leases.Add((zdo, zdo.GetOwner(), zdo.OwnerRevision));
+			job.Leases.Add(new LogisticsLease(zdo));
 		}
 
 		foreach (var lease in job.Leases)
 		{
 			if (job.Operation != Operation.Ground) ResourceTurn.Manual(lease.Zdo);
-			Reservations.Add(lease.Zdo.m_uid, job);
+			Reservations.Add(lease.Id, job);
 			if (lease.Zdo.IsOwner() || lease.Owner == 0) continue;
 			var packet = Packet(Operation.Prepare);
 			packet.Write(job.Stamp);
-			packet.Write(lease.Zdo.m_uid);
+			packet.Write(lease.Id);
 			packet.Write(lease.Revision);
 			packet.Write(job.Operation == Operation.Ground);
+			packet.Write(job.Operation == Operation.Materials);
 			ZNet.instance.GetPeer(lease.Owner)?.m_rpc?.Invoke(NetworkProtocol.Logistics, packet);
 		}
 		Jobs.Add(job);
@@ -493,13 +512,18 @@ internal static class LogisticsAuthority
 		var id = packet.ReadZDOID();
 		int revision = packet.ReadInt();
 		bool ground = packet.ReadBool();
+		bool materials = packet.ReadBool();
 		if (stamp <= 0 || packet.GetPos() != packet.Size()) return;
 		var server = ZNet.instance.GetServerPeer();
 		if (server == null || !server.IsReady() || server.m_uid == 0) return;
 		var zdo = ZDOMan.instance.GetZDO(id);
 		if (ChestRequests.Blocked(zdo) || !zdo.IsOwner() || zdo.OwnerRevision != revision) return;
 		var box = LogisticsWorld.FindBox(zdo);
-		if (box != null ? !box.Idle : !LogisticsModule.GroundEnabled || LogisticsWorld.GroundItem(zdo) == null) return;
+		if (materials)
+		{
+			if (ground || !CraftFromContainers.Enabled || box == null || !box.Available) return;
+		}
+		else if (box != null ? !box.Idle : !LogisticsModule.GroundEnabled || LogisticsWorld.GroundItem(zdo) == null) return;
 		if (ground && !ResourceTurn.CanAutomate(zdo)) return;
 		if (!ground) ResourceTurn.Manual(zdo);
 		ClientLocks.Entries[id] = (stamp, Time.unscaledTime + 6);
@@ -517,22 +541,25 @@ internal static class LogisticsAuthority
 		Jobs.RemoveAt(index);
 		foreach (var lease in job.Leases)
 		{
-			Reservations.Remove(lease.Zdo.m_uid);
+			Reservations.Remove(lease.Id);
+			if (lease.Zdo != job.Drop) BaseStock.Mark(lease.Id);
+			if (!lease.SameObject || !lease.Zdo.IsOwner()) continue;
+			bool handedOver = lease.HandedOver(job.Stamp);
 			ClearStamp(lease.Zdo, job.Stamp);
-			if (!lease.Zdo.IsValid() || !lease.Zdo.IsOwner()) continue;
 			if (lease.Zdo == job.Drop && LogisticsWorld.GroundItem(job.Drop) == null) continue;
 			// Hand the fresh result back to the previous legitimate simulation
 			// peer. An off-zone dedicated server would otherwise own an object
 			// it cannot instantiate to answer vanilla interaction RPCs.
-			if (lease.Owner != 0 && lease.Owner != ZNet.GetUID() &&
+			if (handedOver && lease.Owner != 0 && lease.Owner != ZNet.GetUID() &&
 				ZNet.instance.GetPeer(lease.Owner) is ZNetPeer owner && owner.IsReady())
 			{
 				lease.Zdo.SetOwner(lease.Owner);
-				ZDOMan.instance.ForceSendZDO(lease.Owner, lease.Zdo.m_uid);
+				ZDOMan.instance.ForceSendZDO(lease.Owner, lease.Id);
 			}
-			ZDOMan.instance.ForceSendZDO(lease.Zdo.m_uid);
+			ZDOMan.instance.ForceSendZDO(lease.Id);
 		}
-		if (job.Operation != Operation.Ground) Reply(job.Requester, moved, job);
+		if (job.Complete != null) job.Complete(moved > 0);
+		else if (job.Operation != Operation.Ground) Reply(job.Requester, moved, job);
 	}
 
 	private static void Reply(ZRpc rpc, int moved, Job job = null)

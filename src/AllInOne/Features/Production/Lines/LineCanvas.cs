@@ -21,10 +21,10 @@ internal sealed class LineCanvas : IDisposable
         internal readonly int Prefab = prefab;
     }
 
-    internal readonly struct Edge(ZDOID from, ZDOID to, Sprite item = null)
+    internal readonly struct Edge(ZDOID from, ZDOID to, (Sprite, Sprite, Sprite) products)
     {
         internal readonly ZDOID From = from, To = to;
-        internal readonly Sprite Item = item;
+        internal readonly (Sprite, Sprite, Sprite) Products = products;
     }
 
     private sealed class Tile
@@ -109,7 +109,7 @@ internal sealed class LineCanvas : IDisposable
     private readonly List<Node> nodes = new();
     private readonly List<Edge> edges = new();
     private readonly List<(int From, int To)> links = new();
-    private readonly List<Sprite> items = new();
+    private readonly List<(Sprite First, Sprite Second, Sprite Third)> items = new();
     private readonly List<Tile> tiles = new();
     private readonly List<Image> badges = new();
     private readonly Dictionary<ZDOID, int> index = new();
@@ -167,7 +167,7 @@ internal sealed class LineCanvas : IDisposable
                 var a = edges[i];
                 var b = routes[i];
                 topology |= a.From != b.From || a.To != b.To;
-                update |= a.Item != b.Item;
+                update |= a.Products != b.Products;
             }
         }
         if (!topology && !update) return;
@@ -189,7 +189,7 @@ internal sealed class LineCanvas : IDisposable
             edges.Add(edge);
             if (!index.TryGetValue(edge.From, out int from) || !index.TryGetValue(edge.To, out int to)) continue;
             links.Add((from, to));
-            items.Add(edge.Item);
+            items.Add(edge.Products);
         }
         if (topology || resetView) Arrange();
         else Array.Clear(names, 0, names.Length);
@@ -361,24 +361,28 @@ internal sealed class LineCanvas : IDisposable
             float? lane = bypass ? offset.y + (layout.Slots[link.From].Top * PitchY + 16) * zoom : null;
             var route = new LineCanvasSurface.Path(a, b, surface.Radius, color, lane);
             surface.Paths.Add(route);
-            var item = items[link.Edge];
+            var products = items[link.Edge];
             var p = route.Center;
-            if (!item || bypass || zoom < .7f || p.x < -20 || p.y < -20 || p.x > size.x + 20 || p.y > size.y + 20) continue;
-            if (used == badges.Count)
+            if (!products.First || bypass || zoom < .7f || p.x < -20 || p.y < -20 || p.x > size.x + 20 || p.y > size.y + 20) continue;
+            int count = products.Third ? 3 : products.Second ? 2 : 1;
+            for (int index = 0; index < count; ++index)
             {
-                var rect = Rect(root, "Product", 0, 0, 34, 34);
-                rect.pivot = Vector2.one * .5f;
-                rect.SetAsFirstSibling();
-                var badge = rect.gameObject.AddComponent<Image>();
-                badge.raycastTarget = false;
-                badge.preserveAspect = true;
-                badges.Add(badge);
+                if (used == badges.Count)
+                {
+                    var rect = Rect(root, "Product", 0, 0, 34, 34);
+                    rect.pivot = Vector2.one * .5f;
+                    rect.SetAsFirstSibling();
+                    var badge = rect.gameObject.AddComponent<Image>();
+                    badge.raycastTarget = false;
+                    badge.preserveAspect = true;
+                    badges.Add(badge);
+                }
+                var icon = badges[used++];
+                icon.rectTransform.anchoredPosition = new Vector2(p.x + (index - (count - 1) * .5f) * 30f, -p.y);
+                icon.sprite = index == 0 ? products.First : index == 1 ? products.Second : products.Third;
+                icon.color = dim ? new Color(1, 1, 1, .5f) : Color.white;
+                icon.gameObject.SetActive(true);
             }
-            var icon = badges[used++];
-            icon.rectTransform.anchoredPosition = new Vector2(p.x, -p.y);
-            icon.sprite = item;
-            icon.color = dim ? new Color(1, 1, 1, .5f) : Color.white;
-            icon.gameObject.SetActive(true);
         }
         for (int i = used; i < badges.Count; ++i) badges[i].gameObject.SetActive(false);
         surface.SetVerticesDirty();

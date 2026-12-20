@@ -57,6 +57,28 @@ static class SelectionChecks
 		var otherBox = new Container();
 		var occupied = new Container();
 		var emptyBox = new Container();
+		var spare = new Item { m_stack = 1, m_shared = new() { m_maxStackSize = 1, Equipable = true } };
+		var ammo = new Item { m_stack = 12, m_shared = new() { Equipable = true } };
+		var supply = new Item { m_stack = 1, m_shared = new() { m_maxStackSize = 1 } };
+		check(!WarehouseDeposit.CanBulkStore(spare) && !WarehouseDeposit.CanBulkStore(ammo) &&
+			!WarehouseDeposit.CanBulkStore(new Item { m_equipped = true }) &&
+			!WarehouseDeposit.CanBulkStore(new Item { m_shared = new() { m_questItem = true } }) &&
+			WarehouseDeposit.CanBulkStore(supply), "Warehouse bulk deposit confused gear with non-stackable supplies.");
+		check(WarehouseDeposit.Plan([emptyBox], spare, 1).Single() == (emptyBox, 1),
+			"Manual dragging of spare equipment was blocked.");
+		var chosen = new ChestOrder { Kind = ActionKind.Put, Warehouse = true, Parts = [
+			new() { Kind = ActionKind.Put, Warehouse = true, PlayerSlot = new(1, 1), Slot = new(0, 0),
+				Destination = new(0, 0), Offer = spare, Amount = 1 },
+			new() { Kind = ActionKind.Put, Warehouse = true, PlayerSlot = new(2, 1), Slot = new(1, 0),
+				Destination = new(1, 0), Offer = supply, Amount = 1 }
+		] };
+		var chosenBox = new Inventory("chosen", null, 2, 1);
+		check(chosen.ValidWarehouse() && chosen.Apply(chosenBox) &&
+			chosenBox.GetItemAt(0, 0).IsEquipable() && !chosenBox.GetItemAt(1, 0).IsEquipable(),
+			"Explicit mixed selection did not preserve gear and supplies.");
+		spare.m_equipped = true;
+		check(!chosen.ValidWarehouse(), "Selection bypassed worn gear protection.");
+		Console.WriteLine("Warehouse bulk equipment protection, manual drag and mixed selection passed.");
 		Item dropped = new() { m_stack = 23 };
 		firstBox.GetInventory().m_inventory.Add(new Item { m_stack = 48 });
 		otherBox.GetInventory().m_inventory.Add(new Item { m_stack = 46 });
@@ -272,7 +294,7 @@ static class SelectionChecks
 // Stand-ins for the game types used by ChestOrder. This checks the order
 // format and snapshot operations, not Valheim networking or item serialization.
 readonly record struct Vector2i(int x, int y);
-class ZDO
+partial class ZDO
 {
 	public uint DataRevision;
 	public bool Owner = true;
@@ -288,6 +310,7 @@ class ZDO
 }
 class ZNetView(ZDO record)
 {
+	public bool IsValid() => record != null;
 	public ZDO GetZDO() => record;
 	public static implicit operator bool(ZNetView view) => view != null;
 }
@@ -302,7 +325,7 @@ class Container(int width = 1)
 	public static implicit operator bool(Container c) => c != null;
 }
 static class DrawerRules { public static bool Accepts(Container box, Item item) => true; }
-class Inventory(string name, object background, int width, int height)
+partial class Inventory(string name, object background, int width, int height)
 {
 	public readonly List<Item> m_inventory = new();
 	public readonly object Background = background;
@@ -319,7 +342,7 @@ class Inventory(string name, object background, int width, int height)
 		return ChestOrder.Any;
 	}
 }
-namespace UnityEngine { class GameObject
+namespace UnityEngine { partial class GameObject
 {
 	public string name = "item";
 	public static readonly Prefab Instance = new();
@@ -375,7 +398,7 @@ namespace OdinsFoodBarrels
 		}
 	}
 }
-class ObjectDB
+partial class ObjectDB
 {
 	public static ObjectDB instance = new();
 	public Prefab GetItemPrefab(int id) => Prefab.Instance;
@@ -387,18 +410,22 @@ namespace AllInOne.InventoryFeatures
 }
 class ItemDrop
 {
+	public static implicit operator bool(ItemDrop drop) => drop != null;
 	public readonly Item m_itemData = new();
 	internal class ItemData
 	{
 		internal enum ItemType { Consumable }
 		internal class Shared
 		{
-			public int m_maxStackSize = 50;
+			public int m_maxStackSize = 50, m_maxQuality = 1;
+			public string m_name = "DeerHide";
+			public bool Equipable;
 			public bool m_questItem { get; set; }
 			public ItemType m_itemType => ItemType.Consumable;
 			public int[] m_icons => [0, 1];
 		}
 		public Shared m_shared = new();
+		public bool IsEquipable() => m_shared.Equipable;
 		public int m_stack, m_variant, m_quality = 1;
 		public int m_worldLevel => 0;
 		public long m_crafterID => 0;
@@ -422,7 +449,7 @@ class ItemDrop
 		}
 	}
 }
-class ZPackage
+partial class ZPackage
 {
 	private readonly MemoryStream bytes = new();
 	private int read;

@@ -21,10 +21,14 @@ internal sealed class FloodPage
 	internal readonly float[] Depth = new float[FloodPage.Count];
 	internal readonly bool[] Reclaimed = new bool[FloodPage.Count];
 
+	// Heights relative to the sea. Missing samples are negative infinity.
+	internal float[] River;
+
 	internal bool HasGround;
 	internal bool Authority;
 
 	internal bool Custom;
+	internal float Peak;
 	internal bool PersistDirty;
 
 	internal bool Dungeon;
@@ -41,13 +45,46 @@ internal sealed class FloodPage
 		OriginZ = zz * 64 - 32;
 	}
 
-	// Node eligibility depends on geometry and reclaimed seabed, never
-	// current depth. Most pages have no nodes. Include the shared border
-	// for surface classification but only integrate each cell on its owner.
+	// Always index excavated seabed. Dry upland cuts are discovered from
+	// their wet neighbours instead of scanning every flattened building site.
 	private readonly List<ushort> candidates = new();
 	private bool changed = true;
+	private bool[] tracked;
+	internal float RiverPeak { get; private set; }
+	internal readonly List<ushort> RiverCells = new();
 
-	internal void GroundChanged() => changed = true;
+	// Only pages participating in the solver need this lookup. Zero is
+	// unoccupied so a new tile can be used without a separate fill pass.
+	private int[] nodeIndices;
+	internal int NodeAt(int i) => nodeIndices == null ? -1 : nodeIndices[i] - 1;
+	internal void IndexNode(int i, int index) => (nodeIndices ??= new int[Count])[i] = index + 1;
+	internal void ResetNodes()
+	{
+		if (nodeIndices != null) System.Array.Clear(nodeIndices, 0, Count);
+	}
+
+	internal void GroundChanged()
+	{
+		changed = true;
+		RiverPeak = 0f;
+		RiverCells.Clear();
+		if (River == null) return;
+		for (int i = 0; i < Count; i++)
+			if (IsRiver(i))
+			{
+				RiverCells.Add((ushort)i);
+				if (River[i] > RiverPeak) RiverPeak = River[i];
+			}
+	}
+
+	internal void TrackWater(int i)
+	{
+		if (Ground[i] < 0f || changed) return;
+		tracked ??= new bool[Count];
+		if (tracked[i]) return;
+		tracked[i] = true;
+		candidates.Add((ushort)i);
+	}
 
 	internal void Reclaim(int index)
 	{
@@ -63,15 +100,31 @@ internal sealed class FloodPage
 			if (changed)
 			{
 				candidates.Clear();
-				for (int i = 0; i < Count; ++i)
-					if (IsNode(i)) candidates.Add((ushort)i);
+				if (tracked != null) System.Array.Clear(tracked, 0, Count);
 				changed = false;
+				for (int i = 0; i < Count; ++i)
+				{
+					if (Ground[i] < 0f && IsNode(i)) candidates.Add((ushort)i);
+					else if (Depth[i] > 0f && IsNode(i)) TrackWater(i);
+				}
 			}
 			return candidates;
 		}
 	}
 
 	internal bool IsSource(int i) => !Reclaimed[i] && Original[i] <= 0f;
-	internal bool IsNode(int i) => !IsSource(i) && Ground[i] < 0f;
+	internal bool IsRiver(int i) => River != null && River[i] > Ground[i];
+	internal bool Supply(int i, out float level)
+	{
+		bool river = IsRiver(i);
+		level = river ? River[i] : 0f;
+		return river || (IsSource(i) && Ground[i] < 0f);
+	}
+
+	// A breach through a built-up bank can still sit above the old terrain.
+	// The current height, not the sign of the edit, decides whether it passes water.
+	internal bool IsChannel(int i) => Ground[i] < 0f || System.Math.Abs(Ground[i] - Original[i]) > .0005f;
+	internal bool CanHold(int i) => !IsSource(i) && !IsRiver(i);
+	internal bool IsNode(int i) => CanHold(i) && (IsChannel(i) || Depth[i] > 0f);
 	internal static bool IsHome(int i) => i % Size < 64 && i / Size < 64;
 }

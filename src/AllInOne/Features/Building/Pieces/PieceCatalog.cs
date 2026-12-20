@@ -35,7 +35,7 @@ internal static class PieceCatalog
 	internal static bool Ready => inWorld && valid && PackSettings.Ready && !Dirty;
 	internal static bool AllowsBlueprint(GameObject prefab, bool admin)
 	{
-		if (!prefab) return false;
+		if (!prefab || prefab.name == TemporaryTorch.Name) return false;
 		if (IsSeasonal(prefab)) return Ready && SeasonalPiecePatchesEnabled;
 		return !PrefabConfigManager.TryGetPrefabConfig(prefab, out var config, true) || Ready && Enabled(config, admin);
 	}

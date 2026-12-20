@@ -1,3 +1,4 @@
+using AllInOne.Logistics;
 // Adapted from Azumatt AAA_Crafting 2.1.12. See Modules.md for provenance.
 using System;
 using System.Collections.Generic;
@@ -76,7 +77,7 @@ namespace AllInOne.Recipes
 			}
 		}
 
-		public static int GetAvailableItems(string itemName, List<Container> boxes = null)
+		internal static int GetAvailableItems(string itemName, List<StockBox> boxes = null)
 		{
 			Player localPlayer = Player.m_localPlayer;
 			if (localPlayer == null)
@@ -89,14 +90,16 @@ namespace AllInOne.Recipes
 			}
 			int num = boxes != null ? AllInOne.CraftFromContainers.Stored(boxes, itemName, int.MaxValue)
 				: RecipeSettings.CfcLoaded ? GetItemsInCloseContainers(itemName) : 0;
+			using var context = InventoryFeatures.Recipes.CraftingContext.Enter();
 			int num2 = localPlayer.GetInventory().CountItems(itemName);
 			return num2 + ((!AllInOne.CraftFromContainers.Enabled && AzuCraftyBoxes.AcbExtra > 0) ? (AzuCraftyBoxes.AcbExtra - num2) : num);
 		}
 
-		internal static int Batches(string name, int maxQuality, int cost, List<Container> boxes)
+		internal static int Batches(string name, int maxQuality, int cost, List<StockBox> boxes)
 		{
 			if (maxQuality <= 1 || !AllInOne.CraftFromContainers.Enabled)
 				return GetAvailableItems(name, boxes) / cost;
+			using var context = InventoryFeatures.Recipes.CraftingContext.Enter();
 			var tiers = new int[(boxes?.Count ?? 0) + 1][];
 			for (int i = 0; i < tiers.Length; ++i)
 			{
@@ -107,9 +110,9 @@ namespace AllInOne.Recipes
 			return AllInOne.MaterialBudget.Batches(tiers, cost, AllInOne.ResourceRules.CraftLeaveOne);
 		}
 
-		internal static List<Container> Sources(Player player) =>
+		internal static List<StockBox> Sources(Player player) =>
 			AllInOne.CraftFromContainers.Enabled && AllInOne.CraftFromContainers.AllowByKey()
-				? AllInOne.CraftFromContainers.GetNearbyContainers(player.transform.position, ordered: true) : null;
+				? AllInOne.CraftFromContainers.MaterialBoxes(player.transform.position, ordered: true) : null;
 
 		public static int GetItemsInCloseContainers(string itemName)
 		{

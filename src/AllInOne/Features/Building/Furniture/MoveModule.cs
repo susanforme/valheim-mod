@@ -76,7 +76,7 @@ internal static class MoveModule
 	// Called on the server with a prefab even when no peer is simulating the zone there.
 	internal static bool Allowed(GameObject prefab, ZDO record, long user, int equipped)
 	{
-		if (!prefab || !prefab.TryGetComponent(out Piece piece) || !piece.m_canBeRemoved ||
+		if (!prefab || prefab.name == TemporaryTorch.Name || !prefab.TryGetComponent(out Piece piece) || !piece.m_canBeRemoved ||
 			record.GetLong(ZDOVars.s_creator) == 0 || Listed(denied.Value, prefab.name) ||
 			prefab.GetComponent<Ship>() || prefab.GetComponent<Vagon>() || prefab.GetComponent<Plant>() ||
 			prefab.GetComponent<ZSyncTransform>() || prefab.GetComponent<ShieldGenerator>() ||

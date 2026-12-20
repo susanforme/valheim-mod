@@ -2,8 +2,9 @@ namespace AllInOne;
 
 internal static class NetworkProtocol
 {
-	internal const string CraftIntent = "AllInOne.Crafting.Intent";
-	internal const string CraftReply = "AllInOne.Crafting.Permit";
+	internal const string BaseStock = "AllInOne.Logistics.BaseStock.v3";
+	internal const string CraftIntent = "AllInOne.Crafting.Intent.v2";
+	internal const string CraftReply = "AllInOne.Crafting.Permit.v2";
 	internal const string Breeding = "AllInOne.Skills.Breeding";
 	internal const string Taming = "AllInOne.Skills.Taming";
 	internal const string HandFeed = "AllInOne.Skills.HandFeed";
@@ -16,6 +17,7 @@ internal static class NetworkProtocol
 	internal const string LinePrepare = "AllInOne.Production.Prepare";
 	internal const string LineEdit = "AllInOne.Production.GraphRequest.v2";
 	internal const string LineState = "AllInOne.Production.GraphReply.v2";
+	internal const string ManualOre = "AllInOne.Production.ManualOre.v2";
 	internal const string StationRequest = "AllInOne.Production.Request.v2";
 	internal const string StationApply = "AllInOne.Production.Apply.v2";
 	internal const string StationDenied = "AllInOne.Production.Denied";
@@ -24,7 +26,7 @@ internal static class NetworkProtocol
 	internal const string Sailing = "AllInOne.Sailing";
 	// Instance-only seats cannot use a prefab's child index.
 	internal const int RaftRowingSeat = -2;
-	internal const string Logistics = "AllInOne.Logistics.Transfer";
+	internal const string Logistics = "AllInOne.Logistics.Transfer.v2";
 	internal const string Wardrobe = "AllInOne.Wardrobe";
 	internal const string ShipMapRequest = "AllInOne.Ship.MapRequest";
 	internal const string ShipMapResponse = "AllInOne.Ship.MapResponse";
@@ -33,6 +35,11 @@ internal static class NetworkProtocol
 	internal const string PantryFeed = "AllInOne.Pantry.Feed";
 	internal const string SignRequest = "AllInOne.Signs.Request";
 	internal const string SignReply = "AllInOne.Signs.Reply";
+	internal const string TorchIntent = "AllInOne.Torch.Intent.v2";
+	internal const string TorchPermit = "AllInOne.Torch.Permit.v2";
+	internal const string TorchCommit = "AllInOne.Torch.Commit.v2";
+	internal const string TorchResult = "AllInOne.Torch.Result.v2";
+	internal enum TorchAction : byte { Commit, Query, Acknowledge }
 	internal const string TerrainIntent = "AllInOne.Terrain.Intent";
 	internal const string TerrainPermit = "AllInOne.Terrain.Permit";
 	internal const string TerrainApply = "AllInOne.Terrain.Apply";

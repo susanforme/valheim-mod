@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AllInOne.Planting;
 using UnityEngine;
 
 namespace AllInOne.SkillFeatures.Grid;
@@ -26,6 +27,8 @@ internal static class PlantGhostController
 	internal static readonly List<GameObject> ExtraGhosts = new List<GameObject>();
 
 	internal static readonly List<bool> GhostValid = new List<bool>();
+
+	private static readonly PlantPreview.Pool Preview = new();
 
 	private static readonly int _ghostLayer = LayerMask.NameToLayer("ghost");
 
@@ -99,6 +102,7 @@ internal static class PlantGhostController
 
 	internal static void BuildGrid(GameObject rootGhost)
 	{
+		Preview.Reset();
 		GrowPoolIfNeeded(rootGhost);
 		InitializeGhosts(rootGhost);
 		DeactivateExcess();
@@ -127,13 +131,13 @@ internal static class PlantGhostController
 		PlantGridState.ResetSavedOrientation();
 	}
 
-	internal static void Update()
+	internal static void Update(bool confirming)
 	{
 		UpdateVisibility();
-		if (!(PlantGridState.PlacementGhost == null))
+		if (PlantGridState.PlacementGhost && PlantGridState.PlacementGhost.activeSelf)
 		{
 			BuildCells();
-			AssignGhosts();
+			AssignGhosts(confirming);
 		}
 	}
 
@@ -146,9 +150,8 @@ internal static class PlantGhostController
 		for (int i = 0; i < _offsets.Count; i++)
 		{
 			Vector3 vector = PlantGridState.BasePosition + PlantGridState.RowDirection * _offsets[i].x + PlantGridState.ColumnDirection * _offsets[i].y;
-			Heightmap.GetHeight(vector, out var height);
-			vector.y = height;
-			bool flag = IsValidPosition(vector);
+			bool flag = AllInOne.Planting.PlantSurface.Preview(PlantGridState.Piece, ref vector,
+				PlantGridState.PlacementGhost.transform.position) && IsValidPosition(vector);
 			if (flag)
 			{
 				for (int j = 0; j < _cells.Count; j++)
@@ -198,9 +201,13 @@ internal static class PlantGhostController
 		}
 	}
 
-	private static void AssignGhosts()
+	private static void AssignGhosts(bool confirming)
 	{
 		GhostValid.Clear();
+		var player = Player.m_localPlayer;
+		int affordable = GhostGrid.AffordableCount(player, player.GetSelectedPiece(), _cells.Count, confirming);
+		Preview.Begin();
+		int spent = 0;
 		for (int i = 0; i < _cells.Count; i++)
 		{
 			PlantCell plantCell = _cells[i];
@@ -210,13 +217,15 @@ internal static class PlantGhostController
 			{
 				ghost.transform.position = plantCell.pos;
 				ghost.transform.rotation = Quaternion.Euler(0f, plantCell.yaw, 0f) * PlantGridState.BaseRotation;
-				ghost.GetComponent<Piece>()?.SetInvalidPlacementHeightlight(!plantCell.valid);
+				Status status = PlantPreview.WithBudget(plantCell.valid ? Status.Healthy : Status.Invalid,
+					affordable, ref spent);
+				Preview.Paint(i, ghost, status, _cells.Count > 1);
 			}
 		}
-		if (_cells.Count > 0 && Player.m_localPlayer != null)
-		{
-			Player.m_localPlayer.m_placementStatus = ((!_cells[0].valid) ? Player.PlacementStatus.Invalid : Player.PlacementStatus.Valid);
-		}
+		// A projected cell cannot turn a denied native surface into a legal one.
+		if (_cells.Count > 0 && !_cells[0].valid && Player.m_localPlayer &&
+			Player.m_localPlayer.GetPlacementStatus() == Player.PlacementStatus.Valid)
+			Player.m_localPlayer.m_placementStatus = Player.PlacementStatus.Invalid;
 	}
 
 	private static void EnsureYawCapacity(int count)
@@ -249,9 +258,7 @@ internal static class PlantGhostController
 		string name = rootGhost.name;
 		while (ExtraGhosts.Count < MaxActiveGhosts)
 		{
-			ZNetView.m_forceDisableInit = true;
-			GameObject gameObject = Object.Instantiate(rootGhost);
-			ZNetView.m_forceDisableInit = false;
+			GameObject gameObject = PlantPreview.Clone(rootGhost);
 			gameObject.name = name;
 			Transform[] componentsInChildren = gameObject.GetComponentsInChildren<Transform>();
 			for (int i = 0; i < componentsInChildren.Length; i++)
@@ -294,6 +301,7 @@ internal static class PlantGhostController
 			if (ExtraGhosts[i].activeSelf != flag2)
 			{
 				ExtraGhosts[i].SetActive(flag2);
+				if (flag2) Preview.Reset();
 			}
 		}
 	}

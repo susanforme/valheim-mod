@@ -3,6 +3,8 @@ namespace AllInOne;
 // These names are persisted in player or world saves. Keep them independent of the UI name.
 internal static class SaveKeys
 {
+	internal const string TorchUntil = "AllInOne.Torch.Until";
+	internal const string TorchPending = "AllInOne.Torch.Pending.";
 	internal const string HarvestRecipient = "AllInOne.Planting.Recipient";
 	internal const string StationName = "AllInOne.Production.Name";
 	internal const string ProductionLines = "AllInOne.Production.Lines.v1";
@@ -67,6 +69,7 @@ internal static class SaveKeys
 	internal const string RecipePins = "AllInOne.RecipePins";
 	internal const string PortalPreviousId = "AllInOne.PortalList.PreviousId";
 	internal const string PortalTargetId = "AllInOne.PortalList.TargetId";
+	internal const string KeptItems = "AllInOne.Inventory.KeptItems";
 	internal const string StackPreferences = "AllInOne.Inventory.StackPreferences";
 	internal const string CraftFavorites = "AllInOne.Crafting.Favorites";
 	internal const string CraftTutorial = "AllInOne.Crafting.Tutorial";
@@ -160,6 +163,7 @@ internal static class SaveKeys
 	// MultiUser
 	internal const string ChestIgnore = "MUC_Ignore"; // Existing opt-out used by third-party containers.
 	internal const string ChestPending = "AllInOne.Chest.Pending.";
+	internal const string ChestSettled = "AllInOne.Chest.Settled.";
 	internal const string ChestReceipts = "AllInOne.Chest.Receipts";
 
 	internal const string CaveOperations = "HearthBelow_VoxelOps";

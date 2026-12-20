@@ -1,3 +1,4 @@
+using AllInOne.Logistics;
 // Based on Unbound v41 by leka2002 (https://www.nexusmods.com/valheim/mods/3702).
 using System.Collections.Generic;
 using System.Globalization;
@@ -14,31 +15,34 @@ internal static partial class CraftFromContainers
 {
 	internal static void CheckCountPatches() => RequirementPanel.CheckCompatibility();
 
-	// A requirement panel redraw can query every ingredient individually. Keep
-	// its filtered list only for this call. Allocation always does a fresh query.
+	// The server replaces inventory snapshots on every stock generation.
+	// Reuse only UI totals across redraws, never live boxes or debit decisions.
 	[HarmonyPatch]
 	private static class RequirementPanel
 	{
 		private static readonly MaterialCountSnapshot Shared = new();
-		private static MaterialCountSnapshot snapshot;
-		private static List<Container> fallback;
+		private static List<StockBox> fallback;
 		private static int depth;
 		private static bool compatible;
 		private static MaterialUse use;
 
+		internal static void Clear() => Shared.Clear();
+
 		internal static int Count(Player player, string name, int needed)
 		{
 			using var sample = PerformanceMetrics.Measure(WorkKind.Materials);
-			if (depth != 1) return Stored(GetNearbyContainers(player.transform.position, use: use), name, needed, building: use != MaterialUse.Craft);
-			if (!compatible) return Stored(fallback ??= GetNearbyContainers(player.transform.position, use: use), name, needed, building: use != MaterialUse.Craft);
-			if (snapshot == null)
+			if (depth != 1) return Stored(MaterialBoxes(player.transform.position, use: use), name, needed, building: use != MaterialUse.Craft);
+			if (!compatible) return Stored(fallback ??= MaterialBoxes(player.transform.position, use: use), name, needed, building: use != MaterialUse.Craft);
+			if (!BaseStock.Inside) { BaseStock.Demand(); return 0; }
+			bool reserve = Reserve(use != MaterialUse.Craft);
+			if (!Shared.Matches(BaseStock.Generation, Game.m_worldLevel, reserve))
 			{
-				bool reserve = Reserve(use != MaterialUse.Craft);
 				bool measure = PerformanceMetrics.Enabled;
 				int checkedItems = 0;
 				Shared.Clear();
-				foreach (var box in GetNearbyContainers(player.transform.position, use: use))
+				foreach (var box in BaseStock.Read())
 				{
+					if (!box.Materials) continue;
 					Shared.BeginBox();
 					var items = box.GetInventory().GetAllItems();
 					if (measure) checkedItems += items.Count;
@@ -49,10 +53,10 @@ internal static partial class CraftFromContainers
 					}
 				}
 				PerformanceMetrics.Count(WorkKind.Materials, checkedItems);
-				snapshot = Shared;
+				Shared.Publish(BaseStock.Generation, Game.m_worldLevel, reserve);
 			}
 			else PerformanceMetrics.Count(WorkKind.Materials, 0, 1);
-			return snapshot.Read(name, needed);
+			return Shared.Read(name, needed);
 		}
 
 		internal static void CheckCompatibility()
@@ -90,8 +94,6 @@ internal static partial class CraftFromContainers
 			use = __state;
 			if (--depth != 0) return;
 			fallback = null;
-			snapshot = null;
-			Shared.Clear();
 		}
 	}
 

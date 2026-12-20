@@ -579,6 +579,8 @@ internal static class LocEngine
 
 	private static void ParseExtras(JObject root, ModDictionary d)
 	{
+		if (root["portNames"] is JObject ports)
+			d.PortNames = ports.ToObject<PortNames>();
 		if (root["itemPrefabNames"] is JObject names)
 			d.ItemPrefabNames = names.ToObject<Dictionary<string, string>>();
 		if (root["prefabText"] is JObject prefabText)
@@ -1391,6 +1393,35 @@ internal static class LocEngine
 		catch (Exception)
 		{
 			return false;
+		}
+	}
+
+	internal static void LanguageChanged()
+	{
+		_cachedLang = null;
+		ClearCaches();
+		// SetLanguage clears the game table. Hugo 8.3.7 only runs DoLocalize once at startup.
+		const string armory = "htd.armory";
+		if (!ValheimCNPlugin.CfgEnabled.Value || !TokenBridgeEnabled() || !IsEnglishGame() ||
+			Get(armory) is not { Active: true } dictionary ||
+			!Chainloader.PluginInfos.TryGetValue(armory, out var plugin) || plugin.Instance == null ||
+			!plugin.Instance.Config.TryGetEntry<bool>("0 - Main Settings", "use_LocalizationInsideConfigFolder", out var external) ||
+			external.Value)
+			return;
+
+		try
+		{
+			var field = typeof(Localization).GetField("m_translations", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+			if (field?.GetValue(Localization.instance) is not Dictionary<string, string> words ||
+				JObject.Parse(EmbeddedAssets.ReadDictionary(dictionary.FilePath))["tokens"] is not JObject tokens)
+				return;
+			foreach (var token in tokens)
+				if (!words.ContainsKey(token.Key) && (string?)token.Value?["src"] is { Length: > 0 } source)
+					words.Add(token.Key, source);
+		}
+		catch (Exception ex)
+		{
+			ValheimCNPlugin.Warn("Could not restore Hugo's Armory English tokens: " + ex.Message);
 		}
 	}
 
@@ -2475,24 +2506,23 @@ internal static class LocEngine
 				{
 					continue;
 				}
-				if (dictionary.TryGetValue(declaredToken.Key, out var value))
+				// Keep '$' in the index so a standalone token can use the input string directly.
+				string key = "$" + declaredToken.Key;
+				if (dictionary.TryGetValue(key, out var value))
 				{
 					if (!string.Equals(value, declaredToken.Value, StringComparison.Ordinal))
 					{
 						hashSet.Add(declaredToken.Key);
-						dictionary.Remove(declaredToken.Key);
+						dictionary.Remove(key);
 					}
 				}
 				else
 				{
-					dictionary[declaredToken.Key] = declaredToken.Value;
+					dictionary[key] = declaredToken.Value;
 				}
 			}
 		}
-		if (dictionary.Count > 0)
-		{
-			_declaredTokenMap = dictionary;
-		}
+		_declaredTokenMap = dictionary;
 		return dictionary;
 	}
 
@@ -2544,12 +2574,8 @@ internal static class LocEngine
 		{
 			return text;
 		}
-		if (!TokenBridgeEnabled())
-		{
-			return text;
-		}
-		Dictionary<string, string> dictionary = DeclaredTokenMap();
-		if (dictionary.Count == 0)
+		Dictionary<string, string> dictionary = TokenBridgeEnabled() ? DeclaredTokenMap() : null;
+		if ((dictionary == null || dictionary.Count == 0) && text.IndexOf("$enemy_writhan", StringComparison.Ordinal) < 0)
 		{
 			return text;
 		}
@@ -2577,9 +2603,20 @@ internal static class LocEngine
 				num2 = num3 + 1;
 				continue;
 			}
-			string text2 = text.Substring(num3 + 1, i - num3 - 1);
-			if (dictionary.TryGetValue(text2, out var value))
+			bool standalone = num3 == 0 && i == text.Length;
+			string token = standalone ? text : text.Substring(num3, i - num3);
+			// Vanilla has a Chinese name for the roots but leaves the creature in English.
+			// Redirect only the exact display token, before Localization caches the result.
+			string value = null;
+			if (token == "$enemy_writhan" && CurrentLanguage() is "Chinese" or "Chinese_Trad")
+				value = "$item_writhanroots";
+			else
+				dictionary?.TryGetValue(token, out value);
+			if (value != null)
 			{
+				if (ValheimCNPlugin.CfgVerbose != null && ValheimCNPlugin.CfgVerbose.Value && TokenBridgeLogged.Count < 200 && TokenBridgeLogged.Add(token))
+					LogInfo("[ValheimCN] (token 桥接) " + token + " -> \"" + value + "\"");
+				if (standalone) return MaskDollarSlots(value);
 				if (stringBuilder == null)
 				{
 					stringBuilder = new StringBuilder(text.Length + 16);
@@ -2587,10 +2624,6 @@ internal static class LocEngine
 				stringBuilder.Append(text, num, num3 - num);
 				stringBuilder.Append(MaskDollarSlots(value));
 				num = i;
-				if (ValheimCNPlugin.CfgVerbose != null && ValheimCNPlugin.CfgVerbose.Value && TokenBridgeLogged.Count < 200 && TokenBridgeLogged.Add(text2))
-				{
-					LogInfo("[ValheimCN] (token 桥接) $" + text2 + " -> \"" + value + "\"");
-				}
 			}
 			num2 = i;
 		}

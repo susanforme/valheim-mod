@@ -47,34 +47,30 @@ internal static class TerrainOp_Awake_Patch
 		return value;
 	}
 
-	private static void Prefix(TerrainOp __instance)
+	[HarmonyPrefix]
+	private static void AllInOne_ApplyTerrainHit(TerrainOp __instance)
 	{
 		if (TerrainOp.m_forceDisableTerrainOps)
 		{
 			return;
 		}
 		Vector3 position = __instance.transform.position;
-		if (Attack_SpawnOnHitTerrain_Patch.InTerrainAttack)
+		if (Attack_SpawnOnHitTerrain_Patch.Current is { } hit)
 		{
-			if (CaveSettings.DiggingEnabled)
+			// A creature or combat effect must never borrow the local player's
+			// connection for a cave edit. Leave the original hit to the game.
+			if (hit.Weapon == null) return;
+			var profile = ToolLimits.Swing(hit.Weapon);
+			bool carved = VoxelWorld.CarveAt(position, profile, hit.Direction, toolDepthCap: ToolLimits.Depth(hit.Weapon));
+			if (carved)
 			{
-				DigProfile profile = ToolLimits.Clamp(Attack_SpawnOnHitTerrain_Patch.LocalPlayerSwing ? DigSettings.Current : DigProfile.FromConfig, Attack_SpawnOnHitTerrain_Patch.ToolRadiusCap);
-				bool flag = VoxelWorld.CarveAt(position, profile, Attack_SpawnOnHitTerrain_Patch.DigDirection, !Attack_SpawnOnHitTerrain_Patch.LocalPlayerSwing, Attack_SpawnOnHitTerrain_Patch.ToolDepthCap);
-				if (flag)
-				{
-					Attack_SpawnOnHitTerrain_Patch.ChargeExtraDurability(profile);
-					__instance.m_spawnAtMaxLevelDepth = true;
-					ScaleYield(__instance, profile, VoxelWorld.LastSwingPrunedVolume);
-				}
-				TerrainOp.Settings settings = __instance.m_settings;
-				settings.m_level = false;
-				settings.m_raise = false;
-				settings.m_smooth = false;
-				if (!flag)
-				{
-					__instance.m_spawnOnPlaced = null;
-				}
+				Attack_SpawnOnHitTerrain_Patch.ChargeExtraDurability(hit.Weapon, profile);
+				__instance.m_spawnAtMaxLevelDepth = true;
+				ScaleYield(__instance, profile, VoxelWorld.LastSwingPrunedVolume);
 			}
+			else __instance.m_spawnOnPlaced = null;
+			var settings = __instance.m_settings;
+			settings.m_level = settings.m_raise = settings.m_smooth = false;
 		}
 		else
 		{

@@ -46,6 +46,7 @@ internal class StorageSettings
 		public static ConfigEntry<Color> BorderColorTrashFlaggedItemOnFavoritedSlot;
 		public static ConfigEntry<FavoritingToggling> DisplayFavoriteToggleButton;
 		public static ConfigEntry<bool> DisplayTooltipHint;
+		public static ConfigEntry<KeyboardShortcut> KeepItemKey;
 		public static ConfigEntry<KeyboardShortcut> FavoritingModifierKeybind1;
 		public static ConfigEntry<KeyboardShortcut> FavoritingModifierKeybind2;
 		public static ConfigEntry<FavoriteToggleButtonStyle> FavoriteToggleButtonStyle;
@@ -294,6 +295,7 @@ internal class StorageSettings
 			ButtonRenderer.OnButtonRelevantSettingChanged();
 		};
 		FavoriteConfig.DisplayTooltipHint = Bind(section, "DisplayTooltipHint", true, Loc.T("StackConfig.Storage_Favorites"), Loc.T("StackConfig.Display_Tooltip_Hint"), Loc.T("config.StackConfig.DisplayTooltipHint.help"), local: true);
+		FavoriteConfig.KeepItemKey = Bind(section, "KeepItemKey", new KeyboardShortcut(KeyCode.K), Loc.T("StackConfig.Storage_Favorites"), Loc.T("storage.keep.key"), Loc.T("storage.keep.help"), local: true);
 		FavoriteConfig.FavoritingModifierKeybind1 = Bind(section, "FavoritingModifierKeybind1", new KeyboardShortcut(KeyCode.LeftAlt), Loc.T("StackConfig.Storage_Favorites"), Loc.T("StackConfig.Favoriting_Modifier_Keybind1"), Loc.T("config.StackConfig.FavoritingModifierKeybind1.help"), local: true);
 		FavoriteConfig.FavoritingModifierKeybind2 = Bind(section, "FavoritingModifierKeybind2", new KeyboardShortcut(KeyCode.RightAlt), Loc.T("StackConfig.Storage_Favorites"), Loc.T("StackConfig.Favoriting_Modifier_Keybind2"), Loc.T("config.StackConfig.FavoritingModifierKeybind2.help"), local: true);
 		FavoriteConfig.FavoriteToggleButtonStyle = Bind(section, "FavoriteToggleButtonStyle", FavoriteToggleButtonStyle.TextStarInItemFavoriteColor, Loc.T("StackConfig.Storage_Favorites"), Loc.T("StackConfig.Favorite_Toggle_Button_Style"), Loc.T("config.StackConfig.FavoriteToggleButtonStyle.help"), local: true);
@@ -341,7 +343,7 @@ internal class StorageSettings
 		{
 			ButtonRenderer.OnButtonRelevantSettingChanged();
 		};
-		RestockConfig.RestockFromNearbyRange = Bind(section, "RestockFromNearbyRange", 10f, Loc.T("StackConfig.Storage_Restock"), Loc.T("StackConfig.Restock_From_Nearby_Range"), Loc.T("config.StackConfig.QuickStackToNearbyRange.help"), local: false);
+		RestockConfig.RestockFromNearbyRange = Bind(section, "RestockFromNearbyRange", 10f, Loc.T("StackConfig.Storage_Restock"), Loc.T("StackConfig.Restock_From_Nearby_Range"), Loc.T("config.StackConfig.RestockFromNearbyRange.help"), local: false);
 		RestockConfig.RestockFromNearbyRange.SettingChanged += delegate
 		{
 			ButtonRenderer.OnButtonRelevantSettingChanged();

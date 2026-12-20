@@ -62,8 +62,13 @@ internal static partial class LogisticsModule
 		return CargoSource(box) || box.GetComponentInParent<Piece>(true) || box.m_name == "piece_chest_drawer";
 	}
 
+	internal static bool Access(StockBox box, Player player) => box && !box.Direct && Enabled && player &&
+		player == Player.m_localPlayer && !player.IsDead() && !player.IsTeleporting();
+
+	internal static bool Idle(StockBox box) => box && box.Idle;
+
 	internal static bool Access(Container box, Player player) => player && box &&
-		BaseDetection.At(player.transform.position).Contains(box.transform.position) && Accessible(box, player);
+		Access(box, player, BaseDetection.MembershipAt(player.transform.position));
 
 	private static bool Accessible(Container box, Player player)
 	{
@@ -77,10 +82,10 @@ internal static partial class LogisticsModule
 	internal static bool AllowsTransfer(ZDO record, Container live) =>
 		ChestModule.AllowsNearby(record, live) && !(live && live.m_wagon && live.m_wagon.IsAttached());
 
-	internal static bool ServerAccess(Container box, long user)
+	internal static bool ServerAccess(Container box, long user, WorldAccess.WardBatch wards = null)
 	{
 		return user != 0 && IsStorage(box) && ContainerAccess.AllowsLive(box, user) &&
-			(!box.m_checkGuardStone || WorldAccess.CanChange(box.transform.position, user));
+			(!box.m_checkGuardStone || (wards?.Allows(box.transform.position) ?? WorldAccess.CanChange(box.transform.position, user)));
 	}
 
 	internal static bool Idle(Container box)
@@ -103,7 +108,7 @@ internal static partial class LogisticsModule
 		return groundFilter.Length == 0 || groundFilter.Contains(item.m_dropPrefab.name, StringComparer.OrdinalIgnoreCase);
 	}
 
-	internal static bool RequestMove(Container source, Vector2i slot, Container target, int amount)
+	internal static bool RequestMove(StockBox source, Vector2i slot, StockBox target, int amount)
 	{
 		var player = Player.m_localPlayer;
 		return Enabled && source != target && Access(source, player) && Access(target, player) && Idle(source) && Idle(target) &&
@@ -118,7 +123,7 @@ internal static partial class LogisticsModule
 			item != null && (item.m_equipped || favorites.IsItemNameFavorited(item.m_shared));
 	}
 
-	internal static bool RequestDrop(Container source, Vector2i from, Container destination, Vector2i to, int amount)
+	internal static bool RequestDrop(StockBox source, Vector2i from, StockBox destination, Vector2i to, int amount)
 	{
 		var player = Player.m_localPlayer;
 		if (!Enabled || !player || player.IsDead() || player.IsTeleporting() || ChestTransfers.Busy) return false;
@@ -164,17 +169,17 @@ internal static partial class LogisticsModule
 			LogisticsAuthority.Request(LogisticsAuthority.Operation.Move, source, destination, from, amount, to);
 	}
 
-	internal static bool RequestSort(Container source) => Enabled && Access(source, Player.m_localPlayer) && Idle(source) &&
+	internal static bool RequestSort(StockBox source) => Enabled && Access(source, Player.m_localPlayer) && Idle(source) &&
 		LogisticsAuthority.Request(LogisticsAuthority.Operation.Sort, source, null, default, 0);
 
 	internal static bool RequestSortAll() => Enabled && Player.m_localPlayer &&
 		LogisticsAuthority.Request(LogisticsAuthority.Operation.SortAll, null, null, default, 0);
 
-	internal static bool RequestGather(Container target, Container source, Vector2i slot)
+	internal static bool RequestGather(StockBox target, StockBox source, Vector2i slot)
 	{
 		var player = Player.m_localPlayer;
 		return Enabled && Access(source, player) && Access(target, player) && Idle(source) && Idle(target) &&
-			!CargoSource(source) && !CargoSource(target) &&
+			!CargoSource(source.Prefab) && !CargoSource(target.Prefab) &&
 			LogisticsAuthority.Request(LogisticsAuthority.Operation.Gather, source, target, slot, 0);
 	}
 
@@ -186,11 +191,11 @@ internal static partial class LogisticsModule
 		Idle(box) && box.m_nview.GetZDO().GetLong(ZDOVars.s_user) == 0;
 
 	internal static bool RequestUnload(Container source) => CanUnload(source, Player.m_localPlayer) &&
-		LogisticsAuthority.Request(LogisticsAuthority.Operation.Unload, source, null, default, 0);
+		LogisticsAuthority.Request(LogisticsAuthority.Operation.Unload, StockBox.Open(source), null, default, 0);
 
 	internal static float InteractionRange(Container source) => 5f + Mathf.Max(0, source.m_hoverOffset);
 
-	internal static bool RequestTake(Container source, Vector2i slot, int amount)
+	internal static bool RequestTake(StockBox source, Vector2i slot, int amount)
 	{
 		var player = Player.m_localPlayer;
 		if (!Enabled || !Access(source, player)) return false;
@@ -201,10 +206,10 @@ internal static partial class LogisticsModule
 		return ChestTransfers.Start(source, bag, ActionKind.Take, item, amount, ChestOrder.Any, warehouse: true);
 	}
 
-	internal static bool RequestAll(Container box, bool take) =>
+	internal static bool RequestAll(StockBox box, bool take) =>
 		Enabled && Storage.StorageTransfers.TransferAll(Player.m_localPlayer, box, take, warehouse: true);
 
-	internal static bool RequestStore(Container target, Vector2i playerSlot, int amount)
+	internal static bool RequestStore(StockBox target, Vector2i playerSlot, int amount)
 	{
 		var player = Player.m_localPlayer;
 		if (!Enabled || !Access(target, player)) return false;

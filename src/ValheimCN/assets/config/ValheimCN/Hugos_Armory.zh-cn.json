@@ -1,0 +1,328 @@
+﻿{
+  "meta": {
+    "schema": 4,
+    "targetGuid": "htd.armory",
+    "targetName": "ValheimHTDArmory",
+    "targetVersion": "8.3.7",
+    "displayName": "Hugo’s Armory - 雨果武器库",
+    "md5": "0c913beb30e25ce9753db920ee5ca001",
+    "size": 4438528
+  },
+  "objects": {
+    "config_section": {
+      "0 - Main Settings": "0 - 主设置",
+      "2 - Options": "2 - 视觉效果"
+    },
+    "config": {
+      "0 - Main Settings::use_LocalizationInsideConfigFolder": {
+        "name": "读取外部翻译",
+        "desc": {
+          "src": "Setting this to True will read the htd.armory_localization.tsv file in the config folder, if false it will use inbuilt",
+          "zh": "启用后从配置目录读取 htd.armory_localization.tsv，关闭后使用雨果武器库内置词库。重启游戏后生效。"
+        }
+      },
+      "2 - Options::disable_FlametalSwordFlames": {
+        "name": "隐藏焰金属大剑火焰",
+        "desc": {
+          "src": "Disable the fire and smoke effect from the Flametal Great Sword.",
+          "zh": "隐藏焰金属大剑的火焰和烟雾。重启游戏后生效。"
+        }
+      },
+      "2 - Options::disable_SilverBattleaxeLights": {
+        "name": "关闭银战斧闪光",
+        "desc": {
+          "src": "Disable the flickering lights from the Silver Battleaxe.",
+          "zh": "关闭银战斧闪烁的光效。重启游戏后生效。"
+        }
+      },
+      "2 - Options::enable_BrighterFlametalLights": {
+        "name": "扩大焰金属武器照明范围",
+        "desc": {
+          "src": "When enabled (true) the lights from flametal weapons will give off the same amount as a held torch.",
+          "zh": "增大焰金属武器的照明半径。重启游戏后生效。"
+        }
+      },
+      "2 - Options::float_FlametalLightsRadius": {
+        "name": "额外照明半径",
+        "desc": {
+          "src": "When enable_BrighterFlametalLights is enabled (true) the radius for lights on flametal weapons will be increased by this (In Game Torch is 10f, adding 9.5f will make the radius the same).",
+          "zh": "开启扩大照明范围后，焰金属武器额外增加的照明半径，单位为米。重启游戏后生效。"
+        }
+      }
+    }
+  },
+  "tokens": {
+    "htd_iron_great_sword": {
+      "src": "Iron Flamberge",
+      "zh": "铁制焰形大剑"
+    },
+    "htd_iron_great_sword_desc": {
+      "src": "A wavy greatsword of death. The design is foreign, but quite effective.",
+      "zh": "剑刃蜿蜒如火，异乡的锻造手艺，挥舞起来却十分顺手。"
+    },
+    "htd_iron_heavy_great_sword": {
+      "src": "Iron Zweihander",
+      "zh": "重型铁大剑"
+    },
+    "htd_iron_heavy_great_sword_desc": {
+      "src": "A foreign weapon design that is heavier towards the end, and in general. Harder to swing, but devastatingly effective.",
+      "zh": "这柄异域大剑沉重无比，重心又靠近剑尖。想要挥动它颇费力气，一旦命中，威力惊人。"
+    },
+    "htd_silver_great_sword": {
+      "src": "Silver Greatsword",
+      "zh": "银大剑"
+    },
+    "htd_silver_great_sword_desc": {
+      "src": "A large, ceremonial sword forged from pure silver, often carried by warrior nobility. Though not expressly made for combat, it has excellent range and the silver blade rends the undead apart.",
+      "zh": "贵族武士常佩的纯银礼剑。虽为仪式而铸，修长的剑身却能轻易撕裂亡灵。"
+    },
+    "htd_silver_great_mace": {
+      "src": "Great Silver Mace",
+      "zh": "银巨锤"
+    },
+    "htd_silver_great_mace_desc": {
+      "src": "Forged with silver and enchanted, its dense metal and purifying bite cleaves through the undead. Further, its enchantments grant it the ability to freeze those that meet its bludgeoning head.",
+      "zh": "纯银锤头沉重而圣洁，足以击溃亡灵。附在锤头上的寒气能将敌人冻僵。"
+    },
+    "htd_silver_battleaxe": {
+      "src": "Silver Battleaxe",
+      "zh": "银战斧"
+    },
+    "htd_silver_battleaxe_desc": {
+      "src": "Purest of metals, this battleaxe is touched by the fury of the sky and cackles with electricity.  It's also pretty good at cutting trees.",
+      "zh": "苍穹的怒火在纯银斧刃上噼啪作响。砍起树来也相当顺手。"
+    },
+    "htd_blackmetal_great_sword": {
+      "src": "Blackmetal Greatsword",
+      "zh": "黑金属大剑"
+    },
+    "htd_blackmetal_great_sword_desc": {
+      "src": "A simple, yet crude great sword that shines with a beautiful emerald gleam.",
+      "zh": "剑身粗犷质朴，泛着翡翠般的光泽。"
+    },
+    "htd_blackmetal_battleaxe": {
+      "src": "Blackmetal Battleaxe",
+      "zh": "黑金属战斧"
+    },
+    "htd_blackmetal_battleaxe_desc": {
+      "src": "A heavy-headed battleaxe forged from dark metal with an emerald sheen.",
+      "zh": "深色金属铸成的沉头战斧，斧刃泛着翠光。"
+    },
+    "htd_blackmetal_claws": {
+      "src": "Blackmetal Claws",
+      "zh": "黑金属双爪"
+    },
+    "htd_blackmetal_claws_desc": {
+      "src": "A pair of black metal gaunlets with dual blades and spikes, a true weapon for a barbarian.",
+      "zh": "一双布满尖刺和利刃的黑金属拳甲，正合狂战士的心意。"
+    },
+    "htd_flametal_great_mace": {
+      "src": "Great Flametal Mace",
+      "zh": "焰金属巨锤"
+    },
+    "htd_flametal_great_mace_desc": {
+      "src": "An extremely heavy mace forged with dark iron and a burning Surtling core. Capable of smashing and incinerating with equal fury.",
+      "zh": "沉重无比的巨锤，嵌着一颗燃烧的焰灵之核。一击之下，敌人骨碎身焚。"
+    },
+    "htd_flametal_mace": {
+      "src": "Flametal Mace",
+      "zh": "焰金属锤"
+    },
+    "htd_flametal_mace_desc": {
+      "src": "A sturdy mace forged with dark iron and a burning Surtling core. Capable of smashing and incinerating with equal fury.",
+      "zh": "结实的单手锤，嵌着一颗燃烧的焰灵之核。一击之下，敌人骨碎身焚。"
+    },
+    "htd_flametal_great_axe": {
+      "src": "Great Flametal Battleaxe",
+      "zh": "焰金属战斧"
+    },
+    "htd_flametal_great_axe_desc": {
+      "src": "An extremely heavy battleaxe forged with dark iron and a burning Surtling core. It slices and sizzles with a tempestuous heat.",
+      "zh": "战斧沉重无比，嵌着一颗燃烧的焰灵之核。斧刃过处，烈焰嘶鸣。"
+    },
+    "htd_flametal_axe": {
+      "src": "Flametal Axe",
+      "zh": "焰金属斧"
+    },
+    "htd_flametal_axe_desc": {
+      "src": "A sturdy axe forged with dark iron and a burning Surtling core. It slices and sizzles with a tempestuous heat.",
+      "zh": "坚固的单手斧，嵌着一颗燃烧的焰灵之核。斧刃过处，烈焰嘶鸣。"
+    },
+    "htd_bone_great_mace": {
+      "src": "Death Grip",
+      "zh": "死亡之握"
+    },
+    "htd_bone_great_mace_desc": {
+      "src": "Forged from the remains of a troll cursed with undeath, the severed arm clings tightly to its still-beating heart. The blood it pumps is fetid and rotten, rendering it highly toxic to the touch.",
+      "zh": "受不死诅咒的巨魔，断臂仍紧握着自己跳动的心脏。腐臭的血液涌出，触之即中剧毒。"
+    },
+    "htd_obsidian_great_sword": {
+      "src": "Moder's Sorrow",
+      "zh": "龙母之哀"
+    },
+    "htd_obsidian_great_sword_desc": {
+      "src": "The lamentable misery of the Mother of Dragons, cast in obsidian and made manifest in the breath of the mountains. Her bite can freeze the very souls of her foes.",
+      "zh": "黑曜石凝住了冰霜龙母的哀恸，山间寒风为其开刃。剑锋所及，连灵魂也会冻结。"
+    },
+    "htd_flametal_great_sword": {
+      "src": "Flametal Zweihander",
+      "zh": "焰金属大剑"
+    },
+    "htd_flametal_great_sword_desc": {
+      "src": "Crafted of flametal from the Ashlands, the fire dancing about its blade sizzles with an unnatural vigor. Cuts from this burn the body and scorch the soul alike.",
+      "zh": "取灰烬之地的焰金属铸成。剑身跃动着诡异的火焰，既灼伤肉体，也炙烤灵魂。"
+    },
+    "htd_dragonslayer_great_sword": {
+      "src": "Dragon Slayer",
+      "zh": "屠龙者"
+    },
+    "htd_dragonslayer_great_sword_desc": {
+      "src": "It was too big to be called a sword. Massive, thick, heavy, and far too rough. Indeed, it was like a heap of raw iron. The blacksmith Godot forged this under orders to create something that could slay a dragon. It can be best described as a sharp maul, rather than a sword.   —In Memory of Kentarou Miura—",
+      "zh": "它实在太大，太厚，太沉，也太粗糙，简直像一堆生铁。铁匠戈多奉命打造一件足以屠龙的武器，于是有了这柄开了刃的巨锤般的大剑。——纪念三浦建太郎"
+    },
+    "htd_bone_great_sword": {
+      "src": "Undying Devotion",
+      "zh": "不朽之誓"
+    },
+    "htd_bone_great_sword_desc": {
+      "src": "A macabre weapon formed from the twisted bones of those devoted to the dark art of necromancy. They now live forever after sacrificing their own bodies to reach that eternal state of undying they worshipped so intently. Virtually indestructible, its wielder saps energy from the foes it has slain, much like a lich.",
+      "zh": "死灵术士献出身躯以求永生，扭曲的骸骨化作这柄几乎无法摧毁的武器。持剑者能像巫妖一样，从倒下的敌人身上汲取生命。"
+    },
+    "htd_deer_fist": {
+      "src": "Buck & Doe",
+      "zh": "雌雄鹿"
+    },
+    "htd_deer_fist_desc": {
+      "src": "Leather knuckle wraps with Eikthyr's antlers strapped to the right hand. Named in honour of the kin of the god of the forest; Buck for the right hand and Doe for the left. Their unsual power grants the wielder the swiftness of the forest's denizens.",
+      "zh": "右拳的皮革上绑着赤血灵鹿的角。为向森林之神的同族致敬，右拳名为雄鹿，左拳名为雌鹿。戴上它，便能如林中鹿群般轻捷。"
+    },
+    "htd_bronze_fist": {
+      "src": "Bronze Knuckles",
+      "zh": "青铜拳套"
+    },
+    "htd_bronze_fist_desc": {
+      "src": "A set of knuckle wraps fixed with bronze that not only protect the user's hands, but also inflict more damage with each strike.",
+      "zh": "皮革拳套上嵌有青铜，既能保护双手，也让每一拳更有力。"
+    },
+    "htd_iron_fist": {
+      "src": "Iron Knuckles",
+      "zh": "铁拳套"
+    },
+    "htd_iron_fist_desc": {
+      "src": "A sturdy set of gauntlets studded with iron plates, granting great weight and force to each swing. Inflicts heavy damage with each strike.",
+      "zh": "护手上钉着厚重的铁片，挥拳时势大力沉。"
+    },
+    "htd_silver_fist": {
+      "src": "Silver Claws",
+      "zh": "银双爪"
+    },
+    "htd_silver_fist_desc": {
+      "src": "A pair of iron gauntlets, padded with wolf hide and bristling with a set of glistening silver blades. Shreds apart flesh, living or dead alike.",
+      "zh": "铁护手内衬狼皮，外覆利银刃。无论活人还是亡灵，都难逃撕裂之苦。"
+    },
+    "htd_bronze_crowbill": {
+      "src": "Bronze Crowbill",
+      "zh": "青铜鸦喙锤"
+    },
+    "htd_bronze_crowbill_desc": {
+      "src": "A clever fusion of hammer and pick, to pummel and pierce with equal ease.",
+      "zh": "锤与镐的巧妙结合，钝击、穿刺皆得心应手。"
+    },
+    "htd_bronze_great_sword": {
+      "src": "Bronze Khopesh",
+      "zh": "青铜镰形大剑"
+    },
+    "htd_bronze_great_sword_desc": {
+      "src": "A greatsword with a uniquely curved blade, inspired by the weapons of warriors from an extremely arid land.",
+      "zh": "剑刃弯曲奇特，仿自远方旱地战士所用的兵器。"
+    },
+    "htd_bronze_battleaxe": {
+      "src": "Bronze Battleaxe",
+      "zh": "青铜战斧"
+    },
+    "htd_bronze_battleaxe_desc": {
+      "src": "A hefty battleaxe with a head of burnished bronze. Makes light work of felling foes or forests.",
+      "zh": "沉甸甸的斧头打磨得锃亮。用来砍倒敌人或树木都很轻松。"
+    },
+    "htd_bronze_hammer": {
+      "src": "Bronze Sledge",
+      "zh": "青铜巨锤"
+    },
+    "htd_bronze_hammer_desc": {
+      "src": "A massive heap of blunt bronze on a stick. Its weight alone yields crushing force.",
+      "zh": "木柄上安着硕大的青铜锤头。光凭分量就足以压碎敌人。"
+    },
+    "htd_armor_head_boar": {
+      "src": "Boar Berserker Headdress",
+      "zh": "野猪狂战士头饰"
+    },
+    "htd_armor_head_boar_desc": {
+      "src": "The severed head of a great boar, worn as a headdress.",
+      "zh": "巨大的野猪头，戴在头上威风凛凛。"
+    },
+    "htd_armor_chest_boar": {
+      "src": "Boar Berserker Chest",
+      "zh": "野猪狂战士胸甲"
+    },
+    "htd_armor_chest_boar_desc": {
+      "src": "A leather armband with tusks secured to it along with a leather shoulder guard also adorned with tusks.",
+      "zh": "一副皮革臂环和护肩，上面都缀着野猪獠牙。"
+    },
+    "htd_armor_legs_boar": {
+      "src": "Boar Berserker Skirt",
+      "zh": "野猪狂战士战裙"
+    },
+    "htd_armor_legs_boar_desc": {
+      "src": "A thick skirt made with leather paired with form fitting leather boots.",
+      "zh": "厚实的皮革战裙，搭配一双合脚的皮靴。"
+    },
+    "htd_armor_shoulder_boar": {
+      "src": "Boar Berserker Scarf",
+      "zh": "野猪狂战士围巾"
+    },
+    "htd_armor_shoulder_boar_desc": {
+      "src": "Two pieces of leather make up this scarf, secured together with a pin made from a boar tusk.",
+      "zh": "两片皮革用野猪獠牙制成的别针扣在一起。"
+    },
+    "htd_se_set_boar": {
+      "src": "Boarserker",
+      "zh": "野猪狂战士"
+    },
+    "htd_se_set_boar_desc": {
+      "src": "You are filled then the tenacity and rage of a great boar. You gain 20% more damage.",
+      "zh": "巨型野猪的坚韧与狂怒充盈全身。套装品质越高，攻击伤害加成越大。"
+    },
+    "htd_se_equip_unholyregen": {
+      "src": "Unholy Regeneration",
+      "zh": "邪能再生"
+    },
+    "htd_se_equip_unholyregen_desc": {
+      "src": "Unnatural healing",
+      "zh": "一股诡异的力量在愈合你的伤口。"
+    },
+    "htd_wood_sword": {
+      "src": "Wood Sword (Stick)",
+      "zh": "木剑"
+    },
+    "htd_wood_sword_desc": {
+      "src": "A wooden stick that if you believe enough, you feel as if you are swinging a sword. Careful you don't poke an eye out. Or maybe you do.",
+      "zh": "只要深信不疑，手里的木棍也能挥出利剑的气势。当心别戳瞎眼睛。除非那正是你的打算。"
+    },
+    "htd_wood_polearm": {
+      "src": "Sharp Wood Stake",
+      "zh": "尖木桩"
+    },
+    "htd_wood_polearm_desc": {
+      "src": "A long sharpened stake, you can use it like one would a polearm. Keep your enemies where they should be, far away and dead.",
+      "zh": "一根削尖的长木桩，能当长柄武器使。让敌人远远地倒在地上吧。"
+    },
+    "htd_leather_fist": {
+      "src": "Leather Fist Wraps",
+      "zh": "皮革拳缠"
+    },
+    "htd_leather_fist_desc": {
+      "src": "Scraps of leather fit together to wrap around your hands, so that when you need to punch something it doesn't hurt as much.",
+      "zh": "用皮碎片缠紧双手，出拳时就没那么疼了。"
+    }
+  }
+}

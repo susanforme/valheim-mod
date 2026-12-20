@@ -106,9 +106,14 @@ def stage(work, manifest):
     shutil.copy(build / "AllInOne.dll", bep / "plugins")
     shutil.copy(build / "AllInOne.Preloader.dll", bep / "patchers")
     (bep / "config/Anonymous.AllInOne.cfg").write_text("[Display.Menu]\nLogLevel = Info\n")
+    # Exercise the pack's two production presets through the normal defaults loader.
+    production = profile["configs"]["Anonymous.AllInOne.defaults.cfg"]["Production"]
+    rates = {key: production[key] for key in ("ProductionCapacity", "ProductionSpeed")}
+    (bep / "config/Anonymous.AllInOne.defaults.cfg").write_text(
+        "[Production]\n" + "".join(f"{key} = {value}\n" for key, value in rates.items()))
     if docker("info", "--format", "{{.Architecture}}") in ("arm64", "aarch64"):
         shutil.copy(Path(__file__).with_name("mono-map.c"), payload)
-    return payload
+    return payload, rates
 
 
 START = r"""
@@ -140,15 +145,16 @@ def check_errors(output):
         raise SystemExit(f"Server reported {len(failures)} errors:\n" + "\n".join(failures[:10]))
 
 
-def verify(cid, manifest):
+def verify(cid, manifest, rates, reloading=False):
     version = manifest["version_number"]
     required = [
         f"[AllInOne.Preloader {version}.0]",
         "Patching [SoftReferenceableAssets] with [AllInOne.Preloader.SoftReferenceCompatibility]",
         "Loading [Jotunn ", f"AllInOne v{version} loaded (server).",
         f"Loading [AllInOne Portal Map Server {version}]",
-        " loaded, 0 skipped, 0 failed)", "Load world: Smoke", "Game server connected",
-        "Opened Steam server", "Genloc duration:",
+        " loaded, 0 skipped, 0 failed)", "Game server connected", "Temporary torch registered on the hammer.",
+        "ZNet.LoadWorld: Smoke" if reloading else "Load world: Smoke",
+        "Opened Steam server", "ZDOMan.LoadChunks done [" if reloading else "Genloc duration:",
     ]
     deadline = time.monotonic() + 480
     while True:
@@ -159,16 +165,23 @@ def verify(cid, manifest):
             print("\n".join(output.splitlines()[-15:]))
             raise SystemExit(f"Server stopped or timed out. Missing: {missing}")
         if not missing:
+            config = docker("exec", cid, "cat", "BepInEx/config/Anonymous.AllInOne.cfg")
+            for key, value in rates.items():
+                match = re.search(rf"^{key}\s*=\s*([\d.]+)\s*$", config, re.MULTILINE)
+                if not match or float(match.group(1)) != value:
+                    raise SystemExit(f"Dedicated production preset mismatch for {key}, expected {value}")
+                print(f"Dedicated preset verified: {key} = {value}")
             for line in output.splitlines():
                 if any(mark in line for mark in ("Valheim Version:", "loaded (server).",
                         "Critical gameplay patches", "Chainloader startup complete", "[Warning:",
+                        "ZDOMan.LoadChunks verified", "ZDOMan.LoadChunks done [",
                         "Game server connected", "Genloc duration:")):
                     print(line)
             return
         time.sleep(2)
 
 
-def run_server(refresh=False, serve=False):
+def run_server(refresh=False, serve=False, reload_world=False):
     if not SOCKET.is_socket():
         raise SystemExit(f"Local Docker unavailable at {SOCKET}. Start OrbStack on macOS.")
     manifest = json.loads((MOD / "package/manifest.json").read_text(encoding="utf-8"))
@@ -177,24 +190,35 @@ def run_server(refresh=False, serve=False):
         work = Path(scratch).resolve()
         if refresh or not docker("image", "ls", "-q", SERVER):
             install(work)
-        payload = stage(work, manifest)
+        payload, rates = stage(work, manifest)
         password = secrets.token_hex(6)
         options = ["--ulimit", "core=0", "-e", f"TEST_PASSWORD={password}"]
         if serve:
             options += ["-p", "127.0.0.1:2456-2458:2456-2458/udp"]
-        print("Starting local Valheim dedicated server...", flush=True)
-        with container(SERVER, payload, START, *options) as cid:
-            verify(cid, manifest)
-            if serve:
-                print(f"Join 127.0.0.1:2456 with password {password}. Ctrl+C to stop and clean up.", flush=True)
-                subprocess.run([*DOCKER, "logs", "-f", "--tail", "0", cid], check=True)
-                raise SystemExit("Server exited unexpectedly")
-            # Some rules are only evaluated on the first running world tick.
-            time.sleep(5)
-            docker("stop", "-s", "SIGINT", "-t", "60", cid, timeout=75)
-            output = logs(cid)
-            check_errors(output)
-            if docker("wait", cid) != "0" or "World save (5/5) done" not in output:
-                print("\n".join(output.splitlines()[-25:]))
-                raise SystemExit("Server failed to save and shut down cleanly")
+        for reloading in ([False, True] if reload_world else [False]):
+            start = START
+            if reloading:
+                # New container, same saved world. No startup state, log output
+                # or runtime-generated binaries carry over from the first run.
+                payload = payload.rename(work / "reload")
+                start = "set -eu\ncp -R /payload/saved /tmp/aio\n" + START
+                print("Reloading the saved test world in a fresh container...", flush=True)
+            else:
+                print("Starting local Valheim dedicated server...", flush=True)
+            with container(SERVER, payload, start, *options) as cid:
+                verify(cid, manifest, rates, reloading)
+                if serve:
+                    print(f"Join 127.0.0.1:2456 with password {password}. Ctrl+C to stop and clean up.", flush=True)
+                    subprocess.run([*DOCKER, "logs", "-f", "--tail", "0", cid], check=True)
+                    raise SystemExit("Server exited unexpectedly")
+                # Some rules are only evaluated on the first running world tick.
+                time.sleep(5)
+                docker("stop", "-s", "SIGINT", "-t", "60", cid, timeout=75)
+                output = logs(cid)
+                check_errors(output)
+                if docker("wait", cid) != "0" or "World save (5/5) done" not in output:
+                    print("\n".join(output.splitlines()[-25:]))
+                    raise SystemExit("Server failed to save and shut down cleanly")
+                if reload_world and not reloading:
+                    docker("cp", f"{cid}:/tmp/aio", str(payload / "saved"))
     print("Dedicated startup, world generation, save and shutdown passed. Multiplayer not tested.")

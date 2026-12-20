@@ -194,6 +194,10 @@ internal static partial class VoxelWorld
 		if (playerChecks && !replay && !ZNet.instance.IsServer())
 		{
 			byte origin = _origin;
+			// Digs require PermitSwing. A client can only request grading with
+			// a building tool, matching the server's Intent.Grade validation.
+			if (origin != 1 && (!operation.IsPlane || !Player.m_localPlayer ||
+				!Player.m_localPlayer.GetRightItem()?.m_shared?.m_buildPieces)) return false;
 			return Submit(origin == 1 ? Intent.Console : Intent.Grade, operation, () =>
 			{
 				using var scope = new OriginScope(origin);

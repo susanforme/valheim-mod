@@ -79,6 +79,24 @@ static class BaseChecks
         area = BaseDetection.At(default);
         check(area.Contains(new(202, 0, 0)) && ReferenceEquals(area, BaseDetection.MembershipAt(remote.Position)),
             "chain beyond initial sector search and reuse");
+        var receiver = new ZDO { m_uid = new(12), Position = new(202, 0, 0), Input = "Forge" };
+        world.Add(receiver);
+        check(LineDispatch.SameBase(record, receiver, area) && !LineDispatch.SameBase(record, record, area) &&
+            !LineDispatch.SameBase(record, new() { m_uid = new(13), Position = new(46, 0, 10) }, area),
+            "Assigned devices must share connected workbench coverage.");
+        check(LineDispatch.Lookup(area, "FORGE").SequenceEqual([receiver.m_uid]), "Far named receiver missing or duplicated.");
+        int reads = ZDOMan.instance.SectorReads;
+        check(LineDispatch.Lookup(area, "Forge").Count == 1 && ZDOMan.instance.SectorReads == reads,
+            "Repeated delivery rescanned sectors.");
+        bridge.Health = 0;
+        Time.frameCount++;
+        check(!LineDispatch.SameBase(record, receiver, BaseDetection.At(default)), "Disconnected receiver still eligible.");
+        bridge.Health = 10;
+        Time.frameCount++;
+        world.Remove(receiver);
+        Time.unscaledTime++;
+        check(LineDispatch.Lookup(BaseDetection.At(default), "Forge").Count == 0, "Named destination cache did not refresh.");
+        LineDispatch.ResetLookup();
         foreach (var use in new[] { MaterialUse.Craft, MaterialUse.Build, MaterialUse.Plant })
         {
             var search = new MaterialSearch(default, use);
@@ -104,6 +122,20 @@ static class BaseChecks
         long allocated = GC.GetAllocatedBytesForCurrentThread() - start;
         check(allocated < 200000, "large sector query buffers were not reused");
         Console.WriteLine($"10 base queries with 5,000 unrelated records allocated {allocated} bytes.");
+        var ward = new ZDO { Prefab = "ward", m_uid = new(7000) };
+        world.Add(ward);
+        var batch = new WorldAccess.WardBatch(42);
+        check(!batch.Allows(default), "ward batch granted access to a restricted box");
+        reads = ZDOMan.instance.SectorReads;
+        check(batch.Allows(new(-12, 0, 0)) && ZDOMan.instance.SectorReads == reads,
+            "ward batch rescanned the same sector or reused a permission decision");
+        world.Remove(ward);
+        start = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 10; ++i)
+            check(new WorldAccess.WardBatch(42).Allows(default), "ward batch reused a removed ward");
+        allocated = GC.GetAllocatedBytesForCurrentThread() - start;
+        Console.WriteLine($"10 ward batches with 5,000 unrelated records allocated {allocated} bytes.");
+        check(allocated < 200000, "ward batches allocated a new sector buffer for every page");
         world.RemoveRange(benches, 5000);
         world.Remove(remote);
         world.Remove(ends);
@@ -153,5 +185,6 @@ static class BaseChecks
         CraftingStation.m_allStations.Clear();
         BaseDetection.Reset();
         check(!BaseDetection.At(default).Inside, "world reset kept cached coverage");
+        BaseStorageChecks.Run(check);
     }
 }

@@ -3,10 +3,10 @@
     "schema": 4,
     "targetGuid": "warpalicious.More_World_Locations_AIO",
     "targetName": "More_World_Locations_AIO",
-    "targetVersion": "5.2.4",
+    "targetVersion": "5.2.7",
     "displayName": "MoreWorldLocations - 更多世界地点",
-    "md5": "0ee88a4332cbf57337b6a2f4ffaa4225",
-    "size": 60894720
+    "md5": "cca8963bef513e1e6ae86ff3c4b9ccfe",
+    "size": 10003456
   },
   "objects": {
     "config_section": {
@@ -3173,7 +3173,7 @@
     },
     "Drakkarsund": {
       "src": "Drakkarsund",
-      "zh": "龙船峡",
+      "zh": "龙船海峡",
       "from": "legacy"
     },
     "Ironvik": {
@@ -3198,7 +3198,7 @@
     },
     "Eldersund": {
       "src": "Eldersund",
-      "zh": "长老湾",
+      "zh": "长老海峡",
       "from": "legacy"
     },
     "MeadowsCreatures1": {
@@ -3871,21 +3871,6 @@
       ]
     },
     {
-      "pattern": "^Introduction$",
-      "replacement": "港口入门",
-      "scope": "local"
-    },
-    {
-      "pattern": "^Shipment$",
-      "replacement": "托运",
-      "scope": "local"
-    },
-    {
-      "pattern": "^Delivery$",
-      "replacement": "送达货物",
-      "scope": "local"
-    },
-    {
       "pattern": "^The Teleport tab opens the <color=orange>Port Map</color>: the world map with every port you have discovered pinned and labeled\\.\\n\\n<color=orange><b>Mouse & Keyboard</b></color>\\n<size=5>●</size> Left click a port pin, or a favorite in the sidebar, then confirm to teleport there\\n<size=5>●</size> Middle click a port, or point at it and press <color=yellow>P</color>, to add or remove it as a favorite\\n<size=5>●</size> Hover over a port to see its distance and teleport cost in the sidebar\\n<size=5>●</size> Press <color=yellow>Escape</color> to return to the port\\n\\n<color=orange><b>Gamepad</b></color>\\n<size=5>●</size> Pan with the left stick until a port sits under the crosshair, then press <color=yellow>(.+?)</color> and confirm to teleport\\n<size=5>●</size> <color=yellow>(.+?)</color> adds or removes the port under the crosshair as a favorite\\n<size=5>●</size> Right stick up/down walks the favorites sidebar; <color=yellow>(.+?)</color> / <color=yellow>(.+?)</color> cycle through every port\\n<size=5>●</size> <color=yellow>(.+?)</color> returns to the port\\n\\nYour own map pins work as usual while the Port Map is open; only clicks on a port are taken over\\.\\n\\nOn worlds without a map, the Teleport tab lists your discovered ports instead: pick one and confirm\\.\\n\\n<color=yellow>Note:</color> The teleport fee scales with distance and is shown before you confirm\\. Teleporting is a config option and may be disabled by the server\\.\\n\\z",
       "replacement": "「传送」标签页会打开<color=orange>港口地图</color>，在世界地图上标记并标明你已发现的港口。\n\n<color=orange><b>键盘和鼠标</b></color>\n<size=5>●</size> 左键点击港口标记或侧栏收藏，确认后即可传送。\n<size=5>●</size> 中键点击港口，或指向港口并按下 <color=yellow>P</color>，即可收藏或取消收藏。\n<size=5>●</size> 将鼠标指向港口，侧栏会显示距离和传送费用。\n<size=5>●</size> 按 <color=yellow>Escape</color> 返回港口。\n\n<color=orange><b>手柄</b></color>\n<size=5>●</size> 用左摇杆移动地图，将准星对准港口，再按 <color=yellow>$1</color> 并确认传送。\n<size=5>●</size> 按 <color=yellow>$2</color> 可收藏或取消收藏准星所指的港口。\n<size=5>●</size> 向上或向下拨动右摇杆可浏览侧栏收藏，按 <color=yellow>$3</color> 或 <color=yellow>$4</color> 可循环切换港口。\n<size=5>●</size> 按 <color=yellow>$5</color> 返回港口。\n\n港口地图只会接管对港口标记的点击，玩家自设标记的其他操作照常可用。\n\n在无地图的世界中，「传送」标签页会列出已发现的港口，选择后确认即可。\n\n<color=yellow>注意：</color> 传送费用随距离变化，并在确认前显示。服务器可在设置中关闭港口传送。\n",
       "scope": "local"
@@ -3924,7 +3909,78 @@
       ]
     }
   ],
+  "portNames": {
+    "prefixes": {
+      "skjold": "盾",
+      "ravn": "乌鸦",
+      "drakkar": "龙船",
+      "storm": "风暴",
+      "mist": "迷雾",
+      "iron": "铁",
+      "njord": "尼约德",
+      "vargr": "恶狼",
+      "jotun": "巨人",
+      "hrafn": "渡鸦",
+      "skald": "诗人",
+      "seidr": "塞德",
+      "frost": "霜寒",
+      "ulf": "巨狼",
+      "elder": "长老",
+      "orm": "巨蛇",
+      "dyr": "野兽",
+      "bjorn": "巨熊",
+      "thor": "索尔",
+      "loki": "洛基",
+      "fenr": "芬里尔",
+      "gald": "咒术",
+      "svein": "斯韦因",
+      "eik": "橡木",
+      "grim": "格里姆",
+      "kald": "寒冰"
+    },
+    "middles": {
+      "ar": "阿尔",
+      "en": "恩",
+      "ul": "乌尔",
+      "ir": "伊尔",
+      "or": "奥尔",
+      "an": "安",
+      "und": "温德",
+      "vin": "文",
+      "str": "斯特",
+      "gard": "加德",
+      "heim": "海姆",
+      "skar": "斯卡",
+      "vik": "维克",
+      "lod": "洛德",
+      "oth": "奥斯",
+      "brand": "布兰德",
+      "stein": "斯坦"
+    },
+    "suffixes": {
+      "havn": "港",
+      "vik": "湾",
+      "fjord": "峡湾",
+      "sund": "海峡",
+      "holm": "岛",
+      "nes": "岬",
+      "strand": "海岸",
+      "gard": "堡",
+      "heim": "乡",
+      "lund": "林地",
+      "berg": "山",
+      "skog": "森林",
+      "fjordr": "峡湾口",
+      "torp": "村"
+    }
+  },
   "tokens": {
+    "valheimcn_mwl_intro": "港口入门",
+    "valheimcn_mwl_metres": " 米",
+    "valheimcn_mwl_time_h": " 小时",
+    "valheimcn_mwl_time_m": " 分钟",
+    "valheimcn_mwl_time_s": " 秒",
+    "valheimcn_mwl_days": "约 {0} 天（{1}）",
     "label_port": {
       "src": "Port",
       "zh": "港口"

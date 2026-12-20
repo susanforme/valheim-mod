@@ -135,12 +135,16 @@ static class RenderChecks
         Assert(Tint(true, true) && colors[16].b == 0 && colors[16].a > 0, "Changed biome");
         Assert(Tint(true, false) && ReferenceEquals(original, saved) && colors.SequenceEqual(first),
             "Tint compounded or backup replaced");
-        Tint(true, false);
+        // Warm the same hot loop before measuring steady-state allocations.
+        // Report uploads separately so a runtime allocation cannot mask a dirty mesh.
+        for (int i = 0; i < 100; i++)
+            Assert(!Tint(true, false), "Repeated tint requested an upload during warm-up");
         int uploads = 0;
         long start = GC.GetAllocatedBytesForCurrentThread();
         for (int i = 0; i < 100; ++i) if (Tint(true, false)) uploads++;
         long bytes = GC.GetAllocatedBytesForCurrentThread() - start;
-        Assert(uploads == 0 && bytes == 0, "Redundant color update");
+        Assert(uploads == 0, $"Repeated tint requested {uploads} uploads");
+        Assert(bytes == 0, $"Repeated tint allocated {bytes} bytes");
         Assert(Tint(false, false) && original == null && colors.SequenceEqual(raw), "Restoring original colors");
         colors[0] = new Color32(255, 0, 0, 255);
         var protectedColor = colors[16];

@@ -11,6 +11,7 @@ internal static class LockTests
 	internal static void Run()
 	{
 		VerifyHandoff();
+		VerifyLease();
 		foreach (string name in new[] { "Open", "Stack", "TakeAll" })
 		{
 			var method = typeof(MultiUser.ChestRequests).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static);
@@ -81,6 +82,26 @@ internal static class LockTests
 		Console.WriteLine("Chest request dispatch and ownership recovery tests passed.");
 	}
 
+	private static void VerifyLease()
+	{
+		var record = new ZDO { Owned = true, Sender = 42, OwnerRevision = ushort.MaxValue };
+		var lease = new LogisticsLease(record);
+		if (!lease.Current(99) || lease.HandedOver(99)) throw new Exception("Incorrect initial lease");
+		record.m_uid = 2;
+		if (lease.Id != 1 || lease.Current(99)) throw new Exception("Lease followed a reused ZDO");
+		record.m_uid = 1;
+		record.SetOwner(ZNet.GetUID());
+		record.OwnerRevision = 0;
+		if (lease.Current(99) || lease.HandedOver(99)) throw new Exception("Unstamped server ownership treated as a handoff");
+		record.Stamp = 99;
+		if (!lease.Current(99) || !lease.HandedOver(99)) throw new Exception("Rejected legitimate revision wrap");
+		record.m_uid = 2;
+		if (lease.Current(99) || lease.HandedOver(99)) throw new Exception("Reused handoff affected an unrelated record");
+		record.m_uid = 1;
+		record.OwnerRevision = 2;
+		if (lease.Current(99) || lease.HandedOver(99)) throw new Exception("Lease survived a second ownership transfer");
+	}
+
 	private static void VerifyHandoff()
 	{
 		VehicleAccess.Moving = LogisticsModule.Lease = false;
@@ -91,14 +112,14 @@ internal static class LockTests
 			var view = box.m_nview;
 			view.Record.Owned = true;
 			UnityEngine.Time.time = 1f;
-			if (ChestHandoff.Acquire(box) || view.Asks != 1) throw new Exception("Missing ownership request");
+			if (ChestHandoff.Acquire(box) || view.Asks != 1 || !ChestHandoff.Waiting(box)) throw new Exception("Missing ownership request");
 			if (view.Use != HandoffUse.Craft) throw new Exception("Crafting handoff purpose");
 			int serial = view.Serial;
 			if (ChestHandoff.Reply(box, 150, serial, true) || ChestHandoff.Reply(box, 42, serial+1, true))
 				throw new Exception("Wrong peer or request ID");
 			UnityEngine.Time.time = timedOut ? 5f : 1.1f;
 			view.Owner = !timedOut;
-			if (ChestHandoff.Acquire(box) == timedOut) throw new Exception("Handoff ownership mismatch");
+			if (ChestHandoff.Acquire(box) == timedOut || ChestHandoff.Waiting(box)) throw new Exception("Handoff ownership mismatch");
 			if (ChestHandoff.Reply(box, 42, serial, true)) throw new Exception("Late ownership reply");
 		}
 		ChestHandoff.Reset();
@@ -108,7 +129,7 @@ internal static class LockTests
 		ChestHandoff.Prefetch(other);
 		int request = other.m_nview.Serial;
 		if (!ChestHandoff.Reply(other, 42, request, true) || ChestHandoff.Reply(other, 42, request, true) ||
-			ChestHandoff.Acquire(other)) throw new Exception("Permit must not replace ownership");
+			ChestHandoff.Acquire(other) || !ChestHandoff.Waiting(other)) throw new Exception("Permit must not replace ownership");
 		other.m_nview.Owner = true;
 		UnityEngine.Time.time = 11f;
 		if (!ChestHandoff.Acquire(other)) throw new Exception("Handoff did not settle");
@@ -152,7 +173,7 @@ namespace HarmonyLib
 namespace AllInOne
 {
 	internal static class ZDOVars { internal const int s_creator = 1; }
-	internal class ZDO
+	internal partial class ZDO
 	{
 		internal long Creator;
 		internal long Sender = 42;
@@ -219,7 +240,7 @@ namespace AllInOne
 		internal static bool Permitted = true;
 		internal static bool Allows(float point, long id) => Permitted;
 	}
-	internal class ZNet
+	internal partial class ZNet
 	{
 		internal static readonly ZNet instance = new();
 		internal bool IsServer() => true;

@@ -66,7 +66,7 @@ internal static class CoalAutomation
 	{
 		if (!FurnaceInput(station, out float range, out bool checkWard)) return null;
 		var sources = ProductionContainers.ForFurnace(station, ResourceRules.ProductionRange(range), checkWard,
-			needsFuel && BurnsCoal(station));
+			BurnsCoal(station));
 		if (needsFuel && sources.TryTakeFuel(station.m_fuelItem, DeviceSupply.Reserve))
 			station.m_nview.InvokeRPC("RPC_AddFuel");
 		return sources;

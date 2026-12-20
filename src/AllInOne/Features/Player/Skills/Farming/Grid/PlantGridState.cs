@@ -8,6 +8,8 @@ internal static class PlantGridState
 
 	internal static Plant Plant;
 
+	internal static Piece Piece;
+
 	internal static Vector3 BasePosition;
 
 	internal static Quaternion BaseRotation;
@@ -34,12 +36,14 @@ internal static class PlantGridState
 	{
 		PlacementGhost = rootGhost;
 		Plant = rootGhost.GetComponent<Plant>();
+		Piece = rootGhost.GetComponent<Piece>();
 	}
 
 	internal static void Clear()
 	{
 		PlacementGhost = null;
 		Plant = null;
+		Piece = null;
 	}
 
 	internal static void Update()

@@ -1,3 +1,4 @@
+using AllInOne.Logistics;
 // Adapted from UnderHeiz-CraftFromContainers 4.1.0 for AllInOne.
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ internal static partial class CraftFromContainers
 
 	internal static bool HandlesFuel => Enabled && pullFuel.Value && AllowByKey();
 	internal static bool HandlesCooking => Enabled && pullCooking.Value && AllowByKey();
+	internal static bool FillOre => HandlesOre && CheckKeyHeld(fillAllModKey.Value);
 	internal static bool HandlesOre => Enabled && pullOre.Value && AllowByKey();
 
 	[HarmonyPatch(typeof(InventoryGui), "Update")]
@@ -158,57 +160,6 @@ internal static partial class CraftFromContainers
 		}
 	}
 
-	[HarmonyPatch(typeof(Smelter), "OnAddOre")]
-	public static class Smelter_OnAddOre_Patch
-	{
-		[HarmonyPrefix]
-		public static bool AllInOne_AddOre(Smelter __instance, Humanoid user, ItemDrop.ItemData item, ZNetView ___m_nview, ref bool __result)
-		{
-			if (!HandlesOre || user != Player.m_localPlayer || item != null || !___m_nview || !___m_nview.IsValid()) return true;
-			int capacity = __instance.m_maxOre - __instance.GetQueueSize();
-			if (capacity <= 0) return true;
-			bool fill = CheckKeyHeld(fillAllModKey.Value);
-			var inventory = user.GetInventory();
-			if (!fill)
-				foreach (var conversion in __instance.m_conversion)
-					if (conversion.m_from && inventory.HaveItem(conversion.m_from.m_itemData.m_shared.m_name)) return true;
-			int limit = fill ? capacity : 1;
-			int sent = 0;
-			var center = user.transform.position;
-			var blocked = oreDisallowTypes.Value.Split(',');
-			List<Container> boxes = null;
-			foreach (var conversion in __instance.m_conversion)
-			{
-				if (!conversion.m_from) continue;
-				string name = conversion.m_from.m_itemData.m_shared.m_name;
-				var carried = inventory.GetItem(name);
-				if (fill && carried?.m_dropPrefab != null && __instance.IsItemAllowed(carried.m_dropPrefab.name) && Array.IndexOf(blocked, carried.m_dropPrefab.name) < 0)
-				{
-					int take = Math.Min(limit - sent, inventory.CountItems(name));
-					inventory.RemoveItem(name, take);
-					for (int i = 0; i < take; ++i) ___m_nview.InvokeRPC("RPC_AddOre", carried.m_dropPrefab.name, carried.m_cheated);
-					sent += take;
-					if (sent >= limit) break;
-				}
-				foreach (var box in boxes ??= GetNearbyContainers(center, ordered: true, use: MaterialUse.Feed))
-				{
-					var ore = box.GetInventory().GetItem(name);
-					if (ore?.m_dropPrefab == null || !__instance.IsItemAllowed(ore.m_dropPrefab.name) || StationFeed.IsRareWoodPrefab(ore.m_dropPrefab.name) ||
-						Array.IndexOf(blocked, ore.m_dropPrefab.name) >= 0) continue;
-					int take = GetPullAmount(box.GetInventory(), name, limit - sent);
-					if (!Take(box, center, name, take)) continue;
-					for (int i = 0; i < take; ++i) ___m_nview.InvokeRPC("RPC_AddOre", ore.m_dropPrefab.name, ore.m_cheated);
-					sent += take;
-					if (sent >= limit) break;
-				}
-				if (sent >= limit) break;
-			}
-			if (sent == 0) return true;
-			__result = true;
-			return false;
-		}
-	}
-
 	[HarmonyPatch(typeof(Smelter), "OnAddFuel")]
 	public static class Smelter_OnAddFuel_Patch
 	{
@@ -225,7 +176,8 @@ internal static partial class CraftFromContainers
 	[HarmonyPatch(typeof(Player), "HaveRequirementItems")]
 	public static class HaveRequirementItems_Patch
 	{
-		public static void Postfix(Player __instance, ref bool __result, Recipe piece, bool discover, int qualityLevel, int amount)
+		[HarmonyPostfix]
+		public static void AllInOne_HaveRequirements(Player __instance, ref bool __result, Recipe piece, bool discover, int qualityLevel, int amount)
 		{
 			if (__result || discover || !UsesContainers(__instance)) return;
 			var inventory = __instance.GetInventory();
@@ -236,7 +188,7 @@ internal static partial class CraftFromContainers
 				return;
 			}
 			var station = __instance.GetCurrentCraftingStation();
-			List<Container> boxes = null;
+			List<StockBox> boxes = null;
 			foreach (var req in piece.m_resources)
 			{
 				if (!AllInOne.SkillFeatures.IngredientQuality.IsSpentAt(req, station)) continue;
@@ -247,7 +199,9 @@ internal static partial class CraftFromContainers
 				for (int tier = 1; tier <= item.m_maxQuality; tier++)
 				{
 					int missing = cost - inventory.CountItems(item.m_name, tier);
-					if (missing <= 0 || Stored(boxes ??= GetNearbyContainers(__instance.transform.position),
+					if (crafting?.Recipe == piece && crafting?.Credit.Granted == true)
+						missing -= crafting.Credit.Items.CountItems(item.m_name, tier);
+					if (missing <= 0 || Stored(boxes ??= MaterialBoxes(__instance.transform.position),
 						item.m_name, missing, tier) >= missing)
 					{
 						enough = true;
@@ -282,9 +236,13 @@ internal static partial class CraftFromContainers
 	public static class HaveRequirements_Patch
 	{
 		[HarmonyPostfix]
-		public static void AllInOne_BuildRequirements(Player __instance, ref bool __result, Piece piece, Player.RequirementMode mode, Dictionary<string, int> ___m_knownStations)
+		public static void AllInOne_BuildRequirements(Player __instance, ref bool __result, Piece piece, Player.RequirementMode mode,
+			Dictionary<string, int> ___m_knownStations, bool __runOriginal)
 		{
-			if (__result || !UsesContainers(__instance) || mode == Player.RequirementMode.IsKnown || skip && mode != Player.RequirementMode.CanBuild) return;
+			if (!__runOriginal || __result || mode == Player.RequirementMode.IsKnown || !Settings.Ready || !piece ||
+				__instance != Player.m_localPlayer || skip && mode != Player.RequirementMode.CanBuild) return;
+			bool planting = mode == Player.RequirementMode.CanBuild && PlacementUse(piece) == MaterialUse.Plant;
+			if (!planting && !UsesContainers(__instance)) return;
 			if (piece.m_craftingStation)
 			{
 				if (mode == Player.RequirementMode.CanAlmostBuild)
@@ -295,14 +253,21 @@ internal static partial class CraftFromContainers
 					!ZoneSystem.instance.GetGlobalKey(GlobalKeys.NoWorkbench)) return;
 			}
 			if (piece.m_dlc.Length > 0 && !DLCMan.instance.IsDLCInstalled(piece.m_dlc)) return;
-			List<Container> boxes = null;
+			if (planting)
+			{
+				__result = PlantingLimit(__instance, piece.m_resources, 1) > 0;
+				return;
+			}
+			List<StockBox> boxes = null;
 			foreach (var requirement in piece.m_resources)
 			{
 				if (!requirement.m_resItem || requirement.m_amount <= 0) continue;
 				string name = requirement.m_resItem.m_itemData.m_shared.m_name;
 				int need = mode == Player.RequirementMode.CanAlmostBuild ? 1 : requirement.m_amount;
 				int missing = need - __instance.GetInventory().CountItems(name);
-				if (missing > 0 && Stored(boxes ??= GetNearbyContainers(__instance.transform.position, use: PlacementUse(piece)),
+				if (placing?.Piece == piece && placing?.Credit.Granted == true)
+					missing -= placing.Credit.Items.CountItems(name);
+				if (missing > 0 && Stored(boxes ??= MaterialBoxes(__instance.transform.position, use: PlacementUse(piece)),
 					name, missing, building: true) < missing)
 					return;
 			}
@@ -623,6 +588,7 @@ internal static partial class CraftFromContainers
 	internal static void ClearScene()
 	{
 		ResetAuthority();
+		RequirementPanel.Clear();
 		StopConnectionEffects();
 		connectionVfxPrefab = null;
 		searchedScene = null;
@@ -632,8 +598,18 @@ internal static partial class CraftFromContainers
 		MaterialUse use = MaterialUse.Craft)
 	{
 		if (!UsesContainers(player)) return;
+		if (use == MaterialUse.Feed)
+		{
+			MoveResources(player, resources, qualityLevel, multiple, use, GetNearbyContainers(player.transform.position, true, use));
+			return;
+		}
+		PullFromBase(player, resources, qualityLevel, multiple, use);
+	}
+
+	private static void MoveResources(Player player, Piece.Requirement[] resources, int qualityLevel, int multiple,
+		MaterialUse use, List<Container> boxes)
+	{
 		var inventory = player.GetInventory();
-		var boxes = GetNearbyContainers(player.transform.position, ordered: true, use: use);
 		bool moved = false;
 		foreach (var requirement in resources)
 		{

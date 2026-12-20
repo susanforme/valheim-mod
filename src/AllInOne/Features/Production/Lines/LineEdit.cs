@@ -5,7 +5,7 @@ internal sealed class LineEdit(string name, string target)
     internal readonly string Name = name, Target = target;
 
     internal bool Valid(ZDO record) => Settings.Ready && LineSettings.Naming.Value &&
-        record.GetLong(ZDOVars.s_creator) != 0 && LinePorts.Station(record) &&
+        record.GetLong(ZDOVars.s_creator) != 0 && PreviewRules.Supported(LinePorts.Station(record)) &&
         LineCargo.Valid(Name, LineSettings.Limit.Value) && LineCargo.Valid(Target, LineSettings.Limit.Value) &&
         (Target.Length == 0 || Target == record.GetString(SaveKeys.StationTarget) ||
             LineSettings.Active && BaseDetection.MembershipAt(record.GetPosition()).Inside);

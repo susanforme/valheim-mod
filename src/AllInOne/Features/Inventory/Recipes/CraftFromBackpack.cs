@@ -133,7 +133,7 @@ public static class CraftFromBackpack
 
 	public static int GetPlayerAvailableCount(Player player, string itemName, int itemQuality = -1)
 	{
-		if (player == null || string.IsNullOrEmpty(itemName))
+		if (player == null || string.IsNullOrEmpty(itemName) || AllInOne.Storage.KeptItems.Contains(itemName))
 		{
 			return 0;
 		}
@@ -246,7 +246,7 @@ public static class CraftFromBackpack
 
 	private static void ConsumeFromPlayer(Player player, string itemName, ref int remaining, int itemQuality)
 	{
-		if (remaining <= 0 || player == null)
+		if (remaining <= 0 || player == null || AllInOne.Storage.KeptItems.Contains(itemName))
 		{
 			return;
 		}

@@ -48,6 +48,7 @@ internal static partial class LineWindow
         if (!Open) return;
         closedFrame = Time.frameCount;
         Open = false;
+        filterDraft = null;
         confirmation = null;
         graph?.Dispose();
         graph = null;
@@ -188,7 +189,7 @@ internal static partial class LineWindow
             record.IsValid() && WorldAccess.Within(Player.m_localPlayer.transform.position, record.GetPosition(), StationState.Reach)
             && PrivateArea.CheckAccess(record.GetPosition(), 0, false)) outside = LineCatalog.Hovered(record);
         graphVersion = LineGraph.Version;
-        int hash = (inside, LineNetwork.Ready, LineSettings.Active, LineSettings.Range.Value).GetHashCode();
+        int hash = (inside, LineNetwork.Ready, LineSettings.Active).GetHashCode();
         // A workbench removal may have left the line anchor in another base.
         // Offer detach for local nodes only. Never draw a link across the split.
         Plans.Clear();
@@ -196,11 +197,13 @@ internal static partial class LineWindow
         Partial.Clear();
         foreach (var entry in LineCatalog.Entries)
         {
-            hash = unchecked(hash * 31 + (entry.Id, entry.Name, entry.Paused,
+            hash = unchecked(hash * 31 + (entry.Id, entry.Name, entry.Paused, entry.Available,
                 !entry.Box && LineDispatch.HasOutput(entry.Record), entry.Record.GetString(SaveKeys.StationTarget),
                 group != Group.Plan ? Mathf.RoundToInt(entry.Distance) : 0).GetHashCode());
             foreach (var plan in LineGraph.At(entry.Id))
             {
+                if (entry.Box && group == Group.Plan && plan.Id == planId)
+                    hash = unchecked(hash * 31 + entry.Record.DataRevision.GetHashCode());
                 if (!Seen.Add(plan.Id)) continue;
                 Plans.Add(plan);
                 if (plan.Nodes.Exists(static id => LineCatalog.Find(id) == null)) Partial.Add(plan.Id);
@@ -248,6 +251,7 @@ internal static partial class LineWindow
         group = next;
         planId = id;
         selection = default;
+        filterDraft = null;
         page = Page.Details;
         mainPage = sidePage = 0;
         query = "";
@@ -257,6 +261,7 @@ internal static partial class LineWindow
 
     private static void Back()
     {
+        filterDraft = null;
         page = Page.Details;
         dirty = true;
         sidePage = 0;

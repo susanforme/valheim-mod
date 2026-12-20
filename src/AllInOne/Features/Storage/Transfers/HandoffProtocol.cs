@@ -130,8 +130,11 @@ internal static class HandoffProtocol
 						LineBoxes.CanRequest(actorId, record.m_uid, true, linked) && LinePorts.Allowed(station, AutomationAction.Output) ||
 						LineBoxes.CanRequest(actorId, record.m_uid, false, linked) &&
 						(LinePorts.Allowed(station, AutomationAction.Input) || LinePorts.Allowed(station, AutomationAction.Fuel));
-					if (WorldAccess.Within(actor.GetPosition(), point, LineSettings.Range.Value) && MayTransfer(true)) return true;
+					if (area != null && MayTransfer(true)) return true;
 					if (!MayTransfer(false)) return false;
+					// Unlinked fallback remains within the station's normal range.
+					if (LineBoxes.Routed(actorId) && WorldAccess.Within(actor.GetPosition(), point, PreviewRules.Radius(station, out _)))
+						return true;
 				}
 				if (WorksAutomation.Supports(actor.GetPrefab()))
 					return WorksAutomation.AllowsHandoff(prefab, actor, box, id);

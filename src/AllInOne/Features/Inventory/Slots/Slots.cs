@@ -1159,7 +1159,12 @@ public static class Slots
 
 	public static bool IsCustomSlotItem(ItemDrop.ItemData item)
 	{
-		return item?.m_shared != null && GetCustomSlots().Any((Slot slot) => slot.ItemFits(item));
+		// Gear dragging can check every bag item. Don't materialize a new
+		// custom-slot array and predicate closure for each one.
+		if (item?.m_shared == null) return false;
+		foreach (var slot in slots)
+			if (slot.IsCustomSlot && slot.IsActive && slot.ItemFits(item)) return true;
+		return false;
 	}
 
 	public static bool IsTrinketSlotItem(ItemDrop.ItemData item)

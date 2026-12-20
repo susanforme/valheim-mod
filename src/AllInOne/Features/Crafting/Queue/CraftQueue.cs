@@ -1,3 +1,4 @@
+using AllInOne.Logistics;
 // Adapted from Azumatt AAA_Crafting 2.1.12. See Modules.md for provenance.
 using System;
 using System.Collections.Generic;
@@ -622,7 +623,7 @@ namespace AllInOne.Recipes
 		{
 			if (!localPlayer || !recipe || !recipe.m_item || !Settings.Ready) return 0;
 			using var context = AllInOne.InventoryFeatures.Recipes.CraftingContext.Enter();
-			List<Container> boxes = null;
+			List<StockBox> boxes = null;
 			if (upgrade != null)
 			{
 				int levels = 0;

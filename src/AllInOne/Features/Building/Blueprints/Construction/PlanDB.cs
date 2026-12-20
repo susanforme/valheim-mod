@@ -53,7 +53,7 @@ internal class PlanDB
 				}
 				else
 				{
-					if (component.name == "piece_repair" || component.name == "piece_remove_feaster")
+					if (component == AllInOne.TemporaryTorch.Recipe || component.name == "piece_repair" || component.name == "piece_remove_feaster")
 					{
 						continue;
 					}

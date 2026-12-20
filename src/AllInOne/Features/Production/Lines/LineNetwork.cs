@@ -13,9 +13,8 @@ namespace AllInOne;
 // ordered deltas. A gap invalidates the graph until the next full snapshot.
 internal static class LineNetwork
 {
-    internal static readonly int Workbench = "piece_workbench".GetStableHashCode();
     internal const int MaxPlans = 1024;
-    private const int MaxSnapshot = 768 * 1024, MaxEdit = 128 * 1024;
+    private const int MaxSnapshot = 768 * 1024;
     private enum Op : byte { Sync, Save, Delete, Denied, Failed }
     private sealed class Peer
     {
@@ -157,13 +156,19 @@ internal static class LineNetwork
         return packet;
     }
 
-    internal static bool Submit(LinePlan plan, bool delete = false)
+    internal static bool Submit(LinePlan plan, bool delete, out bool oversized)
     {
+        oversized = false;
         if (!Ready || !LineSettings.Active || plan == null || !plan.Valid()) return false;
-        if (net.IsServer()) return Apply(ZNet.GetUID(), plan, delete);
         var packet = Packet(delete ? Op.Delete : Op.Save, Revision);
         packet.Write(++token);
-        plan.Write(packet);
+        plan.WriteEdit(packet, delete);
+        if (packet.Size() > LinePlan.MaxEdit)
+        {
+            oversized = true;
+            return false;
+        }
+        if (net.IsServer()) return Apply(ZNet.GetUID(), plan, delete);
         server.Invoke(NetworkProtocol.LineEdit, packet);
         return true;
     }
@@ -171,7 +176,7 @@ internal static class LineNetwork
     private static void Request(ZRpc rpc, ZPackage packet)
     {
         var peer = PeerSession.GetClient(rpc);
-        if (peer == null || packet == null || packet.Size() is < 13 or > MaxEdit ||
+        if (peer == null || packet == null || packet.Size() is < 13 or > LinePlan.MaxEdit ||
             !NetworkProtocol.TryReadHeader(packet)) return;
         var state = Channel[rpc];
         var op = (Op)packet.ReadByte();
@@ -254,8 +259,8 @@ internal static class LineNetwork
         bool Bench(ZDOID id)
         {
             var z = objects.GetZDO(id);
-            return z != null && z.IsValid() && z.GetPrefab() == Workbench && z.GetLong(ZDOVars.s_creator) != 0 &&
-                z.GetFloat(ZDOVars.s_health, 1f) > 0 && area.Contains(z.GetPosition()) && WorldAccess.CanChange(z, user);
+            return BaseDetection.IsBench(z) && z.GetLong(ZDOVars.s_creator) != 0 &&
+                area.Contains(z.GetPosition()) && WorldAccess.CanChange(z, user);
         }
         if (old is { Empty: true } && !Bench(old.Anchor) ||
             next is { Empty: true } && !Bench(next.Anchor)) return false;
@@ -284,8 +289,13 @@ internal static class LineNetwork
         {
             if (!Member(id)) return false;
             var rule = next.Box(id);
-            if ((rule == null) != (bool)devices[id] ||
-                rule != null && rule.Item.Length != 0 && !ObjectDB.instance.GetItemPrefab(rule.Item)) return false;
+            if ((rule == null) != (bool)devices[id]) return false;
+            if (rule != null)
+            {
+                foreach (var item in rule.Items)
+                    if (!ObjectDB.instance.GetItemPrefab(item)) return false;
+            }
+            else if (old?.Nodes.Contains(id) != true && !PreviewRules.Supported(devices[id])) return false;
         }
         var existing = old == null ? null : new HashSet<LineLink>(old.Links);
         foreach (var edge in next.Links)

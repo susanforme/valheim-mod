@@ -61,6 +61,17 @@ internal static class LineChecks
             Nodes = [a, b, c], Links = [new(a, b), new(a, c)], Boxes = [new() { Id = c, Reserve = 10, Item = "Coal" }]
         };
         var packet = new ZPackage();
+        var multi = first.Copy();
+        multi.Box(c).Item = "Coal\nCopperOre";
+        multi.Write(packet);
+        var restored = LinePlan.Read(packet)?.Box(c);
+        check(restored != null && restored.Accepts("Coal") && restored.Accepts("CopperOre") && !restored.Accepts("Copper") &&
+            !first.Box(c).Accepts("CopperOre"), "Multi-filter changed a draft or did not survive replication.");
+        foreach (var invalid in new[] { "Coal\n", "Coal\nCoal", "Coal\n$invalid", new string('X', 129) })
+        {
+            multi.Box(c).Item = invalid;
+            check(!multi.Valid(), "Invalid supply list accepted.");
+        }
         first.Write(packet);
         var read = LinePlan.Read(packet);
         check(read.Valid() && read.Mode == LineMode.Priority && read.Revision == first.Revision &&

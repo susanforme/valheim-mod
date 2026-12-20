@@ -88,6 +88,7 @@
 | --- | --- |
 | Greydwarf | 灰矮人 |
 | Draugr | 尸鬼 |
+| Writhan | 扭曲根须 |
 | Fuling | 丑地精 |
 | Lox | 平原牦牛 |
 | Serpent | 蛟龙 |
@@ -117,4 +118,4 @@
 | Mythic | 神话 |
 | Ancient | 远古 |
 
-[EpicLoot 词典](assets/config/ValheimCN/EpicLoot.zh-cn.json)
+[Epic Loot 内置中文词库](../EpicLoot/Resources/EpicLoot.localizations.Chinese.json)

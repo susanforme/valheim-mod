@@ -21,7 +21,7 @@ public static class SortModule
 
 	private static bool ShouldSortItem(ItemDrop.ItemData item, UserConfig playerConfig, int inventoryHeight, int inventoryWidth, bool includeHotbar)
 	{
-		return !item.m_equipped && !item.m_shared.m_questItem && !playerConfig.IsItemNameFavorited(item.m_shared) && ShouldSortSlot(item.m_gridPos, playerConfig, inventoryHeight, inventoryWidth, includeHotbar);
+		return !item.m_equipped && !item.m_shared.m_questItem && !KeptItems.Contains(item.m_shared.m_name) && !playerConfig.IsItemNameFavorited(item.m_shared) && ShouldSortSlot(item.m_gridPos, playerConfig, inventoryHeight, inventoryWidth, includeHotbar);
 	}
 
 	private static bool ShouldSortSlot(Vector2i slot, UserConfig playerConfig, int playerInventoryHeight, int playerInventoryWidth, bool includeHotbar)
@@ -147,7 +147,7 @@ public static class SortModule
 		{
 			foreach (ItemDrop.ItemData item in inventory.m_inventory)
 			{
-				if (item.m_equipped || item.m_shared.m_questItem || playerConfig.IsItemNameOrSlotFavorited(item))
+				if (item.m_equipped || item.m_shared.m_questItem || KeptItems.Contains(item.m_shared.m_name) || playerConfig.IsItemNameOrSlotFavorited(item))
 				{
 					reserved.Add(item.m_gridPos);
 				}

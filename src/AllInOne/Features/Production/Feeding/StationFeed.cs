@@ -66,6 +66,7 @@ internal static class StationFeed
 
 	private static bool IsProtected(ItemDrop.ItemData item)
 	{
+		if (Storage.KeptItems.Contains(item.m_shared.m_name)) return true;
 		if (AllInOnePlugin.ProtectRareWood == null || !AllInOnePlugin.ProtectRareWood.Value)
 		{
 			return false;
@@ -155,7 +156,7 @@ internal static class StationFeed
 		List<ItemDrop.ItemData> allItems = inv.GetAllItems();
 		for (int i = 0; i < allItems.Count; i++)
 		{
-			if (allItems[i] != null && allowed(allItems[i]))
+			if (allItems[i] != null && !Storage.KeptItems.Protects(inv, allItems[i]) && allowed(allItems[i]))
 			{
 				result = allItems[i];
 				break;

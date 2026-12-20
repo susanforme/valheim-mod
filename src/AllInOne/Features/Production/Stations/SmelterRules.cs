@@ -261,15 +261,22 @@ public class SmelterPatch
 		}
 
 		var selected = __instance.m_nview.GetZDO().GetString(SaveKeys.StationInput);
+		bool supplied = false;
 		foreach (var box in sources.Boxes)
-		foreach (var recipe in __instance.m_conversion)
 		{
-			// A fuel request must never request a second handoff for ore.
-			if (!box || !box.m_nview || !box.m_nview.IsOwner()) break;
-			if (recipe == null || !recipe.m_from || !string.IsNullOrEmpty(selected) && recipe.m_from.gameObject.name != selected || DontProcessAllWoods(__instance, recipe)) continue;
-			if (!sources.TryTake(box, recipe.m_from.m_itemData.m_shared.m_name, DeviceSupply.Reserve, out var cheated)) continue;
-			__instance.m_nview.InvokeRPC("RPC_AddOre", recipe.m_from.gameObject.name, cheated);
-			if (--room <= 0) return;
+			if (!box || !box.m_nview || !box.m_nview.IsValid()) continue;
+			bool upstream = sources.Upstream(box);
+			if (supplied && !upstream) break;
+			foreach (var recipe in __instance.m_conversion)
+			{
+				if (recipe == null || !recipe.m_from || !StationState.MatchesInput(selected, recipe.m_from.gameObject.name) ||
+					DontProcessAllWoods(__instance, recipe)) continue;
+				// One handoff budget per scan, shared with the independent fuel pass.
+				if (!sources.TryTake(box, recipe.m_from.m_itemData.m_shared.m_name, DeviceSupply.Reserve, out var cheated)) continue;
+				__instance.m_nview.InvokeRPC("RPC_AddOre", recipe.m_from.gameObject.name, cheated);
+				supplied |= upstream;
+				if (--room <= 0) return;
+			}
 		}
 	}
 

@@ -8,6 +8,9 @@ namespace AllInOne;
 internal static class BaseDetection
 {
 	private static readonly int Workbench = "piece_workbench".GetStableHashCode();
+	private static readonly Dictionary<int, CraftingStation> BenchTypes = new();
+	private static ZNetScene catalog;
+	private static int prefabCount, namedCount;
 	private static BaseCoverage current;
 	private static ZNet session;
 	private static int frame;
@@ -35,10 +38,37 @@ internal static class BaseDetection
 
 	internal static void Reset()
 	{
+		BenchTypes.Clear();
+		catalog = null;
 		current = null;
 		spare = null;
 		session = null;
 	}
+
+	// HaveBuildStationInRange matches the required station by its internal
+	// name. A different prefab can provide that service, a recipe table cannot.
+	private static void RefreshTypes(ZNetScene scene)
+	{
+		if (ReferenceEquals(catalog, scene) && prefabCount == scene.m_prefabs.Count &&
+			namedCount == scene.m_namedPrefabs.Count) return;
+		BenchTypes.Clear();
+		var prefab = scene.GetPrefab(Workbench);
+		if (!prefab || !prefab.TryGetComponent<CraftingStation>(out var bench)) return;
+		void Register(int hash, GameObject root)
+		{
+			if (root && root.TryGetComponent<CraftingStation>(out var station) && station.m_name == bench.m_name)
+				BenchTypes[hash] = station;
+		}
+		foreach (var root in scene.m_prefabs)
+			if (root) Register(root.name.GetStableHashCode(), root);
+		foreach (var entry in scene.m_namedPrefabs) Register(entry.Key, entry.Value);
+		catalog = scene;
+		prefabCount = scene.m_prefabs.Count;
+		namedCount = scene.m_namedPrefabs.Count;
+	}
+
+	internal static bool IsBench(ZDO record) => record != null && record.IsValid() &&
+		BenchTypes.ContainsKey(record.GetPrefab()) && record.GetFloat(ZDOVars.s_health, 1f) > 0;
 
 	internal static void RangeChanged()
 	{
@@ -70,25 +100,24 @@ internal static class BaseDetection
 		if (current != null && frame == Time.frameCount && ReferenceEquals(session, net) && origin.Equals(position)) return current;
 
 		var area = new BaseCoverage(position);
-		var prefab = scene.GetPrefab(Workbench);
-		if (!prefab || !prefab.TryGetComponent<CraftingStation>(out var bench)) return area;
-		if (net.IsServer())
+		RefreshTypes(scene);
+		if (!BenchTypes.TryGetValue(Workbench, out var bench)) return area;
+		var buffers = spare ?? new Search();
+		spare = null;
+		try
 		{
-			var buffers = spare ?? new Search();
-			spare = null;
-			try { FindServerBenches(position, bench, area, buffers); }
-			finally { buffers.Clear(); spare = buffers; }
-		}
-		else
-		{
+			// Never prefilter a live station by the prefab's estimated maximum.
 			foreach (var station in CraftingStation.m_allStations)
-				if (station && station.m_nview && station.m_nview.IsValid() &&
-					station.m_nview.GetZDO().GetPrefab() == Workbench &&
-					station.m_nview.GetZDO().GetFloat(ZDOVars.s_health, 1f) > 0)
+			{
+				if (!station || !station.m_nview || !station.m_nview.IsValid()) continue;
+				var record = station.m_nview.GetZDO();
+				if (IsBench(record) && buffers.Considered.Add(record.m_uid))
 					area.Add(station.transform.position, station.GetStationBuildRange());
-
-			area.Connect();
+			}
+			if (net.IsServer()) FindServerBenches(position, bench, area, buffers);
+			else area.Connect();
 		}
+		finally { buffers.Clear(); spare = buffers; }
 		session = net;
 		frame = Time.frameCount;
 		origin = position;
@@ -97,8 +126,10 @@ internal static class BaseDetection
 
 	private static void FindServerBenches(Vector3 position, CraftingStation bench, BaseCoverage area, Search buffers)
 	{
-		float range = StationCoverage.CustomRange ?? bench.m_rangeBuild;
-		float search = StationCoverage.SearchRadius(bench, range);
+		var custom = StationCoverage.CustomRange;
+		float search = 0f;
+		foreach (var type in BenchTypes.Values)
+			search = Mathf.Max(search, StationCoverage.SearchRadius(type, custom ?? type.m_rangeBuild));
 		var records = buffers.Records;
 		var candidates = buffers.Candidates;
 		float maxRange = search - StationCoverage.ExtensionMargin;
@@ -121,7 +152,7 @@ internal static class BaseDetection
 			for (int i = first; i < records.Count; ++i)
 			{
 				var z = records[i];
-				if (z.IsValid() && z.GetPrefab() == Workbench && z.GetFloat(ZDOVars.s_health, 1f) > 0)
+				if (IsBench(z) && !buffers.Considered.Contains(z.m_uid))
 					candidates.Add(z);
 			}
 		}
@@ -144,14 +175,16 @@ internal static class BaseDetection
 					if (!near) continue;
 				}
 				buffers.Considered.Add(record.m_uid);
+				var type = BenchTypes[record.GetPrefab()];
+				float range = custom ?? type.m_rangeBuild;
 				var live = ZNetScene.instance.FindInstance(record.m_uid);
 				if (live && live.TryGetComponent<CraftingStation>(out var station) && station.m_nview &&
 					station.m_nview.IsValid() && station.m_nview.GetZDO() == record)
 					area.Add(center, station.GetStationBuildRange());
-				else if (bench.m_extraRangePerLevel > 0)
+				else if (type.m_extraRangePerLevel > 0)
 				{
 					upgrades ??= new StationCoverage.Upgrades(bench, records);
-					area.Add(center, upgrades.Range(center, range));
+					area.Add(center, upgrades.Range(center, range, type.m_extraRangePerLevel));
 				}
 				else area.Add(center, range);
 			}

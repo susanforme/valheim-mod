@@ -70,9 +70,20 @@ internal static class PlacementPatches
 		[HarmonyPostfix, HarmonyPriority(Priority.Last)]
 		private static void AllInOne_UpdateGrid(Player __instance, bool flashGuardStone)
 		{
-			if (__instance != Player.m_localPlayer || !ModContext.config.ModActive || PlacementController.IsPlanting ||
+			if (__instance != Player.m_localPlayer || PlacementController.IsPlanting ||
 				!ModUtils.HoldingCultivator || !__instance.m_placementGhost) return;
 			var root = __instance.m_placementGhost;
+			if (!ModContext.config.ModActive)
+			{
+				// The vanilla path still places at the ghost's final transform.
+				if (!Settings.Ready || !root.activeSelf || __instance.GetPlacementStatus() != Player.PlacementStatus.Valid ||
+					!root.TryGetComponent<Piece>(out var piece) || !PlantSurface.GroundOnly(piece) ||
+					!ModUtils.IsPlantOrPickable(root)) return;
+				var point = root.transform.position;
+				if (PlantSurface.Project(piece, ref point)) root.transform.position = point;
+				else __instance.m_placementStatus = Player.PlacementStatus.Invalid;
+				return;
+			}
 			if (root != PlacementState.PlacementGhost || GhostGrid.Rebuilding)
 			{
 				if (flashGuardStone && ModUtils.IsPlantOrPickable(root))

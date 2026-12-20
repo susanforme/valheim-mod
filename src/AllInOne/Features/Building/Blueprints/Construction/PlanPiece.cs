@@ -34,18 +34,20 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 
 		public int CountItems(string resourceName)
 		{
-			return inventory.CountItems(resourceName);
+			return Kept(resourceName) ? 0 : inventory.CountItems(resourceName);
 		}
 
 		public bool HaveItem(string resourceName)
 		{
-			return inventory.HaveItem(resourceName);
+			return !Kept(resourceName) && inventory.HaveItem(resourceName);
 		}
 
 		public void RemoveItem(string resourceName, int amount)
 		{
-			inventory.RemoveItem(resourceName, amount);
+			if (!Kept(resourceName)) inventory.RemoveItem(resourceName, amount);
 		}
+
+		private bool Kept(string name) => AllInOne.Storage.KeptItems.Contains(name) && AllInOne.Storage.KeptItems.IsBag(inventory);
 	}
 
 	public const string zdoPlanResource = AllInOne.SaveKeys.PlanResource;
@@ -533,6 +535,8 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 	private bool Deposit(IInventory inventory, string resourceName, int amount)
 	{
 		if (!Owned || amount <= 0) return false;
+		if (inventory is AllInOne.PlanBuildBridge.Chest chest)
+			return chest.Request(new Dictionary<string, int> { [resourceName] = amount });
 		int before = inventory.CountItems(resourceName);
 		if (before < amount) return false;
 		inventory.RemoveItem(resourceName, amount);
@@ -544,6 +548,7 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 
 	public bool AddAllMaterials(IInventory inventory)
 	{
+		if (inventory is AllInOne.PlanBuildBridge.Chest chest) return chest.Request(GetRemaining());
 		bool result = false;
 		Piece.Requirement[] resources = originalPiece.m_resources;
 		foreach (Piece.Requirement req in resources)
@@ -679,7 +684,7 @@ public class PlanPiece : MonoBehaviour, Interactable, Hoverable
 		return true;
 	}
 
-	private void AddResource(string resource, int amount)
+	internal void AddResource(string resource, int amount)
 	{
 		int resourceCount = GetResourceCount(resource);
 		SetResourceCount(resource, resourceCount + amount);

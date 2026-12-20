@@ -15,27 +15,37 @@ namespace AllInOne;
 [HarmonyPatch(typeof(PlanPiece), nameof(PlanPiece.GetInventories))]
 internal static class PlanBuildBridge
 {
-	private sealed class Chest(Container box) : PlanPiece.IInventory
+	internal sealed class Chest(PlanPiece plan, Player player) : PlanPiece.IInventory
 	{
-		public int CountItems(string resource) => CraftFromContainers.GetPullAmount(box.GetInventory(), resource, int.MaxValue, building: true);
+		private readonly List<Logistics.StockBox> boxes = CraftFromContainers.MaterialBoxes(player.transform.position, true, MaterialUse.Build);
+		public int CountItems(string resource) => CraftFromContainers.Stored(boxes, resource, int.MaxValue, building: true);
 		public bool HaveItem(string resource) => CountItems(resource) > 0;
 		public void RemoveItem(string resource, int amount)
 		{
-			var player = Player.m_localPlayer;
-			if (!player || amount <= 0 || !CraftFromContainers.TryAcquire(box, player.transform.position, MaterialUse.Build) ||
-				CountItems(resource) < amount) return;
-			box.GetInventory().RemoveItem(resource, amount);
-			box.Save();
+			if (amount > 0) Request(new Dictionary<string, int> { [resource] = amount });
+		}
+
+		internal bool Request(Dictionary<string, int> costs)
+		{
+			if (!plan || !plan.Owned) return false;
+			return CraftFromContainers.WithdrawPlan(player, plan.originalPiece, costs, (name, amount) =>
+			{
+				if (!plan || !plan.Owned || !CraftFromContainers.AllowByKey() ||
+					Vector3.Distance(player.transform.position, plan.transform.position) > 8f ||
+					!PrivateArea.CheckAccess(plan.transform.position, 0f, true) ||
+					!plan.GetRemaining().TryGetValue(name, out int remaining) || remaining < amount) return false;
+				plan.AddResource(name, amount);
+				return true;
+			});
 		}
 	}
 
 	[HarmonyPostfix]
-	private static void AllInOne_BuildSources(Humanoid player, List<PlanPiece.IInventory> __result)
+	private static void AllInOne_BuildSources(PlanPiece __instance, Humanoid player, List<PlanPiece.IInventory> __result)
 	{
 		if (player == null || player != Player.m_localPlayer ||
 			!CraftFromContainers.Enabled || !CraftFromContainers.AllowByKey()) return;
-		foreach (var container in CraftFromContainers.GetNearbyContainers(player.transform.position, ordered: true, use: MaterialUse.Build))
-			__result.Add(new Chest(container));
+		__result.Add(new Chest(__instance, Player.m_localPlayer));
 		// CraftyBoxes also exposes drawers that are not regular Valheim containers.
 		if (Chainloader.PluginInfos.ContainsKey(PlanBuild.Patches.AzuCraftyBoxesGUID))
 			CraftyBoxes.Add(player, __result);

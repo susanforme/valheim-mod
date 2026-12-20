@@ -22,6 +22,9 @@ internal static class AmmoCountIcon
 
 		internal TMP_Text m_ammo;
 
+		private HotbarQuality quality;
+		private HudCount ammoCount, baitCount;
+
 		internal Image m_icon;
 
 		internal Image m_bait;
@@ -122,7 +125,7 @@ internal static class AmmoCountIcon
 					m_ammo = CreateDecoration(templates.Amount);
 					PlaceDecorations();
 				}
-				m_ammo.SetText(num.ToString());
+				m_ammo.text = ammoCount.Format(num);
 			}
 			SetVisible(m_ammo, flag);
 			Sprite sprite = currentAmmo?.GetIcon();
@@ -135,12 +138,14 @@ internal static class AmmoCountIcon
 			{
 				baitAmount = Element.m_amount;
 				previousAmountText = baitAmount.text;
-				baitAmountText = num2.ToString();
+				baitAmountText = baitCount.Format(num2);
 				baitAmount.SetText(baitAmountText);
 				baitAmount.gameObject.SetActive(value: true);
 			}
 			Sprite sprite3 = GetCurrentMead(player)?.GetIcon();
-			UpdateIcon(ref m_mead, templates.Mead, sprite3, templates.Ready && DisplayModule.meadIconEnabled.Value && (bool)sprite3);
+			bool showMead = templates.Ready && DisplayModule.meadIconEnabled.Value && sprite3;
+			UpdateIcon(ref m_mead, templates.Mead, sprite3, showMead);
+			quality.Update(Cell, m_item, showMead);
 		}
 
 		private void UpdateIcon(ref Image image, Image template, Sprite sprite, bool visible)
@@ -184,6 +189,7 @@ internal static class AmmoCountIcon
 		internal void Hide()
 		{
 			RestoreBaitCount();
+			quality.Hide();
 			SetVisible(m_ammo, visible: false);
 			SetVisible(m_icon, visible: false);
 			SetVisible(m_bait, visible: false);
@@ -194,6 +200,7 @@ internal static class AmmoCountIcon
 		internal void Dispose()
 		{
 			Hide();
+			quality.Dispose();
 			if ((bool)m_ammo)
 			{
 				UnityEngine.Object.Destroy(m_ammo.gameObject);

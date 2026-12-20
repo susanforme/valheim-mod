@@ -7,8 +7,9 @@ internal static class LineBoxChecks
     {
         var station = new GameObject();
         var fuel = new ItemDrop { gameObject = new() { name = "Wood" } };
-        var source = new Container(1, 5);
-        var output = new Container(1.5f, 0);
+        var source = new Container(-80, 5);
+        var output = new Container(-100, 0);
+        var distant = new Container(-15, 20);
         var unrelated = new Container(.1f, 9);
         var outside = new Container(3, 30);
         source.GetInventory().m_inventory[0].m_dropPrefab = fuel.gameObject;
@@ -24,26 +25,59 @@ internal static class LineBoxChecks
             Links = [new(input, device), new(device, target), new(foreign, device)],
             Boxes = [new() { Id = input, Item = "Wood", Reserve = 3 }, new() { Id = target }, new() { Id = foreign }]
         };
-        ContainerScanner.All.AddRange([unrelated, source, output, outside]);
+        ContainerScanner.All.AddRange([unrelated, distant]);
+        ContainerScanner.Assigned[input] = source;
+        ContainerScanner.Assigned[target] = output;
+        ContainerScanner.Assigned[foreign] = outside;
         LineGraph.Replace([plan]);
         ProductionContainers Scan() => ProductionContainers.Nearby(station, .5f, false, true);
+        ContainerScanner.Assigned.Remove(input);
+        var waiting = Scan();
+        check(LineDispatch.Needed == device && !waiting.Boxes.Contains(source),
+            "An unloaded assigned chest must be serviced through the server.");
+        ContainerScanner.Assigned[input] = source;
+        source.View.Owner = false;
+        LineDispatch.Needed = default;
+        check(!Scan().Boxes.Contains(source) && LineDispatch.Needed == device,
+            "A dedicated owner attempted client handoff instead of requesting remote supply.");
+        source.View.Owner = true;
         check(LineBoxes.CanRequest(device, input, false, true) &&
+            LineBoxes.CanRequest(device, target, true, true) &&
+            !LineBoxes.CanRequest(device, unrelated.View.m_uid, false, true) &&
             !LineBoxes.CanRequest(device, input, true, true) &&
-            !LineBoxes.CanRequest(device, unrelated.View.m_uid, false, false) &&
+            LineBoxes.CanRequest(device, unrelated.View.m_uid, false, false) &&
             !LineBoxes.CanRequest(device, input, false, false), "Handoff used wrong direction, target or distance.");
+        var searches = ContainerScanner.Searches;
         var boxes = Scan();
-        check(boxes.Boxes.Contains(source) && !boxes.Boxes.Contains(outside), "Line range leaked into another base.");
-        check(!boxes.TryTake(unrelated, "Wood", 0, out _) && unrelated.Loads == 0 &&
+        check(ContainerScanner.LastRadius == .5f && ContainerScanner.Searches == searches + 1 &&
+            boxes.Boxes.Count == 3 && boxes.Boxes.Contains(source) && boxes.Boxes.Contains(output) &&
+            !boxes.Boxes.Contains(outside) && !boxes.Boxes.Contains(distant),
+            "Remote links must not enlarge local search or reach other bases.");
+        check(boxes.Boxes[0] == source && unrelated.Loads == 0 &&
             !ProductionContainers.Nearby(new(), 5, false).TryTake(source, "Wood", 0, out _),
             "Unlinked station or box bypassed explicit source.");
         check(!boxes.CanStore(unrelated) && !boxes.CanStore(source) && boxes.CanStore(output) &&
             boxes.TryStore(fuel, 1, false) && output.GetInventory().CountItems("Wood") == 1,
             "Output failed to use assigned chest.");
+        var protectedStock = source.GetInventory().m_inventory[0];
+        protectedStock.m_questItem = true;
+        check(!boxes.TryTake(source, "Wood", 0, out _) && !boxes.TryLoadBatch(fuel, 1, null, 0, 0, false).Item1,
+            "Loaded line station consumed quest stock.");
+        protectedStock.m_questItem = false;
+        protectedStock.m_equipped = true;
+        check(!boxes.TryTake(source, "Wood", 0, out _) && !boxes.TryLoadBatch(fuel, 1, null, 0, 0, false).Item1,
+            "Loaded line station consumed equipped stock.");
+        protectedStock.m_equipped = false;
         check(boxes.TryTakeFuel(fuel, 0) && boxes.TryTake("Wood", 0, out _) &&
-            !boxes.TryTake("Wood", 0, out _) && source.GetInventory().CountItems("Wood") == 3,
-            "Shared automation or fuel consumption ignored chest reserve.");
+            unrelated.GetInventory().CountItems("Wood") == 9 && source.GetInventory().CountItems("Wood") == 3,
+            "Explicit upstream must precede a closer unlinked chest.");
+        check(boxes.TryTakeFuel(fuel, 0) && unrelated.GetInventory().CountItems("Wood") == 8 &&
+            source.GetInventory().CountItems("Wood") == 3, "Reserve must trigger fallback without consuming reserved stock.");
         var second = plan.Copy();
         second.Id++;
+        LineGraph.Replace([plan, second]);
+        check(Scan().Boxes.Count == 3, "Shared lines duplicated assigned chests.");
+        unrelated.Busy = true;
         second.Box(input).Item = "Coal";
         second.Box(input).Reserve = 0;
         second.Box(target).Input = false;
@@ -74,7 +108,32 @@ internal static class LineBoxChecks
         LineNetwork.Ready = false;
         check(!Scan().TryTakeFuel(fuel, 0), "Loading graph fell back to automatic chests.");
         LineNetwork.Ready = true;
+        unrelated.Busy = false;
+        var coal = new ItemDrop { gameObject = new() { name = "Coal" }, m_itemData = new() { m_name = "Coal" } };
+        void Supply(Container box, string id, int count) => box.GetInventory().m_inventory.Add(
+            new() { m_name = id, m_dropPrefab = new() { name = id }, m_stack = count });
+        Supply(source, "Coal", 4);
+        Supply(source, "TinOre", 2);
+        Supply(unrelated, "TinOre", 5);
+        Supply(unrelated, "Coal", 5);
+        second.Box(input).Item = "Coal\nTinOre";
+        second.Box(input).Reserve = 1;
+        LineGraph.Replace([second]);
+        boxes = Scan();
+        check(boxes.TryTakeFuel(coal, 1) && boxes.TryTakeInOrder("TinOre", 1, out _) &&
+            source.GetInventory().CountItems("Coal") == 3 && source.GetInventory().CountItems("TinOre") == 1 &&
+            unrelated.GetInventory().CountItems("TinOre") == 5, "One chest must supply fuel and ore independently.");
+        check(boxes.TryTakeInOrder("TinOre", 1, out _) && unrelated.GetInventory().CountItems("TinOre") == 4 &&
+            boxes.TryTakeFuel(coal, 1) && source.GetInventory().CountItems("Coal") == 2,
+            "Exhausting ore must not change the fuel source.");
+        second.Box(input).Item = "Coal";
+        second.Box(input).Reserve = 0;
+        LineGraph.Replace([second]);
+        check(Scan().TryTakeInOrder("TinOre", 0, out _) && unrelated.GetInventory().CountItems("TinOre") == 3 &&
+            source.GetInventory().CountItems("TinOre") == 1, "Filter should fall back without bypassing the explicit box filter.");
         LineGraph.Replace([]);
+        check(Scan().Boxes.SequenceEqual([unrelated]), "Removed links kept remote chests in range.");
+        ContainerScanner.Assigned.Clear();
         ContainerScanner.All.Clear();
         Console.WriteLine("Explicit chest routes, direction, access, item filter, shared pause, stock and active revision checks passed.");
     }

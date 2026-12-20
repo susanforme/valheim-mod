@@ -248,7 +248,8 @@ internal static class ShipSenseHud
 	internal static void Draw()
 	{
 		if (!ship || !instruments.Value || !Hud.instance || !Hud.instance.IsVisible() ||
-			Event.current.type != EventType.Repaint || GameplayWindows.AnyOpen || InventoryGui.IsVisible() || Menu.IsVisible()) return;
+			Event.current.type != EventType.Repaint || GameplayWindows.AnyOpen || InventoryGui.IsVisible() || Menu.IsVisible() ||
+			(Minimap.instance && Minimap.instance.m_mode == Minimap.MapMode.Large)) return;
 
 		float current = 0, max = 0;
 		bool hp = health.Value && TryHealth(ship, out current, out max);

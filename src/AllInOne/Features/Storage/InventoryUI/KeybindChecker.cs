@@ -84,6 +84,17 @@ public static class KeybindChecker
 			{
 				return;
 			}
+			if (InventoryGui.IsVisible() && StorageSettings.FavoriteConfig.KeepItemKey.Value.IsDown())
+			{
+				var gui = InventoryGui.instance;
+				if (gui.m_dragItem != null || gui.m_splitDialog.IsActive || GridSelection.Dragging ||
+					GridHover.Cell(gui.m_playerGrid) is not { } slot) return;
+				var item = player.GetInventory().GetItemAt(slot.x, slot.y);
+				if (item == null) return;
+				KeptItems.Toggle(player, item);
+				gui.UpdateCraftingPanel(false);
+				return;
+			}
 			if (StorageSettings.QuickStackConfig.QuickStackKeybind.Value.IsKeyDown())
 			{
 				StorageTransfers.DoQuickStack(player);

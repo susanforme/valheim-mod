@@ -15,6 +15,7 @@ internal static class TameInteraction
 	{
 		internal int Token, Count;
 		internal string Item;
+		internal ItemDrop.ItemData Selected;
 		internal Tameable Target;
 		internal Player Player;
 		internal float Deadline;
@@ -70,13 +71,13 @@ internal static class TameInteraction
 			user.Message(MessageHud.MessageType.Center,Loc.T("TameInteraction.This_creature_is_not_hungry"));
 			return false;
 		}
-		if (Stacks(user,id).Sum(s => s.m_stack) < count)
+		if (Stacks(user,id,item).Sum(s => s.m_stack) < count)
 		{
 			user.Message(MessageHud.MessageType.Center,Loc.T("TameInteraction.Not_enough_Need", item.m_shared.m_name, count));
 			return false;
 		}
 		var request = new Intent {
-			Token = ++next, Count = count, Item = id, Target = __instance, Player = (Player)user,
+			Token = ++next, Count = count, Item = id, Selected = item, Target = __instance, Player = (Player)user,
 			Deadline = Time.unscaledTime + 4, Feed = feed
 		};
 		var animal = __instance.m_nview.GetZDO();
@@ -112,8 +113,9 @@ internal static class TameInteraction
 		return false;
 	}
 
-	private static IEnumerable<ItemDrop.ItemData> Stacks(Humanoid user, string id) =>
-		user.GetInventory().GetAllItems().Where(s => s.m_dropPrefab && s.m_dropPrefab.name == id && s.m_stack > 0 && !s.m_equipped);
+	private static IEnumerable<ItemDrop.ItemData> Stacks(Humanoid user, string id, ItemDrop.ItemData selected) =>
+		user.GetInventory().GetAllItems().Where(s => s.m_dropPrefab && s.m_dropPrefab.name == id && s.m_stack > 0 && !s.m_equipped &&
+			(s == selected || !Storage.KeptItems.Protects(user.GetInventory(), s)));
 
 	private static int Cost(GameObject target, string item, bool feed)
 	{
@@ -198,7 +200,7 @@ internal static class TameInteraction
 		if (!TameModule.CanEat(animal) || !InReach(user.m_nview.GetZDO(),animal) ||
 			target.m_character.IsDead() || target.IsTamed() != op.Feed || (op.Feed && !target.IsHungry()) ||
 			Cost(target.gameObject,op.Item,op.Feed) != op.Count) return;
-		var stacks = Stacks(user,op.Item).ToList();
+		var stacks = Stacks(user,op.Item,op.Selected).ToList();
 		if (stacks.Sum(s => s.m_stack) < op.Count) return;
 		if (op.Feed)
 		{

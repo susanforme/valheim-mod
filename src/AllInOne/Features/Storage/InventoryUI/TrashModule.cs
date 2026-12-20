@@ -222,7 +222,7 @@ internal class TrashModule
 			!StorageSettings.TrashConfig.EnableQuickTrash.Value || stacks.Count == 0) return;
 		var bag = player.GetInventory();
 		bool Valid(SelectedStack entry) => entry.Box is null && entry.Current(player) && !ProtectedBar(entry.Item) &&
-			!player.IsItemEquiped(entry.Item) && !UserConfig.GetPlayerConfig(player.GetPlayerID()).IsItemNameOrSlotFavorited(entry.Item);
+			!player.IsItemEquiped(entry.Item) && !KeptItems.Protects(bag, entry.Item) && !UserConfig.GetPlayerConfig(player.GetPlayerID()).IsItemNameOrSlotFavorited(entry.Item);
 		if (!stacks.TrueForAll(Valid)) return;
 		handledFrame = Time.frameCount;
 		TrashDialog.Show(trashSprite, Loc.T("storage.trash.selection", stacks.Count), () =>
@@ -249,7 +249,7 @@ internal class TrashModule
 		handledFrame = Time.frameCount;
 		var bag = player.GetInventory();
 		var config = UserConfig.GetPlayerConfig(player.GetPlayerID());
-		bool Eligible(ItemDrop.ItemData item) => !ProtectedBar(item) && !config.IsItemNameOrSlotFavorited(item) &&
+		bool Eligible(ItemDrop.ItemData item) => !ProtectedBar(item) && !KeptItems.Protects(bag, item) && !config.IsItemNameOrSlotFavorited(item) &&
 			config.IsItemNameConsideredTrashFlagged(item.m_shared);
 		var targets = new List<(ItemDrop.ItemData Item, Vector2i Slot, int Count)>();
 		foreach (var item in bag.m_inventory)

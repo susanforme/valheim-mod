@@ -65,12 +65,14 @@ internal static partial class PlantGrid
 	[HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
 	private static class AdjustPlacementGhosts
 	{
-		private static void Postfix()
+		[HarmonyPostfix]
+		private static void AllInOne_UpdatePlantGhosts(Player __instance, bool flashGuardStone)
 		{
-			if (GridPlantingActive && Eligible(Player.m_localPlayer) && PerkConfig.EnableFarmingMultiPlant.Value && !UseOtherPlantGridSystem && HoldingCultivator())
+			if (GridPlantingActive && __instance == Player.m_localPlayer && Eligible(__instance) &&
+				PerkConfig.EnableFarmingMultiPlant.Value && !UseOtherPlantGridSystem && HoldingCultivator())
 			{
 				PlantGridState.Update();
-				PlantGhostController.Update();
+				PlantGhostController.Update(flashGuardStone);
 			}
 		}
 	}
@@ -201,7 +203,8 @@ internal static partial class PlantGrid
 		if (!GridPlantingActive || MultiplantDisabled || !PerkConfig.EnableFarmingMultiPlant.Value ||
 			!HoldingCultivator() || player.GetSkillLevel(Skills.SkillType.Farming) < PerkConfig.FarmingMultiplantRequiredLevel.Value ||
 			!PlantGridState.PlacementGhost || Utils.GetPrefabName(PlantGridState.PlacementGhost) != Utils.GetPrefabName(piece.gameObject) ||
-			placed >= MaxToPlantAtOnce() - 1 || !AllInOne.Planting.PlacementController.Allowed(position) ||
+			placed >= MaxToPlantAtOnce() - 1 || !AllInOne.Planting.PlantSurface.Project(piece, ref position) ||
+			!AllInOne.Planting.PlacementController.Allowed(position) ||
 			!PlantGhostController.IsValidPosition(position)) return false;
 		bool free = player.m_noPlacementCost || ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey());
 		float cost = player.m_noPlacementCost ? 0f : PlantingStamina.PerPlantCost(player);

@@ -48,10 +48,10 @@ internal static partial class StorageTransfers
 
 	private static bool ShouldStoreItem(ItemDrop.ItemData item, UserConfig playerConfig, int inventoryHeight, int inventoryWidth, bool includeHotbar)
 	{
-		return !item.m_shared.m_questItem && (item.m_gridPos.y > 0 || includeHotbar) && (StorageSettings.StoreTakeAllConfig.StoreAllIncludesEquippedItems.Value || !item.m_equipped) && !playerConfig.IsItemNameOrSlotFavorited(item) && !CompatibilitySupport.IsEquipOrQuickSlot(inventoryHeight, inventoryWidth, item.m_gridPos);
+		return !item.m_shared.m_questItem && !KeptItems.Contains(item.m_shared.m_name) && (item.m_gridPos.y > 0 || includeHotbar) && (StorageSettings.StoreTakeAllConfig.StoreAllIncludesEquippedItems.Value || !item.m_equipped) && !playerConfig.IsItemNameOrSlotFavorited(item) && !CompatibilitySupport.IsEquipOrQuickSlot(inventoryHeight, inventoryWidth, item.m_gridPos);
 	}
 
-	internal static List<ItemDrop.ItemData> OrderedItems(Player player, Inventory fromInventory, bool takeAllOverride)
+	private static List<ItemDrop.ItemData> OrderedItems(Player player, Inventory fromInventory, bool takeAllOverride, bool warehouse)
 	{
 		List<ItemDrop.ItemData> list;
 		if (takeAllOverride)
@@ -61,20 +61,21 @@ internal static partial class StorageTransfers
 		else
 		{
 			UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());
-			bool includeHotbar = StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value != StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && StorageSettings.StoreTakeAllConfig.StoreAllIncludesHotkeyBar.Value;
-			list = fromInventory.m_inventory.Where((ItemDrop.ItemData item) => ShouldStoreItem(item, playerConfig, fromInventory.GetHeight(), fromInventory.GetWidth(), includeHotbar)).ToList();
+			bool includeHotbar = !warehouse && StorageSettings.GeneralConfig.OverrideHotkeyBarBehavior.Value != StorageSettings.OverrideHotkeyBarBehavior.NeverAffectHotkeyBar && StorageSettings.StoreTakeAllConfig.StoreAllIncludesHotkeyBar.Value;
+			list = fromInventory.m_inventory.Where(item => (!warehouse || WarehouseDeposit.CanBulkStore(item)) &&
+				ShouldStoreItem(item, playerConfig, fromInventory.GetHeight(), fromInventory.GetWidth(), includeHotbar)).ToList();
 		}
 		list.Sort((ItemDrop.ItemData a, ItemDrop.ItemData b) => Helper.CompareSlotOrder(a.m_gridPos, b.m_gridPos));
 		return list;
 	}
 
 	internal static void TakeAllItemsInOrder(Player player) =>
-		TransferAll(player, InventoryGui.instance.m_currentContainer, take: true);
+		TransferAll(player, StockBox.Open(InventoryGui.instance.m_currentContainer), take: true);
 
 	internal static void StoreAllItemsInOrder(Player player) =>
-		TransferAll(player, InventoryGui.instance.m_currentContainer, take: false);
+		TransferAll(player, StockBox.Open(InventoryGui.instance.m_currentContainer), take: false);
 
-	internal static bool TransferAll(Player player, Container box, bool take, bool warehouse = false)
+	internal static bool TransferAll(Player player, StockBox box, bool take, bool warehouse = false)
 	{
 		if (Session.Busy || ChestTransfers.Busy || !CanAccess(box, player) ||
 			warehouse && !LogisticsModule.Access(box, player)) return false;
@@ -84,7 +85,7 @@ internal static partial class StorageTransfers
 		int token = Session.Begin();
 		try
 		{
-			foreach (var expected in OrderedItems(player, from, take))
+			foreach (var expected in OrderedItems(player, from, take, warehouse))
 			{
 				// Owner commits may replace the live inventory during this loop.
 				var item = ChestOrder.At(from, expected.m_gridPos);
@@ -103,18 +104,21 @@ internal static partial class StorageTransfers
 
 	// Open chest, area stack and warehouse actions use one debit path. Remote
 	// and warehouse operations already escrow the outgoing stack in Start.
-	private static bool TransferStack(Player player, Container box, ItemDrop.ItemData item, bool take, bool warehouse = false)
+	private static bool TransferStack(Player player, Container box, ItemDrop.ItemData item, bool take) =>
+		TransferStack(player, StockBox.Open(box), item, take, false);
+
+	private static bool TransferStack(Player player, StockBox box, ItemDrop.ItemData item, bool take, bool warehouse)
 	{
 		if (item?.m_shared == null || item.m_shared.m_questItem || item.m_stack <= 0 || !CanAccess(box, player) ||
-			!take && !DrawerRules.Accepts(box, item)) return false;
+			!take && !DrawerRules.Accepts(box.Live, item)) return false;
 		var bag = player.GetInventory();
 		var source = take ? box.GetInventory() : bag;
 		var target = take ? bag : box.GetInventory();
-		if (!source.ContainsItem(item) || warehouse && !LogisticsModule.Access(box, player)) return false;
-		if (warehouse || !box.IsOwner())
+		if (!source.ContainsItem(item) || !take && KeptItems.Protects(bag, item) || warehouse && !LogisticsModule.Access(box, player)) return false;
+		if (warehouse || !box.Live.IsOwner())
 			return ChestTransfers.Start(box, bag, take ? ActionKind.Take : ActionKind.Put, item, item.m_stack,
 				ChestOrder.Any, warehouse: warehouse);
-		ResourceTurn.Manual(box);
+		ResourceTurn.Manual(box.Live);
 		int previous = item.m_stack;
 		if (!target.AddItem(item))
 		{

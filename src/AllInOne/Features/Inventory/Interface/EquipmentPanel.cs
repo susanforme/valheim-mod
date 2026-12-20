@@ -629,6 +629,8 @@ public static class EquipmentPanel
 
 	private static Color highlightedColorUnfit = Color.clear;
 
+	private static bool[] blockedBagCells = Array.Empty<bool>();
+
 	private static readonly Dictionary<Image, Image> hints = new();
 	private static InventoryElement firstCell;
 
@@ -921,14 +923,22 @@ public static class EquipmentPanel
 		}
 		if (isDirty && Slots.PlayerInventory != null && (bool)InventoryGui.instance.m_playerGrid)
 		{
-			bool flag = InventoryGui.instance.m_dragItem != null && Slots.CurrentPlayer.IsItemEquiped(InventoryGui.instance.m_dragItem) && Slots.IsItemInEquipmentSlot(InventoryGui.instance.m_dragItem);
-			for (int k = 0; k < Math.Min(InventoryGui.instance.m_playerGrid.m_elements.Count, inventorySizePlayer); k++)
+			var gui = InventoryGui.instance;
+			var source = gui.m_dragInventory == Slots.PlayerInventory ? Slots.GetItemSlot(gui.m_dragItem) : null;
+			bool fromGear = source is { IsEquipmentSlot: true };
+			if (fromGear)
 			{
-				SetSlotColor(InventoryGui.instance.m_playerGrid.m_elements[k]?.gameObject?.GetComponent<Button>(), flag);
+				if (blockedBagCells.Length != inventorySizePlayer) blockedBagCells = new bool[inventorySizePlayer];
+				EquipmentDrop.MarkBlockedBagCells(source, Slots.PlayerInventory.GetAllItems(), grid.m_width, blockedBagCells);
 			}
+			for (int k = 0; k < Math.Min(grid.m_elements.Count, inventorySizePlayer); k++)
+			{
+				SetSlotColor(grid.m_elements[k]?.m_button, fromGear && blockedBagCells[k]);
+			}
+			bool restrictExtraSlots = fromGear && Slots.CurrentPlayer.IsItemEquiped(gui.m_dragItem);
 			for (int l = 0; l < Math.Min(Slots.slots.Length, InventoryGui.instance.m_playerGrid.m_elements.Count - inventorySizePlayer); l++)
 			{
-				SetSlotElement(InventoryGui.instance.m_playerGrid.m_elements[inventorySizePlayer + l], Slots.slots[l], flag);
+				SetSlotElement(grid.m_elements[inventorySizePlayer + l], Slots.slots[l], restrictExtraSlots);
 			}
 			for (int m = inventorySizePlayer + Slots.slots.Length; m < InventoryGui.instance.m_playerGrid.m_elements.Count; m++)
 			{
@@ -975,7 +985,7 @@ public static class EquipmentPanel
 		}
 	}
 
-	internal static void SetSlotElement(InventoryElement element, Slots.Slot slot, bool regularInventoryUnfitsForDragItem)
+	internal static void SetSlotElement(InventoryElement element, Slots.Slot slot, bool restrictExtraSlots)
 	{
 		GameObject gameObject = element?.gameObject;
 		if ((bool)gameObject)
@@ -983,7 +993,7 @@ public static class EquipmentPanel
 			gameObject.gameObject.SetActive(slot.IsActive);
 			gameObject.GetComponent<RectTransform>().anchoredPosition = slot.Position;
 			SetSlotLabel(gameObject.transform.Find("binding"), slot);
-			SetSlotColor(gameObject.GetComponent<Button>(), InventoryGui.instance.m_dragItem != null && slot.IsActive && (!slot.ItemFits(InventoryGui.instance.m_dragItem) || (!slot.IsEquipmentSlot && regularInventoryUnfitsForDragItem)));
+			SetSlotColor(gameObject.GetComponent<Button>(), InventoryGui.instance.m_dragItem != null && slot.IsActive && (!slot.ItemFits(InventoryGui.instance.m_dragItem) || (!slot.IsEquipmentSlot && restrictExtraSlots)));
 			SetSlotStackColor(element.m_amount, slot);
 		}
 	}

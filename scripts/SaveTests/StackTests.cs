@@ -15,8 +15,9 @@ static class StackTests
             var quick = new ItemDrop.ItemData { Quick = true };
             var both = new ItemDrop.ItemData { Quick = true, Locked = true };
             var plain = new ItemDrop.ItemData();
+            var kept = new ItemDrop.ItemData { Kept = true };
             var inventory = Slots.PlayerInventory;
-            inventory.m_inventory = [locked, quick, plain, both];
+            inventory.m_inventory = [locked, quick, plain, both, kept];
             var args = Array.ConvertAll(prefix.GetParameters(), p => p.Name switch {
                 "fromInventory" => (object)inventory, "__state" => null, "__runOriginal" => true, _ => throw new Exception(p.Name) });
             prefix.Invoke(null, args);
@@ -28,11 +29,15 @@ static class StackTests
                 postfix.Invoke(null, [state]);
             }
             finalizer.Invoke(null, [state]);
-            if (PlayerInventoryOperations.Depth != 0 || !inventory.m_inventory.SequenceEqual(interrupted ? new[] {locked,quick,plain,both} : new[] {locked,quick,both}))
+            if (PlayerInventoryOperations.Depth != 0 || !inventory.m_inventory.SequenceEqual(interrupted ? new[] {locked,quick,plain,both,kept} : new[] {locked,quick,both,kept}))
                 throw new Exception("StackAll must restore excluded items exactly once, even on interruption");
         }
         Console.WriteLine("Shared StackAll exclusions and interruption recovery passed.");
     }
+}
+namespace AllInOne.Storage
+{
+    static class KeptItems { public static bool Protects(Inventory inventory, ItemDrop.ItemData item) => item.Kept; }
 }
 namespace AllInOne
 {
@@ -47,7 +52,7 @@ namespace ExtraSlots
         public List<ItemDrop.ItemData> m_inventory = [];
         public List<ItemDrop.ItemData> GetHotbar() => [];
     }
-    static partial class ItemDrop { public partial class ItemData { public bool Locked, Quick; public int m_stack = 2; public Vector2i m_gridPos = new(0, 3); } }
+    static partial class ItemDrop { public partial class ItemData { public bool Locked, Quick, Kept; public int m_stack = 2; public Vector2i m_gridPos = new(0, 3); } }
     partial class Player
     {
         public static Player m_localPlayer = new();

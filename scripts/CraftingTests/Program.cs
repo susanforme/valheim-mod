@@ -224,6 +224,8 @@ Require(options.Items["wood"].Amount == 2, "Alternative ingredients must not cou
 Require(!MaterialBudget.ValidTier(1, 3, -1, 0), "Wildcard tier bypassed quality-specific authorisation");
 Require(!MaterialBudget.ValidTier(1, 3, 2, 1), "Two boxes submitted incompatible tiers");
 Require(MaterialBudget.ValidTier(1, 3, 2, 2) && MaterialBudget.ValidTier(0, 3, -1, 0), "Legitimate tiers rejected");
+Require(MaterialBudget.ValidTier(-1, 3, -1, 0) && !MaterialBudget.ValidTier(-1, 3, -1, 2),
+	"Batch planting must accept the same unqualified seed tier as single placement.");
 var itemSnapshot = new ReclaimSnapshot(8, 2, 1);
 Require(itemSnapshot.Matches(8, 2, 1) && !itemSnapshot.Matches(1, 2, 1) &&
 	!itemSnapshot.Matches(8, 1, 1) && !itemSnapshot.Matches(8, 2, 3), "Stale reclaim preview admitted");
@@ -237,6 +239,7 @@ Require(!inputs.Matches(recipes), "A different recipe list with the same size re
 inputs.Clear();
 Require(!inputs.Matches(new() { a, b }), "Cache survived close");
 var seeds = new Stock(false, 1, 0);
+CraftFromContainers.CheckPlantMaterials();
 var extra = new MaterialPlan<Stock>();
 extra.Require("wood", 2, 2);
 Require(!extra.PayPersonal(seeds) && seeds.Low == 1 && !extra.Paid, "Unfunded extra placement must not spawn");
@@ -283,8 +286,12 @@ long allocated = GC.GetAllocatedBytesForCurrentThread();
 for (int i = 0; i < 1000; i++) Preview();
 long bytes = GC.GetAllocatedBytesForCurrentThread() - allocated;
 Require(bytes == 0, "Material counts allocated after warm-up.");
+Require(!preview.Matches(0, 0, false), "Unpublished material counts were visible.");
+preview.Publish(5, 0, true);
+Require(preview.Matches(5, 0, true) && !preview.Matches(6, 0, true) && !preview.Matches(5, 1, true) &&
+	!preview.Matches(5, 0, false), "Warehouse update, world level or reserve change reused stale UI totals.");
 preview.Clear();
-Require(preview.Read("wood", 32) == 0, "Stale material preview");
+Require(!preview.Matches(5, 0, true) && preview.Read("wood", 32) == 0, "Stale material preview");
 Console.WriteLine($"Crafting tests passed, 80 boxes x 1000 preview counts allocated {bytes} bytes.");
 
 sealed class Stock(bool reserve, int low, int high) : IMaterialSource

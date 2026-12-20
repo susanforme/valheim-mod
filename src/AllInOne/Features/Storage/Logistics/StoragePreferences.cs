@@ -41,13 +41,15 @@ internal static class StoragePreferences
 		return true;
 	}
 
+	internal static bool IsSkipped(StockBox box) => box && Load() && Skipped.Contains(box.Id);
+
 	internal static bool IsSkipped(Container box) => box && box.m_nview && box.m_nview.IsValid() &&
 		Load() && Skipped.Contains(box.m_nview.GetZDO().m_uid);
 
-	internal static void Toggle(Container box)
+	internal static void Toggle(StockBox box)
 	{
 		if (!LogisticsModule.Enabled || !Load() || !LogisticsModule.Access(box, loaded)) return;
-		var id = box.m_nview.GetZDO().m_uid;
+		var id = box.Id;
 		if (!Skipped.Add(id)) Skipped.Remove(id);
 		loaded.m_customData[SaveKeys.StorageSkipped + world] =
 			string.Join(";", Skipped.Select(key => $"{key.UserID}:{key.ID}"));
@@ -60,7 +62,7 @@ internal static class StoragePreferences
 		float radius = cargo ? LogisticsModule.CargoRange : BaseDetection.At(center).Reach;
 		// Include temporarily unloaded records too. A server can still see a
 		// valid box on the other side of a sector boundary.
-		var ids = Skipped.Where(id => ZDOMan.instance.GetZDO(id) is not ZDO zdo ||
+		var ids = Skipped.Where(id => !cargo || ZDOMan.instance.GetZDO(id) is not ZDO zdo ||
 			Utils.DistanceXZ(center, zdo.GetPosition()) <= radius + 8f).Take(MaxSent + 1).ToArray();
 		if (ids.Length > MaxSent) return false;
 		packet.Write(ids.Length);
@@ -89,14 +91,14 @@ internal static partial class LogisticsModule
 	private static bool AllowsName(ZDO record) => Enabled && LittleUI.chestCustomName.Value &&
 		record.GetPrefab() != "piece_plan_totem".GetStableHashCode();
 
-	internal static bool CanRename(Container box) => LittleUI.Enabled && Enabled && Access(box, Player.m_localPlayer) &&
-		!CargoSource(box) && Idle(box) && AllowsName(box.m_nview.GetZDO());
+	internal static bool CanRename(StockBox box) => LittleUI.Enabled && Enabled && Access(box, Player.m_localPlayer) &&
+		!CargoSource(box.Prefab) && Idle(box) && LittleUI.chestCustomName.Value && box.Prefab.name != "piece_plan_totem";
 
 	internal static bool ValidRename(ZDO record, string before, string after) =>
 		AllowsName(record) && Label(record) == before && after != null && after != before && after.Length <= 32 &&
 		!after.Any(char.IsControl) && after.IndexOf('<') < 0 && after.IndexOf('>') < 0;
 
-	internal static bool RequestRename(Container box, string before, string after) =>
-		CanRename(box) && ValidRename(box.m_nview.GetZDO(), before, after) &&
+	internal static bool RequestRename(StockBox box, string before, string after) =>
+		CanRename(box) && box.Label == before && after != before && after?.Length <= 32 && !after.Any(char.IsControl) && after.IndexOf('<') < 0 && after.IndexOf('>') < 0 &&
 		LogisticsAuthority.Request(LogisticsAuthority.Operation.Rename, box, null, default, 0, before: before, after: after);
 }

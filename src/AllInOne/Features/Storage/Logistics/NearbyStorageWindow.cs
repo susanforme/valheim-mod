@@ -19,10 +19,10 @@ internal static partial class NearbyStorageWindow
 	// Crafting stations also open the inventory without a container. Only an explicit toggle should show storage there.
 	private static bool WantsPanel(Player player) => manualVisibility ?? (autoShow.Value && !player.GetCurrentCraftingStation());
 
-	private sealed class Entry(Container box)
+	private sealed class Entry(StockBox box)
 	{
-		internal readonly Container Box = box;
-		internal uint Revision;
+		internal readonly StockBox Box = box;
+
 		internal string Label;
 		internal float Distance;
 		internal int Width, Height;
@@ -46,11 +46,11 @@ internal static partial class NearbyStorageWindow
 		}
 	}
 
-	private static readonly Dictionary<Container, Entry> Cache = new();
+	private static readonly Dictionary<StockBox, Entry> Cache = new();
 	private static readonly List<Entry> Nearby = new();
 	private static readonly List<Cell> Unified = new();
-	private static readonly List<Container> Removed = new();
-	private static readonly HashSet<Container> Seen = new();
+	private static readonly List<StockBox> Removed = new();
+	private static readonly HashSet<StockBox> Seen = new();
 	private static Player owner;
 	private static Entry target;
 	private static readonly StorageTotals totals = new();
@@ -167,7 +167,8 @@ internal static partial class NearbyStorageWindow
 			return true;
 		}
 		owner = player;
-		if (Time.unscaledTime >= nextScan && !LogisticsAuthority.AwaitingResult || target != null && !target.Box)
+		if ((stockGeneration != BaseStock.Generation || Time.unscaledTime >= nextScan) &&
+			!LogisticsAuthority.AwaitingResult || target != null && !target.Box)
 		{
 			nextScan = Time.unscaledTime + .6f;
 			Scan();
@@ -194,34 +195,41 @@ internal static partial class NearbyStorageWindow
 		return false;
 	}
 
+	private static int stockGeneration;
+	private static Vector3 stockPosition;
 	private static void Scan()
 	{
+		var center = owner.transform.position;
+		if (stockGeneration == BaseStock.Generation && inBase == BaseStock.Inside &&
+			target != null && target.Box && stockPosition == center &&
+			language == Loc.CurrentLanguage && boxNames == PieceLabel.BoxNames) return;
+		stockGeneration = BaseStock.Generation;
+		stockPosition = center;
 		bool contentsChanged = false, distanceChanged = false;
 		bool relabel = language != Loc.CurrentLanguage || boxNames != PieceLabel.BoxNames;
 		boxNames = PieceLabel.BoxNames;
 		language = Loc.CurrentLanguage;
 		Seen.Clear();
-		var center = owner.transform.position;
-		var area = BaseDetection.At(center);
-		if (area.Inside != inBase || relabel) dirty = true;
-		inBase = area.Inside;
+		BaseStock.Demand();
+		if (BaseStock.Inside != inBase || relabel) dirty = true;
+		inBase = BaseStock.Inside;
 		if (!inBase)
 		{
 			Nearby.Clear();
 			Cache.Clear();
 			return;
 		}
-		foreach (var box in ContainerScanner.Candidates(center, area.Reach))
+		foreach (var box in BaseStock.Read())
 		{
-			if (!LogisticsModule.Access(box, owner)) continue;
 			Seen.Add(box);
-			var record = box.m_nview.GetZDO();
 			var inventory = box.GetInventory();
-			float distance = Vector3.Distance(center, box.transform.position);
-			if (!Cache.TryGetValue(box, out var entry))
+			float distance = Vector3.Distance(center, box.Position);
+			bool added = !Cache.TryGetValue(box, out var entry);
+			if (added)
 			{
 				Cache.Add(box, entry = new Entry(box));
 				Nearby.Add(entry);
+				if (target?.Box.Id == box.Id) target = entry;
 				contentsChanged = true;
 			}
 			if (Mathf.Abs(entry.Distance - distance) >= .1f)
@@ -229,15 +237,12 @@ internal static partial class NearbyStorageWindow
 				entry.Distance = distance;
 				distanceChanged = true;
 			}
-			if (!relabel && entry.Revision == record.DataRevision && entry.Width == inventory.GetWidth() &&
-				entry.Height == inventory.GetHeight()) continue;
-			if (!box.m_inUse && box.m_lastRevision != record.DataRevision) box.Load();
+			if (!relabel && !added) continue;
 			contentsChanged = true;
-			entry.Revision = record.DataRevision;
 			entry.Distance = distance;
 			entry.Width = inventory.GetWidth();
 			entry.Height = inventory.GetHeight();
-			entry.Label = PieceLabel.Format(Loc.GameText(box.m_name), PieceLabel.BoxName(record));
+			entry.Label = PieceLabel.Format(Loc.GameText(box.Prefab.m_name), boxNames ? box.Label : "");
 			entry.Items.Clear();
 			foreach (var item in inventory.GetAllItems())
 				if (item?.m_shared != null && item.m_stack > 0) entry.Items.Add(new Cell(entry, item.m_gridPos, item));
@@ -274,7 +279,7 @@ internal static partial class NearbyStorageWindow
 	}
 
 	private static int CompareEntries(Entry a, Entry b) => a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) :
-		a.Box.GetInstanceID().CompareTo(b.Box.GetInstanceID());
+		a.Box.Id.CompareTo(b.Box.Id);
 
 	private static void Filter()
 	{

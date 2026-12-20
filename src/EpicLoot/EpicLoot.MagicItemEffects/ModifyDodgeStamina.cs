@@ -1,0 +1,24 @@
+using HarmonyLib;
+
+namespace EpicLoot.MagicItemEffects;
+
+public static class ModifyDodgeStamina
+{
+	[HarmonyPatch(typeof(Player), "GetEquipmentDodgeStaminaModifier")]
+	private static class ModifyDodgeStamina_Player_GetEquipmentDodgeStaminaModifier_Patch
+	{
+		private static void Postfix(Player __instance, ref float __result)
+		{
+			__result -= __instance.GetTotalActiveMagicEffectValue(MagicEffectType.ModifyDodgeStaminaUse, 0.01f);
+		}
+	}
+
+	public static float GetModifyDodgeStaminaValue(ItemDrop.ItemData item)
+	{
+		if (item.HasMagicEffect(MagicEffectType.ModifyDodgeStaminaUse))
+		{
+			return item.m_shared.m_dodgeStaminaModifier - item.GetMagicItem().GetTotalEffectValue(MagicEffectType.ModifyDodgeStaminaUse, 0.01f);
+		}
+		return item.m_shared.m_dodgeStaminaModifier;
+	}
+}

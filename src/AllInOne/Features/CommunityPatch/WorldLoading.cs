@@ -56,7 +56,7 @@ internal static class WorldLoading
 		bool common = Safe(typeof(ZoneSystem), "GetSectorIndex", 54) &&
 			QueryHooks.Exclusive(typeof(ZoneSystem).GetMethod("SectorToIndex", new[] { typeof(int), typeof(int) })) &&
 			QueryHooks.Exclusive(typeof(Utils).GetMethod("FloorToInt", new[] { typeof(float) }));
-		chunks = chunkHook && common && Safe(typeof(ZDOMan), "LoadChunks", 1314) &&
+		chunks = chunkHook && common && QueryHooks.Exclusive(QueryHooks.Unique(typeof(ZDOMan), "LoadChunks")) &&
 			Safe(typeof(ZDO), "GetPosition", 7) && Safe(typeof(ZDOMan), "InitialAddToSector", 24);
 		foreach (var method in Harmony.GetAllPatchedMethods())
 			if (method.DeclaringType == typeof(Utils) && method.Name == "AddItemToList" &&
@@ -65,6 +65,7 @@ internal static class WorldLoading
 			Safe(typeof(SaveFileHelper), "OpenFileForReading", 34);
 		if (!chunks) QueryHooks.Warn(typeof(ZDOMan), "LoadChunks");
 		else if (!files) QueryHooks.Warn(typeof(SaveFileHelper), "OpenFileForReading");
+		else AllInOnePlugin.Log.LogInfo("ZDOMan.LoadChunks verified for sector indexing and local read-ahead.");
 	}
 
 	private static bool Safe(Type type, string name, int length)
@@ -74,14 +75,14 @@ internal static class WorldLoading
 	}
 
 	[HarmonyPrefix, HarmonyPatch("LoadChunks")]
-	private static void BeginChunks(ZDOMan __instance, out Scope __state)
+	private static void AllInOne_BeginChunks(ZDOMan __instance, out Scope __state)
 	{
 		__state = current;
 		current = chunks && Rules.WorldLoading.Active() ? new Scope(__instance) : null;
 	}
 
 	[HarmonyFinalizer, HarmonyPatch("LoadChunks")]
-	private static void EndChunks(Scope __state)
+	private static void AllInOne_EndChunks(Scope __state)
 	{
 		current?.Finish();
 		current = __state;
@@ -187,24 +188,76 @@ internal static class WorldLoading
 		return Empty.GetEnumerator();
 	}
 
+	// Both builds enumerate the same list twice. Compiler-generated local
+	// numbers and logging elsewhere in LoadChunks differ between platforms.
+	// Do not skip a loop whose body, branch targets or input have changed.
+	private static bool RegistrationLoop(List<CodeInstruction> code, int start, bool sectors)
+	{
+		if (start < 1 || start + 20 >= code.Count) return false;
+		CodeInstruction At(int offset) => code[start + offset];
+		bool Jump(int offset, OpCode shortOp, OpCode longOp, int target) =>
+			(At(offset).opcode == shortOp || At(offset).opcode == longOp) &&
+			At(offset).operand is Label label && At(target).labels.Contains(label);
+		bool Address(int i) => (At(i).opcode == OpCodes.Ldloca_S || At(i).opcode == OpCodes.Ldloca) &&
+			Equals(At(i).operand, At(1).operand);
+		bool Item(int i) => At(i).IsLdloc() && Equals(At(i).operand, At(5).operand);
+		var iterator = typeof(List<ZDO>.Enumerator);
+		if (!At(1).IsStloc() || !Jump(2, OpCodes.Br_S, OpCodes.Br, 12) || !Address(3) ||
+			!At(4).Calls(iterator.GetProperty("Current").GetGetMethod()) || !At(5).IsStloc() ||
+			At(6).opcode != OpCodes.Ldarg_0 || !Address(12) || !At(13).Calls(iterator.GetMethod("MoveNext")) ||
+			!Jump(14, OpCodes.Brtrue_S, OpCodes.Brtrue, 3) || !Jump(15, OpCodes.Leave_S, OpCodes.Leave, 20) ||
+			!Address(16) || At(17).opcode != OpCodes.Constrained || !Equals(At(17).operand, iterator) ||
+			!At(18).Calls(typeof(IDisposable).GetMethod("Dispose")) || At(19).opcode != OpCodes.Endfinally) return false;
+
+		if (sectors)
+			return Item(7) && Item(8) &&
+				QueryHooks.Unique(typeof(ZDO), "GetPosition") is { } position && At(9).Calls(position) &&
+				QueryHooks.Unique(typeof(ZoneSystem), "GetSectorIndex") is { } sector && At(10).Calls(sector) &&
+				QueryHooks.Unique(typeof(ZDOMan), "InitialAddToSector") is { } add && At(11).Calls(add);
+
+		// WorldLoad's duplicate-key guard may have run before this transpiler.
+		return At(7).opcode == OpCodes.Ldfld && At(7).operand is FieldInfo { Name: "m_objectsByID" } dictionary &&
+			dictionary.DeclaringType == typeof(ZDOMan) && Item(8) && At(9).opcode == OpCodes.Ldfld &&
+			At(9).operand is FieldInfo { Name: "m_uid" } uid && uid.DeclaringType == typeof(ZDO) && Item(10) &&
+			(At(11).Calls(typeof(Dictionary<ZDOID, ZDO>).GetMethod("Add")) ||
+			 At(11).Calls(QueryHooks.Unique(typeof(WorldLoad), "Insert")));
+	}
+
+	private static bool TimingOnly(List<CodeInstruction> code, int start, int end)
+	{
+		// The background index reads positions until the second enumeration.
+		// A write or an unfamiliar call between loops could invalidate that index.
+		for (int i = start; i < end; i++)
+		{
+			var op = code[i];
+			if (op.opcode == OpCodes.Nop || op.opcode == OpCodes.Ldstr) continue;
+			if (op.operand is LocalVariableInfo local &&
+				(local.LocalType == typeof(long) || local.LocalType == typeof(System.Diagnostics.Stopwatch)) &&
+				(op.IsLdloc() || op.IsStloc() || op.opcode == OpCodes.Ldloca_S || op.opcode == OpCodes.Ldloca)) continue;
+			if (op.operand is not MethodInfo call || !op.Calls(call)) return false;
+			if (call.DeclaringType == typeof(System.Diagnostics.Stopwatch) && call.Name is "Restart" or "get_ElapsedMilliseconds" ||
+				call.DeclaringType == typeof(long) && call.Name == "ToString" ||
+				call.DeclaringType == typeof(string) && call.Name == "Concat" ||
+				call.DeclaringType == typeof(ZLog) && call.Name == "Log") continue;
+			return false;
+		}
+		return true;
+	}
+
 	[HarmonyTranspiler, HarmonyPatch("LoadChunks")]
-	private static IEnumerable<CodeInstruction> ChunkCode(IEnumerable<CodeInstruction> instructions, MethodBase original)
+	private static IEnumerable<CodeInstruction> AllInOne_ChunkCode(IEnumerable<CodeInstruction> instructions, MethodBase original)
 	{
 		var code = new List<CodeInstruction>(instructions);
 		chunkHook = false;
 		var body = original.GetMethodBody();
-		if (body?.GetILAsByteArray().Length != 1314 ||
-			body.LocalVariables.Count < 4 || body.LocalVariables[3].LocalType != typeof(List<ZDO>)) return code;
+		if (body == null || body.LocalVariables.Count < 4 || body.LocalVariables[3].LocalType != typeof(List<ZDO>)) return code;
 		var enumerate = typeof(List<ZDO>).GetMethod("GetEnumerator", Type.EmptyTypes);
 		int first = code.FindIndex(op => op.Calls(enumerate));
 		int second = code.FindLastIndex(op => op.Calls(enumerate));
-		var add = QueryHooks.Unique(typeof(ZDOMan), "InitialAddToSector");
-		if (add == null) return code;
-		int insert = code.FindIndex(op => op.Calls(add));
-		if (first < 1 || second <= first || code[first - 1].opcode != OpCodes.Ldloc_3 ||
+		if (first < 1 || second < first + 21 || code[first - 1].opcode != OpCodes.Ldloc_3 ||
 			code[second - 1].opcode != OpCodes.Ldloc_3 || code.FindAll(op => op.Calls(enumerate)).Count != 2 ||
-			insert != second + 11 ||
-			code[insert - 1].operand is not MethodInfo { Name: "GetSectorIndex" }) return code;
+			!RegistrationLoop(code, first, false) || !RegistrationLoop(code, second, true) ||
+			!TimingOnly(code, first + 20, second - 1)) return code;
 		if (!QueryHooks.Replace(code, QueryHooks.Unique(typeof(SaveFileHelper), "CreateZPackageForReading"),
 			typeof(WorldLoading), nameof(Open))) return code;
 		code[first].opcode = code[second].opcode = OpCodes.Call;

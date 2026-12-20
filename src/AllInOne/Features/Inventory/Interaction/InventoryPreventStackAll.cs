@@ -33,7 +33,7 @@ internal static class InventoryPreventStackAll
 			for (int num = inventory.m_inventory.Count - 1; num >= 0; num--)
 			{
 				ItemDrop.ItemData itemData = inventory.m_inventory[num];
-				if (itemData != null && (AllInOne.SlotLock.IsLocked(inventory, itemData) || !AllowStackAll(itemData, hotbar)) && ((object)localPlayer == null || !localPlayer.IsItemEquiped(itemData)))
+				if (itemData != null && (AllInOne.Storage.KeptItems.Protects(inventory, itemData) || AllInOne.SlotLock.IsLocked(inventory, itemData) || !AllowStackAll(itemData, hotbar)) && ((object)localPlayer == null || !localPlayer.IsItemEquiped(itemData)))
 				{
 					removedItems.Add((num, itemData));
 					inventory.m_inventory.RemoveAt(num);

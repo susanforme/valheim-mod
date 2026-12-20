@@ -12,19 +12,20 @@ internal static class AutomationPreview
 		internal readonly Vector3 Origin;
 		internal readonly float Radius;
 		internal readonly RangeCircle Circle;
-		internal readonly bool Outlet;
+		internal readonly bool Outlet, Paused;
 		internal readonly string Kind;
 
-		internal Source(Piece piece, Component station, float radius, Transform outlet = null)
+		internal Source(Piece piece, Component station, float radius, bool paused, Transform outlet = null)
 		{
 			Piece = piece;
 			var pivot = station.transform.position;
 			Origin = outlet ? outlet.position : pivot;
 			Radius = radius;
 			Outlet = outlet;
+			Paused = paused;
 			Circle = new RangeCircle(Origin.x, Origin.z, radius, pivot.y, Origin.y - pivot.y);
 			Kind = station is Smelter s ? s.m_name : station is CookingStation c ? c.m_name : piece.m_name;
-			tint = StationColor(station, Kind);
+			tint = paused ? new Color(.74f, .74f, .74f) : StationColor(station, Kind);
 		}
 
 		private static Color32 StationColor(Component station, string kind) => station switch
@@ -79,26 +80,42 @@ internal static class AutomationPreview
 	internal static void Tick()
 	{
 		var player = Player.m_localPlayer;
-		if (!AllInOnePlugin.ShowAutomationRanges.Value || !PeerSession.Current || !Settings.Ready ||
+		if (!PeerSession.Current || !Settings.Ready ||
 			!player || player.IsDead() || player.IsTeleporting())
 		{
 			visible = false;
 			Hide();
 			return;
 		}
-		if (Input.GetKeyDown(KeyCode.F9) && !Modified() && player.TakeInput() &&
-			!GameplayWindows.AnyOpen && !ConfigActions.ManagerOpen && !Hud.IsPieceSelectionVisible())
-			visible = !visible;
-
-		if (!visible)
+		bool toggle = Input.GetKeyDown(KeyCode.F9) && !Modified() && player.TakeInput() &&
+			!GameplayWindows.AnyOpen && !Hud.IsPieceSelectionVisible();
+		if (!AllInOnePlugin.ShowAutomationRanges.Value)
 		{
+			if (toggle) player.Message(MessageHud.MessageType.TopLeft, Loc.T("production.ranges.disabled"));
+			visible = false;
 			Hide();
 			return;
 		}
-		if (drawing == null)
+		if (toggle) visible = !visible;
+
+		if (!visible)
+		{
+			if (toggle) player.Message(MessageHud.MessageType.TopLeft, Loc.T("production.ranges.off"));
+			Hide();
+			return;
+		}
+		if (drawing == null || !drawing.Valid)
 		{
 			var shader = Shader.Find("Sprites/Default");
-			if (!shader) return;
+			if (!shader) shader = Shader.Find("Hidden/Internal-Colored");
+			if (!shader)
+			{
+				visible = false;
+				player.Message(MessageHud.MessageType.Center, Loc.T("production.ranges.unavailable"));
+				return;
+			}
+			drawing?.Destroy();
+			active = false;
 			drawing = new RangeDrawing(shader);
 		}
 		var hover = player.GetHoverObject();
@@ -117,6 +134,8 @@ internal static class AutomationPreview
 			if (!player.IsOnGround() && !player.IsSwimming() && player.GetLastGroundCollider())
 				centre.y = player.m_lastGroundPoint.y;
 			dirty |= Scan(centre);
+			if (toggle) player.Message(MessageHud.MessageType.TopLeft, sources.Count == 0
+				? Loc.T("production.ranges.empty") : Loc.T("production.ranges.on"));
 		}
 		Piece target = aimed && known.TryGetValue(aimed, out var component) && component ? aimed : null;
 		if (dirty || now >= nextDraw && focus != target)
@@ -155,11 +174,13 @@ internal static class AutomationPreview
 				pendingChests.Add((piece, station.transform.position));
 				continue;
 			}
-			if (StationState.Paused(view.GetZDO())) continue;
+			// Distance is independent of line readiness. Withhold active links,
+			// not the physical radius, while paused or awaiting a snapshot.
+			bool paused = StationState.Paused(view.GetZDO());
 			float radius = PreviewRules.Radius(station, out var outlet);
 			if (!(radius > 0)) continue;
-			pending.Add(new Source(piece, station, radius));
-			if (outlet) pending.Add(new Source(piece, station, radius, outlet));
+			pending.Add(new Source(piece, station, radius, paused));
+			if (outlet) pending.Add(new Source(piece, station, radius, paused, outlet));
 		}
 		Pieces.Clear();
 		(known, found) = (found, known);
@@ -174,7 +195,7 @@ internal static class AutomationPreview
 		{
 			var a = sources[i];
 			var b = pending[i];
-			changed = a.Piece != b.Piece || a.Origin != b.Origin || a.Radius != b.Radius || a.Outlet != b.Outlet;
+			changed = a.Piece != b.Piece || a.Origin != b.Origin || a.Radius != b.Radius || a.Outlet != b.Outlet || a.Paused != b.Paused;
 		}
 		pending.Clear();
 		return ScanLinks(centre) || changed;
@@ -198,7 +219,7 @@ internal static class AutomationPreview
 			}
 			foreach (var s in sources)
 			{
-				if (s.Outlet) continue;
+				if (s.Outlet || s.Paused) continue;
 				var record = s.Piece.GetComponent<ZNetView>().GetZDO();
 				var name = record.GetString(SaveKeys.StationName);
 				if (name.Length == 0 && LineGraph.At(record.m_uid).Count == 0) continue;
@@ -222,7 +243,7 @@ internal static class AutomationPreview
 			if (named.Count > 0)
 			foreach (var s in sources)
 			{
-				if (s.Outlet) continue;
+				if (s.Outlet || s.Paused) continue;
 				var from = s.Piece.GetComponent<ZNetView>().GetZDO();
 				if (LineGraph.HasOutputs(from.m_uid) || !named.TryGetValue(from.GetString(SaveKeys.StationTarget), out int i) ||
 					!area.Contains(s.Origin) || !PrivateArea.CheckAccess(s.Origin, 0f, false)) continue;
@@ -264,13 +285,13 @@ internal static class AutomationPreview
 			{
 				var other = sources[j];
 				// Keep the kiln intake visible even when its outlet reaches further.
-				if (i == j || s.Kind != other.Kind || !s.Outlet && other.Outlet ||
+				if (i == j || s.Paused != other.Paused || s.Kind != other.Kind || !s.Outlet && other.Outlet ||
 					selected && other.Piece != focus || other.Circle.Radius < .1f) continue;
 				if (circle.CoveredBy(other.Circle, j < i, Hidden)) { covered = true; break; }
 			}
 			if (covered) continue;
 			RangeCircle.Visible(Hidden, Visible);
-			var color = s.Tint(selected ? .60f : stationFocus ? .08f : .22f);
+			var color = s.Tint(selected ? .85f : stationFocus ? .20f : .45f);
 			foreach (var arc in Visible)
 				drawing.Arc(circle, arc.From, arc.To, color, s.Outlet);
 		}
@@ -280,7 +301,7 @@ internal static class AutomationPreview
 			for (int i = 0; i < sources.Count; ++i)
 			{
 				var s = sources[i];
-				if (!s.Piece || !s.Reaches(chest.Position)) continue;
+				if (s.Paused || !s.Piece || !s.Reaches(chest.Position)) continue;
 				// The kiln origin and outlet form one search area per chest.
 				if (s.Outlet && sources[i - 1].Reaches(chest.Position)) continue;
 				bool selected = focus == s.Piece || focus == chest.Piece;

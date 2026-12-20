@@ -8,13 +8,15 @@ using HarmonyLib;
 namespace ValheimCN;
 
 [BepInPlugin(ValheimCNPlugin.GUID, ValheimCNPlugin.NAME, ValheimCNPlugin.VERSION)]
+[BepInProcess("valheim.exe")]
+[BepInProcess("valheim.x86_64")]
 public class ValheimCNPlugin : BaseUnityPlugin
 {
 	public const string GUID = "Anonymous.ValheimCN";
 
 	public const string NAME = "ValheimCN - 英灵汉化";
 
-	public const string VERSION = "1.3.42";
+	public const string VERSION = "1.3.43";
 
 	internal static ValheimCNPlugin Instance;
 
@@ -76,6 +78,7 @@ public class ValheimCNPlugin : BaseUnityPlugin
 			CfgPointDirect = Config.Bind("01 - 汉化范围", "点级返回值直取", defaultValue: true, "有一类文案的模板没有任何字面量锚（如附魔名的「X of Y」、花费的「Xx Y」、词缀值的「+N STR」），拼接后整串与模板不相等 ⇒ 串层通道结构上匹配不到，界面留英文。开启后，插件会把这些「串层无解」模板的宿主方法（产出文案的那个方法）找出来，在它的**返回值**处直接取完整串翻译 —— 归属与语境都由调用栈天然保证，不会误伤别的 MOD。若发现某个 MOD 的对白/数值显示异常，可关掉此项。");
 			CfgShowPanelButton = Config.Bind("03 - 汉化界面", "主菜单显示汉化按钮", defaultValue: true, "在游戏主菜单底部显示「英灵汉化」按钮，可以查看已汉化的 MOD 和导出词典。");
 			LocEngine.Initialize(Paths.ConfigPath, Logger);
+			Localization.OnLanguageChange += LocEngine.LanguageChanged;
 			HarmonyInstance = new Harmony(GUID);
 			PatchAllSafe(HarmonyInstance);
 			TextSetTextPatch.Apply(HarmonyInstance);
@@ -98,6 +101,11 @@ public class ValheimCNPlugin : BaseUnityPlugin
 		{
 			Logger.LogError("ValheimCN 初始化失败：" + ex);
 		}
+	}
+
+	private void OnDestroy()
+	{
+		Localization.OnLanguageChange -= LocEngine.LanguageChanged;
 	}
 
 	private void OnApplicationQuit()
@@ -160,6 +168,7 @@ public class ValheimCNPlugin : BaseUnityPlugin
 			CllcLocalization.TryLateInstall();
 			ShipyardGameplayText.TryLateInstall();
 			ShrineGameplayText.TryLateInstall();
+			PortGameplayText.TryLateInstall();
 			SeasonsDiagnosticsText.TryLateInstall();
 			GeneratedDropConfigText.TryLateInstall();
 			JotunnLocalizationTakeover.Tick();

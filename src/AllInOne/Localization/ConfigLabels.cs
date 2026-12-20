@@ -62,7 +62,7 @@ internal static class ConfigLabels
 			"Production.FishTable" => (Production, Loc.T("works.fish")),
 			"36. Production" => key switch
 			{
-				"StationNaming" or "StationFlows" or "StationFlowRange" or "StationSplit" or "StationNameLength" or
+				"StationNaming" or "StationFlows" or "StationSplit" or "StationNameLength" or
 				"StationEditKey" or "StationLinesKey" or "ShowStationFlows" or "PerStationAutomation" or "StationToggleKey" or "StationRecipeKey" => (Production, Loc.T("ConfigLabels.Mode_and_general_rules")),
 				"ProductionSpeed" or "ProductionCapacity" or "InfiniteFireFuel" or "ShowProductionTime" or "ShowAutomationRanges" => (Production, Loc.T("ConfigLabels.Rates_and_display")),
 				_ => (Production, Loc.T("ConfigLabels.Shared_rules"))

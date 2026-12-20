@@ -7,17 +7,17 @@ internal enum MaterialUse { Craft, Build, Plant, Feed }
 
 internal readonly struct MaterialSearch
 {
-    private readonly BaseCoverage area;
+    internal readonly BaseCoverage Area;
     private readonly Vector3 origin;
     internal readonly float Reach;
 
     internal MaterialSearch(Vector3 center, MaterialUse use)
     {
         origin = center;
-        area = use == MaterialUse.Feed ? null : BaseDetection.At(center);
-        Reach = area?.Reach ?? ResourceRules.CraftRange;
+        Area = use == MaterialUse.Feed ? null : BaseDetection.At(center);
+        Reach = Area?.Reach ?? ResourceRules.CraftRange;
     }
 
-    internal bool Contains(Vector3 point) => area != null ? area.Contains(point) :
+    internal bool Contains(Vector3 point) => Area != null ? Area.Contains(point) :
         Reach > 0 && WorldAccess.Within(origin, point, Reach);
 }

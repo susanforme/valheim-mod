@@ -10,6 +10,7 @@ static void Assert(bool condition, string what)
 }
 
 LockTests.Run();
+AllInOne.MultiUser.ChestAuthority.VerifyCleanup(Assert);
 var chestRecord = new ZDO { Creator = 42 };
 var prefab = new Container { m_privacy = Container.PrivacySetting.Private };
 Assert(ContainerAccess.Allows(prefab, chestRecord, 42), "private creator");

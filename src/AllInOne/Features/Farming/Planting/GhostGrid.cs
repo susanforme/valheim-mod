@@ -111,7 +111,11 @@ internal static class GhostGrid
 
 	private static readonly int ghostLayer = LayerMask.NameToLayer("ghost");
 
-	private static int nextCell = 1, used;
+	// Keep the site result even while a cell is waiting for more seeds.
+	private static readonly List<Status> SiteStatus = new();
+	private static readonly PlantPreview.Pool Preview = new();
+	private static int nextCell = 1;
+	private static int visibleGhosts;
 	internal static int Affordable { get; private set; }
 	private static string _lastPieceName;
 
@@ -128,8 +132,10 @@ internal static class GhostGrid
 
 	internal static void Reset()
 	{
+		CraftFromContainers.ResetPlantPreview();
 		DestroyExtraGhosts();
 		GhostPlacementStatus.Clear();
+		SiteStatus.Clear();
 		ValidExtraGhosts.Clear();
 		PlacementState.PlacementGhost = null;
 		PlacementState.LastSelectedPlantName = null;
@@ -150,9 +156,11 @@ internal static class GhostGrid
 	internal static void BuildGrid(GameObject rootGhost)
 	{
 		nextCell = 1;
+		Preview.Reset();
 		Affordable = TotalCells;
 		GrowPoolIfNeeded(rootGhost);
 		GhostPlacementStatus.Clear();
+		SiteStatus.Clear();
 		InitializeGhosts(rootGhost);
 	}
 
@@ -177,15 +185,8 @@ internal static class GhostGrid
 		string name = rootGhost.name;
 		for (; i < MaxActiveGhosts && i < ModContext.config.MaxConcurrentPlacements - 1; i++)
 		{
-			bool disabled = ZNetView.m_forceDisableInit;
-			GameObject gameObject;
-			try
-			{
-				ZNetView.m_forceDisableInit = true;
-				gameObject = UnityEngine.Object.Instantiate(rootGhost);
-				gameObject.AddComponent<GhostCache>().Init();
-			}
-			finally { ZNetView.m_forceDisableInit = disabled; }
+			GameObject gameObject = PlantPreview.Clone(rootGhost);
+			gameObject.AddComponent<GhostCache>().Init();
 			gameObject.name = name;
 			Transform[] componentsInChildren = gameObject.GetComponentsInChildren<Transform>();
 			for (int j = 0; j < componentsInChildren.Length; j++)
@@ -199,15 +200,18 @@ internal static class GhostGrid
 	private static void InitializeGhosts(GameObject rootGhost)
 	{
 		PlacementState.SetReferences(rootGhost);
-		GhostPlacementStatus.Add(Status.Healthy);
+		visibleGhosts = MaxActiveGhosts;
+		SiteStatus.Add(Status.Invalid);
+		GhostPlacementStatus.Add(Status.Invalid);
 		for (int i = 0; i < ExtraGhosts.Count; i++)
 		{
 			GameObject preview = ExtraGhosts[i];
-			preview.SetActive(i < MaxActiveGhosts);
-			if (i >= MaxActiveGhosts) continue;
+			preview.SetActive(i < visibleGhosts);
+			if (i >= visibleGhosts) continue;
 			preview.transform.position = rootGhost.transform.position;
 			preview.transform.localScale = rootGhost.transform.localScale;
-			GhostPlacementStatus.Add(Status.Healthy);
+			SiteStatus.Add(Status.Invalid);
+			GhostPlacementStatus.Add(Status.Invalid);
 		}
 	}
 
@@ -218,6 +222,7 @@ internal static class GhostGrid
 			UnityEngine.Object.Destroy(extraGhost);
 		}
 		ExtraGhosts.Clear();
+		visibleGhosts = 0;
 	}
 
 	internal static void Update(Player player, bool confirming)
@@ -228,83 +233,82 @@ internal static class GhostGrid
 			ShowGridDirections();
 		}
 		if (!PlacementState.PlacementGhost || !PlacementState.PlacementGhost.activeSelf) return;
-		Affordable = AffordableCount(player);
+		int total = TotalCells;
+		int previous = Affordable;
+		Affordable = AffordableCount(player, player.GetSelectedPiece(), total, confirming);
 		int count = confirming ? MaxActiveGhosts : Mathf.Min(ModContext.config.GhostUpdateBatchSize, MaxActiveGhosts);
 		// The click must evaluate every cell at the final snapped pose, before
 		// vanilla creates the first plant. Only idle preview work may span frames.
 		if (confirming || nextCell > MaxActiveGhosts) nextCell = 1;
-		int rootCost = 0;
-		UpdateGhost(0, ref rootCost, player.GetPlacementStatus() != Player.PlacementStatus.Valid);
-		if (nextCell == 1) used = rootCost;
-		int end = Mathf.Min(nextCell + count, TotalCells);
-		while (nextCell < end) UpdateGhost(nextCell++, ref used, false);
+		bool changed = UpdateGhost(0, player.GetPlacementStatus() != Player.PlacementStatus.Valid);
+		int end = Mathf.Min(nextCell + count, total);
+		while (nextCell < end) changed |= UpdateGhost(nextCell++, false);
+
+		// A changed site or seed count can affect later cells outside the
+		// physics batch. Otherwise only vanilla's root needs repainting.
+		if (!Preview.Begin() && !changed && previous == Affordable)
+		{
+			Preview.Paint(0, PlacementState.PlacementGhost, GhostPlacementStatus[0], total > 1);
+			return;
+		}
+		int spent = 0;
+		for (int i = 0; i < total; ++i)
+		{
+			Status status = PlantPreview.WithBudget(SiteStatus[i], Affordable, ref spent);
+			GhostPlacementStatus[i] = status;
+			Preview.Paint(i, i == 0 ? PlacementState.PlacementGhost : ExtraGhosts[i - 1], status, total > 1);
+		}
 	}
 
-	// A requirement check may scan every nearby chest. Find the affordable count in logarithmic
-	// checks and reuse it for this preview batch, then validate each actual placement separately.
-	private static int AffordableCount(Player player)
+	// Use the live prefab that vanilla checks, not the copy on the preview object.
+	internal static int AffordableCount(Player player, Piece piece, int total, bool confirming = false)
 	{
-		Piece piece = PlacementState.Piece;
-		if (player.m_noPlacementCost || ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey())) return TotalCells;
-		if (piece.m_resources.Length == 0) return TotalCells;
+		if (!piece) return 0;
+		if (player.m_noPlacementCost || ZoneSystem.instance.GetGlobalKey(piece.FreeBuildKey())) return total;
+		if (piece.m_resources.Length == 0) return total;
 
-		return CraftFromContainers.PlantingLimit(player, piece.m_resources, TotalCells);
+		return confirming ? CraftFromContainers.PlantingLimit(player, piece.m_resources, total) :
+			CraftFromContainers.PreviewPlantingLimit(player, piece.m_resources, total);
 	}
 
 	private static void UpdateVisibility()
 	{
-		bool flag = (bool)PlacementState.PlacementGhost && PlacementState.PlacementGhost.activeSelf;
-		for (int i = 0; i < ExtraGhosts.Count; i++)
-		{
-			bool flag2 = flag && i < MaxActiveGhosts;
-			if (ExtraGhosts[i].activeSelf != flag2)
-			{
-				ExtraGhosts[i].SetActive(flag2);
-			}
-		}
+		// During a batch placement the controller hides individual cells,
+		// then rebuilds the pool before returning control to this preview.
+		int count = PlacementState.PlacementGhost && PlacementState.PlacementGhost.activeSelf ? MaxActiveGhosts : 0;
+		if (count == visibleGhosts) return;
+		if (count > visibleGhosts) Preview.Reset();
+		for (int i = Mathf.Min(count, visibleGhosts); i < Mathf.Max(count, visibleGhosts); i++)
+			ExtraGhosts[i].SetActive(i < count);
+		visibleGhosts = count;
 	}
 
 	private static void ShowGridDirections()
 	{
 		DirectionRenderer.SetActive(PlacementState.PlacementGhost.activeSelf);
 		Vector3 vector = PlacementState.BasePosition + Vector3.up * 0.5f;
-		LineRenderers[0].SetPositions(new Vector3[2]
-		{
-			vector,
-			vector + PlacementState.RowDirection * (ActualRows - 1)
-		});
-		LineRenderers[1].SetPositions(new Vector3[2]
-		{
-			vector,
-			vector + PlacementState.ColumnDirection * (ActualColumns - 1)
-		});
+		LineRenderers[0].SetPosition(0, vector);
+		LineRenderers[0].SetPosition(1, vector + PlacementState.RowDirection * (ActualRows - 1));
+		LineRenderers[1].SetPosition(0, vector);
+		LineRenderers[1].SetPosition(1, vector + PlacementState.ColumnDirection * (ActualColumns - 1));
 		LineRenderers[2].gameObject.SetActive(ModContext.config.ShowSnapDirection);
-		LineRenderers[2].SetPositions(new Vector3[2]
-		{
-			vector,
-			vector + PlacementState.SnapDirection * PlacementState.RowDirection.magnitude
-		});
+		LineRenderers[2].SetPosition(0, vector);
+		LineRenderers[2].SetPosition(1, vector + PlacementState.SnapDirection * PlacementState.RowDirection.magnitude);
 	}
 
-	private static void UpdateGhost(int index, ref int spent, bool blocked)
+	private static bool UpdateGhost(int index, bool blocked)
 	{
 		int row = index / ModContext.config.Columns;
 		int column = index % ModContext.config.Columns;
 		var ghost = index == 0 ? PlacementState.PlacementGhost : ExtraGhosts[index - 1];
 		Vector3 position = PlacementState.BasePosition + PlacementState.RowDirection * row + PlacementState.ColumnDirection * column;
-		if (Heightmap.GetHeight(position, out float height)) position.y = height;
-		else blocked = true;
+		if (index == 0 ? !PlantSurface.Preview(PlacementState.Piece, ref position, ghost.transform.position)
+			: !PlantSurface.Project(PlacementState.Piece, ref position)) blocked = true;
 		ghost.transform.position = position;
 		ghost.transform.rotation = PlacementState.BaseRotation;
-		Status status = blocked ? Status.Invalid : GhostStatus.EvaluateStatus(ghost);
-		if (PlacementController.CanPlant(status) && spent++ >= Affordable) status = Status.LackResources;
-		ghost.GetComponent<Piece>().SetInvalidPlacementHeightlight(status != Status.Healthy);
-		GhostPlacementStatus[index] = status;
-		// Never overwrite Player.m_placementStatus. The game's ward and zone checks still apply.
-		if (index == 0 && status == Status.Healthy && ModContext.config.HighlightRootPlacementGhost && TotalCells > 1)
-		{
-			MaterialMan.instance.SetValue(ghost, ShaderProps._Color, ModContext.config.RootGhostHighlightColor);
-			MaterialMan.instance.SetValue(ghost, ShaderProps._EmissionColor, ModContext.config.RootGhostHighlightColor * 0.7f);
-		}
+		var status = blocked ? Status.Invalid : GhostStatus.EvaluateStatus(ghost);
+		if (SiteStatus[index] == status) return false;
+		SiteStatus[index] = status;
+		return true;
 	}
 }

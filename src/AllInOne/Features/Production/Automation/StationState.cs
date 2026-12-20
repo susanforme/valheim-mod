@@ -7,6 +7,9 @@ internal static class StationState
 	internal const float Reach = 6f;
 	private static readonly int Key = SaveKeys.StationAutomation.GetStableHashCode();
 
+	internal static bool MatchesInput(string selected, string prefab) =>
+		!string.IsNullOrEmpty(prefab) && (string.IsNullOrEmpty(selected) || selected == prefab);
+
 	internal static int Revision(ZDO record) => record.GetInt(Key);
 	internal static bool Paused(ZDO record) => (Revision(record) & 1) != 0 ||
 		LineSettings.Active && (!LineNetwork.Ready || LineGraph.Paused(record.m_uid));

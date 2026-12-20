@@ -33,14 +33,15 @@ internal static class ItemTooltipPatch
 
 	[HarmonyPostfix]
 	[HarmonyAfter("randyknapp.mods.epicloot")]
-	private static void RememberSource(ItemDrop.ItemData __0, string __result)
+	private static void ValheimCN_RememberSource(ItemDrop.ItemData __0, string __result)
 	{
 		if (__0 == null || string.IsNullOrEmpty(__result))
 		{
 			return;
 		}
 		string description = __0.m_shared?.m_description;
-		if (!string.IsNullOrEmpty(description) && description[0] != '$' && StartsWithDescription(__result, description))
+		if (__0.m_shared?.m_setName is "ChaosT3Set" or "ChaosT4Set" or "ChaosT5Set" ||
+			!string.IsNullOrEmpty(description) && description[0] != '$' && StartsWithDescription(__result, description))
 		{
 			// VNEI caches this string, so leave it in its source language until it is drawn.
 			Sources.GetValue(__result, _ => __0);
@@ -49,10 +50,13 @@ internal static class ItemTooltipPatch
 
 	internal static string TranslateDescription(string text)
 	{
-		if (string.IsNullOrEmpty(text) || !Sources.TryGetValue(text, out var item) || !LocEngine.ShouldTranslate())
+		if (string.IsNullOrEmpty(text) || !Sources.TryGetValue(text, out var item))
 		{
 			return text;
 		}
+		if (item.m_shared?.m_setName is "ChaosT3Set" or "ChaosT4Set" or "ChaosT5Set")
+			text = ChaosArmorText.SetTitle(text, item.m_shared.m_setName, item.m_shared.m_setStatusEffect);
+		if (!LocEngine.ShouldTranslate()) return text;
 		string description = item.m_shared?.m_description;
 		if (!string.IsNullOrEmpty(description) && description[0] != '$' && StartsWithDescription(text, description))
 		{
@@ -99,5 +103,47 @@ internal static class ItemTooltipPatch
 	{
 		return tooltip.StartsWith(description, StringComparison.Ordinal) &&
 			(tooltip.Length == description.Length || tooltip[description.Length] is '\r' or '\n');
+	}
+}
+
+// ChaosArmor leaves m_name blank. Supply labels only on display copies. In particular,
+// the set ID and StatusEffect.name are used for matching and must stay unchanged.
+[HarmonyPatch(typeof(SE_Shield), nameof(SE_Shield.GetTooltipString))]
+internal static class ChaosArmorText
+{
+	private static string Label(string id, string english)
+	{
+		if (ValheimCNPlugin.CfgEnabled?.Value != true ||
+			LocEngine.Get("ReepusDeepusDelmeepus4902761.ChaosArmor") is not { Active: true, PrefabText: { } words } ||
+			!words.TryGetValue(id, out var chinese)) return null;
+		return LocEngine.CurrentLanguage() is "Chinese" or "Chinese_Trad" ? chinese : english;
+	}
+
+	internal static string SetTitle(string text, string set, StatusEffect effect)
+	{
+		if (!effect || !string.IsNullOrEmpty(effect.m_name)) return text;
+		string title = effect.name switch
+		{
+			"ChaosT3SetEffect" => Label("ChaosT3SetEffect", "Dormant Plate"),
+			"ChaosT4SetEffect" => Label("ChaosT4SetEffect", "Animated Plate"),
+			_ => null
+		};
+		if (title == null) return text;
+		// Epic Loot replaces the vanilla set line with its own list header.
+		return text.Replace("$mod_epicloot_set: " + set + " (", "$mod_epicloot_set: " + title + " (")
+			.Replace("$item_parts):<color=orange></color>", "$item_parts):<color=orange>" + title + "</color>");
+	}
+
+	[HarmonyPostfix]
+	private static void ValheimCN_ShieldTooltip(SE_Shield __instance, ref string __result)
+	{
+		if (!string.IsNullOrEmpty(__instance.m_name)) return;
+		string title = __instance.name switch
+		{
+			"TzeentchReactiveShield" => Label("TzeentchReactiveShield", "Arcane Reactive Shield"),
+			"UndividedReactiveEmergencyShield" => Label("UndividedReactiveEmergencyShield", "Emergency Reactive Shield"),
+			_ => null
+		};
+		if (title != null) __result = title + "\n" + (__result ?? "").TrimStart('\n');
 	}
 }

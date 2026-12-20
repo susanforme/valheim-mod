@@ -10,8 +10,10 @@ class MaterialMan
 {
     public static MaterialMan instance = new();
     public void SetValue(GameObject obj, int prop, int value) {}
+    public void ResetValue(GameObject obj, int prop) {}
 }
-static class ShaderProps { public const int _Color = 0; }
+static class ShaderProps { public const int _Color = 0, _EmissionColor = 1; }
+static class PlantSurface { public static bool Project(Piece piece, ref Vector3 point) => true; }
 static partial class ModUtils { public static bool HoldingCultivator => true; }
 static class Location { public static bool Forbidden; public static float MaxX = float.MaxValue; public static bool IsInsideNoBuildLocation(Vector3 position) => Forbidden || position.x > MaxX; }
 static class ModContext { public static Config config = new(); }
@@ -109,7 +111,9 @@ static class CraftFromContainers
 {
     public static bool Allowed;
     public static Action WhileWaiting;
-    public static bool PlantingBusy;
+    public static bool PlantingBusy, Batch;
+    public static void BeginPlantBatch(Player actor) { if (Batch) throw new Exception("Nested batch"); Batch = true; }
+    public static void EndPlantBatch() => Batch = false;
     public static readonly List<int> Requests = new();
     public static System.Collections.IEnumerator AuthorizePlanting(Player player, Piece piece, int count)
     {

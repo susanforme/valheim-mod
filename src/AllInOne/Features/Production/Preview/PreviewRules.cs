@@ -19,12 +19,17 @@ internal static class PreviewRules
 		return WorksAutomation.Station(piece);
 	}
 
+	internal static bool Supported(Component station) => station && Radius(station, out _) > 0;
+
 	internal static float Radius(Component station, out Transform outlet)
 	{
 		outlet = null;
 		if (!Settings.Ready) return 0;
 		if (WorksAutomation.TryRange(station, out float radius)) return radius;
-		if (station is Fireplace fire && (fire.m_infiniteFuel || !fire.m_canRefill || !fire.m_fuelItem ||
+		// Decorative lights share Fireplace with real fire pits. Their independent
+		// auto-refuel setting does not make them production line devices.
+		if (station is Fireplace fire && (Utils.GetPrefabName(fire.gameObject) is not ("fire_pit" or "bonfire" or "hearth") ||
+			fire.m_infiniteFuel || !fire.m_canRefill || !fire.m_fuelItem ||
 			AllInOnePlugin.InfiniteFireFuel.Value)) return 0;
 		if (!Settings.StationRules) return Shared(station) ? Production.Range : 0;
 

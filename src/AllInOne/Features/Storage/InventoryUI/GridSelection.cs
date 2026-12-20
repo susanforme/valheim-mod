@@ -110,13 +110,14 @@ internal static class GridSelection
 			first = source.m_elements[0];
 			player = Player.m_localPlayer;
 			opened = gui.m_currentContainer;
+			var direct = source == gui.m_playerGrid ? null : StockBox.Open(opened);
 			foreach (var item in inventory.GetAllItems())
 			{
 				var p = item.m_gridPos;
 				if (!ChestOrder.Valid(inventory, p)) continue;
 				int i = p.y * source.m_width + p.x;
 				var entry = NearbyStorageWindow.IsStorageGrid(source) ? NearbyStorageWindow.StackAt(i) :
-					new SelectedStack(source == gui.m_playerGrid ? null : opened, p, item);
+					new SelectedStack(direct, p, item);
 				if (entry.Allowed(player)) Items[i] = entry;
 			}
 		}
@@ -285,7 +286,7 @@ internal static class GridSelection
 	private static void Release(InventoryGui gui)
 	{
 		var hit = PointerTarget(gui, out var grid, out var slot);
-		Container box;
+		StockBox box;
 		bool trash = source == gui.m_playerGrid && hit && TrashModule.trashRoot && hit.transform.IsChildOf(TrashModule.trashRoot);
 		if (trash) box = null;
 		else if (Supported(gui, grid))
@@ -295,7 +296,7 @@ internal static class GridSelection
 			{
 				if (!NearbyStorageWindow.DestinationAt(ref slot, out box)) return;
 			}
-			else box = grid == gui.m_playerGrid ? null : opened;
+			else box = grid == gui.m_playerGrid ? null : StockBox.Open(opened);
 		}
 		else if (!NearbyStorageWindow.OverDestination(hit, out box)) return;
 

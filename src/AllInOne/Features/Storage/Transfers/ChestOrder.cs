@@ -317,11 +317,14 @@ internal sealed class ChestOrder
 	[ThreadStatic] private static ZPackage transferPacket;
 	internal static bool ReadingTransfer(ZPackage packet) => packet != null && packet == transferPacket;
 
-	private static (int, Item) ReadPayload(ZPackage packet)
+	private static (int, Item) ReadPayload(ZPackage packet) =>
+		ReadSaved(packet, (Version.Item)InventoryFeatures.InventorySerialization.CurrentVersion);
+
+	internal static (int, Item) ReadSaved(ZPackage packet, Version.Item version)
 	{
 		var previous = transferPacket;
 		transferPacket = packet;
-		try { return Item.Load(packet, (Version.Item)InventoryFeatures.InventorySerialization.CurrentVersion); }
+		try { return Item.Load(packet, version); }
 		finally { transferPacket = previous; }
 	}
 

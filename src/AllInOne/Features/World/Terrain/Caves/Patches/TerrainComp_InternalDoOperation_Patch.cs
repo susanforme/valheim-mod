@@ -7,7 +7,8 @@ namespace AllInOne.Terrain.Caves.Patches;
 [HarmonyPatch(typeof(TerrainComp), "InternalDoOperation")]
 internal static class TerrainComp_InternalDoOperation_Patch
 {
-	private static void Prefix(Vector3 pos, ref TerrainOp.Settings modifier)
+	[HarmonyPrefix]
+	private static void AllInOne_ApplyCaveTerrain(Vector3 pos, ref TerrainOp.Settings modifier)
 	{
 		bool flag = VoxelWorld.IsCarvedGroundAt(pos);
 		if (!flag && !VoxelWorld.IsCarvedZoneAt(pos) && !VoxelWorld.HasSavedOpsAt(pos))
@@ -18,7 +19,9 @@ internal static class TerrainComp_InternalDoOperation_Patch
 		modifier.m_paintHeightCheck = false;
 		if (flag)
 		{
-			ApplyAsVoxelOps(pos, modifier);
+			// The tile owner may be a bystander. Replaying the prefab must
+			// never create another edit under that player's identity.
+			if (!TerrainTools.TerrainOperationRpc.Sender.HasValue) ApplyAsVoxelOps(pos, modifier);
 			modifier.m_level = false;
 			modifier.m_raise = false;
 			modifier.m_smooth = false;
