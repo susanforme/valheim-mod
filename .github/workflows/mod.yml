@@ -4,10 +4,14 @@ name: 编译并发布独立 MOD
   workflow_dispatch:
     inputs:
       project:
-        description: 项目名称或仓库相对路径，例如 ValheimCN 或 src/ValheimCN
+        description: 项目名称或仓库相对路径，例如 AllInOne、src/AllInOne 或 ValheimCN
         default: ValheimCN
         required: true
         type: string
+      publish:
+        description: 发布到 GitHub Releases（取消勾选则只编译并上传 ZIP）
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -31,7 +35,14 @@ jobs:
             "version=$($package.Version)"
             "zip=$($package.ZipPath)"
           ) | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+      - name: 上传独立 MOD ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.package.outputs.zip }}
+          archive: false
+          if-no-files-found: error
       - name: 发布到 GitHub Releases
+        if: inputs.publish
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

@@ -57,13 +57,17 @@ dist-mod/     独立 MOD ZIP
 
 ## 发布独立 MOD
 
-在 **Actions → 编译并发布独立 MOD → Run workflow** 的 `project` 填 `ValheimCN`、`src/ValheimCN` 或 `src/ValheimCN/ValheimCN.csproj`。Workflow 编译项目并用 `package/manifest.json` 的版本创建独立 Release，例如 `ValheimCN-v1.3.5`。发布新版本前更新该清单的 `version_number`。
+在 **Actions → 编译并发布独立 MOD → Run workflow** 的 `project` 填项目名（如 `AllInOne` 或 `ValheimCN`），也可以填 `src/AllInOne` 或 `src/AllInOne/AllInOne.csproj`。
 
-ZIP 根目录包含 `manifest.json`、`README.md`、`icon.png` 和 `plugins/`。包里只有项目自身的 DLL。BepInEx 和 ConfigurationManager 的版本写在 `dependencies` 中，由支持 Thunderstore 的 MOD 管理器处理。用整合包 Workflow 的 `Url` 来源导入这个 ZIP 时，依赖版本仍由整合包清单指定。
+- **只编译**　取消勾选 `publish`，运行结束后在该次运行的 **Artifacts** 下载独立 ZIP。可以重复编译同一版本。
+- **编译并发布**　保持默认勾选 `publish`，上传 ZIP 后还会用 `package/manifest.json` 的版本创建独立 Release，例如 `AllInOne-v48.3.10`。发布新版本前更新该清单的 `version_number`。
+
+ZIP 根目录包含 `manifest.json`、`README.md`、`icon.png` 和 `plugins/`。AllInOne 还包含 `patchers/AllInOne.Preloader.dll`，更新时请与主插件一起替换。外部依赖见清单的 `dependencies`。用整合包 Workflow 的 `Url` 来源导入这个 ZIP 时，依赖版本仍由整合包清单指定。
 
 ValheimCN 的 `assets/` 嵌入插件 DLL，汉化词典直接从 DLL 加载。对于需要从 BepInEx 配置目录读取语言文件的 MOD，插件会同步随包分发的语言文件。其他配置只在缺失时补齐。项目需要 .NET 10 SDK，编译引用由 NuGet 恢复。本地构建 ZIP 的命令如下。
 
 ```powershell
+pwsh -File scripts/build.ps1 -Mode BuildMod -Project AllInOne
 pwsh -File scripts/build.ps1 -Mode BuildMod -Project ValheimCN
 ```
 
