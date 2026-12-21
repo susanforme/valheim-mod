@@ -1588,7 +1588,7 @@ public static class HunterTechniqueSystem
 			slot.Root.anchorMin = new Vector2(0f, 0f);
 			slot.Root.anchorMax = new Vector2(0f, 0f);
 			slot.Root.pivot = new Vector2(0f, 0f);
-			slot.Root.anchoredPosition = new Vector2(preset.PosX, preset.PosY);
+			EquipmentHudLayout.SetPosition(slot.Root, preset);
 			slot.Root.localScale = Vector3.one * preset.IconScale;
 			if (slot.Icon != null)
 			{

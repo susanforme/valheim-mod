@@ -12,6 +12,10 @@ static class SelectionChecks
 {
 	internal static void Run(Action<bool, string> check)
 	{
+		string ticket = 42L.ToString("X16") + Guid.NewGuid().ToString("N");
+		check(ChestResult.ValidTicket(ticket, 42) && !ChestResult.ValidTicket(ticket, 43) &&
+			!ChestResult.ValidTicket(ticket.Substring(1), 42) && !ChestResult.ValidTicket(ticket[..47] + "!", 42),
+			"An unrecoverable transfer could block every warehouse action after reconnect.");
 		var held = new Item { m_stack = 12 };
 		var refreshed = held.Clone();
 		check(ChestOrder.DragAmount(refreshed, held, 12) == 12, "Reload invalidated an unchanged drag.");

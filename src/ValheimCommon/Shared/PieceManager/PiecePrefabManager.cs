@@ -21,7 +21,9 @@ public static class PiecePrefabManager
 	private static readonly Dictionary<string, Piece.UsageTagFlags> CustomUsageTags;
 	private const int FirstCustomTagBit = 20;
 	private const int MaxCustomTags = 11;
-	private const string GlobalCustomUsageTagsKey = "PieceManager.GlobalCustomUsageTags.v1";
+	// OdinHorse and OdinsFoodBarrels store zero-based offsets here. All three
+	// managers must reserve from the same pool, whichever one loads first.
+	private const string SharedCustomTagRegistryKey = "OdinPlus.PieceManager.SharedCustomTagBitsByName";
 	static PiecePrefabManager()
 	{
 
@@ -159,36 +161,22 @@ public static class PiecePrefabManager
 		}
 		lock (AppDomain.CurrentDomain)
 		{
-			Dictionary<string, int> dictionary = AppDomain.CurrentDomain.GetData("PieceManager.GlobalCustomUsageTags.v1") as Dictionary<string, int>;
-			if (dictionary == null)
+			if (AppDomain.CurrentDomain.GetData(SharedCustomTagRegistryKey) is not Dictionary<string, int> registry)
 			{
-				dictionary = new Dictionary<string, int>();
-				AppDomain.CurrentDomain.SetData("PieceManager.GlobalCustomUsageTags.v1", dictionary);
+				registry = new Dictionary<string, int>();
+				AppDomain.CurrentDomain.SetData(SharedCustomTagRegistryKey, registry);
 			}
-			if (dictionary.TryGetValue(name, out var value2))
+			if (!registry.TryGetValue(name, out int offset))
 			{
-				value = (Piece.UsageTagFlags)(1 << value2);
-			}
-			else
-			{
-				HashSet<int> hashSet = new HashSet<int>(dictionary.Values);
-				int num = -1;
-				for (int i = 20; i < 31; i++)
-				{
-					if (!hashSet.Contains(i))
-					{
-						num = i;
-						break;
-					}
-				}
-				if (num == -1)
+				if (registry.Count >= MaxCustomTags)
 				{
 					Debug.LogWarning("[PieceManager] Out of custom build menu tags, '" + name + "' won't get one");
 					return (Piece.UsageTagFlags)0;
 				}
-				dictionary[name] = num;
-				value = (Piece.UsageTagFlags)(1 << num);
+				offset = registry.Count;
+				registry.Add(name, offset);
 			}
+			value = (Piece.UsageTagFlags)(1 << (FirstCustomTagBit + offset));
 		}
 		CustomUsageTags[name] = value;
 		if (Localization.m_instance != null)

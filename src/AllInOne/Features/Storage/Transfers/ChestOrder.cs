@@ -10,6 +10,12 @@ internal enum ActionKind : byte { Put, Take, Move, Eat, Drop, Trash }
 
 internal static class ChestResult
 {
+	// A query the server can never acknowledge would hold the entire
+	// warehouse and crafting queue open on every reconnect.
+	internal static bool ValidTicket(string token, long player) => player != 0 && token.Length == 48 &&
+		token.StartsWith(player.ToString("X16"), StringComparison.Ordinal) &&
+		Guid.TryParseExact(token.Substring(16), "N", out _);
+
 	// Only the receipt changes. If the owner already has this exact
 	// revision, do not reload the just-committed inventory on the next
 	// scan. Loading can normalize stack flags and round durability.

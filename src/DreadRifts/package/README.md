@@ -1,6 +1,6 @@
 # 恐惧裂隙本地版
 
-本地移植基于 Ketanol 的 DreadRifts 0.1.23。单机、开房及专服均安装 BepInEx、Jötunn、ValheimCommon 1.0.5、YamlDotNet 16.3.1 和 DreadRifts 0.1.25。各端版本须一致，请移除同名原版 DLL。
+本地移植基于 Ketanol 的 DreadRifts 0.1.23。单机、开房及专服均安装 BepInEx、Jötunn、ValheimCommon 1.0.6、YamlDotNet 16.3.1 和 DreadRifts 0.1.25。各端版本须一致，请移除同名原版 DLL。
 
 语言跟随游戏，简繁中文共用中文，其他语言显示英文。远征菜单快捷键和特效强度仅影响本机。世界数据由房主或专服保存。原作者说明保留如下。
 

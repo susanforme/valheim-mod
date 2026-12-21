@@ -155,6 +155,7 @@ public partial class AllInOnePlugin
 		KeepSkills = Settings.Bind("1. Death", "KeepSkills", true, Loc.T("Bindings.Keep_skills"), Loc.T("config.Bindings.KeepSkills.help"));
 		KeepFood = Settings.Bind("1. Death", "KeepFood", false, Loc.T("Bindings.Keep_food_buffs"), Loc.T("config.Bindings.KeepFood.help"));
 		KeepGearOnDeath = Settings.Bind("1. Death", "KeepGearOnDeath", false, Loc.T("Bindings.Keep_gear_and_hotbar_only"), Loc.T("config.Bindings.KeepGearOnDeath.help"));
+		RescueSettings.Bind();
 
 		CustomCarryWeightEnabled = Settings.Bind("3. Weight", "CustomCarryWeightEnabled", true, Loc.T("Bindings.CustomCarryWeightEnabled"), Loc.T("config.Bindings.CustomCarryWeightEnabled.help"));
 		MaxCarryWeight = Settings.Bind("3. Weight", "MaxCarryWeight", 600f, Loc.T("Bindings.Max_Carry_Weight"), Loc.T("config.Bindings.MaxCarryWeight.help"), new AcceptableValueRange<float>(300f, 100000f));
@@ -266,9 +267,10 @@ public partial class AllInOnePlugin
 
 		LootMultiplierEnabled = Settings.Bind("27. Loot", "LootMultiplierEnabled", false, Loc.T("Bindings.Loot_multiplier"), Loc.T("config.Bindings.LootMultiplierEnabled.help"));
 		LootMultiplier = Settings.Bind("27. Loot", "LootMultiplier", 2f, Loc.T("Bindings.Loot_Multiplier"), Loc.T("config.Bindings.LootMultiplier.help"), new AcceptableValueRange<float>(1f, 10f));
-		InstantLootDrop = Settings.Bind("27. Loot", "InstantLootDrop", false, Loc.T("Bindings.Drop_loot_immediately"), Loc.T("config.Bindings.InstantLootDrop.help"));
+		InstantLootDrop = Settings.Bind("27. Loot", "InstantLootDrop", true, Loc.T("Bindings.Drop_loot_immediately"), Loc.T("config.Bindings.InstantLootDrop.help"));
 		ResourceMultiplier = Settings.Bind("27. Loot", "ResourceMultiplier", false, Loc.T("Bindings.Apply_to_mining_and_logging_too"), Loc.T("config.Bindings.ResourceMultiplier.help"));
 		AutoPickupRange = Settings.Bind("27. Loot", "AutoPickupRange", 2f, Loc.T("Bindings.Auto_Pickup_Range"), Loc.T("config.Bindings.AutoPickupRange.help"), new AcceptableValueRange<float>(1f, 20f));
+		WildHighlight.Bind();
 		FloatingItems = Settings.Bind("27. Loot", "FloatingItems", false, Loc.T("Bindings.Items_float_on_water"), Loc.T("config.Bindings.FloatingItems.help"));
 
 		FarmingModule.Bind();

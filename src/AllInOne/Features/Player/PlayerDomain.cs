@@ -6,7 +6,7 @@ internal static class PlayerDomain
 {
 	internal static void Tick()
 	{
-		if (!Settings.Ready || Settings.Dedicated || !Player.m_localPlayer) return;
+		if (!Settings.Ready || Settings.Dedicated || !Player.m_localPlayer || TeamRevival.Held(Player.m_localPlayer)) return;
 		Diving.DiveSettings.Tick();
 		Movement.ApplySwim();
 		Movement.ApplyLand();

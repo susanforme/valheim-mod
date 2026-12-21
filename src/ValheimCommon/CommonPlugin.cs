@@ -12,7 +12,7 @@ namespace ValheimCommon;
 public sealed class CommonPlugin : BaseUnityPlugin
 {
     public const string Guid = "Anonymous.ValheimCommon";
-    public const string Version = "1.0.5";
+    public const string Version = "1.0.6";
     internal static CommonPlugin Instance { get; private set; }
 
     private void Awake()

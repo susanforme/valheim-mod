@@ -33,6 +33,19 @@ namespace AllInOne.MultiUser
 			var second = new ZRpc();
 			ZNet.instance.Peers[42] = new(first);
 			ZNet.instance.Peers[43] = new(second);
+			var missing = new string('c', 48);
+			check(!ChestRequests.OwnerGone(chest) && PendingResult(chest, missing, 0, first) == null,
+				"A delayed receipt was treated as a rejection");
+			ZNet.instance.Peers.Remove(42);
+			check(ChestRequests.OwnerGone(chest) && !ChestRequests.CanClaim(chest) &&
+				PendingResult(chest, token, 0, first) == true && PendingResult(chest, missing, 0, first) == false,
+				"A departed owner blocked settlement or lost its committed receipt");
+			var abandoned = new LogisticsLease(chest, abandoned: true);
+			check(abandoned.Current(99) && !abandoned.NeedsHandoff, "Material lease waited on a departed peer");
+			ZNet.instance.Peers[42] = new(reconnect);
+			check(!abandoned.Current(99) && PendingResult(chest, missing, 0, first) == false &&
+				new LogisticsLease(chest).NeedsHandoff, "Reconnected owner inherited an obsolete permit");
+			ZNet.instance.Peers[42] = new(first);
 			check(!Committed(chest, token.Substring(16) + other.Substring(0, 16)), "Matched across receipts");
 			BeginCleanup(1, token, requester, 1);
 			BeginCleanup(1, token, requester, 1);
@@ -61,6 +74,11 @@ namespace AllInOne.MultiUser
 			Cleanup.Tick(8, Retire);
 			check(chest.IsOwner() && chest.Receipts == other && Client.ChestTransfers.Count == 1,
 				"Host failed to retire only the delivered receipt");
+			chest.SetOwner(44);
+			chest.Receipts += token;
+			BeginCleanup(1, token, requester, 6);
+			check(chest.IsOwner() && chest.Receipts == other && requester.Confirmed == 1,
+				"Cleanup stalled on a departed owner outside the active area");
 
 			var client = new ReceiptQueue(4);
 			for (int i = 0; i < 20; i++) client.Add(1, i.ToString(), null, 0);

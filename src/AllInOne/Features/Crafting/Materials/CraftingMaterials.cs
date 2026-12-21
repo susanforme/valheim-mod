@@ -251,7 +251,13 @@ internal static partial class CraftFromContainers
 		[HarmonyFinalizer]
 		private static void AllInOne_EndPlacement()
 		{
-			if (placement != null) Close(ref placing);
+			// Keep the confirmed withdrawal until the server permits the hoe click.
+			// Replay quotes a fresh plan against that same credit, then settles it once.
+			if (placement != null && placing != null)
+			{
+				placing.WaitingForHoe = TerrainTools.HoeAuthority.HoldsPlacement(placing.Piece);
+				if (!placing.WaitingForHoe) Close(ref placing);
+			}
 			placement = null;
 			placementRequirements = null;
 		}

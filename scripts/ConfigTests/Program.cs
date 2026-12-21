@@ -18,6 +18,24 @@ Require(horse.GetProperty("Stamina Regen").GetSingle() == 3f, "Incorrect horse s
 Require(horse.GetProperty("Stamina Regen Hungry").GetSingle() == 1.5f, "Incorrect hungry horse stamina regeneration");
 Require(!configs.TryGetProperty("Anonymous.AllInOne.cfg", out _), "The installer must never seed the live user file.");
 var defaults = configs.GetProperty("Anonymous.AllInOne.defaults.cfg");
+using var spawns = JsonDocument.Parse(defaults.GetProperty("World.Spawning").GetProperty("Rules").GetString());
+using var originalSpawns = JsonDocument.Parse(File.ReadAllText(Path.Combine(source, "Features/World/WorldSpawns.json")));
+foreach (var row in originalSpawns.RootElement.EnumerateObject())
+{
+	var preset = spawns.RootElement.GetProperty(row.Name);
+	var prefab = row.Value.GetProperty("PrefabName").GetString();
+	if (prefab is "ForestSpider" or "FrostSpider" or "FrigidSpider")
+		Require(preset.GetProperty("PrefabName").GetString() == prefab && !preset.GetProperty("Enabled").GetBoolean(),
+			$"Expected disabled spawn for {prefab}");
+	else
+		Require(JsonElement.DeepEquals(preset, row.Value), $"Unexpected change to {prefab} spawn");
+}
+Require(profile.RootElement.GetProperty("configOwners").GetProperty("MonsterLabZ.cfg").GetString() == "MonsterLabZFix-MonsterLabZ",
+	"MonsterLabZ spawn settings must ship with the mod.");
+// Headless MonsterLabZ uses the untranslated names as section IDs.
+foreach (var spider in new[] { "enemy_jumpingspider", "enemy_treespider", "Jumping Spider", "Tree Spider" })
+	Require(configs.GetProperty("MonsterLabZ.cfg").GetProperty(spider).GetProperty("Spawn").GetString() == "Disabled",
+		$"Expected disabled spawn for {spider}");
 Require(defaults.GetProperty("Sailing").GetProperty("BoatSpeed").GetInt32() == 125, "Expected 1.25x ship speed.");
 Require(defaults.GetProperty("Sailing.Ships").GetProperty("MaxRowSpeedRatio").GetSingle() == 0, "Full sail must still allow extra crew thrust.");
 Require(defaults.GetProperty("World.HearthBelow.DigControls").GetProperty("DigPreview").GetString() == "Off", "Preserve disabled preview on clean installs.");
@@ -69,6 +87,10 @@ Require(defaults.GetProperty("Storage.Logistics").GetProperty("CollectionDelay")
 Require(defaults.GetProperty("Production").GetProperty("InfiniteFireFuel").GetBoolean(), "Pack fires should not run out of fuel.");
 Require(defaults.GetProperty("Equipment.Durability").GetProperty("AutoRepair").GetBoolean(), "Pack should repair equipment when opening a crafting station.");
 Require(defaults.GetProperty("Death").GetProperty("KeepSkills").GetBoolean(), "Incorrect skill policy");
+var rescue = defaults.GetProperty("Death");
+Require(rescue.GetProperty("ReviveHealthPercent").GetInt32() == 50 &&
+	rescue.GetProperty("WoundedSeconds").GetInt32() == 30 &&
+	!rescue.GetProperty("InterruptOnDamage").GetBoolean(), "Wrong team rescue presets");
 var weight = defaults.GetProperty("Weight");
 Require(weight.GetProperty("CustomCarryWeightEnabled").GetBoolean(), "Custom carry limit should be on");
 Require(weight.GetProperty("MaxCarryWeight").GetInt32() == 600, "Expected base carry limit of 600");
@@ -108,6 +130,7 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("34. Sailing", "BoatSpeed", "Sailing", "BoatSpeed"),
 	("Sailing - Ships", "MaxRowSpeedRatio", "Sailing.Ships", "MaxRowSpeedRatio"),
 	("0. Menu", "LogLevel", "Display.Menu", "LogLevel"),
+	("SpawnThat - World", "Rules", "World.Spawning", "Rules"),
 	("HearthBelow - 4 - Dig Controls", "Dig Preview", "World.HearthBelow.DigControls", "DigPreview"),
 	("Resources", "RangeMeters", "Resources", "RangeMeters"),
 	("Resources", "LeaveOne", "Resources", "LeaveOne"),
@@ -117,6 +140,9 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("1. Death", "KeepInventory", "Death", "KeepInventory"),
 	("1. Death", "KeepSkills", "Death", "KeepSkills"),
 	("1. Death", "KeepFood", "Death", "KeepFood"),
+	("1. Death", "ReviveHealthPercent", "Death", "ReviveHealthPercent"),
+	("1. Death", "WoundedSeconds", "Death", "WoundedSeconds"),
+	("1. Death", "InterruptOnDamage", "Death", "InterruptOnDamage"),
 	("4. Craft from Containers", "CraftFromContainers", "Crafting.Containers", "Enabled"),
 	("4. Craft from Containers", "CraftRange", "Crafting.Containers", "RangeMeters"),
 	("19. Building", "AreaRepairRadius", "Building.Repair", "RangeMeters"),
@@ -191,7 +217,6 @@ foreach (var culture in new[] { "tr-TR", "zh-CN", "en-US" })
 	}
 }
 
-Require(AllInOne.ConfigSchema.Resolve("SpawnThat - World", "Rules") == ("World.Spawning", "Rules"), "World data settings must resolve consistently");
 Require(AllInOne.ConfigSchema.Resolve("BetterArchery - Recipes", "Rules") == ("Combat.Bows.Recipes", "Rules"), "Recipe rules must resolve consistently");
 Require(AllInOne.ConfigSchema.Resolve("Transport - Server Carts", "Placement.Offset") !=
 	AllInOne.ConfigSchema.Resolve("Transport - Player Carts", "Placement.Offset"), "Player and server transport rules overlap");

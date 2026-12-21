@@ -79,8 +79,19 @@ try
     Require(last.Empty && last.Valid() && last.Links.Count == 0 && last.Boxes.Count == 0, "Last member left stale routes.");
 
     // Runtime IDs now refer to opposite pieces, as can happen after world reload.
+    var kiln = new ZDOID(5, 6);
+    data[kiln] = new(kiln, 19, 15, start);
+    var loop = test.Copy();
+    loop.Nodes.Add(kiln);
+    loop.Links.AddRange([new(b, kiln), new(kiln, a)]);
+    loop.Box(b).Item = "Wood";
+    Save(663, [loop]);
     data[a] = new(a, 17, 13, end);
     data[b] = new(b, 16, 12, start);
+    var reloaded = Load(663).Single();
+    Require(reloaded.Links.SequenceEqual([new(b, a), new(a, kiln), new(kiln, b)]) &&
+        reloaded.Box(a) is { Input: true, Output: true, Item: "Wood", Reserve: 5 },
+        "Reopening a world changed the loop direction or the shared chest supply rule.");
     var plans = Load(661);
     Require(plans.Count == 2 && plans[0].Anchor == b && plans[0].Links.Single() == new LineLink(b, a) &&
         plans[1].Box(a).Reserve == 5 && plans[1].Paused, "Misrouted a shared line after renumbering.");

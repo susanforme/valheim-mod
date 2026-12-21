@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using UnityEngine;
+using static AllInOne.RecipePins.ControlsInfoPanel;
 
 namespace AllInOne.Signs;
 
@@ -123,6 +124,31 @@ internal static class TargetInput
 		if (!target || target is Sign && !SignModule.Active) return false;
 		SignAuthority.Submit(target, item, true);
 		return true;
+	}
+
+	[HarmonyPostfix, HarmonyPriority(Priority.Last)]
+	[HarmonyPatch(typeof(ItemDrop.ItemData), nameof(ItemDrop.ItemData.GetTooltip),
+		new[] { typeof(ItemDrop.ItemData), typeof(int), typeof(bool), typeof(float), typeof(int), typeof(bool) })]
+	private static void AllInOne_HorseSaddleTooltip(ItemDrop.ItemData item, bool appending, ref string __result)
+	{
+		if (appending || !item?.m_dropPrefab || item.m_dropPrefab.name != "rae_SaddleHorse" ||
+			!Settings.Ready || !Player.m_localPlayer || string.IsNullOrEmpty(__result)) return;
+
+		bool quick = SignModule.QuickUse;
+		if (ZInput.IsGamepadActive())
+			__result += Loc.T(quick ? "TargetInput.saddle.controller" : "TargetInput.saddle.hotbar");
+		else
+		{
+			var modifier = quick ? SignModule.Hotbar.Value : KeyCode.None;
+			__result += modifier == KeyCode.None
+				? Loc.T("TargetInput.saddle.hotbar")
+				: Loc.T("TargetInput.saddle.modified", FormatKey(modifier));
+			var shortcut = SignModule.UseKey.Value;
+			if (quick && shortcut.MainKey is KeyCode.Mouse0 or KeyCode.Mouse1 && shortcut.Modifiers.Any())
+				__result += Loc.T("TargetInput.saddle.inventory",
+					string.Join(" + ", shortcut.Modifiers.Append(shortcut.MainKey).Select(FormatKey)));
+		}
+		__result += Loc.T("TargetInput.saddle.ride");
 	}
 
 	[HarmonyPostfix, HarmonyPatch(typeof(Hud), "UpdateCrosshair")]

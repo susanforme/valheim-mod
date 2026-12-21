@@ -22,9 +22,12 @@ internal static partial class CraftFromContainers
 		internal readonly Quaternion Rotation = player.m_placementGhost ? player.m_placementGhost.transform.rotation : default;
 		internal readonly float Until = Time.unscaledTime + 6f;
 		internal bool Answered;
+		internal bool WaitingForHoe;
 		internal Action<MaterialCredit> Delivered;
-		internal bool SameGhost => Actor && Ghost && Actor.m_placementGhost == Ghost && Actor.GetSelectedPiece() == Piece &&
-			Ghost.transform.position == Position && Ghost.transform.rotation == Rotation;
+		internal bool SameGhost => Actor && Ghost && Piece && Actor.m_placementGhost == Ghost && Actor.GetSelectedPiece() == Piece &&
+			(Piece.name == TerrainTools.LandscapeTools.RaisePiece
+				? (Ghost.transform.position - Position).sqrMagnitude <= .25f * .25f
+				: Ghost.transform.position == Position && Ghost.transform.rotation == Rotation);
 		internal bool Current => Actor && Actor == Player.m_localPlayer && !Actor.IsDead() && !Actor.IsTeleporting() &&
 			Time.unscaledTime < Until && session && session == ZNet.instance && !session.HaveStopped && Enabled;
 	}
@@ -59,7 +62,8 @@ internal static partial class CraftFromContainers
 			plantDebits.Clear();
 		if (crafting != null && (!crafting.Current || !InventoryGui.instance ||
 			InventoryGui.instance.m_craftRecipe != crafting.Recipe)) Close(ref crafting);
-		if (placing != null && (!placing.Current || !placing.SameGhost)) Close(ref placing);
+		if (placing != null && (!placing.Current || !placing.SameGhost ||
+			placing.WaitingForHoe && !TerrainTools.HoeAuthority.HoldsPlacement(placing.Piece))) Close(ref placing);
 		if (planting != null && !planting.Current) Close(ref planting);
 		if (pulling != null && !pulling.Current) Close(ref pulling);
 	}

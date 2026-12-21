@@ -358,12 +358,13 @@ internal sealed class LineCanvas : IDisposable
             bool dim = active >= 0 && !related;
             Color color = dim ? new Color(.88f, .73f, .47f, .38f) :
                 active == link.To ? new Color(.45f, .9f, .9f) : related ? gold : new Color(1f, .85f, .55f);
-            float? lane = bypass ? offset.y + (layout.Slots[link.From].Top * PitchY + 16) * zoom : null;
+            bool returning = layout.ReturnRows.TryGetValue(link.Edge, out float row);
+            float? lane = bypass ? offset.y + (returning ? row * PitchY : layout.Slots[link.From].Top * PitchY + 16) * zoom : null;
             var route = new LineCanvasSurface.Path(a, b, surface.Radius, color, lane);
             surface.Paths.Add(route);
             var products = items[link.Edge];
             var p = route.Center;
-            if (!products.First || bypass || zoom < .7f || p.x < -20 || p.y < -20 || p.x > size.x + 20 || p.y > size.y + 20) continue;
+            if (!products.First || bypass && !returning || zoom < .7f || p.x < -20 || p.y < -20 || p.x > size.x + 20 || p.y > size.y + 20) continue;
             int count = products.Third ? 3 : products.Second ? 2 : 1;
             for (int index = 0; index < count; ++index)
             {

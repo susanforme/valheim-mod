@@ -3,6 +3,8 @@ namespace AllInOne;
 // These names are persisted in player or world saves. Keep them independent of the UI name.
 internal static class SaveKeys
 {
+	internal const string EarlyLoot = "AllInOne.Loot.Dropped";
+	internal const string RescueLedger = "AllInOne.Rescue.v1.";
 	internal const string TorchUntil = "AllInOne.Torch.Until";
 	internal const string TorchPending = "AllInOne.Torch.Pending.";
 	internal const string HarvestRecipient = "AllInOne.Planting.Recipient";

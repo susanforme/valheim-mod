@@ -59,9 +59,8 @@ internal static partial class ChestAuthority
 		{
 			var route = Pending[token];
 			var zdo = ZDOMan.instance.GetZDO(route.Chest);
-			if (Committed(zdo, token)) Finish(token, true);
-			else if (zdo == null || !zdo.IsValid() || route.Revision != zdo.OwnerRevision)
-				Finish(token, false);
+			if (PendingResult(zdo, token, route.Revision, route.Owner) is bool result)
+				Finish(token, result);
 			else if (Time.unscaledTime >= route.ProbeAt && route.Owner.IsConnected())
 			{
 				// Ask on the same ordered connection. Never retry the mutation or
@@ -208,8 +207,7 @@ internal static partial class ChestAuthority
 			var order = ReadOrder(packet);
 			// Even an exclusive chest routes a multi-drag through the server.
 			// With sharing off, only its actual owner may submit it.
-			if (ChestRequests.Blocked(zdo) || zdo.OwnerRevision != expected &&
-				!(order.Warehouse && Logistics.BaseStock.ServerClaimed(rpc, zdo, expected)))
+			if (ChestRequests.Blocked(zdo) || !MatchesOwner(rpc, zdo, expected, user, order))
 			{
 				Reply(rpc, id, token, false, Failure.Busy);
 				return;
@@ -221,9 +219,8 @@ internal static partial class ChestAuthority
 				Reply(rpc, id, token, false, failure);
 				return;
 			}
-			// The game can release a loaded chest as a peer crosses a sector.
-			// Only the server may take an unowned warehouse order after validation.
-			if (order.Warehouse && ChestRequests.CanClaim(zdo) && !InFlight(id))
+			// Only take over after checking the requester, access and base range.
+			if (order.Warehouse && !InFlight(id) && (!zdo.HasOwner() || ChestRequests.OwnerGone(zdo)))
 				zdo.SetOwner(ZNet.GetUID());
 			if (zdo.IsOwner())
 			{
@@ -239,16 +236,26 @@ internal static partial class ChestAuthority
 			ResourceTurn.Manual(zdo);
 			var approval = Packet(Message.Apply, id, token);
 			approval.Write(++serial);
-			approval.Write(expected);
+			int revisionNow = zdo.OwnerRevision;
+			approval.Write(revisionNow);
 			approval.Write(user);
 			order.Write(approval);
 			Pending.Add(token, new Route
 			{
-				Requester = rpc, Owner = owner, Chest = id, Revision = expected, ProbeAt = Time.unscaledTime + 3f
+				Requester = rpc, Owner = owner, Chest = id, Revision = revisionNow, ProbeAt = Time.unscaledTime + 3f
 			});
 			Send(owner, approval);
 		}
 		catch (Exception e) { AllInOnePlugin.Log.LogWarning("Shared chest request failed " + e.Message); }
+	}
+
+	private static bool MatchesOwner(ZRpc rpc, ZDO chest, int expected, long user, ChestOrder order)
+	{
+		if (chest.OwnerRevision == expected) return true;
+		if (!order.Warehouse) return false;
+		if (Logistics.BaseStock.ServerClaimed(rpc, chest, expected)) return true;
+		return order.Kind == ActionKind.Take && order.Offer == null &&
+			Logistics.BaseStock.WithdrawalOwner(rpc, chest, expected, user);
 	}
 
 	private static ChestOrder ReadOrder(ZPackage packet)

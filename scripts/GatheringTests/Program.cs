@@ -9,6 +9,37 @@ static void Check(bool ok, string failure)
     if (!ok) throw new InvalidOperationException(failure);
 }
 
+var enemy = new Character();
+var corpse = new Ragdoll();
+Settings.Ready = false;
+enemy.OnDeathAnim();
+Check(enemy.Drop.Calls == 0 && corpse.Setup(enemy) == enemy.Drop && corpse.m_dropItems, "Loot before sync.");
+Settings.Ready = true;
+enemy.m_nview.Owner = false;
+enemy.OnDeathAnim();
+Check(enemy.Drop.Calls == 0, "Non-owner dropped loot.");
+enemy.m_nview.Owner = true;
+enemy.OnDeathAnim();
+enemy.OnDeathAnim();
+Check(enemy.Drop.Calls == 1 && enemy.Drop.m_cheated, "Expected one roll as the animation starts.");
+AllInOnePlugin.InstantLootDrop.Value = false;
+var successor = new Character { m_nview = enemy.m_nview };
+int otherDeaths = 0;
+successor.m_onDeath += () => otherDeaths++;
+Check(corpse.Setup(successor) == null && !corpse.m_dropItems, "Corpse retained loot after ownership transfer.");
+successor.OnDeath();
+Check(otherDeaths == 1 && successor.Drop.Calls == 0, "Late death should still fire unrelated listeners.");
+var normal = new Character();
+normal.OnDeathAnim();
+Check(normal.Drop.Calls == 0 && new Ragdoll().Setup(normal) == normal.Drop, "Disabled rule changed drops.");
+AllInOnePlugin.InstantLootDrop.Value = true;
+var pet = new Character { Tamed = true };
+pet.OnDeathAnim();
+Check(pet.Drop.Calls == 0 && new Ragdoll().Setup(pet) == pet.Drop, "Pet drops changed.");
+Check(new Ragdoll().Setup(normal) == null, "Epic Loot could schedule a second roll.");
+normal.OnDeath();
+Check(normal.Drop.Calls == 1, "Missing drop without an animation.");
+
 Check(!FishingPolicy.Instant(true,true,true) && FishingPolicy.Instant(true,true,false), "Minigame must take priority.");
 Check(!FishingPolicy.Instant(false,true,false) && FishingPolicy.Rate(false,400f)==1f, "Rules not ready.");
 Check(FishingPolicy.Rate(true,float.NaN)==1f && FishingPolicy.Rate(true,200f)==2f, "Reel rate.");

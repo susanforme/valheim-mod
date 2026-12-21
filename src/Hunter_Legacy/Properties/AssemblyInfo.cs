@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Permissions;
-[assembly: AssemblyFileVersion("1.1.19")]
+[assembly: AssemblyFileVersion("1.1.20")]
 [assembly: Guid("4358610B-F3F4-4843-B7AF-98B7BC60DCDE")]
 [assembly: ComVisible(false)]
 [assembly: AssemblyTrademark("")]
@@ -14,4 +14,4 @@ using System.Security.Permissions;
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyTitle("Hunter_Legacy")]
 [assembly: AssemblyCompany("Dreanegade")]
-[assembly: AssemblyVersion("1.1.19.0")]
+[assembly: AssemblyVersion("1.1.20.0")]

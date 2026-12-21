@@ -238,6 +238,8 @@ public static class HotbarRows
 
 	private static bool holdWasActive;
 
+	internal static bool HoldingRow => holdWasActive;
+
 	private static RowMode lastMode;
 
 	private static bool readingScroll;

@@ -36,6 +36,7 @@ public sealed class Probe : BaseUnityPlugin
                 .Select(s => s.Trim()).Where(s => s.Length > 0 && !s.StartsWith("#"))
                 .Distinct(StringComparer.Ordinal).ToArray();
             if (names.Length == 0) throw new InvalidDataException("Empty prefab list");
+            CheckEliteRunestones();
             var paths = new LootPaths();
             CheckTools(paths);
             var recipes = ObjectDB.instance.m_recipes.Where(r => r && r.m_enabled && r.m_item)
@@ -63,6 +64,20 @@ public sealed class Probe : BaseUnityPlugin
         finally
         {
             UnityEngine.Random.state = state;
+        }
+    }
+
+    private void CheckEliteRunestones()
+    {
+        foreach (var tier in Enumerable.Range(3, 7))
+        {
+            var key = $"Tier{tier}EliteMob";
+            var rune = LootRoller.LootTables[key].SelectMany(table => table.LeveledLoot)
+                .Single(level => level.Loot?.Any(drop => drop.Item.StartsWith("Runestone", StringComparison.Ordinal)) == true);
+            if (!rune.Drops.Any(row => row[0] > 0 && row[1] > 0))
+                throw new InvalidDataException($"No runestone drop chance for {key}");
+            var items = string.Join(",", rune.Loot.Select(drop => drop.Item));
+            Logger.LogInfo($"EL_PROBE_RUNESTONE {key} items={items} weights={string.Join(",", rune.Drops.Select(row => row[1]))}");
         }
     }
 
@@ -188,13 +203,18 @@ public sealed class Probe : BaseUnityPlugin
         bool eligible = icon && EpicLoot.EpicLoot.CanBeMagicItem(item);
         bool enchanted = eligible && API.TryMakeMagicItem(item, (int)ItemRarity.Magic, 0f, null);
         var magic = enchanted ? item.GetMagicItem() : null;
+        // The wilderness outline must use the same configurable palette as LootBeamManager.
+        int rarity = -1;
+        bool palette = magic != null && API.TryGetRarity(item, ref rarity) && rarity == (int)magic.Rarity &&
+            ColorUtility.TryParseHtmlString(API.GetRarityColorByIndex(rarity), out var rim) &&
+            rim == EpicLoot.EpicLoot.GetRarityColorARGB(magic.Rarity);
         var effects = magic?.Effects?.Where(e => !string.IsNullOrEmpty(e?.EffectType))
             .Select(e => e.EffectType).ToArray() ?? Array.Empty<string>();
         GatedItemTypeHelper.AllItemsWithDetails.TryGetValue(name, out var info);
         string gate = info?.RequiredBosses == null ? "" : string.Join(",", info.RequiredBosses);
         paths.Mobs.TryGetValue(name, out string mob);
         paths.Chests.TryGetValue(name, out string chest);
-        bool ok = network && (recipe || exempt) && equip && eligible && magic?.Rarity == ItemRarity.Magic &&
+        bool ok = network && palette && (recipe || exempt) && equip && eligible && magic?.Rarity == ItemRarity.Magic &&
             effects.Length > 0 && !string.IsNullOrEmpty(info?.Type) && gate.Length > 0 && mob != null && chest != null;
         if (HugoFlametal.Contains(name))
         {
@@ -205,7 +225,7 @@ public sealed class Probe : BaseUnityPlugin
         }
         Logger.LogInfo($"{prefix} {name} {(ok ? "PASS" : "FAIL")} objectdb=present network={network} " +
             $"recipe={recipeStatus} equip={equip} type={item.m_shared.m_itemType} icon={icon} eligible={eligible} " +
-            $"rarity={magic?.Rarity} effects={string.Join(",", effects)} iteminfo={info?.Type} gate={gate} " +
+            $"rarity={magic?.Rarity} palette={palette} effects={string.Join(",", effects)} iteminfo={info?.Type} gate={gate} " +
             $"mob={mob ?? "missing"} chest={chest ?? "missing"}");
         return ok;
     }

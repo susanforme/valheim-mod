@@ -27,9 +27,10 @@ internal static partial class LineDispatch
             ChestAuthority.InFlight(box.Record.m_uid) || !SameBase(station, box.Record, area) || !area.Contains(box.Position) ||
             !LineBoxes.CanRequest(station.m_uid, box.Record.m_uid, deposit, true) ||
             !Permitted(station, box.Record)) return false;
-        var live = box.Live;
+        // Idle checks both the live and replicated player-use flags. IsInUse()
+        // also reports our own logistics lease while CommitBox is running.
         long user = station.GetLong(ZDOVars.s_creator);
-        return (!live || !ContainerScanner.IsOpen(live)) && box.CanAccess(user) && WorldAccess.CanChange(box.Position, user);
+        return box.CanAccess(user) && WorldAccess.CanChange(box.Position, user);
     }
 
     private static bool StartBoxJob(ZDO source, Component station, LineCargo.Lot output)
@@ -63,7 +64,15 @@ internal static partial class LineDispatch
             var id = ids[index];
             if (!LineBoxes.CanRequest(source.m_uid, id, deposit, true)) continue;
             var box = LogisticsWorld.FindBox(id);
-            if (!Accessible(source, box, deposit, area) || !ResourceTurn.CanAutomate(box.Record)) continue;
+            if (!Accessible(source, box, deposit, area)) continue;
+            if (!ResourceTurn.CanAutomate(box.Record))
+            {
+                // An in-flight supply lease will release this chest. Retry
+                // the same destination before marking the lot for fallback.
+                if (!deposit || !LogisticsModule.Reserved(box.Record)) continue;
+                route.NextOutput = index;
+                return true;
+            }
             reads++;
             try
             {

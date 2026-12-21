@@ -55,6 +55,16 @@ internal static partial class ChestAuthority
 {
 	private static readonly ReceiptQueue Cleanup = new(1f);
 
+	// Once the original peer has been removed its ZDO updates cannot arrive.
+	// A replicated receipt still wins, even after an ownership change.
+	private static bool? PendingResult(ZDO chest, string token, int revision, ZRpc owner)
+	{
+		if (Committed(chest, token)) return true;
+		if (chest == null || !chest.IsValid() || chest.OwnerRevision != revision ||
+			ZNet.instance.GetPeer(chest.GetOwner())?.m_rpc != owner) return false;
+		return null;
+	}
+
 	private static void BeginCleanup(ZDOID id, string token, ZRpc rpc, float now)
 	{
 		var zdo = ZDOMan.instance.GetZDO(id);
@@ -79,7 +89,7 @@ internal static partial class ChestAuthority
 		if (Committed(zdo, token))
 		{
 			if (ChestRequests.Blocked(zdo) || InFlight(id)) return;
-			if (ChestRequests.CanClaim(zdo)) zdo.SetOwner(ZNet.GetUID());
+			if (!zdo.HasOwner() || ChestRequests.OwnerGone(zdo)) zdo.SetOwner(ZNet.GetUID());
 			if (!zdo.IsOwner())
 			{
 				Send(ZNet.instance.GetPeer(zdo.GetOwner())?.m_rpc, Packet(Message.Forget, id, token));

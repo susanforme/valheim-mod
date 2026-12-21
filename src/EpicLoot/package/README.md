@@ -1,6 +1,6 @@
 # 史诗战利品 · 整合包本地版
 
-本地版 0.16.101 基于 RandyKnapp 的 Epic Loot 0.16.1。原插件 GUID、程序集名称、物品 ID、存档字段及配置路径保持不变。单机、房主、专服和加入者使用同一份本地 DLL，联机按补丁版本检查。依赖 BepInExPack Valheim 5.4.2360、Jötunn 2.30.3、JsonDotNET 13.0.4、ValheimCommon 1.0.5 及 YamlDotNet 16.3.1。
+本地版 0.16.101 基于 RandyKnapp 的 Epic Loot 0.16.1。原插件 GUID、程序集名称、物品 ID、存档字段及配置路径保持不变。单机、房主、专服和加入者使用同一份本地 DLL，联机按补丁版本检查。依赖 BepInExPack Valheim 5.4.2360、Jötunn 2.30.3、JsonDotNET 13.0.4、ValheimCommon 1.0.6 及 YamlDotNet 16.3.1。
 
 ## 从 0.16.1 升级
 

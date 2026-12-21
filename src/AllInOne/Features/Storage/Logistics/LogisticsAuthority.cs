@@ -123,7 +123,7 @@ internal static class LogisticsAuthority
 			foreach (var lease in job.Leases)
 			{
 				if (!lease.Current(job.Stamp)) { valid = false; break; }
-				if (lease.Owner != 0 && !lease.Zdo.IsOwner()) ready = false;
+				if (lease.NeedsHandoff) ready = false;
 			}
 			if (!valid)
 				Finish(i, -1);
@@ -450,10 +450,10 @@ internal static class LogisticsAuthority
 	// A remote owner may still be applying a shared transfer before the
 	// receipt reaches the server. Skip such candidates before taking the
 	// batch limit. Explicit sources and destinations must still pass Start.
-	private static bool CanLease(ZDO zdo)
+	private static bool CanLease(ZDO zdo, bool abandoned = false)
 	{
 		if (ChestRequests.Blocked(zdo) || ChestAuthority.InFlight(zdo.m_uid)) return false;
-		if (zdo.IsOwner() || !zdo.HasOwner()) return true;
+		if (zdo.IsOwner() || !zdo.HasOwner() || abandoned) return true;
 		var rpc = ZNet.instance.GetPeer(zdo.GetOwner())?.m_rpc;
 		return rpc != null && rpc.IsConnected() && Connections.ContainsKey(rpc);
 	}
@@ -484,16 +484,17 @@ internal static class LogisticsAuthority
 		if (source != null && job.Operation != Operation.Gather) records.Insert(0, source);
 		foreach (var zdo in records)
 		{
-			if (!CanLease(zdo) || job.Leases.Any(entry => entry.Zdo == zdo) ||
+			bool abandoned = job.Operation == Operation.Materials && ChestRequests.OwnerGone(zdo);
+			if (!CanLease(zdo, abandoned) || job.Leases.Any(entry => entry.Zdo == zdo) ||
 				job.Operation == Operation.Ground && !ResourceTurn.CanAutomate(zdo)) return false;
-			job.Leases.Add(new LogisticsLease(zdo));
+			job.Leases.Add(new LogisticsLease(zdo, abandoned));
 		}
 
 		foreach (var lease in job.Leases)
 		{
 			if (job.Operation != Operation.Ground) ResourceTurn.Manual(lease.Zdo);
 			Reservations.Add(lease.Id, job);
-			if (lease.Zdo.IsOwner() || lease.Owner == 0) continue;
+			if (!lease.NeedsHandoff) continue;
 			var packet = Packet(Operation.Prepare);
 			packet.Write(job.Stamp);
 			packet.Write(lease.Id);

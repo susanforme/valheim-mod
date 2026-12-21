@@ -1,5 +1,6 @@
 // The real Poll methods run against lightweight offline stand-ins.
 using System.Reflection;
+using AllInOne;
 using UnityEngine;
 
 namespace UnityEngine
@@ -24,9 +25,11 @@ namespace UnityEngine
 }
 namespace HarmonyLib
 {
-    class HarmonyPatch(Type target, string name) : Attribute
+    class HarmonyPrefix : Attribute {}
+    class HarmonyPostfix : Attribute {}
+    class HarmonyPatch(Type target = null, string name = null) : Attribute
     {
-        public override string ToString() => target.Name + name;
+        public override string ToString() => target?.Name + name;
     }
     static class AccessTools
     {
@@ -41,17 +44,69 @@ class Switch { public bool Value = true; }
 static class Settings { public static bool Ready = true; }
 static class AllInOnePlugin
 {
+    public static readonly Switch InstantLootDrop = new();
     public static class Log { public static void LogWarning(string message) => throw new Exception(message); }
     public static readonly Switch CropsAnyBiome = new(), TreeFellLogs = new(), VeinMineOre = new(), VeinMineStone = new();
 }
 class ZNetView
 {
+    public bool Owner = true;
+    public bool IsOwner() => Owner;
+    public static implicit operator bool(ZNetView view) => view != null;
+    public ZDOID m_uid => default;
+    readonly Dictionary<string, bool> flags = new();
+    public bool GetBool(string key) => flags.GetValueOrDefault(key);
+    public void Set(string key, bool value) => flags[key] = value;
+    public bool IsCheated() => true;
     public int Sent;
     public Action OnSend;
     public bool IsValid() => true;
     public ZNetView GetZDO() => this;
     public float GetFloat(string key, float fallback) => fallback;
     public void InvokeRPC(string name, HitData hit, int index) { Sent++; OnSend?.Invoke(); }
+}
+record struct ZDOID;
+class ZDOMan
+{
+    public static readonly ZDOMan instance = new();
+    public void ForceSendZDO(ZDOID id) {}
+}
+class Character
+{
+    public static implicit operator bool(Character c) => c != null;
+    public ZNetView m_nview = new();
+    public Action m_onDeath;
+    public bool Tamed;
+    public bool IsPlayer() => false;
+    public bool IsTamed() => Tamed;
+    public bool IsDead() => true;
+    public readonly CharacterDrop Drop;
+    public Character() { Drop = new(this); m_onDeath += Drop.OnDeath; }
+    public T GetComponent<T>() where T : class => Drop as T;
+    public void OnDeathAnim() => InstantLoot.AllInOne_DropOnAnimation(this, true);
+    public void OnDeath()
+    {
+        InstantLoot.AllInOne_SkipPaidDrop(this, true);
+        m_onDeath?.Invoke();
+    }
+}
+class CharacterDrop(Character character)
+{
+    public static implicit operator bool(CharacterDrop drop) => drop != null;
+    public Character m_character = character;
+    public bool m_dropsEnabled = true, m_cheated;
+    public int Calls;
+    public void OnDeath() => Calls++;
+}
+class Ragdoll
+{
+    public bool m_dropItems = true;
+    public CharacterDrop Setup(Character c)
+    {
+        var drop = c.Drop;
+        InstantLoot.AllInOne_KeepLootOffCorpse(this, ref drop, true);
+        return drop;
+    }
 }
 static class ZDOVars { public const string s_health = "health"; }
 class Player

@@ -58,7 +58,7 @@ internal static class BaseStock
 	internal static bool HasViewers => Host.Subscription != 0 || Channel.Entries.Count != 0;
 
 	// A stamp is only a delta key. It has no authorization value.
-	private readonly struct Stamp(ZDO record, Vector3 position, Vector2i size, byte flags)
+	private readonly struct Stamp(ZDO record, Vector3 position, Vector2i size, byte flags, Stamp? prior)
 	{
 		private readonly uint data = record.DataRevision;
 		private readonly int owner = record.OwnerRevision, prefab = record.GetPrefab();
@@ -66,7 +66,13 @@ internal static class BaseStock
 		private readonly Vector2i dimensions = size;
 		private readonly byte access = flags;
 		private readonly bool unowned = !record.HasOwner();
+		private readonly bool ownerChanged = prior is { } old && old.data == record.DataRevision &&
+			old.prefab == record.GetPrefab() && old.point.Equals(position) && old.dimensions == size &&
+			old.access == flags && (record.OwnerRevision == unchecked((ushort)(old.owner + 1)) ||
+				record.OwnerRevision == old.owner && old.ownerChanged);
 		internal bool Claimed(int expected) => unowned && owner == expected;
+		internal bool SameStock(ZDO current, int expected) => data == current.DataRevision && prefab == current.GetPrefab() &&
+			(owner == expected || ownerChanged && owner == current.OwnerRevision);
 		internal bool Matches(Stamp other) => data == other.data && owner == other.owner && prefab == other.prefab &&
 			point.Equals(other.point) && dimensions == other.dimensions && access == other.access;
 	}
@@ -128,6 +134,21 @@ internal static class BaseStock
 		return (rpc == null || Channel.TryGetValue(rpc, out view)) && view.Until > Time.unscaledTime &&
 			view.Known.TryGetValue(record.m_uid, out var stamp) && stamp.Claimed(expected);
 	}
+
+	// An exact withdrawal can cross one ownership-only update in either
+	// direction on the wire. The server still checks access and the current
+	// owner must match every requested slot before committing.
+	internal static bool WithdrawalOwner(ZRpc rpc, ZDO record, int expected, long user)
+	{
+		if (record.OwnerRevision == expected) return true;
+		var view = Host;
+		if ((rpc != null && !Channel.TryGetValue(rpc, out view)) || view.User != user ||
+			view.Until <= Time.unscaledTime || !view.Known.TryGetValue(record.m_uid, out var stamp)) return false;
+		Mark(record.m_uid);
+		return expected is >= 0 and <= ushort.MaxValue && record.OwnerRevision == unchecked((ushort)(expected + 1)) &&
+			stamp.SameStock(record, expected);
+	}
+
 	internal static StockBox Find(ZDOID id) => Fresh && boxes.TryGetValue(id, out var row) ? row : null;
 	internal static bool Current(StockBox box) => Fresh && boxes.TryGetValue(box.Id, out var row) && row == box;
 	internal static IEnumerable<StockBox> Read()
@@ -446,7 +467,7 @@ internal static class BaseStock
 		bool materials = CraftFromContainers.Enabled && box.Available && CraftFromContainers.AllowContainerType(box.Prefab);
 		if (!LogisticsModule.Enabled && !materials || !box.AllowsTransfer) return;
 		byte flags = (byte)((box.Idle ? 1 : 0) | (materials ? 2 : 0) | (ChestAuthority.AreaBox(box) ? 4 : 0));
-		var stamp = new Stamp(record, box.Position, size, flags);
+		var stamp = new Stamp(record, box.Position, size, flags, known ? old : null);
 		if (full || !known || !old.Matches(stamp))
 		{
 			if (!ContainerContents.TryRead(record, out var contents)) return;

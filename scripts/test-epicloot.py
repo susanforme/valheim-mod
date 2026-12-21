@@ -131,6 +131,13 @@ def stage(work, profile, mods, group, names, integration):
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(json.dumps(data))
     config.mkdir(parents=True, exist_ok=True)
+    epic_cfg = "randyknapp.mods.epicloot.cfg"
+    if profile["configOwners"].get(epic_cfg) != "RandyKnapp-EpicLoot":
+        raise SystemExit("Epic Loot must own its profile settings")
+    (config / epic_cfg).write_text("".join(
+        f"[{section}]\n" + "".join(f"{key} = {str(value).lower() if isinstance(value, bool) else value}\n"
+                                  for key, value in settings.items())
+        for section, settings in profile["configs"][epic_cfg].items()))
     (config / "EpicLootProbe.txt").write_text("\n".join(names))
     if integration:
         (config / "Anonymous.AllInOne.cfg").write_text("[Display.Menu]\nLogLevel = Info\n")

@@ -14,7 +14,9 @@ internal static class LockTests
 		VerifyLease();
 		foreach (string name in new[] { "Open", "Stack", "TakeAll" })
 		{
-			var method = typeof(MultiUser.ChestRequests).GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static);
+			bool open = name == "Open";
+			var method = typeof(MultiUser.ChestRequests).GetMethod(open ? "AllInOne_Open" : name,
+				BindingFlags.NonPublic | BindingFlags.Static);
 			foreach (bool cancelled in new[] { true, false })
 			foreach (bool owner in new[] { true, false })
 			foreach (bool reserved in new[] { true, false })
@@ -38,11 +40,12 @@ internal static class LockTests
 				int refused = !cancelled && owner && (reserved || vehicle) ? 1 : 0;
 				bool free = !cancelled && !reserved && !vehicle;
 				int shared = free && owner ? 1 : 0;
-				if (view.Replies != refused || MultiUser.ChestModule.Calls != shared ||
-					run != (free && !owner) || (refused != 0 && view.Response != "RPC_" + name + "Response"))
+				ZRoutedRpc.instance.Expect(open && refused != 0 ? "$aio_chest_busy" : null);
+				if (view.Replies != (open ? 0 : refused) || MultiUser.ChestModule.Calls != shared ||
+					run != (free && !owner) || (view.Replies != 0 && view.Response != "RPC_" + name + "Response"))
 					throw new Exception($"{name} cancelled={cancelled} owner={owner} lease={reserved} vehicle={vehicle} duplicate or missing response");
 			}
-			foreach (string reason in new[] { "sender", "stale", "private", "ward", "sync", "distance", "dead" })
+			foreach (string reason in new[] { "sender", "stale", "private", "ward", "sync", "distance", "network", "dead" })
 			{
 				var box = new Container { m_checkGuardStone = true };
 				box.m_nview.Owner = true;
@@ -53,11 +56,20 @@ internal static class LockTests
 				box.m_privacy = reason == "private" ? Container.PrivacySetting.Private : Container.PrivacySetting.Public;
 				Player.Current.Dead = reason == "dead";
 				Player.Current.m_nview.Record.Sender = reason == "sender" ? 123 : 42;
-				Player.Current.transform.position = reason == "distance" ? 10000 : 0;
+				Player.Current.transform.position = reason == "distance" ? 6.1f : 4;
+				WorldAccess.Position = reason == "network" ? 6.1f : 4;
 				MultiUser.ChestModule.Calls = 0;
 				if ((bool)method.Invoke(null, new object[] { box, 42L, 99L, true }) ||
-					MultiUser.ChestModule.Calls != 0 || box.m_nview.Replies != 1)
+					MultiUser.ChestModule.Calls != 0 || box.m_nview.Replies != (open ? 0 : 1))
 					throw new Exception($"{name} must reject {reason} before sharing or handing off");
+				ZRoutedRpc.instance.Expect(!open ? null : reason switch
+				{
+					"private" => "$msg_cantopen",
+					"ward" => "$piece_noaccess",
+					"sync" => "$aio_chest_rules_pending",
+					"distance" or "network" => "$aio_chest_out_of_range",
+					_ => "$aio_chest_player_unavailable"
+				});
 			}
 			Player.Current = null;
 			WardAccess.Permitted = Settings.Ready = true;
@@ -68,6 +80,33 @@ internal static class LockTests
 				MultiUser.ChestModule.Calls != 1 || owned.m_nview.Replies != 0)
 				throw new Exception($"{name} must verify dedicated peers even without a live Player");
 			Player.Current = new();
+			ZRoutedRpc.instance.Expect(null);
+			if (open)
+			{
+				LogisticsModule.Lease = true;
+				foreach (long sender in new[] { 0L, ZNet.GetUID() })
+				{
+					if ((bool)method.Invoke(null, new object[] { owned, sender, 99L, true }) || owned.m_nview.Replies != 0)
+						throw new Exception("Locked chest ran vanilla response");
+					ZRoutedRpc.instance.Expect(sender == 0 ? null : "$aio_chest_busy", sender);
+				}
+				LogisticsModule.Lease = false;
+				ZNet.instance.Server = false;
+				owned.m_checkGuardStone = true;
+				WardAccess.Permitted = false;
+				method.Invoke(null, new object[] { owned, 42L, 99L, true });
+				ZRoutedRpc.instance.Expect("$piece_noaccess");
+				WardAccess.Permitted = true;
+				Player.Current = null;
+				method.Invoke(null, new object[] { owned, 42L, 99L, true });
+				ZRoutedRpc.instance.Expect("$aio_chest_player_unavailable");
+				Player.Current = new();
+				method.Invoke(null, new object[] { owned, 42L, 99L, true });
+				ZRoutedRpc.instance.Expect(null);
+				if (MultiUser.ChestModule.Calls != 2 || owned.m_nview.Replies != 0)
+					throw new Exception("Client owner must allow the retry only after player and ward checks pass");
+				ZNet.instance.Server = true;
+			}
 		}
 		foreach (bool owner in new[] { false, true })
 		foreach (bool lease in new[] { false, true })
@@ -172,6 +211,24 @@ namespace HarmonyLib
 
 namespace AllInOne
 {
+	internal class MessageHud { public enum MessageType { TopLeft = 1, Center } }
+	internal class ZRoutedRpc
+	{
+		internal static readonly ZRoutedRpc instance = new();
+		private (long target, string token)? notice;
+		internal void InvokeRoutedRPC(long target, string method, int type, string token)
+		{
+			if (target == 0 || method != "ShowMessage" || type != (int)MessageHud.MessageType.Center ||
+				notice != null || token == null) throw new Exception("Invalid or duplicate chest notice");
+			notice = (target, token);
+		}
+		internal void Expect(string token, long target = 42)
+		{
+			if (token == null ? notice != null : notice != (target, token))
+				throw new Exception($"Expected chest notice {token} for {target}, got {notice}");
+			notice = null;
+		}
+	}
 	internal static class ZDOVars { internal const int s_creator = 1; }
 	internal partial class ZDO
 	{
@@ -217,6 +274,7 @@ namespace AllInOne
 		public bool CheckAccess(long player) => player != 0;
 		public bool IsInUse() => false;
 		public void RPC_RequestOpen() { }
+		public void RPC_OpenResponse() { }
 		public void RPC_RequestStack() { }
 		public void RPC_RequestTakeAll() { }
 		public void RPC_TakeAllResponse() { }
@@ -243,16 +301,18 @@ namespace AllInOne
 	internal partial class ZNet
 	{
 		internal static readonly ZNet instance = new();
-		internal bool IsServer() => true;
+		internal bool Server = true;
+		internal bool IsServer() => Server;
 	}
 	internal static class WorldAccess
 	{
 		internal static bool Connected = true;
+		internal static float Position;
 		internal static bool CanChange(float point, long id) => WardAccess.Permitted;
 		internal static bool PlayerFor(long sender, out long id, out float point)
 		{
 			id = 99;
-			point = 0;
+			point = Position;
 			return sender == 42 && Connected;
 		}
 		internal static bool Within(float origin, float point, float range) => Math.Abs(origin - point) <= range;

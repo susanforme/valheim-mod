@@ -126,14 +126,17 @@ internal static partial class VoxelWorld
 		return ApplyPlayerOp(NewOp(VoxelOpType.Fill, ShapeOf(CaveSettings.CarveShape.Value), point, Mathf.Clamp(radius, 0.25f, 8f)), null);
 	}
 
+	internal static float RaiseRadius(float radius) => Mathf.Clamp(radius, .5f, 6f);
+
 	public static bool RaiseAt(Vector3 point, float radius, float delta, float power, bool square = false)
 	{
 		if (delta == 0f)
 		{
 			return FlattenAt(point, radius, square);
 		}
-		CarveOp operation = NewOp(VoxelOpType.Raise, ShapeOf(square), point, Mathf.Clamp(radius, 0.5f, 6f));
+		CarveOp operation = NewOp(VoxelOpType.Raise, ShapeOf(square), point, RaiseRadius(radius));
 		operation.Depth = ClampRaiseDelta(delta);
+		operation.FloorHeight = operation.GradeFloor(VoxelZone.VerticalSpacing);
 		operation.Power = Mathf.Clamp(power, 0f, 8f);
 		return ApplyPlayerOp(operation, null);
 	}

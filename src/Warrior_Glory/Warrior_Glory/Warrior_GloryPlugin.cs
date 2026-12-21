@@ -17,7 +17,7 @@ namespace Warrior_Glory;
 
 [BepInDependency("treextr.pathofvalheiman", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
-[BepInPlugin("Dreanegade.Warrior_Glory", "Warrior_Glory", "1.1.3")]
+[BepInPlugin("Dreanegade.Warrior_Glory", "Warrior_Glory", "1.1.4")]
 public class Warrior_GloryPlugin : BaseUnityPlugin
 {
 	public enum Toggle
@@ -41,7 +41,7 @@ public class Warrior_GloryPlugin : BaseUnityPlugin
 	}
 
 	internal const string ModName = "Warrior_Glory";
-	internal const string ModVersion = "1.1.3";
+	internal const string ModVersion = "1.1.4";
 	internal const string Author = "Dreanegade";
 	private const string ModGUID = "Dreanegade.Warrior_Glory";
 	private readonly Harmony _harmony = new Harmony("Dreanegade.Warrior_Glory");
@@ -51,9 +51,9 @@ public class Warrior_GloryPlugin : BaseUnityPlugin
 	internal static readonly ConfigSync ConfigSync = new ConfigSync("Dreanegade.Warrior_Glory")
 	{
 		DisplayName = "Warrior_Glory",
-		CurrentVersion = "1.1.3",
+		CurrentVersion = "1.1.4",
 		ModRequired = true,
-		MinimumRequiredVersion = "1.1.3"
+		MinimumRequiredVersion = "1.1.4"
 	};
 	private static ConfigEntry<Toggle> _serverConfigLocked = null;
 	private static ConfigEntry<Toggle> _recipeIsActiveConfig = null;

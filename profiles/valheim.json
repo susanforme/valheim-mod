@@ -1,5 +1,5 @@
 {
-  "version": "1.0.76",
+  "version": "1.0.77",
   "configs": {
     "BepInEx.cfg": {
       "Logging.Console": {
@@ -14,6 +14,9 @@
       }
     },
     "Anonymous.AllInOne.defaults.cfg": {
+      "World.Spawning": {
+        "Rules": "{\"WorldSpawner.40001\":{\"PrefabName\":\"ForestSpider\",\"Enabled\":false},\"WorldSpawner.40002\":{\"PrefabName\":\"FrostSpider\",\"Enabled\":false},\"WorldSpawner.40003\":{\"Name\":\"Passive Blue Mistile\",\"PrefabName\":\"ML_BlueMistile_Passive\",\"Biomes\":\"Mistlands\",\"SpawnChance\":18,\"SpawnInterval\":600,\"GroupSizeMin\":1,\"GroupSizeMax\":1,\"MaxSpawned\":2,\"SpawnDuringDay\":true,\"SpawnDuringNight\":true},\"WorldSpawner.40004\":{\"PrefabName\":\"FrigidSpider\",\"Enabled\":false}}"
+      },
       "World.HearthBelow.DigControls": {
         "DigPreview": "Off"
       },
@@ -23,7 +26,10 @@
       "Death": {
         "KeepInventory": true,
         "KeepSkills": true,
-        "KeepFood": false
+        "KeepFood": false,
+        "ReviveHealthPercent": 50,
+        "WoundedSeconds": 30,
+        "InterruptOnDamage": false
       },
       "Resources": {
         "RangeMeters": 25,
@@ -193,6 +199,27 @@
       },
       "Map": {
         "AutoPinPortals": true
+      }
+    },
+    "MonsterLabZ.cfg": {
+      "enemy_jumpingspider": {
+        "Spawn": "Disabled"
+      },
+      "enemy_treespider": {
+        "Spawn": "Disabled"
+      },
+      "Jumping Spider": {
+        "Spawn": "Disabled"
+      },
+      "Tree Spider": {
+        "Spawn": "Disabled"
+      }
+    },
+    "org.bepinex.plugins.creaturelevelcontrol.cfg": {
+      "3 - Loot": {
+        "Loot system to be used": "Linear",
+        "Chance for additional loot per star for creatures": 100,
+        "Chance for additional loot per star for bosses": 100
       }
     },
     "Raelaziel.OdinHorse.cfg": {
@@ -885,6 +912,180 @@
         ]
       }
     },
+    "randyknapp.mods.epicloot.cfg": {
+      "2 - Balance": {
+        "Elite Runestone Drops": true
+      },
+      "Enchanter": {
+        "Building Cost": "Stone,5,true|SurtlingCore,2,true|Copper,2,true|SwordCheat,1,false"
+      },
+      "Augmenter": {
+        "Building Cost": "Obsidian,5,true|Crystal,2,true|Bronze,2,true|SwordCheat,1,false"
+      },
+      "Enchanting Table": {
+        "Building Cost": "Wood,5,true|GreydwarfEye,1,true"
+      },
+      "Misc - Leather Belt": {
+        "LeatherBelt-recipe": "LeatherScraps,2,0|Bronze,1,0"
+      },
+      "Misc - Gold Ruby Ring": {
+        "GoldRubyRing-recipe": "Coins,20,0|Ruby,1,0"
+      }
+    },
+    "EpicLoot/patches/valheim-modpack/costs-enchantcosts.json": {
+      "TargetFile": "enchantcosts.json",
+      "RequireAll": true,
+      "Patches": [
+        {"Path": "$.DisenchantCosts.*[?(@.Amount == 2)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.DisenchantCosts.*[?(@.Amount == 3)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.DisenchantCosts.*[?(@.Amount == 5)].Amount", "Action": "Overwrite", "Value": 3},
+        {"Path": "$.DisenchantCosts.*[?(@.Amount == 7)].Amount", "Action": "Overwrite", "Value": 4},
+        {"Path": "$.DisenchantCosts.*[?(@.Amount == 9)].Amount", "Action": "Overwrite", "Value": 5},
+        {"Path": "$.DisenchantCosts.*[?(@.Amount == 11)].Amount", "Action": "Overwrite", "Value": 6},
+        {"Path": "$..Cost[?(@.Amount == 3)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$..Cost[?(@.Amount == 5)].Amount", "Action": "Overwrite", "Value": 3},
+        {"Path": "$..Cost[?(@.Amount == 8)].Amount", "Action": "Overwrite", "Value": 4},
+        {"Path": "$..Cost[?(@.Amount == 10)].Amount", "Action": "Overwrite", "Value": 5},
+        {"Path": "$..Cost[?(@.Amount == 12)].Amount", "Action": "Overwrite", "Value": 6},
+        {"Path": "$..Cost[?(@.Amount == 16)].Amount", "Action": "Overwrite", "Value": 8},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 500)].Amount", "Action": "Overwrite", "Value": 50},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 1000)].Amount", "Action": "Overwrite", "Value": 100},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 1500)].Amount", "Action": "Overwrite", "Value": 150},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 2000)].Amount", "Action": "Overwrite", "Value": 200},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 2500)].Amount", "Action": "Overwrite", "Value": 250},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 3500)].Amount", "Action": "Overwrite", "Value": 350},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 4000)].Amount", "Action": "Overwrite", "Value": 400},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 4500)].Amount", "Action": "Overwrite", "Value": 450},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 5000)].Amount", "Action": "Overwrite", "Value": 500},
+        {"Path": "$.ReAugmentCosts[?(@.Amount == 5500)].Amount", "Action": "Overwrite", "Value": 550},
+        {"Path": "$.IdentifyTypes.*.Costs[?(@.Item != 'Coins' && @.Amount == 2)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.IdentifyTypes.*.Costs[?(@.Item != 'Coins' && @.Amount == 3)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.IdentifyTypes.*.Costs[?(@.Item == 'Coins' && @.Amount == 5)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.IdentifyTypes.*.Costs[?(@.Item == 'Coins' && @.Amount == 50)].Amount", "Action": "Overwrite", "Value": 5},
+        {"Path": "$.IdentifyTypes.*.Costs[?(@.Item == 'Coins' && @.Amount == 150)].Amount", "Action": "Overwrite", "Value": 15},
+        {"Path": "$.IdentifyCosts.*.CostByRarity.*[?(@.Amount == 2)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.IdentifyCosts.*.CostByRarity.*[?(@.Amount == 3)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.IdentifyCosts.*.CostByRarity.*[?(@.Amount == 4)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.IdentifyCosts.*.CostByRarity.*[?(@.Amount == 5)].Amount", "Action": "Overwrite", "Value": 3},
+        {"Path": "$.IdentifyCosts.*.CostByRarity.*[?(@.Amount == 6)].Amount", "Action": "Overwrite", "Value": 3}
+      ]
+    },
+    "EpicLoot/patches/valheim-modpack/costs-enchantingupgrades.json": {
+      "TargetFile": "enchantingupgrades.json",
+      "RequireAll": true,
+      "Patches": [
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 2)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 3)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 4)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 5)].Amount", "Action": "Overwrite", "Value": 3},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 8)].Amount", "Action": "Overwrite", "Value": 4},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 10)].Amount", "Action": "Overwrite", "Value": 5},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 16)].Amount", "Action": "Overwrite", "Value": 8},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 20)].Amount", "Action": "Overwrite", "Value": 10},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 25)].Amount", "Action": "Overwrite", "Value": 13},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 30)].Amount", "Action": "Overwrite", "Value": 15},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 36)].Amount", "Action": "Overwrite", "Value": 18},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 60)].Amount", "Action": "Overwrite", "Value": 30},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 80)].Amount", "Action": "Overwrite", "Value": 40},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 90)].Amount", "Action": "Overwrite", "Value": 45},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 100)].Amount", "Action": "Overwrite", "Value": 50},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 120)].Amount", "Action": "Overwrite", "Value": 60},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 150)].Amount", "Action": "Overwrite", "Value": 75},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 180)].Amount", "Action": "Overwrite", "Value": 90},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item != 'Coins' && @.Amount == 200)].Amount", "Action": "Overwrite", "Value": 100},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 50)].Amount", "Action": "Overwrite", "Value": 5},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 100)].Amount", "Action": "Overwrite", "Value": 10},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 200)].Amount", "Action": "Overwrite", "Value": 20},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 300)].Amount", "Action": "Overwrite", "Value": 30},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 500)].Amount", "Action": "Overwrite", "Value": 50},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 600)].Amount", "Action": "Overwrite", "Value": 60},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 700)].Amount", "Action": "Overwrite", "Value": 70},
+        {"Path": "$.UpgradeCosts.*[*][?(@.Item == 'Coins' && @.Amount == 800)].Amount", "Action": "Overwrite", "Value": 80},
+        {"Path": "$.UpgradeValues.ConvertMaterials", "Action": "Overwrite", "Value": [[3, 3], [2, 3], [2, 2], [2, 2], [2, 2], [1, 2], [1, 1], [1, 1]]}
+      ]
+    },
+    "EpicLoot/patches/valheim-modpack/costs-materialconversions.json": {
+      "TargetFile": "materialconversions.json",
+      "RequireAll": true,
+      "Patches": [
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 2)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 3)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 5)].Amount", "Action": "Overwrite", "Value": 3},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 10)].Amount", "Action": "Overwrite", "Value": 5},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 15)].Amount", "Action": "Overwrite", "Value": 8},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 20)].Amount", "Action": "Overwrite", "Value": 10},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 50)].Amount", "Action": "Overwrite", "Value": 25},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item != 'Coins' && @.Amount == 100)].Amount", "Action": "Overwrite", "Value": 50},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item == 'Coins' && @.Amount == 2)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item == 'Coins' && @.Amount == 3)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item == 'Coins' && @.Amount == 4)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item == 'Coins' && @.Amount == 5)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item == 'Coins' && @.Amount == 10)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item == 'Coins' && @.Amount == 15)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Item == 'Coins' && @.Amount == 20)].Amount", "Action": "Overwrite", "Value": 2}
+      ]
+    },
+    "EpicLoot/patches/valheim-modpack/costs-shardstoneconversions.json": {
+      "TargetFile": "shardstoneconversions.json",
+      "RequireAll": true,
+      "Patches": [
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Amount == 2)].Amount", "Action": "Overwrite", "Value": 1},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Amount == 4)].Amount", "Action": "Overwrite", "Value": 2},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Amount == 5)].Amount", "Action": "Overwrite", "Value": 3},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Amount == 6)].Amount", "Action": "Overwrite", "Value": 3},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Amount == 7)].Amount", "Action": "Overwrite", "Value": 4},
+        {"Path": "$.MaterialConversions[*].Resources[?(@.Amount == 8)].Amount", "Action": "Overwrite", "Value": 4}
+      ]
+    },
+    "EpicLoot/patches/valheim-modpack/costs-adventuredata.json": {
+      "TargetFile": "adventuredata.json",
+      "RequireAll": true,
+      "Patches": [
+        {"Path": "$..[?(@.CoinsCost == 5)].CoinsCost", "Action": "Overwrite", "Value": 1},
+        {"Path": "$..[?(@.CoinsCost == 25)].CoinsCost", "Action": "Overwrite", "Value": 3},
+        {"Path": "$..[?(@.CoinsCost == 50)].CoinsCost", "Action": "Overwrite", "Value": 5},
+        {"Path": "$..[?(@.CoinsCost == 100)].CoinsCost", "Action": "Overwrite", "Value": 10},
+        {"Path": "$..[?(@.CoinsCost == 200)].CoinsCost", "Action": "Overwrite", "Value": 20},
+        {"Path": "$..[?(@.CoinsCost == 250)].CoinsCost", "Action": "Overwrite", "Value": 25},
+        {"Path": "$..[?(@.CoinsCost == 300)].CoinsCost", "Action": "Overwrite", "Value": 30},
+        {"Path": "$..[?(@.CoinsCost == 350)].CoinsCost", "Action": "Overwrite", "Value": 35},
+        {"Path": "$..[?(@.CoinsCost == 400)].CoinsCost", "Action": "Overwrite", "Value": 40},
+        {"Path": "$..[?(@.CoinsCost == 600)].CoinsCost", "Action": "Overwrite", "Value": 60},
+        {"Path": "$..[?(@.CoinsCost == 800)].CoinsCost", "Action": "Overwrite", "Value": 80},
+        {"Path": "$..[?(@.CoinsCost == 850)].CoinsCost", "Action": "Overwrite", "Value": 85},
+        {"Path": "$..[?(@.CoinsCost == 900)].CoinsCost", "Action": "Overwrite", "Value": 90},
+        {"Path": "$..[?(@.CoinsCost == 999)].CoinsCost", "Action": "Overwrite", "Value": 100},
+        {"Path": "$..[?(@.CoinsCost == 1000)].CoinsCost", "Action": "Overwrite", "Value": 100},
+        {"Path": "$..[?(@.CoinsCost == 1200)].CoinsCost", "Action": "Overwrite", "Value": 120},
+        {"Path": "$..[?(@.CoinsCost == 1300)].CoinsCost", "Action": "Overwrite", "Value": 130},
+        {"Path": "$..[?(@.CoinsCost == 1500)].CoinsCost", "Action": "Overwrite", "Value": 150},
+        {"Path": "$..[?(@.CoinsCost == 1600)].CoinsCost", "Action": "Overwrite", "Value": 160},
+        {"Path": "$..[?(@.CoinsCost == 1998)].CoinsCost", "Action": "Overwrite", "Value": 200},
+        {"Path": "$..[?(@.CoinsCost == 3500)].CoinsCost", "Action": "Overwrite", "Value": 350},
+        {"Path": "$.Gamble", "Action": "Merge", "Value": {"ForestTokenGambleCostMin": 3, "ForestTokenGambleCostMax": 5, "IronBountyGambleCost": 3, "GoldBountyGambleCost": 2}},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 100)].Cost", "Action": "Overwrite", "Value": 10},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 200)].Cost", "Action": "Overwrite", "Value": 20},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 300)].Cost", "Action": "Overwrite", "Value": 30},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 400)].Cost", "Action": "Overwrite", "Value": 40},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 500)].Cost", "Action": "Overwrite", "Value": 50},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 600)].Cost", "Action": "Overwrite", "Value": 60},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 700)].Cost", "Action": "Overwrite", "Value": 70},
+        {"Path": "$.TreasureMap.BiomeInfo[?(@.Cost == 800)].Cost", "Action": "Overwrite", "Value": 80},
+        {"Path": "$.TreasureMap.SaleItems[?(@.ForestTokenCost == 5)].ForestTokenCost", "Action": "Overwrite", "Value": 3},
+        {"Path": "$.TreasureMap.SaleItems[?(@.ForestTokenCost == 10)].ForestTokenCost", "Action": "Overwrite", "Value": 5},
+        {"Path": "$.TreasureMap.SaleItems[?(@.ForestTokenCost == 15)].ForestTokenCost", "Action": "Overwrite", "Value": 8},
+        {"Path": "$.TreasureMap.SaleItems[?(@.ForestTokenCost == 20)].ForestTokenCost", "Action": "Overwrite", "Value": 10},
+        {"Path": "$.TreasureMap.SaleItems[?(@.ForestTokenCost == 25)].ForestTokenCost", "Action": "Overwrite", "Value": 13},
+        {"Path": "$.TreasureMap.SaleItems[?(@.ForestTokenCost == 30)].ForestTokenCost", "Action": "Overwrite", "Value": 15}
+      ]
+    },
+    "EpicLoot/patches/valheim-modpack/costs-itemsorter.json": {
+      "TargetFile": "itemsorter.json",
+      "RequireAll": true,
+      "Patches": [
+        {"Path": "$.VendorCostByBiomeKey", "Action": "Merge", "Value": {"none": 5, "defeated_eikthyr": 10, "defeated_gdking": 40, "defeated_bonemass": 60, "defeated_dragon": 90, "defeated_goblinking": 110, "defeated_queen": 130, "defeated_fader": 160, "defeated_frozenking_p3": 190}}
+      ]
+    },
     "EpicLoot/patches/valheim-modpack/ordinary-mob-drops.json": {
       "TargetFile": "loottables.json",
       "RequireAll": true,
@@ -903,6 +1104,8 @@
   },
   "configOwners": {
     "Anonymous.AllInOne.defaults.cfg": "Anonymous-AllInOne",
+    "MonsterLabZ.cfg": "MonsterLabZFix-MonsterLabZ",
+    "org.bepinex.plugins.creaturelevelcontrol.cfg": "Smoothbrain-CreatureLevelAndLootControl",
     "Raelaziel.OdinHorse.cfg": "OdinPlus-OdinHorse",
     "shudnal.Seasons.cfg": "shudnal-Seasons",
     "shudnal.Seasons/Spring.json": "shudnal-Seasons",
@@ -912,6 +1115,13 @@
     "shudnal.Seasons/Custom stats.json": "shudnal-Seasons",
     "shudnal.Seasons/Custom environments.json": "shudnal-Seasons",
     "shudnal.Seasons/Custom Biome Environments.json": "shudnal-Seasons",
+    "randyknapp.mods.epicloot.cfg": "RandyKnapp-EpicLoot",
+    "EpicLoot/patches/valheim-modpack/costs-enchantcosts.json": "RandyKnapp-EpicLoot",
+    "EpicLoot/patches/valheim-modpack/costs-enchantingupgrades.json": "RandyKnapp-EpicLoot",
+    "EpicLoot/patches/valheim-modpack/costs-materialconversions.json": "RandyKnapp-EpicLoot",
+    "EpicLoot/patches/valheim-modpack/costs-shardstoneconversions.json": "RandyKnapp-EpicLoot",
+    "EpicLoot/patches/valheim-modpack/costs-adventuredata.json": "RandyKnapp-EpicLoot",
+    "EpicLoot/patches/valheim-modpack/costs-itemsorter.json": "RandyKnapp-EpicLoot",
     "EpicLoot/patches/valheim-modpack/ordinary-mob-drops.json": "RandyKnapp-EpicLoot"
   },
   "mods": [
@@ -925,7 +1135,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "48.3.6",
+      "version": "48.3.10",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true
@@ -960,7 +1170,7 @@
     },
     {
       "name": "Anonymous-ValheimCN",
-      "version": "1.3.43",
+      "version": "1.3.44",
       "installLabel": "简体中文汉化（ValheimCN）",
       "source": "Local",
       "project": "src/ValheimCN/ValheimCN.csproj",
@@ -1023,7 +1233,7 @@
     {
       "name": "Anonymous-ValheimCommon",
       "installLabel": "英灵神殿公共组件（ValheimCommon）",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "source": "Local",
       "project": "src/ValheimCommon/ValheimCommon.csproj",
       "enabled": true
@@ -1039,7 +1249,7 @@
     {
       "name": "Dreanegade-Magic_Supremacy",
       "installLabel": "魔法至上（Magic Supremacy）",
-      "version": "3.1.10",
+      "version": "3.1.11",
       "source": "Local",
       "project": "src/Magic_Supremacy/Magic_Supremacy.csproj",
       "path": "src/Magic_Supremacy/assets",
@@ -1048,7 +1258,7 @@
     {
       "name": "Dreanegade-Hunter_Legacy",
       "installLabel": "猎人传承（Hunter Legacy）",
-      "version": "1.1.19",
+      "version": "1.1.20",
       "source": "Local",
       "project": "src/Hunter_Legacy/Hunter_Legacy.csproj",
       "enabled": true
@@ -1056,7 +1266,7 @@
     {
       "name": "Dreanegade-Warrior_Glory",
       "installLabel": "战士荣耀（Warrior Glory）",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "source": "Local",
       "project": "src/Warrior_Glory/Warrior_Glory.csproj",
       "enabled": true

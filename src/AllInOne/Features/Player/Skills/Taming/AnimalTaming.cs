@@ -292,7 +292,7 @@ public static class AnimalTaming
 
 	private static bool HasFoodNearby(MonsterAI ai, CalmState state)
 	{
-		if (ai.m_consumeTarget != null)
+		if (AllInOne.Logistics.GroundStorage.IsPlayerDrop(ai.m_consumeTarget))
 		{
 			return true;
 		}
@@ -311,7 +311,7 @@ public static class AnimalTaming
 		{
 			Rigidbody attachedRigidbody = foodColliders[i].attachedRigidbody;
 			ItemDrop itemDrop = ((attachedRigidbody != null) ? attachedRigidbody.GetComponent<ItemDrop>() : null);
-			if (itemDrop != null && itemDrop.m_itemData != null && ai.CanConsume(itemDrop.m_itemData))
+			if (AllInOne.Logistics.GroundStorage.IsPlayerDrop(itemDrop) && itemDrop.m_itemData != null && ai.CanConsume(itemDrop.m_itemData))
 			{
 				state.foodNearby = true;
 				break;

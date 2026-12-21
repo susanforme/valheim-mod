@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AllInOne.Terrain.Caves.Voxels;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -13,7 +14,8 @@ internal sealed class FlattenGridGhost : MonoBehaviour
 	{
 		private static bool Prepare() => !Settings.Dedicated;
 
-		private static void Postfix(Player __instance, GameObject ___m_placementGhost, PieceTable ___m_buildPieces)
+		[HarmonyPostfix]
+		private static void AllInOne_DrawHoePreview(Player __instance, GameObject ___m_placementGhost, PieceTable ___m_buildPieces)
 		{
 			if (__instance != Player.m_localPlayer || ___m_placementGhost == null || !___m_placementGhost.activeInHierarchy)
 			{
@@ -31,6 +33,11 @@ internal sealed class FlattenGridGhost : MonoBehaviour
 			{
 				flattenGridGhost = ___m_placementGhost.AddComponent<FlattenGridGhost>();
 			}
+			// Heightmap samples here would put the entire outline on the roof of the cave.
+			var point = ___m_placementGhost.transform.position;
+			flattenGridGhost.caveFloor = ___m_buildPieces.GetSelectedPiece().name == LandscapeTools.RaisePiece &&
+				VoxelWorld.IsCarvedGroundAt(point) ? point.y : null;
+			if (flattenGridGhost.caveFloor.HasValue) num = VoxelWorld.RaiseRadius(num);
 			if (square)
 			{
 				flattenGridGhost.Draw(num);
@@ -95,6 +102,7 @@ internal sealed class FlattenGridGhost : MonoBehaviour
 	private bool _failed;
 
 	private float[] _heights = new float[0];
+	private float? caveFloor;
 
 	internal void Draw(float radius)
 	{
@@ -119,7 +127,7 @@ internal sealed class FlattenGridGhost : MonoBehaviour
 		float num3 = position2.z + (float)(y - num) * scale;
 		int num4 = Mathf.CeilToInt(radius / scale);
 		int num5 = num4 * 2 + 1;
-		SampleHeights(num2 - (float)num4 * scale, num3 - (float)num4 * scale, scale, num5, position.y);
+		if (!caveFloor.HasValue) SampleHeights(num2 - (float)num4 * scale, num3 - (float)num4 * scale, scale, num5, position.y);
 		int num6 = num5 - 2;
 		EnsureGridLines(num6 * 2, num5);
 		for (int i = 0; i < num6; i++)
@@ -165,7 +173,8 @@ internal sealed class FlattenGridGhost : MonoBehaviour
 		{
 			float f = (float)i * (float)Math.PI * 2f / (float)num;
 			Vector3 vector = new Vector3(position.x + Mathf.Cos(f) * radius, 0f, position.z + Mathf.Sin(f) * radius);
-			if (heightmap == null || !heightmap.GetWorldHeight(vector, out var height))
+			float height = position.y;
+			if (!caveFloor.HasValue && (heightmap == null || !heightmap.GetWorldHeight(vector, out height)))
 			{
 				heightmap = Heightmap.FindHeightmap(vector);
 				if (heightmap == null || !heightmap.GetWorldHeight(vector, out height))
@@ -281,6 +290,7 @@ internal sealed class FlattenGridGhost : MonoBehaviour
 
 	private Vector3 Point(float midX, float midZ, float scale, int reach, int x, int y, int size)
 	{
-		return new Vector3(midX + (float)(x - reach) * scale, _heights[y * size + x] + 0.05f, midZ + (float)(y - reach) * scale);
+		float height = caveFloor ?? _heights[y * size + x];
+		return new Vector3(midX + (float)(x - reach) * scale, height + Lift, midZ + (float)(y - reach) * scale);
 	}
 }

@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Emit;
+using AllInOne.Logistics;
 using HarmonyLib;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -208,24 +210,54 @@ internal static partial class TameManager
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(Tameable),"IsHungry"), HarmonyPriority(Priority.First)]
-	private static void AdjustDuration(Tameable __instance)
+	private static bool AllInOne_CheckHunger(Tameable __instance, ref bool __result)
 	{
-		if (!TameModule.Active || !__instance.m_nview || !__instance.m_nview.IsValid()) return;
+		if (!TameModule.Active || !__instance.m_nview || !__instance.m_nview.IsValid()) return true;
+		bool tamed = __instance.IsTamed();
 		if (TameModule.Rules.TryGetValue(Utils.GetPrefabName(__instance.name), out var rule))
-			__instance.m_fedDuration = rule.fedDuration * (__instance.IsTamed() ? TameModule.TamedFedMultiplier.Value : 1f);
+			__instance.m_fedDuration = rule.fedDuration * (tamed ? TameModule.TamedFedMultiplier.Value : 1f);
+		if (tamed || !__instance.m_character) return true;
+		// Vanilla treats a missing timestamp as a meal at world time zero.
+		// Keep IsHungry's postfix running so the pantry can still offer a first meal.
+		long last = __instance.m_nview.GetZDO().GetLong(ZDOVars.s_tameLastFeeding);
+		if (FeedingSchedule<ZDOID>.HasMeal(ZNet.instance.GetTime().Ticks, last)) return true;
+		__result = true;
+		return false;
 	}
 
-	[HarmonyPrefix, HarmonyPatch(typeof(MonsterAI),"UpdateConsumeItem")]
-	private static bool CanConsume(MonsterAI __instance)
+	// Filter each candidate before distance ranking. Otherwise a nearby kill
+	// hides a player's offering farther away in the same search.
+	[HarmonyTranspiler, HarmonyPatch(typeof(MonsterAI), "FindClosestConsumableItem")]
+	private static IEnumerable<CodeInstruction> AllInOne_GroundFood(IEnumerable<CodeInstruction> instructions)
 	{
-		var tame = __instance.GetComponent<Tameable>();
-		return !tame || !TameModule.Active || !tame.m_nview || !tame.m_nview.IsValid() ||
-			TameModule.CanEat(tame.m_nview.GetZDO());
+		foreach (var op in instructions)
+		{
+			yield return op;
+			if (op.operand is MethodInfo { Name: "GetComponent" } method && method.ReturnType == typeof(ItemDrop))
+			{
+				yield return new CodeInstruction(OpCodes.Ldarg_0);
+				yield return new CodeInstruction(OpCodes.Call, new Func<ItemDrop, MonsterAI, ItemDrop>(FoodCandidate).Method);
+			}
+		}
+	}
+
+	private static ItemDrop FoodCandidate(ItemDrop drop, MonsterAI ai) =>
+		!drop || !ai.m_tamable || ai.m_tamable.IsTamed() || GroundStorage.IsPlayerDrop(drop) ? drop : null;
+
+	[HarmonyPrefix, HarmonyPatch(typeof(MonsterAI),"UpdateConsumeItem")]
+	private static bool AllInOne_CanConsume(MonsterAI __instance)
+	{
+		var tame = __instance.m_tamable;
+		if (!tame) return true;
+		if (!tame.m_nview || !tame.m_nview.IsValid() || !TameModule.CanEat(tame.m_nview.GetZDO())) return false;
+		if (__instance.m_consumeTarget && !FoodCandidate(__instance.m_consumeTarget, __instance))
+			__instance.m_consumeTarget = null;
+		return true;
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(Tameable),"TamingUpdate")]
-	private static bool CanTame(Tameable __instance) =>
-		!TameModule.Active || !__instance.m_nview || !__instance.m_nview.IsValid() ||
+	private static bool AllInOne_CanTame(Tameable __instance) =>
+		__instance.m_nview && __instance.m_nview.IsValid() &&
 		TameModule.CanEat(__instance.m_nview.GetZDO());
 
 	[HarmonyPostfix, HarmonyPatch(typeof(Character),"SetTamed")]

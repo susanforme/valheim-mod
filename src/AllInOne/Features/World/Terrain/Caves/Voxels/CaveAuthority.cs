@@ -154,7 +154,8 @@ internal static partial class VoxelWorld
 			return CaveSettings.RemoveModsClearsCaves.IsOn() && op.Radius <= 6f && item.m_shared.m_buildPieces;
 		if (intent == Intent.Grade)
 			return op.IsPlane && !op.IsBox && op.Radius <= 6f && op.Power >= 0 && op.Power <= 8 &&
-				Math.Abs(op.Depth) <= 8f && item.m_shared.m_buildPieces;
+				Math.Abs(op.Depth) <= 8f && op.FloorHeight == op.GradeFloor(VoxelZone.VerticalSpacing) &&
+				item.m_shared.m_buildPieces;
 		if (intent != Intent.Swing || !op.IsCarve || op.IsBox || !DigSettings.IsDigTool(item)) return false;
 		float depth = Mathf.Min(CaveSettings.CaveDepth.Value, ToolLimits.Depth(item));
 		if (!WorldRange.Finite(op.FloorHeight) || op.Point.y + op.Reach + .5f < op.FloorHeight) return false;

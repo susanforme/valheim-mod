@@ -43,15 +43,17 @@ internal static class GroundStorage
 			view.GetZDO().Set(PlayerDropKey, true);
 	}
 
+	internal static bool IsPlayerDrop(ItemDrop drop) =>
+		drop && drop.m_nview && drop.m_nview.IsValid() && drop.m_nview.GetZDO().GetBool(PlayerDropKey);
+
 	internal static bool DelayElapsed(ZDO record) =>
 		GroundRules.DelayElapsed(record.GetLong(ZDOVars.s_spawnTime), ZNet.instance.GetTime().Ticks,
 			delay.Value, record.GetBool(PlayerDropKey));
 
 	internal static bool WaitingForPlayerPickup(ItemDrop drop)
 	{
-		if (!drop || !drop.m_nview || !drop.m_nview.IsValid()) return false;
+		if (!IsPlayerDrop(drop)) return false;
 		var record = drop.m_nview.GetZDO();
-		if (!record.GetBool(PlayerDropKey)) return false;
 		if (!Settings.Ready || !ZNet.instance) return true;
 		return LogisticsModule.GroundEnabled && !DelayElapsed(record);
 	}

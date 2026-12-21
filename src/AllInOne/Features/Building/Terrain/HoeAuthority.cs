@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AllInOne.Terrain.Caves.Voxels;
 using HarmonyLib;
 using Jotunn.Managers;
 using UnityEngine;
@@ -23,6 +24,8 @@ internal static partial class HoeAuthority
 	private static readonly AccessTools.FieldRef<Player, float> pressed =
 		AccessTools.FieldRefAccess<Player, float>("m_placePressedTime");
 	private static Piece approved;
+	private static Piece awaitingPlacement;
+	internal static bool HoldsPlacement(Piece piece) => piece && (piece == awaitingPlacement || piece == approved);
 	private static Vector3 approvedPoint;
 	private static float approvedRadius;
 	private static ZNet net;
@@ -35,6 +38,7 @@ internal static partial class HoeAuthority
 	internal static void Invalidate()
 	{
 		waiting = null;
+		awaitingPlacement = null;
 		approved = replaying = null;
 		approvedPath = null;
 	}
@@ -54,6 +58,7 @@ internal static partial class HoeAuthority
 		if (waiting != null && Time.unscaledTime > deadline)
 		{
 			waiting = null;
+			awaitingPlacement = null;
 			Notice(Loc.T("HoeAuthority.Dirty_Hoe_received_no_confirmation_Action_canceled"));
 		}
 		expired.Clear();
@@ -167,6 +172,7 @@ internal static partial class HoeAuthority
 			packet == null || packet.Size() != 9 || !NetworkProtocol.TryReadHeader(packet) || packet.ReadInt() != request) return;
 		var commit = waiting;
 		waiting = null;
+		awaitingPlacement = null;
 		if (!packet.ReadBool() || !LandscapeTools.Enabled || Time.unscaledTime > deadline)
 		{
 			Notice(Loc.T("HoeAuthority.Server_denied_the_action_Check_settings_distance"));
@@ -210,9 +216,10 @@ internal static partial class HoeAuthority
 	}
 
 	[HarmonyPatch(typeof(Player), "TryPlacePiece"), HarmonyPrefix, HarmonyPriority(Priority.First)]
-	private static bool Authorize(Player __instance, Piece piece)
+	private static bool AllInOne_AuthorizeHoe(Player __instance, Piece piece, bool __runOriginal)
 	{
-		if (!piece || !Selection_Patches.IsHoeTable(__instance.m_buildPieces)) return true;
+		// HarmonyX still runs this prefix while the earlier material request is pending.
+		if (!__runOriginal || !piece || !Selection_Patches.IsHoeTable(__instance.m_buildPieces)) return true;
 		if (!LandscapeTools.Allowed(piece.name) || __instance != Player.m_localPlayer || !__instance.IsOwner() ||
 			!net || !__instance.m_placementGhost) return false;
 		if (replaying)
@@ -223,7 +230,12 @@ internal static partial class HoeAuthority
 		var point = __instance.m_placementGhost.transform.position;
 		float radius = Radius(piece);
 		int hash = piece.name.GetStableHashCode();
-		if (net.IsServer()) return Allowed(ZNet.GetUID(), IsPath(piece.name) ? Operation.Path : Operation.Place, point, radius, hash, 0, default);
+		if (net.IsServer())
+		{
+			if (Allowed(ZNet.GetUID(), IsPath(piece.name) ? Operation.Path : Operation.Place, point, radius, hash, 0, default)) return true;
+			Notice(Loc.T("HoeAuthority.Rules_or_ward_access_prevent_this_action"));
+			return false;
+		}
 		if (IsPath(piece.name)) return waiting == null && !approved;
 		if (waiting != null) return false;
 		if (piece.TryGetComponent(out ClutterBrush brush) && !brush.EraseMode && !Clutter_Patches.TryConsumePlaceClick()) return false;
@@ -234,6 +246,7 @@ internal static partial class HoeAuthority
 			approvedPoint = point;
 			approvedRadius = radius;
 		}, hash);
+		if (waiting != null) awaitingPlacement = piece;
 		return false;
 	}
 
@@ -244,7 +257,9 @@ internal static partial class HoeAuthority
 		{
 			if (TerrainReset_Patches.IsResetPiece(piece) || TerrainReset_Patches.CheckKeyHeld(LandscapeTools.GetToolModKey()))
 				return TerrainReset_Patches.PieceRadius(piece);
-			return Mathf.Max(0, operation.GetRadius() + LandscapeTools.lastTotalDelta);
+			float radius = Mathf.Max(0, operation.GetRadius() + LandscapeTools.lastTotalDelta);
+			return piece.name == LandscapeTools.RaisePiece && VoxelWorld.IsCarvedGroundAt(Player.m_localPlayer.m_placementGhost.transform.position)
+				? VoxelWorld.RaiseRadius(radius) : radius;
 		}
 		return 0;
 	}

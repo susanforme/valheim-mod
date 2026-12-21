@@ -31,20 +31,25 @@ internal static class LogisticsLocks
 	private static bool AutoStack(ItemDrop __instance) => !GroundStorage.WaitingForPlayerPickup(__instance) &&
 		!LogisticsAuthority.ReservedDropNear(__instance.transform.position);
 
-	// The receiving stack keeps its own spawn time. Exclude protected drops
-	// from the candidates too, so an older stack cannot absorb a fresh throw.
+	// The receiving stack keeps its own spawn time and player-drop flag. Never
+	// let natural loot inherit that flag or absorb food thrown for taming.
 	[HarmonyTranspiler, HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.AutoStackItems))]
-	private static IEnumerable<CodeInstruction> StackCandidates(IEnumerable<CodeInstruction> instructions)
+	private static IEnumerable<CodeInstruction> AllInOne_StackCandidates(IEnumerable<CodeInstruction> instructions)
 	{
 		foreach (var op in instructions)
 		{
 			yield return op;
 			if (op.operand is MethodInfo { Name: "GetComponent" } method && method.ReturnType == typeof(ItemDrop))
-				yield return new CodeInstruction(OpCodes.Call, new System.Func<ItemDrop, ItemDrop>(StackCandidate).Method);
+			{
+				yield return new CodeInstruction(OpCodes.Ldarg_0);
+				yield return new CodeInstruction(OpCodes.Call, new System.Func<ItemDrop, ItemDrop, ItemDrop>(StackCandidate).Method);
+			}
 		}
 	}
 
-	private static ItemDrop StackCandidate(ItemDrop drop) => GroundStorage.WaitingForPlayerPickup(drop) ? null : drop;
+	private static ItemDrop StackCandidate(ItemDrop drop, ItemDrop receiver) =>
+		!drop || GroundStorage.WaitingForPlayerPickup(drop) ||
+		GroundStorage.IsPlayerDrop(drop) != GroundStorage.IsPlayerDrop(receiver) ? null : drop;
 
 	[HarmonyPostfix, HarmonyPatch(typeof(ItemDrop), nameof(ItemDrop.CanPickup))]
 	private static void CanPickup(ItemDrop __instance, ref bool __result)

@@ -325,6 +325,13 @@ Check(meals.Reserve(12, 112, automatic: true, 30), "Stale reservation after a wo
 Check(!AllInOne.Domestication.FeedingSchedule<int>.Hungry(100_000_000, 0, 10f), "Boundary allowed duplicate feed.");
 Check(AllInOne.Domestication.FeedingSchedule<int>.Hungry(100_000_001, 0, 10f), "Due feeding blocked.");
 Check(!AllInOne.Domestication.FeedingSchedule<int>.Hungry(100_000_001, long.MinValue, 10f), "Invalid timestamp accepted.");
+Check(!AllInOne.Domestication.FeedingSchedule<int>.HasMeal(1_000_000_000, 0) &&
+    !AllInOne.Domestication.FeedingSchedule<int>.HasMeal(1_000_000_000, 1_000_000_001) &&
+    AllInOne.Domestication.FeedingSchedule<int>.HasMeal(1_000_000_000, 1_000_000_000),
+    "Missing or future meals must not start taming and a fresh meal must count.");
+Check(AllInOne.Domestication.FeedingSchedule<int>.Hungry(100_000_000, 0, 600f, wild: true) &&
+    !AllInOne.Domestication.FeedingSchedule<int>.Hungry(100_000_000, 1, 600f, wild: true),
+    "Wild animals need a first meal even before the world's first feeding interval expires.");
 Console.WriteLine("Manual and automatic feeding share hunger and reservation rules.");
 
 Settings.Ready = true;

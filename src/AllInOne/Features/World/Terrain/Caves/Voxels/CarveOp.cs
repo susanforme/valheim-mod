@@ -65,6 +65,11 @@ internal struct CarveOp
 
 	public float FloorHeight;
 
+	// New grading requests must agree on the affected floor. Saved operations
+	// keep their original FloorHeight when replayed.
+	internal readonly float GradeFloor(float spacing) =>
+		Type == (byte)VoxelOpType.Raise && Depth > 0f ? Point.y - spacing : float.NegativeInfinity;
+
 	public Key DedupKey => new Key(Id, Point);
 
 	public bool IsCarve

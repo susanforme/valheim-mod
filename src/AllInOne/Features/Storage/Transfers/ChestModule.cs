@@ -98,8 +98,12 @@ namespace AllInOne.MultiUser
 			// TakeAll claims ownership and moves every stack. It cannot be
 			// granted like an ordinary shared view or overlap a pending transfer.
 			if (!transferring && (!sharing || !box.IsInUse() && !(box.m_wagon && box.m_wagon.InUse()))) return true;
-			if (sharing) ZDOMan.instance.ForceSendZDO(sender, record.m_uid);
-			box.m_nview.InvokeRPC(sender, response, sharing);
+			if (sharing)
+			{
+				ZDOMan.instance.ForceSendZDO(sender, record.m_uid);
+				box.m_nview.InvokeRPC(sender, response, true);
+			}
+			else ChestRequests.Deny(box.m_nview, sender, response, "$aio_chest_busy");
 			return false;
 		}
 	}

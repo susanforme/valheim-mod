@@ -39,6 +39,7 @@ internal partial class VoxelZone
 
     internal static void CompareReplay()
     {
+        CheckCaveRaise();
         var random = new System.Random(586);
         var log = new List<CarveOp>();
         for (int i = 0; i < 1200; i++)
@@ -96,5 +97,30 @@ internal partial class VoxelZone
         Compare(Replay(true));
         Checks.Benchmark("1200 mixed cave edits", () => Replay(false), () => Replay(true));
         System.Console.WriteLine("Mixed cave replay: density bytes, changed columns and rim marks match.");
+    }
+
+    private static void CheckCaveRaise()
+    {
+        foreach (byte shape in new byte[] { 0, 1 })
+        {
+            var zone = new VoxelZone();
+            zone.EnsureDensity();
+            int Center(int height) => ((height + 30) * zone.NZ + 33) * zone.NX + 33;
+            // Two stacked tunnels below an intact surface at y=2. Click the upper floor at y=-3.5.
+            foreach (int y in new[] { -8, -7, -6, -3, -2, -1 }) zone.Density[Center(y)] = -1;
+            zone.Density[Center(-4)] = 1;
+            var raise = new CarveOp
+            {
+                Type = (byte)VoxelOpType.Raise, Shape = shape, Radius = 3, Depth = 1, Power = .1f,
+                Point = new Vector3(0, -3.5f, 0), FloorHeight = float.NegativeInfinity
+            };
+            raise.FloorHeight = raise.GradeFloor(1f);
+            if (raise.FloorHeight != -4.5f) throw new Exception("Raise did not bind the clicked floor");
+            if (!zone.WouldChange(raise)) throw new Exception("Underground raise skipped");
+            zone.CarveDensity(raise, false);
+            if (zone.Density[Center(-3)] <= 0 || zone.Density[Center(-2)] >= 0 ||
+                zone.Density[Center(-6)] != -1 || zone.Density[Center(2)] != 0)
+                throw new Exception("Raise missed the floor or filled another storey");
+        }
     }
 }

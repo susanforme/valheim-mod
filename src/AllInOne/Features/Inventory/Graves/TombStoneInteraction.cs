@@ -267,9 +267,10 @@ public static class TombStoneInteraction
 	private static class Character_CheckDeath_OnDeathWrapping
 	{
 		[HarmonyPriority(800)]
-		private static void Prefix(Character __instance)
+		[HarmonyPrefix]
+		private static void AllInOne_PrepareGrave(Character __instance)
 		{
-			if (Slots.IsValidPlayer(__instance) && !__instance.IsDead() && __instance.GetHealth() <= 0f)
+			if (Slots.IsValidPlayer(__instance) && !__instance.IsDead() && __instance.GetHealth() <= 0f && !TeamRevival.Held(__instance))
 			{
 				OnDeathPrefix((Player)__instance);
 			}

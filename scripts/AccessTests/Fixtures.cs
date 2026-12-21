@@ -110,6 +110,8 @@ class Player : UnityEngine.Object
     public long Id = 42;
     public long GetPlayerID()=>Id;
     public bool IsDead()=>false;
+    public float Health = 100;
+    public float GetHealth()=>Health;
 }
 class UserInfo
 {

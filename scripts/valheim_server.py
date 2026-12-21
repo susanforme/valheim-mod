@@ -1,5 +1,6 @@
 """Run the AllInOne Release build in a disposable local Linux dedicated server."""
 from contextlib import contextmanager
+import configparser
 import hashlib
 import json
 from pathlib import Path
@@ -78,11 +79,11 @@ def stage(work, manifest):
     (bep / "plugins").mkdir(parents=True)
     (bep / "patchers").mkdir()
     # ConfigurationManager requires ConditionalConfigSync. The bundled world
-    # spawn rules also reference four MonsterLabZ prefabs after world generation.
+    # spawn rules and MonsterLabZ both control natural spawns.
     profile = json.loads((ROOT / "profiles/valheim.json").read_text())
     versions = {m["name"]: m["version"] for m in profile["mods"] if m.get("enabled")}
     deps = list(manifest["dependencies"])
-    for name in ("shudnal-ConditionalConfigSync", "MonsterLabZFix-MonsterLabZ"):
+    for name in ("shudnal-ConditionalConfigSync", "MonsterLabZFix-MonsterLabZ", "Smoothbrain-CreatureLevelAndLootControl"):
         deps.append(f"{name}-{versions[name]}")
     for dep in dict.fromkeys(deps):
         if not re.fullmatch(r"\w+-\w+-\d+\.\d+\.\d+", dep):
@@ -106,11 +107,19 @@ def stage(work, manifest):
     shutil.copy(build / "AllInOne.dll", bep / "plugins")
     shutil.copy(build / "AllInOne.Preloader.dll", bep / "patchers")
     (bep / "config/Anonymous.AllInOne.cfg").write_text("[Display.Menu]\nLogLevel = Info\n")
-    # Exercise the pack's two production presets through the normal defaults loader.
-    production = profile["configs"]["Anonymous.AllInOne.defaults.cfg"]["Production"]
+    # Exercise the actual pack presets through the normal defaults loader.
+    defaults = profile["configs"]["Anonymous.AllInOne.defaults.cfg"]
+    production = defaults["Production"]
+    death = defaults["Death"]
     rates = {key: production[key] for key in ("ProductionCapacity", "ProductionSpeed")}
     (bep / "config/Anonymous.AllInOne.defaults.cfg").write_text(
-        "[Production]\n" + "".join(f"{key} = {value}\n" for key, value in rates.items()))
+        "[Production]\n" + "".join(f"{key} = {value}\n" for key, value in rates.items()) +
+        "[Death]\n" + "".join(f"{key} = {str(value).lower()}\n" for key, value in death.items()) +
+        "[World.Spawning]\nRules = " + defaults["World.Spawning"]["Rules"] + "\n")
+    for filename in ("MonsterLabZ.cfg", "org.bepinex.plugins.creaturelevelcontrol.cfg"):
+        (bep / "config" / filename).write_text("".join(
+            f"[{name}]\n" + "".join(f"{key} = {value}\n" for key, value in section.items())
+            for name, section in profile["configs"][filename].items()))
     if docker("info", "--format", "{{.Architecture}}") in ("arm64", "aarch64"):
         shutil.copy(Path(__file__).with_name("mono-map.c"), payload)
     return payload, rates
@@ -145,6 +154,40 @@ def check_errors(output):
         raise SystemExit(f"Server reported {len(failures)} errors:\n" + "\n".join(failures[:10]))
 
 
+def verify_spawns(cid, config):
+    settings = configparser.ConfigParser(interpolation=None, strict=False)
+    settings.read_string(config)
+    # BepInEx escapes quotes inside string values when saving the live file.
+    rules = json.loads(settings["World.Spawning"]["Rules"].replace(r'\"', '"'))
+    enabled = {row["PrefabName"]: row.get("Enabled", True) for row in rules.values()}
+    if not settings.getboolean("World.Spawning", "Enabled") or not enabled.get("ML_BlueMistile_Passive"):
+        raise SystemExit("Expected the Mistlands Blue Mistile spawn to remain enabled")
+    for name in ("ForestSpider", "FrostSpider", "FrigidSpider"):
+        if enabled.get(name) is not False:
+            raise SystemExit(f"Expected disabled AllInOne spawn for {name}")
+    monsters = configparser.ConfigParser(interpolation=None, strict=False)
+    monsters.read_string(docker("exec", cid, "cat", "BepInEx/config/MonsterLabZ.cfg"))
+    for name in ("enemy_jumpingspider", "enemy_treespider"):
+        # Unbound sections survive a save too. Only registered entries have a biome.
+        if monsters.get(name, "Biome", fallback=None) != "Meadows" or monsters[name]["Spawn"] != "Disabled":
+            raise SystemExit(f"Expected registered, disabled MonsterLabZ spawn for {name}")
+    print("Dedicated spider spawn settings and Blue Mistile verified.")
+
+
+def verify_loot(cid):
+    config = docker("exec", cid, "cat", "BepInEx/config/org.bepinex.plugins.creaturelevelcontrol.cfg")
+    settings = configparser.ConfigParser(interpolation=None, strict=False)
+    settings.read_string(config)
+    section = settings["3 - Loot"]
+    for key, expected in (("Loot system to be used", "Linear"),
+                          ("Chance for additional loot per star for creatures", "100"),
+                          ("Chance for additional loot per star for bosses", "100")):
+        # Orphan keys keep their input values but do not have a generated description.
+        if section.get(key) != expected or not re.search(r"^#.*\n" + re.escape(key) + r"\s*=", config, re.MULTILINE):
+            raise SystemExit(f"Missing or unexpected registered CLLC setting: {key}")
+    print("Dedicated linear loot and per-star chances verified.")
+
+
 def verify(cid, manifest, rates, reloading=False):
     version = manifest["version_number"]
     required = [
@@ -166,6 +209,20 @@ def verify(cid, manifest, rates, reloading=False):
             raise SystemExit(f"Server stopped or timed out. Missing: {missing}")
         if not missing:
             config = docker("exec", cid, "cat", "BepInEx/config/Anonymous.AllInOne.cfg")
+            verify_spawns(cid, config)
+            verify_loot(cid)
+            if not re.search(r"^InstantLootDrop *= *true\s*$", config, re.MULTILINE):
+                raise SystemExit("Dedicated instant loot default missing or disabled")
+            for key, value in (("WildHighlight", "true"), ("WildHighlightRange", "15"), ("WildHighlightKey", "LeftAlt")):
+                if not re.search(rf"^{key} *= *{value}\s*$", config, re.MULTILINE):
+                    raise SystemExit(f"Missing or unexpected wilderness highlight default for {key}")
+            print("Dedicated wilderness highlight defaults verified.")
+            for key, value in (("TeamRescue", "true"), ("RescueContributionPercent", "50"),
+                               ("ReviveHealthPercent", "50"),
+                               ("WoundedSeconds", "30"), ("InterruptOnDamage", "false")):
+                if not re.search(rf"^{key} *= *{value}\s*$", config, re.MULTILINE):
+                    raise SystemExit(f"Dedicated rescue preset mismatch for {key}")
+            print("Dedicated rescue verified: 50% health, 30s wounded, damage does not interrupt.")
             for key, value in rates.items():
                 match = re.search(rf"^{key}\s*=\s*([\d.]+)\s*$", config, re.MULTILINE)
                 if not match or float(match.group(1)) != value:

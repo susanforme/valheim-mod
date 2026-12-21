@@ -20,7 +20,7 @@ namespace Magic_Supremacy;
 
 [BepInDependency("Azumatt.AzuExtendedPlayerInventory", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
-[BepInPlugin("Dreanegade.Magic_Supremacy", "Magic_Supremacy", "3.1.10")]
+[BepInPlugin("Dreanegade.Magic_Supremacy", "Magic_Supremacy", "3.1.11")]
 public class Magic_SupremacyPlugin : BaseUnityPlugin
 {
 	public enum Toggle
@@ -44,7 +44,7 @@ public class Magic_SupremacyPlugin : BaseUnityPlugin
 	}
 
 	internal const string ModName = "Magic_Supremacy";
-	internal const string ModVersion = "3.1.10";
+	internal const string ModVersion = "3.1.11";
 	internal const string Author = "Dreanegade";
 	private const string ModGUID = "Dreanegade.Magic_Supremacy";
 	private readonly Harmony _harmony = new Harmony("Dreanegade.Magic_Supremacy");
@@ -56,9 +56,9 @@ public class Magic_SupremacyPlugin : BaseUnityPlugin
 	internal static readonly ConfigSync ConfigSync = new ConfigSync("Dreanegade.Magic_Supremacy")
 	{
 		DisplayName = "Magic_Supremacy",
-		CurrentVersion = "3.1.10",
+		CurrentVersion = "3.1.11",
 		ModRequired = true,
-		MinimumRequiredVersion = "3.1.10"
+		MinimumRequiredVersion = "3.1.11"
 	};
 	private static ConfigEntry<Toggle> _serverConfigLocked = null;
 	private static ConfigEntry<Toggle> _recipeIsActiveConfig = null;

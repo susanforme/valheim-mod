@@ -183,6 +183,30 @@ namespace AllInOne
 				ZNet.instance.Server = Settings.Dedicated = true;
 				BaseStock.Tick();
 			}
+			// A joining player sends a material request just before the new
+			// owner revision reaches their warehouse. The contents did not move.
+			Channel.Entries.Add(remote, new());
+			reserve = false;
+			var delayed = Request(remote, 1, (a,1)).packet;
+			int quoted = a.OwnerRevision;
+			++a.OwnerRevision;
+			require(BaseStock.WithdrawalOwner(remote, a, quoted, remote.User) &&
+				!BaseStock.WithdrawalOwner(remote, a, quoted, first.User) &&
+				!BaseStock.WithdrawalOwner(first, a, quoted, first.User), "Wrong viewer accepted before an owner push");
+			Flush();
+			OnIntent(remote, delayed);
+			require(remote.Results.Count == 0, "Ownership-only push rejected the joiner's in-flight material order");
+			LogisticsAuthority.Complete();
+			delayed.SetPos(0);
+			OnIntent(remote, delayed);
+			require(remote.Results.SequenceEqual([true]) && a.Count == 0, "Handoff lost or duplicated the debit");
+			require(!BaseStock.WithdrawalOwner(remote, a, quoted, remote.User), "Stale handoff accepted changed contents");
+			Deliver();
+			a.Count = 1;
+			Flush();
+			Deliver();
+			require(!BaseStock.WithdrawalOwner(remote, a, quoted, remote.User), "Replenishment revived an old ownership quote");
+			Console.WriteLine("Joiner withdrawal across owner changes, replay, stale inventory and viewer checks passed.");
 			ZNet.instance.Server = Settings.Dedicated = true;
 			foreach (var subscriber in new[] { ZRpc.Neighbor, ZRpc.Outside })
 			{

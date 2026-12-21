@@ -7,6 +7,8 @@ namespace AllInOne.Signs;
 // inventory owner may run the native UseItem callback, once, after authorization.
 internal static class SignAuthority
 {
+	private const float UseRange = 6f;
+
 	private sealed class Connection
 	{
 		internal int Last;
@@ -61,6 +63,7 @@ internal static class SignAuthority
 		if (assign && !SignModule.Active || !assign && !quick) return;
 		var view = target.GetComponentInParent<ZNetView>();
 		if (!view || !view.IsValid()) { Notify(Loc.T("SignAuthority.Target_network_object_not_ready")); return; }
+		if (view.GetComponent<LocationProxy>() && !(target is OfferingBowl)) return;
 		var zdo = view.GetZDO();
 		int expected = assign ? zdo.GetInt(ZDOVars.s_itemPrefab) : 0;
 		var intent = new Intent
@@ -123,10 +126,13 @@ internal static class SignAuthority
 			quick && !SignModule.QuickUse || !quick && !assign || assign && !SignModule.Active ||
 			!WorldAccess.PlayerFor(sender, out var playerId, out var position)) return false;
 		var target = ZDOMan.instance.GetZDO(id);
-		if (target == null || !target.IsValid() || !((position - target.GetPosition()).sqrMagnitude <= 36f)) return false;
+		if (target == null || !target.IsValid()) return false;
 		var prefab = ZNetScene.instance.GetPrefab(target.GetPrefab());
 		var item = ObjectDB.instance.GetItemPrefab(hash)?.GetComponent<ItemDrop>();
-		if (!item || !prefab || !WorldAccess.CanChange(target, playerId)) return false;
+		if (!item || !prefab) return false;
+		if (!assign && prefab.GetComponent<LocationProxy>())
+			return AllowOffering(target, item, position, playerId);
+		if (!WorldAccess.Within(position, target.GetPosition(), UseRange) || !WorldAccess.CanChange(target, playerId)) return false;
 		if (!assign)
 		{
 			var chest = prefab.GetComponent<Container>();
@@ -142,6 +148,31 @@ internal static class SignAuthority
 		target.Set(ZDOVars.s_itemPrefab, expected == hash ? 0 : hash);
 		ZDOMan.instance.ForceSendZDO(id);
 		return true;
+	}
+
+	// The proxy prefab is empty. Resolve its altar from the server's location
+	// asset even when the player's zone has no live instance on the server.
+	private static bool AllowOffering(ZDO target, ItemDrop item, Vector3 position, long playerId)
+	{
+		var zones = ZoneSystem.instance;
+		if (!zones) return false;
+		var location = zones.GetLocation(target.GetInt(ZDOVars.s_location));
+		if (location == null || !BossLocator.IsBossAltar(location.m_prefabName) || !location.m_prefab.IsValid ||
+			!WorldAccess.Within(position, target.GetPosition(), location.m_exteriorRadius + UseRange)) return false;
+
+		var reference = location.m_prefab;
+		reference.Load();
+		try
+		{
+			var root = reference.Asset;
+			var bowl = root ? root.GetComponentInChildren<OfferingBowl>(true) : null;
+			if (!bowl || bowl.m_useItemStands || !bowl.m_bossItem || bowl.GetComponentInParent<ZNetView>(true) ||
+				bowl.m_bossItem.m_itemData.m_shared.m_name != item.m_itemData.m_shared.m_name) return false;
+			var offset = root.transform.InverseTransformPoint(bowl.transform.position);
+			var point = target.GetPosition() + target.GetRotation() * offset;
+			return WorldAccess.Within(position, point, UseRange) && WorldAccess.CanChange(point, playerId);
+		}
+		finally { reference.Release(); }
 	}
 
 	private static void Reply(ZRpc rpc, ZPackage packet)

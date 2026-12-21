@@ -22,6 +22,7 @@ namespace AllInOne.TerrainTools;
 internal static partial class LandscapeTools
 {
 	internal const string PluginGUID = "MagicMike.MyDirtyHoe";
+	internal const string RaisePiece = "mm_raise";
 	internal static ConfigFile ConfigFile => Settings.File;
 	internal static bool Enabled => Settings.Ready && LandscapeSettings.modEnabled.Value;
 	public static AssetBundle dirtyhoe;

@@ -123,12 +123,34 @@ static class GameCompatibility
     {
         const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
         MethodInfo Method(string type, string name) => plugin.GetType("AllInOne." + type, true).GetMethod(name, flags);
+        var serverPatch = Method("AllInOnePlugin", "ServerPatch");
+        foreach (var (type, expected) in new[] { ("RescueEnemies", true), ("TeamRevival", false), ("InstantLoot", true) })
+            if (!expected.Equals(serverPatch.Invoke(null, [plugin.GetType("AllInOne." + type, true)])))
+                throw new Exception("Incorrect dedicated patch scope for " + type);
+        var request = (ZPackage)Method("NetworkProtocol", "CreatePacket").Invoke(null, null);
+        var actor = new ZDOID(123, 5u);
+        request.Write(actor);
+        request.Write((byte)1);
+        request.Write(0L);
+        request.Write(1L);
+        request.SetPos(0);
+        if (request.Size() != 33 || Method("NetworkProtocol", "TryReadHeader").Invoke(null, [request]) is not true ||
+            request.ReadLong() != actor.UserID || request.ReadUInt() != actor.ID)
+            throw new Exception("Rescue request does not match the installed ZPackage encoding.");
         var owns = Method("CommunityPatch.StreamingDiagnostics", "Owns");
         foreach (var (type, debugOnly) in new[] {
             ("WorldFrameTimings", true), ("SceneAwakeTimings", true), ("Client.CloneCallbacks", true),
             ("SpawnZoneBudget", false), ("SceneCreation", false), ("PartyLookup", false) })
             if ((bool)owns.Invoke(null, new object[] { plugin.GetType("AllInOne.CommunityPatch." + type, true) }) != debugOnly)
                 throw new Exception("Incorrect registration scope for " + type);
+        var taming = plugin.GetType("AllInOne.Domestication.TameManager", true);
+        var drops = plugin.GetType("AllInOne.Logistics.LogisticsLocks", true);
+        if (Method("TamingDomain", "IsServerPatch").Invoke(null, [taming]) is not true ||
+            Method("StorageDomain", "IsServerPatch").Invoke(null, [drops]) is not true ||
+            !Method("Logistics.LogisticsLocks", "PlayerDrop").IsDefined(typeof(HarmonyPostfix)) ||
+            new[] { "AllInOne_CheckHunger", "AllInOne_CanConsume", "AllInOne_CanTame" }.Any(name =>
+                !taming.GetMethod(name, flags).IsDefined(typeof(HarmonyPrefix))))
+            throw new Exception("Wild feeding and player-drop tracking must run on dedicated servers.");
         var stock = plugin.GetType("AllInOne.Logistics.StockEvents", true);
         if (Method("StorageDomain", "IsServerPatch").Invoke(null, [stock]) is not true ||
             !Method("Logistics.StockEvents", "AllInOne_Removing").IsDefined(typeof(HarmonyPrefix)) ||
@@ -436,7 +458,8 @@ static class GameCompatibility
         Verify(typeof(Player), "AutoPickup", "InventoryFeatures.InventoryInteraction+Player_AutoPickup_PreventAutoPickupInExtraSlots", "Transpiler", "CanAdd", "Weight");
         Verify(typeof(Humanoid), "Pickup", "InventoryFeatures.InventoryInteraction+Humanoid_Pickup", "AllInOne_Pickup", "AddItem");
         Verify(typeof(WearNTear), "UpdateSupport", "CommunityPatch.SupportPairs", "Transpiler", "Evaluate");
-        Verify(typeof(ItemDrop), "AutoStackItems", "Logistics.LogisticsLocks", "StackCandidates", "StackCandidate");
+        Verify(typeof(ItemDrop), "AutoStackItems", "Logistics.LogisticsLocks", "AllInOne_StackCandidates", "StackCandidate");
+        Verify(typeof(MonsterAI), "FindClosestConsumableItem", "Domestication.TameManager", "AllInOne_GroundFood", "FoodCandidate");
         Verify(typeof(WearNTear), "Start", "CommunityPatch.SupportGroups", "Attach", "Add");
         Verify(typeof(WearNTear), "OnDestroy", "CommunityPatch.SupportGroups", "Detach", "Remove");
         Verify(typeof(Fermenter), "DelayedTap", "Stations.FermenterPatch", "DelayedTapTranspiler", "DepositToContainers");

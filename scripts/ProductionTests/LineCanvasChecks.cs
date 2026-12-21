@@ -22,6 +22,13 @@ internal static class LineCanvasChecks
             "Separate lines and unconnected stations must occupy distinct rows.");
         var empty = new LineCanvasLayout([], [], true);
         check(empty.Slots.Count == 0 && empty.Height == 0, "Empty line has content.");
+        layout = new LineCanvasLayout([1, 2, 3], [(0, 1), (1, 2), (2, 0)], true);
+        check(layout.Links.Count == 3 && layout.Width == 3 && layout.ReturnRows.Count == 1 &&
+            layout.ReturnRows.TryGetValue(2, out var wood) && wood > 0 && wood < layout.Slots[0].Row,
+            "The chest-to-kiln return must have space for the wood icon above the smelter.");
+        layout = new LineCanvasLayout([1, 2, 3], [(0, 1), (1, 2), (2, 0), (2, 1)], true);
+        check(layout.ReturnRows.Count == 2 && layout.ReturnRows[2] != layout.ReturnRows[3],
+            "Wood and ore return arrows overlap when one chest supplies both stations.");
         foreach (int n in new[] { 100, 500, 1000 })
         {
             var parallel = new List<(int, int)>();

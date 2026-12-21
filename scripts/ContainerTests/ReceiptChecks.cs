@@ -32,6 +32,7 @@ internal static class SaveKeys
 }
 internal partial class ZDO
 {
+	internal bool Persistent = true;
 	internal int OwnerRevision;
 	internal long Stamp;
 	internal long GetLong(string key) => key == SaveKeys.LogisticsLease ? Stamp : throw new Exception(key);

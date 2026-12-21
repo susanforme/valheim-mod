@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AllInOne.Terrain.Caves.Voxels;
 using BepInEx.Configuration;
 using HarmonyLib;
 using Jotunn;
@@ -12,36 +13,23 @@ internal class TerrainReset_Patches
 	[HarmonyPatch(typeof(TerrainOp), "Awake")]
 	private static class TerrainOp_Patch
 	{
-		private static void Prefix(TerrainOp __instance)
+		// Resolve the selected radius before the cave patch converts the click to a voxel edit.
+		[HarmonyPrefix, HarmonyPriority(Priority.High)]
+		private static void AllInOne_PrepareHoeOperation(TerrainOp __instance)
 		{
-			if (Settings.Dedicated || !LandscapeTools.Enabled || !TerrainOP_Registry_Patches.IsOurs(__instance))
+			if (TerrainOp.m_forceDisableTerrainOps || Settings.Dedicated || !LandscapeTools.Enabled || !TerrainOP_Registry_Patches.IsOurs(__instance))
 			{
 				return;
 			}
-			if (__instance.m_settings.m_level)
-			{
-				__instance.m_settings.m_levelRadius += LandscapeTools.lastTotalDelta;
-				if (LandscapeSettings.toolShape.Value == LandscapeSettings.Shape.Circle)
-				{
-					__instance.m_settings.m_square = false;
-				}
-				else
-				{
-					__instance.m_settings.m_square = true;
-				}
-			}
-			if (__instance.m_settings.m_raise)
-			{
-				__instance.m_settings.m_raiseRadius += LandscapeTools.lastTotalDelta;
-			}
-			if (__instance.m_settings.m_smooth)
-			{
-				__instance.m_settings.m_smoothRadius += LandscapeTools.lastTotalDelta;
-			}
-			if (__instance.m_settings.m_paintCleared)
-			{
-				__instance.m_settings.m_paintRadius += LandscapeTools.lastTotalDelta;
-			}
+			var source = __instance.m_settings;
+			float delta = LandscapeTools.lastTotalDelta;
+			bool reset = CheckKeyHeld(LandscapeTools.GetToolModKey());
+			if (!reset && source.m_raise && source.m_raiseDelta > 0 && VoxelWorld.IsCarvedGroundAt(__instance.transform.position))
+				delta = VoxelWorld.RaiseRadius(source.m_raiseRadius + delta) - source.m_raiseRadius;
+			var settings = __instance.m_settings = Radius_Patches.WithDelta(source, delta);
+			if (settings.m_level) settings.m_square = LandscapeSettings.toolShape.Value != LandscapeSettings.Shape.Circle;
+			// Reset is handled in ApplyOperation. It must not first fill the cave.
+			if (reset) settings.m_raise = false;
 		}
 	}
 

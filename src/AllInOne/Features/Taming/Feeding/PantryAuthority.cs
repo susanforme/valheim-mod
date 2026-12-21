@@ -81,9 +81,10 @@ internal static class PantryAuthority
 		var prefab = ZNetScene.instance.GetPrefab(chest.GetPrefab());
 		if (!species || !species.TryGetComponent(out MonsterAI ai) ||
 			!prefab || !prefab.TryGetComponent(out Container box) || !PantryModule.ChestType(box)) return false;
-		float duration = TameModule.FedDuration(species, animal.GetBool(ZDOVars.s_tamed));
+		bool tamed = animal.GetBool(ZDOVars.s_tamed);
+		float duration = TameModule.FedDuration(species, tamed);
 		long last = animal.GetLong(ZDOVars.s_tameLastFeeding);
-		if (!FeedingSchedule<ZDOID>.Hungry(ZNet.instance.GetTime().Ticks, last, duration)) return false;
+		if (!FeedingSchedule<ZDOID>.Hungry(ZNet.instance.GetTime().Ticks, last, duration, wild: !tamed)) return false;
 
 		// Server-owned AI has no player identity and may only use public, unwarded chests.
 		long player = 0;

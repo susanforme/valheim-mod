@@ -210,7 +210,8 @@ internal partial class VoxelZone
 		for (int i = minY; i <= maxY; i++)
 		{
 			float num2 = Origin.y + (float)i * 1f;
-			if (isCarve && num2 < operation.FloorHeight) continue;
+			if (num2 < operation.FloorHeight && (isCarve ||
+				operation.Type == (byte)VoxelOpType.Raise && operation.Depth > 0f)) continue;
 			for (int j = minZ; j <= maxZ; j += stride)
 			{
 				float num3 = Origin.z + (float)j * HorizontalSpacing;

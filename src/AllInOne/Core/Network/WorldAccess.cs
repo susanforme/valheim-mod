@@ -69,7 +69,8 @@ internal static class WorldAccess
 		if (!Settings.Ready || !net || net.HaveStopped) return false;
 		if (sender == ZNet.GetUID())
 		{
-			if (Settings.Dedicated || !Player.m_localPlayer || Player.m_localPlayer.IsDead()) return false;
+			if (Settings.Dedicated || !Player.m_localPlayer || Player.m_localPlayer.IsDead() ||
+				!(Player.m_localPlayer.GetHealth() > 0)) return false;
 			position = Player.m_localPlayer.transform.position;
 			id = Player.m_localPlayer.GetPlayerID();
 			return id != 0 && WorldRange.Near(position.x, position.y, position.z, 100000f);
@@ -79,7 +80,14 @@ internal static class WorldAccess
 
 	// Keep the character used for the identity check. Consumers can inspect equipment
 	// and placement on this same record without a second ZDO lookup.
-	internal static bool RemotePlayer(ZNetPeer peer, out long id, out Vector3 position, out ZDO character)
+	internal static bool RemotePlayer(ZNetPeer peer, out long id, out Vector3 position, out ZDO character) =>
+		RemoteCharacter(peer, out id, out position, out character, allowZero: false);
+
+	// Only the rescue authority may resolve a character waiting at zero health.
+	internal static bool RescueCharacter(ZNetPeer peer, out long id, out Vector3 position, out ZDO character) =>
+		RemoteCharacter(peer, out id, out position, out character, allowZero: true);
+
+	private static bool RemoteCharacter(ZNetPeer peer, out long id, out Vector3 position, out ZDO character, bool allowZero)
 	{
 		id = 0;
 		position = default;
@@ -87,10 +95,11 @@ internal static class WorldAccess
 		var net = ZNet.instance;
 		return Settings.Ready && net && net.IsServer() && !net.HaveStopped && peer != null &&
 			peer.m_uid != ZNet.GetUID() && ReferenceEquals(net.GetPeer(peer.m_uid), peer) &&
-			ResolveCharacter(peer, peer.m_uid, out id, out position, out character);
+			ResolveCharacter(peer, peer.m_uid, out id, out position, out character, allowZero);
 	}
 
-	private static bool ResolveCharacter(ZNetPeer peer, long sender, out long id, out Vector3 position, out ZDO result)
+	private static bool ResolveCharacter(ZNetPeer peer, long sender, out long id, out Vector3 position, out ZDO result,
+		bool allowZero = false)
 	{
 		id = 0;
 		position = default;
@@ -102,7 +111,7 @@ internal static class WorldAccess
 		var prefab = ZNetScene.instance.GetPrefab(character.GetPrefab());
 		if (!prefab || !prefab.TryGetComponent<Player>(out _)) return false;
 		float health = character.GetFloat(ZDOVars.s_health, 1f);
-		if (!(health > 0) || !WorldRange.Finite(health)) return false;
+		if (!WorldRange.Finite(health) || !(health > 0 || allowZero && health == 0)) return false;
 		// A late or stale PlayerID message must not grant the permissions of
 		// a different character. Some peers only populate the character ZDO.
 		long actor = character.GetLong(ZDOVars.s_playerID);

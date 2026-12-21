@@ -106,7 +106,6 @@ internal static partial class CraftFromContainers
 		var slots = new HashSet<(ZDOID, Vector2i)>();
 		var area = BaseDetection.At(position);
 		if (!area.Inside) return false;
-		string prefix = user.ToString("X16");
 		for (int i = 0; i < count; ++i)
 		{
 			var row = new Withdrawal { Id = packet.ReadZDOID(), Owner = packet.ReadInt(), Quality = packet.ReadInt(),
@@ -115,8 +114,7 @@ internal static partial class CraftFromContainers
 			var item = ChestOrder.ReadItem(packet);
 			if (item == null || item.m_shared.m_questItem || item.m_worldLevel < Game.m_worldLevel ||
 				amount < 1 || amount > item.m_stack || !slots.Add((row.Id, item.m_gridPos)) ||
-				row.Token.Length != 48 || !row.Token.StartsWith(prefix, StringComparison.Ordinal) ||
-				!Guid.TryParseExact(row.Token.Substring(16), "N", out _) || !tokens.Add(row.Token)) return false;
+				!ChestResult.ValidTicket(row.Token, user) || !tokens.Add(row.Token)) return false;
 			row.Order = new ChestOrder { Kind = ActionKind.Take, Expected = item, Amount = amount, Slot = item.m_gridPos };
 			if (!boxes.TryGetValue(row.Id, out var box))
 			{
@@ -124,7 +122,7 @@ internal static partial class CraftFromContainers
 				if (!Eligible(box, area, user) || !box.AllowsTransfer) return false;
 				boxes.Add(row.Id, box);
 			}
-			if (box.Record.OwnerRevision != row.Owner) return false;
+			if (!BaseStock.WithdrawalOwner(rpc, box.Record, row.Owner, user)) return false;
 			rows.Add(row);
 		}
 		if (packet.GetPos() != packet.Size() || !WithinCosts(rows, costs, level, alternative && !pullOnly)) return false;

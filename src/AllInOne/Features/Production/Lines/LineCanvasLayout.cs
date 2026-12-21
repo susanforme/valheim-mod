@@ -19,14 +19,16 @@ internal sealed class LineCanvasLayout
             if (a != b) b.parent = a;
         }
 
-        internal int Column, Pending, Top;
-        internal float Row;
+        internal int Column, Pending;
+        internal float Top, Row;
     }
 
     internal readonly List<Slot> Slots = new();
     internal readonly List<(int From, int To, int Edge)> Links = new();
     internal readonly int[] Index;
-    internal int Width, Height;
+    internal int Width;
+    internal float Height;
+    internal readonly Dictionary<int, float> ReturnRows = new();
 
     internal LineCanvasLayout(int[] prefabs, List<(int From, int To)> edges, bool fold)
     {
@@ -113,9 +115,25 @@ internal sealed class LineCanvasLayout
         }
         // Center fan-outs within their own connected branch. A short, unrelated
         // line must not pass between a long line's sources and destinations.
+        // Reserve space above the nodes for return arrows and their product
+        // icons. Keep the original edge index even when parallel nodes fold.
+        var returns = new Dictionary<Slot, List<int>>();
+        foreach (var link in Links)
+        {
+            var source = Slots[link.From];
+            if (Slots[link.To].Column > source.Column) continue;
+            if (!returns.TryGetValue(source.Component, out var list)) returns[source.Component] = list = new();
+            list.Add(link.Edge);
+        }
         var counts = new int[Width];
         foreach (var branch in branches.Values)
         {
+            if (returns.TryGetValue(branch[0].Component, out var edges))
+                foreach (int edge in edges)
+                {
+                    ReturnRows[edge] = Height + .16f;
+                    Height += .32f;
+                }
             int rows = 0;
             foreach (var slot in branch)
             {

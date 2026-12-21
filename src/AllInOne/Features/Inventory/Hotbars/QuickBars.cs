@@ -207,6 +207,8 @@ public static class QuickBars
 
 		internal int VisibleCount { get; private set; }
 
+		internal (int Columns, bool Up, float Spacing) Geometry;
+
 		internal HotkeyBarLayout(string barName, Inventory inventory)
 		{
 			Width = inventory.GetWidth();
@@ -632,8 +634,8 @@ public static class QuickBars
 			return true;
 		}
 
-		[HarmonyPriority(800)]
-		private static void Postfix(HotkeyBar __instance, HotkeyBarRenderContext __state, bool __runOriginal, Player player)
+		[HarmonyPostfix, HarmonyPriority(800)]
+		private static void AllInOne_UpdateQuickBar(HotkeyBar __instance, HotkeyBarRenderContext __state, bool __runOriginal, Player player)
 		{
 			if (!__runOriginal || !__instance) return;
 			AllInOne.SlotStyles.ApplyBar(__instance, player);
@@ -674,6 +676,9 @@ public static class QuickBars
 				renderedLayouts.Remove(__instance);
 				return;
 			}
+			// ResetBars clears the previous layout after an anchor, offset or scale change.
+			layout.Geometry = (value2, value3, value4);
+			bool layoutChanged = !renderedLayouts.TryGetValue(__instance, out var previous) || previous.Geometry != layout.Geometry;
 			renderedLayouts[__instance] = layout;
 			for (int i = 0; i < __instance.m_elements.Count; i++)
 			{
@@ -716,6 +721,10 @@ public static class QuickBars
 				}
 				int num = layout.DisplayIndices[i];
 				elementData.m_go.transform.localPosition = new Vector3(num % value2, (value3 ? 1 : (-1)) * (num / value2), 0f) * value4;
+			}
+			if (layoutChanged)
+			{
+				__instance.SendMessage("OnHotbarLayoutChanged", SendMessageOptions.DontRequireReceiver);
 			}
 			if (!IsSelectableElement(__instance, __instance.m_selected))
 			{

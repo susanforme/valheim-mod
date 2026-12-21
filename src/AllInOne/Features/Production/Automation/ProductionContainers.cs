@@ -96,8 +96,16 @@ internal sealed partial class ProductionContainers
 			if (linked && (!box || Settings.Dedicated && box.m_nview && !box.m_nview.IsOwner()) &&
 				LineBoxes.CanRequest(stationId, assigned[i - nearby.Count], false, true))
 				LineDispatch.NeedStock(stationId);
-			if (!box || !Available(box, allowBusy: kiln) ||
-				(!includeOpen && ContainerScanner.IsOpen(box))) continue;
+			if (!box) continue;
+			if (!Available(box, allowBusy: kiln))
+			{
+				// A concurrent withdrawal can reserve the assigned output chest
+				// before Fallback even sees it. Keep the lot in the outbox.
+				if (linked && includeOpen && LineBoxes.CanRequest(stationId, assigned[i - nearby.Count], true, true))
+					Waiting = true;
+				continue;
+			}
+			if (!includeOpen && ContainerScanner.IsOpen(box)) continue;
 			if (!linked && (Distance(box.transform.position) > radiusSquared || Linked(box))) continue;
 			if (!box.m_nview.IsOwner() && (!allowHandoff && !linked ||
 				(box.m_nview.GetZDO().HasOwner() ? !(canRequest || linked && local) : !server))) continue;
@@ -195,7 +203,7 @@ internal sealed partial class ProductionContainers
 		int revision = record.OwnerRevision;
 		if (!owner.IsOwner() || !ChestHandoff.Acquire(box))
 		{
-			if (kiln) Waiting = true;
+			if (kiln || CanStore(box) && Linked(box)) Waiting = true;
 			return false;
 		}
 		return Eligible(box) && owner.IsOwner() &&

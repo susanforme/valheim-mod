@@ -1,3 +1,9 @@
+# 整合包 v1.0.77 · AllInOne 48.3.10
+
+单机、房主、加入者和专服请一起更新 AllInOne 48.3.10 主插件及同版预加载器、ValheimCommon 1.0.6 和已启用的职业模组，保留[清单依赖](package/manifest.json)后重启。救援请求协议已更新，旧测试版不能混用。ValheimCN 1.3.44 仅需安装在客户端。
+
+倒地后重连会沿用原世界的倒计时，施救者需重新按住交互键。备份或迁移世界时，请一并保存房主或专服本地存档目录下的 `AllInOne.Rescue.v1.<世界 ID>`。救援、野外高亮和即时掉落遵循房主或专服设置，已有 AllInOne 主配置优先于整合包预设。
+
 # 整合包 v1.0.76 · AllInOne 48.3.6
 
 各端同时更新 ValheimCommon 1.0.5、Hunter Legacy 1.1.19 和整合包版 Epic Loot 0.16.101。升级前备份角色、世界、`BepInEx/config/EpicLoot` 和 `BepInEx/config/AllInOne/Production`。旧版 EpicLoot.dll 只保留升级后的那一份，详见[存档升级说明](../EpicLoot/package/README.md)。新增装备包和依赖见[整合包清单](../../profiles/valheim.json)。

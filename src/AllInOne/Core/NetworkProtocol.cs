@@ -2,6 +2,12 @@ namespace AllInOne;
 
 internal static class NetworkProtocol
 {
+	internal const string PlayerRefresh = "AllInOne.Player.Refresh.v1";
+	internal const string PlayerPresent = "AllInOne.Player.Present.v1";
+	internal const string RescueIntent = "AllInOne.Rescue.Intent.v3";
+	internal const string RescueState = "AllInOne.Rescue.State.v2";
+	internal enum RescueAction : byte { Sync, Fall, Hold, Stop, Hurry, Release, Call, Died }
+	internal enum RescuePhase : byte { Clear, Down, Revived, Dead, Wounded, Call }
 	internal const string BaseStock = "AllInOne.Logistics.BaseStock.v3";
 	internal const string CraftIntent = "AllInOne.Crafting.Intent.v2";
 	internal const string CraftReply = "AllInOne.Crafting.Permit.v2";

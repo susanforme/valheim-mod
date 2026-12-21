@@ -10,9 +10,11 @@ internal sealed class FeedingSchedule<T>
 	private readonly Dictionary<T, (float BusyUntil, float LastAutomatic)> claims = new();
 	private readonly List<T> expired = new();
 
-	internal static bool Hungry(long now, long last, float duration) =>
+	internal static bool HasMeal(long now, long last) => last > 0 && last <= now;
+
+	internal static bool Hungry(long now, long last, float duration, bool wild = false) =>
 		duration > 0 && last >= 0 && now > last && now <= DateTime.MaxValue.Ticks &&
-		(now - last) / (double)TimeSpan.TicksPerSecond > duration;
+		(wild && last == 0 || (now - last) / (double)TimeSpan.TicksPerSecond > duration);
 
 	internal bool Blocked(T target, float now, bool automatic, float cooldown) =>
 		claims.TryGetValue(target, out var entry) && (entry.BusyUntil > now ||

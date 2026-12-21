@@ -59,6 +59,18 @@ internal static class TerrainHitChecks
 		Check(2, 1, 0);
 		Spawn();
 		Check(2, 1, 1);
+		var raise = new TerrainOp { m_settings = { m_raiseDelta = 1, m_raiseRadius = 3, m_square = true } };
+		VoxelWorld.Carved = false;
+		Patch(typeof(Awake), "AllInOne_ApplyTerrainHit", raise);
+		if (!raise.m_settings.m_raise) throw new Exception("Surface raise intercepted");
+		Check(2, 1, 1);
+		VoxelWorld.Carved = true;
+		Patch(typeof(Awake), "AllInOne_ApplyTerrainHit", raise);
+		if (raise.m_settings.m_raise) throw new Exception("Cave raise leaked into heightmap");
+		Patch(typeof(TerrainOperationRpc), "AllInOne_BeginOperation", rpc);
+		Patch(typeof(TileEdit), "AllInOne_ApplyCaveTerrain", Vector3.up, raise.m_settings);
+		Patch(typeof(TerrainOperationRpc), "AllInOne_EndOperation", rpc[1]);
+		Check(2, 1, 2);
 		Console.WriteLine("Combat, nested hits, dig permits and tile owner replay passed.");
 	}
 }

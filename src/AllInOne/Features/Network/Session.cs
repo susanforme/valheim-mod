@@ -95,11 +95,12 @@ internal static class Session
 	}
 
 	[HarmonyPrefix, HarmonyPatch(typeof(ZNet), "Disconnect", typeof(ZNetPeer))]
-	private static void Disconnect(ZNetPeer peer)
+	private static void AllInOne_Disconnect(ZNetPeer peer)
 	{
 		PeerSession.Disconnect(peer.m_rpc);
 		Early.Remove(peer.m_rpc);
 		SteamLimits.Remove(peer);
+		RemotePlayers.Disconnect(peer);
 		PublicPositions.Remove(peer);
 	}
 
@@ -107,7 +108,9 @@ internal static class Session
 	{
 		nextCheck = 0;
 		Early.Clear();
+		RemotePlayers.Reset();
 		PeerSession.Reset();
+		TeamRevival.Reset();
 		TemporaryTorch.Reset();
 		TerrainDomain.ResetSession();
 		PlanBuild.PlanAuthority.Clear();
@@ -152,6 +155,7 @@ internal static class Session
 			CommunityPatch.Client.BaseCompatibility.Reset();
 			AutomationPreview.Reset();
 			AreaRepairPreview.Reset();
+			WildHighlight.Reset();
 			Production.BeeSound.Reset();
 			Movement.Reset();
 			GuardianPower.Reset();
@@ -175,6 +179,7 @@ internal static class Session
 		{
 			nextCheck = now + 1;
 			SteamLimits.Update(net);
+			RemotePlayers.Tick(net, now);
 		}
 		PublicPositions.Tick(net, now);
 	}

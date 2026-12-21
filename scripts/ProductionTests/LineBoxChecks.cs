@@ -135,6 +135,50 @@ internal static class LineBoxChecks
         check(Scan().Boxes.SequenceEqual([unrelated]), "Removed links kept remote chests in range.");
         ContainerScanner.Assigned.Clear();
         ContainerScanner.All.Clear();
+        ClosedLoop(check);
         Console.WriteLine("Explicit chest routes, direction, access, item filter, shared pause, stock and active revision checks passed.");
+    }
+
+    private static void ClosedLoop(Action<bool, string> check)
+    {
+        var kiln = new GameObject { name = "charcoal_kiln" };
+        var smelter = new GameObject { name = "smelter" };
+        var chest = new Container(-16, 4);
+        var wood = chest.GetInventory().m_inventory[0];
+        wood.m_dropPrefab = new() { name = "Wood" };
+        var copper = new ItemDrop { gameObject = new() { name = "Copper" }, m_itemData = new() { m_name = "Copper" } };
+        var k = kiln.View.m_uid = new(51);
+        var s = smelter.View.m_uid = new(52);
+        var c = chest.View.m_uid = new(53);
+        var line = new LinePlan
+        {
+            Id = 9, Name = "Loop", Anchor = k, Nodes = [k, s, c],
+            Links = [new(k, s), new(s, c), new(c, k)],
+            Boxes = [new() { Id = c, Item = "Wood", Reserve = 2 }]
+        };
+        var packet = new ZPackage();
+        line.Write(packet);
+        LineGraph.Replace([LinePlan.Read(packet)]);
+        ContainerScanner.Assigned[c] = chest;
+        ProductionContainers Scan(GameObject device) => ProductionContainers.Nearby(device, 2, true, true, includeOpen: true);
+        check(LineGraph.Connected(k, s) && LineGraph.Connected(s, c) && LineGraph.Connected(c, k) &&
+            LineBoxes.At(k).Single() == c && LineBoxes.At(s).Single() == c, "Lost a direction of the shared chest loop.");
+        for (int i = 1; i <= 2; i++)
+        {
+            check(Scan(kiln).TryTake("Wood", 0, out _) && Scan(smelter).TryStore(copper, 1, false) &&
+                chest.GetInventory().CountItems("Wood") == 4 - i && chest.GetInventory().CountItems("Copper") == i,
+                "Returning metal broke the next withdrawal or applied the wood filter to deposits.");
+        }
+        check(!Scan(kiln).TryTake("Wood", 0, out _) && !Scan(kiln).TryTake("Copper", 0, out _) &&
+            !Scan(smelter).TryTake("Wood", 0, out _), "Loop ignored reserve, filter or direction.");
+        chest.Busy = true;
+        var blocked = Scan(smelter);
+        check(blocked.Waiting && !blocked.TryStore(copper, 1, false) && chest.Saves == 4,
+            "A busy shared chest must defer the outbox instead of dropping its contents.");
+        chest.Busy = false;
+        check(Scan(smelter).TryStore(copper, 1, false) && chest.GetInventory().CountItems("Copper") == 3,
+            "Shared chest did not resume after the competing transfer.");
+        ContainerScanner.Assigned.Clear();
+        LineGraph.Replace([]);
     }
 }

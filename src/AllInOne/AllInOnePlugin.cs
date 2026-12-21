@@ -87,7 +87,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 
 	public const string ReleaseVersion = "48";
 
-	public const string PluginVersion = "48.3.6";
+	public const string PluginVersion = "48.3.10";
 
 	internal static ModLog Log;
 
@@ -559,13 +559,13 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 	// Only world and network handlers run on a headless server. Keep all UI and input hooks client-side.
 	private static bool ServerPatch(Type type) =>
 		type == typeof(PlayerProgress.CheatFlagPatches.ItemLoad) ||
-		type == typeof(CarryWeight) || SkillFeatures.SkillModule.ServerPatch(type) || Production.IsServerPatch(type)
+		type == typeof(RescueEnemies) || type == typeof(CarryWeight) || SkillFeatures.SkillModule.ServerPatch(type) || Production.IsServerPatch(type)
 		|| TamingDomain.IsServerPatch(type) || StorageDomain.IsServerPatch(type) || InventoryModule.ServerPatch(type)
 		|| BuildingDomain.IsServerPatch(type) || FarmingModule.ServerPatch(type) || Combat.ArcheryModule.ServerPatch(type)
 		|| type.Namespace is "AllInOne.Portals" or "AllInOne.Display.Network" or "AllInOne.Angling"
 			or "AllInOne.CommunityPatch" or "AllInOne.Networking" or "LongshipUpgrades"
 		|| TerrainDomain.IsServerPatch(type)
-		|| type == typeof(WorldSpawns) || type == typeof(ClearWorldSpawns)
+		|| type == typeof(WorldSpawns) || type == typeof(ClearWorldSpawns) || type == typeof(InstantLoot)
 		|| type == typeof(Sailing.BoatDismantle) || type == typeof(Sailing.ShipSenseWind)
 		|| type == typeof(Sailing.ShipPhysics) || type == typeof(Patch_Ship_CustomFixedUpdate_Speed)
 		|| type == typeof(Sailing.Oars) || type == typeof(Sailing.OarNoAttack)
@@ -618,6 +618,7 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		CommunityPatch.ZdoReads.Poll();
 		CommunityPatch.TerrainJobs.Poll();
 		PeerSession.Tick();
+		TeamRevival.Tick();
 		Display.PlayerLatency.Tick();
 		LineNetwork.Tick();
 		StationToggle.Tick();
@@ -680,6 +681,8 @@ public partial class AllInOnePlugin : BaseUnityPlugin
 		}
 		else ResourceTurn.Reset();
 		if (Settings.Dedicated) return;
+		TeamRevival.LateTick();
+		WildHighlight.Tick();
 		AreaRepairPreview.Tick();
 		Production.BeeSound.Tick();
 		if (!Settings.Ready) return;

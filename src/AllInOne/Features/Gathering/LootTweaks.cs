@@ -61,18 +61,6 @@ internal static class LootTweaks
 		}
 	}
 
-	internal static bool InstantOn
-	{
-		get
-		{
-			if (AllInOnePlugin.InstantLootDrop != null)
-			{
-				return AllInOnePlugin.InstantLootDrop.Value;
-			}
-			return false;
-		}
-	}
-
 	internal static bool ResourceMultiplierOn
 	{
 		get
@@ -159,18 +147,6 @@ internal static class Patch_CharacterDrop_GenerateDropList
 	private static void Postfix(List<KeyValuePair<GameObject, int>> __result)
 	{
 		LootTweaks.Multiply(__result);
-	}
-}
-
-[HarmonyPatch(typeof(Ragdoll), "Setup")]
-internal static class Patch_Ragdoll_Setup
-{
-	private static void Prefix(Ragdoll __instance)
-	{
-		if (LootTweaks.InstantOn)
-		{
-			__instance.m_dropItems = false;
-		}
 	}
 }
 

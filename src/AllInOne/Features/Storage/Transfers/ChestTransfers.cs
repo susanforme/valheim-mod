@@ -87,6 +87,8 @@ internal static class ChestTransfers
 		if (!local || local.IsDead()) return;
 		if (owner != local)
 		{
+			long player = local.GetPlayerID();
+			if (player == 0) return;
 			Clear();
 			owner = local;
 			string world = ZNet.instance.GetWorldUID() + ".";
@@ -101,19 +103,20 @@ internal static class ChestTransfers
 					var packet = new ZPackage(entry.Value);
 					if (!NetworkProtocol.TryReadHeader(packet)) throw new FormatException();
 					var id = packet.ReadZDOID();
+					string token = entry.Key.Substring(delivered ? settledPrefix.Length : prefix.Length);
+					if (id.IsNone() || !ChestResult.ValidTicket(token, player)) throw new FormatException();
 					if (delivered)
 					{
-						string token = entry.Key.Substring(settledPrefix.Length);
-						if (packet.GetPos() != packet.Size() || id.IsNone() || token.Length != 48 ||
-							!token.StartsWith(local.GetPlayerID().ToString("X16"), StringComparison.Ordinal) ||
-							!Guid.TryParseExact(token.Substring(16), "N", out _)) throw new FormatException();
+						if (packet.GetPos() != packet.Size()) throw new FormatException();
 						// Wait until enumeration ends before a local confirmation can edit custom data.
 						Settled.Add(id, token, null, Time.unscaledTime - RetrySeconds);
 						continue;
 					}
-					Pending.Add(entry.Key.Substring(prefix.Length), new Transfer
+					var order = ChestOrder.Read(packet);
+					if (packet.GetPos() != packet.Size()) throw new FormatException();
+					Pending.Add(token, new Transfer
 					{
-						Id = id, Bag = local.GetInventory(), Order = ChestOrder.Read(packet)
+						Id = id, Bag = local.GetInventory(), Order = order
 					});
 				}
 				catch (Exception error)

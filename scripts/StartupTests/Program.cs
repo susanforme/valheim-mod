@@ -95,7 +95,8 @@ void Check(string language, string expected)
     if (Loc.T("building.torch.description", 17) != string.Format((string)words["building.torch.description"], 17) ||
         Loc.T("building.torch.remaining", "08:32") != string.Format((string)words["building.torch.remaining"], "08:32"))
         throw new Exception($"{language} lost the temporary torch duration or timer");
-    foreach (var key in new[] { "aio_temporary_torch", "item_blueprintrune", "item_blueprintrune_desc", "item_plan_hammer",
+    foreach (var key in new[] { "aio_chest_busy", "aio_chest_out_of_range", "aio_chest_player_unavailable", "aio_chest_rules_pending",
+                                "aio_temporary_torch", "item_blueprintrune", "item_blueprintrune_desc", "item_plan_hammer",
                                 "item_plan_hammer_description", "piece_plan_delete", "piece_blueprint_capture" })
     {
         if (!game.Words.TryGetValue(key, out var value) || value != (string)words["token." + key])
