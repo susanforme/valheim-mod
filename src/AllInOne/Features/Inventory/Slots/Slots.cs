@@ -56,6 +56,8 @@ public static class Slots
 
 		public bool IsMiscSlot => 6 <= _index && _index <= 7;
 
+		public bool IsCoinSlot => _index == CoinIndex;
+
 		public bool IsAmmoSlot => 8 <= _index && _index <= 10;
 
 		public bool IsFoodSlot => 11 <= _index && _index <= 13;
@@ -64,9 +66,9 @@ public static class Slots
 
 		public bool IsTrinketSlot => _index == 23;
 
-		public bool IsEquipmentSlot => _index > 13;
+		public bool IsEquipmentSlot => _index > 13 && !IsCoinSlot;
 
-		public bool IsCustomSlot => _index >= CustomSlot.customSlotStartingIndex;
+		public bool IsCustomSlot => _index >= CustomSlot.customSlotStartingIndex && _index < CoinIndex;
 
 		public bool IsEmptySlot => _id == "Empty";
 
@@ -252,7 +254,7 @@ public static class Slots
 			{
 				return TryAddNewSlotWithIndex(slotID, -1, getName, itemIsValid, isActive);
 			}
-			if (slot.Index + 1 >= slots.Length)
+			if (slot.Index + 1 >= CoinIndex)
 			{
 				ExtraSlots.LogWarning("Error adding new slot " + slotID + " after " + slot.ID + ". No following custom slot is available.");
 				return false;
@@ -267,13 +269,13 @@ public static class Slots
 			{
 				return true;
 			}
-			int index = ((slotIndex < 0) ? Array.FindIndex(slots, (Slot slot) => slot.IsCustomSlot && slot.IsEmptySlot) : Mathf.Clamp(slotIndex + customSlotStartingIndex, customSlotStartingIndex, slots.Length - 1));
+			int index = ((slotIndex < 0) ? Array.FindIndex(slots, (Slot slot) => slot.IsCustomSlot && slot.IsEmptySlot) : Mathf.Clamp(slotIndex + customSlotStartingIndex, customSlotStartingIndex, CoinIndex - 1));
 			if (index < 0)
 			{
 				ExtraSlots.LogWarning("Error adding new slot " + slotID + ". Too many custom slots.");
 				return false;
 			}
-			if (index == slots.Length - 1 && !slots[index].IsEmptySlot)
+			if (index == CoinIndex - 1 && !slots[index].IsEmptySlot)
 			{
 				ExtraSlots.LogWarning($"Error adding new slot {slotID} with index {index}. Last available custom slot is taken.");
 				return false;
@@ -304,7 +306,7 @@ public static class Slots
 			}
 			using (PlayerInventoryOperations.Batch(PlayerInventory))
 			{
-				for (int num2 = num; num2 < slots.Length; num2++)
+				for (int num2 = num; num2 < CoinIndex; num2++)
 				{
 					slots[num2].CacheItem();
 				}
@@ -314,13 +316,13 @@ public static class Slots
 					item.m_customData[AllInOne.SaveKeys.ExtraSlotsEquippedBy] = CurrentPlayer.GetPlayerID().ToString();
 					item.m_customData[AllInOne.SaveKeys.ExtraSlotsEquippedSlot] = slots[num].ID;
 				}
-				for (int num3 = num + 1; num3 < slots.Length; num3++)
+				for (int num3 = num + 1; num3 < CoinIndex; num3++)
 				{
 					slots[num3 - 1] = slots[num3];
 					slots[num3 - 1].SetSlotIndex(num3 - 1);
 				}
-				slots[slots.Length - 1] = new Slot("Empty", slots.Length - 1, null, (ItemDrop.ItemData itemData) => false, () => false);
-				for (int num4 = num; num4 < slots.Length; num4++)
+				slots[CoinIndex - 1] = new Slot("Empty", CoinIndex - 1, null, (ItemDrop.ItemData itemData) => false, () => false);
+				for (int num4 = num; num4 < CoinIndex; num4++)
 				{
 					slots[num4].UpdateGridPosition();
 				}
@@ -419,7 +421,10 @@ public static class Slots
 
 	internal const string customKeyWeaponShield = AllInOne.SaveKeys.ExtraSlotsEquippedWeaponShield;
 
-	public static readonly Slot[] slots = new Slot[40];
+	// Preserve saved positions 0–23 and all sixteen third-party equipment slots.
+	private const int CoinIndex = 40;
+	public static readonly Slot[] slots = new Slot[CoinIndex + 1];
+	public static Slot CoinSlot => slots[CoinIndex];
 
 	public static readonly Dictionary<Vector2i, ItemDrop.ItemData> cachedItems = new Dictionary<Vector2i, ItemDrop.ItemData>();
 
@@ -964,10 +969,11 @@ public static class Slots
 		AddSlot("ExtraUtility4", () => "$exsl_slot_equipment_utility_label", IsUtilitySlotItem, IsUtilitySlot4Available);
 		AddSlot("Trinket", () => "$exsl_slot_equipment_trinket_label", IsTrinketSlotItem, () => ExtraSlots.regularEquipmentSlotsEnabled.Value && SlotsProgression.IsTrinketSlotKnown());
 		CustomSlot.customSlotStartingIndex = index;
-		for (int num = index; num < slots.Length; num++)
+		for (int num = index; num < CoinIndex; num++)
 		{
 			AddSlot("Empty", () => "", (ItemDrop.ItemData item) => false, () => false);
 		}
+		AddSlot("Coins", () => "$exsl_slot_coins", IsCoin, () => ExtraSlots.coinSlotEnabled.Value);
 		if (ExtraSlots.IsDedicated)
 		{
 			// Register slot IDs and predicates for the public API without creating any UI.
@@ -1122,6 +1128,9 @@ public static class Slots
 		}
 	}
 
+	internal static bool IsCoin(ItemDrop.ItemData item) => item?.m_shared?.m_name == "$item_coins" &&
+		(!item.m_dropPrefab || item.m_dropPrefab.name == "Coins");
+
 	public static bool IsMiscSlotItem(ItemDrop.ItemData item)
 	{
 		return item?.m_shared != null && !miscItemsBlackList.Contains(item.m_shared.m_name) && (item.m_shared.m_questItem || item.m_shared.m_itemType == ItemDrop.ItemData.ItemType.Trophy || item.m_shared.m_itemType == ItemDrop.ItemData.ItemType.Misc || item.m_shared.m_itemType == ItemDrop.ItemData.ItemType.Fish || miscItemsList.Contains(item.m_shared.m_name));
@@ -1227,7 +1236,7 @@ public static class Slots
 
 	public static bool IsSameSlotType(Slot a, Slot b)
 	{
-		return a.IsEquipmentSlot == b.IsEquipmentSlot && a.IsFoodSlot == b.IsFoodSlot && a.IsQuickSlot == b.IsQuickSlot && a.IsAmmoSlot == b.IsAmmoSlot && a.IsMiscSlot == b.IsMiscSlot;
+		return a.IsEquipmentSlot == b.IsEquipmentSlot && a.IsFoodSlot == b.IsFoodSlot && a.IsQuickSlot == b.IsQuickSlot && a.IsAmmoSlot == b.IsAmmoSlot && a.IsMiscSlot == b.IsMiscSlot && a.IsCoinSlot == b.IsCoinSlot;
 	}
 
 	internal static void ClearCachedItems()

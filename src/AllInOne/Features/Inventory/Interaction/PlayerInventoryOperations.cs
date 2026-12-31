@@ -511,6 +511,16 @@ internal static class PlayerInventoryOperations
 			return items.All(IsSemanticallyValid);
 		}
 
+		internal float AddedCoinWeight(Inventory inventory)
+		{
+			var slot = Slots.CoinSlot;
+			var pos = slot.GridPosition;
+			if (!occupied.TryGetValue(pos, out var after) || !slot.ItemFits(after.Template)) return 0f;
+			var before = inventory.GetItemAt(pos.x, pos.y);
+			int added = after.Stack - (before?.m_stack ?? 0);
+			return added > 0 ? after.Template.GetWeight(added) : 0f;
+		}
+
 		internal List<SimulatedEquipmentPlacement> GetEquipmentPlacements(HashSet<ItemDrop.ItemData> incoming)
 		{
 			List<SimulatedEquipmentPlacement> list = new List<SimulatedEquipmentPlacement>();
@@ -1424,12 +1434,13 @@ internal static class PlayerInventoryOperations
 
 	internal static bool CanFitItems(IEnumerable<ItemDrop.ItemData> incomingItems)
 	{
-		List<SimulatedEquipmentPlacement> equipmentPlacements;
-		return CanFitItems(incomingItems, out equipmentPlacements);
+		return CanFitItems(incomingItems, out _, out _);
 	}
 
-	internal static bool CanFitItems(IEnumerable<ItemDrop.ItemData> incomingItems, out List<SimulatedEquipmentPlacement> equipmentPlacements)
+	internal static bool CanFitItems(IEnumerable<ItemDrop.ItemData> incomingItems,
+		out List<SimulatedEquipmentPlacement> equipmentPlacements, out float coinDiscount)
 	{
+		coinDiscount = 0f;
 		equipmentPlacements = new List<SimulatedEquipmentPlacement>();
 		Inventory playerInventory = Slots.PlayerInventory;
 		if (playerInventory == null || playerInventory.m_temoraryInventory || incomingItems == null || playerInventory.m_inventory.Any((ItemDrop.ItemData item) => item?.m_shared == null))
@@ -1461,6 +1472,7 @@ internal static class PlayerInventoryOperations
 		}
 		HashSet<ItemDrop.ItemData> incoming = new HashSet<ItemDrop.ItemData>(list, ItemReferenceComparer.Instance);
 		equipmentPlacements = virtualInventoryState.GetEquipmentPlacements(incoming);
+		coinDiscount = virtualInventoryState.AddedCoinWeight(playerInventory);
 		return true;
 	}
 

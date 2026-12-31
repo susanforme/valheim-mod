@@ -122,7 +122,7 @@ internal static class InventoryPreventStackAll
 		{
 			return !SlotSettings.equipmentSlotsPreventStackAll.Value;
 		}
-		if (itemSlot.IsMiscSlot)
+		if (itemSlot.IsMiscSlot || itemSlot.IsCoinSlot)
 		{
 			return !SlotSettings.miscSlotsPreventStackAll.Value;
 		}

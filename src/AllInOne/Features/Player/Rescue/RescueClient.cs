@@ -55,6 +55,7 @@ internal static partial class TeamRevival
 	private static void ResetClient()
 	{
 		SetPose(null);
+		ResetFeedback();
 		owner = nearby = null;
 		synced = pending = downed = dying = released = hurry = warned = false;
 		holding = holdSerial = mySerial = 0;
@@ -105,6 +106,7 @@ internal static partial class TeamRevival
 			{
 				v.Name = DisplayName(character, id);
 				v.PulseUntil = 0;
+				v.Rescuers.Clear();
 			}
 			v.Serial = serial;
 			v.Rescuers.Clear();
@@ -115,12 +117,19 @@ internal static partial class TeamRevival
 			v.Character = character;
 			v.Seen = Time.unscaledTime;
 		}
-		else Forget(id);
+		else
+		{
+			if (phase == RescuePhase.Revived && Views.TryGetValue(id, out var prior) &&
+				prior.Serial == serial && prior.Character == character && (mine || prior.Rescuers.Contains(p.GetPlayerID())))
+				PlayRescueCue(true);
+			Forget(id);
+		}
 		if (!mine) return;
 		synced = true;
 		switch (phase)
 		{
 			case RescuePhase.Down:
+				woundedUntil = 0;
 				pending = false;
 				mySerial = serial;
 				if (downed) break;
@@ -147,7 +156,11 @@ internal static partial class TeamRevival
 				protectedUntil = Time.unscaledTime + ReviveProtectionSeconds.Value;
 				goto case RescuePhase.Wounded;
 			case RescuePhase.Wounded:
+				woundedUntil = Time.unscaledTime + remaining * .001f;
 				if (remaining > 0) p.Message(MessageHud.MessageType.Center, Loc.T("rescue.wound", (remaining + 999) / 1000));
+				break;
+			case RescuePhase.Clear:
+				woundedUntil = 0;
 				break;
 			case RescuePhase.Dead:
 				Die(p);
@@ -164,6 +177,7 @@ internal static partial class TeamRevival
 
 	private static void Die(Player p)
 	{
+		StopRescueLoop();
 		SetPose(null);
 		downed = pending = false;
 		dying = true;
@@ -174,7 +188,11 @@ internal static partial class TeamRevival
 	private static void ClientTick()
 	{
 		var p = Player.m_localPlayer;
-		if (!p || !p.m_nview || !p.m_nview.IsValid() || p.m_isLoading || p.GetPlayerID() == 0 || p.IsDead()) return;
+		if (!p || !p.m_nview || !p.m_nview.IsValid() || p.m_isLoading || p.GetPlayerID() == 0 || p.IsDead())
+		{
+			StopRescueLoop();
+			return;
+		}
 		float now = Time.unscaledTime;
 		if (owner != p)
 		{
@@ -182,6 +200,7 @@ internal static partial class TeamRevival
 			owner = p;
 			waitSince = now;
 		}
+		UpdateRescueLoop(p, now);
 		if (dying) return;
 		if (pending || !synced)
 		{
@@ -208,7 +227,7 @@ internal static partial class TeamRevival
 				return;
 			}
 			if (!Pressed) released = true;
-			bool fast = released && Pressed && InputAllowed;
+			bool fast = self.Helpers == 0 && released && Pressed && InputAllowed;
 			if (fast != hurry || fast && now >= nextSend)
 			{
 				hurry = fast;
@@ -270,6 +289,7 @@ internal static partial class TeamRevival
 	private static void StopHelping()
 	{
 		if (holding == 0) return;
+		if (!downed) StopRescueLoop();
 		Send(RescueAction.Stop, holding, holdSerial);
 		holding = 0;
 		SetPose(null);

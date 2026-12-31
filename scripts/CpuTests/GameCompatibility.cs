@@ -457,6 +457,7 @@ static class GameCompatibility
         Verify(typeof(Player), "AutoPickup", "Storage.TrashModule+TrashItemPlayerPatches", "AutoPickupTranspiler", "ShouldAutoPickup");
         Verify(typeof(Player), "AutoPickup", "InventoryFeatures.InventoryInteraction+Player_AutoPickup_PreventAutoPickupInExtraSlots", "Transpiler", "CanAdd", "Weight");
         Verify(typeof(Humanoid), "Pickup", "InventoryFeatures.InventoryInteraction+Humanoid_Pickup", "AllInOne_Pickup", "AddItem");
+        Verify(typeof(Fireplace), "UpdateState", "Stations.TorchFlameSync", "AllInOne_TorchDisplay", "ShowFlame");
         Verify(typeof(WearNTear), "UpdateSupport", "CommunityPatch.SupportPairs", "Transpiler", "Evaluate");
         Verify(typeof(ItemDrop), "AutoStackItems", "Logistics.LogisticsLocks", "AllInOne_StackCandidates", "StackCandidate");
         Verify(typeof(MonsterAI), "FindClosestConsumableItem", "Domestication.TameManager", "AllInOne_GroundFood", "FoodCandidate");

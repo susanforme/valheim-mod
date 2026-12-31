@@ -37,21 +37,30 @@ internal sealed class RescueTimer
 	internal bool Advance(long now, int multiplier, int contribution)
 	{
 		if (now <= lastUpdate) return false;
-		long fast = Math.Max(0, Math.Min(hurryUntil, now) - lastUpdate);
-		Deadline -= fast * (multiplier - 1);
+		// A stalled tick may span the end of the last valid hold. Pause only
+		// through that lease, once per interval regardless of the helper count.
+		long heldUntil = lastUpdate;
 		for (int i = Helpers.Count - 1; i >= 0; --i)
-			if (now - Helpers[i].Last > Lease) Helpers.RemoveAt(i);
+		{
+			long until = Helpers[i].Last + Lease;
+			heldUntil = Math.Max(heldUntil, Math.Min(now, until));
+			if (now > until) Helpers.RemoveAt(i);
+		}
+		long fast = Math.Max(0, Math.Min(hurryUntil, now) - heldUntil);
+		Deadline += heldUntil - lastUpdate - fast * (multiplier - 1);
 		if (Helpers.Count == 0) Work = 0;
 		else Work += (now - lastUpdate) * Speed(Helpers.Count, contribution);
+		bool changed = heldUntil > lastUpdate || fast > 0;
 		lastUpdate = now;
-		return fast > 0;
+		return changed;
 	}
 
-	internal void Hurry(long now, bool active) => hurryUntil = active ? now + Lease : 0;
+	internal void Hurry(long now, bool active) => hurryUntil = active && Helpers.Count == 0 ? now + Lease : 0;
 
 	internal void Pulse(long id, ZDOID character, float health, long now)
 	{
 		if (now >= Deadline || id == 0) return;
+		hurryUntil = 0;
 		foreach (var h in Helpers)
 		{
 			if (h.Player != id) continue;

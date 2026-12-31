@@ -1,5 +1,5 @@
 {
-  "version": "1.0.77",
+  "version": "1.0.78",
   "configs": {
     "BepInEx.cfg": {
       "Logging.Console": {
@@ -569,17 +569,28 @@
         "m_ambientLoop": "SW008_Wendland_Autumn_Wind_In_Reeds_Medium_Distance_Leaves_Only"
       },
       {
+        "m_name": "Mountain Twilight Clear",
+        "m_cloneFrom": "Twilight_Clear",
+        "m_isFreezing": true,
+        "m_isFreezingAtNight": true
+      },
+      {
+        "m_name": "Mountain Twilight Snow",
+        "m_cloneFrom": "Twilight_Snow",
+        "m_isFreezing": true,
+        "m_isFreezingAtNight": true
+      },
+      {
+        "m_name": "Mountain Twilight SnowStorm",
+        "m_cloneFrom": "Twilight_SnowStorm",
+        "m_isFreezing": true,
+        "m_isFreezingAtNight": true
+      },
+      {
         "m_name": "Snow Winter",
         "m_cloneFrom": "Snow",
         "m_snowBuildup": 0.2,
         "m_isFreezing": false
-      },
-      {
-        "m_name": "SnowStorm Winter",
-        "m_cloneFrom": "SnowStorm",
-        "m_snowBuildup": 0.4,
-        "m_isFreezing": false,
-        "m_isColdAtNight": true
       },
       {
         "m_name": "Twilight Snow Seasonal",
@@ -640,14 +651,14 @@
           {
             "m_name": "Mountain",
             "m_environment": {
-              "m_environment": "Twilight_Clear",
+              "m_environment": "Mountain Twilight Clear",
               "m_weight": 1.0
             }
           },
           {
             "m_name": "Mountain",
             "m_environment": {
-              "m_environment": "Twilight Snow Seasonal",
+              "m_environment": "Mountain Twilight Snow",
               "m_weight": 1.0
             }
           },
@@ -736,7 +747,7 @@
           {
             "m_name": "Mountain",
             "m_environment": {
-              "m_environment": "Twilight SnowStorm Seasonal",
+              "m_environment": "Mountain Twilight SnowStorm",
               "m_weight": 0.5
             }
           },
@@ -802,28 +813,28 @@
           {
             "m_name": "Black forest",
             "m_environment": {
-              "m_environment": "Snow",
+              "m_environment": "Snow Winter",
               "m_weight": 0.1
             }
           },
           {
             "m_name": "Mountain",
             "m_environment": {
-              "m_environment": "Twilight Snow Seasonal",
+              "m_environment": "Mountain Twilight Snow",
               "m_weight": 1.0
             }
           },
           {
             "m_name": "Mountain",
             "m_environment": {
-              "m_environment": "Twilight SnowStorm Seasonal",
+              "m_environment": "Mountain Twilight SnowStorm",
               "m_weight": 1.0
             }
           },
           {
             "m_name": "Plains",
             "m_environment": {
-              "m_environment": "Snow",
+              "m_environment": "Snow Winter",
               "m_weight": 0.5
             }
           },
@@ -900,14 +911,6 @@
           {
             "m_environment": "Heath clear",
             "replace_to": "Heath clear Winter"
-          },
-          {
-            "m_environment": "Snow",
-            "replace_to": "Snow Winter"
-          },
-          {
-            "m_environment": "SnowStorm",
-            "replace_to": "SnowStorm Winter"
           }
         ]
       }
@@ -1135,7 +1138,7 @@
     {
       "name": "Anonymous-AllInOne",
       "installLabel": "综合玩法与自动化（AllInOne）",
-      "version": "48.3.10",
+      "version": "48.3.11",
       "source": "Local",
       "project": "src/AllInOne/AllInOne.csproj",
       "enabled": true

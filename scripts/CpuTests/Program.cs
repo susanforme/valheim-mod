@@ -31,8 +31,15 @@ foreach (var project in Directory.EnumerateDirectories(source))
 }
 
 // The private game binaries are optional and never replace the normal references.
-var localGame = Path.GetFullPath("../../../../../_game", AppContext.BaseDirectory);
+var localGame = args is ["--game", var directory] ? Path.GetFullPath(directory) :
+    Path.GetFullPath("../../../../../_game", AppContext.BaseDirectory);
 var managed = Path.Combine(localGame, "valheim_Data", "Managed");
+if (args is ["--game", _])
+{
+    if (!File.Exists(Path.Combine(managed, "assembly_valheim.dll")) || !File.Exists(Path.Combine(managed, "assembly_utils.dll")))
+        throw new DirectoryNotFoundException("Missing Valheim assemblies in " + managed);
+    System.Console.WriteLine("Installed Valheim assemblies: " + managed);
+}
 if (File.Exists(Path.Combine(managed, "assembly_valheim.dll"))) localGame = managed;
 var localUtils = Path.Combine(localGame, "assembly_utils.dll");
 var localValheim = Path.Combine(localGame, "assembly_valheim.dll");
@@ -68,6 +75,7 @@ if (File.Exists(localUtils) && File.Exists(localValheim))
     var plugin = Path.GetFullPath("../../../../../src/AllInOne/bin/Release/net48/AllInOne.dll", AppContext.BaseDirectory);
     if (localGame == managed && File.Exists(plugin))
         fixture.GetType("GameCompatibility").GetMethod("Run").Invoke(null, [managed, plugin]);
+    else if (args is ["--game", _]) throw new FileNotFoundException("Release plugin required", plugin);
     else System.Console.WriteLine("Compatibility: full Managed directory and Release plugin required for patch checks.");
 }
 else System.Console.WriteLine("ZDO: skipping optional _game assembly comparison (both DLLs required).");

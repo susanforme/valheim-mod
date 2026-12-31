@@ -60,11 +60,13 @@ internal static class BuildingDomain
 		if (!Settings.Dedicated) ExtraSnapsPlugin.Instance.SetActive(snapping);
 		if (!ready) return;
 		BuildingCatalog.Flush(Settings.Dedicated, snapping && ExtraSnapsPlugin.Instance.ShouldUpdateExtraSnaps,
-			RefreshPlans, RefreshSnaps, RefreshMenu);
+			RefreshPieces, RefreshSnaps, RefreshMenu);
 	}
 
-	private static void RefreshPlans()
+	private static void RefreshPieces()
 	{
+		try { TemporaryTorch.BindHammer(); }
+		catch (Exception error) { AllInOnePlugin.Log.LogError("Could not bind temporary torch to hammer. " + error); }
 		try { PlanningModule.UpdateScanPieces(); }
 		catch (Exception error) { LogRefreshFailure(error); }
 	}

@@ -211,7 +211,24 @@ public static class EquipmentPanel
 			return Slots.emptyPosition;
 		}
 
-		private static bool Prefix(InventoryGrid __instance)
+		private static Vector2i BottomNeighbor(Slots.Slot current, bool right)
+		{
+			var next = Slots.emptyPosition;
+			float best = float.PositiveInfinity;
+			foreach (var other in Slots.slots)
+			{
+				if (!(other.IsQuickSlot || other.IsMiscSlot || other.IsCoinSlot) || !other.IsActive) continue;
+				float distance = (other.Position.x - current.Position.x) * (right ? 1 : -1);
+				if (distance <= 0 || distance >= best) continue;
+				next = other.GridPosition;
+				best = distance;
+			}
+			if (next != Slots.emptyPosition) return next;
+			return right ? current.GridPosition : new Vector2i(Slots.InventoryWidth - 1, Math.Min(3, Slots.InventoryHeightPlayer - 1));
+		}
+
+		[HarmonyPrefix]
+		private static bool AllInOne_NavigateSlots(InventoryGrid __instance)
 		{
 			if (__instance != InventoryGui.instance.m_playerGrid || !__instance.m_uiGroup.IsActive || Console.IsVisible() || ZInput.IsTouchActive() || !ZInput.IsExclusiveGamepadActive())
 			{
@@ -251,47 +268,9 @@ public static class EquipmentPanel
 							__instance.m_selected = new Vector2i(Slots.InventoryWidth - 1, num2);
 						}
 					}
-					else if (slot.IsQuickSlot)
+					else if (slot.IsQuickSlot || slot.IsMiscSlot || slot.IsCoinSlot)
 					{
-						__instance.m_selected.x--;
-						if (__instance.m_selected.x < 0)
-						{
-							__instance.m_selected = new Vector2i(Slots.InventoryWidth - 1, 3);
-						}
-					}
-					else if (slot.IsMiscSlot)
-					{
-						__instance.m_selected.x--;
-						Slots.Slot slotInGrid2 = Slots.GetSlotInGrid(__instance.m_selected);
-						if (slotInGrid2 == null)
-						{
-							__instance.m_selected = new Vector2i(Slots.InventoryWidth - 1, 3);
-						}
-						else if (!slotInGrid2.IsActive)
-						{
-							if (slotInGrid2.IsQuickSlot)
-							{
-								IEnumerable<Slots.Slot> source = from slot5 in Slots.GetQuickSlots()
-									where slot5.IsActive
-									select slot5;
-								if (source.Any())
-								{
-									__instance.m_selected = source.Last().GridPosition;
-								}
-								else
-								{
-									__instance.m_selected = new Vector2i(Slots.InventoryWidth - 1, 3);
-								}
-							}
-							else if (slotInGrid2.IsMiscSlot && quickSlotsCount == 0)
-							{
-								__instance.m_selected = new Vector2i(Slots.InventoryWidth - 1, 3);
-							}
-							else
-							{
-								__instance.m_selected = new Vector2i(Slots.InventoryWidth - 1, 3);
-							}
-						}
+						__instance.m_selected = BottomNeighbor(slot, false);
 					}
 					else
 					{
@@ -323,34 +302,9 @@ public static class EquipmentPanel
 						{
 							return false;
 						}
-						if (slot.IsMiscSlot)
+						if (slot.IsQuickSlot || slot.IsMiscSlot || slot.IsCoinSlot)
 						{
-							Slots.Slot slotInGrid4 = Slots.GetSlotInGrid(new Vector2i(__instance.m_selected.x + 1, __instance.m_selected.y));
-							if (slotInGrid4 != null && slotInGrid4.IsActive)
-							{
-								__instance.m_selected = slotInGrid4.GridPosition;
-							}
-						}
-						else if (slot.IsQuickSlot)
-						{
-							if (__instance.m_selected.x < quickSlotsCount - 1)
-							{
-								Slots.Slot slotInGrid5 = Slots.GetSlotInGrid(new Vector2i(__instance.m_selected.x + 1, __instance.m_selected.y));
-								if (slotInGrid5 != null && slotInGrid5.IsActive)
-								{
-									__instance.m_selected = slotInGrid5.GridPosition;
-								}
-							}
-							else
-							{
-								IEnumerable<Slots.Slot> source2 = from slot5 in Slots.GetMiscSlots()
-									where slot5.IsActive
-									select slot5;
-								if (source2.Any())
-								{
-									__instance.m_selected = source2.First().GridPosition;
-								}
-							}
+							__instance.m_selected = BottomNeighbor(slot, true);
 						}
 						else
 						{
@@ -384,7 +338,8 @@ public static class EquipmentPanel
 				}
 				if (__instance.m_selected.x >= Slots.InventoryWidth - 1)
 				{
-					Slots.Slot slot2 = Slots.GetQuickSlots().FirstOrDefault((Slots.Slot slot5) => slot5.IsActive);
+					Slots.Slot slot2 = Slots.GetQuickSlots().FirstOrDefault((Slots.Slot slot5) => slot5.IsActive)
+						?? (Slots.CoinSlot.IsActive ? Slots.CoinSlot : null);
 					if (__instance.m_selected.y > 2 && slot2 != null)
 					{
 						__instance.m_selected = slot2.GridPosition;
@@ -432,6 +387,13 @@ public static class EquipmentPanel
 							__instance.m_selected = slot.GridPosition;
 						}
 					}
+					else if (slot.IsCoinSlot)
+					{
+						var above = Slots.GetAmmoSlots().LastOrDefault(s => s.IsActive)
+							?? Slots.GetFoodSlots().LastOrDefault(s => s.IsActive)
+							?? Slots.GetEquipmentSlots().LastOrDefault();
+						if (above != null) __instance.m_selected = above.GridPosition;
+					}
 					else if (slot.IsMiscSlot)
 					{
 						if (slot.Index == 6)
@@ -477,7 +439,7 @@ public static class EquipmentPanel
 				SlotSettings.LogDebug($"From {__instance.m_selected} {slot} down");
 				if (slot != null)
 				{
-					if (slot.IsQuickSlot || slot.IsMiscSlot)
+					if (slot.IsQuickSlot || slot.IsMiscSlot || slot.IsCoinSlot)
 					{
 						if (!__instance.jumpToNextContainer)
 						{
@@ -509,12 +471,17 @@ public static class EquipmentPanel
 						__instance.m_selected = FindEquipmentSlot(-1, null, num4, null, right: false, null, slot);
 						if (__instance.m_selected.x < 0)
 						{
-							__instance.m_selected = Slots.GetQuickSlots()[num4].GridPosition;
+							__instance.m_selected = Slots.GetQuickSlots().ElementAtOrDefault(num4)?.GridPosition ?? Slots.emptyPosition;
 						}
 					}
 					Slots.Slot slotInGrid7 = Slots.GetSlotInGrid(__instance.m_selected);
 					if (slotInGrid7 == null || !slotInGrid7.IsActive)
 					{
+						if (Slots.CoinSlot.IsActive)
+						{
+							__instance.m_selected = Slots.CoinSlot.GridPosition;
+							return false;
+						}
 						if (!__instance.jumpToNextContainer)
 						{
 							return false;
@@ -640,6 +607,8 @@ public static class EquipmentPanel
 
 	internal static Sprite miscSlot;
 
+	private static Sprite coinIcon;
+
 	internal static Sprite quickSlot;
 
 	internal static Sprite lightenedSlot;
@@ -652,7 +621,7 @@ public static class EquipmentPanel
 
 	private static float PanelWidth => ((float)Math.Max(quickSlotsCount, SlotPositions.LastEquipmentColumn() + 1) + FoodAmmoSlotsWidthInTiles) * 70f + 3f;
 
-	private static float PanelHeight => (((quickSlotsCount > 0 || Slots.IsFirstMiscSlotAvailable()) ? 1.25f : 0f) + (float)EquipmentHeight) * 70f + 3f;
+	private static float PanelHeight => (((quickSlotsCount > 0 || Slots.CoinSlot.IsActive) ? 1.25f : 0f) + EquipmentHeight) * 70f + 3f;
 
 	private static Vector2 CurrentPanelOffset => draggedPanelOffset ?? SlotSettings.equipmentPanelOffset.Value;
 
@@ -660,13 +629,23 @@ public static class EquipmentPanel
 
 	private static Vector2 PanelPosition => GetPanelPosition(CurrentPanelOffset);
 
-	private static float FoodAmmoSlotsWidthInTiles => ((Slots.IsFoodSlotAvailable() || Slots.IsAmmoSlotAvailable()) ? 0.25f : 0f) + (Slots.IsFoodSlotAvailable() ? 1f : 0f) + (Slots.IsAmmoSlotAvailable() ? 1f : 0f);
+	private static int MiscCount => Slots.IsSecondMiscSlotAvailable() ? 2 : Slots.IsFirstMiscSlotAvailable() ? 1 : 0;
+
+	private static float FoodAmmoSlotsWidthInTiles
+	{
+		get
+		{
+			int top = (Slots.IsFoodSlotAvailable() ? 1 : 0) + (Slots.IsAmmoSlotAvailable() ? 1 : 0);
+			int bottom = MiscCount + (Slots.CoinSlot.IsActive ? 1 : 0);
+			return top + bottom == 0 ? 0f : Math.Max(top, bottom) + .25f;
+		}
+	}
 
 	private static int EquipmentHeight => (equipmentSlotsCount > 3 || Slots.IsFoodSlotAvailable() || Slots.IsAmmoSlotAvailable()) ? 3 : equipmentSlotsCount;
 
 	private static bool CanDragPanel => UIDragging.CanDrag(SlotSettings.panelsDraggable.Value, SlotSettings.panelsDragKey.Value);
 
-	private static bool HasVisibleSlots => equipmentSlotsCount > 0 || quickSlotsCount > 0 || Slots.IsFoodSlotAvailable() || Slots.IsAmmoSlotAvailable();
+	private static bool HasVisibleSlots => equipmentSlotsCount > 0 || quickSlotsCount > 0 || Slots.IsFoodSlotAvailable() || Slots.IsAmmoSlotAvailable() || Slots.CoinSlot.IsActive;
 
 	private static RectTransform SelectedFrameArmor => InventoryGui.instance.m_player.Find("selected_frame/selected (2)") as RectTransform;
 
@@ -1089,7 +1068,16 @@ public static class EquipmentPanel
 	private static void SetSlotBackgroundImage(InventoryElement element, Slots.Slot slot, bool focused)
 	{
 		bool isFree = !element.m_used;
-		if (isFree && slot.IsAmmoSlot)
+		if (isFree && slot.IsCoinSlot && slot.IsActive && ObjectDB.instance)
+		{
+			if (!coinIcon)
+			{
+				var prefab = ObjectDB.instance.GetItemPrefab("Coins");
+				if (prefab && prefab.TryGetComponent(out ItemDrop coins)) coinIcon = coins.m_itemData.GetIcon();
+			}
+			Hint(element.m_icon, coinIcon != null, coinIcon, .78f, .75f);
+		}
+		else if (isFree && slot.IsAmmoSlot)
 			Hint(element.m_icon, SlotSettings.ammoSlotsShowHintImage.Value, ammoSlot, .8f, .9f);
 		else if (isFree && slot.IsQuickSlot)
 			Hint(element.m_icon, SlotSettings.quickSlotsShowHintImage.Value, quickSlot, .6f, .4f);
@@ -1115,6 +1103,10 @@ public static class EquipmentPanel
 			}
 		}
 		else if (!focused) return;
+		else if (slot.IsCoinSlot)
+		{
+			SetTooltip("$exsl_slot_coins", "$exsl_slot_coins_desc");
+		}
 		else if (slot.IsEquipmentSlot)
 		{
 			if (SlotSettings.equipmentSlotsShowTooltip.Value)
@@ -1182,6 +1174,7 @@ public static class EquipmentPanel
 		SetPosition(Slots.GetFoodSlots(), SlotPositions.GetFoodSlotTileOffset);
 		SetPosition(Slots.GetAmmoSlots(), SlotPositions.GetAmmoSlotTileOffset);
 		SetPosition(Slots.GetMiscSlots(), SlotPositions.GetMiscSlotTileOffset);
+		Slots.CoinSlot.SetPosition(SlotPositions.GetMiscSlotTileOffset(MiscCount));
 		Slots.GetInactiveSlots().Do(delegate(Slots.Slot slot)
 		{
 			slot.SetPosition(Vector2.zero);
@@ -1530,6 +1523,7 @@ public static class EquipmentPanel
 	internal static void ClearPanel()
 	{
 		BagScroll.Clear();
+		coinIcon = null;
 		inventoryDarken = null;
 		inventoryBackground = null;
 		equipmentBackground = null;

@@ -103,6 +103,7 @@ internal static partial class NearbyStorageWindow
 		Array.Clear(cells, 0, cells.Length);
 		view?.m_inventory.Clear();
 		picked = default;
+		confirmedSplit = null;
 		totals.Clear();
 		search = "";
 		byBox = dirty = showTools = false;
@@ -257,29 +258,26 @@ internal static partial class NearbyStorageWindow
 			Nearby.RemoveAll(static entry => !Seen.Contains(entry.Box));
 			contentsChanged = true;
 		}
-		if (Nearby.Count == 0 || !contentsChanged && !distanceChanged) return;
-		// Movement normally changes distances without changing the display order.
-		// Keep the existing cell projection, drag source and per-box totals then.
-		bool reorder = false;
-		for (int i = 1; i < Nearby.Count; i++)
-			if (CompareEntries(Nearby[i - 1], Nearby[i]) > 0) { reorder = true; break; }
-		if (reorder) Nearby.Sort(CompareEntries);
-		else if (!contentsChanged)
+		if (Nearby.Count == 0) return;
+		if (!contentsChanged)
 		{
-			if (!dirty && IsOpen) UpdateDestination();
+			if (distanceChanged && !dirty && IsOpen) UpdateDestination();
 			return;
 		}
+		// Snapshot entries can be replaced. Their network IDs survive movement,
+		// inventory updates, relabeling and changes to the snapshot iteration order.
+		Nearby.Sort(static (a, b) => a.Box.Id.CompareTo(b.Box.Id));
 		if (target == null || !Seen.Contains(target.Box))
 		{
-			target = Nearby.Find(static entry => !StoragePreferences.IsSkipped(entry.Box)) ??
-				(Nearby.Count > 0 ? Nearby[0] : null);
+			target = null;
+			foreach (var entry in Nearby)
+				if (!StoragePreferences.IsSkipped(entry.Box) && (target == null || entry.Distance < target.Distance))
+					target = entry;
+			target ??= Nearby[0];
 			page = 0;
 		}
 		Filter();
 	}
-
-	private static int CompareEntries(Entry a, Entry b) => a.Distance != b.Distance ? a.Distance.CompareTo(b.Distance) :
-		a.Box.Id.CompareTo(b.Box.Id);
 
 	private static void Filter()
 	{

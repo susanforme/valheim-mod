@@ -48,7 +48,8 @@ internal static class InfiniteFire
 [HarmonyPatch(typeof(Fireplace), "Awake")]
 internal static class Patch_Fireplace_Awake_Infinite
 {
-	private static void Postfix(Fireplace __instance)
+	[HarmonyPostfix]
+	private static void AllInOne_InitializeFuel(Fireplace __instance)
 	{
 		InfiniteFire.Apply(__instance);
 	}
@@ -57,8 +58,8 @@ internal static class Patch_Fireplace_Awake_Infinite
 [HarmonyPatch(typeof(Fireplace), "UpdateFireplace")]
 internal static class Patch_Fireplace_UpdateFireplace_Infinite
 {
-	[HarmonyPriority(800)]
-	private static void Prefix(Fireplace __instance)
+	[HarmonyPrefix, HarmonyPriority(800)]
+	private static void AllInOne_RefreshFuel(Fireplace __instance)
 	{
 		InfiniteFire.Apply(__instance);
 	}

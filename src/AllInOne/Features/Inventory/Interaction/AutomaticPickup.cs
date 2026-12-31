@@ -13,9 +13,11 @@ internal static class ManualPickup
 	private static Inventory pending;
 
 	// Scope the slot preference to the game's AddItem call, including delayed
-	// pickups after ownership transfer. Let vanilla stack and other bags route first.
+	// pickups after ownership transfer. Only ground pickups get coin priority.
 	internal static bool AddItem(Inventory inventory, Item item)
 	{
+		if (CoinPickup.Space(inventory, item) > 0)
+			return CoinPickup.Collect(inventory, item);
 		var previous = pending;
 		pending = Settings.Ready && inventory == Player.m_localPlayer?.GetInventory() &&
 			AutomaticPickup.Current.Item != item ? inventory : null;
@@ -38,6 +40,7 @@ internal static class AutomaticPickup
 	internal static bool Allowed(Player player, Item item)
 	{
 		if (!Settings.Ready || player == null || player != Player.m_localPlayer || item?.m_shared == null) return false;
+		if (CoinPickup.Space(player.GetInventory(), item) > 0) return true;
 		// Valheim marks ammunition as equipable. Replenish it like other consumables.
 		if (item.IsEquipable() && item.m_shared.m_itemType != Item.ItemType.Ammo) return false;
 		return HasSameItem(player.GetInventory(), item) ||
@@ -88,6 +91,12 @@ internal static class AutomaticPickup
 	{
 		Current = default;
 		if (!inventory.CanAddItem(item, stack)) return false;
+		if (CoinPickup.Space(inventory, item) > 0)
+		{
+			if (!CoinPickup.Plan(inventory, item, null, out float projected)) return false;
+			Current = (item, null, Slots.CoinSlot.GridPosition, projected);
+			return true;
+		}
 		var player = Player.m_localPlayer;
 		if (StoreToBackpack.ShouldStoreToBackpack(player, item, out var bag) &&
 			TryWeight(bag, item, true, out var bagWeight, out _))
@@ -106,8 +115,8 @@ internal static class AutomaticPickup
 	internal static float Weight(Item item, int stackOverride) =>
 		Current.Item == item ? Current.Weight : item.GetWeight(stackOverride);
 
-	private static float Factor(Item item) => LightenedSlots.IsRowAffected(item.m_gridPos.y)
-		? LightenedSlots.WeightFactor : Slots.GetItemSlot(item) is { } slot ? SlotWeight.Factor(slot) : 1f;
+	internal static float Factor(Item item) => LightenedSlots.IsRowAffected(item.m_gridPos.y)
+		? LightenedSlots.WeightFactor : Slots.GetItemSlot(item) is { } slot ? SlotWeight.Factor(slot, item) : 1f;
 
 	// Match Inventory.AddItem's stack order and quality checks. Never mutate a
 	// partial stack on the ground if the entire remainder has no valid slot.
@@ -141,7 +150,7 @@ internal static class AutomaticPickup
 			if (InventoryInteraction.Player_AutoPickup_PreventAutoPickupInExtraSlots.preventAddItem ||
 				!Slots.TryFindEmptyQuickSlot(out var slot) && !Slots.TryFindFreeSlotForItem(item, out slot)) return false;
 			cell = slot.GridPosition;
-			factor = SlotWeight.Factor(slot);
+			factor = SlotWeight.Factor(slot, item);
 		}
 		weight += item.GetWeight(remaining) * factor;
 		return true;

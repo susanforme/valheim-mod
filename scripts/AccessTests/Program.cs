@@ -15,6 +15,11 @@ Check(WorldAccess.RemotePlayer(peer, out var remoteId, out var origin, out var r
 Check(!WorldAccess.RemotePlayer(new ZNetPeer(), out _, out _, out _), "different connection reused actor UID");
 ZNet.instance.Server = false;
 Check(!WorldAccess.RemotePlayer(peer, out _, out _, out _), "client cannot authorize remote actors");
+Check(WorldAccess.HostCharacter(9, 42, out _) && !WorldAccess.HostCharacter(9, 43, out _) &&
+    !WorldAccess.HostCharacter(10, 42, out _), "client chest owner must match both host and character");
+character.Health = 0;
+Check(!WorldAccess.HostCharacter(9, 42, out _), "downed host cannot use a chest");
+character.Health = 10;
 ZNet.instance.Server = true;
 peer.m_playerID = 51;
 Check(!WorldAccess.RemotePlayer(peer, out _, out _, out var denied) && denied == null, "invalid actor leaked character");

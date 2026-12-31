@@ -90,6 +90,27 @@ static class PickupTests
         }
 
         var drop = new Item { m_stack = 4 };
+        var coins = new Item { m_stack = 4 };
+        coins.m_shared.m_name = "$item_coins";
+        InventoryInteraction.Player_AutoPickup_PreventAutoPickupInExtraSlots.preventAddItem = false;
+        if (!AutomaticPickup.Allowed(player, coins) || !AutomaticPickup.CanAdd(inventory, coins, -1) ||
+            AutomaticPickup.Weight(coins, -1) != 0 || !ManualPickup.AddItem(inventory, coins) ||
+            items.Count != 1 || items[0].m_gridPos != Slots.CoinSlot.GridPosition || items[0].m_stack != 4)
+            throw new Exception("First coin pickup should fill the empty coin slot");
+        items[0].m_stack = 8;
+        items.Insert(0, new Item { m_shared = coins.m_shared, m_stack = 3, m_gridPos = new(0, 1) });
+        if (!AutomaticPickup.CanAdd(inventory, coins, -1) || AutomaticPickup.Weight(coins, -1) != 2)
+            throw new Exception("Only coins merged into the coin slot should be weightless");
+        inventory.RefuseCell = new(0, 1);
+        if (ManualPickup.AddItem(inventory, coins) || items[1].m_stack != 8 || items[0].m_stack != 3 || coins.m_stack != 4)
+            throw new Exception("Failed overflow must leave both stacks and the drop unchanged");
+        inventory.RefuseCell = null;
+        AutomaticPickup.Current = default;
+        if (!ManualPickup.AddItem(inventory, coins) || items[1].m_stack != 10 || items[0].m_stack != 5 ||
+            !AutomaticPickup.CanAdd(inventory, coins, -1) || AutomaticPickup.Weight(coins, -1) != 4)
+            throw new Exception("Manual pickup should fill coin slot before an earlier ordinary stack");
+        InventoryInteraction.Player_AutoPickup_PreventAutoPickupInExtraSlots.preventAddItem = true;
+        items.Clear();
         items.Add(new Item { m_stack = 8, Quick = true });
         if (!AutomaticPickup.Allowed(player, drop) || !AutomaticPickup.CanAdd(inventory, drop, -1) || AutomaticPickup.Weight(drop, -1) != 3 || items[0].m_stack != 8 || drop.m_stack != 4)
             throw new Exception("Two discounted units plus two regular units without mutating the drop");
@@ -150,8 +171,25 @@ namespace ExtraSlots
     {
         public Func<Item, bool> OnAddItem;
         public bool AddItem(Item item) => OnAddItem(item);
+        public Vector2i? RefuseCell;
+        public bool AddItem(Item item, int count, int x, int y)
+        {
+            var pos = new Vector2i(x, y);
+            if (RefuseCell == pos) return false;
+            if (GetItemAt(x, y) is { } previous) previous.m_stack += count;
+            else
+            {
+                item.m_gridPos = pos;
+                item.InCoinSlot = pos == Slots.CoinSlot.GridPosition;
+                m_inventory.Add(item);
+            }
+            return true;
+        }
         public List<Item> GetAllItems() => m_inventory;
         public int GetWidth() => 2;
+        public int GetHeight() => 6;
+        public bool TopFirst(Item item) => false;
+        public Vector2i FindEmptySlot(bool topFirst) => new(0, 0);
         public bool HaveEmptySlot() => true;
         public bool CanAddItem(Item item, int stack) => true;
         public Item GetItemAt(int x, int y) => m_inventory.Find(item => item.m_gridPos == new Vector2i(x, y));
@@ -165,6 +203,9 @@ namespace ExtraSlots
             public SharedData m_shared = new();
             public int m_worldLevel = 0, m_quality = 1;
             public object m_dropPrefab = null;
+            public Dictionary<string, string> m_customData = new();
+            public bool m_cheated;
+            public Item Clone() => (Item)MemberwiseClone();
             public bool IsEquipable() => m_shared.m_itemType is ItemType.Ammo or ItemType.Helmet;
             public float GetWeight(int stack = -1) => stack < 0 ? m_stack : stack;
         }

@@ -18,8 +18,12 @@ internal static class SlotWeight
 
 	internal static void Finalizer(bool __state) => InPlayerInventory = __state;
 
-	internal static float Factor(Slots.Slot slot)
+	internal static float Factor(Slots.Slot slot, ItemDrop.ItemData item = null)
 	{
+		// A null item is the empty-slot tooltip. Invalid residents awaiting
+		// relocation must never inherit the discount.
+		if (slot.IsCoinSlot)
+			return slot.IsActive && (item == null || slot.ItemFits(item)) ? 0f : 1f;
 		if (slot.IsEquipmentSlot)
 		{
 			return SlotSettings.itemWeightFactorEquipmentSlots.Value;

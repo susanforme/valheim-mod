@@ -52,7 +52,7 @@ namespace ExtraSlots
         public List<ItemDrop.ItemData> m_inventory = [];
         public List<ItemDrop.ItemData> GetHotbar() => [];
     }
-    static partial class ItemDrop { public partial class ItemData { public bool Locked, Quick, Kept; public int m_stack = 2; public Vector2i m_gridPos = new(0, 3); } }
+    static partial class ItemDrop { public partial class ItemData { public bool Locked, Quick, Kept, InCoinSlot; public int m_stack = 2; public Vector2i m_gridPos = new(0, 3); } }
     partial class Player
     {
         public static Player m_localPlayer = new();
@@ -63,19 +63,25 @@ namespace ExtraSlots
     {
         public static int Depth;
         public static IDisposable Batch(Inventory inventory) { Depth++; return new PlayerInventoryOperations(); }
+        public static void MarkChanged(Inventory inventory) {}
         public void Dispose() => Depth--;
     }
     static class Slots
     {
         public static Inventory PlayerInventory = new();
-        public static Slot GetItemSlot(ItemDrop.ItemData item) => item.Quick ? new() : null;
+        public static bool CoinEnabled = true;
+        public static Slot CoinSlot = new() { IsCoinSlot = true };
+        public static Slot GetItemSlot(ItemDrop.ItemData item) => item.InCoinSlot ? new() { IsCoinSlot = true } : item.Quick ? new() : null;
         public static bool TryFindEmptyQuickSlot(out Slot slot) { slot = new(); return true; }
         public static bool TryFindFreeSlotForItem(ItemDrop.ItemData item, out Slot slot) { slot = null; return false; }
         public static void ClearCachedItems() {}
         public class Slot
         {
-            public Vector2i GridPosition => new(0, 5);
-            public bool IsQuickSlot => true;
+            public Vector2i GridPosition => IsCoinSlot ? new(1, 5) : new(0, 5);
+            public bool IsCoinSlot;
+            public bool IsActive => !IsCoinSlot || CoinEnabled;
+            public bool ItemFits(ItemDrop.ItemData item) => IsActive && (!IsCoinSlot || item.m_shared.m_name == "$item_coins");
+            public bool IsQuickSlot => !IsCoinSlot;
             public bool IsEquipmentSlot => false;
             public bool IsMiscSlot => false;
             public bool IsAmmoSlot => false;

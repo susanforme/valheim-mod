@@ -100,12 +100,23 @@ internal static class LockTests
 				Player.Current = null;
 				method.Invoke(null, new object[] { owned, 42L, 99L, true });
 				ZRoutedRpc.instance.Expect("$aio_chest_player_unavailable");
+				if (ContainerInteraction.Denial(owned, 88, 99) != null ||
+					ContainerInteraction.Denial(owned, 88, 100) == null)
+					throw new Exception("Missing host avatar requires a matching live network character");
 				Player.Current = new();
 				method.Invoke(null, new object[] { owned, 42L, 99L, true });
 				ZRoutedRpc.instance.Expect(null);
 				if (MultiUser.ChestModule.Calls != 2 || owned.m_nview.Replies != 0)
 					throw new Exception("Client owner must allow the retry only after player and ward checks pass");
 				ZNet.instance.Server = true;
+				Player.m_localPlayer = new();
+				Player.m_localPlayer.m_nview.Owner = true;
+				Player.Current.Dead = true;
+				if (ContainerInteraction.Denial(owned, ZNet.GetUID(), 99) != null ||
+					ContainerInteraction.Denial(owned, ZNet.GetUID(), 100) == null)
+					throw new Exception("Host must use the active avatar and match the local ID");
+				Player.Current.Dead = false;
+				Player.m_localPlayer = null;
 			}
 		}
 		foreach (bool owner in new[] { false, true })
@@ -284,6 +295,7 @@ namespace AllInOne
 	internal class Player
 	{
 		internal static Player Current = new();
+		internal static Player m_localPlayer;
 		internal static Player GetPlayer(long player) => player == 99 ? Current : null;
 		internal readonly ZNetView m_nview = new();
 		internal readonly Transform transform = new();
@@ -308,12 +320,17 @@ namespace AllInOne
 	{
 		internal static bool Connected = true;
 		internal static float Position;
+		internal static bool HostCharacter(long sender, long id, out float position)
+		{
+			position = Position;
+			return sender == 88 && id == 99 && Connected;
+		}
 		internal static bool CanChange(float point, long id) => WardAccess.Permitted;
 		internal static bool PlayerFor(long sender, out long id, out float point)
 		{
 			id = 99;
 			point = Position;
-			return sender == 42 && Connected;
+			return (sender == 42 || sender == ZNet.GetUID()) && Connected;
 		}
 		internal static bool Within(float origin, float point, float range) => Math.Abs(origin - point) <= range;
 	}

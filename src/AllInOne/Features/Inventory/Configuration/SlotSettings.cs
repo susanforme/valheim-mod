@@ -54,6 +54,8 @@ public sealed class ExtraSlots
 
 	public static ConfigEntry<bool> miscSlotsEnabled;
 
+	internal static ConfigEntry<bool> coinSlotEnabled;
+
 	public static ConfigEntry<bool> ammoSlotsEnabled;
 
 	public static ConfigEntry<bool> backupEnabled;
@@ -504,6 +506,7 @@ public sealed class ExtraSlots
 		ammoSlotsEnabled = AllInOne.Settings.Module("ExtraSlots - Extra slots", "Enable ammo slots", true, Loc.T("ExtraSlots.Extra_slots"), Loc.T("ExtraSlots.Enable_ammo_slots"), Loc.T("config.ExtraSlots.Enable_ammo_slots.help"));
 		foodSlotsEnabled = AllInOne.Settings.Module("ExtraSlots - Extra slots", "Enable food slots", true, Loc.T("ExtraSlots.Extra_slots"), Loc.T("ExtraSlots.Enable_food_slots"), Loc.T("config.ExtraSlots.Enable_food_slots.help"));
 		miscSlotsEnabled = AllInOne.Settings.Module("ExtraSlots - Extra slots", "Enable misc slots", true, Loc.T("ExtraSlots.Extra_slots"), Loc.T("ExtraSlots.Enable_misc_slots"), Loc.T("config.ExtraSlots.Enable_misc_slots.help"));
+		coinSlotEnabled = AllInOne.Settings.Module("ExtraSlots - Extra slots", "Enable coin slot", true, Loc.T("ExtraSlots.Extra_slots"), Loc.T("ExtraSlots.Enable_coin_slot"), Loc.T("config.ExtraSlots.Enable_coin_slot.help"), local: false);
 		backupEnabled = AllInOne.Settings.Module("ExtraSlots - Extra slots", "Slots backup enabled", true, Loc.T("ExtraSlots.Extra_slots"), Loc.T("ExtraSlots.Slots_backup_enabled"), Loc.T("config.ExtraSlots.Slots_backup_enabled.help"));
 		slotsProgressionEnabled = AllInOne.Settings.Module("ExtraSlots - Extra slots", "Slots progression enabled", false, Loc.T("ExtraSlots.Extra_slots"), Loc.T("ExtraSlots.Slots_progression_enabled"), Loc.T("config.ExtraSlots.Slots_progression_enabled.help"));
 		rowsProgressionEnabled = AllInOne.Settings.Module("ExtraSlots - Extra slots", "Inventory rows progression enabled", false, Loc.T("ExtraSlots.Extra_slots"), Loc.T("ExtraSlots.Inventory_rows_progression_enabled"), Loc.T("config.ExtraSlots.Inventory_rows_progression_enabled.help"));
@@ -715,7 +718,7 @@ public sealed class ExtraSlots
 		reducedInventoryPanelVisibility3 = AllInOne.Settings.Module("ExtraSlots - Mods compatibility - Reduced inventory size", "Panels to show with 3 rows", "Armor,Weight,Jewelcrafting Synergy,Trash", Loc.T("ExtraSlots.Extra_slots_Reduced_inventory_compatibility"), Loc.T("ExtraSlots.Panels_to_show_with_3_rows"), Loc.T("config.ExtraSlots.Panels_to_show_with_1_row.help"), local: true);
 		if (IsDedicated) return;
 
-		SlotSession.Watch(API.UpdateSlotActivation, regularEquipmentSlotsEnabled, foodSlotsEnabled, miscSlotsEnabled, ammoSlotsEnabled,
+		SlotSession.Watch(API.UpdateSlotActivation, regularEquipmentSlotsEnabled, foodSlotsEnabled, miscSlotsEnabled, coinSlotEnabled, ammoSlotsEnabled,
 			slotsProgressionEnabled, customSlotItemsCanUseRegularEquipmentSlots, ammoSlotsAvailableAfterDiscovery, utilitySlotAvailableAfterDiscovery,
 			foodSlotsAvailableAfterDiscovery, equipmentSlotsAvailableAfterDiscovery, ammoSlotsAllowThrowables);
 		SlotSession.Watch(API.UpdateSlots, extraRows);
@@ -727,6 +730,7 @@ public sealed class ExtraSlots
 			keepOnDeathWhiteList, keepOnDeathBlackList);
 		SlotSession.Watch(InventoryInteraction.UpdateTotalWeight, itemWeightFactorEquipmentSlots, itemWeightFactorQuickSlots, itemWeightFactorFoodSlots, itemWeightFactorAmmoSlots,
 			itemWeightFactorMiscSlots, lightenedSlotsWeightFactor);
+		SlotSession.Watch(InventoryInteraction.UpdateTotalWeight, coinSlotEnabled);
 		SlotSession.Watch(LightenedSlots.UpdateState, lightenedSlotsStartIndex);
 		SlotSession.Watch(LightenedSlots.UpdateState, lightenedSlotsOnlyExtraRows);
 		SlotSession.Watch(LightenedSlots.UpdateState, lightenedSlotsPlayerKey, lightenedSlotsItemDiscovered);

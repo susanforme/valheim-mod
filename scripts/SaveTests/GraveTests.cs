@@ -46,6 +46,7 @@ namespace HarmonyLib
 {
     class HarmonyPatch : Attribute { public HarmonyPatch() {} public HarmonyPatch(Type t, string name) {} }
     class HarmonyPrefix : Attribute {}
+    class HarmonyPostfix : Attribute {}
     class HarmonyPriority(int value) : Attribute { public int Order => value; }
     static class Priority { public const int First = 800; }
 }
@@ -55,6 +56,7 @@ namespace AllInOne
     static class WorldAccess
     {
         public static bool Connected = true;
+        public static bool HostCharacter(long sender, long id, out float position) { position = 0; return false; }
         public static bool Within(float x, float y, float radius) => Math.Abs(x-y) <= radius;
         public static bool CanChange(float position, long id) => true;
         public static bool PlayerFor(long sender, out long actor, out float origin)

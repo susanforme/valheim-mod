@@ -111,6 +111,7 @@ internal static partial class TeamRevival
 		{
 			if (Down.TryGetValue(actor.Id, out var current))
 			{
+				deadlineChanged |= current.Timer.Advance(now, BleedoutMultiplier.Value, RescueContributionPercent.Value);
 				current.Bind(actor.Character);
 				Show(actor, current, now);
 				return;

@@ -53,6 +53,33 @@ internal static class WorldAccess
 		radius = 0;
 	}
 
+	// A client-owned chest may receive the host's RPC before the host's Player
+	// exists locally. Only accept a live character in the server's roster, never
+	// a claimed player ID or a public map pin on its own.
+	internal static bool HostCharacter(long sender, long id, out Vector3 position)
+	{
+		position = default;
+		var net = ZNet.instance;
+		if (!Settings.Ready || !net || net.HaveStopped || net.IsServer() || !ZNetScene.instance ||
+			ZDOMan.instance == null || sender == 0 || id == 0) return false;
+		var server = net.GetServerPeer();
+		if (server == null || server.m_uid != sender || !server.IsReady() ||
+			server.m_rpc == null || !server.m_rpc.IsConnected()) return false;
+		foreach (var info in net.GetPlayerList())
+		{
+			if (info.m_characterID.IsNone()) continue;
+			var record = ZDOMan.instance.GetZDO(info.m_characterID);
+			if (record == null || !record.IsValid() || record.GetOwner() != sender ||
+				record.GetLong(ZDOVars.s_playerID) != id) continue;
+			var prefab = ZNetScene.instance.GetPrefab(record.GetPrefab());
+			float health = record.GetFloat(ZDOVars.s_health, 0f);
+			if (!prefab || !prefab.TryGetComponent<Player>(out _) || !WorldRange.Finite(health) || health <= 0) return false;
+			position = record.GetPosition();
+			return WorldRange.Near(position.x, position.y, position.z, 100000f);
+		}
+		return false;
+	}
+
 	// Most requests need identity and position only. Name resolution scans the
 	// player list and is reserved for the few operations that display an author.
 	internal static bool PlayerFor(long sender, out long id, out Vector3 position) =>

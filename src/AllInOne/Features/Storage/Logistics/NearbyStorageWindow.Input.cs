@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using AllInOne.MultiUser;
 using AllInOne.MultiUser.Client;
 using AllInOne.Storage;
@@ -40,6 +41,7 @@ internal static partial class NearbyStorageWindow
 	}
 
 	private static Cell picked;
+	private static Item confirmedSplit;
 	private static bool Active => IsOpen && gui && gui == InventoryGui.instance && !gui.m_currentContainer &&
 		LogisticsModule.Enabled && owner && owner == Player.m_localPlayer && !owner.IsDead() && !owner.IsTeleporting();
 	private static bool Ready => Active && !LogisticsAuthority.AwaitingResult && !ChestTransfers.Busy && !StorageTransfers.WaitingForOwner &&
@@ -169,7 +171,15 @@ internal static partial class NearbyStorageWindow
 	[HarmonyPrefix, HarmonyPriority(Priority.First + 50), HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.OnSplitOk))]
 	private static bool AllInOne_TakeSplit(InventoryGui __instance)
 	{
-		if (__instance != gui || dragSource == null || gui.m_splitInventory != dragSource) return true;
+		if (__instance != gui || dragSource == null) return true;
+		if (gui.m_splitInventory != dragSource)
+		{
+			// Vanilla creates a cursor stack and hides the dialog before UpdateItemDrag.
+			// Its confirmation release can now hit the warehouse underneath.
+			if (IsOpen && owner && gui.m_splitInventory == owner.GetInventory())
+				confirmedSplit = gui.m_splitItem;
+			return true;
+		}
 		int amount = (int)gui.m_splitDialog.m_splitSlider.value;
 		var cell = picked;
 		bool valid = IsOpen && cell.Origin != null && cell.Current() && amount > 0 && amount <= cell.Count &&
@@ -191,9 +201,15 @@ internal static partial class NearbyStorageWindow
 	// Vanilla only dispatches OnReleasedOn for touch. For mouse drags route
 	// the release through the same checked operations as click-to-place.
 	[HarmonyPostfix, HarmonyPatch(typeof(InventoryGui), nameof(InventoryGui.UpdateItemDrag))]
-	private static void ReleaseDrag(InventoryGui __instance)
+	private static void AllInOne_ReleaseDrag(InventoryGui __instance)
 	{
-		if (__instance != gui || !IsOpen || !gui.m_dragGo || gui.m_dragItem == null ||
+		if (__instance != gui || !IsOpen) return;
+		if (confirmedSplit != null)
+		{
+			if (gui.m_dragItem == confirmedSplit && !ZInput.GetMouseButton(0)) return;
+			confirmedSplit = null;
+		}
+		if (!gui.m_dragGo || gui.m_dragItem == null ||
 			!ZInput.IsMouseActive() || ZInput.IsTouchActive() || !ZInput.GetMouseButtonUp(0) ||
 			!Application.isFocused || Menu.IsVisible() || Console.IsVisible() || GameplayWindows.AnyOpen ||
 			ConfigActions.ManagerOpen || Chat.instance && Chat.instance.HasFocus() || !Ready) return;
@@ -220,10 +236,10 @@ internal static partial class NearbyStorageWindow
 	{
 		// The selected chest wins ties. Skip personal exclusions only during
 		// automatic placement. An explicit box drop remains a manual action.
-		for (int i = -1; i < (singleBox ? 0 : Nearby.Count); ++i)
+		IEnumerable<Entry> candidates = singleBox ? new[] { target } :
+			Nearby.OrderBy(e => e == target ? -1f : e.Distance);
+		foreach (var entry in candidates)
 		{
-			var entry = i < 0 ? target : Nearby[i];
-			if (i >= 0 && entry == target) continue;
 			var box = entry.Box;
 			if (!LogisticsModule.Access(box, owner) || !DrawerRules.Accepts(box.Live, item)) continue;
 			if (!singleBox && (StoragePreferences.IsSkipped(box) || !GroundStorage.Allows(box, item))) continue;

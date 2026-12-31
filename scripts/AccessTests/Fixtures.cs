@@ -138,6 +138,7 @@ class ZNet : UnityEngine.Object
     public ZNetPeer Peer = new();
     public static long GetUID()=>100;
     public ZNetPeer GetPeer(long uid) => uid==Peer.m_uid ? Peer : null;
+    public ZNetPeer GetServerPeer() => Server ? null : Peer;
     public int ListReads;
     public List<ZNetPeer> GetPlayerList() { ListReads++; return [Peer]; }
 }

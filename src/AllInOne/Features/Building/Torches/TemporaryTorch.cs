@@ -16,12 +16,14 @@ internal static class TemporaryTorch
 	private static ConfigEntry<int> minutes;
 	internal static int Minutes => Settings.Ready && !ServerSync.ConfigSync.ProcessingServerUpdate ? minutes.Value : 0;
 	private static int shown = -1, language = -1;
+	private static Player menuPlayer;
 
 	internal static void Initialize()
 	{
 		minutes = Settings.Bind("19. Building", "TemporaryTorchMinutes", 10, Loc.T("building.torch.minutes"),
 			Loc.T("building.torch.help"), new AcceptableValueRange<int>(0, 60));
 		PrefabManager.OnVanillaPrefabsAvailable += Register;
+		PieceManager.OnPiecesRegistered += PiecesRegistered;
 	}
 
 	private static void Register()
@@ -39,9 +41,15 @@ internal static class TemporaryTorch
 		});
 		var prefab = custom.PiecePrefab;
 		if (!prefab || !custom.Piece || !prefab.TryGetComponent(out Fireplace fire) ||
-			!prefab.TryGetComponent(out ZNetView view) || !fire.m_enabledObject)
+			!prefab.TryGetComponent(out ZNetView view))
 		{
 			AllInOnePlugin.Log.LogError("Temporary torch registration failed. Incompatible standing wood torch prefab.");
+			return;
+		}
+		var flame = fire.m_enabledObject ? fire.m_enabledObject : fire.m_enabledObjectHigh;
+		if (!flame || flame == prefab)
+		{
+			AllInOnePlugin.Log.LogError("Temporary torch has no independent flame object.");
 			return;
 		}
 		view.m_persistent = view.m_distant = false;
@@ -53,7 +61,7 @@ internal static class TemporaryTorch
 		piece.m_canBeRemoved = true;
 		if (prefab.TryGetComponent(out WearNTear wear)) Object.DestroyImmediate(wear);
 		foreach (var area in prefab.GetComponentsInChildren<EffectArea>(true))
-			if ((area.m_type & EffectArea.Type.PlayerBase) != 0) Object.DestroyImmediate(area.gameObject);
+			if ((area.m_type & EffectArea.Type.PlayerBase) != 0) Object.DestroyImmediate(area);
 
 		// Keep the dry, fully lit variant. No Fireplace, fuel RPC, automatic
 		// refilling, smoke checks, or structural updates on the clone.
@@ -64,7 +72,7 @@ internal static class TemporaryTorch
 		if (fire.m_emptyObject) fire.m_emptyObject.SetActive(false);
 		foreach (var light in prefab.GetComponentsInChildren<Light>(true)) light.shadows = LightShadows.None;
 		var visual = prefab.AddComponent<TorchView>();
-		visual.Flame = fire.m_enabledObject;
+		visual.Flame = flame;
 		visual.Flame.SetActive(false);
 		Object.DestroyImmediate(fire);
 		if (!PieceManager.Instance.AddPiece(custom))
@@ -77,11 +85,39 @@ internal static class TemporaryTorch
 		Refresh();
 	}
 
+	private static void PiecesRegistered()
+	{
+		shown = -1;
+		BuildingCatalog.TablesChanged();
+	}
+
+	// Resolve against the actual hammer after Jötunn fixes references and
+	// hammer tables are rebuilt. The dedicated server checks this same table.
+	internal static void BindHammer()
+	{
+		if (!Recipe || !ObjectDB.instance || !ZNetScene.instance ||
+			ZNetScene.instance.GetPrefab(Hash) != Recipe.gameObject) return;
+		var hammer = ObjectDB.instance.GetItemPrefab("Hammer");
+		if (!hammer || !hammer.TryGetComponent(out ItemDrop tool)) return;
+		var table = tool.m_itemData.m_shared.m_buildPieces;
+		if (!table) return;
+		Recipe.m_name = "$aio_temporary_torch";
+		Recipe.m_craftingStation = null;
+		Recipe.m_usage = Piece.UsageTagFlags.Misc | Piece.UsageTagFlags.Lighting;
+		Recipe.m_category = Piece.PieceCategory.Misc;
+		Recipe.m_enabled = Minutes > 0;
+		if (!table.m_pieces.Contains(Recipe.gameObject)) table.m_pieces.Add(Recipe.gameObject);
+		if (Settings.Dedicated) return;
+		var torch = ObjectDB.instance.GetItemPrefab("Torch");
+		if (torch && torch.TryGetComponent(out ItemDrop item) && item.m_itemData.GetIcon() is { } icon)
+			Recipe.m_icon = icon;
+	}
+
 	private static void Refresh()
 	{
 		int duration = Minutes;
 		if (shown == duration && language == Loc.Revision || !Recipe) return;
-		bool changed = Recipe.m_enabled != (duration > 0);
+		bool changed = shown < 0 || Recipe.m_enabled != (duration > 0);
 		shown = duration;
 		language = Loc.Revision;
 		Recipe.m_enabled = duration > 0;
@@ -93,6 +129,14 @@ internal static class TemporaryTorch
 	{
 		Refresh();
 		if (!PeerSession.Current || !ZNetScene.instance || !Settings.Ready || !Recipe) return;
+		// The first table refresh may have run before the character and its
+		// known materials were loaded, particularly on a late join.
+		if (!Settings.Dedicated && Player.m_localPlayer && !Player.m_localPlayer.m_isLoading &&
+			menuPlayer != Player.m_localPlayer)
+		{
+			menuPlayer = Player.m_localPlayer;
+			BuildingCatalog.TablesChanged();
+		}
 		TorchAuthority.Tick();
 		if (!Settings.Dedicated) TorchView.Tick();
 	}
@@ -100,6 +144,7 @@ internal static class TemporaryTorch
 	internal static void Reset()
 	{
 		shown = -1;
+		menuPlayer = null;
 		TorchAuthority.Reset();
 		TorchView.ResetViews();
 	}
@@ -107,6 +152,7 @@ internal static class TemporaryTorch
 	internal static void Shutdown()
 	{
 		PrefabManager.OnVanillaPrefabsAvailable -= Register;
+		PieceManager.OnPiecesRegistered -= PiecesRegistered;
 		Reset();
 	}
 }
@@ -125,9 +171,7 @@ internal sealed class TorchView : MonoBehaviour, Hoverable
 	{
 		if (Settings.Dedicated) return;
 		view = GetComponent<ZNetView>();
-		if (!view || !view.IsValid()) return; // hammer preview
-		until = view.GetZDO().GetLong(SaveKeys.TorchUntil);
-		if (until <= 0) return;
+		if (!view) return;
 		Views.Add(this);
 		next = 0;
 	}
@@ -149,7 +193,11 @@ internal sealed class TorchView : MonoBehaviour, Hoverable
 		foreach (var torch in Views)
 		{
 			if (!torch || !torch.Flame) continue;
-			bool lit = now < torch.until && (torch.transform.position - origin).sqrMagnitude <= 30f * 30f;
+			// The lifetime can arrive after Start on a joining peer. A hammer
+			// preview has no valid network record and must remain dark.
+			bool valid = torch.view && torch.view.IsValid();
+			if (valid && torch.until <= 0) torch.until = torch.view.GetZDO().GetLong(SaveKeys.TorchUntil);
+			bool lit = valid && now < torch.until && (torch.transform.position - origin).sqrMagnitude <= 30f * 30f;
 			if (torch.Flame.activeSelf != lit) torch.Flame.SetActive(lit);
 		}
 	}
@@ -158,7 +206,7 @@ internal sealed class TorchView : MonoBehaviour, Hoverable
 	public float GetHoverOffset() => 0f;
 	public string GetHoverText()
 	{
-		if (!view || !view.IsValid() || !ZNet.instance) return "";
+		if (!view || !view.IsValid() || !ZNet.instance || until <= 0) return "";
 		int left = TorchLifetime<ZDOID>.SecondsLeft(until, ZNet.instance.GetTime().Ticks);
 		if (left != seconds || language != Loc.Revision)
 		{

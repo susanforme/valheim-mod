@@ -241,7 +241,8 @@ public static class TombStoneInteraction
 	[HarmonyPatch(typeof(TombStone), "EasyFitInInventory")]
 	private static class TombStone_EasyFitInInventory_ExactSimulation
 	{
-		private static void Postfix(TombStone __instance, Player player, ref bool __result)
+		[HarmonyPostfix]
+		private static void AllInOne_GraveCapacity(TombStone __instance, Player player, ref bool __result)
 		{
 			if (Slots.IsValidPlayer(player))
 			{
@@ -252,12 +253,12 @@ public static class TombStoneInteraction
 					__result = false;
 					return;
 				}
-				if (!PlayerInventoryOperations.CanFitItems(inventory.GetAllItems(), out var equipmentPlacements))
+				if (!PlayerInventoryOperations.CanFitItems(inventory.GetAllItems(), out var equipmentPlacements, out float coinDiscount))
 				{
 					__result = false;
 					return;
 				}
-				__result = CarryWeight.Unlimited || inventory2.GetTotalWeight() + inventory.GetTotalWeight() <=
+				__result = CarryWeight.Unlimited || inventory2.GetTotalWeight() + inventory.GetTotalWeight() - coinDiscount <=
 					GetRecoveryMaxCarryWeight(player, __instance.m_lootStatusEffect, equipmentPlacements);
 			}
 		}
@@ -601,7 +602,7 @@ public static class TombStoneInteraction
 		{
 			return false;
 		}
-		if ((!slot.IsEquipmentSlot || !SlotSettings.keepOnDeathEquipmentSlots.Value) && (!slot.IsQuickSlot || !SlotSettings.keepOnDeathQuickSlots.Value) && (!slot.IsAmmoSlot || !SlotSettings.keepOnDeathAmmoSlots.Value) && (!slot.IsFoodSlot || !SlotSettings.keepOnDeathFoodSlots.Value) && (!slot.IsMiscSlot || !SlotSettings.keepOnDeathMiscSlots.Value) && !keepItemList.Contains(item.m_shared.m_name.ToLower()))
+		if ((!slot.IsEquipmentSlot || !SlotSettings.keepOnDeathEquipmentSlots.Value) && (!slot.IsQuickSlot || !SlotSettings.keepOnDeathQuickSlots.Value) && (!slot.IsAmmoSlot || !SlotSettings.keepOnDeathAmmoSlots.Value) && (!slot.IsFoodSlot || !SlotSettings.keepOnDeathFoodSlots.Value) && (!(slot.IsMiscSlot || slot.IsCoinSlot) || !SlotSettings.keepOnDeathMiscSlots.Value) && !keepItemList.Contains(item.m_shared.m_name.ToLower()))
 		{
 			return false;
 		}

@@ -125,9 +125,12 @@ internal static partial class TeamRevival
 		if (!Views.TryGetValue(ally.GetPlayerID(), out var view)) return;
 		if (__instance.m_crosshair) __instance.m_crosshair.color = Color.yellow;
 		string key = ZInput.instance.GetBoundKeyString(ZInput.IsGamepadActive() ? "JoyUse" : "Use");
-		__instance.m_hoverName.text = downed
-			? Loc.T("rescue.down", view.Seconds, view.Progress, key, BleedoutMultiplier.Value, CallForHelpKey.Value, view.Helpers)
-			: Loc.T("rescue.other", view.Name, view.Seconds) + "\n" + Loc.T("rescue.hold", key, view.Progress, view.Helpers);
+		if (!downed)
+			__instance.m_hoverName.text = Loc.T("rescue.other", view.Name, view.Seconds) + "\n" + Loc.T("rescue.hold", key, view.Progress, view.Helpers);
+		else if (view.Helpers != 0)
+			__instance.m_hoverName.text = Loc.T("rescue.paused", view.Seconds, view.Helpers, view.Progress, CallForHelpKey.Value);
+		else
+			__instance.m_hoverName.text = Loc.T("rescue.down", view.Seconds, view.Progress, key, BleedoutMultiplier.Value, CallForHelpKey.Value, view.Helpers);
 	}
 }
 
