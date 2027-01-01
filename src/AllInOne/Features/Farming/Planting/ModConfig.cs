@@ -233,6 +233,7 @@ internal sealed class ModConfig
 	internal float HarvestRadius => harvestRadius.Value;
 
 	internal bool AllowReplant => Settings.Ready && modActive.Value && replantOnHarvest.Value;
+	internal bool AllowDirectHarvest => Settings.Ready && modActive.Value;
 
 	internal bool ReplantOnHarvest
 	{

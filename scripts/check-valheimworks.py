@@ -43,10 +43,11 @@ expected = {
     "kneader": "wood frame paddle gear dough far",
     "prep": "wood frame knife roller dough far",
     "fish": "wood frame knife fillet far",
+    "repair": "bench far",
 }
 
 
-sizes = {"foundry": (3,2), "kettle": (3,2), "kneader": (3,2), "prep": (2,1), "fish": (2,2)}
+sizes = {"foundry": (3,2), "kettle": (3,2), "kneader": (3,2), "prep": (2,1), "fish": (2,2), "repair": (2,1)}
 
 
 def check_stone(model, vertices, indices):

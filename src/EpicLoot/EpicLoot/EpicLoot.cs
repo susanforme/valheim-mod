@@ -34,7 +34,7 @@ using UnityEngine;
 
 namespace EpicLoot;
 
-[BepInPlugin("randyknapp.mods.epicloot", "Epic Loot", "0.16.101")]
+[BepInPlugin("randyknapp.mods.epicloot", "Epic Loot", "0.16.102")]
 [BepInDependency(ValheimCommon.CommonPlugin.Guid, ValheimCommon.CommonPlugin.Version)]
 [BepInDependency("com.jotunn.jotunn", BepInDependency.DependencyFlags.HardDependency)]
 [BepInDependency("com.ValheimModding.NewtonsoftJsonDetector", BepInDependency.DependencyFlags.HardDependency)]
@@ -53,7 +53,7 @@ public sealed class EpicLoot : BaseUnityPlugin
 
 	public const string DisplayName = "Epic Loot";
 
-	public const string Version = "0.16.101";
+	public const string Version = "0.16.102";
 
 	private static string ConfigFileName = "randyknapp.mods.epicloot.cfg";
 

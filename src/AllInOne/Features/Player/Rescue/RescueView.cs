@@ -28,6 +28,7 @@ internal static partial class TeamRevival
 
 	private static void Forget(long id)
 	{
+		StopFeedbackFor(id);
 		if (!Views.TryGetValue(id, out var view)) return;
 		view.Marker?.Dispose();
 		Views.Remove(id);

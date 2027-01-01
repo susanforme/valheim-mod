@@ -70,13 +70,33 @@ internal static class ModUtils
 		return Mathf.Max(0.01f, spacing + config.ExtraCropSpacing);
 	}
 
-	internal static HashSet<Interactable> FindResourcesInRadius(GameObject rootInteractable)
+	internal static bool IsMushroom(GameObject prefab) => prefab &&
+		prefab.name.StartsWith("Mushroom", System.StringComparison.Ordinal);
+
+	// A loose mushroom can be the target of the same modifier after a
+	// previous harvest. Never pick up decorations or another pending delivery.
+	internal static bool LooseMushroom(ItemDrop drop) =>
+		drop && drop.m_nview && drop.m_nview.IsValid() && !drop.m_pickupRequester && !drop.IsPiece() &&
+		IsMushroom(drop.m_itemData.m_dropPrefab) && !drop.m_itemData.m_shared.m_questItem &&
+		!HarvestDelivery.InTransit(drop);
+
+	internal static HashSet<Interactable> FindResourcesInRadius(Component source)
 	{
 		var found = new HashSet<Interactable>();
-		Transform root = rootInteractable.transform.root;
+		var origin = source.transform.position;
+		float radius = ModContext.config.HarvestRadius;
 		bool sameKind = ModContext.config.HarvestStyle == HarvestStyle.LikeResources;
-		foreach (var collider in Physics.OverlapSphere(root.position, ModContext.config.HarvestRadius, CollisionScanner.CollisionMask))
+		string kind = sameKind ? Utils.GetPrefabName(source.gameObject) : null;
+		foreach (var collider in Physics.OverlapSphere(origin, radius, CollisionScanner.CollisionMask, QueryTriggerInteraction.Collide))
 		{
+			if (!collider) continue;
+			if (source is ItemDrop mushroom)
+			{
+				var drop = collider.GetComponentInParent<ItemDrop>();
+				if (drop != mushroom && LooseMushroom(drop) && drop.m_itemData.m_dropPrefab == mushroom.m_itemData.m_dropPrefab &&
+					WorldAccess.Within(origin, drop.transform.position, radius)) found.Add(drop);
+				continue;
+			}
 			Component target = collider.GetComponentInParent<Pickable>();
 			if (!target)
 			{
@@ -84,8 +104,8 @@ internal static class ModUtils
 				if (!hive || hive.GetHoneyLevel() < 1) continue;
 				target = hive;
 			}
-			var other = target.transform.root;
-			if (other == root || (sameKind && other.name != root.name)) continue;
+			if (target == source || !WorldAccess.Within(origin, target.transform.position, radius) ||
+				(sameKind && Utils.GetPrefabName(target.gameObject) != kind)) continue;
 			found.Add((Interactable)target);
 		}
 		return found;

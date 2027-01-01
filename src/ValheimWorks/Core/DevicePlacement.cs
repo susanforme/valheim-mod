@@ -21,7 +21,7 @@ internal static class DevicePlacement
         if (___m_placementStatus != Player.PlacementStatus.Valid || !ghost ||
             !ghost.TryGetComponent(out WorkDevice device)) return;
         // When connected, AllInOne has already checked the exact feet, clearance and slope.
-        if (Plugin.Ready && (GroundOnly?.Invoke() == true ||
+        if (Plugin.Ready && (device is not RepairBench || Plugin.RepairEnabled) && (GroundOnly?.Invoke() == true ||
             Supported(device, ghost.GetComponent<WearNTear>()) && Clear(device))) return;
         ___m_placementStatus = Player.PlacementStatus.Invalid;
         ghost.GetComponent<Piece>().SetInvalidPlacementHeightlight(true);

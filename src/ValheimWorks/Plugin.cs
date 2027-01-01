@@ -15,11 +15,13 @@ namespace ValheimWorks;
 [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.Patch)]
 public sealed class Plugin : BaseUnityPlugin
 {
-    public const string Id = "Anonymous.ValheimWorks", Release = "1.2.1";
+    public const string Id = "Anonymous.ValheimWorks", Release = "1.3.0";
     internal const string Prefab = "VW_BronzeFoundry";
     internal static readonly int Hash = Prefab.GetStableHashCode();
     private readonly Harmony patches = new(Id);
     private static ConfigEntry<int> duration;
+    private static ConfigEntry<bool> repair;
+    internal static bool RepairEnabled => Ready && repair.Value;
     private static readonly ConfigSync Sync = new(Id)
     {
         DisplayName = "ValheimWorks", CurrentVersion = Release, MinimumRequiredVersion = Release, ModRequired = true
@@ -40,12 +42,20 @@ public sealed class Plugin : BaseUnityPlugin
         duration = Config.Bind("Foundry", "SecondsPerBar", 10,
             Loc.Describe("config.foundry", "config.duration", "config.duration.help", new AcceptableValueRange<int>(1, 600)));
         Sync.AddConfigEntry(duration).SynchronizedConfig = true;
+        repair = Config.Bind("RepairBench", "Enabled", true,
+            Loc.Describe("token.vw_repair", "config.repair.enabled", "config.repair.help"));
+        Sync.AddConfigEntry(repair).SynchronizedConfig = true;
+        InvokeRepeating(nameof(RefreshRepairRecipe), .5f, .5f);
         PrefabManager.OnVanillaPrefabsAvailable += Assets.Register;
         patches.PatchAll(typeof(Plugin).Assembly);
     }
 
+    private void RefreshRepairRecipe() => RepairBench.Refresh();
+
     private void OnDestroy()
     {
+        CancelInvoke(nameof(RefreshRepairRecipe));
+        RepairItems.EquippedBag = null;
         PrefabManager.OnVanillaPrefabsAvailable -= Assets.Register;
         patches.UnpatchSelf();
         DevicePlacement.GroundOnly = null;
@@ -57,6 +67,8 @@ public sealed class Plugin : BaseUnityPlugin
     }
 
     // Optional integration. All arguments use framework/Unity types, no hard DLL dependency.
+    public static void ConnectRepairV1(Func<Player, Inventory> equippedBag) => RepairItems.EquippedBag = equippedBag;
+
     public static Func<Component, Vector2> ConnectGroundV1(Func<bool> enabled)
     {
         DevicePlacement.GroundOnly = enabled;

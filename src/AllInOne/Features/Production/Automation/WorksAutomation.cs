@@ -24,6 +24,7 @@ internal static class WorksAutomation
     internal static IEnumerable<ItemDrop> Products(Component station) => producesV3?.Invoke(station) ?? Array.Empty<ItemDrop>();
     private static Func<Component, ZDO, ItemDrop, int, bool, (int Held, int Limit, int Taken)> receiveV3;
     private static Func<Func<bool>, Func<Component, Vector2>> connectGround;
+    private static Action<Func<Player, Inventory>> connectRepair;
     internal static Func<Component, Vector2> Footprint { get; private set; }
     private static Action<Component, FoundryExchange> serviceV1;
     private static Action<Component, WorkshopExchange> serviceV2;
@@ -95,6 +96,18 @@ internal static class WorksAutomation
     {
         if (Devices.Count == 0 || !Chainloader.PluginInfos.TryGetValue(Guid, out var info) || !info.Instance) return;
         var type = info.Instance.GetType();
+        if (!Settings.Dedicated && type.GetMethod("ConnectRepairV1") != null)
+        {
+            try
+            {
+                connectRepair = Bridge<Action<Func<Player, Inventory>>>("ConnectRepairV1");
+                connectRepair(player => InventoryFeatures.Storage.BackpackAccess.TryInventory(player, true, out var bag) ? bag : null);
+            }
+            catch (Exception ex)
+            {
+                AllInOnePlugin.Log.LogWarning("ValheimWorks backpack repair interface v1 unavailable: " + ex);
+            }
+        }
         try
         {
             if (type.GetMethod("ConnectGroundV1") != null)
@@ -143,6 +156,8 @@ internal static class WorksAutomation
 
     internal static void Detach()
     {
+        connectRepair?.Invoke(null);
+        connectRepair = null;
         connectGround?.Invoke(null);
         connectGround = null;
         Footprint = null;

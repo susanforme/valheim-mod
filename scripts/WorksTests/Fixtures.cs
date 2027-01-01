@@ -170,7 +170,8 @@ class ZNet : UnityEngine.Object
 namespace ValheimWorks
 {
     static class Assets { public static ItemDrop Copper = new(), Tin = new(); public static void LeaveWorld() {} }
-    static class Plugin { public const int Hash = 7; public static bool Ready = true; }
+    static class Plugin { public const int Hash = 7; public static bool Ready = true, RepairEnabled = true; }
+    class RepairBench : WorkDevice { public const int Hash = 14; }
     static class WardRules { public static bool Access = true; public static bool Allows(Vector3 v,long uid) => Access; public static void Reset() => Access = true; }
     static class WorkshopAssets { public static bool Supports(int hash) => hash == 9; }
     static class WorkshopStation

@@ -365,7 +365,7 @@ namespace BuildingPieces.PieceManagement
 				{
 					return PieceClassification.Spawner;
 				}
-				if (prefab.HasAnyComponent("CraftingStation", "StationExtension", "CookingStation", "Fermenter", "Smelter", "WispSpawner", "Beehive"))
+				if (prefab.HasAnyComponent("CraftingStation", "StationExtension", "RepairBench", "CookingStation", "Fermenter", "Smelter", "WispSpawner", "Beehive"))
 				{
 					return PieceClassification.Crafting;
 				}

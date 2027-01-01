@@ -11,6 +11,7 @@
 | 和面机 | 3 × 2 米 | `VW_DoughKneader` | `spawn VW_DoughKneader 1` |
 | 食品预加工台 | 2 × 1 米 | `VW_FoodPrep` | `spawn VW_FoodPrep 1` |
 | 鱼肉加工台 | 2 × 2 米 | `VW_FishTable` | `spawn VW_FishTable 1` |
+| 简易修理台 | 2 × 1 米 | `VW_RepairBench` | `spawn VW_RepairBench 1` |
 
 ## 怎么使用
 

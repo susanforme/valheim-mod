@@ -6,6 +6,7 @@ namespace HarmonyLib
     {
         public delegate T FieldRef<T>();
         public static object Field(Type type, string name) => Piece.All;
+        public static System.Reflection.MethodInfo Method(Type type, string name) => type.GetMethod(name);
         public static FieldRef<T> StaticFieldRefAccess<T>(object field) => () => (T)field;
     }
 }
@@ -19,6 +20,7 @@ namespace UnityEngine
     record struct Vector2(float x, float y) { public float magnitude => MathF.Sqrt(x*x + y*y); }
     record struct Quaternion(float x, float y, float z, float w)
     {
+        public static Quaternion identity => default;
         public static Quaternion Euler(float x, float y, float z) => default;
         public static Quaternion operator *(Quaternion a, Quaternion b) => b;
         public static Vector3 operator *(Quaternion a, Vector3 b) => b;
@@ -111,5 +113,6 @@ namespace PlanBuild
 }
 static class AllInOnePlugin
 {
+    public static SwitchSetting AutoRepair = new();
     public static SwitchSetting BlueprintEnabled = new(), BlueprintCopyTerrain = new();
 }

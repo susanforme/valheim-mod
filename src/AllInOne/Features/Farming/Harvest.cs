@@ -9,25 +9,57 @@ namespace AllInOne.Planting;
 [HarmonyPatch(typeof(Player), "Interact")]
 internal static class AreaHarvest
 {
+	private static Player worker;
+	internal static bool Sweeping { get; private set; }
+
 	[HarmonyPrefix]
 	private static void AllInOne_AreaHarvest(Player __instance, GameObject go, bool hold, bool alt, bool __runOriginal)
 	{
 		// HarmonyX still runs this prefix when a hive rename consumed alternate use.
 		if (!__runOriginal) return;
 		var config = ModContext.config;
-		if (!config.ModActive || !config.EnableBulkHarvest || !go || __instance != Player.m_localPlayer ||
+		if (worker || !config.ModActive || !config.EnableBulkHarvest || !go || __instance != Player.m_localPlayer ||
 			!__instance.IsOwner() || __instance.InAttack() || __instance.InDodge() ||
 			(hold && Time.time - __instance.m_lastHoverInteractTime < 0.2f) ||
 			(!alt && !ZInput.GetKey(config.KeyboardHarvestModifierKey, logWarning: false))) return;
 
-		var source = go.GetComponentInParent<Interactable>();
-		if (!(source is Pickable || source is Beehive)) return;
-		foreach (var other in ModUtils.FindResourcesInRadius(go))
+		var source = go.GetComponentInParent<Interactable>() as Component;
+		if (source is not (Pickable or Beehive) && !(source is ItemDrop drop && ModUtils.LooseMushroom(drop))) return;
+		if (config.HarvestRadius <= 0f ||
+			!WorldAccess.Within(__instance.transform.position, source.transform.position, __instance.m_maxInteractDistance + 1f) ||
+			!PrivateArea.CheckAccess(source.transform.position, 0f, flash: false)) return;
+		var targets = ModUtils.FindResourcesInRadius(source);
+		if (targets.Count > 0) __instance.StartCoroutine(Sweep(__instance, source.transform.position, targets));
+	}
+
+	private static IEnumerator Sweep(Player player, Vector3 origin, HashSet<Interactable> targets)
+	{
+		worker = player;
+		try
 		{
-			if (!(other is Component target) || !target || !PrivateArea.CheckAccess(target.transform.position, 0f, flash: false)) continue;
-			if (other is Pickable crop && (crop.GetPicked() || crop.GetEnabled == 0)) continue;
-			other.Interact(__instance, hold, alt);
+			// Let the targeted plant run first, then limit bursts of pick RPCs.
+			int count = 0;
+			foreach (var other in targets)
+			{
+				if (count++ % 8 == 0) yield return null;
+				var config = ModContext.config;
+				if (!player || player != Player.m_localPlayer || !player.IsOwner() || player.IsDead() || player.IsTeleporting() ||
+					!config.ModActive || !config.EnableBulkHarvest ||
+					!WorldAccess.Within(player.transform.position, origin, player.m_maxInteractDistance + 1f)) yield break;
+				if (other is not Component target || !target || !target.gameObject.activeInHierarchy ||
+					!WorldAccess.Within(origin, target.transform.position, config.HarvestRadius) ||
+					!PrivateArea.CheckAccess(target.transform.position, 0f, flash: false)) continue;
+				if (other is Pickable crop && (!crop.m_nview || !crop.m_nview.IsValid() || crop.GetPicked() ||
+					crop.GetEnabled == 0 || !crop.CanBePicked())) continue;
+				if (other is Beehive hive && hive.GetHoneyLevel() < 1) continue;
+				if (other is ItemDrop drop && (!ModUtils.LooseMushroom(drop) ||
+					!WorldAccess.Within(player.transform.position, drop.transform.position, player.m_maxInteractDistance))) continue;
+				Sweeping = true;
+				try { other.Interact(player, false, false); }
+				finally { Sweeping = false; }
+			}
 		}
+		finally { if (worker == player) worker = null; }
 	}
 }
 

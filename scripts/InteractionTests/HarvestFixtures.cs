@@ -10,7 +10,12 @@ namespace HarmonyLib
 namespace UnityEngine
 {
     static class Time { public static float time = 1, unscaledTime = 1; }
-    partial class GameObject { public T GetComponentInParent<T>() where T:class => null; }
+    partial class GameObject
+    {
+        public bool activeInHierarchy = true;
+        public Component Parent;
+        public T GetComponentInParent<T>() where T:class => Parent as T;
+    }
     class Component : UnityObject
     {
         public readonly GameObject gameObject = new();
@@ -20,9 +25,18 @@ namespace UnityEngine
     }
 }
 interface Interactable { void Interact(Player actor, bool hold, bool alt) {} }
-class Beehive : Component, Interactable {}
+class Beehive : Component, Interactable { public int GetHoneyLevel() => 0; }
 class Pickable : Component, Interactable
 {
+    public ZNetView m_nview => View;
+    public bool Ready = true;
+    public bool CanBePicked() => Ready;
+    public int Picks;
+    public void Interact(Player actor, bool hold, bool alt)
+    {
+        if (!AllInOne.Planting.AreaHarvest.Sweeping || hold || alt) throw new Exception("Not a fresh area pick");
+        Picks++;
+    }
     public bool GetPicked() => false;
     public int GetEnabled => 1;
     public float m_respawnTimeMinutes => 0;
@@ -73,7 +87,9 @@ static class Utils { public static string GetPrefabName(GameObject go) => "crop"
 static partial class ModUtils
 {
     public static string GetReplantPrefabKey(Pickable pickable) => "crop";
-    public static List<Interactable> FindResourcesInRadius(GameObject go) => [];
+    public static readonly HashSet<Interactable> Nearby = [];
+    public static bool LooseMushroom(ItemDrop drop) => true;
+    public static HashSet<Interactable> FindResourcesInRadius(Component source) => Nearby;
 }
 class ReplantDB
 {

@@ -4,7 +4,7 @@ ValheimCommon 1.0.6 是本地 MOD 共用的运行库。包含 ServerSync、物�
 
 ## 安装
 
-单机、房主、专服及加入者都需要 BepInExPack Valheim 5.4.2360、YamlDotNet 16.3.1 和一份 ValheimCommon 1.0.6。当前使用方为 Magic_Supremacy 3.1.11、Hunter_Legacy 1.1.20、Warrior_Glory 1.1.4、Epic Loot 0.16.101、ValheimWorks 1.2.1 和 DreadRifts 0.1.25。相同 MOD 在各端使用相同版本。
+单机、房主、专服及加入者都需要 BepInExPack Valheim 5.4.2360、YamlDotNet 16.3.1 和一份 ValheimCommon 1.0.6。当前使用方为 Magic_Supremacy 3.1.11、Hunter_Legacy 1.1.20、Warrior_Glory 1.1.4、Epic Loot 0.16.102、ValheimWorks 1.3.0 和 DreadRifts 0.1.25。相同 MOD 在各端使用相同版本。
 
 简繁中文下，魔法、猎人和战士系列共用的建造分类和用途标签显示为「远古起源」。配置中的分类名仍为 `Distant Origins`，升级时无需改动。
 

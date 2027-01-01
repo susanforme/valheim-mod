@@ -71,7 +71,8 @@ internal class TrashModule
 
 		public static bool ShouldAutoPickup(ItemDrop itemDrop, bool isAutoPickupable, Player player)
 		{
-			if (!isAutoPickupable || !itemDrop || !InventoryFeatures.AutomaticPickup.Allowed(player, itemDrop.m_itemData))
+			if (!isAutoPickupable || !itemDrop || Planting.HarvestDelivery.InTransit(itemDrop) ||
+				!InventoryFeatures.AutomaticPickup.Allowed(player, itemDrop.m_itemData))
 				return false;
 			if (!StorageSettings.TrashConfig.PreventAutoPickupOfTrashFlaggedItems.Value) return true;
 			UserConfig playerConfig = UserConfig.GetPlayerConfig(player.GetPlayerID());

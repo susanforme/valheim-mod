@@ -151,6 +151,24 @@ ConfirmHarvest(() => actor.transform.position = new(100,0,0), "");
 ConfirmHarvest(null, "payplant");
 Console.WriteLine("Delayed replant and duplicate confirmation tests passed");
 
+var area = typeof(AllInOne.Planting.AreaHarvest).GetMethod("AllInOne_AreaHarvest",
+    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+var target = new UnityEngine.GameObject { Parent = crop };
+var ripe = Enumerable.Range(0, 17).Select(_ => new Pickable()).ToArray();
+var immature = new Pickable { Ready = false };
+var distant = new Pickable();
+distant.transform.position = new(11, 0, 0);
+ModUtils.Nearby.UnionWith(ripe);
+ModUtils.Nearby.UnionWith([ripe[0], immature, distant]);
+PrivateArea.Allowed = false;
+area.Invoke(null, [actor, target, false, true, true]);
+PrivateArea.Allowed = true;
+area.Invoke(null, [actor, target, false, true, false]);
+area.Invoke(null, [actor, target, false, true, true]);
+if (ripe.Any(p => p.Picks != 1) || immature.Picks != 0 || distant.Picks != 0 ||
+    AllInOne.Planting.AreaHarvest.Sweeping) throw new Exception("Unexpected area harvest");
+Console.WriteLine("Multi-frame area harvest, permissions, range, readiness and nested harvest guard passed");
+
 piece.transform.position = new(9,0,9);
 Captures(false, "square corner outside circular footprint");
 piece.transform.position = new(float.NaN,0,0);
@@ -166,5 +184,6 @@ if (Player.m_localPlayer.Log != "") throw new Exception("Confirmation billed a d
 Console.WriteLine("Harvest actor identity test passed");
 
 BuildingTests.Run();
+RepairTests.Run();
 
 BlueprintFileTests.Run();

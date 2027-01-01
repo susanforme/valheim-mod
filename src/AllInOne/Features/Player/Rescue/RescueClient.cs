@@ -96,7 +96,7 @@ internal static partial class TeamRevival
 			Views.TryGetValue(id, out var caller);
 			if (mine && (!downed || serial != mySerial) ||
 				caller != null && (caller.Serial != serial || caller.Character != character)) return;
-			PlayCall(p);
+			PlayCall(p, id);
 			if (mine) return;
 			if (caller != null) caller.PulseUntil = Time.unscaledTime + 2.4f;
 			p.Message(MessageHud.MessageType.Center, Loc.T("rescue.help", caller?.Name ?? DisplayName(character, id),
@@ -123,13 +123,15 @@ internal static partial class TeamRevival
 		}
 		else
 		{
-			if (phase == RescuePhase.Revived && Views.TryGetValue(id, out var prior) &&
-				prior.Serial == serial && prior.Character == character && (mine || prior.Rescuers.Contains(p.GetPlayerID())))
+			Views.TryGetValue(id, out var prior);
+			if (prior != null && serial != 0 && (prior.Serial != serial || prior.Character != character)) return;
+			Forget(id);
+			if (phase == RescuePhase.Revived && prior != null && prior.Serial == serial &&
+				(mine || prior.Rescuers.Contains(p.GetPlayerID())))
 			{
 				RescueMarker.CompleteCenter(prior);
-				PlayRescueCue(true);
+				PlayCompletion();
 			}
-			Forget(id);
 		}
 		if (!mine) return;
 		synced = true;

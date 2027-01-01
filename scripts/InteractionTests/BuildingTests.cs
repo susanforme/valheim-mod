@@ -54,6 +54,8 @@ namespace BuildingPlacement
 }
 static class WorldAccess
 {
+    public static bool Within(Vector3 origin, Vector3 target, float radius) =>
+        Vector3.Distance(origin, target) <= radius;
     public static bool CanChange(Vector3 point, long actor, float radius) => actor == 1 && radius <= 3;
 }
 static class BuildingTests

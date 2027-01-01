@@ -65,6 +65,7 @@ internal static class Assets
             () => FoundryVisuals.Build(root, reference.GetComponent<Smelter>()),
             new RequirementConfig("Stone", 40, 0, true), new RequirementConfig("Bronze", 2, 0, true));
         WorkshopAssets.Register();
+        RepairBench.Register();
         registered = true;
     }
 
@@ -85,7 +86,7 @@ internal static class Assets
         var wear = root.AddComponent<WearNTear>();
         var source = reference.GetComponent<WearNTear>();
         wear.m_health = source.m_health;
-        // The hearths have masonry bases. The other three use the workbench template.
+        // The hearths have masonry bases. Wooden stations use the workbench template.
         bool masonry = reference.GetComponent<Smelter>();
         wear.m_materialType = masonry ? WearNTear.MaterialType.Stone : source.m_materialType;
         wear.m_forceCorrectCOMCalculation = source.m_forceCorrectCOMCalculation;

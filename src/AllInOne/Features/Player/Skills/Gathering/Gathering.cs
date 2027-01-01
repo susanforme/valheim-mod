@@ -132,10 +132,11 @@ public static class Gathering
 	{
 		// Pickable.Interact returns the animation flag, not a harvest result.
 		// Only the first transition to pickedLocal may initiate a chain.
-		private static void Prefix(Pickable __instance, Humanoid character, bool alt, out bool __state)
+		[HarmonyPrefix]
+		private static void AllInOne_BeginGathering(Pickable __instance, Humanoid character, bool alt, out bool __state)
 		{
 			__state = false;
-			if (!Settings.Ready || !PerkConfig.AOEFeaturesEnabled || picking || !Player.m_localPlayer ||
+			if (!Settings.Ready || !PerkConfig.AOEFeaturesEnabled || picking || Planting.AreaHarvest.Sweeping || !Player.m_localPlayer ||
 				character != Player.m_localPlayer || !__instance || !__instance.m_itemPrefab ||
 				__instance.m_picked || __instance.m_pickedLocal) return;
 			var planting = Planting.ModContext.config;
@@ -144,7 +145,8 @@ public static class Gathering
 			__state = true;
 		}
 
-		private static void Postfix(Pickable __instance, Humanoid character, bool __state, bool __runOriginal)
+		[HarmonyPostfix]
+		private static void AllInOne_EndGathering(Pickable __instance, Humanoid character, bool __state, bool __runOriginal)
 		{
 			if (!__state || !__runOriginal || !Settings.Ready || !__instance || !__instance.m_pickedLocal ||
 				!Player.m_localPlayer || character != Player.m_localPlayer || !PerkConfig.AOEFeaturesEnabled ||

@@ -57,14 +57,17 @@ class Game
     public static Game instance = new();
     public void IncrementPlayerStat(PlayerStatType type, float count, bool cheated) {}
 }
-static class Skills { public enum SkillType { Farming } }
-static class ItemDrop
+static class Skills { public enum SkillType { Farming, Crafting } }
+class ItemDrop : Component, Interactable
 {
     public class ItemData
     {
         public float m_durability = 5;
         public ItemData m_shared => this;
-        public bool m_useDurability => false;
+        public bool m_useDurability;
+        public bool m_canBeReparied = true;
+        public bool stationAllows;
+        public float GetMaxDurability() => 10;
     }
 }
 partial class Piece
@@ -102,8 +105,6 @@ partial class Player
     public float GetPlaceDurability(ItemDrop.ItemData tool) => 1;
     public bool HaveRequirements(Piece p, RequirementMode mode) => true;
     public void UseStamina(float amount) => Energy -= amount * Stamina.CostRate;
-    public Player GetInventory() => this;
-    public bool ItemCheated(object requirements) => false;
     public void PlacePiece(Piece piece, Vector3 pos, Quaternion rot, bool doAttack, bool cheated) => Log += "plant";
     public void ConsumeResources(object requirements, int level) => Log += "consume";
 }

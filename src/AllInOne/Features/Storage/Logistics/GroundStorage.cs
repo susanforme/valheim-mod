@@ -47,11 +47,13 @@ internal static class GroundStorage
 		drop && drop.m_nview && drop.m_nview.IsValid() && drop.m_nview.GetZDO().GetBool(PlayerDropKey);
 
 	internal static bool DelayElapsed(ZDO record) =>
+		!Planting.HarvestDelivery.InTransit(record) &&
 		GroundRules.DelayElapsed(record.GetLong(ZDOVars.s_spawnTime), ZNet.instance.GetTime().Ticks,
 			delay.Value, record.GetBool(PlayerDropKey));
 
 	internal static bool WaitingForPlayerPickup(ItemDrop drop)
 	{
+		if (Planting.HarvestDelivery.InTransit(drop)) return true;
 		if (!IsPlayerDrop(drop)) return false;
 		var record = drop.m_nview.GetZDO();
 		if (!Settings.Ready || !ZNet.instance) return true;

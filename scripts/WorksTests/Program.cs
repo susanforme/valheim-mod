@@ -153,4 +153,28 @@ ZNet.Local = 2;
 client.Deliver(server.Sent);
 station.Pending.MoveNext();
 Check(station.Commits == 4, "Authorized workshop selection did not commit.");
+var bench = new RepairBench();
+ZDOMan.instance.Furnace = new ZDO(RepairBench.Hash,1);
+void TryRepair(bool enabled, string intent, int expected)
+{
+    Time.unscaledTime += 1;
+    Plugin.RepairEnabled = true;
+    Check(FeedProtocol.Begin(bench,false,intent), "Missing repair request.");
+    ZNet.Local = 1;
+    Plugin.RepairEnabled = enabled;
+    server.Deliver(client.Sent);
+    ZNet.Local = 2;
+    Plugin.RepairEnabled = true;
+    client.Deliver(server.Sent);
+    client.Deliver(server.Sent);
+    bench.Pending.MoveNext();
+    Check(bench.Commits == expected, "Unexpected repair permit or duplicate response.");
+}
+TryRepair(false, "VW_RepairBench", 0);
+TryRepair(true, "bread", 0);
+WardRules.Access = false;
+TryRepair(true, "VW_RepairBench", 0);
+WardRules.Access = true;
+TryRepair(true, "VW_RepairBench", 1);
+Console.WriteLine("Repair bench permission, server disable, ownership transfer and duplicate response passed.");
 Console.WriteLine("Workshop queue, ownership, capacity, outstanding output and 40,000 random save/load steps passed.");

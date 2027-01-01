@@ -139,7 +139,7 @@ public static class TooltipBoxPatches
 
 	[HarmonyPatch(typeof(UITooltip), "OnHoverStart")]
 	[HarmonyPostfix]
-	public static void SetUpTooltipBox(UITooltip __instance)
+	public static void EpicLoot_SetUpTooltipBox(UITooltip __instance)
 	{
 		if (UITooltip.m_tooltip != null && !LeftToOverride(__instance))
 		{
@@ -179,20 +179,23 @@ public static class TooltipBoxPatches
 		ScrollRect component = transform4.GetComponent<ScrollRect>();
 		component.scrollSensitivity = 800f;
 		component.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
-		Transform transform5 = tooltipObject.transform.Find("Bkg");
-		if (transform5 != null)
-		{
-			Image component2 = transform5.GetComponent<Image>();
-			Image image = transform2.gameObject.AddComponent<Image>();
-			if (image != null)
-			{
-				image.color = component2.color;
-				image.sprite = component2.sprite;
-				image.type = component2.type;
-				image.raycastTarget = false;
-			}
-			Object.Destroy(transform5.gameObject);
-		}
+		// The background belongs to the fixed panel. The Content rect moves
+		// and can be culled by the viewport when long item text is recycled.
+		// Keep it inside Canvas so the comparison clone also gets its own panel.
+		var original = tooltipObject.transform.Find("Bkg");
+		var source = original ? original.GetComponent<Image>() : null;
+		var panel = new GameObject("TooltipBackground", typeof(RectTransform), typeof(Image));
+		panel.layer = gameObject.layer;
+		panel.transform.SetParent(gameObject.transform, false);
+		panel.transform.SetAsFirstSibling();
+		Stretch((RectTransform)panel.transform);
+		var background = panel.GetComponent<Image>();
+		background.raycastTarget = false;
+		background.sprite = source ? source.sprite : null;
+		background.type = source ? source.type : Image.Type.Simple;
+		background.color = source && source.sprite && source.color.a > .5f
+			? source.color : new Color32(31, 23, 20, 244);
+		if (original) original.gameObject.SetActive(false);
 		VerticalLayoutGroup component3 = transform2.GetComponent<VerticalLayoutGroup>();
 		component3.childControlWidth = true;
 		component3.childForceExpandWidth = true;

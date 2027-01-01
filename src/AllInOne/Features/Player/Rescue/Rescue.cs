@@ -13,7 +13,11 @@ internal static partial class TeamRevival
 	internal static void Tick()
 	{
 		if (!Settings.Dedicated) RescueMotion.Restore();
-		if (!PeerSession.Current || !Settings.Ready || !ZNetScene.instance || ZDOMan.instance == null) return;
+		if (!PeerSession.Current || !Settings.Ready || !ZNetScene.instance || ZDOMan.instance == null)
+		{
+			if (!Settings.Dedicated) StopRescueLoop();
+			return;
+		}
 		Channel.Activate();
 		if (ZNet.instance.IsServer()) ServerTick();
 		if (!Settings.Dedicated) ClientTick();

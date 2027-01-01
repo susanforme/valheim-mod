@@ -81,7 +81,7 @@ internal static class StationGround
 				if (script is Fireplace && (piece.m_usage & Piece.UsageTagFlags.Lighting) == 0 &&
 					piece.m_category != Piece.PieceCategory.Furniture) return true;
 				var type = script.GetType();
-				if (type.FullName is "ValheimWorks.Foundry" or "ValheimWorks.WorkshopStation"
+				if (type.FullName is "ValheimWorks.Foundry" or "ValheimWorks.WorkshopStation" or "ValheimWorks.RepairBench"
 					or "EpicLoot_UnityLib.EnchantingTable" or "BalrondShipyard.ShipyardStation") return true;
 				// Independent processors often expose the same item-conversion contract
 				// without deriving from Smelter. Inspect metadata once per script type.

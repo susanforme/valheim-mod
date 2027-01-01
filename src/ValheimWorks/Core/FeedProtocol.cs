@@ -163,7 +163,7 @@ internal static class FeedProtocol
     {
         if (sender == 0 || uid == 0 || z == null || !z.IsValid() ||
             !(z.GetFloat(ZDOVars.s_health, 1) > 0) || !Near(position, z.GetPosition()) ||
-            !WorkshopStation.Accepts(z.GetPrefab(), intent) || !WardRules.Allows(z.GetPosition(), uid)) return -1;
+            !Accepts(z, intent) || !WardRules.Allows(z.GetPosition(), uid)) return -1;
         if (z.GetOwner() == sender) return z.OwnerRevision;
         if (!z.HasOwner() || z.IsOwner())
         {
@@ -181,6 +181,10 @@ internal static class FeedProtocol
         return (ushort)(epoch + 1);
     }
 
+    private static bool Accepts(ZDO z, int intent) => z.GetPrefab() == RepairBench.Hash
+        ? Plugin.RepairEnabled && intent == RepairBench.Hash
+        : WorkshopStation.Accepts(z.GetPrefab(), intent);
+
     private static bool Server(ZRpc rpc) => Plugin.Ready && !ZNet.instance.IsServer() &&
         ZNet.instance.GetServerPeer()?.m_rpc == rpc;
 
@@ -189,7 +193,8 @@ internal static class FeedProtocol
         if (!Server(rpc) || packet?.Size() != 24) return;
         var z = ZDOMan.instance.GetZDO(packet.ReadZDOID());
         if (z == null || !z.IsValid() || !z.IsOwner() ||
-            (z.GetPrefab() != Plugin.Hash && !WorkshopAssets.Supports(z.GetPrefab())) ||
+            (z.GetPrefab() != Plugin.Hash && !WorkshopAssets.Supports(z.GetPrefab()) &&
+             !(z.GetPrefab() == RepairBench.Hash && Plugin.RepairEnabled)) ||
             z.OwnerRevision != packet.ReadInt()) return;
         Give(z, packet.ReadLong());
     }
