@@ -153,9 +153,11 @@ internal static partial class TeamRevival
 		if (id == actor.Id)
 		{
 			if (action is RescueAction.Hurry or RescueAction.Release) timer.Hurry(now, action == RescueAction.Hurry);
-			if (action == RescueAction.Call && now >= f.NextCall)
+			if (action == RescueAction.Call && now >= f.NextCall && !actor.Pvp && actor.Character == f.Character)
 			{
 				f.NextCall = now + 5000;
+				// Use current positions and PvP flags even between progress broadcasts.
+				RefreshActors();
 				Publish(actor, RescuePhase.Call, serial, broadcast: true);
 			}
 			return;

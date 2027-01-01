@@ -70,7 +70,11 @@ internal static partial class TeamRevival
 
 	internal static void LateTick()
 	{
-		if (Views.Count == 0 && !RescueMotion.Active) return;
+		if (Views.Count == 0 && !RescueMotion.Active)
+		{
+			RescueMarker.HideCenter();
+			return;
+		}
 		if (!Settings.Ready || !PeerSession.Current || !owner || owner != Player.m_localPlayer ||
 			!owner.m_nview || !owner.m_nview.IsValid() || owner.IsDead())
 		{
@@ -82,6 +86,8 @@ internal static partial class TeamRevival
 		float now = Time.unscaledTime;
 		long me = owner.GetPlayerID();
 		RescueMarker.BeginFrame();
+		var active = ActiveRescue(me, now);
+		RescueMarker.DrawCenter(hud, active);
 		foreach (var pair in Views)
 		{
 			var v = pair.Value;
@@ -106,7 +112,7 @@ internal static partial class TeamRevival
 			if (holding == pair.Key) RescueMotion.Show(owner, false, at);
 			if (v.Name == Loc.T("rescue.ally") && loaded) v.Name = DisplayName(v.Character, pair.Key);
 			v.Marker ??= new RescueMarker();
-			v.Marker.Draw(hud, cam, at, v, Mathf.RoundToInt(Vector3.Distance(at, owner.transform.position)));
+			v.Marker.Draw(hud, cam, at, v, Mathf.RoundToInt(Vector3.Distance(at, owner.transform.position)), v == active);
 		}
 		foreach (long id in Expired) Forget(id);
 		Expired.Clear();

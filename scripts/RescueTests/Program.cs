@@ -127,6 +127,28 @@ internal static partial class TeamRevival
         var fall = Down[1];
         Ask(a, RescueAction.Fall);
         Check(fall == Down[1], "duplicate lethal hit reset the clock");
+        foreach (var peer in peers) peer.m_rpc.Inbox.Clear();
+        Ask(b, RescueAction.Call, fall.Serial);
+        Ask(a, RescueAction.Call, fall.Serial - 1);
+        Check(peers.All(peer => peer.m_rpc.Inbox.Count == 0), "another player or stale attempt called for help");
+        Ask(a, RescueAction.Call, fall.Serial);
+        Ask(a, RescueAction.Call, fall.Serial);
+        foreach (var peer in new[] { a, b, c })
+        {
+            Check(peer.m_rpc.Inbox.Count == 1, "caller and nearby allies should each hear one call");
+            ReadFromServer(peer);
+            Check(Events.Last() == (a.Id, RescuePhase.Call), "call lost its sender or phase");
+        }
+        Check(far.m_rpc.Inbox.Count == 0 && pvp.m_rpc.Inbox.Count == 0, "call outside audience");
+        Now += 4999;
+        Ask(a, RescueAction.Call, fall.Serial);
+        Check(peers.All(peer => peer.m_rpc.Inbox.Count == 0), "early call bypassed cooldown");
+        Now++;
+        c.Position = new(101);
+        Ask(a, RescueAction.Call, fall.Serial);
+        Check(a.m_rpc.Inbox.Count == 1 && b.m_rpc.Inbox.Count == 1 && c.m_rpc.Inbox.Count == 0,
+            "call cooldown or audience refresh between server ticks");
+        c.Position = new(2);
         Ask(b, RescueAction.Hold, fall.Serial - 1);
         Check(fall.Timer.Helpers.Count == 0, "stale rescue");
         Ask(b, RescueAction.Hold, fall.Serial);

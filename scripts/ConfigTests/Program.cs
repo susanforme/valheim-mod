@@ -88,8 +88,9 @@ Require(defaults.GetProperty("Production").GetProperty("InfiniteFireFuel").GetBo
 Require(defaults.GetProperty("Equipment.Durability").GetProperty("AutoRepair").GetBoolean(), "Pack should repair equipment when opening a crafting station.");
 Require(defaults.GetProperty("Death").GetProperty("KeepSkills").GetBoolean(), "Incorrect skill policy");
 var rescue = defaults.GetProperty("Death");
-Require(rescue.GetProperty("ReviveHealthPercent").GetInt32() == 50 &&
-	rescue.GetProperty("WoundedSeconds").GetInt32() == 30 &&
+Require(rescue.GetProperty("ReviveHealthPercent").GetInt32() == 70 &&
+	rescue.GetProperty("ReviveStaminaPercent").GetInt32() == 70 &&
+	rescue.GetProperty("WoundedSeconds").GetInt32() == 20 &&
 	!rescue.GetProperty("InterruptOnDamage").GetBoolean(), "Wrong team rescue presets");
 var weight = defaults.GetProperty("Weight");
 Require(weight.GetProperty("CustomCarryWeightEnabled").GetBoolean(), "Custom carry limit should be on");
@@ -141,6 +142,7 @@ var samples = new (string oldSection, string oldKey, string section, string key)
 	("1. Death", "KeepSkills", "Death", "KeepSkills"),
 	("1. Death", "KeepFood", "Death", "KeepFood"),
 	("1. Death", "ReviveHealthPercent", "Death", "ReviveHealthPercent"),
+	("1. Death", "ReviveStaminaPercent", "Death", "ReviveStaminaPercent"),
 	("1. Death", "WoundedSeconds", "Death", "WoundedSeconds"),
 	("1. Death", "InterruptOnDamage", "Death", "InterruptOnDamage"),
 	("4. Craft from Containers", "CraftFromContainers", "Crafting.Containers", "Enabled"),

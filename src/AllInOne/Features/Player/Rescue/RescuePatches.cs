@@ -123,14 +123,20 @@ internal static partial class TeamRevival
 		if (!downed && !nearby) return;
 		var ally = downed ? player : nearby;
 		if (!Views.TryGetValue(ally.GetPlayerID(), out var view)) return;
+		if (view == ActiveRescue(player.GetPlayerID(), Time.unscaledTime))
+		{
+			// The centered meter owns the prompt while a rescue is in progress.
+			__instance.m_hoverName.text = string.Empty;
+			return;
+		}
 		if (__instance.m_crosshair) __instance.m_crosshair.color = Color.yellow;
 		string key = ZInput.instance.GetBoundKeyString(ZInput.IsGamepadActive() ? "JoyUse" : "Use");
 		if (!downed)
-			__instance.m_hoverName.text = Loc.T("rescue.other", view.Name, view.Seconds) + "\n" + Loc.T("rescue.hold", key, view.Progress, view.Helpers);
+			__instance.m_hoverName.text = Loc.T("rescue.other", view.Name, view.Seconds) + "\n" + Loc.T("rescue.hold", key);
 		else if (view.Helpers != 0)
-			__instance.m_hoverName.text = Loc.T("rescue.paused", view.Seconds, view.Helpers, view.Progress, CallForHelpKey.Value);
+			__instance.m_hoverName.text = Loc.T("rescue.paused", CallForHelpKey.Value);
 		else
-			__instance.m_hoverName.text = Loc.T("rescue.down", view.Seconds, view.Progress, key, BleedoutMultiplier.Value, CallForHelpKey.Value, view.Helpers);
+			__instance.m_hoverName.text = Loc.T("rescue.down", view.Seconds, key, BleedoutMultiplier.Value, CallForHelpKey.Value);
 	}
 }
 

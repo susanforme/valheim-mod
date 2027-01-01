@@ -91,12 +91,16 @@ internal static partial class TeamRevival
 		}
 		if (phase == RescuePhase.Call)
 		{
-			if (!mine && Views.TryGetValue(id, out var caller) && caller.Serial == serial)
-			{
-				caller.PulseUntil = Time.unscaledTime + 2.4f;
-				p.Message(MessageHud.MessageType.Center, Loc.T("rescue.help", caller.Name,
-					Mathf.RoundToInt(Vector3.Distance(p.transform.position, position))));
-			}
+			// Only the server echo plays the horn, including for a hosting caller.
+			// A teammate entering range can receive Call before the next Down snapshot.
+			Views.TryGetValue(id, out var caller);
+			if (mine && (!downed || serial != mySerial) ||
+				caller != null && (caller.Serial != serial || caller.Character != character)) return;
+			PlayCall(p);
+			if (mine) return;
+			if (caller != null) caller.PulseUntil = Time.unscaledTime + 2.4f;
+			p.Message(MessageHud.MessageType.Center, Loc.T("rescue.help", caller?.Name ?? DisplayName(character, id),
+				Mathf.RoundToInt(Vector3.Distance(p.transform.position, position))));
 			return;
 		}
 		if (phase == RescuePhase.Down)
@@ -121,7 +125,10 @@ internal static partial class TeamRevival
 		{
 			if (phase == RescuePhase.Revived && Views.TryGetValue(id, out var prior) &&
 				prior.Serial == serial && prior.Character == character && (mine || prior.Rescuers.Contains(p.GetPlayerID())))
+			{
+				RescueMarker.CompleteCenter(prior);
 				PlayRescueCue(true);
+			}
 			Forget(id);
 		}
 		if (!mine) return;

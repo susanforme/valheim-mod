@@ -8,7 +8,7 @@ internal static partial class TeamRevival
 {
 	private static float woundedUntil;
 	private static StatusEffect woundIcon;
-	private static AudioSource rescueAudio;
+	private static AudioSource rescueAudio, callAudio;
 
 	// A HUD-only effect cannot be dispelled, saved to the character or used
 	// to determine eligibility. The authoritative expiry lives in Wounds.
@@ -38,13 +38,19 @@ internal static partial class TeamRevival
 		rescueAudio.clip = null;
 	}
 
-	private static void UpdateRescueLoop(Player player, float now)
+	// Sound and progress share the same server-confirmed participation state.
+	private static View ActiveRescue(long self, float now)
 	{
-		long self = player.GetPlayerID();
 		long target = downed ? self : holding;
 		if (!synced || pending || dying || target == 0 || !Views.TryGetValue(target, out var view) ||
-			now - view.Seen > 2f || (downed ? view.Helpers == 0 :
-				view.Serial != holdSerial || !view.Rescuers.Contains(self)))
+			now - view.Seen > 1.5f || view.Helpers == 0) return null;
+		if (downed) return view.Serial == mySerial ? view : null;
+		return view.Serial == holdSerial && view.Rescuers.Contains(self) ? view : null;
+	}
+
+	private static void UpdateRescueLoop(Player player, float now)
+	{
+		if (ActiveRescue(player.GetPlayerID(), now) == null)
 		{
 			StopRescueLoop();
 			return;
@@ -53,19 +59,33 @@ internal static partial class TeamRevival
 		if (!rescueAudio || !rescueAudio.loop) PlayRescueCue(false);
 	}
 
+	private static AudioSource CreateAudio(Player player, string name)
+	{
+		var obj = new GameObject(name);
+		obj.transform.SetParent(player.transform, false);
+		var source = obj.AddComponent<AudioSource>();
+		source.playOnAwake = false;
+		source.spatialBlend = 0;
+		global::LongshipUpgrades.PrefabAudio.Register(obj);
+		return source;
+	}
+
+	private static void PlayCall(Player player)
+	{
+		if (Settings.Dedicated || !Settings.Ready || !player || player != Player.m_localPlayer) return;
+		// The server limits the audience. Keep the horn audible at the edge of
+		// that range and independent of StopRescueLoop and the completion sound.
+		if (!callAudio) callAudio = CreateAudio(player, "AllInOne.Rescue.Call");
+		if (!callAudio.outputAudioMixerGroup) return;
+		var clip = EmbeddedSound.Get("AllInOne.Rescue.call.wav");
+		if (clip) callAudio.PlayOneShot(clip);
+	}
+
 	private static void PlayRescueCue(bool success)
 	{
 		if (Settings.Dedicated || !owner || owner != Player.m_localPlayer) return;
 		if (success) StopRescueLoop();
-		if (!rescueAudio)
-		{
-			var obj = new GameObject("AllInOne.Rescue");
-			obj.transform.SetParent(owner.transform, false);
-			rescueAudio = obj.AddComponent<AudioSource>();
-			rescueAudio.playOnAwake = false;
-			rescueAudio.spatialBlend = 0;
-			global::LongshipUpgrades.PrefabAudio.Register(obj);
-		}
+		if (!rescueAudio) rescueAudio = CreateAudio(owner, "AllInOne.Rescue");
 		if (!rescueAudio.outputAudioMixerGroup) return;
 		var clip = EmbeddedSound.Get(success ? "AllInOne.Rescue.revived.wav" : "AllInOne.Rescue.start.wav");
 		if (!clip) return;
@@ -80,11 +100,13 @@ internal static partial class TeamRevival
 
 	private static void ResetFeedback()
 	{
+		RescueMarker.DisposeCenter();
 		woundedUntil = 0;
 		StopRescueLoop();
 		if (woundIcon) Object.Destroy(woundIcon);
 		if (rescueAudio) Object.Destroy(rescueAudio.gameObject);
+		if (callAudio) Object.Destroy(callAudio.gameObject);
 		woundIcon = null;
-		rescueAudio = null;
+		rescueAudio = callAudio = null;
 	}
 }

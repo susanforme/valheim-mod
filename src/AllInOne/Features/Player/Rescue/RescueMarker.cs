@@ -19,6 +19,12 @@ internal static partial class TeamRevival
 		private static readonly Color Aid = new Color32(126, 225, 132, 255);
 		private static readonly Color Shade = new Color32(22, 14, 9, 222);
 		private static readonly List<Vector2> Placed = new();
+		private static RectTransform center;
+		private static Image centerFill;
+		private static TMP_Text centerTitle, centerHint;
+		private static View centerTarget;
+		private static long centerSerial;
+		private static float displayed, refreshText, completedUntil;
 		private RectTransform world, mapPin;
 		private Image icon, arrow, fill, mapIcon, pulse, mapFill;
 		private TMP_Text title, status, caption;
@@ -26,6 +32,80 @@ internal static partial class TeamRevival
 		private bool large;
 
 		internal static void BeginFrame() => Placed.Clear();
+
+		internal static void HideCenter()
+		{
+			if (completedUntil > Time.unscaledTime) return;
+			centerTarget = null;
+			if (center && center.gameObject.activeSelf) center.gameObject.SetActive(false);
+		}
+
+		internal static void DisposeCenter()
+		{
+			completedUntil = 0;
+			HideCenter();
+			if (center) Object.Destroy(center.gameObject);
+			center = null;
+			centerFill = null;
+			centerTitle = centerHint = null;
+		}
+
+		internal static void CompleteCenter(View view)
+		{
+			if (!center || centerTarget != view || centerSerial != view.Serial) return;
+			// The final server packet is Revived, not a 100% progress snapshot.
+			centerFill.rectTransform.localScale = Vector3.one;
+			centerTitle.text = Loc.T("rescue.complete");
+			centerHint.text = string.Empty;
+			completedUntil = Time.unscaledTime + .18f;
+		}
+
+		internal static void DrawCenter(Hud hud, View view)
+		{
+			if (!hud || !hud.m_rootObject || !hud.m_hoverName || !hud.IsVisible() || Minimap.IsOpen())
+			{
+				completedUntil = 0;
+				HideCenter();
+				return;
+			}
+			if (view == null)
+			{
+				HideCenter();
+				return;
+			}
+			if (!center || center.parent != hud.m_rootObject.transform)
+			{
+				DisposeCenter();
+				// Anchor directly to the HUD, independent of the ally's world
+				// position, the minimap and any custom action-bar placement.
+				center = Rect("AllInOne.RescueProgress", hud.m_rootObject.transform, 340, 80);
+				centerTitle = Label(Rect("Action", center, 332, 28, 0, 25), hud.m_hoverName, 22, Gold);
+				centerHint = Label(Rect("Hint", center, 332, 24, 0, -23), hud.m_hoverName, 17, Color.white);
+				Art(Rect("Shadow", center, 306, 18), Shade);
+				centerFill = Meter(center, hud, 304, 16, 0);
+				centerFill.color = Aid;
+			}
+			float now = Time.unscaledTime;
+			float amount = Mathf.Clamp01(view.Progress * .01f);
+			if (centerTarget != view || centerSerial != view.Serial || completedUntil > 0)
+			{
+				centerTarget = view;
+				centerSerial = view.Serial;
+				completedUntil = refreshText = 0;
+				displayed = amount;
+				center.gameObject.SetActive(true);
+				center.SetAsLastSibling();
+			}
+			// Smooth the server's 150 ms steps without predicting progress or
+			// carrying a previous attempt's fill into a restarted rescue.
+			displayed = Mathf.Min(amount, Mathf.Lerp(displayed, amount, 1f - Mathf.Exp(-24f * Time.unscaledDeltaTime)));
+			centerFill.rectTransform.localScale = new Vector3(displayed, 1, 1);
+			if (now < refreshText) return;
+			refreshText = now + .15f;
+			centerTitle.text = downed ? Loc.T("rescue.receiving") : Loc.T("rescue.helping", view.Name);
+			centerHint.text = downed ? Loc.T("rescue.paused", CallForHelpKey.Value) :
+				Loc.T("rescue.hold", ZInput.instance.GetBoundKeyString(ZInput.IsGamepadActive() ? "JoyUse" : "Use"));
+		}
 
 		internal void Dispose()
 		{
@@ -120,7 +200,7 @@ internal static partial class TeamRevival
 			nextText = 0;
 		}
 
-		internal void Draw(Hud hud, Camera cam, Vector3 at, View v, int metres)
+		internal void Draw(Hud hud, Camera cam, Vector3 at, View v, int metres, bool centered)
 		{
 			var map = Minimap.instance;
 			bool ready = hud && hud.m_rootObject && hud.m_hoverName && hud.IsVisible() && map && cam;
@@ -136,8 +216,8 @@ internal static partial class TeamRevival
 			float amount = Mathf.Clamp01(helping ? v.Progress * .01f : (float)v.Seconds / BleedoutSeconds.Value);
 			if (!world || world.parent != hud.m_rootObject.transform) Build(hud, map);
 			large = map.m_mode == Minimap.MapMode.Large;
-			world.gameObject.SetActive(!large);
-			if (!large)
+			world.gameObject.SetActive(!large && !centered);
+			if (!large && !centered)
 			{
 				Position(cam, at + Vector3.up * 1.6f);
 				icon.color = status.color = fill.color = color;
@@ -169,9 +249,9 @@ internal static partial class TeamRevival
 			if (now < nextText) return;
 			nextText = now + .1f;
 			title.text = Loc.T("rescue.marker.name", v.Name, metres);
-			status.text = helping ? Loc.T("rescue.marker.helping", v.Seconds, v.Helpers, v.Progress)
+			status.text = helping ? Loc.T("rescue.marker.helping", v.Seconds, v.Helpers)
 				: Loc.T("rescue.marker.wait", v.Seconds);
-			if (visible && large) caption.text = Loc.T("rescue.marker.map", v.Name, v.Seconds, v.Progress);
+			if (visible && large) caption.text = Loc.T("rescue.marker.map", v.Name, v.Seconds);
 		}
 
 		private void Position(Camera cam, Vector3 point)
